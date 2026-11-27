@@ -18,7 +18,7 @@ async function due(channel,ttl,force){if(force)return true;try{const saved=await
 async function publish(task){if(S.publishing)return{pass:false,status:'PUBLICATION_ALREADY_RUNNING',previousPreserved:true};if(busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};S.publishing=true;notify();try{return await task()}finally{S.publishing=false;notify()}}
 async function applyCatalogue(){await ready;if(S.publishing||busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};if(!S.pendingCatalogue)return{pass:false,status:'NO_PENDING_CATALOGUE',previousPreserved:true};const payload=S.pendingCatalogue,result=await publish(()=>W.YGODataCatalog.installRuntimeSnapshot(payload));if(result.pass){S.pendingCatalogue=null;S.lastError=null;}else S.lastError=result.error||result.status;notify();return result;}
 async function check(options={}){
- await ready;if(S.busy)return{pass:false,status:'UPDATE_ALREADY_RUNNING',previousPreserved:true};if(busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};
+ await ready;if(S.busy||S.publishing)return{pass:false,status:'UPDATE_ALREADY_RUNNING',previousPreserved:true};if(busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};
  if(!online()){S.last={pass:false,status:'OFFLINE_USING_LAST_GOOD',at:new Date().toISOString()};notify();return clone(S.last)}
  if(W.YGOUpdateStore?.status?.().durable!==true){S.last={pass:false,status:'DURABLE_STORAGE_REQUIRED',previousPreserved:true};notify();return clone(S.last)}
  S.busy=true;S.lastError=null;S.controller=new AbortController();notify();const results=[],force=options.force===true,stamp=()=>new Date().toISOString();
@@ -58,8 +58,23 @@ async function validateBackup(input){await ready;try{
 }
 async function importBackup(input){const checked=await validateBackup(input);if(!checked.pass)return checked;if(S.busy||busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};
  return publish(async()=>{const backup=checked.backup,entries=[{channel:'catalogue',payload:backup.catalogue,metadata:{lastStatus:'BACKUP_IMPORTED'}},...backup.formats.map(row=>({channel:'formats:'+row.format,payload:row.snapshot,metadata:row.metadata})),{channel:'settings',payload:backup.settings}];
-  const previous=[];let committed=false;try{for(const entry of entries){const saved=await W.YGOUpdateStore.load(entry.channel);previous.push({channel:entry.channel,payload:saved.current,metadata:saved.meta});}await W.YGOUpdateStore.commitBatch(entries);committed=true;const c=await W.YGODataCatalog.restoreRuntimeSnapshot(),f=await W.YGOFormats.restore();if(!c.pass||!f.pass)throw Error('BACKUP_PUBLICATION_FAILED');S.settings=clone(backup.settings);S.pendingCatalogue=null;S.catalogueCheck=null;S.lastError=null;S.last={pass:true,status:'BACKUP_RESTORED',at:new Date().toISOString()};return clone(S.last);
-  }catch(error){let restored=!committed;try{if(committed&&previous.length===entries.length){await W.YGOUpdateStore.commitBatch(previous);const c=await W.YGODataCatalog.restoreRuntimeSnapshot(),f=await W.YGOFormats.restore();restored=c.pass&&f.pass;}}catch(_){}S.lastError=code(error);return{pass:false,status:'BACKUP_RESTORE_FAILED',error:S.lastError,previousPreserved:restored};}
+  const previous=[],expectedRevisions={};let committed=false,writtenRevisions=null;
+  const restoreCurrent=async()=>{const c=await W.YGODataCatalog.restoreRuntimeSnapshot(),f=await W.YGOFormats.restore(),saved=await W.YGOUpdateStore.load('settings');S.settings=typeof saved.current?.automatic==='boolean'?{automatic:saved.current.automatic}:{automatic:policy.automatic===true};return c.pass===true&&f.pass===true;};
+  try{
+   for(const entry of entries){const saved=await W.YGOUpdateStore.load(entry.channel);previous.push({channel:entry.channel,payload:saved.current,metadata:saved.meta});expectedRevisions[entry.channel]=saved.revision;}
+   const batch=await W.YGOUpdateStore.commitBatch(entries,{expectedRevisions});committed=true;writtenRevisions=Object.fromEntries(batch.channels.map(row=>[row.channel,row.revision]));
+   const c=await W.YGODataCatalog.restoreRuntimeSnapshot(),f=await W.YGOFormats.restore();if(!c.pass||!f.pass)throw Error('BACKUP_PUBLICATION_FAILED');S.settings=clone(backup.settings);S.pendingCatalogue=null;S.catalogueCheck=null;S.lastError=null;S.last={pass:true,status:'BACKUP_RESTORED',at:new Date().toISOString()};return clone(S.last);
+  }catch(error){
+   let previousPreserved=!committed,recoveryConflict=code(error)==='UPDATE_STORAGE_STALE_CONTEXT',recoveredCurrent=false,recoveryError=null;
+   try{
+    if(committed){
+     try{if(!writtenRevisions)throw Error('BACKUP_COMMIT_REVISION_UNAVAILABLE');await W.YGOUpdateStore.commitBatch(previous,{expectedRevisions:writtenRevisions});previousPreserved=await restoreCurrent();}
+     catch(failure){recoveryError=code(failure);if(recoveryError==='UPDATE_STORAGE_STALE_CONTEXT')recoveryConflict=true;recoveredCurrent=await restoreCurrent();}
+    }else if(recoveryConflict)recoveredCurrent=await restoreCurrent();
+   }catch(failure){recoveryError=code(failure);}
+   if(committed||recoveryConflict){S.pendingCatalogue=null;S.catalogueCheck=null;}
+   S.lastError=recoveryConflict?'BACKUP_RECOVERY_CONFLICT':code(error);const result={pass:false,status:recoveryConflict?'BACKUP_RECOVERY_CONFLICT':'BACKUP_RESTORE_FAILED',error:S.lastError,previousPreserved,recoveryConflict,recoveredCurrent};if(recoveryConflict)result.operationError=code(error);if(recoveryError)result.recoveryError=recoveryError;S.last={...result,at:new Date().toISOString()};return result;
+  }
  });
 }
 async function downloadApplication(){await ready;if(S.busy)return{pass:false,status:'UPDATE_ALREADY_RUNNING'};S.busy=true;notify();try{let candidate=S.applicationCheck;if(!candidate?.available)candidate=await W.YGOApplicationUpdater.check();S.applicationCheck=candidate;if(!candidate?.available){if(candidate?.pass)S.lastError=null;return candidate;}const result=await W.YGOApplicationUpdater.download({candidate});if(result.pass)S.lastError=null;return result}finally{S.busy=false;notify()}}
@@ -71,7 +86,7 @@ function paint(){if(!host)return;const s=status(),store=s.storage.durable?'Guard
  const checkedAt=s.catalogue.dataCheckedAt;host.querySelector('#ygoUpdatesCatalogue').textContent=`HTML ${W.YGO_BUILD_MANIFEST?.revision||''}. Catálogo: ${s.catalogue.cardCount||0} cartas · ${s.catalogue.mode==='EMBEDDED_BASE'?'base incorporada':'datos técnicos actualizados'}. ${checkedAt?'Datos activos comprobados: '+new Date(checkedAt).toLocaleString()+'. ':''}${s.online?'Con conexión.':'Sin conexión: última copia válida.'} ${store}`;
  host.querySelector('#ygoUpdatesFormats').textContent='Listas: '+Object.entries(s.formats).map(([k,v])=>`${k.toUpperCase()}: ${statusLabel(v?.status)}${v?.effectiveDate?' · '+v.effectiveDate:v?.effectiveMonth?' · '+v.effectiveMonth+' (fecha mensual)':''}`).join(' · ')+'. Consultar una fuente no certifica la vigencia oficial ni la disponibilidad de todas las cartas.';
  const app=s.application;host.querySelector('#ygoUpdatesApplication').textContent=app?.available?`Nueva versión disponible: ${app.manifest?.revision||''}. Puedes descargar su HTML verificado.`:app?.pass?'La comprobación no encontró una versión posterior.':'La nueva versión del HTML se comprobará con conexión; el archivo actual sigue disponible.';
- host.querySelector('#ygoUpdatesStatus').textContent=S.busy?'Comprobando fuentes y versiones…':S.lastError?'La operación no se completó. Puedes consultar el diagnóstico y las versiones activas.':S.last?.status?statusLabel(S.last.status):'Actualizaciones preparadas. La puntuación competitiva sigue provisional.';
+ host.querySelector('#ygoUpdatesStatus').textContent=S.busy?'Comprobando fuentes y versiones…':S.lastError==='BACKUP_RECOVERY_CONFLICT'?(S.last?.recoveredCurrent?'Otra pestaña guardó cambios. Se han recargado los datos guardados y se ha detenido esta restauración.':'Otra pestaña guardó cambios. Se conservan esos datos; vuelve a abrir el HTML para recargarlos.'):S.lastError?'La operación no se completó. Puedes consultar el diagnóstico y las versiones activas.':S.last?.status?statusLabel(S.last.status):'Actualizaciones preparadas. La puntuación competitiva sigue provisional.';
  host.querySelector('#ygoUpdatesAutomatic').checked=S.settings.automatic;
  for(const button of host.querySelectorAll('button'))button.disabled=S.busy||S.publishing;host.querySelector('#ygoUpdatesCancel').disabled=!S.busy;host.querySelector('#ygoUpdatesApplyCatalogue').disabled=S.busy||!S.pendingCatalogue;host.querySelector('#ygoUpdatesDownloadApplication').disabled=S.busy||!app?.available;
  host.querySelector('#ygoUpdatesDetails').textContent=JSON.stringify(s,null,2);

@@ -21,24 +21,27 @@ async function environment(options={}){
   manifest:{sourceCommit:COMMIT,sourceVersion:COMMIT,cardCount:rows.length,cardsSha256:hash(rows),hashEncoding:'JSON.stringify/UTF-8'}};
  const snapshot=(format,version='embedded')=>({format,data:[{id:1,max:1}],effectiveDate:'2026-10-19',datePrecision:'DAY',version,source:'https://example.org/synthetic-reviewed/'+format,complete:true,checkedAt:new TestDate(clock.now-5000).toISOString(),identity:format+':'+version,officiallyCertified:false});
  const live={catalogue:null,rows:copy(baseRows),formats:Object.fromEntries(['tcg','ocg','goat'].map(key=>[key,snapshot(key)]))};
- for(const [channel,saved]of Object.entries(options.initial||{}))channels.set(channel,{current:null,previous:null,meta:{},issues:[],...copy(saved)});
- function saved(channel){return copy(channels.get(channel)||{current:null,previous:null,meta:{},issues:[]})}
+ for(const [channel,saved]of Object.entries(options.initial||{}))channels.set(channel,{current:null,previous:null,meta:{},revision:0,issues:[],...copy(saved)});
+ function saved(channel){return copy(channels.get(channel)||{current:null,previous:null,meta:{},revision:0,issues:[]})}
  const store={ready:options.storeReady||Promise.resolve(),status:()=>({available:options.durable!==false,durable:options.durable!==false,status:options.durable===false?'UNAVAILABLE':'DURABLE'}),
-  async load(channel){log.push({type:'load',channel});return saved(channel)},
-  async setMeta(channel,metadata){log.push({type:'metadata',channel,metadata:copy(metadata)});if(control.failMetadata)throw Error('SYNTHETIC_METADATA_FAILURE');const old=saved(channel);channels.set(channel,{...old,meta:{...old.meta,...copy(metadata)}});return{pass:true,durable:true}},
-  async commit(channel,payload,metadata={}){if(control.failChannels.has(channel))throw Error('SYNTHETIC_STORAGE_FAILURE');await this.commitBatch([{channel,payload,metadata}]);return{pass:true,durable:true}},
-  async commitBatch(entries){
-   log.push({type:'batch-attempt',entries:copy(entries)});
-   if(control.beforeBatch)await control.beforeBatch(entries);
+  async load(channel){log.push({type:'load',channel});if(control.failLoadChannels?.has(channel))throw Error('SYNTHETIC_LOAD_FAILURE');return saved(channel)},
+  async setMeta(channel,metadata){log.push({type:'metadata',channel,metadata:copy(metadata)});if(control.failMetadata)throw Error('SYNTHETIC_METADATA_FAILURE');const old=saved(channel);channels.set(channel,{...old,revision:old.revision+1,meta:{...old.meta,...copy(metadata)}});return{pass:true,durable:true}},
+  async commit(channel,payload,metadata={},options={}){if(control.failChannels.has(channel))throw Error('SYNTHETIC_STORAGE_FAILURE');const result=await this.commitBatch([{channel,payload,metadata}],options.expectedRevision===undefined?{}:{expectedRevisions:{[channel]:options.expectedRevision}});return{pass:true,durable:true,...result.channels[0]}},
+  async commitBatch(entries,options={}){
+   const expected=copy(options.expectedRevisions),keys=entries.map(entry=>entry.channel);
+   if(expected!==undefined&&(!expected||typeof expected!=='object'||Array.isArray(expected)||Object.keys(expected).length!==keys.length||keys.some(key=>!Object.hasOwn(expected,key)||!Number.isSafeInteger(expected[key])||expected[key]<0)))throw Object.assign(Error('INVALID_UPDATE_EXPECTED_REVISIONS'),{code:'INVALID_UPDATE_EXPECTED_REVISIONS'});
+   log.push({type:'batch-attempt',entries:copy(entries),options:copy(options)});
+   if(control.beforeBatch)await control.beforeBatch(entries,options);
+   if(expected&&keys.some(key=>saved(key).revision!==expected[key])){log.push({type:'batch-conflict',channels:keys});throw Object.assign(Error('UPDATE_STORAGE_STALE_CONTEXT'),{code:'UPDATE_STORAGE_STALE_CONTEXT'})}
    if(control.batchFailures.shift()||entries.some(entry=>control.failChannels.has(entry.channel))){log.push({type:'batch-failed'});throw Error('SYNTHETIC_ATOMIC_BATCH_FAILURE')}
    // Prepare every record before replacing any channel. This is an atomic
    // storage fixture, not a substitute for the actual IndexedDB test suite.
    const next=new Map(channels);
-   for(const entry of entries){const old=saved(entry.channel);next.set(entry.channel,{current:copy(entry.payload),previous:old.current,meta:{...old.meta,...copy(entry.metadata||{})},issues:[]})}
+   for(const entry of entries){const old=saved(entry.channel);next.set(entry.channel,{current:copy(entry.payload),previous:old.current,meta:{...old.meta,...copy(entry.metadata||{})},revision:old.revision+1,issues:[]})}
    channels.clear();for(const [key,value]of next)channels.set(key,value);
-   log.push({type:'batch-committed',channels:entries.map(entry=>entry.channel)});return{pass:true,durable:true};
+   log.push({type:'batch-committed',channels:keys});return{pass:true,durable:true,channels:keys.map(channel=>({channel,...saved(channel)}))};
   },
-  async rollback(channel){const old=saved(channel);if(control.failChannels.has(channel))throw Error('SYNTHETIC_STORAGE_FAILURE');channels.set(channel,{...old,current:old.previous,previous:old.current});log.push({type:'store-rollback',channel});return{pass:true,durable:true}}
+  async rollback(channel){const old=saved(channel);if(control.failChannels.has(channel))throw Error('SYNTHETIC_STORAGE_FAILURE');channels.set(channel,{...old,revision:old.revision+1,current:old.previous,previous:old.current});log.push({type:'store-rollback',channel});return{pass:true,durable:true}}
  };
  const W={navigator:{onLine:options.online!==false},crypto:crypto.webcrypto,YGOUpdateStore:store,
   YGO_UPDATE_POLICY:{automatic:true,catalogueTtlMs:1000,applicationTtlMs:1000,retryDelayMs:100,...options.policy},
@@ -179,8 +182,33 @@ const resign=backup=>{const value=copy(backup);delete value.integrity;return{...
  await test('Failed live backup publication restores durable previous channels and old live data',async()=>{
   const h=await environment(),before=h.state(),backup=await h.backup();h.control.formatRestoreFailures=1;const result=await h.U.importBackup(backup);assert.equal(result.pass,false);assert.equal(result.error,'BACKUP_PUBLICATION_FAILED');assert.equal(result.previousPreserved,true);assert.deepEqual(h.state(),before);assert.equal(h.calls('batch-committed').length,2);assert.equal(h.calls('catalogue-published').at(-1).hash,h.W.YGO_CATALOG_MANIFEST.cardsSha256);assert.equal(h.U.status().automatic,true);
  });
+ await test('An initial backup revision conflict writes no import channels and reloads the newer durable settings',async()=>{
+  const h=await environment({initial:{catalogue:{revision:7},settings:{current:{automatic:true},revision:11}}}),backup=resign({...await h.backup(),settings:{automatic:true}});
+  h.control.beforeBatch=async()=>{h.control.beforeBatch=null;await h.store.commit('settings',{automatic:false})};
+  const result=await h.U.importBackup(backup);
+  assert.equal(result.pass,false);assert.equal(result.status,'BACKUP_RECOVERY_CONFLICT');assert.equal(result.error,'BACKUP_RECOVERY_CONFLICT');assert.equal(result.operationError,'UPDATE_STORAGE_STALE_CONTEXT');assert.equal(result.recoveryConflict,true);assert.equal(result.previousPreserved,true);assert.equal(result.recoveredCurrent,true);
+  assert.equal(h.calls('batch-committed').length,1);assert.equal(h.calls('batch-conflict').length,1);assert.equal(h.saved('catalogue').revision,7);assert.equal(h.saved('catalogue').current,null);assert.equal(h.saved('formats:tcg').revision,0);assert.equal(h.saved('formats:tcg').current,null);assert.deepEqual(h.saved('settings').current,{automatic:false});assert.equal(h.saved('settings').revision,12);assert.equal(h.U.status().automatic,false);
+  assert.deepEqual(h.calls('batch-attempt')[0].options.expectedRevisions,{catalogue:7,'formats:tcg':0,settings:11});assert(h.calls('catalogue-published').every(row=>row.hash!==backup.catalogue.manifest.cardsSha256));assert(h.calls('format-published').every(row=>row.version!=='backup'));assert.equal(h.U.isBusy,false);assert.equal(h.U.isPublishing,false);
+ });
+ await test('Backup compensation preserves a later tab catalogue and all unchanged imported channels on conflict',async()=>{
+  const h=await environment({initial:{catalogue:{revision:7},'formats:tcg':{revision:5},settings:{current:{automatic:true},revision:11}}}),backup=await h.backup(),restore=h.W.YGOFormats.restore,keys=['catalogue','formats:tcg','settings'];
+  const other=copy(backup.catalogue);other.rows.push([20,'Other tab retained identity','Synthetic technical row',17,16,NOW,'cards.cdb',1,500,500,1,'0',3,0,0]);other.manifest.cardCount=other.rows.length;other.manifest.cardsSha256=hash(other.rows);let durable;
+  h.W.YGOFormats.restore=async()=>{h.W.YGOFormats.restore=restore;await h.store.commit('catalogue',other);durable=Object.fromEntries(keys.map(key=>[key,h.saved(key)]));return{pass:false,status:'SYNTHETIC_PUBLICATION_FAILURE'}};
+  const result=await h.U.importBackup(backup);
+  assert.equal(result.pass,false);assert.equal(result.status,'BACKUP_RECOVERY_CONFLICT');assert.equal(result.error,'BACKUP_RECOVERY_CONFLICT');assert.equal(result.operationError,'BACKUP_PUBLICATION_FAILED');assert.equal(result.recoveryConflict,true);assert.equal(result.previousPreserved,false);assert.equal(result.recoveredCurrent,true);
+  assert.equal(h.calls('batch-committed').length,2);assert.equal(h.calls('batch-conflict').length,1);assert.equal(h.calls('batch-attempt').length,3);assert.deepEqual(Object.fromEntries(keys.map(key=>[key,h.saved(key)])),durable);assert.deepEqual(h.live.catalogue,other);assert.equal(h.live.formats.tcg.version,'backup');assert.equal(h.U.status().automatic,false);
+  assert.deepEqual(h.calls('batch-attempt')[0].options.expectedRevisions,{catalogue:7,'formats:tcg':5,settings:11});assert.deepEqual(h.calls('batch-attempt')[2].options.expectedRevisions,{catalogue:8,'formats:tcg':6,settings:12});assert.equal(h.U.isBusy,false);assert.equal(h.U.isPublishing,false);
+  const next=copy(h.live.catalogue);next.rows[0][8]=2600;next.manifest.cardsSha256=hash(next.rows);assert.equal((await h.W.YGODataCatalog.installRuntimeSnapshot(next)).pass,true);assert(h.saved('catalogue').current.rows.some(row=>row[0]===20));assert(h.saved('catalogue').previous.rows.some(row=>row[0]===20));
+ });
+ await test('Backup conflict reports incomplete recovery when any current durable component cannot be reloaded',async()=>{
+  for(const failure of ['catalogue','formats','settings']){
+   const h=await environment({initial:{settings:{current:{automatic:true},revision:3}}}),backup=await h.backup();
+   h.control.beforeBatch=async()=>{h.control.beforeBatch=null;await h.store.commit('settings',{automatic:false});if(failure==='catalogue')h.control.catalogueRestoreFailure=true;else if(failure==='formats')h.control.formatRestoreFailures=1;else h.control.failLoadChannels=new Set(['settings'])};
+   const result=await h.U.importBackup(backup);assert.equal(result.pass,false);assert.equal(result.status,'BACKUP_RECOVERY_CONFLICT');assert.equal(result.recoveryConflict,true);assert.equal(result.previousPreserved,true);assert.equal(result.recoveredCurrent,false,failure);assert.equal(h.calls('batch-committed').length,1);assert.equal(h.calls('batch-conflict').length,1);assert.equal(h.saved('catalogue').current,null);assert.equal(h.saved('formats:tcg').current,null);assert.deepEqual(h.saved('settings').current,{automatic:false});assert.equal(h.saved('settings').revision,4);assert.equal(h.U.isBusy,false);assert.equal(h.U.isPublishing,false);
+  }
+ });
  await test('Overlapping backup imports cannot begin a second durable publication',async()=>{
-  const gate=deferred(),h=await environment(),backup=await h.backup();let entered=0;h.control.beforeBatch=async()=>{entered++;await gate.promise};const first=h.U.importBackup(backup);await waitFor(()=>entered===1);const secondJob=h.U.importBackup(backup);let second;secondJob.then(result=>{second=result});await waitFor(()=>second!==undefined||entered>1,'second import validation while first publication remains blocked');gate.resolve();await first;second=await secondJob;assert.equal(second.pass,false);assert.equal(entered,1);assert(['ANALYSIS_BUSY','UPDATE_ALREADY_RUNNING','PUBLICATION_ALREADY_RUNNING'].includes(second.status));
+  const gate=deferred(),h=await environment(),backup=await h.backup();let entered=0;h.control.beforeBatch=async()=>{entered++;await gate.promise};const first=h.U.importBackup(backup);await waitFor(()=>entered===1);assert.equal(h.U.isPublishing,true);assert.equal((await h.U.check({force:true})).status,'UPDATE_ALREADY_RUNNING');noNetwork(h);const secondJob=h.U.importBackup(backup);let second;secondJob.then(result=>{second=result});await waitFor(()=>second!==undefined||entered>1,'second import validation while first publication remains blocked');gate.resolve();await first;second=await secondJob;assert.equal(second.pass,false);assert.equal(entered,1);assert(['ANALYSIS_BUSY','UPDATE_ALREADY_RUNNING','PUBLICATION_ALREADY_RUNNING'].includes(second.status));
  });
  await test('Catalogue and format rollback use persisted previous snapshots and honor active checks',async()=>{
   const h=await environment({control:{catalogueAvailable:true}});await h.U.check({force:true,formats:false,application:false});assert.equal(h.live.rows.length,2);assert.equal((await h.U.rollbackCatalogue()).pass,true);assert.equal(h.live.catalogue,null);assert.equal(h.live.rows.length,1);await h.store.commit('formats:tcg',h.snapshot('tcg','first'));await h.store.commit('formats:tcg',h.snapshot('tcg','second'));await h.W.YGOFormats.restore();assert.equal((await h.U.rollbackFormat('tcg')).pass,true);assert.equal(h.live.formats.tcg.version,'first');

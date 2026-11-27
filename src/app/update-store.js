@@ -82,9 +82,21 @@ async function rollback(channel,options={}){
  });
 }
 async function setMeta(channel,meta){const patch=metadata(meta);return mutate(channel,(record,verified)=>({...record,revision:verified.revision+1,meta:{...record.meta,...patch}}));}
-async function commitBatch(entries){
+async function commitBatch(entries,options={}){
  if(!Array.isArray(entries)||!entries.length||entries.length>32)throw error('INVALID_UPDATE_BATCH');
  const keys=entries.map(entry=>channelKey(entry?.channel));if(new Set(keys).size!==keys.length)throw error('DUPLICATE_UPDATE_CHANNEL');
+ // Caller expectations are a fixed precondition, separate from the internal
+ // retry used to reverify history. Capture them before any asynchronous work.
+ let expected=null;
+ if(options&&'expectedRevisions' in Object(options)){
+  if(!Object.prototype.hasOwnProperty.call(options,'expectedRevisions'))throw error('INVALID_UPDATE_EXPECTED_REVISIONS');
+  const supplied=options.expectedRevisions,proto=supplied&&typeof supplied==='object'?Object.getPrototypeOf(supplied):undefined;
+  if(!supplied||typeof supplied!=='object'||Array.isArray(supplied)||
+     (proto!==null&&(Object.prototype.toString.call(supplied)!=='[object Object]'||Object.getPrototypeOf(proto)!==null))||
+     Reflect.ownKeys(supplied).length!==keys.length||
+     !keys.every(key=>{const descriptor=Object.getOwnPropertyDescriptor(supplied,key);return descriptor&&'value' in descriptor&&Number.isSafeInteger(descriptor.value)&&descriptor.value>=0;}))throw error('INVALID_UPDATE_EXPECTED_REVISIONS');
+  expected=Object.fromEntries(keys.map(key=>[key,supplied[key]]));
+ }
  const prepared=await Promise.all(entries.map(async entry=>({channel:entry.channel,saved:await envelope(entry.payload),meta:metadata(entry.metadata||{})})));
  for(let attempt=0;attempt<8;attempt++){
   const records=await Promise.all(keys.map(key=>transaction(key,'readonly'))),verified=await Promise.all(records.map(unpack)),db=await requireDB();
@@ -96,6 +108,9 @@ async function commitBatch(entries){
     keys.forEach((key,index)=>{const request=object.get(key);request.onerror=()=>fail(error('UPDATE_READ_FAILED',request.error?.message));request.onsuccess=()=>{
      current[index]=request.result||{channel:key,revision:0,current:null,previous:null,meta:{}};
      if(--remaining)return;
+     if(expected&&current.some((record,i)=>(Number(record.revision)||0)!==expected[keys[i]])){
+      fail(error('UPDATE_STORAGE_STALE_CONTEXT'));try{tx.abort();}catch(_){}return;
+     }
      if(current.some((record,i)=>(Number(record.revision)||0)!==verified[i].revision)){retry=true;return;}
      current.forEach((record,i)=>{next[i]={...record,revision:verified[i].revision+1,current:prepared[i].saved,previous:verified[i].current!==null?record.current:verified[i].previous!==null?record.previous:null,meta:{...record.meta,...prepared[i].meta}};object.put(next[i]);});
     };});

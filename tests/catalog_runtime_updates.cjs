@@ -88,6 +88,66 @@ async function run(){let passed=0;const test=async(name,fn)=>{await fn();passed+
   assert.deepEqual(await h.S.load('settings'),settings);assert.deepEqual(await h.S.load('formats:tcg'),formats);
   await assert.rejects(h.S.commitBatch([{channel:'settings',payload:1},{channel:'settings',payload:2}]),/DUPLICATE_UPDATE_CHANNEL/);
  });
+ await test('Batch caller revisions require the exact channel map and nonnegative safe integers before any write',async()=>{
+  const h=await harness(),entries=[{channel:'settings',payload:{value:'new'}},{channel:'formats:tcg',payload:{value:'new'}}];
+  const maps=[null,[],new Date(),{}, {'settings':0}, {'settings':0,'formats:tcg':0,'formats:ocg':0},
+   {'settings':-1,'formats:tcg':0}, {'settings':0.5,'formats:tcg':0}, {'settings':'0','formats:tcg':0},
+   {'settings':NaN,'formats:tcg':0}, {'settings':Infinity,'formats:tcg':0},
+   {'settings':Number.MAX_SAFE_INTEGER+1,'formats:tcg':0},undefined];
+  for(const expectedRevisions of maps)await assert.rejects(h.S.commitBatch(entries,{expectedRevisions}),error=>error.code==='INVALID_UPDATE_EXPECTED_REVISIONS');
+  const getter={'formats:tcg':0};Object.defineProperty(getter,'settings',{enumerable:true,get(){throw Error('Revision getter must not execute');}});
+  await assert.rejects(h.S.commitBatch(entries,{expectedRevisions:getter}),error=>error.code==='INVALID_UPDATE_EXPECTED_REVISIONS');
+  await assert.rejects(h.S.commitBatch(entries,Object.create({expectedRevisions:{settings:0,'formats:tcg':0}})),error=>error.code==='INVALID_UPDATE_EXPECTED_REVISIONS');
+  assert.equal(h.indexedDB.records().size,0);
+ });
+ await test('Fresh batch expectations commit both channels and return their actual written revisions',async()=>{
+  const h=await harness(),entries=value=>[{channel:'settings',payload:{value},metadata:{['attempt'+value]:true}},{channel:'formats:tcg',payload:{value},metadata:{['attempt'+value]:true}}];
+  const first=await h.S.commitBatch(entries(1),{expectedRevisions:{settings:0,'formats:tcg':0}});
+  assert.deepEqual(Object.fromEntries(first.channels.map(row=>[row.channel,row.revision])),{settings:1,'formats:tcg':1});
+  const expectedRevisions=Object.fromEntries(first.channels.map(row=>[row.channel,row.revision]));
+  const second=await h.S.commitBatch(entries(2),{expectedRevisions});assert.equal(second.pass,true);assert.equal(second.durable,true);
+  assert.deepEqual(Object.fromEntries(second.channels.map(row=>[row.channel,row.revision])),{settings:2,'formats:tcg':2});
+  for(const row of second.channels){assert.equal(row.current.value,2);assert.equal(row.previous.value,1);assert.equal(row.meta.attempt1,true);assert.equal(row.meta.attempt2,true);assert.equal((await h.S.load(row.channel)).revision,row.revision);}
+ });
+ await test('One stale channel aborts the entire batch without changing current, previous, metadata or revision',async()=>{
+  const h=await harness(),entries=value=>[{channel:'formats:tcg',payload:{value},metadata:{value}},{channel:'settings',payload:{value},metadata:{value}}];
+  await h.S.commitBatch(entries(1));await h.S.commitBatch(entries(2));
+  const before=copy([...h.indexedDB.records()]);
+  await assert.rejects(h.S.commitBatch(entries(3),{expectedRevisions:{'formats:tcg':2,settings:1}}),error=>error.code==='UPDATE_STORAGE_STALE_CONTEXT');
+  assert.deepEqual(copy([...h.indexedDB.records()]),before);
+ });
+ await test('A competing commit after history preparation is rejected against the original copied caller map',async()=>{
+  const db=fakeIndexedDB(),a=await harness({indexedDB:db}),b=await harness({indexedDB:db});
+  await a.S.commitBatch([{channel:'settings',payload:{writer:'base-settings'}},{channel:'formats:tcg',payload:{writer:'base-format'}}]);
+  const expectedRevisions={settings:1,'formats:tcg':1};let raced=false,before;
+  a.W.crypto={subtle:{digest:async(algorithm,bytes)=>{
+   if(!raced&&Buffer.from(bytes).toString('utf8')==='{"writer":"base-settings"}'){
+    // This digest is unpack() verifying an already completed readonly read.
+    // The second instance writes before A opens its atomic readwrite check.
+    raced=true;await b.S.commit('settings',{writer:'B after A prepared history'},{writer:'B'});
+    expectedRevisions.settings=2;before=copy([...db.records()]);
+   }
+   return webcrypto.subtle.digest(algorithm,bytes);
+  }}};
+  await assert.rejects(a.S.commitBatch([{channel:'settings',payload:{writer:'A'}},{channel:'formats:tcg',payload:{writer:'A'}}],{expectedRevisions}),error=>error.code==='UPDATE_STORAGE_STALE_CONTEXT');
+  assert.equal(raced,true);assert.equal(expectedRevisions.settings,2);assert.deepEqual(copy([...db.records()]),before);
+ });
+ await test('Stale compensation cannot overwrite another tab or partially roll back the unaffected channel',async()=>{
+  const db=fakeIndexedDB(),a=await harness({indexedDB:db}),b=await harness({indexedDB:db});
+  const channels=['catalogue','settings'];await a.S.commitBatch(channels.map(channel=>({channel,payload:{writer:'original'},metadata:{original:true}})));
+  const prior=await Promise.all(channels.map(async channel=>({channel,...await a.S.load(channel)})));
+  const imported=await a.S.commitBatch(channels.map(channel=>({channel,payload:{writer:'A backup'},metadata:{imported:true}})),{expectedRevisions:Object.fromEntries(prior.map(row=>[row.channel,row.revision]))});
+  await b.S.commit('settings',{writer:'B new settings'},{newer:true});const before=copy([...db.records()]);
+  const compensation=prior.map(row=>({channel:row.channel,payload:row.current,metadata:row.meta}));
+  await assert.rejects(a.S.commitBatch(compensation,{expectedRevisions:Object.fromEntries(imported.channels.map(row=>[row.channel,row.revision]))}),error=>error.code==='UPDATE_STORAGE_STALE_CONTEXT');
+  assert.deepEqual(copy([...db.records()]),before);assert.equal((await a.S.load('settings')).current.writer,'B new settings');assert.equal((await a.S.load('catalogue')).current.writer,'A backup');
+ });
+ await test('Batches without caller expectations retain serial retry and last good history across instances',async()=>{
+  const db=fakeIndexedDB(),a=await harness({indexedDB:db}),b=await harness({indexedDB:db});
+  const entries=writer=>[{channel:'settings',payload:{writer},metadata:{[writer]:true}},{channel:'formats:tcg',payload:{writer},metadata:{[writer]:true}}];
+  const results=await Promise.all([a.S.commitBatch(entries('A')),b.S.commitBatch(entries('B'))]);assert(results.every(result=>result.pass&&result.durable));
+  for(const channel of ['settings','formats:tcg']){const stored=await a.S.load(channel);assert.equal(stored.revision,2);assert.deepEqual([stored.current.writer,stored.previous.writer].sort(),['A','B']);assert.equal(stored.meta.A,true);assert.equal(stored.meta.B,true);}
+ });
  await test('Base snapshot hash retains original byte semantics and exposed rows cannot mutate live state',async()=>{
   const rows=JSON.parse(read('src/data/cards.json')),manifest=JSON.parse(read('src/data/catalog-manifest.json')),h=await harness({rows,manifest,store:false});
   assert.equal(h.C.baseSnapshot().manifest.cardsSha256,manifest.cardsSha256);assert.notEqual(hash(rows),manifest.cardsSha256);
