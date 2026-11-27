@@ -114,6 +114,12 @@ def run(url=None):
                 page.evaluate('''async()=>{await YGOFormatEditor.ready;
                   if(window.YGODataQuality?.ready)await YGODataQuality.ready;
                   if(window.YGODrawContinuationWorkbench?.ready)await YGODrawContinuationWorkbench.ready;}''')
+                # Keep this delivered-byte fixture stable while viewport, text
+                # and touch tasks run; update publication is tested separately.
+                update_settings = page.evaluate('''async()=>{
+                  await YGOUpdates.ready;return YGOUpdates.configure({automatic:false});}''')
+                assert update_settings['pass'] is True and page.evaluate(
+                    '()=>YGOUpdates.status().automatic===false'), update_settings
                 check(engine + '_mobile_boot_uses_manifest_bound_bytes', response is not None
                       and hashlib.sha256(response.body()).hexdigest() == html_hash
                       and page.evaluate('()=>YGO_BUILD_MANIFEST.buildId') == build['buildId'])

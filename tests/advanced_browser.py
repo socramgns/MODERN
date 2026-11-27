@@ -90,6 +90,10 @@ def run(url,source_inject=False):
         if html is not None:context.route(url,lambda route:route.fulfill(status=200,content_type='text/html',body=html))
         page=context.new_page();page.on('pageerror',lambda error:errors.append(str(error)))
         page.goto(url,wait_until='domcontentloaded');ready(page)
+        # This replay fixture keeps the delivered catalogue and format context
+        # stable while update behavior is covered by the dedicated update suites.
+        update_settings=page.evaluate('async()=>{await YGOUpdates.ready;return YGOUpdates.configure({automatic:false});}')
+        assert update_settings['pass'] and page.evaluate('()=>YGOUpdates.status().automatic===false'),update_settings
         check('delivered_build_identity',page.evaluate('()=>YGO_BUILD_MANIFEST.buildId')==build['buildId'])
         check('advanced_lab_and_controls_are_mounted',page.locator('#ygoAdvancedWorkbench').count()==1 and page.locator('#ygoDuelStep').count()==1 and page.locator('#ygoCompareStart').count()==1)
         try:
