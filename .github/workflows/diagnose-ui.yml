@@ -1,0 +1,254 @@
+name: Diagnóstico focal de interfaz R25
+
+on:
+  push:
+    branches: ['diagnostico/yugioh-r25-ui']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    container:
+      image: mcr.microsoft.com/playwright/python@sha256:aa81288e738725378becba5b3e06cb0f3a7f012a610e87e8d767a090ea3f740d
+      options: --shm-size=1g
+    defaults:
+      run:
+        shell: bash
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '90000'
+      YGO_DIAGNOSTIC_BASE: b5b35df9177646fee24641c53e5bdf7698745498
+      YGO_DIAGNOSTIC_HTML_SHA256: 65b7a685e602298d26275cbc5ce0060dbf12330d060c6e061f880323744a2ba9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar las dependencias fijadas
+        timeout-minutes: 4
+        run: |
+          python --version
+          node --version
+          python -m pip install --timeout 45 --retries 2 -r requirements-dev.txt
+          python -m playwright --version
+      - name: Verificar los tres motores y la raíz real
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import importlib.metadata, json, os, subprocess
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          assert importlib.metadata.version('playwright') == '1.62.0'
+          runtime_directory = Path('/github/home')
+          assert runtime_directory.is_dir() and not runtime_directory.is_symlink()
+          if runtime_directory.stat().st_uid != os.getuid():
+              os.chown(runtime_directory, os.getuid(), os.getgid())
+          workspace = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          assert workspace == Path.cwd().resolve()
+          assert (workspace / '.git').exists()
+          subprocess.run(['git', 'config', '--global', '--add', 'safe.directory', str(workspace)], check=True)
+          found_root = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
+          assert Path(found_root).resolve() == workspace
+          checks = []
+          with sync_playwright() as runtime:
+              for name in ['chromium', 'firefox', 'webkit']:
+                  engine = getattr(runtime, name)
+                  assert Path(engine.executable_path).is_file(), engine.executable_path
+                  browser = engine.launch(headless=True, args=['--no-sandbox'] if name == 'chromium' else [])
+                  try:
+                      page = browser.new_page()
+                      page.set_content('<!doctype html><title>R25 UI runtime check</title><p>Ready</p>')
+                      assert page.title() == 'R25 UI runtime check'
+                      checks.append({'engine':name, 'version':browser.version, 'pass':True})
+                  finally:
+                      browser.close()
+              Path('/tmp/ygo-chromium-path').write_text(runtime.chromium.executable_path)
+          print('::warning title=R25_UI_RUNTIME::' + json.dumps(checks, separators=(',', ':')))
+          PY
+          if [ ! -x /usr/bin/chromium ]; then
+            ln -s "$(cat /tmp/ygo-chromium-path)" /usr/bin/chromium
+          fi
+          python tests/browser_offline.py --probe --output /tmp/r25-ui-native-offline-results.json
+      - name: Compilar y vincular los bytes originales
+        timeout-minutes: 3
+        run: |
+          git diff --exit-code "$YGO_DIAGNOSTIC_BASE" HEAD -- src manifest.json tools requirements-dev.txt
+          python tools/build.py
+          cmp Analizador_YuGiOh.html dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          out = Path('diagnostics/ui-r25')
+          out.mkdir(parents=True, exist_ok=True)
+          build = json.loads(Path('dist/build-manifest.json').read_text())
+          digest = hashlib.sha256(Path(build['output']).read_bytes()).hexdigest()
+          assert digest == build['htmlSha256'] == os.environ['YGO_DIAGNOSTIC_HTML_SHA256']
+          result = {'schema':'ygo-ui-build-binding/v1', 'baseCommit':os.environ['YGO_DIAGNOSTIC_BASE'],
+                    'workflowCommit':os.environ['GITHUB_SHA'], 'buildId':build['buildId'], 'htmlSha256':digest,
+                    'sourceInjection':False, 'bytes':Path(build['output']).stat().st_size}
+          (out / 'build-binding.json').write_text(json.dumps(result, indent=2))
+          PY
+      - name: Ejecutar baseline móvil y las dos pruebas corregidas
+        id: suites
+        continue-on-error: true
+        timeout-minutes: 16
+        run: |
+          python - <<'PY'
+          import functools, hashlib, json, os, subprocess, sys, threading, time
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+          root = Path.cwd()
+          out = root / 'diagnostics/ui-r25'
+          binding = json.loads((out / 'build-binding.json').read_text())
+          baseline = root / 'tests/diag-mobile-baseline.py'
+          baseline_bytes = subprocess.check_output(['git', 'show', os.environ['YGO_DIAGNOSTIC_BASE'] + ':tests/mobile_accessibility.py'])
+          baseline.write_bytes(baseline_bytes)
+          class QuietHandler(SimpleHTTPRequestHandler):
+              def log_message(self, *_args):
+                  pass
+          server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(root / 'dist')))
+          threading.Thread(target=server.serve_forever, daemon=True).start()
+          url = 'http://127.0.0.1:' + str(server.server_port) + '/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html'
+          env = dict(os.environ, YGO_CHROMIUM=Path('/tmp/ygo-chromium-path').read_text().strip())
+          rows = []
+          try:
+              for name, script, acceptance in [('baseline_mobile', baseline, False),
+                                                ('fixed_mobile', root / 'tests/mobile_accessibility.py', True),
+                                                ('fixed_advanced', root / 'tests/advanced_browser.py', True)]:
+                  result_path = out / (name + '-results.json')
+                  command = [sys.executable, str(script), '--url', url, '--output', str(result_path)]
+                  start = time.monotonic()
+                  try:
+                      completed = subprocess.run(command, env=env, capture_output=True, text=True, timeout=260)
+                      code, stdout, stderr = completed.returncode, completed.stdout, completed.stderr
+                  except subprocess.TimeoutExpired as error:
+                      code = 124
+                      stdout = error.stdout or ''
+                      stderr = error.stderr or ''
+                      if isinstance(stdout, bytes): stdout = stdout.decode('utf-8', 'replace')
+                      if isinstance(stderr, bytes): stderr = stderr.decode('utf-8', 'replace')
+                      stderr += '\nDiagnostic subprocess exceeded 260 seconds.'
+                  (out / (name + '.stdout.log')).write_text(stdout)
+                  (out / (name + '.stderr.log')).write_text(stderr)
+                  result = json.loads(result_path.read_text()) if result_path.is_file() else None
+                  row = {'name':name, 'acceptance':acceptance, 'returncode':code,
+                         'pass':code == 0 and result is not None and result.get('pass') is True,
+                         'elapsedSeconds':round(time.monotonic() - start, 2),
+                         'testSourceSha256':hashlib.sha256(script.read_bytes()).hexdigest(),
+                         'resultPath':str(result_path.relative_to(root)), 'buildBinding':binding}
+                  (out / (name + '-execution.json')).write_text(json.dumps(row, indent=2))
+                  rows.append(row)
+          finally:
+              server.shutdown()
+              server.server_close()
+              baseline.unlink(missing_ok=True)
+          summary = {'schema':'ygo-ui-focal-diagnostic/v1', 'baselineIsHistoricalDiagnosticOnly':True,
+                     'pass':len(rows) == 3 and all(row['pass'] for row in rows if row['acceptance']),
+                     'suites':rows, 'buildBinding':binding}
+          (out / 'summary.json').write_text(json.dumps(summary, indent=2))
+          raise SystemExit(0 if summary['pass'] else 1)
+          PY
+      - name: Publicar cada resultado real como diagnóstico público
+        if: always()
+        timeout-minutes: 1
+        run: |
+          python - <<'PY'
+          import copy, hashlib, html, json, os
+          from pathlib import Path
+          out = Path('diagnostics/ui-r25')
+          out.mkdir(parents=True, exist_ok=True)
+          binding_path = out / 'build-binding.json'
+          binding = json.loads(binding_path.read_text()) if binding_path.is_file() else {'error':'Build binding not produced'}
+          summaries = []
+          def encode(value):
+              raw = json.dumps(value, ensure_ascii=False, separators=(',', ':'))
+              return raw.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          def limited(value, cap=2000):
+              if isinstance(value, str) and len(value) > cap:
+                  return value[:cap] + ' [TRUNCATED: full value in artifact]'
+              if isinstance(value, list):
+                  return [limited(item, cap) for item in value[:30]] + ([{'truncatedItems':len(value)-30}] if len(value)>30 else [])
+              if isinstance(value, dict):
+                  return {key:limited(item, cap) for key,item in value.items()}
+              return value
+          for name, acceptance in [('baseline_mobile', False), ('fixed_mobile', True), ('fixed_advanced', True)]:
+              result_path = out / (name + '-results.json')
+              execution_path = out / (name + '-execution.json')
+              execution = json.loads(execution_path.read_text()) if execution_path.is_file() else {'error':'Suite did not produce execution metadata', 'pass':False}
+              payload = {'schema':'ygo-ui-public-diagnostic/v1', 'name':name, 'acceptance':acceptance,
+                         'baselineIsHistoricalDiagnosticOnly':not acceptance, 'buildBinding':binding,
+                         'execution':execution, 'resultTruncated':False, 'logsTruncated':False}
+              if result_path.is_file():
+                  raw = result_path.read_bytes()
+                  payload['result'] = json.loads(raw)
+                  payload['rawResultSha256'] = hashlib.sha256(raw).hexdigest()
+              else:
+                  payload['result'] = None
+                  payload['error'] = 'No result JSON; inspect execution status and log tails.'
+              for stream in ['stdout', 'stderr']:
+                  log_path = out / (name + '.' + stream + '.log')
+                  log = log_path.read_text() if log_path.is_file() else ''
+                  payload[stream + 'Tail'] = log[-3000:]
+                  payload['logsTruncated'] |= len(log) > 3000
+              if len(encode(payload).encode()) > 39000:
+                  result = payload.get('result') or {}
+                  failed = {row['name'] for row in result.get('checks', []) if row.get('pass') is not True}
+                  payload['result'] = {key:value for key,value in result.items() if key != 'details'}
+                  payload['result']['details'] = {key:value for key,value in result.get('details', {}).items() if key in failed}
+                  payload['resultTruncated'] = True
+                  payload['truncationPolicy'] = 'Passed-check details omitted; complete original JSON and logs uploaded as artifacts.'
+              if len(encode(payload).encode()) > 39000:
+                  payload['result'] = limited(payload['result'])
+                  payload['stdoutTail'] = payload['stdoutTail'][-1000:]
+                  payload['stderrTail'] = payload['stderrTail'][-1000:]
+                  payload['resultTruncated'] = payload['logsTruncated'] = True
+                  payload['truncationPolicy'] = 'Large strings and arrays bounded; complete original JSON and logs uploaded as artifacts.'
+              if len(encode(payload).encode()) > 39000:
+                  result = payload.get('result') or {}
+                  payload['result'] = {key:result.get(key) for key in ['schema','pass','buildId','htmlSha256','checks','executedEngines']}
+                  payload['result']['failedDetails'] = limited({key:value for key,value in result.get('details', {}).items()
+                      if any(row.get('name') == key and row.get('pass') is not True for row in result.get('checks', []))}, 800)
+                  payload['resultTruncated'] = True
+              annotation = encode(payload)
+              assert len(annotation.encode()) <= 40000, 'Diagnostic annotation exceeds explicit 40 KB limit'
+              (out / (name + '-public-diagnostic.json')).write_text(json.dumps(payload, ensure_ascii=False, indent=2))
+              print('::warning title=R25_UI_DIAGNOSTIC::' + annotation)
+              summaries.append('<h2>' + html.escape(name) + '</h2><pre>' + html.escape(json.dumps(payload, ensure_ascii=False, indent=2)) + '</pre>')
+          Path(os.environ['GITHUB_STEP_SUMMARY']).write_text(''.join(summaries))
+          PY
+      - name: Guardar los informes completos
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-ui-r25-${{ github.run_id }}
+          path: |
+            diagnostics/ui-r25/
+            dist/build-manifest.json
+            /tmp/r25-ui-native-offline-results.json
+          retention-days: 14
+      - name: Exigir éxito de ambas pruebas corregidas
+        if: always()
+        timeout-minutes: 1
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('diagnostics/ui-r25/summary.json')
+          assert path.is_file(), 'Diagnostic suites did not produce a summary'
+          result = json.loads(path.read_text())
+          assert result['pass'] is True, 'Both corrected suites must pass; baseline is diagnostic history only'
+          assert len(result['suites']) == 3
+          assert {row['name'] for row in result['suites'] if row['acceptance']} == {'fixed_mobile','fixed_advanced'}
+          PY
