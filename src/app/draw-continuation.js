@@ -5,6 +5,7 @@
 const W=window,E=W.YGOComboEngine,R=W.YGORecommendations;
 if(!E?.execute||!R?.validateGoal)throw Error('DRAW_CONTINUATION_DEPENDENCIES_REQUIRED');
 const H=E.helpers,clone=x=>structuredClone(x),arr=x=>Array.isArray(x)?x:[];
+const catalogHash=()=>W.YGO_CATALOG_MANIFEST?.cardsSha256??W.YGO_BUILD_MANIFEST?.catalogSha256??null;
 const stable=x=>JSON.stringify(x,(_,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 const same=(a,b)=>stable(a)===stable(b),MAX_BYTES=8*1024*1024;
 const SCHEMA='ygo-hypothetical-draw-analysis/v1',SOURCE_SCHEMA='ygo-draw-continuation-source/v1';
@@ -17,8 +18,9 @@ const limitsOf=options=>Object.fromEntries(Object.entries(defaults).map(([k,d])=
 function exceedsReportBudget(text){if(text.length>MAX_BYTES)return true;let bytes=0;for(const char of text){const code=char.codePointAt(0);bytes+=code<=0x7f?1:code<=0x7ff?2:code<=0xffff?3:4;if(bytes>MAX_BYTES)return true;}return false;}
 function boundedClone(value){const text=typeof value==='string'?value:JSON.stringify(value);if(typeof text!=='string'||exceedsReportBudget(text))throw Error('DRAW_CONTINUATION_REPORT_SIZE_LIMIT');return JSON.parse(text);}
 function sourceContext(initial){
+ if(W.YGOUpdates?.isPublishing===true)throw Error('DATA_UPDATE_IN_PROGRESS');
  if(!initial?.provenance?.deck)throw Error('DRAW_CONTINUATION_INITIAL_REQUIRED');
- return{buildId:W.YGO_BUILD_MANIFEST?.buildId||E.version,catalogSha256:W.YGO_BUILD_MANIFEST?.catalogSha256??null,engineVersion:E.version,deckFingerprint:E.deckFingerprint(initial.provenance.deck),skills:arr(initial.provenance.deck.skills).map(x=>[Number(x.id??x.cardId),Number(x.qty??1)]).sort((a,b)=>a[0]-b[0]),format:String(W.YGOAlpha973?.activeFormatKey?.()||W.__YGO_ACTIVE_BAN_KEY||W.YGOUIState?.last?.format||'tcg').toLowerCase(),formatContextVersion:W.YGOUIState?.contextVersion??0,formatContext:W.YGOUIState?.getFormatContext?.()||{format:'tcg'},banlistVersion:W.BANLIST_PROFILES?.tcg?.date??null,banlistIdentity:stable(W.BANLIST_PROFILES?.tcg?.data||[])};
+ return{buildId:W.YGO_BUILD_MANIFEST?.buildId||E.version,catalogSha256:catalogHash(),baseCatalogSha256:W.YGO_BUILD_MANIFEST?.catalogSha256??null,engineVersion:E.version,deckFingerprint:E.deckFingerprint(initial.provenance.deck),skills:arr(initial.provenance.deck.skills).map(x=>[Number(x.id??x.cardId),Number(x.qty??1)]).sort((a,b)=>a[0]-b[0]),format:String(W.YGOAlpha973?.activeFormatKey?.()||W.__YGO_ACTIVE_BAN_KEY||W.YGOUIState?.last?.format||'tcg').toLowerCase(),formatContextVersion:W.YGOUIState?.contextVersion??0,formatContext:W.YGOUIState?.getFormatContext?.()||{format:'tcg'},banlistVersion:W.BANLIST_PROFILES?.tcg?.date??null,banlistIdentity:stable(W.BANLIST_PROFILES?.tcg?.data||[])};
 }
 function assertWindow(state){
  if(state?.schema!=='ygo-causal-state/v1'||state.context?.duelMode!==true||state.context.opponentPolicy!=='PASS'||state.activePlayer!==0||state.phase!=='DRAW'||!Number.isSafeInteger(state.turn)||state.turn<=1||state.duelEnded||state.deckOrderKnown?.[0]!==false||arr(state.chain).length||arr(state.pendingTriggers).length||state.duel?.drawCompleted?.[state.turn]===true||!state.zones?.[0]?.deck?.length)throw Error('DRAW_CONTINUATION_UNKNOWN_OWN_TURN_DRAW_REQUIRED');
@@ -44,6 +46,7 @@ function validateSource(value){
  return{schema:SOURCE_SCHEMA,buildId:context.buildId,context,goal,initial:clone(initial),current:clone(raw.current),scenario,competitiveScore:null,certified:false};
 }
 function isCurrent(source,checkCurrentDeck=true){
+ if(W.YGOUpdates?.isPublishing===true)return false;
  if(!same(source.context,sourceContext(source.initial)))return false;
  if(!checkCurrentDeck)return true;
  if(W.deckState&&E.deckFingerprint(W.deckState)!==source.context.deckFingerprint)return false;

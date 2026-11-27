@@ -1,0 +1,27 @@
+{
+  "schema": "ygo-lflists-test-fixtures/v1",
+  "sourceCommit": "336ec7e282c3a6e8c0b621108a050fdeb98ababc",
+  "captureScope": "PREVIOUSLY_OBSERVED_NOV22_ORIGINAL_BYTES_NOT_CURRENT_OFFICIAL_PROOF",
+  "repository": "ProjectIgnis/LFLists",
+  "files": [
+    {
+      "format": "tcg",
+      "path": "tests/fixtures/revision25/0TCG.lflist.conf",
+      "sha256": "24a78cae14a067b41b1aa669011ae725e4a7c0bacfbcdf6aba5bf9dfcced128c",
+      "bytes": 8995
+    },
+    {
+      "format": "ocg",
+      "path": "tests/fixtures/revision25/OCG.lflist.conf",
+      "sha256": "e85912d33eaada6817477c3a8fac0ef0c3e77b6ca25de924826e7f5cbc7e25ab",
+      "bytes": 6987
+    },
+    {
+      "format": "goat",
+      "path": "tests/fixtures/revision25/GOAT.lflist.conf",
+      "sha256": "2159b6eb0868816860c4913571b514c27fd777755a09c358f250e6cc7cc5db37",
+      "bytes": 51439
+    }
+  ],
+  "officiallyCertified": false
+}

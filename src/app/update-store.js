@@ -1,0 +1,113 @@
+/* Durable, transactional update snapshots. There is no memory-storage fallback. */
+(()=>{'use strict';
+const W=typeof window==='object'?window:globalThis;
+const NAME='YGO_RUNTIME_UPDATES_V1',STORE='channels',VERSION=1;
+const clone=value=>value===undefined?undefined:(typeof structuredClone==='function'?structuredClone(value):JSON.parse(JSON.stringify(value)));
+let database=null,lastError=null,state='OPENING';
+const error=(code,detail)=>Object.assign(new Error(code+(detail?': '+String(detail):'')),{code});
+const FORMATS=new Set(['tcg','tcgTraditional','ocg','ocgAE','ocgCN','master','duelLinksSpeed','duelLinksRush','rush','genesys','genesysOCG','speedDuel','goat','timeWizard']);
+const channelKey=channel=>{if(typeof channel!=='string'||!(['catalogue','formats','application','settings'].includes(channel)||channel.startsWith('formats:')&&FORMATS.has(channel.slice(8))))throw error('INVALID_UPDATE_CHANNEL');return channel;};
+const metadata=value=>{if(!value||typeof value!=='object'||Array.isArray(value))throw error('INVALID_UPDATE_METADATA');return clone(value);};
+function status(){return{schema:'ygo-update-store/v1',database:NAME,available:!!database,durable:!!database,status:state,lastError};}
+const ready=new Promise(resolve=>{
+ if(!W.indexedDB){state='UNAVAILABLE';lastError='INDEXEDDB_UNAVAILABLE';resolve(status());return;}
+ let request,timer,settled=false;
+ const finish=(db,reason)=>{if(settled){db?.close();return;}settled=true;if(timer)clearTimeout(timer);database=db||null;state=db?'READY':'UNAVAILABLE';lastError=reason||null;if(db)db.onversionchange=()=>{db.close();if(database===db){database=null;state='UNAVAILABLE';lastError='DATABASE_VERSION_CHANGED';}};resolve(status());};
+ try{
+  request=W.indexedDB.open(NAME,VERSION);
+  request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:'channel'});};
+  request.onsuccess=()=>finish(request.result,null);
+  request.onerror=()=>finish(null,'INDEXEDDB_OPEN_FAILED: '+String(request.error?.message||request.error||''));
+  request.onblocked=()=>finish(null,'INDEXEDDB_OPEN_BLOCKED');
+  timer=setTimeout(()=>finish(null,'INDEXEDDB_OPEN_TIMEOUT'),6000);
+ }catch(e){finish(null,'INDEXEDDB_OPEN_FAILED: '+String(e?.message||e));}
+});
+async function requireDB(){await ready;if(!database)throw error('UPDATE_STORAGE_UNAVAILABLE',lastError);return database;}
+async function digest(payload){
+ const subtle=W.crypto?.subtle||(typeof crypto==='object'?crypto.subtle:null);
+ if(!subtle||typeof TextEncoder!=='function')throw error('UPDATE_HASH_UNAVAILABLE');
+ const bytes=new TextEncoder().encode(JSON.stringify(payload));
+ const hash=await subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+}
+async function envelope(payload){if(payload===undefined)throw error('UPDATE_PAYLOAD_REQUIRED');const value=clone(payload);return{payload:value,sha256:await digest(value)};}
+async function checked(value,label,issues){
+ if(value==null)return null;
+ try{if(typeof value.sha256!=='string'||await digest(value.payload)!==value.sha256)throw error('UPDATE_SNAPSHOT_CORRUPT');return clone(value.payload);}
+ catch(e){issues.push({slot:label,code:e.code||'UPDATE_SNAPSHOT_CORRUPT'});return null;}
+}
+async function transaction(channel,mode,change){
+ const db=await requireDB();
+ return new Promise((resolve,reject)=>{
+  let tx,result,failed=false;
+  const fail=e=>{if(failed)return;failed=true;lastError=String(e?.message||e||'UPDATE_TRANSACTION_FAILED');reject(e instanceof Error?e:error('UPDATE_TRANSACTION_FAILED',lastError));};
+  try{
+   tx=db.transaction(STORE,mode);const object=tx.objectStore(STORE),request=object.get(channel);
+   request.onsuccess=()=>{try{const old=request.result||{channel,revision:0,current:null,previous:null,meta:{}};result=change?change(old,object):old;}catch(e){try{tx.abort();}catch(_){}fail(e);}};
+   request.onerror=()=>fail(error('UPDATE_READ_FAILED',request.error?.message));
+   tx.oncomplete=()=>{if(!failed){lastError=null;resolve(clone(result));}};
+   tx.onerror=()=>fail(error('UPDATE_TRANSACTION_FAILED',tx.error?.message));
+   tx.onabort=()=>fail(error('UPDATE_TRANSACTION_ABORTED',tx.error?.message));
+  }catch(e){fail(error('UPDATE_TRANSACTION_FAILED',e?.message||e));}
+ });
+}
+async function unpack(record){const issues=[];const current=await checked(record.current,'current',issues),previous=await checked(record.previous,'previous',issues);return{current,previous,meta:clone(record.meta||{}),revision:Number(record.revision)||0,issues};}
+async function load(channel){return unpack(await transaction(channelKey(channel),'readonly'));}
+// Compare-and-swap protects the verified history from writers in another tab.
+async function mutate(channel,make){
+ channelKey(channel);
+ for(let attempt=0;attempt<8;attempt++){
+  const record=await transaction(channel,'readonly'),verified=await unpack(record);
+  const result=await transaction(channel,'readwrite',(current,object)=>{
+   if((Number(current.revision)||0)!==(Number(record.revision)||0))return{retry:true};
+   const next=make(current,verified);object.put(next);return next;
+  });
+  if(result.retry)continue;
+  return{pass:true,durable:true,...await unpack(result)};
+ }
+ throw error('UPDATE_STORAGE_CONCURRENT_WRITE');
+}
+async function commit(channel,payload,meta={},options={}){
+ const saved=await envelope(payload),patch=metadata(meta),initial=options.initialPrevious===undefined?null:await envelope(options.initialPrevious);
+ return mutate(channel,(record,verified)=>{if(options.expectedRevision!==undefined&&options.expectedRevision!==verified.revision)throw error('UPDATE_STORAGE_STALE_CONTEXT');return({...record,revision:verified.revision+1,current:saved,
+  previous:verified.current!==null?record.current:initial&&!verified.issues.some(issue=>issue.slot==='current')?initial:verified.previous!==null?record.previous:initial,
+  meta:{...record.meta,...patch}});});
+}
+async function rollback(channel,options={}){
+ return mutate(channel,(record,verified)=>{
+  if(options.expectedRevision!==undefined&&options.expectedRevision!==verified.revision)throw error('UPDATE_STORAGE_STALE_CONTEXT');
+  if(verified.previous===null)throw error('UPDATE_ROLLBACK_UNAVAILABLE');
+  return{...record,revision:verified.revision+1,current:record.previous,previous:verified.current!==null?record.current:null,
+   meta:{...record.meta,rolledBackAt:new Date().toISOString()}};
+ });
+}
+async function setMeta(channel,meta){const patch=metadata(meta);return mutate(channel,(record,verified)=>({...record,revision:verified.revision+1,meta:{...record.meta,...patch}}));}
+async function commitBatch(entries){
+ if(!Array.isArray(entries)||!entries.length||entries.length>32)throw error('INVALID_UPDATE_BATCH');
+ const keys=entries.map(entry=>channelKey(entry?.channel));if(new Set(keys).size!==keys.length)throw error('DUPLICATE_UPDATE_CHANNEL');
+ const prepared=await Promise.all(entries.map(async entry=>({channel:entry.channel,saved:await envelope(entry.payload),meta:metadata(entry.metadata||{})})));
+ for(let attempt=0;attempt<8;attempt++){
+  const records=await Promise.all(keys.map(key=>transaction(key,'readonly'))),verified=await Promise.all(records.map(unpack)),db=await requireDB();
+  const result=await new Promise((resolve,reject)=>{
+   let tx,failed=false;const current=new Array(keys.length),next=new Array(keys.length);let remaining=keys.length,retry=false;
+   const fail=e=>{if(failed)return;failed=true;lastError=String(e?.message||e);reject(e);};
+   try{
+    tx=db.transaction(STORE,'readwrite');const object=tx.objectStore(STORE);
+    keys.forEach((key,index)=>{const request=object.get(key);request.onerror=()=>fail(error('UPDATE_READ_FAILED',request.error?.message));request.onsuccess=()=>{
+     current[index]=request.result||{channel:key,revision:0,current:null,previous:null,meta:{}};
+     if(--remaining)return;
+     if(current.some((record,i)=>(Number(record.revision)||0)!==verified[i].revision)){retry=true;return;}
+     current.forEach((record,i)=>{next[i]={...record,revision:verified[i].revision+1,current:prepared[i].saved,previous:verified[i].current!==null?record.current:verified[i].previous!==null?record.previous:null,meta:{...record.meta,...prepared[i].meta}};object.put(next[i]);});
+    };});
+    tx.oncomplete=()=>{if(!failed){lastError=null;resolve(retry?null:next);}};
+    tx.onerror=()=>fail(error('UPDATE_TRANSACTION_FAILED',tx.error?.message));
+    tx.onabort=()=>fail(error('UPDATE_TRANSACTION_ABORTED',tx.error?.message));
+   }catch(e){try{tx?.abort();}catch(_){}fail(error('UPDATE_TRANSACTION_FAILED',e?.message||e));}
+  });
+  if(!result)continue;
+  return{pass:true,durable:true,channels:await Promise.all(result.map(async record=>({channel:record.channel,...await unpack(record)})))};
+ }
+ throw error('UPDATE_STORAGE_CONCURRENT_WRITE');
+}
+W.YGOUpdateStore=Object.freeze({ready,load,commit,commitBatch,rollback,setMeta,status});
+})();

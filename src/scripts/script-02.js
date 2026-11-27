@@ -478,35 +478,16 @@
   function remotePriority(file){const n=file.toLowerCase();if(n==='cards.cdb')return 100;if(n==='cards-unofficial.cdb')return 90;if(n==='cards-rush.cdb')return 80;if(n==='cards-skills.cdb')return 70;if(n==='cards-skills-unofficial.cdb')return 60;if(n.startsWith('release-'))return 50;if(n.startsWith('prerelease-'))return 40;if(n==='goat-entries.cdb')return 20;return 10}
   async function parseRemoteCDB(buffer,file){const init=await getSqlJs();const SQL=await init({locateFile:f=>'https://cdn.jsdelivr.net/npm/sql.js@1.14.2/dist/'+f});const db=new SQL.Database(new Uint8Array(buffer));let rows=[];try{const q=db.exec("SELECT d.id,d.ot,d.alias,d.setcode,d.type,d.atk,d.def,d.level,d.race,d.attribute,d.category,t.name,t.desc FROM datas d JOIN texts t ON t.id=d.id");if(q[0]?.values)rows=q[0].values.map(r=>[r[0],r[11]||'',r[12]||'',r[4],r[9],Date.now(),file,r[8],r[5],r[6],r[7],r[3],r[1],r[2],r[10]])}finally{db.close()}return rows}
   async function syncBabelCDB(force=false){
-    if(babelSyncPromise&&!force)return babelSyncPromise;
-    babelSyncPromise=(async()=>{
-      if(!navigator.onLine)return {updated:false,offline:true};
-      try{
-        const rr=await fetch(BABELCDB_API+'?ref=master&ts='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github+json'}});if(!rr.ok)throw Error('GitHub '+rr.status);
-        const listing=await rr.json();const files=listing.filter(x=>x.type==='file'&&/\.cdb$/i.test(x.name)&&!/\.delta\.cdb$/i.test(x.name)&&x.name!=='goat-entries.cdb');
-        if(!files.length)return {updated:false,empty:true};
-        const db=await openYGOCardDB();
-        let meta=await new Promise((res,rej)=>{const tx=db.transaction(YGO_DB_META,'readonly'),q=tx.objectStore(YGO_DB_META).get('babelcdb');q.onsuccess=()=>res(q.result||{});q.onerror=()=>rej(q.error)});
-        const oldFiles=meta.files||{};const changed=force||files.some(f=>oldFiles[f.name]!==f.sha)||Object.keys(oldFiles).some(n=>!files.some(f=>f.name===n));
-        if(!changed){return {updated:false,checked:true,count:CARD_CATALOG.length};}
-        const sqlRows=[];for(const f of files){if(force||oldFiles[f.name]!==f.sha){const fr=await fetch(f.download_url||BABELCDB_RAW+encodeURIComponent(f.name),{cache:'no-store'});if(!fr.ok)throw Error(`${f.name}: HTTP ${fr.status}`);sqlRows.push(...await parseRemoteCDB(await fr.arrayBuffer(),f.name));}else{const existing=CARD_CATALOG.filter(c=>c.source===f.name);for(const c of existing)sqlRows.push([c.id,c.name,c.desc,(Number(c.typeBits)||({Monstruo:1,Mágica:2,Trampa:4}[c.type])||1),({TIERRA:1,AGUA:2,FUEGO:4,VIENTO:8,LUZ:16,OSCURIDAD:32,DIVINO:64}[c.attribute]||0),c.sourceUpdatedAt,c.source,c.race,c.atk,c.def,(Number(c.level)||Number(c.rank)||Number(c.linkval)||0),c.setcode,c.ot,c.alias,c.category])}}
-        // Build a fresh remote catalog. Duplicates are resolved by source priority, then newest fetch timestamp.
-        const byId=new Map();for(const x of sqlRows){const id=+x[0];if(!id)continue;const bits=Number(x[3])||0,type=decodeCDBType(bits),lv=decodeCDBLevel(x[10],bits);const rec={id,name:x[1]||'',desc:x[2]||'',type,frameType:type.toLowerCase().replace(/\s+/g,'-'),typeBits:bits,attribute:YGO_DB_ATTR[x[4]]||'—',race:+x[7]||0,atk:+x[8]||0,def:+x[9]||0,level:lv.level,rank:lv.rank,linkval:lv.linkval,scaleL:lv.scaleL,scaleR:lv.scaleR,setcode:String(x[11]||''),ot:+x[12]||0,alias:+x[13]||0,category:+x[14]||0,role:classifyDBCard(x[1]||'',x[2]||'',type),qty:1,sourceUpdatedAt:+x[5]||Date.now(),source:x[6]||''};const old=byId.get(id);const a=old?[remotePriority(old.source),old.sourceUpdatedAt]:[-1,-1],b=[remotePriority(rec.source),rec.sourceUpdatedAt];if(!old||b[0]>a[0]||(b[0]===a[0]&&b[1]>a[1]))byId.set(id,rec)}
-        CARD_CATALOG=[...byId.values()].sort((a,b)=>a.name.localeCompare(b.name));
-        try{if(window.YGOCanonicalMergeCatalog)CARD_CATALOG=window.YGOCanonicalMergeCatalog(CARD_CATALOG)}catch(e){console.warn('Alpha329 canonical merge BabelCDB',e)}
-        window.CARD_CATALOG=CARD_CATALOG;CARD_DB_BY_NAME=new Map(CARD_CATALOG.map(c=>[c.name.toLowerCase(),c]));
-        await new Promise((res,rej)=>{const tx=db.transaction(YGO_DB_STORE,'readwrite'),st=tx.objectStore(YGO_DB_STORE);st.clear();for(const c of CARD_CATALOG)st.put(c);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
-        const filesMeta={};files.forEach(f=>filesMeta[f.name]=f.sha);await new Promise((res,rej)=>{const tx=db.transaction(YGO_DB_META,'readwrite');tx.objectStore(YGO_DB_META).put({key:'babelcdb',files:filesMeta,updatedAt:Date.now(),source:'ProjectIgnis/BabelCDB',count:CARD_CATALOG.length});tx.objectStore(YGO_DB_META).put({key:'manifest',sources:files.map(f=>({file:f.name,updatedAt:Date.now(),sha:f.sha,source:'ProjectIgnis/BabelCDB'})),cardCount:CARD_CATALOG.length,updatedAt:Date.now(),source:'ProjectIgnis/BabelCDB'});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
-        window.YGO_DB_SOURCES=files.map(f=>({file:f.name,updatedAt:Date.now(),sha:f.sha,source:'ProjectIgnis/BabelCDB'}));
-        if(typeof renderCatalogClean==='function')renderCatalogClean();if(typeof renderDeckClean==='function')renderDeckClean();
-        if(typeof deckCount==='function'&&deckCount('main')>=5){const r=window.YGOCanonical?.evaluate?.();if(r){window.YGOCanonical?.renderScoreCards?.();try{window.renderAllAdvanced?.()}catch{};try{window.YGOCanonical?.renderScoreCards?.()}catch{}}}
-        return {updated:true,count:CARD_CATALOG.length,files:files.length};
-      }catch(e){console.warn('BabelCDB online sync no disponible; se mantiene la base local.',e);return {updated:false,error:e};}
-      finally{babelSyncPromise=null}
-    })();return babelSyncPromise;
+    // One managed version owns live data and durable snapshots. The former
+    // mutable-master writer must never bypass catalogue validation/indexing.
+    const managed=window.YGOUpdates;
+    if(!managed)return {updated:false,status:'MANAGED_UPDATER_INITIALIZING',previousPreserved:true};
+    await managed.ready;
+    const result=await managed.check({force:force===true,formats:false,application:false});
+    return {...result,updated:result.results?.some(x=>x.component==='catalogue'&&x.pass&&x.status!=='CATALOGUE_UNCHANGED')===true};
   }
   window.syncBabelCDB=syncBabelCDB;
-  window.addEventListener('online',()=>{syncBabelCDB(false).catch(()=>{});});
+  // Online scheduling belongs to YGOUpdates and its persisted TTL/backoff.
 
   function renderDB(){const host=document.getElementById('dbResults');if(!host)return;const q=(document.getElementById('dbSearch')?.value||'').trim().toLowerCase(),role=document.getElementById('dbRole')?.value||'',arch=document.getElementById('dbArchetype')?.value||'',fn=document.getElementById('dbFunction')?.value||'';let rows=CARD_CATALOG.filter(c=>{const hay=[c.name,c.type,c.attribute,c.role,c.desc,c.archetype,(c.archetypes||[]).join(' '),(c.advancedRoles||[]).join(' ')].join(' ').toLowerCase();return(!q||hay.includes(q))&&(!role||c.role===role)&&(!arch||(c.archetypes||[]).includes(arch))&&(!fn||(c.advancedRoles||[]).includes(fn))});rows=rows.slice(0,500);host.innerHTML=rows.length?rows.map(c=>`<div class="db-card" role="button" tabindex="0" onclick='selectCardDetail(${JSON.stringify(c.name).replace(/'/g,'&#39;')})' onkeydown='if(event.key==="Enter"||event.key===" ")selectCardDetail(${JSON.stringify(c.name).replace(/'/g,'&#39;')})'><div class="db-card-name">${esc(c.name)}</div><div class="db-card-meta">${esc(c.type||'Carta')} · ${esc(c.attribute||'—')} · ${esc(c.archetype||'Sin arquetipo')}</div><div class="db-card-role">${esc((c.advancedRoles||[c.role||'Utility']).join(' · '))}</div><div class="db-card-text">${esc(c.desc||'')}</div></div>`).join(''):'<div class="result muted" style="grid-column:1/-1">No se encontraron cartas.</div>';const counter=document.getElementById('dbCount');if(counter)counter.textContent=`${rows.length} resultados mostrados · ${CARD_CATALOG.length} cartas catalogadas`;try{renderComboVisualTop5()}catch{}}
   /* ===== ARQUETIPOS / ROLES / SINERGIAS ===== */

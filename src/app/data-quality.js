@@ -1,4 +1,4 @@
-/* Read-only diagnostics of the shipped technical catalogue. Name candidates
+/* Read-only diagnostics of the active technical catalogue. Name candidates
  * require review and never replace a passcode, card or deck entry. */
 (()=>{'use strict';
 const W=window,D=typeof document==='object'?document:null;
@@ -20,7 +20,7 @@ function technicalSource(row){
  const pinned=sourceFiles.get(row.source),matched=!!pinned&&!snapshot.legacyIds.has(row.id);
  return{declaredFile:row.source,matchedToPinnedTechnicalSource:matched,
   declarationScope:matched?'PINNED_SECONDARY_TECHNICAL_SOURCE':'PRESERVED_LEGACY_DECLARATION_ONLY',
-  pinned:matched?{file:pinned.file,url:pinned.url,sha256:pinned.sha256,commit:pinned.commit||snapshot.manifest.sourceCommit}:null,
+  pinned:matched?{file:pinned.file,url:pinned.url,sha256:pinned.sha256,commit:pinned.commit||snapshot.manifest.sourceCommit||null,...(!pinned.commit&&!snapshot.manifest.sourceCommit?{sourceVersion:snapshot.manifest.sourceVersion||null}: {})}:null,
   officialIdentityCertified:false};
 }
 function currentContext(){return{format:String(W.YGOAlpha973?.activeFormatKey?.()||W.__YGO_ACTIVE_BAN_KEY||W.YGOUIState?.last?.format||'tcg').toLowerCase(),
@@ -34,12 +34,12 @@ function report(){
  const buildCurrent=(W.YGO_BUILD_MANIFEST?.buildId??null)===snapshot.buildId&&String(W.YGO_CATALOG_MANIFEST?.cardsSha256||'')===snapshot.catalogHash;
  const classifications={};for(const row of snapshot.unresolved)classifications[row.classification]=(classifications[row.classification]||0)+1;
  return{schema:VERSION,pass:buildCurrent&&inventoryMatches,status:!buildCurrent?'STALE_BUILD_CONTEXT':inventoryMatches?'TECHNICAL_CATALOGUE_DIAGNOSTIC':'ACTIVE_CATALOGUE_INVENTORY_MISMATCH',
-  buildId:snapshot.buildId,catalogSha256:snapshot.catalogHash,sourceCommit:snapshot.manifest.sourceCommit,context:currentContext(),
+  buildId:snapshot.buildId,catalogSha256:snapshot.catalogHash,sourceCommit:snapshot.manifest.sourceCommit,sourceVersion:snapshot.manifest.sourceVersion||null,context:currentContext(),
   counts:{catalogueRecords:snapshot.rows.length,activeCatalogueRecords:active.length,activeUniquePasscodes:ids.size,
    technicalSourceMatched:snapshot.matchedCount,unresolvedIdentities:snapshot.unresolved.length,unknownMonsterStats:snapshot.unknown.length,
    migrationProposals:snapshot.proposals.length,incidentEntries:snapshot.unresolved.length+snapshot.unknown.length+snapshot.proposals.length},
   activeInventory:{matchesShippedSnapshot:inventoryMatches,invalidOrDuplicateIds:clone(invalid),missingPasscodes:absent,additionalPasscodes:additional},
-  sourceSnapshot:{mode:'IMMUTABLE_MINIMUM_COPY_OF_SHIPPED_EMBEDDED_ROWS',technicalAuthority:'SECONDARY_PROJECT_IGNIS_DATABASE',
+  sourceSnapshot:{mode:snapshot.runtime?'IMMUTABLE_MINIMUM_COPY_OF_ACTIVE_RUNTIME_ROWS':'IMMUTABLE_MINIMUM_COPY_OF_SHIPPED_EMBEDDED_ROWS',technicalAuthority:'SECONDARY_PROJECT_IGNIS_DATABASE',
    sources:clone(snapshot.manifest.sources||[]),catalogueHashReauthenticatedHere:false},
   classifications,unresolvedIdentities:clone(snapshot.unresolved),unknownMonsterStats:clone(snapshot.unknown),migrationProposals:clone(snapshot.proposals),
   migrationPolicy:'EXACT_NORMALIZED_NAME_CANDIDATE_ONLY_NO_PASSCODE_REWRITE',mutatesDeck:false,changesApplied:false,
@@ -59,14 +59,14 @@ function buildSnapshot(raw){
   rows.push(row);byId.set(row.id,row);
  }
  sourceFiles.clear();for(const source of arr(manifest.sources))sourceFiles.set(source.file,Object.freeze(clone(source)));
- snapshot={rows:Object.freeze(rows),byId,legacyIds,manifest,buildId:W.YGO_BUILD_MANIFEST?.buildId??null,catalogHash:String(manifest.cardsSha256||''),matchedCount:0,unresolved:[],unknown:[],proposals:[]};
+ snapshot={rows:Object.freeze(rows),byId,legacyIds,manifest,buildId:W.YGO_BUILD_MANIFEST?.buildId??null,catalogHash:String(manifest.cardsSha256||''),runtime:!!W.YGODataCatalog?.runtimeSnapshot?.(),matchedCount:0,unresolved:[],unknown:[],proposals:[]};
  namesByPrimary.clear();
  for(const row of rows){
   const source=technicalSource(row);if(source.matchedToPinnedTechnicalSource)snapshot.matchedCount++;
   if(source.matchedToPinnedTechnicalSource&&row.source==='cards.cdb'){
    const renamed=manifest.canonicalNames?.[row.id],name=renamed?.passcodeMatched===true&&renamed.source==='cards.cdb'?renamed.canonicalName:row.name,key=normalize(name);
    if(!namesByPrimary.has(key))namesByPrimary.set(key,[]);
-   namesByPrimary.get(key).push({id:row.id,name,source:'cards.cdb',sourceCommit:source.pinned.commit,sourceSha256:source.pinned.sha256,alreadyInCatalogue:true});
+   namesByPrimary.get(key).push({id:row.id,name,source:'cards.cdb',sourceCommit:source.pinned.commit,...(!source.pinned.commit?{sourceVersion:source.pinned.sourceVersion}:{}),sourceSha256:source.pinned.sha256,alreadyInCatalogue:true});
   }
  }
  const missing=new Map(arr(manifest.unmatchedLegacyRows).map(row=>[Number(row.id),row]));
@@ -87,7 +87,7 @@ function buildSnapshot(raw){
 }
 // Review decisions are provenance-bound notes. They never resolve an identity,
 // fill a statistic, promote a name candidate, or alter the active deck.
-const REVIEW_SCHEMA='ygo-catalogue-review-ledger/v1',reviewDecisions=new Map();
+const REVIEW_SCHEMA='ygo-catalogue-review-ledger/v1',reviewDecisions=new Map(),staleReviewLedgers=[];
 const decisionLabels={UNREVIEWED:'Sin decisión registrada',PRESERVE_UNRESOLVED:'Conservar como no resuelto',REQUEST_IDENTITY_EVIDENCE:'Solicitar prueba de identidad',REQUEST_STATISTICS_EVIDENCE:'Solicitar estadísticas de la identidad exacta',CANDIDATE_REQUIRES_IDENTITY_PROOF:'Candidato pendiente de demostrar equivalencia',RECOMMEND_EXCLUSION:'Recomendar exclusión del análisis causal'};
 function reviewPlain(value,depth=0){
  if(depth>20)throw Error('REVIEW_JSON_DEPTH');
@@ -103,7 +103,8 @@ function reviewRecords(){
  if(!snapshot)throw Error('CATALOGUE_NOT_READY');
  return[...snapshot.unresolved,...snapshot.unknown,...snapshot.proposals].map(row=>({key:row.kind+':'+row.id,kind:row.kind,id:row.id,name:row.name,classification:row.classification||null,missingFields:clone(row.missingFields||[]),candidateIds:arr(row.candidates).map(x=>x.id),source:clone(row.source)})).sort((a,b)=>a.key.localeCompare(b.key));
 }
-function reviewBinding(){const r=report();if(!r.pass)throw Error('REVIEW_STALE_CATALOGUE');return{buildId:r.buildId,catalogSha256:r.catalogSha256,sourceCommit:r.sourceCommit};}
+function snapshotBinding(){return{buildId:snapshot.buildId,catalogSha256:snapshot.catalogHash,sourceCommit:snapshot.manifest.sourceCommit,...(!snapshot.manifest.sourceCommit?{sourceVersion:snapshot.manifest.sourceVersion||null}:{})};}
+function reviewBinding(){const r=report();if(!r.pass)throw Error('REVIEW_STALE_CATALOGUE');return snapshotBinding();}
 function dataEvidenceRequest(){
  const binding=reviewBinding(),ids=new Set(snapshot.unresolved.map(row=>row.id));
  const records=snapshot.rows.filter(row=>ids.has(row.id)).map(row=>({id:row.id,name:row.name,typeBits:row.typeBits,declaredLegacySource:row.source,
@@ -133,8 +134,8 @@ function normalizeDecision(value,record){
  const cleaned=references.map(ref=>{if(!ref||typeof ref!=='object'||Array.isArray(ref)||Object.keys(ref).some(k=>!['url','title','sha256','verification'].includes(k))||typeof ref.url!=='string'||!/^https:\/\/[^\s/?#]+(?:[/?#][^\s]*)?$/.test(ref.url)||ref.url.length>2048||typeof ref.title!=='string'||!ref.title.trim()||ref.title.length>240)throw Error('REVIEW_REFERENCE_INVALID');if(ref.verification!==undefined&&ref.verification!=='USER_DECLARED_UNVERIFIED')throw Error('REVIEW_REFERENCE_VERIFICATION_INVALID');if(ref.sha256!==undefined&&!/^[a-f0-9]{64}$/.test(ref.sha256))throw Error('REVIEW_REFERENCE_HASH_INVALID');return{url:ref.url,title:ref.title,...(ref.sha256?{sha256:ref.sha256}:{}),verification:'USER_DECLARED_UNVERIFIED'};});
  return{status:input.status,reviewer:input.reviewer.trim(),note:input.note.trim(),reviewedAt:stamp,candidateId,references:cleaned};
 }
-function reviewLedger(decisions=reviewDecisions){
- const binding=reviewBinding(),records=reviewRecords().map(row=>({...row,decision:decisions.has(row.key)?clone(decisions.get(row.key)):{status:'UNREVIEWED'}})),reviewed=records.filter(x=>x.decision.status!=='UNREVIEWED').length;
+function reviewLedger(decisions=reviewDecisions,priorBinding=null){
+ const binding=priorBinding||reviewBinding(),records=reviewRecords().map(row=>({...row,decision:decisions.has(row.key)?clone(decisions.get(row.key)):{status:'UNREVIEWED'}})),reviewed=records.filter(x=>x.decision.status!=='UNREVIEWED').length;
  return{schema:REVIEW_SCHEMA,binding,records,counts:{incidents:records.length,decisionsRecorded:reviewed,unreviewed:records.length-reviewed,identitiesResolved:0,statisticsFilled:0,migrationsApplied:0},sourceEvidence:{role:'PINNED_SECONDARY_TECHNICAL_CDB_BASELINE',sources:clone(snapshot.manifest.sources||[]),officialIdentityAuthenticated:false,officialAvailabilityVerified:false},policy:'PROVENANCE_BOUND_REVIEW_NOT_CATALOGUE_MIGRATION',criteriaClosed:[],changesApplied:false,activeDeckChanged:false,officialIdentityCertified:false,currentListProven:false,competitiveCertified:false,limitations:['Una decisión registrada es una nota de revisión, no una identidad oficial demostrada ni una corrección de estadísticas.','Las referencias importadas son declaraciones no autenticadas; no se descargan ni se ejecutan.','El expediente conserva todas las incidencias y sus candidatos originales; ninguna selección modifica el catálogo o la baraja.']};
 }
 function recordReviewDecision(key,value){const record=reviewRecords().find(x=>x.key===key);if(!record)throw Error('REVIEW_INCIDENT_UNKNOWN');reviewBinding();const normalized=normalizeDecision(value,record);const staged=new Map(reviewDecisions);staged.set(key,normalized);const ledger=reviewLedger(staged);if(reviewBytes(JSON.stringify(ledger,null,2))>2*1024*1024)throw Error('REVIEW_TRANSPORT_TOO_LARGE');reviewDecisions.set(key,normalized);paintReviewLedger();return ledger;}
@@ -191,9 +192,25 @@ function mount(){
  const paging=node('div');paging.className='ygo-data-quality-controls';previous=node('button','Página anterior');previous.type='button';previous.id='ygoDataQualityPrev';previous.onclick=()=>{page--;paint();};next=node('button','Página siguiente');next.type='button';next.id='ygoDataQualityNext';next.onclick=()=>{page++;paint();};paging.append(previous,next);details.append(paging);status=node('p');status.id='ygoDataQualityStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');details.append(status,node('p','Las estadísticas desconocidas no se rellenan por aproximación y las propuestas necesitan revisión de identidad. La puntuación competitiva permanece provisional.'));section.append(details);
  const style=node('style');style.textContent='#ygoDataQuality{padding:14px;margin:12px 0;font-size:13px;line-height:1.5;min-width:0;max-width:100%}#ygoDataQuality h3{font-size:17px;color:#7ee7ff}.ygo-data-quality-controls{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.ygo-data-quality-controls label{display:flex;flex:1 1 170px;min-width:0;flex-direction:column;gap:4px}.ygo-data-quality-controls input,.ygo-data-quality-controls select,.ygo-data-quality-controls textarea,.ygo-data-quality-controls button{min-height:44px;max-width:100%;min-width:0;padding:7px;color:#eaf7ff;background:#071d39;border:1px solid #376786;border-radius:5px}.ygo-data-quality-table{max-width:100%;overflow:auto}#ygoDataQuality table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}#ygoDataQuality th,#ygoDataQuality td{padding:7px;border-bottom:1px solid #31516e;vertical-align:top;overflow-wrap:anywhere}#ygoDataQuality td p{margin:6px 0}#ygoDataQuality summary{cursor:pointer;min-height:44px;align-content:center}#ygoDataQuality :focus-visible{outline:3px solid #ffdb79;outline-offset:2px}';D.head.append(style);
  const host=D.getElementById('ygoCardCoverage')||D.getElementById('ygoFormatEditor')||D.getElementById('ygoStableRelease');if(host)host.after(section);else(D.querySelector('.app')||D.body).prepend(section);
- filter.addEventListener('input',()=>paint(true));kind.addEventListener('change',()=>paint(true));W.addEventListener('ygo-catalog-updated',()=>paint(false));W.addEventListener('ygo-ui-state-updated',()=>paint(false));mounted=true;mountReviewLedger(section);paint();paintReviewLedger();
+ filter.addEventListener('input',()=>paint(true));kind.addEventListener('change',()=>paint(true));W.addEventListener('ygo-ui-state-updated',()=>paint(false));mounted=true;mountReviewLedger(section);paint();paintReviewLedger();
 }
-async function initialize(){try{await W.__YGO_ENGINE_READY;await W.YGODataCatalog?.ready;const raw=await W.getEmbeddedDB?.();if(!Array.isArray(raw)||!raw.length)throw Error('DATA_QUALITY_EMBEDDED_CATALOGUE_REQUIRED');buildSnapshot(raw);if(D){await W.YGOUIState?.ready;await W.YGOCardCoverage?.ready;mount();}return true;}catch(error){lastError=String(error?.message||error);if(D)console.error('DATA_QUALITY_INIT',error);return false;}}
+function refreshSnapshot(){
+ try{
+  const raw=W.YGODataCatalog?.rawRows?.();if(!Array.isArray(raw)||!raw.length)throw Error('DATA_QUALITY_ACTIVE_CATALOGUE_REQUIRED');
+  const priorBinding=snapshot?snapshotBinding():null;
+  const priorLedger=priorBinding&&reviewDecisions.size?reviewLedger(reviewDecisions,priorBinding):null;
+  buildSnapshot(raw);lastError=null;
+  const activeBinding=snapshotBinding();
+  if(priorBinding&&!reviewSame(priorBinding,activeBinding)){
+   if(priorLedger)staleReviewLedgers.push({status:'STALE_CATALOGUE_CONTEXT',reason:'ACTIVE_CATALOGUE_REPLACED',ledger:priorLedger});
+   reviewDecisions.clear();
+  }
+  if(mounted){page=0;paint(false);const select=D.getElementById('ygoDataReviewIncident');if(select){select.replaceChildren();for(const row of reviewRecords()){const option=node('option',row.kind+' · '+row.name+' ('+row.id+')');option.value=row.key;select.append(option);}}paintReviewLedger();}
+  return true;
+ }catch(error){lastError=String(error?.message||error);if(mounted)paint(false);return false;}
+}
+W.addEventListener?.('ygo-catalog-updated',refreshSnapshot);
+async function initialize(){try{await W.__YGO_ENGINE_READY;await W.YGODataCatalog?.ready;const raw=typeof W.YGODataCatalog?.rawRows==='function'?W.YGODataCatalog.rawRows():await W.getEmbeddedDB?.();if(!Array.isArray(raw)||!raw.length)throw Error('DATA_QUALITY_EMBEDDED_CATALOGUE_REQUIRED');buildSnapshot(raw);if(D){await W.YGOUIState?.ready;await W.YGOCardCoverage?.ready;mount();}return true;}catch(error){lastError=String(error?.message||error);if(D)console.error('DATA_QUALITY_INIT',error);return false;}}
 const ready=Promise.resolve().then(initialize);
-W.YGODataQuality=Object.freeze({version:VERSION,ready,report,exportReport:report,downloadReport,refresh:()=>paint(false),reviewLedger,recordReviewDecision,resetReviewDecision,verifyReviewLedger,importReviewLedger,downloadReviewLedger,dataEvidenceRequest,verifyDataEvidenceRequest,downloadDataEvidenceRequest});
+W.YGODataQuality=Object.freeze({version:VERSION,ready,report,exportReport:report,downloadReport,refresh:()=>paint(false),refreshSnapshot,reviewHistory:()=>clone(staleReviewLedgers),reviewLedger,recordReviewDecision,resetReviewDecision,verifyReviewLedger,importReviewLedger,downloadReviewLedger,dataEvidenceRequest,verifyDataEvidenceRequest,downloadDataEvidenceRequest});
 })();

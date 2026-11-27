@@ -4,6 +4,7 @@ const W=window,D=document,KEY='ygoDeckSessionV1',LEGACY_KEY='ygoDeckAuto',ZONES=
 let installed=false,restoring=false,storageReadable=true,scheduled=false,saving=null,last=null,evaluatedSignature=null,lastSessionSignature=null,readyResolve;
 const ready=new Promise(resolve=>readyResolve=resolve);
 const formatContexts=new Map();let contextRevision=0;
+const catalogHash=()=>String(W.YGO_CATALOG_MANIFEST?.cardsSha256||W.YGODataCatalog?.status?.()?.cardsSha256||W.YGO_BUILD_MANIFEST?.catalogSha256||'');
 const formatKey=()=>W.YGOFormats?.keyOf?.(W.__YGO_ACTIVE_BAN_KEY||selectedFormat())||String(W.__YGO_ACTIVE_BAN_KEY||'tcg');
 function getFormatContext(){return structuredClone({format:formatKey(),...(formatContexts.get(formatKey())||{})})}
 function setFormatContext(value){
@@ -17,7 +18,7 @@ function setFormatContext(value){
 function getFormatContextFor(key){return structuredClone({format:key,...(formatContexts.get(key)||{})})}
 const arr=x=>Array.isArray(x)?x:[],qty=c=>{const n=Number(c?.qty??1);return Number.isSafeInteger(n)&&n>0&&n<=60?n:0};
 const selectedFormat=()=>D.querySelector('.fmt.active')?.dataset.f||'TCG';
-function signature(){return JSON.stringify([selectedFormat(),contextRevision,...ALL_ZONES.map(z=>arr(W.deckState?.[z]).map(c=>[String(c?.id??c?.cardId??c?.name??''),qty(c)]))]);}
+function signature(){return JSON.stringify([selectedFormat(),contextRevision,catalogHash(),...ALL_ZONES.map(z=>arr(W.deckState?.[z]).map(c=>[String(c?.id??c?.cardId??c?.name??''),qty(c)]))]);}
 function text(id,value){const e=D.getElementById(id);if(e&&e.textContent!==String(value))e.textContent=String(value);}
 function readScore(){
  const values=Array.from({length:10},(_,i)=>{const m=/^(10|[0-9])\s*\/\s*10$/.exec(String(D.getElementById('sv'+i)?.textContent||'').trim());return m?Number(m[1]):null;});
@@ -107,11 +108,32 @@ function refresh(){
  last={schema:'ygo-ui-state-v1',signature:sig,updatedAt:new Date().toISOString(),format:selectedFormat(),counts:Object.fromEntries(ALL_ZONES.map(z=>[z,arr(W.deckState?.[z]).reduce((n,c)=>n+qty(c),0)])),composition,probabilities:probability,
   metrics:{starterAccess:typeof starter==='number'?starter:null,interactionAccess:typeof interaction==='number'?interaction:null,playable:verifiedPlayable,dead:verifiedDead},
   evaluation:currentScore?{...currentScore,tier:D.getElementById('tier')?.textContent||'',authority:D.documentElement.dataset.scoreAuthority||'NO_EVALUADO',legal:legal==='1'?true:legal==='0'?false:null,certified:D.documentElement.dataset.scoreCertified==='1'}:null,
-  poolAudit,formatsAudit,formatContext:getFormatContext(),probabilityError:error,buildId:W.YGO_BUILD_MANIFEST?.buildId||null};
+  poolAudit,formatsAudit,formatContext:getFormatContext(),formatContextVersion:contextRevision,probabilityError:error,buildId:W.YGO_BUILD_MANIFEST?.buildId||null,catalogSha256:catalogHash()||null};
  try{W.dispatchEvent(new CustomEvent('ygo-ui-state-updated',{detail:last}))}catch(_){}
  scheduleSession();return last;
 }
 function schedule(){if(scheduled||!installed)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;refresh()});}
+function invalidateContext(){contextRevision++;evaluatedSignature=null;lastSessionSignature=null;last=null;clearStaleScore();return refresh();}
+function formatSnapshotUpdated(event){const updated=W.YGOFormats?.keyOf?.(event?.detail?.format);if(updated&&updated===formatKey())return invalidateContext();return null;}
+function catalogueUpdated(){
+ // Refresh only catalogue fields by the physical passcode. Quantities, names,
+ // ownership, construction evidence and the deck's arrays/items stay intact.
+ const fields=['canonicalName','legacyNames','desc','text','typeBits','type','frameType','attribute','race','setcode','ot','alias','category','source','sourceUpdatedAt','catalogueFingerprint','catalogueSupport','poolEvidenceStatus','metadataSource','metadataSourceCommit','metadataSourceVersion','metadataVerified','metadataEvidenceStatus','technicalSourceMatched','statsApplicable','statsKnown','atk','def','defApplicable','questionAtk','questionDef','printedAtk','printedDef','linkMarkers','level','rank','linkval','scaleL','scaleR','statsStatus'];
+ for(const zone of ALL_ZONES)for(const row of arr(W.deckState?.[zone])){
+  if(!row||typeof row!=='object')continue;
+  const id=Number(row.id??row.cardId),source=W.YGODataCatalog?.rulesCard?.(id)||W.YGODataCatalog?.lookup?.(id);
+  if(!source||Number(source.id??source.cardId)!==id){
+   row.technicalSourceMatched=false;row.metadataVerified=false;row.metadataEvidenceStatus='CARD_NOT_IN_ACTIVE_CATALOGUE';row.catalogueSupport='CARD_NOT_IN_ACTIVE_CATALOGUE';row.catalogueFingerprint=catalogHash();
+   row.statsKnown=false;row.statsStatus='DATOS_DESCONOCIDOS';for(const field of ['atk','def','level','rank','linkval','scaleL','scaleR','printedAtk','printedDef'])row[field]=null;
+   continue;
+  }
+  for(const field of fields){if(Object.prototype.hasOwnProperty.call(source,field))row[field]=structuredClone(source[field]);else delete row[field];}
+ }
+ contextRevision++;evaluatedSignature=null;lastSessionSignature=null;last=null;clearStaleScore();
+ W.renderDeck?.();W.renderComposition?.();
+ // Publish the new context before another view can present an old evaluation.
+ return refresh();
+}
 function getEvaluation(){const current=signature();return last?.signature===current&&last.evaluation?JSON.parse(JSON.stringify(last.evaluation)):null;}
 function sessionBanner(message,bad=false){
  let host=D.getElementById('ygoSessionStatus');if(!host){host=D.createElement('div');host.id='ygoSessionStatus';host.className='tiny';host.setAttribute('role','status');host.style.cssText='padding:7px 0;line-height:1.4;color:#b5e8ff';const place=D.getElementById('mainYdkStatus');place?.insertAdjacentElement('afterend',host)}
@@ -168,7 +190,7 @@ function saveSession(){
   const sig=signature();if(lastSessionSignature===sig)return{saved:true,unchanged:true};
   const state=W.deckState||{};const total=ALL_ZONES.reduce((n,z)=>n+arr(state[z]).reduce((a,c)=>a+qty(c),0),0);
   if(!total){if(lastSessionSignature!==null){localStorage.removeItem(KEY);localStorage.removeItem(LEGACY_KEY);lastSessionSignature=sig;}return{saved:true,empty:true};}
-  const saved={schema:'ygo-session-v1',name:D.getElementById('name')?.value||'Sesión recuperada',fmt:selectedFormat(),arch:D.getElementById('arch')?.value||'',date:D.getElementById('date')?.value||'',deckState:JSON.parse(JSON.stringify(state)),formatContext:getFormatContext(),evaluation:getEvaluation(),savedAt:new Date().toISOString(),buildId:W.YGO_BUILD_MANIFEST?.buildId||null};
+  const saved={schema:'ygo-session-v1',name:D.getElementById('name')?.value||'Sesión recuperada',fmt:selectedFormat(),arch:D.getElementById('arch')?.value||'',date:D.getElementById('date')?.value||'',deckState:JSON.parse(JSON.stringify(state)),formatContext:getFormatContext(),evaluation:getEvaluation(),savedAt:new Date().toISOString(),buildId:W.YGO_BUILD_MANIFEST?.buildId||null,catalogSha256:catalogHash()||null};
   validateSession(saved);const serialized=JSON.stringify(saved);if(serialized.length>2*1024*1024)throw Error('La sesión supera el máximo local de 2 MB.');
   localStorage.setItem(KEY,serialized);if(localStorage.getItem(KEY)!==serialized)throw Error('No se confirmó la escritura de sesión.');lastSessionSignature=sig;
   return{saved:true,count:total};
@@ -210,6 +232,7 @@ async function install(){
  // Optional catalogue enrichment may still be pending after module startup.
  if(W.YGOAlpha984?.ensureCatalog984)await W.YGOAlpha984.ensureCatalog984();
  if(W.YGODataCatalog?.ready)await W.YGODataCatalog.ready;
+ if(W.YGOFormats?.ready)await W.YGOFormats.ready;
  installed=true;evaluatedSignature=readScore()?signature():null;
  const observer=new MutationObserver(records=>{
   const scored=records.some(r=>{const node=r.target.nodeType===1?r.target:r.target.parentElement;return !!node?.closest?.('#score,#stats .sv')});
@@ -220,7 +243,7 @@ async function install(){
  D.addEventListener('input',event=>{if(['name','date','arch'].includes(event.target.id)){lastSessionSignature=null;scheduleSession()}},true);
  for(const name of ['simulateHand','simulateMany'])wrapSampling(name);
  D.addEventListener('visibilitychange',()=>{if(D.visibilityState==='hidden')saveSession()});W.addEventListener('pagehide',saveSession);
- W.addEventListener('ygo-catalog-updated',schedule);W.addEventListener('ygo-probability-ready',schedule);W.addEventListener('ygo-formats-ready',schedule);
+ W.addEventListener('ygo-catalog-updated',catalogueUpdated);W.addEventListener('ygo-format-snapshot-updated',formatSnapshotUpdated);W.addEventListener('ygo-probability-ready',schedule);W.addEventListener('ygo-formats-ready',schedule);
  try{await restoreSession()}finally{refresh();readyResolve(W.YGOUIState)}
 }
 W.YGOUIState=Object.freeze({ready,sync:refresh,schedule,getEvaluation,saveSession,restoreSession,validateSession,sessionCapacity,needsFormatAdapter,applyDeckSnapshot,getFormatContext,setFormatContext,get last(){return last},get contextVersion(){return contextRevision},get sessionKey(){return KEY}});

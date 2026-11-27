@@ -7,7 +7,9 @@ const ZONES=['deck','extra','hand','monster','spelltrap','gy','banished','field'
 const SCOPE='TCG_OPENING_NORMAL_MONSTER_AND_SET_WITH_PASSING_OPPONENT';
 const ACTIONS=['NORMAL_SUMMON','NORMAL_SET','SET_SPELL_TRAP'];
 const clone=x=>structuredClone(x),arr=x=>Array.isArray(x)?x:[],card=x=>x?.card||x;
-const fingerprint=()=>JSON.stringify([String(W.YGOAlpha973?.activeFormatKey?.()||'tcg').toLowerCase(),['main','extra','side'].map(z=>arr(W.deckState?.[z]).map(c=>[String(c.id??c.cardId??c.name),Number(c.qty??1)]))]);
+const catalogHash=()=>W.YGO_CATALOG_MANIFEST?.cardsSha256??W.YGO_BUILD_MANIFEST?.catalogSha256??null;
+const sourceContext=()=>({buildId:W.YGO_BUILD_MANIFEST?.buildId??null,catalogSha256:catalogHash(),baseCatalogSha256:W.YGO_BUILD_MANIFEST?.catalogSha256??null,formatContextVersion:W.YGOUIState?.contextVersion??0,banlistVersion:W.BANLIST_PROFILES?.tcg?.date??null,banlistIdentity:JSON.stringify(W.BANLIST_PROFILES?.tcg?.data||[])});
+const fingerprint=()=>JSON.stringify([String(W.YGOAlpha973?.activeFormatKey?.()||'tcg').toLowerCase(),sourceContext(),['main','extra','side'].map(z=>arr(W.deckState?.[z]).map(c=>[String(c.id??c.cardId??c.name),Number(c.qty??1)]))]);
 const phase=x=>String(x||'').toUpperCase().replace(/\s+/g,'');
 const fail=(status,issues=[])=>({status,pass:false,executionSucceeded:false,scope:SCOPE,certified:false,globalOptimalityProven:false,candidates:[],candidateCount:0,issues});
 const identity=s=>{
@@ -25,13 +27,14 @@ const identity=s=>{
 };
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function available(st){
+ if(W.YGOUpdates?.isPublishing===true)return [];
  if(st?.activePlayer!==0||!['MAIN1','MAIN2'].includes(phase(st.phase))||arr(st.chain).length||
     arr(st.pendingTriggers).length||arr(st.triggerQueue).length||arr(st.continuousEffects).length||arr(st.replacementEffects).length)return [];
  const own=st.zones[0],out=[];
  for(const x of arr(own.hand)){
   const c=card(x),bits=Number(c.typeBits),uid=String(x.uid||''),level=Number(c.level);
   if(!Number.isSafeInteger(bits)||!uid||/unofficial|skills|deckmaster/i.test(String(c.source||'')))continue;
-  if((bits&1)&&(bits&16)&&!(bits&(0x4000|0x1000000|0x2000000|0x4000000|0x800000|0x2000|0x40|0x80))&&
+  if((bits&1)&&(bits&16)&&!(bits&(0x20|0x800|0x4000|0x1000000|0x2000000|0x4000000|0x800000|0x2000|0x40|0x80))&&
       Number.isSafeInteger(level)&&level>=1&&level<=4&&c.statsKnown!==false&&
       st.normalSummonAvailable?.[0]===true&&arr(own.monster).length<5){
    out.push({type:'NORMAL_SUMMON',uid},{type:'NORMAL_SET',uid});
@@ -42,6 +45,8 @@ function available(st){
  return out;
 }
 function execute(before,action){
+ if(W.YGOUpdates?.isPublishing===true)return {pass:false,status:'DATA_UPDATE_IN_PROGRESS'};
+ if(before?.context?.dataVersion!==undefined&&before.context.dataVersion!==catalogHash())return {pass:false,status:'STALE_CATALOGUE_CONTEXT'};
  if(!action||!ACTIONS.includes(action.type))return {pass:false,status:'ACTION_NOT_SUPPORTED'};
  const accepted=available(before).some(x=>x.type===action.type&&x.uid===action.uid);
  if(!accepted)return {pass:false,status:'ACTION_PRECONDITION_FAILED'};
@@ -65,7 +70,10 @@ function execute(before,action){
 }
 function replay(line){
  try{
+  if(W.YGOUpdates?.isPublishing===true)return {pass:false,status:'DATA_UPDATE_IN_PROGRESS'};
   if(line?.scope!==SCOPE||line?.assumptions?.opponentPolicy!=='PASS'||line?.assumptions?.effectResolution!=='NONE')return {pass:false,status:'SCOPE_REQUIRED'};
+  if(line.context?.catalogSha256!==catalogHash())return {pass:false,status:'STALE_CATALOGUE_CONTEXT'};
+  if(!same(line.context,sourceContext()))return {pass:false,status:'STALE_SOURCE_CONTEXT'};
   if(!line.before||!Array.isArray(line.actions)||!line.actions.length||line.actions.length>5)return {pass:false,status:'TRACE_INVALID'};
   if(typeof line.deckFingerprint!=='string'||line.deckFingerprint!==fingerprint())return {pass:false,status:'STALE_DECK'};
   if(!Number.isInteger(line.openingSample)||line.openingSample<0||line.openingSample>9)return {pass:false,status:'OPENING_SAMPLE_INVALID'};
@@ -88,6 +96,7 @@ const outcome=s=>JSON.stringify({monsters:arr(s.zones[0].monster).map(x=>[card(x
 const objective=s=>({faceUpAtk:arr(s.zones[0].monster).reduce((n,x)=>n+(x.faceUp===true?Math.max(0,Number(card(x).atk)||0):0),0),setCards:arr(s.zones[0].spelltrap).length,monsters:arr(s.zones[0].monster).length,remainingHand:arr(s.zones[0].hand).length});
 let serial=0,active=null;
 async function search(opts={}){
+ if(W.YGOUpdates?.isPublishing===true)return fail('DATA_UPDATE_IN_PROGRESS');
  if(opts.opponentPolicy!=='PASS')return fail('EXPLICIT_PASSING_OPPONENT_REQUIRED',['Este modo supone que el rival pasa y no resuelve efectos; debe elegirse expresamente.']);
  if(active)return fail('SEARCH_ALREADY_RUNNING');
  const fmt=String(W.YGOAlpha973?.activeFormatKey?.()||'tcg').toLowerCase();
@@ -98,7 +107,7 @@ async function search(opts={}){
  if(poolAudit&&arr(poolAudit.errors).length)return fail('DECK_OUTSIDE_SUPPORTED_POOL',poolAudit.errors);
  const restrictions=W.YGOAlpha1263?.restrictionSnapshot1126?.(W.deckState,'tcg');
  if(arr(restrictions?.violations).length)return fail('DECK_RESTRICTED_BY_SNAPSHOT',restrictions.violations);
- const ownFp=fingerprint(),sample=Math.max(0,Math.min(9,Math.trunc(Number(opts.sample)||0))),runId=++serial;
+ const ownContext=sourceContext(),ownFp=fingerprint(),sample=Math.max(0,Math.min(9,Math.trunc(Number(opts.sample)||0))),runId=++serial;
  const maxDepth=Math.max(1,Math.min(5,Math.trunc(Number(opts.maxDepth)||3))),maxStates=Math.max(10,Math.min(2000,Math.trunc(Number(opts.maxStates)||250))),maxMs=Math.max(100,Math.min(10000,Number(opts.maxMs)||1800));
  const started=performance.now(),job={runId,cancelled:false};active=job;
  try{
@@ -109,6 +118,7 @@ async function search(opts={}){
   const opening=clone(before),queue=[{state:opening,actions:[]}],seen=new Set([outcome(opening)]),finals=new Map();let expanded=0,truncated=false;
   while(queue.length){
    if(job.cancelled||opts.signal?.aborted)return {...fail('CANCELLED'),runId};
+   if(W.YGOUpdates?.isPublishing===true)return {...fail('DATA_UPDATE_IN_PROGRESS'),runId};
    if(fingerprint()!==ownFp)return {...fail('STALE_DECK_CANCELLED'),runId};
    if(String(W.YGOAlpha973?.activeFormatKey?.()||'tcg').toLowerCase()!==fmt)return {...fail('STALE_FORMAT_CANCELLED'),runId};
    if(expanded>=maxStates||performance.now()-started>maxMs){truncated=true;break}
@@ -124,11 +134,12 @@ async function search(opts={}){
    }
    if(expanded%8===0)await new Promise(resolve=>setTimeout(resolve,0));
   }
+  if(W.YGOUpdates?.isPublishing===true||!same(ownContext,sourceContext())||fingerprint()!==ownFp)return {...fail('STALE_SOURCE_CANCELLED'),runId};
   const nodes=[...finals.values()].sort((a,b)=>{const x=objective(a.state),y=objective(b.state);return y.faceUpAtk-x.faceUpAtk||y.setCards-x.setCards||y.monsters-x.monsters||a.actions.length-b.actions.length});
-  const candidates=nodes.slice(0,5).map((n,i)=>({index:i+1,scope:SCOPE,before:clone(opening),state:n.state,actions:n.actions,openingSample:sample,deckFingerprint:ownFp,
+  const candidates=nodes.slice(0,5).map((n,i)=>({index:i+1,scope:SCOPE,before:clone(opening),state:n.state,actions:n.actions,openingSample:sample,deckFingerprint:ownFp,context:clone(ownContext),
    assumptions:{opponentPolicy:'PASS',effectResolution:'NONE',startingField:'EMPTY',phase:'MAIN 1'},objective:objective(n.state),certified:false,globalOptimalityProven:false}));
   for(const line of candidates){line.replay=replay(line);if(!line.replay.pass)throw Error('FINAL_REPLAY_REJECTED')}
-  return {status:candidates.length?'SUPPORTED_SCOPE_CANDIDATES':'NO_SUPPORTED_ACTIONS',pass:true,executionSucceeded:true,runId,scope:SCOPE,candidates,candidateCount:candidates.length,
+  return {status:candidates.length?'SUPPORTED_SCOPE_CANDIDATES':'NO_SUPPORTED_ACTIONS',pass:true,executionSucceeded:true,runId,scope:SCOPE,candidates,candidateCount:candidates.length,context:clone(ownContext),catalogSha256:ownContext.catalogSha256,deckFingerprint:ownFp,
    sample,expanded,distinctOutcomes:finals.size,truncated,enumerationComplete:!truncated,limits:{maxDepth,maxStates,maxMs},elapsedMs:Math.round(performance.now()-started),
    objective:'ATK de monstruos Normales boca arriba, después número de cartas colocadas; no es una evaluación competitiva.',
    unsupported:['Resolución de efectos','Respuestas del rival','Invocaciones Especiales','Combate'],certified:false,globalOptimalityProven:false};
@@ -161,8 +172,9 @@ function mount(){
  controls.append(sample,depth,start,stop,download);panel.append(controls);
  const status=text('p','Elige explícitamente el escenario para comenzar. Pueden existir menos de cinco resultados.');status.id='ygoSupportedStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');panel.append(status);
  const results=document.createElement('div');results.id='ygoSupportedResults';panel.append(results);
- const invalidate=()=>{if(!displayed)return;const currentFormat=String(W.YGOAlpha973?.activeFormatKey?.()||'tcg').toLowerCase();if(displayed.deckFingerprint!==fingerprint()||currentFormat!==displayedFormat){displayed=null;download.disabled=true;S.cancelSupportedSearch();results.replaceChildren();status.textContent='Las trazas anteriores se invalidaron al cambiar la baraja o el formato.'}};
+ const invalidate=()=>{if(!displayed)return;const currentFormat=String(W.YGOAlpha973?.activeFormatKey?.()||'tcg').toLowerCase();if(W.YGOUpdates?.isPublishing===true||displayed.deckFingerprint!==fingerprint()||currentFormat!==displayedFormat){displayed=null;download.disabled=true;S.cancelSupportedSearch();results.replaceChildren();status.textContent='Las trazas anteriores se invalidaron al cambiar la baraja, el catálogo o el formato.'}};
  W.addEventListener('ygo-ui-state-updated',invalidate);
+ W.addEventListener('ygo-catalog-updated',invalidate);
  stop.addEventListener('click',()=>{S.cancelSupportedSearch();status.textContent='Cancelación solicitada…'});
  start.addEventListener('click',async()=>{
   if(!pass.checked){status.textContent='Debes elegir explícitamente que el rival pasa y que no se resolverán efectos automáticos.';pass.focus();return}
@@ -171,7 +183,8 @@ function mount(){
    const result=await search({opponentPolicy:'PASS',sample:Number(sample.value),maxDepth:Number(depth.value),maxStates:300,maxMs:2000});
    S.lastSupportedSearch=result;
    if(!result.executionSucceeded){status.textContent='No se pudo explorar: '+result.status+(result.issues?.length?' · '+result.issues.map(x=>typeof x==='string'?x:JSON.stringify(x)).join('; '):'');displayed=null;return}
-   displayed={...result,deckFingerprint:fingerprint()};displayedFormat=String(W.YGOAlpha973?.activeFormatKey?.()||'tcg').toLowerCase();download.disabled=!result.candidateCount;
+   if(W.YGOUpdates?.isPublishing===true||result.deckFingerprint!==fingerprint()||!same(result.context,sourceContext())){displayed=null;status.textContent='El contexto cambió durante la búsqueda. Vuelve a explorar las preparaciones.';return;}
+   displayed=result;displayedFormat=String(W.YGOAlpha973?.activeFormatKey?.()||'tcg').toLowerCase();download.disabled=!result.candidateCount;
    status.textContent=result.candidateCount+' preparación(es) distintas con replay válido; '+result.expanded+' estados examinados; '+(result.truncated?'búsqueda truncada por límites.':'dominio de acciones agotado hasta la profundidad elegida.')+' No acredita el óptimo global ni la fuerza competitiva.';
    for(const line of result.candidates){
     const d=document.createElement('details');d.style.cssText='margin:8px 0;padding:8px;border:1px solid #1780aa;border-radius:8px;';

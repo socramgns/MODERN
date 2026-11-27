@@ -1,0 +1,14 @@
+{
+  "schema": "ygo-update-policy/v1",
+  "automatic": true,
+  "initialDelayMs": 15000,
+  "pollIntervalMs": 60000,
+  "catalogueTtlMs": 86400000,
+  "formatsTtlMs": 21600000,
+  "applicationTtlMs": 21600000,
+  "retryDelayMs": 900000,
+  "maxBackupBytes": 33554432,
+  "formats": ["tcg", "ocg", "goat"],
+  "applicationRepository": "socramgns/MODERN",
+  "applicationFeedBranch": "actualizaciones/analizador-yugioh"
+}

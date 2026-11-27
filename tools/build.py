@@ -122,11 +122,28 @@ def build():
     for number in manifest["scripts"]:
         html = html.replace(f"@@SCRIPT_{number:02d}@@", compiled["sources"][f"src/scripts/script-{number:02d}.js"])
     html = html.replace("@@SCRIPT_03@@", packed(cards)).replace("@@SCRIPT_05@@", packed(bundle))
-    header = "window.YGO_BUILD_MANIFEST=" + js_json(build_manifest) + ";\nwindow.YGO_CATALOG_MANIFEST=" + js_json(catalog_manifest) + ";\nwindow.YGO_OFFICIAL_CONTEXT_VERIFICATION=" + js_json(verification) + ";\nwindow.YGO_RULE_REFERENCES=" + js_json(references) + ";"
+    sqlite_bytes = (ROOT / 'src/vendor/sqlite/sql-wasm.wasm').read_bytes()
+    sqlite_receipt = json.loads((ROOT / 'src/vendor/sqlite/source-receipt.json').read_text())
+    if sqlite_receipt.get('name') != 'sql.js' or sqlite_receipt.get('version') != '1.14.2':
+        raise ValueError('Unreviewed SQLite parser release')
+    for filename in ['sql-wasm.js', 'sql-wasm.wasm', 'LICENSE']:
+        source = ROOT / 'src/vendor/sqlite' / filename
+        expected = sqlite_receipt.get('files', {}).get(filename, {})
+        if expected.get('sha256') != digest(source.read_bytes()) or expected.get('bytes') != source.stat().st_size:
+            raise ValueError('Vendored SQLite source integrity mismatch: ' + filename)
+    if len(sqlite_bytes) > 2 * 1024 * 1024:
+        raise ValueError('Embedded SQLite parser exceeds its build limit')
+    sqlite_asset = {'version': '1.14.2', 'sha256': digest(sqlite_bytes),
+                    'wasmBase64': base64.b64encode(sqlite_bytes).decode()}
+    policy = json.loads((ROOT / 'src/data/update-policy.json').read_text())
+    header = "window.YGO_BUILD_MANIFEST=" + js_json(build_manifest) + ";\nwindow.YGO_CATALOG_MANIFEST=" + js_json(catalog_manifest) + ";\nwindow.YGO_OFFICIAL_CONTEXT_VERIFICATION=" + js_json(verification) + ";\nwindow.YGO_RULE_REFERENCES=" + js_json(references) + ";\nwindow.YGO_UPDATE_SQLITE_ASSET=" + js_json(sqlite_asset) + ";\nwindow.YGO_UPDATE_POLICY=" + js_json(policy) + ";"
     html = html.replace("@@BUILD_MANIFEST@@", header)
     extensions = []
     for path in manifest["extensions"]:
         content = (ROOT / path).read_text()
+        if path == 'src/vendor/sqlite/sql-wasm.js':
+            license_text = (ROOT / 'src/vendor/sqlite/LICENSE').read_text().replace('*/', '* /')
+            content = '/* SQL.js 1.14.2 — MIT license\n' + license_text + '\n*/\n' + content
         if re.search(r"</script\s*>", content, re.I):
             raise ValueError(f"Unsafe inline script terminator in {path}")
         extensions.append(f'<script data-ygo-stable-module="{Path(path).stem}">\n{content}\n</script>')
@@ -140,6 +157,12 @@ def build():
     temporary.replace(output)
     report = {**build_manifest, "htmlSha256": digest(output.read_bytes()), "bytes": output.stat().st_size, "output": str(output.relative_to(ROOT))}
     (output.parent / "build-manifest.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    update_directory = ROOT / 'updates'
+    update_directory.mkdir(exist_ok=True)
+    application_release = {'schema': 'ygo-application-release/v1', 'revision': manifest['revision'],
+                           'buildId': report['buildId'], 'htmlSha256': report['htmlSha256'],
+                           'bytes': report['bytes'], 'htmlPath': 'Analizador_YuGiOh.html'}
+    (update_directory / 'app-version.json').write_text(json.dumps(application_release, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(report, ensure_ascii=False))
     return report
 

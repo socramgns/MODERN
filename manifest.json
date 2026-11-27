@@ -2,7 +2,7 @@
   "version": "Alpha 1263",
   "format": "ygo-deferred-bundle-v22",
   "canonicalId": "ygo-alpha-1263-canonical-release",
-  "revision": "2026.11-stable.24",
+  "revision": "2026.11-stable.25",
   "scripts": [
     0,
     1,
@@ -452,6 +452,8 @@
     }
   ],
   "extensions": [
+    "src/vendor/sqlite/sql-wasm.js",
+    "src/app/update-store.js",
     "src/app/catalog.js",
     "src/app/formats.js",
     "src/app/provenance.js",
@@ -494,7 +496,11 @@
     "src/app/data-quality.js",
     "src/app/deck-identity-review.js",
     "src/app/accessibility.js",
-    "src/app/release.js"
+    "src/app/release.js",
+    "src/app/catalog-updater.js",
+    "src/app/banlist-updater.js",
+    "src/app/app-updater.js",
+    "src/app/updates.js"
   ],
   "output": "dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html"
 }

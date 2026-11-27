@@ -352,19 +352,24 @@ const describe=value=>({id:value.id,name:value.name,description:value.descriptio
 function list(){return[...templates.values()].map(describe);}
 function get(id){if(typeof id!=='string'||!templates.has(id))throw Error('SCENARIO_EXAMPLE_UNKNOWN');return clone(templates.get(id));}
 let loading=false;
+const catalogHash=()=>W.YGO_CATALOG_MANIFEST?.cardsSha256||W.YGO_BUILD_MANIFEST?.catalogSha256||null;
+const runtimeBinding=()=>JSON.stringify([catalogHash(),W.YGO_BUILD_MANIFEST?.buildId,W.YGO_BUILD_MANIFEST?.catalogSha256]);
+function available(){if(W.YGOUpdates?.isPublishing===true)throw Error('CATALOGUE_UPDATE_IN_PROGRESS');}
+function unchanged(binding){available();if(runtimeBinding()!==binding)throw Error('SCENARIO_EXAMPLE_STALE_CONTEXT');}
 function preflight(spec){
+ available();
  const E=W.YGOComboEngine,U=W.YGOUIState,F=W.YGOFormats;if(!E?.createState)throw Error('SCENARIO_EXAMPLE_ENGINE_REQUIRED');
  const context=U?.getFormatContext?.();
  if(context?.snapshot&&(!F?.snapshotIdentity||F.snapshotIdentity(context.snapshot,'tcg')!==F.snapshotIdentity(W.BANLIST_PROFILES?.tcg,'tcg')))throw Error('Los ejemplos requieren la lista TCG incorporada. Exporta tu contexto y restablécelo antes de cargar el ejemplo.');
  const skills=W.deckState?.skills;if(skills!==undefined&&(!Array.isArray(skills)||skills.length))throw Error('Los ejemplos TCG no usan Skills. Guarda tu baraja y carga un contexto TCG sin Skills antes de continuar.');
  return E.createState(spec);
 }
-async function load(id){const spec=get(id);if(loading)throw Error('SCENARIO_EXAMPLE_BUSY');loading=true;try{
+async function load(id){available();const spec=get(id);if(loading)throw Error('SCENARIO_EXAMPLE_BUSY');loading=true;try{
  const C=W.YGOComboWorkbench,A=W.YGOAdvancedWorkbench;if(!C?.loadScenario||!A?.initialize||!A?.report)throw Error('SCENARIO_EXAMPLE_WORKBENCH_REQUIRED');
  const ready=await Promise.all([C.ready,A.ready,W.YGODataCatalog?.ready,W.YGOUIState?.ready]);if(ready.some(value=>value===false))throw Error('SCENARIO_EXAMPLE_WORKBENCH_NOT_READY');
- if(C.isBusy||A.isBusy)throw Error('SCENARIO_EXAMPLE_BUSY');preflight(spec);
- const imported=await C.loadScenario(spec);if(imported?.pass!==true)throw Error('SCENARIO_EXAMPLE_IMPORT_REJECTED');
- await A.initialize({goal:spec.goal});
+ available();if(C.isBusy||A.isBusy)throw Error('SCENARIO_EXAMPLE_BUSY');const binding=runtimeBinding(),initial=preflight(spec);spec.context=clone(initial.context);
+ const imported=await C.loadScenario(spec);unchanged(binding);if(imported?.pass!==true)throw Error('SCENARIO_EXAMPLE_IMPORT_REJECTED');
+ await A.initialize({goal:spec.goal});unchanged(binding);
  return{pass:true,status:'SCENARIO_EXAMPLE_LOADED',id,name:spec.name,message:'Ejemplo cargado. El campo inicial es un supuesto declarado; selecciona y ejecuta cada acción en el laboratorio.',steps:clone(spec.tutorial.steps),report:clone(A.report())};
  }finally{loading=false;}}
 W.YGOScenarioExamples=Object.freeze({version:'self-contained-physical-examples-v9',list,get,load,get isBusy(){return loading;}});

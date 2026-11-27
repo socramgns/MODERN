@@ -53,7 +53,7 @@ function witnessMatches(field,expected,witness){
  return true;
 }
 async function review(evidence){
- const issues=[];
+ const issues=[],reviewHash=hash();
  if(!plain(evidence)||evidence.schema!=='ygo-provenance-evidence/v1')return fail(['EVIDENCE_SCHEMA_REQUIRED']);
  if(!hash()||evidence.catalogueHash!==hash())issues.push('CATALOGUE_HASH_MISMATCH');
  if(!Number.isSafeInteger(evidence.cardId)||evidence.cardId<1)issues.push('CARD_ID_INVALID');
@@ -72,6 +72,7 @@ async function review(evidence){
  if(issues.length)return fail(issues);
  let observed;
  try{observed=await sha256(document.content)}catch(e){return fail([String(e?.message||e)],'VERIFICATION_UNAVAILABLE')}
+ if(hash()!==reviewHash)return fail(['CATALOGUE_CHANGED_DURING_REVIEW'],'STALE_CATALOGUE_CONTEXT');
  if(observed!==document.sha256)return fail(['DOCUMENT_HASH_MISMATCH']);
  let documentText=document.content;
  if(/html/i.test(String(document.contentType||''))){const Parser=W.DOMParser||globalThis.DOMParser;if(typeof Parser==='function')documentText=new Parser().parseFromString(document.content,'text/html').body.textContent;else documentText=document.content.replace(/<[^>]*>/g,' ');}
@@ -90,7 +91,7 @@ async function review(evidence){
  const retrieval=plain(evidence.retrieval)?evidence.retrieval:null;
  const matchingReceipt=!!retrieval&&retrieval.method==='HTTPS_TLS_VALIDATED'&&retrieval.documentSha256===observed&&authority(retrieval.finalUrl).kind===source.kind&&new URL(retrieval.finalUrl).href===source.url&&validDate(retrieval.retrievedAt);
  return{schema:'ygo-provenance-review/v1',pass:true,status:source.kind==='OFFICIAL_DOCUMENT'?'OFFICIAL_DOCUMENT_FIELDS_REVIEWED':'TECHNICAL_DOCUMENT_FIELDS_REVIEWED',
-  catalogueHash:hash(),cardId:evidence.cardId,authorityUrl:source.url,authorityKind:source.kind,documentSha256:observed,
+  catalogueHash:reviewHash,cardId:evidence.cardId,authorityUrl:source.url,authorityKind:source.kind,documentSha256:observed,
   fieldsVerified:Object.keys(fields),fields,reviewedAt:evidence.reviewedAt,reviewer:{name:evidence.reviewer.name.trim(),method:expectedMethod},
   transportReceipt:matchingReceipt?'MATCHING_EXTERNAL_RECEIPT_UNAUTHENTICATED':'NOT_PROVIDED_OR_INCONSISTENT',
   independentlyVerified:false,officialIdentityCertified:false,universalCertified:false,
@@ -102,6 +103,7 @@ function load(){
  }catch(e){lastStorageError=String(e?.message||e);return null;}
 }
 async function importEvidence(input){
+ const importHash=hash();
  const artifacts=Array.isArray(input)?input:input?.schema==='ygo-provenance-export/v1'?input.artifacts:[input];
  if(!Array.isArray(artifacts)||!artifacts.length||artifacts.length>100)return fail(['ONE_TO_ONE_HUNDRED_ARTIFACTS_REQUIRED']);
  let serialized;try{serialized=JSON.stringify(artifacts);if(new TextEncoder().encode(serialized).length>MAX_BYTES)throw Error('IMPORT_EXCEEDS_FOUR_MIB')}catch(e){return fail([String(e?.message||e)])}
@@ -118,14 +120,15 @@ async function importEvidence(input){
  }
  const combined=new Map();for(let i=0;i<previous.artifacts.length;i++){const artifact=previous.artifacts[i],r=await review(artifact);if(!r.pass)return fail(['SAVED_PROVENANCE_BINDING_INVALID_PRESERVED',...r.issues],'STORAGE_ERROR');combined.set(r.cardId+'|'+r.documentSha256+'|'+r.authorityUrl,{artifact,review:r});}
  for(let i=0;i<artifacts.length;i++){const r=reviews[i];combined.set(r.cardId+'|'+r.documentSha256+'|'+r.authorityUrl,{artifact:artifacts[i],review:r});}
- const value={schema:'ygo-provenance-store/v1',catalogueHash:hash(),artifacts:[...combined.values()].map(x=>x.artifact),reviews:[...combined.values()].map(x=>x.review)};
+ if(hash()!==importHash||reviews.some(r=>r.catalogueHash!==importHash))return{...fail(['CATALOGUE_CHANGED_DURING_IMPORT'],'STALE_CATALOGUE_CONTEXT'),storedDatasetPreserved:true};
+ const value={schema:'ygo-provenance-store/v1',catalogueHash:importHash,artifacts:[...combined.values()].map(x=>x.artifact),reviews:[...combined.values()].map(x=>x.review)};
  try{const encoded=JSON.stringify(value);if(new TextEncoder().encode(encoded).length>MAX_BYTES)throw Error('SAVED_EVIDENCE_EXCEEDS_FOUR_MIB');localStorage.setItem(KEY,encoded);if(localStorage.getItem(KEY)!==encoded)throw Error('WRITE_NOT_CONFIRMED')}
  catch(e){let rollback=false;try{if(previousRaw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previousRaw);rollback=localStorage.getItem(KEY)===previousRaw}catch(_){}lastStorageError=String(e?.message||e);return{...fail([lastStorageError],'STORAGE_ERROR'),rollbackConfirmed:rollback}}
  lastStorageError=null;return{pass:true,status:'DOCUMENT_REVIEWS_SAVED',accepted:reviews.length,total:combined.size,independentlyVerified:false,officialIdentityCertified:false,universalCertified:false};
 }
-async function auditStored(){const saved=load();if(!saved)return fail(['SAVED_PROVENANCE_INVALID_PRESERVED'],'STORAGE_ERROR');if(saved.catalogueHash!==hash())return fail(['CATALOGUE_HASH_MISMATCH'],'STALE_SAVED_CONTEXT');const reviews=[];for(let index=0;index<saved.artifacts.length;index++){const r=await review(saved.artifacts[index]);if(!r.pass)return{...r,index,storedDatasetPreserved:true};reviews.push(r);}return{pass:true,status:'SAVED_DOCUMENTS_RECHECKED',count:reviews.length,reviews,independentlyVerified:false,officialIdentityCertified:false};}
+async function auditStored(){const saved=load(),auditHash=hash();if(!saved)return fail(['SAVED_PROVENANCE_INVALID_PRESERVED'],'STORAGE_ERROR');if(saved.catalogueHash!==auditHash)return fail(['CATALOGUE_HASH_MISMATCH'],'STALE_SAVED_CONTEXT');const reviews=[];for(let index=0;index<saved.artifacts.length;index++){const r=await review(saved.artifacts[index]);if(!r.pass)return{...r,index,storedDatasetPreserved:true};reviews.push(r);}if(hash()!==auditHash)return{...fail(['CATALOGUE_CHANGED_DURING_AUDIT'],'STALE_SAVED_CONTEXT'),storedDatasetPreserved:true};return{pass:true,status:'SAVED_DOCUMENTS_RECHECKED',count:reviews.length,reviews,independentlyVerified:false,officialIdentityCertified:false};}
 function clear(options={}){const saved=load();if(!saved)return fail(['SAVED_PROVENANCE_INVALID_PRESERVED'],'STORAGE_ERROR');if(options.confirmCatalogueHash!==saved.catalogueHash)return fail(['EXPLICIT_SAVED_CATALOGUE_HASH_REQUIRED']);try{localStorage.removeItem(KEY);if(localStorage.getItem(KEY)!==null)throw Error('CLEAR_NOT_CONFIRMED');lastStorageError=null;return{pass:true,status:'REVIEWS_CLEARED'};}catch(e){lastStorageError=String(e?.message||e);return fail([lastStorageError],'STORAGE_ERROR')}}
-function exportEvidence(){const saved=load();return{schema:'ygo-provenance-export/v1',catalogueHash:hash(),exportedAt:new Date().toISOString(),artifacts:saved?.artifacts||[],reviews:saved?.reviews||[],storageError:lastStorageError,backlog:backlog(),independentlyVerified:false,officialIdentityCertified:false};}
+function exportEvidence(){const saved=load(),activeHash=hash(),savedHash=saved?.catalogueHash||activeHash;return{schema:'ygo-provenance-export/v1',catalogueHash:savedHash,activeCatalogueHash:activeHash,status:!saved?'SAVED_DATA_INVALID':savedHash!==activeHash?'STALE_CATALOGUE_CONTEXT':'CURRENT_CATALOGUE_CONTEXT',exportedAt:new Date().toISOString(),artifacts:saved?.artifacts||[],reviews:saved?.reviews||[],storageError:lastStorageError,backlog:backlog(),independentlyVerified:false,officialIdentityCertified:false};}
 function status(){const saved=load(),current=saved?.catalogueHash===hash(),reviewRows=current?arr(saved?.reviews):[];return{schema:'ygo-provenance-status/v1',catalogueHash:hash(),savedCatalogueHash:saved?.catalogueHash||null,status:!saved?'SAVED_DATA_INVALID':!current?'STALE_CATALOGUE_CONTEXT':reviewRows.length?'DOCUMENT_REVIEWS_AVAILABLE':'NO_DOCUMENT_REVIEWS',
   reviewedArtifacts:reviewRows.length,reviewedCardIds:[...new Set(reviewRows.map(r=>r.cardId))],officialDocumentReviews:reviewRows.filter(r=>r.authorityKind==='OFFICIAL_DOCUMENT').length,technicalDocumentReviews:reviewRows.filter(r=>r.authorityKind==='SECONDARY_TECHNICAL_SOURCE').length,
   storageError:lastStorageError,backlogCounts:backlog().classifications,independentlyVerified:false,officialIdentityCertified:false,universalCertified:false};}

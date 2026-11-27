@@ -63,8 +63,8 @@ jobs:
                       browser = engine.launch(headless=True, args=['--no-sandbox'] if name == 'chromium' else [])
                       try:
                           page = browser.new_page()
-                          page.set_content('<!doctype html><title>R24 runtime check</title><p>Ready</p>')
-                          assert page.title() == 'R24 runtime check'
+                          page.set_content('<!doctype html><title>R25 runtime check</title><p>Ready</p>')
+                          assert page.title() == 'R25 runtime check'
                           checks.append({'engine': name, 'version': browser.version, 'title': page.title(), 'pass': True})
                       finally:
                           browser.close()
@@ -72,7 +72,7 @@ jobs:
                       checks.append({'engine': name, 'pass': False, 'error': str(error)[-2400:]})
           for check in checks:
               text = json.dumps(check, ensure_ascii=False, separators=(',', ':'))
-              print('::warning title=R24_RUNTIME_CHECK::' + text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
+              print('::warning title=R25_RUNTIME_CHECK::' + text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
           assert len(checks) == 3 and all(check['pass'] for check in checks), 'One or more browser runtime checks failed'
           PY
       # Estas comprobaciones son idempotentes sobre los binarios de la imagen.
@@ -104,7 +104,7 @@ jobs:
           result = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True)
           checks['rootAfter'] = {'returncode': result.returncode, 'output': (result.stdout + result.stderr)[-1800:]}
           text = json.dumps(checks, ensure_ascii=False, separators=(',', ':'))
-          print('::warning title=R24_GIT_RUNTIME::' + text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
+          print('::warning title=R25_GIT_RUNTIME::' + text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
           assert checks['gitMetadataPresent'] and result.returncode == 0
           assert Path(result.stdout.strip()).resolve() == workspace_directory
           with sync_playwright() as runtime:
@@ -135,8 +135,13 @@ jobs:
         timeout-minutes: 1
         run: |
           python - <<'PY'
-          import hashlib, html, json, os
+          import ast, hashlib, html, json, os
           from pathlib import Path
+          runner = ast.parse(Path('tests/run_all.py').read_text())
+          command_lists = [node.value for node in ast.walk(runner) if isinstance(node, ast.Assign)
+                           and any(isinstance(target, ast.Name) and target.id == 'commands' for target in node.targets)]
+          assert len(command_lists) == 1 and isinstance(command_lists[0], ast.List), 'Expected one explicit suite command list'
+          expected_groups = len(command_lists[0].elts) + 2
           path = Path('dist/validation-summary.json')
           build_path = Path('dist/build-manifest.json')
           build = json.loads(build_path.read_text()) if build_path.is_file() else {}
@@ -146,18 +151,20 @@ jobs:
               rows = report.get('suites', [])
               failed = [row.get('name', 'UNNAMED_GROUP') for row in rows if row.get('pass') is not True]
               binding_matches = (report.get('buildId') == build.get('buildId') and report.get('htmlSha256') == build.get('htmlSha256'))
-              result = {'schema': 'ygo-ci-result-summary/v1', 'pass': report.get('pass') is True and len(rows) == 95 and not failed and binding_matches,
+              result = {'schema': 'ygo-ci-result-summary/v1', 'pass': report.get('pass') is True and len(rows) == expected_groups and not failed and binding_matches,
                         'buildId': report.get('buildId'), 'htmlSha256': report.get('htmlSha256'), 'groups': len(rows),
+                        'expectedGroups': expected_groups,
                         'failed': failed, 'buildBindingMatches': binding_matches, 'rawReportSha256': hashlib.sha256(raw).hexdigest(),
                         'sourceCommit': os.environ.get('GITHUB_SHA'), 'sourceRun': os.environ.get('GITHUB_RUN_ID')}
           else:
               result = {'schema': 'ygo-ci-result-summary/v1', 'pass': False, 'buildId': build.get('buildId'),
-                        'htmlSha256': build.get('htmlSha256'), 'groups': None, 'failed': [],
+                        'htmlSha256': build.get('htmlSha256'), 'groups': None, 'expectedGroups': expected_groups, 'failed': [],
                         'error': 'No se generó dist/validation-summary.json.', 'sourceCommit': os.environ.get('GITHUB_SHA'),
                         'sourceRun': os.environ.get('GITHUB_RUN_ID')}
           text = json.dumps(result, ensure_ascii=False, separators=(',', ':'))
-          print('::warning title=R24_CI_RESULT::' + text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
-          Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('<h1>Resultado R24</h1><pre>' + html.escape(text) + '</pre>')
+          print('::warning title=R25_CI_RESULT::' + text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
+          Path(os.environ['GITHUB_STEP_SUMMARY']).write_text('<h1>Resultado R25</h1><pre>' + html.escape(text) + '</pre>')
+          assert result['pass'] is True, 'The complete suite report must match the verified build and expected group count'
           PY
       - name: Guardar los informes
         if: always()
@@ -172,3 +179,37 @@ jobs:
             tests/*-results.json
             tests/*.log
           retention-days: 14
+
+  # Solo este trabajo recibe escritura; verify y el workflow conservan lectura.
+  # El programa valida de nuevo repositorio, commit, rama, versión y bytes antes
+  # de crear un push normal dirigido únicamente a la rama de actualizaciones.
+  publish:
+    needs: verify
+    if: >-
+      github.event_name == 'push' &&
+      github.repository == 'socramgns/MODERN' &&
+      startsWith(github.ref, 'refs/heads/entrega/analizador-yugioh-estable')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: ygo-application-update-feed
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publicar el HTML verificado en el canal dedicado
+        env:
+          YGO_SOURCE_COMMIT: ${{ github.sha }}
+          YGO_SOURCE_BRANCH: ${{ github.ref_name }}
+        run: >-
+          python tools/publish_update_feed.py
+          --source-commit "$YGO_SOURCE_COMMIT"
+          --source-branch "$YGO_SOURCE_BRANCH"
