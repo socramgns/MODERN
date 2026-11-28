@@ -114,7 +114,7 @@ def new_online_page(context):
 
 def run(url=None, evidence_dir=None, fixtures_dir=None, catalog_dir=None):
     build = json.loads((ROOT / 'dist/build-manifest.json').read_text())
-    assert build['revision'] == '2026.11-stable.25.1', 'Build the final R25 artifact before this GUI test'
+    assert build['revision'] == '2026.11-stable.25.2', 'Build the final R25 artifact before this GUI test'
     artifact = ROOT / build['output']
     document = artifact.read_bytes()
     digest = sha(document)

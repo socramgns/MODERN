@@ -320,7 +320,7 @@ async function rollbackSnapshot(format){
 async function refreshSnapshot(format,loader,options={}){
  const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};
  if(refreshes.has(key))return refreshes.get(key);
- seedSnapshots();const previous=getSnapshot(key),generation=generations.get(key)||0,profile=W.BANLIST_PROFILES?.[key];
+ seedSnapshots();const previous=getSnapshot(key),generation=generations.get(key)||0,profile=W.BANLIST_PROFILES?.[key],rawProfile=profile?clone(profile):null,rawData=profile?.data;
  const job=(async()=>{const attempted=new Date(options.now===undefined?Date.now():Number(new Date(options.now))).toISOString();try{
   if(!loader&&(options.online===false||W.navigator?.onLine===false)){await metadata(key,{lastAttemptAt:attempted,lastStatus:'OFFLINE'});return{pass:false,status:'OFFLINE_USING_LAST_GOOD',previousPreserved:!!previous,snapshot:previous};}
   const staged=clone(profile||{format:key});delete staged.data;
@@ -331,7 +331,25 @@ async function refreshSnapshot(format,loader,options={}){
   const stored=await installSnapshot(key,candidate,{...options,managed:!loader,persist:options.persist??!loader,expectedGeneration:generation});if(!stored.pass)throw Error(stored.error||stored.issues?.join(', ')||stored.status);
   return{...stored,status:'SNAPSHOT_REFRESHED'};
  }catch(error){
-  const retained=getSnapshot(key);if(profile&&retained){profile.data=clone(retained.data);profile.date=retained.effectiveDate;profile.officialEffective=retained.effectiveDate;for(const field of ['source','version','effectiveDate','effectiveMonth','datePrecision','mode'])profile[field]=retained[field];}
+  const retained=getSnapshot(key);
+  const sameProfile=profile&&W.BANLIST_PROFILES?.[key]===profile&&(generations.get(key)||0)===generation;
+  const recoverMissing=sameProfile&&!Array.isArray(rawProfile.data)&&!Array.isArray(profile.data)&&retained;
+  if(sameProfile&&(loader&&Array.isArray(rawProfile.data)||recoverMissing)){
+   // Managed providers only receive a staged copy. Preserve the live profile,
+   // including legitimate passcode hydration while a request was pending.
+   // Explicit legacy loaders may mutate globals and need their raw rollback.
+   const restore=clone(loader?rawProfile:profile);
+   if(recoverMissing){
+    restore.data=clone(retained.data);
+    if(!date(restore.date))restore.date=retained.effectiveDate;
+    for(const field of ['officialEffective','source','version','effectiveDate','effectiveMonth','datePrecision','mode'])if(!own(restore,field))restore[field]=field==='officialEffective'?retained.effectiveDate:retained[field];
+   }
+   if(JSON.stringify(profile)!==JSON.stringify(restore)){
+    if(Array.isArray(rawData)&&JSON.stringify(rawData)===JSON.stringify(rawProfile.data))restore.data=rawData;
+    for(const field of Object.keys(profile))delete profile[field];
+    Object.assign(profile,restore);
+   }
+  }
   if((generations.get(key)||0)===generation)await metadata(key,{lastAttemptAt:attempted,lastStatus:'FAILED',lastFailure:String(error?.message||error)});
   return{pass:false,status:previous?'REFRESH_FAILED_USING_PREVIOUS_SNAPSHOT':'REFRESH_FAILED_NO_USABLE_SNAPSHOT',error:String(error?.message||error),previousPreserved:!!previous,snapshot:retained};
  }finally{refreshes.delete(key)}})();refreshes.set(key,job);return job;
