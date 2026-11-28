@@ -1,0 +1,2 @@
+# Historical evidence must retain its originally captured bytes.
+* -text -eol whitespace=-blank-at-eol,-blank-at-eof

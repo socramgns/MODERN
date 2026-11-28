@@ -1,0 +1,26 @@
+{
+  "schema": "ygo-portable-capture-map/v1",
+  "captures": [
+    {
+      "originalPath": "/workspace/r25-validation/patch252/remote-ci/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49-run-46089451794.html",
+      "portablePath": "evidence/revision25/remote-ci/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49-run-46089451794.html",
+      "sha256": "124f2fd44c9f7f6dc401f356355006d3643a21f2f24408a1b2a83b0e0ef23b98",
+      "bytes": 175863,
+      "url": "https://github.com/socramgns/MODERN/actions/runs/46089451794"
+    },
+    {
+      "originalPath": "/workspace/r25-validation/patch252/remote-ci/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49-job-140806687456.html",
+      "portablePath": "evidence/revision25/remote-ci/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49-job-140806687456.html",
+      "sha256": "bb5ead50d0a274750339f8bc1fa9b7a753c88ebe91e086f1e6f35f4e828fbee4",
+      "bytes": 178236,
+      "url": "https://github.com/socramgns/MODERN/actions/runs/46089451794/job/140806687456"
+    },
+    {
+      "originalPath": "/workspace/r25-validation/patch252/remote-ci/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49-job-140816692517.html",
+      "portablePath": "evidence/revision25/remote-ci/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49-job-140816692517.html",
+      "sha256": "a2902eb975edc26d2a6355c09d1a484bcf04cd17ca84af9d79c10774c06a4409",
+      "bytes": 155826,
+      "url": "https://github.com/socramgns/MODERN/actions/runs/46089451794/job/140816692517"
+    }
+  ]
+}

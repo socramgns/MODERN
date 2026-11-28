@@ -1,0 +1,2 @@
+# Captures, logs and verification helpers retain their observed bytes.
+* -text -eol whitespace=-blank-at-eol,-blank-at-eof

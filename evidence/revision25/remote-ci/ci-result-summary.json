@@ -1,0 +1,13 @@
+{
+  "schema": "ygo-ci-result-summary/v1",
+  "pass": true,
+  "buildId": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "htmlSha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+  "groups": 104,
+  "expectedGroups": 104,
+  "failed": [],
+  "buildBindingMatches": true,
+  "rawReportSha256": "d90f9ea38cecfc816b61eb7611bfc22c53d13ae9534ad188a81a310cc65c4021",
+  "sourceCommit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
+  "sourceRun": "46089451794"
+}

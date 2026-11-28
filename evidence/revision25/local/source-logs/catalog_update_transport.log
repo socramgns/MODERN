@@ -1,0 +1,19 @@
+PASS vendored package provenance and exact embedded WASM
+PASS immutable GitHub discovery and unchanged commit
+PASS real SQLite addition, exact setcode, precedence, names and unknowns
+PASS HTTP403 raw fallback requires both full matching reads
+PASS raw branch race aborts before candidate publication
+PASS raw fallback unchanged inventory preserves pinned active data
+PASS failed transport, partial body and fixed source guards
+PASS bad SQLite header, truncated pages and corrupt SQLite integrity
+PASS duplicate IDs, missing text and technical column validation
+PASS alias self loops and cross-card cycles rejected
+PASS immutable source receipts, parser digest and validator rejection
+PASS real cached five-CDB snapshot parsed from original bytes
+PASS fresh browser vendor initializes embedded WASM through production catalogue path
+PASS production API transport rejection falls back to two raw reads with fresh embedded parser
+PASS malformed or unsafe successful API responses never downgrade to raw branch reads
+PASS caller cancellation never triggers discovery fallback
+PASS CORS hidden compression headers accept decoded CDB bytes while structure and explicit lengths remain checked
+{"pass":true,"groups":17,"sqliteVersion":"SQL.js 1.14.2","realCachedSourceBytes":true,"liveNetworkUsed":false}
+

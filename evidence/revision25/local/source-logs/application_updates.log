@@ -1,0 +1,143 @@
+{
+  "pass": true,
+  "total": 34,
+  "tests": [
+    {
+      "name": "Module load performs no requests and reports a fixed repository with no automatic installation",
+      "pass": true
+    },
+    {
+      "name": "A newer release is pinned to the immutable feed commit and only small metadata is persisted",
+      "pass": true
+    },
+    {
+      "name": "Verified download returns exact bytes and a Blob without executing scripts or changing the current build",
+      "pass": true
+    },
+    {
+      "name": "The current revision and build return UP_TO_DATE and cannot be offered as a newer download",
+      "pass": true
+    },
+    {
+      "name": "Older releases are rejected without replacing previous metadata",
+      "pass": true
+    },
+    {
+      "name": "Same revision with a different build and newer revision with the old build are rejected",
+      "pass": true
+    },
+    {
+      "name": "Revision ordering compares numbers and supports a future numeric maintenance revision",
+      "pass": true
+    },
+    {
+      "name": "Wrong repositories, paths and configurable unsafe URLs are rejected before a request",
+      "pass": true
+    },
+    {
+      "name": "Manifest URLs cannot escape the exact HTTPS repository and immutable path",
+      "pass": true
+    },
+    {
+      "name": "Malformed build, digest, size, source commit and branch fields are rejected",
+      "pass": true
+    },
+    {
+      "name": "API rejection permits a hash-bound raw branch fallback",
+      "pass": true
+    },
+    {
+      "name": "An unavailable API also permits branch fallback without changing TLS or credentials",
+      "pass": true
+    },
+    {
+      "name": "A successful malformed API response does not fall back to a mutable branch",
+      "pass": true
+    },
+    {
+      "name": "Redirects and foreign final response URLs are rejected rather than followed",
+      "pass": true
+    },
+    {
+      "name": "A branch manifest change during download aborts even when the HTML hash and size still match",
+      "pass": true
+    },
+    {
+      "name": "A manifest replaced between check and download aborts before HTML retrieval",
+      "pass": true
+    },
+    {
+      "name": "Tampered candidate URLs and source metadata are rejected without publishing a candidate",
+      "pass": true
+    },
+    {
+      "name": "Wrong HTML digest is rejected and the previous successful check remains intact",
+      "pass": true
+    },
+    {
+      "name": "Declared sizes and truncated bodies are rejected, including chunked bodies without Content-Length",
+      "pass": true
+    },
+    {
+      "name": "Interrupted response streams preserve previous state and never return a verified file",
+      "pass": true
+    },
+    {
+      "name": "Partial HTTP responses are rejected even when their bytes could match",
+      "pass": true
+    },
+    {
+      "name": "Chunked complete HTML is verified using the actual complete bytes",
+      "pass": true
+    },
+    {
+      "name": "CORS can hide gzip encoding while exposing compressed Content-Length; decoded HTML still verifies",
+      "pass": true
+    },
+    {
+      "name": "Hidden CORS encoding never bypasses the actual decoded size or digest checks",
+      "pass": true
+    },
+    {
+      "name": "Matching hashes cannot pass non-HTML data, missing build metadata or a truncated HTML document",
+      "pass": true
+    },
+    {
+      "name": "HTML metadata must match the advertised build and revision and the known application",
+      "pass": true
+    },
+    {
+      "name": "Executable or duplicate inline metadata is never evaluated or accepted as JSON",
+      "pass": true
+    },
+    {
+      "name": "Malformed and oversized manifests fail without committing any check",
+      "pass": true
+    },
+    {
+      "name": "A failed fetch after a previous check preserves the previous persisted release",
+      "pass": true
+    },
+    {
+      "name": "Storage transaction failure preserves the previous candidate and does not return success",
+      "pass": true
+    },
+    {
+      "name": "Unavailable persistence still permits an explicit verified download and reports non-durability",
+      "pass": true
+    },
+    {
+      "name": "A persisted candidate can be restored for download, while corrupt saved checks are rejected",
+      "pass": true
+    },
+    {
+      "name": "Aborted requests do not silently retry against the mutable feed",
+      "pass": true
+    },
+    {
+      "name": "Overlapping requests are rejected and do not race persisted state",
+      "pass": true
+    }
+  ]
+}
+

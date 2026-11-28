@@ -1,0 +1,14 @@
+{
+  "schema": "ygo-remote-evidence-index/v1",
+  "revision": "2026.11-stable.24",
+  "candidateCommit": "9977424e6bacee97dc607fa94cd894c46d3db557",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/44848581354",
+  "primaryAcceptance": "evidence/release-acceptance.json",
+  "observation": "evidence/revision24/remote-ci/acceptance-observation.json",
+  "sourceBinding": "evidence/revision24/local/candidate-source-proof.json",
+  "actualCompactSummary": "evidence/revision24/remote-ci/ci-result-summary.json",
+  "fullRawReportDownloaded": false,
+  "rawHashRecomputed": false,
+  "historicalAcceptedR23": "evidence/history/revision23-accepted/",
+  "notes": "Only the latest accepted run/job captures are copied; polling history is retained as external support and earlier overwritten snapshots are not claimed byte-preserved."
+}

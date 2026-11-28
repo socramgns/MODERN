@@ -1,46 +1,65 @@
-# Desarrollo y entrega · revisión 24
+# Desarrollo y entrega · revisión 25.2
 
-El HTML único se genera desde `src`, `manifest.json` y `tools/build.py`. El uso final no requiere herramientas de desarrollo. Build `2d7de2e019f18f6524de0f72d8575ec12a981d145e360cd897397b2680a8c0c7`; SHA-256 del HTML `0d955d44e782d57db880a68b2dac80ad288172e570da647e6753cc8d1f6eb63c`; **7.546.537 bytes**, **135 archivos JavaScript** y **32 ejemplos**.
+El HTML único se genera desde `src`, `manifest.json` y `tools/build.py`. El usuario final no necesita herramientas de desarrollo. Build `540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e`; SHA-256 del HTML `381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300`; **8.609.847 bytes**, **141 archivos JavaScript** y **32 ejemplos**.
 
-## Módulos y contratos
+El candidato aceptado de R25.2 es `d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49`, con [CI remoto](https://github.com/socramgns/MODERN/actions/runs/46089451794) **104/104 grupos**: 102 comandos más sintaxis y conservación del artefacto. El resumen compacto observado `R25_CI_RESULT` vincula commit, ejecución, build y SHA-256. El trabajo de publicación y la descarga HTTPS real del feed tienen evidencias separadas. No se descargó el informe remoto completo ni se recalculó su hash anunciado sobre bytes recuperados.
 
-Los cuatro módulos añadidos son `priority-fusions.js`, `priority-responses-expanded.js`, `card-profiles-expanded.js` y `metalfoes-effects.js`. Utilizan los registros de prioridad, disparos y llegadas físicas existentes; el catálogo se hidrata antes de registrar perfiles dependientes de sus datos. Las referencias secundarias archivadas se leen como documentación, nunca como código de reglas ejecutable.
+## Módulos y contratos de actualización
 
-`priorityMode`, `triggerOrderMode` y `damageStepMode` mantienen sus dependencias declaradas. Los adaptadores separan costes/objetivos de activación y elecciones de resolución; no llaman a los paquetes atómicos anteriores para simular una cadena. El registro físico conserva UID, propietario, controlador, destino e historial apropiado. Los disparos de ambos jugadores se recogen antes de cerrar SEGOC y se difieren durante una cadena en curso. Las restricciones de Shaman impiden abrir oportunidades Extra prohibidas sin crear un bloqueo pendiente.
+R25 conserva los perfiles y 32 ejemplos de R24 y añade seis componentes: `update-store.js`, las extensiones de `catalog.js`, `catalog-updater.js`, `banlist-updater.js`, `app-updater.js` y `updates.js`. SQLite/SQL.js y su WASM se incluyen en el HTML con sus licencias; el analizador no necesita un parser externo de CDN para actualizar el catálogo.
 
-Invocation, Branded Fusion y Metalfoes Fusion eligen materiales al resolver. Branded aplica su restricción de todo el turno; Lubellion conserva su descarte y uso por nombre y aplica las restricciones restantes al resolver sin negación. Un efecto de Mágica/Trampa mantiene su tipo y sus propias respuestas. Las restricciones de estos perfiles se detallan en [Uso R24](USO_REGLAS_REVISION24.md).
+`YGOUpdateStore` guarda snapshots actuales y anteriores con hashes en transacciones de IndexedDB. La instalación publica el nuevo estado después de guardar; una escritura fallida conserva el estado anterior. La importación de una copia comprueba su integridad y los payloads internos antes del commit conjunto. La reversión utiliza la copia anterior validada.
 
-Librarian y Cyber Twin registran su procedimiento/historial para Reborn. El reemplazo de Chengying no activa una cadena ni paga un coste de activación; su estadística continua usa el cálculo central existente. Los efectos que barajan antes de robar conservan una resolución desconocida pendiente. El expediente de datos exactos genera una copia revisable y no modifica silenciosamente el catálogo ni la baraja.
+`YGODataCatalog` separa el fingerprint del HTML de la versión y hash de los datos activos. Recompone índices, aliases y metadatos antes de notificar el cambio. Conserva las identidades físicas y cantidades de las barajas; los cálculos, escenarios y resultados incompatibles se invalidan antes de seguir mostrándose bajo otro contexto. Cambios de texto técnico desactivan los perfiles de reglas afectados hasta que se revisen.
+
+`YGOCatalogUpdater` lee cinco archivos técnicos BabelCDB, valida sus bytes SQLite y procedencia y prepara candidatos. `YGOBanlistUpdater` admite los archivos revisados TCG, OCG y GOAT de LFLists. Los transportes fijan un commit cuando la API lo permite; la alternativa raw comprueba por doble lectura los archivos y conserva su versión por contenido, sin inventar un commit. Los textos remotos y scripts de referencia son datos y no se ejecutan como reglas.
+
+`YGOFormats` conserva los snapshots, proveedores y comprobaciones de construcción; fecha de consulta, fecha efectiva, precisión mensual, caché, ausencia de conexión y fallos se informan por separado. Una consulta reciente no certifica una lista oficial vigente. Las listas mensuales no inventan un día efectivo y GOAT mantiene su lista blanca. Los formatos sin proveedor revisado y la disponibilidad de sus pools siguen pendientes.
+
+`YGOUpdates` coordina la comprobación, instalación, programación con TTL y reintentos, respaldo y recuperación. Evita trabajos superpuestos y respeta los análisis en curso. Las versiones nuevas de datos no implementan automáticamente los efectos de cartas nuevas.
+
+La base y el motor funcionan con los datos incorporados sin conexión. La comprobación automática solo puede ejecutarse mientras el HTML está abierto, con la opción activada y conexión disponible; no hay un proceso que siga actualizando el archivo cuando está cerrado. Los datos descargados se guardan en el almacenamiento del navegador y se restauran antes de hidratar las sesiones. La persistencia, el acceso a red y CORS dependen del navegador y del origen, incluido `file://`. Si no hay almacenamiento durable o una fuente falla, la aplicación conserva la base o la última copia válida y muestra el estado pendiente. Las comprobaciones GUI mediante un origen HTTPS controlado no demuestran actualización desde todos los orígenes `file://`; la apertura local del HTML corresponde a su comando CI específico.
+
+«Descargar nuevo HTML verificado» comprueba el manifiesto conocido, el tamaño, SHA-256, revisión y build del archivo, y ofrece un archivo para guardar. El usuario debe guardar y abrir ese nuevo HTML. No se sobrescribe silenciosamente el archivo actual, no se instala automáticamente y no se ejecuta el HTML descargado durante su comprobación.
+
+## Contratos del motor conservados
+
+`priorityMode`, `triggerOrderMode` y `damageStepMode` mantienen sus dependencias. Los adaptadores separan costes y objetivos de activación de las elecciones de resolución; conservan UID, propietario, controlador, destino, historial y límites por jugador. Los disparos de ambos jugadores se recogen antes de cerrar SEGOC y se difieren durante una cadena.
+
+Invocation, Branded Fusion y Metalfoes Fusion eligen materiales al resolver. Lubellion conserva el descarte y uso por nombre; Branded mantiene su restricción distinta de todo el turno. Un efecto de Mágica/Trampa mantiene su tipo y respuestas. Librarian y Cyber Twin registran procedimiento e historial para Reborn; el reemplazo de Chengying no activa cadena ni paga un coste de activación. El robo desconocido tras barajar conserva una resolución pendiente. Las restricciones concretas se mantienen en la [guía histórica de perfiles R24 conservados](USO_REGLAS_REVISION24.md).
 
 ## Reproducción y comprobaciones
 
 ```sh
 python3 tools/build.py
 cmp Analizador_YuGiOh.html dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html
-node tests/priority_fusions.cjs
-node tests/priority_responses_expanded.cjs
-node tests/card_profiles_expanded.cjs
-node tests/metalfoes_effects.cjs
-node tests/data_formats_r24.cjs
-node tests/priority_extension_contracts.cjs
-node tests/scenario_examples.cjs
-python3 tests/release24_browser.py
+node tests/catalog_runtime_updates.cjs
+node tests/catalog_updater.cjs
+node tests/banlist_updates.cjs
+node tests/app_updates.cjs
+node tests/update_context_coherence.cjs
+node tests/runtime_rule_context.cjs
+node tests/updates_manager.cjs
+python3 tests/publish_update_feed.py
+python3 tests/release25_browser.py
 python3 tests/run_all.py --no-build
 python3 tests/compatibility_browser.py --require-cross-browser
 ```
 
-El runner versionado ejecuta **93 comandos**, más `source_syntax` y `artifact_unchanged_during_tests`: **95 grupos**. Ningún grupo se omite para convertir un fallo en éxito. El workflow conserva recuperación/idempotencia del catálogo fijado, comparación del HTML, batería completa y puerta estricta entre motores. Los presupuestos son **100 minutos para el trabajo** y **70 minutos para la batería completa**.
+El runner conserva los 93 comandos anteriores y añade nueve: **102 comandos**, más `source_syntax` y `artifact_unchanged_during_tests`: **104 grupos**. La sintaxis comprende 140 archivos de aplicación, módulos y scripts y un archivo JavaScript de proveedor: **141 archivos JavaScript**. El fingerprint del build también incluye los bytes binarios del WASM. No se omiten fallos para convertir una ejecución en éxito.
 
-La preparación mantiene la imagen oficial de Playwright 1.62.0 Noble fijada por `mcr.microsoft.com/playwright/python@sha256:aa81288e738725378becba5b3e06cb0f3a7f012a610e87e8d767a090ea3f740d` y el helper nativo `tests/browser_offline.py`, SHA-256 `d8505a6c1ddfb170acc7a6b7c4641723a6681e816d0ea0b283b2d166b59da2f3`. El control obligatorio es `python tests/browser_offline.py --probe --output tests/native-offline-preflight-results.json`: verifica HTTP real bloqueado sin conexión y restaurado después. La preparación de páginas no sustituye propiedades JavaScript del navegador.
+El workflow mantiene la imagen oficial fijada de Playwright, el helper nativo de desconexión, su control HTTP real y las comprobaciones de workspace y preparación. La puerta estricta requiere al menos dos motores ejecutados y éxito en todos los ejecutados. Otro paso obligatorio comprueba arranques reales de Chromium, Firefox y WebKit con sus versiones. Estas afirmaciones combinan los comandos versionados y sus estados CI observados; no implican recuperar cada informe individual de navegador.
 
-El workflow exige que `GITHUB_WORKSPACE` sea la raíz real de trabajo con metadatos Git, añade únicamente esa ruta exacta a `safe.directory` y comprueba la raíz reconocida por Git. `/github/home` debe ser un directorio real sin enlace simbólico; el ajuste, cuando procede, afecta sólo a su propietario en el montaje efímero y no cambia HOME ni recorre subdirectorios. No usa confianza global por comodín ni APT para rehacer los navegadores de la imagen.
+La publicación usa un trabajo separado, dependiente de verificación satisfactoria, con permiso de escritura limitado a ese trabajo y el feed conocido `actualizaciones/analizador-yugioh`. Su prueba sintética local no sustituye el trabajo remoto ni la descarga HTTPS real posterior del manifiesto y HTML publicados.
 
-La puerta estricta exige al menos dos motores ejecutados y éxito en todos los ejecutados. Además, un paso distinto del workflow exige tres arranques reales —Chromium, Firefox y WebKit— y comprueba título y versión de cada navegador; pasaron ese paso y las tres preparaciones. Estas afirmaciones combinan el código versionado con los estados remotos observados; no implican haber recuperado cada informe individual de motor.
+[Verificación adicional de fuentes reales y recuperación](ACTUALIZACIONES_REVISION25.md)
 
-## Qué ejecución respalda la aceptación
+## Evidencia de esta entrega
 
-La aceptación completa procede del CI remoto: **95/95 grupos**, con 93 comandos más sintaxis y conservación del artefacto. Se observaron el resumen público compacto `R24_CI_RESULT`, vinculado al commit, ejecución, build y SHA-256, y los estados satisfactorios de los diez pasos obligatorios. No se descargaron el informe remoto completo ni los JSON de sus filas individuales; el hash anunciado del informe completo no se presenta como recomputado sobre bytes descargados.
+La GUI focal pasó **27/27** sobre el HTML exacto, sin inyección de fuente, con transporte controlado, SQLite incorporado e IndexedDB real. La batería focal de fuente pasó **59/59 grupos** con igualdad del fingerprint antes y después; incluye modelos y un publicador sintético local. Son ejecuciones independientes y no se suman como una batería local completa de 104 grupos. El transporte controlado no es una observación nueva de los servidores de las fuentes.
 
-La comprobación focal GUI pasó **28/28**, sobre los bytes entregados exactos, sin inyectar módulos de fuente. Sus páginas usan interceptación de rutas y el helper nativo sin conexión; no acredita por sí sola navegación `file://`, tecnologías de asistencia ni equipos físicos. La batería Node de fuente pasó **51/51 grupos**, ligada al candidato y con igualdad de fuentes/pruebas comprobada antes y después. Ambos registros son independientes: no se suman como una ejecución local completa de los 95 grupos.
+La puntuación permanece estructural y provisional por decisión del usuario; el importador de resultados reales satisface C32 sin exigir calibración competitiva externa. C27–C31 siguen pendientes: 98 identidades heredadas, estadísticas de 51 monstruos y 32 propuestas; fuentes de disponibilidad y reglas de formato; evaluación con tecnologías de asistencia y dispositivos físicos. Los 27/32 criterios cerrados equivalen al 84,375 % de ese listado operativo, no a un porcentaje global del producto, esfuerzo o tiempo restante.
 
-Los informes actuales están ligados al candidato `9977424e6bacee97dc607fa94cd894c46d3db557`. Las ejecuciones históricas o de integración anteriores mantienen sus registros; no se relabelan ni se suman con las pruebas actuales. El [índice de evidencia](../evidence/README.md) conserva rutas y ámbitos. La [documentación de desarrollo R23](../evidence/history/revision23-accepted/docs/DESARROLLO.md) conserva los comandos y conteos históricos.
+La auditoría actual de ingeniería sitúa el avance global alrededor del **80 %**, con intervalo orientativo **75–85 %**, para el analizador autoactualizable de alcance declarado. Es una estimación subjetiva con pesos y grados de madurez explícitos; no mide cobertura de todo el juego ni porcentaje de tiempo o esfuerzo restante. Es independiente de los 27/32 criterios operativos y no se recalcula automáticamente cuando una ejecución CI pasa.
+
+El [índice de evidencia](../evidence/README.md) vincula los registros exactos. La [documentación aceptada R24](../evidence/history/revision24-accepted/docs/DESARROLLO.md) conserva sus bytes, 95 grupos y limitaciones originales. Las pruebas de R24 y los intentos de integración anteriores no se atribuyen al HTML R25.2.

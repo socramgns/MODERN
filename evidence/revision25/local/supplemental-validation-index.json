@@ -1,0 +1,217 @@
+{
+  "schema": "ygo-r25-supplemental-validation-index/v1",
+  "sourceCommit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
+  "buildId": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "htmlSha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+  "mainCiGroups": 104,
+  "independentGuiChecks": 27,
+  "independentSourceGroups": 59,
+  "controlledFailureRealTimerChecks": 23,
+  "liveHttpProbePassed": true,
+  "managedChromiumFileNavigationVerified": false,
+  "officiallyCertified": false,
+  "files": [
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/001-Analizador_YuGiOh.html",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/001-Analizador_YuGiOh.html",
+      "sha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+      "bytes": 8609847,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/003-cards.cdb",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/003-cards.cdb",
+      "sha256": "3aab211ae722881dad79fe25fb5d5c9636d3e5d03e8e3ca3e52078ca79666fa7",
+      "bytes": 7987200,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/004-cards-rush.cdb",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/004-cards-rush.cdb",
+      "sha256": "77f2f077ffb3f97afde2dd5be208fed1685f4a23cdcba48b2b2eee91637a8401",
+      "bytes": 1527808,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/005-cards-skills.cdb",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/005-cards-skills.cdb",
+      "sha256": "4bb2e1ad111d780a9dc217e865c3a915c4a8ea6606ea60c7141646c0ed443009",
+      "bytes": 136192,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/006-cards-unofficial.cdb",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/006-cards-unofficial.cdb",
+      "sha256": "d6def5f3e50657bd21712aa6a589bbd65f524fc56934c9c42223da6749b19fd9",
+      "bytes": 2228224,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/007-cards-skills-unofficial.cdb",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/007-cards-skills-unofficial.cdb",
+      "sha256": "d64bd027d347e3aa0bad2ab00af3d4749623542ab4323f5c1ce43593e674d933",
+      "bytes": 13312,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/008-cards.cdb",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/008-cards.cdb",
+      "sha256": "3aab211ae722881dad79fe25fb5d5c9636d3e5d03e8e3ca3e52078ca79666fa7",
+      "bytes": 7987200,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/009-cards-rush.cdb",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/009-cards-rush.cdb",
+      "sha256": "77f2f077ffb3f97afde2dd5be208fed1685f4a23cdcba48b2b2eee91637a8401",
+      "bytes": 1527808,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/010-cards-skills.cdb",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/010-cards-skills.cdb",
+      "sha256": "4bb2e1ad111d780a9dc217e865c3a915c4a8ea6606ea60c7141646c0ed443009",
+      "bytes": 136192,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/011-cards-unofficial.cdb",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/011-cards-unofficial.cdb",
+      "sha256": "d6def5f3e50657bd21712aa6a589bbd65f524fc56934c9c42223da6749b19fd9",
+      "bytes": 2228224,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/012-cards-skills-unofficial.cdb",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/012-cards-skills-unofficial.cdb",
+      "sha256": "d64bd027d347e3aa0bad2ab00af3d4749623542ab4323f5c1ce43593e674d933",
+      "bytes": 13312,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/014-0TCG.lflist.conf",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/014-0TCG.lflist.conf",
+      "sha256": "24a78cae14a067b41b1aa669011ae725e4a7c0bacfbcdf6aba5bf9dfcced128c",
+      "bytes": 8995,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/015-0TCG.lflist.conf",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/015-0TCG.lflist.conf",
+      "sha256": "24a78cae14a067b41b1aa669011ae725e4a7c0bacfbcdf6aba5bf9dfcced128c",
+      "bytes": 8995,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/017-OCG.lflist.conf",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/017-OCG.lflist.conf",
+      "sha256": "e85912d33eaada6817477c3a8fac0ef0c3e77b6ca25de924826e7f5cbc7e25ab",
+      "bytes": 6987,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/018-OCG.lflist.conf",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/018-OCG.lflist.conf",
+      "sha256": "e85912d33eaada6817477c3a8fac0ef0c3e77b6ca25de924826e7f5cbc7e25ab",
+      "bytes": 6987,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/020-GOAT.lflist.conf",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/020-GOAT.lflist.conf",
+      "sha256": "2159b6eb0868816860c4913571b514c27fd777755a09c358f250e6cc7cc5db37",
+      "bytes": 51439,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/021-GOAT.lflist.conf",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/021-GOAT.lflist.conf",
+      "sha256": "2159b6eb0868816860c4913571b514c27fd777755a09c358f250e6cc7cc5db37",
+      "bytes": 51439,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/023-app-version.json",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/023-app-version.json",
+      "sha256": "6922be88e4d906b1662fc7ed165e86847b2a96654ac252e20dece72e386f48dc",
+      "bytes": 426,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/live-http-network-zi9ab40k/024-Analizador_YuGiOh.html",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/live-http-network-zi9ab40k/024-Analizador_YuGiOh.html",
+      "sha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+      "bytes": 8609847,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/live-upstream/results.json",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-probe/results.json",
+      "sha256": "ca1dfc1e7dea557f74393ae33a92f01693a3d6aeb29293d145682bee7f724f07",
+      "bytes": 2766624,
+      "scope": "REAL_UPSTREAM_FROM_LOCAL_HTTP_NOT_FILE_NAVIGATION"
+    },
+    {
+      "path": "evidence/revision25/local/native-file-browser-policy.json",
+      "originalPath": "/workspace/r25-validation/patch252/live-file-probe/results.json",
+      "sha256": "38343dba10815b4ccad25ff1c62a58b481a8f4cb92c394b871306f64daec0d38",
+      "bytes": 2448,
+      "scope": "FILE_URL_ADMINISTRATOR_BLOCK_BOOTSTRAP_NO_SOURCE_ATTEMPT"
+    },
+    {
+      "path": "evidence/revision25/local/failed-refresh-browser-results.json",
+      "originalPath": "/workspace/r25-validation/patch252/failed-refresh-browser-results.json",
+      "sha256": "a76b4128f712bf23fd884cc7be94a08b5efbb2e1d168de589995478e2ea9761f",
+      "bytes": 208462,
+      "scope": "DELIVERED_HTML_REAL_TIMER_CONTROLLED_SOURCE_FAILURES"
+    },
+    {
+      "path": "evidence/revision25/local/formats-failure-fix-source-summary.json",
+      "originalPath": "/workspace/r25-validation/patch252/formats-failure-fix-source-summary.json",
+      "sha256": "87f711a58f1747764027814468739116d93a7fd9fb5131031528b30f69e18ec1",
+      "bytes": 1149,
+      "scope": "FOCUSED_SOURCE_TESTS_SEPARATE_FROM_MAIN_CI"
+    },
+    {
+      "path": "evidence/revision25/local/formats-failed-update-diagnosis.json",
+      "originalPath": "/workspace/r25-validation/patch252/formats-failed-update-diagnosis.json",
+      "sha256": "38dca9fd768ad0fcebcffb52d82e69b767d16607a8c3051b99d8c3d52ca61b62",
+      "bytes": 1896,
+      "scope": "BEFORE_AFTER_SOURCE_MODEL_DIAGNOSIS"
+    },
+    {
+      "path": "evidence/revision25/local/html-complete-static-audit.json",
+      "originalPath": "/workspace/r25-validation/patch252/html-complete-static-audit.json",
+      "sha256": "448767bcf21a5f948c1a84903accfa61bb1be31c1b280c5bd5a118e40af3753e",
+      "bytes": 68986,
+      "scope": "ALL_SCRIPTS_AND_COMPRESSED_PAYLOADS_STATIC_ONLY"
+    },
+    {
+      "path": "evidence/revision25/verification-source/live-http-update-probe.py",
+      "originalPath": "/workspace/r25-validation/patch252/live-http-update-probe.py",
+      "sha256": "68c23f69282b3fcd79993bc6c093f9bac009c8407be49ea2de123cede7b9b4d9",
+      "bytes": 30732,
+      "scope": "EXTERNAL_VALIDATION_HELPER_NOT_APPLICATION_SOURCE"
+    },
+    {
+      "path": "evidence/revision25/verification-source/failed-refresh-browser.py",
+      "originalPath": "/workspace/r25-validation/patch252/failed-refresh-browser.py",
+      "sha256": "df8e11074aeb32ec50424114e9d006c2c0b767ae090a2285b21f81aa838bec36",
+      "bytes": 15851,
+      "scope": "EXTERNAL_VALIDATION_HELPER_NOT_APPLICATION_SOURCE"
+    },
+    {
+      "path": "evidence/revision25/local/global-product-assessment.json",
+      "originalPath": "/workspace/r25-validation/patch252/global-product-assessment.json",
+      "sha256": "d6f38f8bc3060e610db69ebb6d28128841bc4d44f9f9ac58240dbb0005c15325",
+      "bytes": 2085,
+      "scope": "SUBJECTIVE_GLOBAL_ENGINEERING_ESTIMATE_NOT_TEST_COVERAGE_OR_TIME"
+    }
+  ],
+  "limitations": [
+    "Actual live upstream HTTP verification uses a loopback HTTP document, not file navigation.",
+    "Managed Chromium denied file navigation before source requests; Firefox file delivery passed the separate main CI group.",
+    "Blocked GitHub API discovery used content-verified raw branch fallback, not a fabricated immutable upstream commit.",
+    "Technical source success does not certify official legality, all effects, assistive technology or physical devices."
+  ]
+}

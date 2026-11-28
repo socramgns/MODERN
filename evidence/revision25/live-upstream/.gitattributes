@@ -1,0 +1,2 @@
+# Preserve actual HTTP evidence bytes, including CRLF source lists.
+* -text -eol whitespace=-blank-at-eol,-blank-at-eof

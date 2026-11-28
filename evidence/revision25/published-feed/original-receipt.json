@@ -1,0 +1,50 @@
+{
+  "schema": "ygo-application-feed-verification/v1",
+  "pass": true,
+  "checkedAt": "2026-11-28T01:21:53.758728Z",
+  "repository": "socramgns/MODERN",
+  "feedBranch": "actualizaciones/analizador-yugioh",
+  "feedCommit": "1ddff9ba5b74ac15a9ef8449d0ff3a0066172977",
+  "sourceCommit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
+  "sourceBranch": "entrega/analizador-yugioh-estable25",
+  "revision": "2026.11-stable.25.2",
+  "buildId": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "htmlSha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+  "bytes": 8609847,
+  "tlsValidationDisabled": false,
+  "exactCommittedBytes": true,
+  "manifest": {
+    "url": "https://raw.githubusercontent.com/socramgns/MODERN/1ddff9ba5b74ac15a9ef8449d0ff3a0066172977/app-version.json",
+    "resolvedUrl": "https://raw.githubusercontent.com/socramgns/MODERN/1ddff9ba5b74ac15a9ef8449d0ff3a0066172977/app-version.json",
+    "httpStatus": 200,
+    "sha256": "6922be88e4d906b1662fc7ed165e86847b2a96654ac252e20dece72e386f48dc",
+    "bytes": 426,
+    "transportBytes": 426,
+    "contentEncoding": "identity",
+    "declaredContentLength": 426,
+    "path": "/workspace/r25-validation/patch252/published-1ddff9ba5b74-vwxxmj3c-app-version.json"
+  },
+  "html": {
+    "url": "https://raw.githubusercontent.com/socramgns/MODERN/1ddff9ba5b74ac15a9ef8449d0ff3a0066172977/Analizador_YuGiOh.html",
+    "resolvedUrl": "https://raw.githubusercontent.com/socramgns/MODERN/1ddff9ba5b74ac15a9ef8449d0ff3a0066172977/Analizador_YuGiOh.html",
+    "httpStatus": 200,
+    "sha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+    "bytes": 8609847,
+    "transportBytes": 8609847,
+    "contentEncoding": "identity",
+    "declaredContentLength": 8609847,
+    "path": "/workspace/r25-validation/patch252/published-1ddff9ba5b74-8r6ffqjj-Analizador_YuGiOh.html"
+  },
+  "checks": [
+    "EXACT_COMMITTED_SOURCE_AND_LOCAL_DIST_VALIDATED",
+    "PUBLISHED_MANIFEST_ALL_BINDINGS_AND_EXACT_SERIALIZATION_MATCH",
+    "PUBLISHED_HTML_EQUALS_COMMITTED_HTML_AND_LOCAL_DIST"
+  ],
+  "committedSource": {
+    "manifestSha256": "ef0b61142c61bdab84d67f0bed6d292758c2fa6c8a7e17c20c666cc4c56d355d",
+    "manifestBytes": 307,
+    "manifestPath": "updates/app-version.json",
+    "htmlPath": "Analizador_YuGiOh.html",
+    "localDistPath": "/workspace/MODERN/dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html"
+  }
+}

@@ -1,14 +1,14 @@
 {
   "schema": "ygo-remote-evidence-index/v1",
-  "revision": "2026.11-stable.24",
-  "candidateCommit": "9977424e6bacee97dc607fa94cd894c46d3db557",
-  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/44848581354",
+  "revision": "2026.11-stable.25.2",
+  "candidateCommit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/46089451794",
   "primaryAcceptance": "evidence/release-acceptance.json",
-  "observation": "evidence/revision24/remote-ci/acceptance-observation.json",
-  "sourceBinding": "evidence/revision24/local/candidate-source-proof.json",
-  "actualCompactSummary": "evidence/revision24/remote-ci/ci-result-summary.json",
+  "observation": "evidence/revision25/remote-ci/acceptance-observation.json",
+  "sourceBinding": "evidence/revision25/local/candidate-source-proof.json",
+  "actualCompactSummary": "evidence/revision25/remote-ci/ci-result-summary.json",
+  "publishedFeedReceipt": "evidence/revision25/published-feed/receipt.json",
   "fullRawReportDownloaded": false,
   "rawHashRecomputed": false,
-  "historicalAcceptedR23": "evidence/history/revision23-accepted/",
-  "notes": "Only the latest accepted run/job captures are copied; polling history is retained as external support and earlier overwritten snapshots are not claimed byte-preserved."
+  "historicalAcceptedR24": "evidence/history/revision24-accepted/"
 }

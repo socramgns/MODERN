@@ -1,0 +1,425 @@
+{
+  "schema": "ygo-r25-focused-source-regressions/v1",
+  "pass": true,
+  "sourceFingerprintBefore": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "sourceFingerprintAfter": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "sourceUnchanged": true,
+  "groups": [
+    {
+      "name": "catalog_runtime_updates",
+      "pass": true,
+      "elapsedSeconds": 1.27,
+      "log": "/workspace/r25-validation/patch252/source-regressions/catalog_runtime_updates.log",
+      "logSha256": "096d10cbd4c476ab523a3c0ce79ff02956ec37288b0f6ab612552968596543fe"
+    },
+    {
+      "name": "catalog_update_transport",
+      "pass": true,
+      "elapsedSeconds": 4.42,
+      "log": "/workspace/r25-validation/patch252/source-regressions/catalog_update_transport.log",
+      "logSha256": "17b3e0759085e5d17c041f25311e62a0e9f51a02ac3984e7d6ccb0d204135f95"
+    },
+    {
+      "name": "banlist_updates",
+      "pass": true,
+      "elapsedSeconds": 0.11,
+      "log": "/workspace/r25-validation/patch252/source-regressions/banlist_updates.log",
+      "logSha256": "7e0624d5cb11e94ae59cd3530dcf8b27b9827b21bcf63b5c14e6520baf2f6cb8"
+    },
+    {
+      "name": "application_updates",
+      "pass": true,
+      "elapsedSeconds": 0.12,
+      "log": "/workspace/r25-validation/patch252/source-regressions/application_updates.log",
+      "logSha256": "a89f6fa313c5a3f59d191c923ef5e09e92a669f87e34f226b10eca138135a662"
+    },
+    {
+      "name": "update_context_coherence",
+      "pass": true,
+      "elapsedSeconds": 8.49,
+      "log": "/workspace/r25-validation/patch252/source-regressions/update_context_coherence.log",
+      "logSha256": "d4f7dd3e678ea012c05035e13b7c680325d57e287e96262f82e663476ba07403"
+    },
+    {
+      "name": "runtime_rule_context",
+      "pass": true,
+      "elapsedSeconds": 2.48,
+      "log": "/workspace/r25-validation/patch252/source-regressions/runtime_rule_context.log",
+      "logSha256": "d8bddc3acb7f5dbfc5fc5f7b7f8ba6646de7e9454faee7e76dc3207d924603ed"
+    },
+    {
+      "name": "updates_manager",
+      "pass": true,
+      "elapsedSeconds": 0.09,
+      "log": "/workspace/r25-validation/patch252/source-regressions/updates_manager.log",
+      "logSha256": "086ccccce48b8a5a0dc2071ad9c5e52e2834a8c4a62bde935a48352970d3d71b"
+    },
+    {
+      "name": "update_feed_publisher",
+      "pass": true,
+      "elapsedSeconds": 3.06,
+      "log": "/workspace/r25-validation/patch252/source-regressions/update_feed_publisher.log",
+      "logSha256": "48f8d2233279d293a99601c553044a6d754d627666f73d77306bd0fe668cfd14"
+    },
+    {
+      "name": "priority_fusions",
+      "pass": true,
+      "elapsedSeconds": 8.82,
+      "log": "/workspace/r25-validation/patch252/source-regressions/priority_fusions.log",
+      "logSha256": "e3187270e0280aab3052faf77014d0c3dac38acdd42281cf4c63b3b491b3f1b7"
+    },
+    {
+      "name": "priority_responses_expanded",
+      "pass": true,
+      "elapsedSeconds": 9.34,
+      "log": "/workspace/r25-validation/patch252/source-regressions/priority_responses_expanded.log",
+      "logSha256": "9cedbb600b638a5429321eeebf41f74545fe0a592c8873f2ed1f9a10e1f20c21"
+    },
+    {
+      "name": "card_profiles_expanded",
+      "pass": true,
+      "elapsedSeconds": 4.31,
+      "log": "/workspace/r25-validation/patch252/source-regressions/card_profiles_expanded.log",
+      "logSha256": "3e8fc15a3230c6dacfffeaaab29e18cbd00fbe2e1c0e61a18c6f23dcc8f50900"
+    },
+    {
+      "name": "metalfoes_effects",
+      "pass": true,
+      "elapsedSeconds": 7.37,
+      "log": "/workspace/r25-validation/patch252/source-regressions/metalfoes_effects.log",
+      "logSha256": "67933e5a3c74782b39d1e088eb4225b5a4248bbbe56800dde08eac1921778cb4"
+    },
+    {
+      "name": "data_formats_r24",
+      "pass": true,
+      "elapsedSeconds": 4.82,
+      "log": "/workspace/r25-validation/patch252/source-regressions/data_formats_r24.log",
+      "logSha256": "38ce1943aad706f1049363470beba4ed47e07653842ab5d97accce776a5f43c3"
+    },
+    {
+      "name": "priority_extension_contracts",
+      "pass": true,
+      "elapsedSeconds": 6.35,
+      "log": "/workspace/r25-validation/patch252/source-regressions/priority_extension_contracts.log",
+      "logSha256": "b125843cee6adcab2ce2cb20b8245eb90042714e94a984430973310926ef4341"
+    },
+    {
+      "name": "priority_chain",
+      "pass": true,
+      "elapsedSeconds": 6.21,
+      "log": "/workspace/r25-validation/patch252/source-regressions/priority_chain.log",
+      "logSha256": "4ed38b3b03063781f79e18f6b9bc76cb45f062e8d89df3943f26560437aaaae6"
+    },
+    {
+      "name": "trigger_order",
+      "pass": true,
+      "elapsedSeconds": 2.64,
+      "log": "/workspace/r25-validation/patch252/source-regressions/trigger_order.log",
+      "logSha256": "38b6b297248f79c2e5ced81c7f0b40957a8a8f3c3b50b89a154e0b42c98b3066"
+    },
+    {
+      "name": "damage_step",
+      "pass": true,
+      "elapsedSeconds": 7.43,
+      "log": "/workspace/r25-validation/patch252/source-regressions/damage_step.log",
+      "logSha256": "b42604069d90cc618129af203df2c86d172d34d7e4c6b46e8f91950442037f7c"
+    },
+    {
+      "name": "xyz_summon",
+      "pass": true,
+      "elapsedSeconds": 2.87,
+      "log": "/workspace/r25-validation/patch252/source-regressions/xyz_summon.log",
+      "logSha256": "bc64e8db4fb2aac2c712db38b94b0950c6e4ee6c7751326c9c8cc6e119e28b70"
+    },
+    {
+      "name": "pendulum_summon",
+      "pass": true,
+      "elapsedSeconds": 14.0,
+      "log": "/workspace/r25-validation/patch252/source-regressions/pendulum_summon.log",
+      "logSha256": "7fc7c3f6cc2fc1125d0e2cdb20aa9a240ecf77c0d13f9d9ad3ace11b01916555"
+    },
+    {
+      "name": "draw_sequences",
+      "pass": true,
+      "elapsedSeconds": 158.4,
+      "log": "/workspace/r25-validation/patch252/source-regressions/draw_sequences.log",
+      "logSha256": "f5becb0130a0942eeba8f6111b4c75df303dd2bb20934d844fc7b093ca7c0330"
+    },
+    {
+      "name": "data_review_r23",
+      "pass": true,
+      "elapsedSeconds": 2.32,
+      "log": "/workspace/r25-validation/patch252/source-regressions/data_review_r23.log",
+      "logSha256": "b28421e4e8bd6b936f29e28915b5dc870c2d2e8a79ca4ca818dbafdf63da2af8"
+    },
+    {
+      "name": "registered_response_chains",
+      "pass": true,
+      "elapsedSeconds": 2.12,
+      "log": "/workspace/r25-validation/patch252/source-regressions/registered_response_chains.log",
+      "logSha256": "406d11fb46c6a20221784c1d7f455517801b3843f36f72d8b18c273ad3981362"
+    },
+    {
+      "name": "response_windows",
+      "pass": true,
+      "elapsedSeconds": 1.83,
+      "log": "/workspace/r25-validation/patch252/source-regressions/response_windows.log",
+      "logSha256": "8dac69a0d4d79b95dc70a19a09b375249d029df4b4383ea84d23c98cd0b2a929"
+    },
+    {
+      "name": "new_card_effects",
+      "pass": true,
+      "elapsedSeconds": 1.58,
+      "log": "/workspace/r25-validation/patch252/source-regressions/new_card_effects.log",
+      "logSha256": "79e55da332703b47f1d51a60b583cc44b86d7b52c73df4fc716fe9d379f28495"
+    },
+    {
+      "name": "search_horizons",
+      "pass": true,
+      "elapsedSeconds": 0.96,
+      "log": "/workspace/r25-validation/patch252/source-regressions/search_horizons.log",
+      "logSha256": "503518541c7818fd6fffaba8d7dbe3f156b474b4736a819403dbf57b4a6645d0"
+    },
+    {
+      "name": "draw_uncertainty",
+      "pass": true,
+      "elapsedSeconds": 0.43,
+      "log": "/workspace/r25-validation/patch252/source-regressions/draw_uncertainty.log",
+      "logSha256": "b02ce69dc06d79169f032c07ac2e0255cd3bc1e0487c35fb1a4d29902a929bb8"
+    },
+    {
+      "name": "draw_continuation",
+      "pass": true,
+      "elapsedSeconds": 21.85,
+      "log": "/workspace/r25-validation/patch252/source-regressions/draw_continuation.log",
+      "logSha256": "abbef62a14be7894b282c4203a193908aba65ee57a7bd5dabf411934de66f998"
+    },
+    {
+      "name": "data_quality",
+      "pass": true,
+      "elapsedSeconds": 1.27,
+      "log": "/workspace/r25-validation/patch252/source-regressions/data_quality.log",
+      "logSha256": "61b110dcd9971046126141d93b76e9d25344dc05dcc5021b47c9e06309dfdc9d"
+    },
+    {
+      "name": "deck_identity_review",
+      "pass": true,
+      "elapsedSeconds": 6.1,
+      "log": "/workspace/r25-validation/patch252/source-regressions/deck_identity_review.log",
+      "logSha256": "43e9bc657db24df2bc61ca3c6899bb86a921f083f72a273124a8574d6f8afacd"
+    },
+    {
+      "name": "monster_reborn",
+      "pass": true,
+      "elapsedSeconds": 4.19,
+      "log": "/workspace/r25-validation/patch252/source-regressions/monster_reborn.log",
+      "logSha256": "57f00086f51f46a075c156643228547de4020ab125369baa79f3d7e47f0164b9"
+    },
+    {
+      "name": "stardust_synchro",
+      "pass": true,
+      "elapsedSeconds": 3.72,
+      "log": "/workspace/r25-validation/patch252/source-regressions/stardust_synchro.log",
+      "logSha256": "1085db72ac3d8d1c21018c35997f2cc205c64fbeeae17af73ee99638052a5950"
+    },
+    {
+      "name": "azure_eyes",
+      "pass": true,
+      "elapsedSeconds": 6.76,
+      "log": "/workspace/r25-validation/patch252/source-regressions/azure_eyes.log",
+      "logSha256": "c11820ceca585201b3f680f41b1b505c12fce2db4db4a07870270af5c35c06c9"
+    },
+    {
+      "name": "spirit_revival",
+      "pass": true,
+      "elapsedSeconds": 6.75,
+      "log": "/workspace/r25-validation/patch252/source-regressions/spirit_revival.log",
+      "logSha256": "70f2a162f8145aafbb97514f5b247504efd9a7c598d0e4578040e074761e1208"
+    },
+    {
+      "name": "wolf_revival",
+      "pass": true,
+      "elapsedSeconds": 14.86,
+      "log": "/workspace/r25-validation/patch252/source-regressions/wolf_revival.log",
+      "logSha256": "3a4ebf95dc4e8878aae8bc7b1eade62f11da657190e23ee513758af5cc39575f"
+    },
+    {
+      "name": "albaz_fusion",
+      "pass": true,
+      "elapsedSeconds": 8.65,
+      "log": "/workspace/r25-validation/patch252/source-regressions/albaz_fusion.log",
+      "logSha256": "a5e91800da9739647a49d445ebe22bc6c12faa1402e97a29e140397173769b63"
+    },
+    {
+      "name": "multiple_attacks",
+      "pass": true,
+      "elapsedSeconds": 5.37,
+      "log": "/workspace/r25-validation/patch252/source-regressions/multiple_attacks.log",
+      "logSha256": "5f073db94e798123d8552bc3af89492d55d1394e4599615eebd0bb1707e13537"
+    },
+    {
+      "name": "flip_effects",
+      "pass": true,
+      "elapsedSeconds": 3.62,
+      "log": "/workspace/r25-validation/patch252/source-regressions/flip_effects.log",
+      "logSha256": "fd9cfef4ef9252f47001a1d772c61da545254d596b051de7cc0bde0e06dbc3e6"
+    },
+    {
+      "name": "duel_phases",
+      "pass": true,
+      "elapsedSeconds": 1.7,
+      "log": "/workspace/r25-validation/patch252/source-regressions/duel_phases.log",
+      "logSha256": "dd472b910ea53f15d26fe601fee13053a048e792dd81f0a8cf31f03263de1a14"
+    },
+    {
+      "name": "physical_responses",
+      "pass": true,
+      "elapsedSeconds": 2.25,
+      "log": "/workspace/r25-validation/patch252/source-regressions/physical_responses.log",
+      "logSha256": "a6e28907a2c6f42138b4513174c27cea7efd024ef5f8e7f1ba7bd9dcef7d50ae"
+    },
+    {
+      "name": "expanded_archetypes",
+      "pass": true,
+      "elapsedSeconds": 26.51,
+      "log": "/workspace/r25-validation/patch252/source-regressions/expanded_archetypes.log",
+      "logSha256": "2d8701ebe523390a5fe56db3739b09876cd00aa4bb4819cda9ec7c345755d0fc"
+    },
+    {
+      "name": "blue_eyes_duel",
+      "pass": true,
+      "elapsedSeconds": 1.93,
+      "log": "/workspace/r25-validation/patch252/source-regressions/blue_eyes_duel.log",
+      "logSha256": "7edc35d4323d3af9a571b7e89eeaf2da6f0120745261a7eef3eaf4680af82974"
+    },
+    {
+      "name": "blue_eyes_protection_and_gy",
+      "pass": true,
+      "elapsedSeconds": 2.97,
+      "log": "/workspace/r25-validation/patch252/source-regressions/blue_eyes_protection_and_gy.log",
+      "logSha256": "3e77c420d4c275dc0ccf4924ecb28eda361986dd99edf5452144f9cfdaadd47c"
+    },
+    {
+      "name": "mechaba_spell_activations",
+      "pass": true,
+      "elapsedSeconds": 1.34,
+      "log": "/workspace/r25-validation/patch252/source-regressions/mechaba_spell_activations.log",
+      "logSha256": "2476eec484596ca6627591b12461e2093496f680bef67cfb6a9df195f24904bd"
+    },
+    {
+      "name": "mechaba_monster_zones",
+      "pass": true,
+      "elapsedSeconds": 4.2,
+      "log": "/workspace/r25-validation/patch252/source-regressions/mechaba_monster_zones.log",
+      "logSha256": "76c863d9fbaa1660c6262f73a9ab770f531b08282df2f47233247bb13dc096e0"
+    },
+    {
+      "name": "mechaba_quick_hand",
+      "pass": true,
+      "elapsedSeconds": 3.1,
+      "log": "/workspace/r25-validation/patch252/source-regressions/mechaba_quick_hand.log",
+      "logSha256": "f43a37d45aa86090df9b8e03bec7df26b1ada6d6793e4e1ffa41234cf93d8166"
+    },
+    {
+      "name": "field_spell_activations",
+      "pass": true,
+      "elapsedSeconds": 2.49,
+      "log": "/workspace/r25-validation/patch252/source-regressions/field_spell_activations.log",
+      "logSha256": "e1714120260e847922165796c743dcc5da98dee6dba668fec183614ce6c4c937"
+    },
+    {
+      "name": "normal_trap_activations",
+      "pass": true,
+      "elapsedSeconds": 3.14,
+      "log": "/workspace/r25-validation/patch252/source-regressions/normal_trap_activations.log",
+      "logSha256": "95167e807cb2dadaa48ecb06c81e2dbd46d7d251ffe18aadf909894e514fa041"
+    },
+    {
+      "name": "compulsory_evacuation",
+      "pass": true,
+      "elapsedSeconds": 2.91,
+      "log": "/workspace/r25-validation/patch252/source-regressions/compulsory_evacuation.log",
+      "logSha256": "3af3f68c847ce036088b585847e1ad185429a66455ff838b94a8d8d9581896d2"
+    },
+    {
+      "name": "typed_field_goals",
+      "pass": true,
+      "elapsedSeconds": 1.67,
+      "log": "/workspace/r25-validation/patch252/source-regressions/typed_field_goals.log",
+      "logSha256": "a9168ac51f7a5034ceb91047cdacd5543387f435fd39c2da139820220e2c1921"
+    },
+    {
+      "name": "goal_progress",
+      "pass": true,
+      "elapsedSeconds": 1.17,
+      "log": "/workspace/r25-validation/patch252/source-regressions/goal_progress.log",
+      "logSha256": "2c43ea89abf6837dc32cf65a8bee6eb60fb881c14880ab920e09e1e08923b813"
+    },
+    {
+      "name": "card_action_coverage",
+      "pass": true,
+      "elapsedSeconds": 0.41,
+      "log": "/workspace/r25-validation/patch252/source-regressions/card_action_coverage.log",
+      "logSha256": "b6d1a0ce9049dc04db9962e32d900cb1abc41a31c5d4f90fe8a169bc59080184"
+    },
+    {
+      "name": "builtin_scenarios",
+      "pass": true,
+      "elapsedSeconds": 2.18,
+      "log": "/workspace/r25-validation/patch252/source-regressions/builtin_scenarios.log",
+      "logSha256": "2e24ae882ea24dbc574968cf95df3c8a00cbb06902944b603e750c2a787a5155"
+    },
+    {
+      "name": "recommendations",
+      "pass": true,
+      "elapsedSeconds": 3.32,
+      "log": "/workspace/r25-validation/patch252/source-regressions/recommendations.log",
+      "logSha256": "8b45c25dd428194ef83e441e9eeaa321da5523ee78c85703c9499b7eeee73030"
+    },
+    {
+      "name": "formats",
+      "pass": true,
+      "elapsedSeconds": 0.07,
+      "log": "/workspace/r25-validation/patch252/source-regressions/formats.log",
+      "logSha256": "05b47c7a97da382524638c29d109692964b6f744b14a426318c4a106a6c16642"
+    },
+    {
+      "name": "provenance",
+      "pass": true,
+      "elapsedSeconds": 0.12,
+      "log": "/workspace/r25-validation/patch252/source-regressions/provenance.log",
+      "logSha256": "f10acdf7ece7b2480e21df328efeb67879ce9d65a3263165153e7725b1d3c424"
+    },
+    {
+      "name": "strategy",
+      "pass": true,
+      "elapsedSeconds": 0.26,
+      "log": "/workspace/r25-validation/patch252/source-regressions/strategy.log",
+      "logSha256": "3c32b73175b867bb0fd98b2e6ed86be49e0b1c21fd8b35cd2a79dfeb16ae0f32"
+    },
+    {
+      "name": "causal_core",
+      "pass": true,
+      "elapsedSeconds": 0.93,
+      "log": "/workspace/r25-validation/patch252/source-regressions/causal_core.log",
+      "logSha256": "24dc5bd20f6383e10c1b5480083a0499a3b3b33842582c90cf6507ab9b322acc"
+    },
+    {
+      "name": "archetype_rules",
+      "pass": true,
+      "elapsedSeconds": 12.3,
+      "log": "/workspace/r25-validation/patch252/source-regressions/archetype_rules.log",
+      "logSha256": "9c22329033ee5a094fd73d7c0f6280eb50aa880cc6d2d46edd7ec6828bc33005"
+    },
+    {
+      "name": "probability_and_calibration",
+      "pass": true,
+      "elapsedSeconds": 0.06,
+      "log": "/workspace/r25-validation/patch252/source-regressions/probability_and_calibration.log",
+      "logSha256": "9e06003b1fb984839cfa6ddd32eaec63176bd3680afee810d3fed254cd2f7134"
+    }
+  ],
+  "groupCount": 59,
+  "elapsedSeconds": 420.05,
+  "scope": "SOURCE_MODEL_COMMANDS_AND_LOCAL_SYNTHETIC_PUBLISHER_ONLY_NOT_FULL_HTML_CI"
+}

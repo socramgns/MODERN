@@ -1,0 +1,148 @@
+{
+  "schema": "ygo-banlist-update-tests/v1",
+  "pass": true,
+  "total": 35,
+  "tests": [
+    {
+      "name": "Real reviewed filenames and monthly headers retain their precision",
+      "pass": true
+    },
+    {
+      "name": "Future dates, corrupt source, forged passcodes and unknown directives are rejected",
+      "pass": true
+    },
+    {
+      "name": "GOAT whitelist is explicit and cannot silently become a blacklist",
+      "pass": true
+    },
+    {
+      "name": "Commit transport reads immutable raw URLs and validates exact content digests",
+      "pass": true
+    },
+    {
+      "name": "API denial uses a stable raw double read with no invented commit",
+      "pass": true
+    },
+    {
+      "name": "A branch race rejects the whole candidate set before publication",
+      "pass": true
+    },
+    {
+      "name": "Unknown providers and invalid API commits remain pending",
+      "pass": true
+    },
+    {
+      "name": "Old embedded snapshots are never reported freshly checked",
+      "pass": true
+    },
+    {
+      "name": "Managed installs become fresh only after durable publication and expire by TTL",
+      "pass": true
+    },
+    {
+      "name": "Unchanged checks update retrieval metadata without destroying rollback history",
+      "pass": true
+    },
+    {
+      "name": "Storage failure preserves both persisted and live last-good snapshots",
+      "pass": true
+    },
+    {
+      "name": "Provider failures persist failure separately and preserve effective date/version",
+      "pass": true
+    },
+    {
+      "name": "Startup restore validates identity and restores only valid format payloads",
+      "pass": true
+    },
+    {
+      "name": "Rollback is atomic and retains a valid old version across reload",
+      "pass": true
+    },
+    {
+      "name": "Concurrent checks share one job and a changed context rejects the in-flight candidate",
+      "pass": true
+    },
+    {
+      "name": "Freshness controls scheduled checks; historical selected dates stay intentional",
+      "pass": true
+    },
+    {
+      "name": "Monthly current period remains pending and future installed dates are rejected",
+      "pass": true
+    },
+    {
+      "name": "Guard serves explicit stale cache without calling unsafe legacy fetchers",
+      "pass": true
+    },
+    {
+      "name": "Shared limit groups and forged numeric IDs retain construction semantics",
+      "pass": true
+    },
+    {
+      "name": "Managed monthly providers do not inherit legacy exact effective days",
+      "pass": true
+    },
+    {
+      "name": "First durable installation retains the embedded snapshot as rollback",
+      "pass": true
+    },
+    {
+      "name": "Successful malformed API JSON and redirected sources do not downgrade to branch reads",
+      "pass": true
+    },
+    {
+      "name": "Raw transport hashes original bytes and rejects malformed UTF8",
+      "pass": true
+    },
+    {
+      "name": "A later-file fallback race rejects all three formats together",
+      "pass": true
+    },
+    {
+      "name": "Explicit local refresh loaders remain usable while offline",
+      "pass": true
+    },
+    {
+      "name": "No-general-list snapshots normalize idempotently without inventing a date",
+      "pass": true
+    },
+    {
+      "name": "Failed managed checks leave raw dates, row metadata, identities and references unchanged",
+      "pass": true
+    },
+    {
+      "name": "Passcodes hydrated after snapshot seeding survive failed provider checks",
+      "pass": true
+    },
+    {
+      "name": "An explicit loader that mutates the live global then fails restores the exact raw profile",
+      "pass": true
+    },
+    {
+      "name": "Legacy cleared data recovers last-good rows while keeping the pre-refresh raw date",
+      "pass": true
+    },
+    {
+      "name": "A failed older refresh does not restore over a newly installed snapshot",
+      "pass": true
+    },
+    {
+      "name": "A failed refresh does not restore over a replacement profile object",
+      "pass": true
+    },
+    {
+      "name": "Managed failure preserves passcode hydration and labels completed during its pending request",
+      "pass": true
+    },
+    {
+      "name": "Managed failure does not replace raw data repaired by another actor while pending",
+      "pass": true
+    },
+    {
+      "name": "Explicit legacy failure also leaves a previously missing array repaired during await intact",
+      "pass": true
+    }
+  ]
+}
+

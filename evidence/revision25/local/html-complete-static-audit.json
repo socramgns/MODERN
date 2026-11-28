@@ -1,0 +1,1996 @@
+{
+  "schema": "ygo-html-complete-static-audit/v2",
+  "observedAt": "2026-11-28T00:44:51.088725+00:00",
+  "scope": "ALL_SCRIPT_BLOCKS_STATIC_ONLY_NOT_RUNTIME_OR_RULES_CERTIFICATION",
+  "pass": true,
+  "reports": [
+    {
+      "path": "/workspace/Analizador_YuGiOh.html",
+      "bytes": 7546537,
+      "sha256": "0d955d44e782d57db880a68b2dac80ad288172e570da647e6753cc8d1f6eb63c",
+      "revision": "2026.11-stable.24",
+      "buildId": "2d7de2e019f18f6524de0f72d8575ec12a981d145e360cd897397b2680a8c0c7",
+      "catalogCardCount": 21986,
+      "scriptBlocks": 50,
+      "javascriptBlocks": 48,
+      "jsonBlocks": 0,
+      "compressedDataBlocks": 2,
+      "deferredScriptsVerified": 88,
+      "externalScriptTags": [],
+      "pass": true,
+      "blocks": [
+        {
+          "index": 0,
+          "attributes": {},
+          "bytes": 675243,
+          "sha256": "8c5c34c40148364feb63dd5257ed2790ad09cfa3991e5dbbc6cdb211b0279ec9",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 1,
+          "attributes": {},
+          "bytes": 358981,
+          "sha256": "4c9f6ff1a5ba0dc05dce3ac05038418c100a84a81c0e8e110ebe4e14f3010da4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 2,
+          "attributes": {
+            "data-ygo-role": "compatibility-legacy",
+            "id": "ygo-advanced-js"
+          },
+          "bytes": 49875,
+          "sha256": "6398ce453f56f35c0e519b420f70b5ce3c9b08de56b5852d01c9e84d1c581c56",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 3,
+          "attributes": {
+            "id": "final-consolidated-engine"
+          },
+          "bytes": 154015,
+          "sha256": "739b107493b83498b3137e38ac8598c58d7d2f17b27f02cebec7c9a5b7da0faa",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 4,
+          "attributes": {
+            "id": "ygo-db-embedded",
+            "type": "application/octet-stream"
+          },
+          "bytes": 2276352,
+          "sha256": "b887e17fafdfed77ee6f45dc2cb8d3351437e89b81a1a87cf363b474fef423f0",
+          "check": "BASE64_GZIP_JSON",
+          "passed": true,
+          "decodedBytes": 8509594,
+          "decodedSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+          "catalogueRows": 21986
+        },
+        {
+          "index": 5,
+          "attributes": {
+            "id": "ygo-alpha-1073-bundle-loader"
+          },
+          "bytes": 13259,
+          "sha256": "9a30c28b0f0507ee128dc1cd729389a439ca7c73648b661fdc922693724f054f",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 6,
+          "attributes": {
+            "id": "ygo-deferred-payload-1263",
+            "type": "application/octet-stream"
+          },
+          "bytes": 1855048,
+          "sha256": "31a38618db19d61acf5c13d608245a6a2cec2c348c2d257df4c694b288d9008f",
+          "check": "BASE64_GZIP_JSON",
+          "passed": true,
+          "decodedBytes": 6013946,
+          "decodedSha256": "f23f610e9992d73c5b1ef1ecd3163ef2110419186a321b1968b9d1a6d2c6317f",
+          "deferredScriptsVerified": 88
+        },
+        {
+          "index": 7,
+          "attributes": {
+            "data-ygo-stable-module": "catalog"
+          },
+          "bytes": 15886,
+          "sha256": "d64b1388f67f0519ec3dd2bd463eae494b62a08400d96721635398f248cf6240",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 8,
+          "attributes": {
+            "data-ygo-stable-module": "formats"
+          },
+          "bytes": 30198,
+          "sha256": "df3ffb20f9ab93b40b6a2ec82a4a9680921edaf49c0033ac78a8438e00f778e6",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 9,
+          "attributes": {
+            "data-ygo-stable-module": "provenance"
+          },
+          "bytes": 16403,
+          "sha256": "fa3bc2405ede7267adbf02dd8c8c78c581138230d149b998020e5a2d1cb17b4c",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 10,
+          "attributes": {
+            "data-ygo-stable-module": "combo-engine"
+          },
+          "bytes": 87501,
+          "sha256": "c267bcb11883d1b8863dec578ae22e696bc70fba4a508de71959a290da1076a8",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 11,
+          "attributes": {
+            "data-ygo-stable-module": "duel-phases"
+          },
+          "bytes": 40067,
+          "sha256": "2f0ce5b879e3193140bf9bb9d55a688615a95e0c8d05a03fedf9b6c3b5da393e",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 12,
+          "attributes": {
+            "data-ygo-stable-module": "responses"
+          },
+          "bytes": 51979,
+          "sha256": "1aadbb5ca5c3ea875cf1678dc47828427e287c27373d4d509ba863b2ea201fd7",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 13,
+          "attributes": {
+            "data-ygo-stable-module": "flip-effects"
+          },
+          "bytes": 12368,
+          "sha256": "58efdd6ebe4479b0756243a45e633291c920fe1d8ec5e5153af8206bea52583f",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 14,
+          "attributes": {
+            "data-ygo-stable-module": "archetypes"
+          },
+          "bytes": 17273,
+          "sha256": "92e0c8265020ba05864d44e043a3f17ef53950d2da68ca4437c501da05f1d6a4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 15,
+          "attributes": {
+            "data-ygo-stable-module": "archetypes-expanded"
+          },
+          "bytes": 59758,
+          "sha256": "b6bee996293892823a5cbfdc7d4e443c3531c00311d0c405f4a2d2f3e15ba4c4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 16,
+          "attributes": {
+            "data-ygo-stable-module": "blue-eyes-duel"
+          },
+          "bytes": 13465,
+          "sha256": "93cda000613976027299558327cda74e1029fd09efdfcecc89cbc92e7f6a47d4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 17,
+          "attributes": {
+            "data-ygo-stable-module": "monster-reborn"
+          },
+          "bytes": 12034,
+          "sha256": "209bbd89f4e19e07064d7449bc7f119a0b9f800eca93d83e4218302f717d9705",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 18,
+          "attributes": {
+            "data-ygo-stable-module": "albaz-fusion"
+          },
+          "bytes": 13611,
+          "sha256": "621522828236d24f35bd747eb6c9d5f6c4c5f1f936ac364a31c5d2e564a17884",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 19,
+          "attributes": {
+            "data-ygo-stable-module": "stardust-synchro"
+          },
+          "bytes": 9067,
+          "sha256": "f8d95b014f680fc0277d46226c8e0c7e6a78b71a3e488afdd5b8b379cb6ecbc8",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 20,
+          "attributes": {
+            "data-ygo-stable-module": "azure-synchro"
+          },
+          "bytes": 9058,
+          "sha256": "c6fe356b3a66b64f0f5cab5999117be89e2d5c6a8d1dfda35bc02395b1979e08",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 21,
+          "attributes": {
+            "data-ygo-stable-module": "priority-chain"
+          },
+          "bytes": 41331,
+          "sha256": "bd3d2e2c96709fb55edb6cff57562188380725dd50881864aaabba5288dceb1b",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 22,
+          "attributes": {
+            "data-ygo-stable-module": "trigger-order"
+          },
+          "bytes": 24010,
+          "sha256": "d137ccd623fd0050f08106fcee61b3b679223ac3a9b881b9a920c1e677815b4f",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 23,
+          "attributes": {
+            "data-ygo-stable-module": "damage-step"
+          },
+          "bytes": 18329,
+          "sha256": "8f827559c67515a25e5afadf39274f314d57f9a7fc865add44b553a634d8b0e9",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 24,
+          "attributes": {
+            "data-ygo-stable-module": "xyz-summon"
+          },
+          "bytes": 12594,
+          "sha256": "776aef91b8225f2f2962bcd5d2331e10ac5a9fbc4cbda7f24b7f0c73ce564be8",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 25,
+          "attributes": {
+            "data-ygo-stable-module": "pendulum-summon"
+          },
+          "bytes": 21434,
+          "sha256": "1dd1dfe0d0c96f95fb70271015fe7d81ebe8563a29507d428557df23c341955b",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 26,
+          "attributes": {
+            "data-ygo-stable-module": "priority-fusions"
+          },
+          "bytes": 21360,
+          "sha256": "546b066a222e3068422bbbef7d98c23ee09c129c6d79fb65912ac04d3c526a88",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 27,
+          "attributes": {
+            "data-ygo-stable-module": "priority-responses-expanded"
+          },
+          "bytes": 31427,
+          "sha256": "b0816214fbb2efc55eaa65965c68cce549becbd367aab7a26bee25ce546e0786",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 28,
+          "attributes": {
+            "data-ygo-stable-module": "card-profiles-expanded"
+          },
+          "bytes": 15032,
+          "sha256": "2600357c3413dffe549d94d746bccc3f2f260ea0e35478ce8aa6a0b11641311a",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 29,
+          "attributes": {
+            "data-ygo-stable-module": "metalfoes-effects"
+          },
+          "bytes": 23132,
+          "sha256": "e6edd9859ace76f4ac031de7a127cd0965eee25eb5fb1b45f931e5338d9cfc99",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 30,
+          "attributes": {
+            "data-ygo-stable-module": "strategy"
+          },
+          "bytes": 31618,
+          "sha256": "2e5a3869816850abc07397a20d76b52c5917c553209788c994b0f4b7041c5325",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 31,
+          "attributes": {
+            "data-ygo-stable-module": "recommendations"
+          },
+          "bytes": 25699,
+          "sha256": "b89378004d304209a109e8314a8bf439c904fbe80d56c8f364d3b9a083862e12",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 32,
+          "attributes": {
+            "data-ygo-stable-module": "evaluation"
+          },
+          "bytes": 2263,
+          "sha256": "4293fc2df3dfd54e6a7a04afbf6346b6738f948466ec1f71246bff3292bb32b6",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 33,
+          "attributes": {
+            "data-ygo-stable-module": "search"
+          },
+          "bytes": 18469,
+          "sha256": "4b40804679b8d135bafe3fcde08f285f0f0c9873820ce2309d6beb363044b21d",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 34,
+          "attributes": {
+            "data-ygo-stable-module": "ui-state"
+          },
+          "bytes": 25181,
+          "sha256": "3b2efec067cc9af42a17cbb9ef0baeeceb13495cedbb5961acd7c12d05fc1895",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 35,
+          "attributes": {
+            "data-ygo-stable-module": "format-editor"
+          },
+          "bytes": 22077,
+          "sha256": "6374c573ead2a4598ae168192fcae4bde327e23862ae4ab1d13a0dbc775f1c8d",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 36,
+          "attributes": {
+            "data-ygo-stable-module": "scenario-examples"
+          },
+          "bytes": 67522,
+          "sha256": "962772d80ea88462a911b3e9f41808ef8908e3406c783eddcfbccadd4736fea2",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 37,
+          "attributes": {
+            "data-ygo-stable-module": "combo-workbench"
+          },
+          "bytes": 33435,
+          "sha256": "aecf8a7f1cc56af802822387c070a0c90bdff310eeff0c55fabe21dc57fc141f",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 38,
+          "attributes": {
+            "data-ygo-stable-module": "advanced-workbench"
+          },
+          "bytes": 58647,
+          "sha256": "761a1e5bce2cbeb34c386b21adc1041b9e0e1b21b95869e901efaa20a254998b",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 39,
+          "attributes": {
+            "data-ygo-stable-module": "draw-uncertainty"
+          },
+          "bytes": 5541,
+          "sha256": "7384cd68f1d4ef76c44158172ca001ee51d5173e72678ad9e231332404e56496",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 40,
+          "attributes": {
+            "data-ygo-stable-module": "draw-continuation"
+          },
+          "bytes": 16696,
+          "sha256": "b9f294c4605ce96bc1ee2d65921bcd45c84735d80154cd8d1789338f6c67cdf9",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 41,
+          "attributes": {
+            "data-ygo-stable-module": "draw-sequences"
+          },
+          "bytes": 27710,
+          "sha256": "02d31d1b4d1ad3799133f73ba472666aac6376630d6da3100e363c451ae809f4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 42,
+          "attributes": {
+            "data-ygo-stable-module": "draw-continuation-workbench"
+          },
+          "bytes": 11687,
+          "sha256": "3c6a04dafeee0b3f5beec664667122d8a1ada3b7af6f0068fc38b2dd73606b45",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 43,
+          "attributes": {
+            "data-ygo-stable-module": "rules-workbench"
+          },
+          "bytes": 17302,
+          "sha256": "a1aa600b340be1592ecf1e8d5b1b8bdb4b3380a411f276987281dcc98f68e08f",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 44,
+          "attributes": {
+            "data-ygo-stable-module": "exports"
+          },
+          "bytes": 5997,
+          "sha256": "9fef99cae89895c5ea94a7f1b588d918d1845598a12fb010a1cdf66bfcc6cda4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 45,
+          "attributes": {
+            "data-ygo-stable-module": "coverage"
+          },
+          "bytes": 35022,
+          "sha256": "f59082e16f9d8655c9de94fcfd97b5da664d5d3fa3b6c2c0587fb9b9fa295996",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 46,
+          "attributes": {
+            "data-ygo-stable-module": "data-quality"
+          },
+          "bytes": 33306,
+          "sha256": "604e67d39bc8cbc9068f0f4bf033c6fcbf862b70037b510685aa659dbbf61c0b",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 47,
+          "attributes": {
+            "data-ygo-stable-module": "deck-identity-review"
+          },
+          "bytes": 24723,
+          "sha256": "7f6e5b9ac80fa4a3cb454e70bff833bbfb107622f8a4ba92305ee3845a571fab",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 48,
+          "attributes": {
+            "data-ygo-stable-module": "accessibility"
+          },
+          "bytes": 25335,
+          "sha256": "bb3cd5340c84e81d112477fe9b5853b2f6e3abbba16901ec32cdc890a24f7959",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 49,
+          "attributes": {
+            "data-ygo-stable-module": "release"
+          },
+          "bytes": 21375,
+          "sha256": "12498e75f26d753464b4343648456e83f3259fb5f0346577de1fff42a38d2b04",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        }
+      ],
+      "deferred": [
+        {
+          "id": "ygo-alpha-330-script",
+          "sha256": "7945f594ff8ccdcc00018872250ed4cd7b5b324bc26c63f3e88a671c41ba084a",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-239-functional-layer",
+          "sha256": "30ab1d8273a1355f11f434f7c6ef741dc3d02c20b48ba5eb6ece4835c63ea92b",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-243-whole-deck-optimizer",
+          "sha256": "6bf4269c6bbab17c693ed88b955986564bb7b8322e18fb537537d6f3ec0bc0b0",
+          "pass": true
+        },
+        {
+          "id": "ygo-prebundle-inline-7",
+          "sha256": "9008d70ff772006917ddf5e53cfcb759c97a498afcca7db0f6a54a05ecc46c43",
+          "pass": true
+        },
+        {
+          "id": "ygo-prebundle-inline-8",
+          "sha256": "b097633838efc3da07286db1b3ec6e5307309efb8b1a782650ce3313542483f8",
+          "pass": true
+        },
+        {
+          "id": "ygo-prebundle-inline-9",
+          "sha256": "a22af50a38415a6c18d19644bd6350c6d511b9c52fe57a1ee374c2dc876af0cf",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-657-pack-305-360",
+          "sha256": "4426d7ac58b2999115f0568f0d6a2c8691a23d02bc8a397ad696539db1669619",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-657-pack-364-376",
+          "sha256": "7d6aa96d0642ec30d028c0a719af4ba548734ff00249cd4d841cff7773254239",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-657-pack-403-522",
+          "sha256": "865f929a20ce5d997ebe5b21b6276b652ec9fde3f1041088117046ab80549814",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-657-pack-543-593",
+          "sha256": "79b9e7a7dfd13c8eea1d0dfae88b57a08708c59912edc29154f7dc7cc67a24bd",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-653-pack-557-620",
+          "sha256": "7db62f4b6bc7a54a332db5174691b6b9aed70a5f326201d7066abeb81b990338",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-644-bounded-corpus-start-main1-random-extra-composite-runtime",
+          "sha256": "4be826b365b971497c45f0e723db118e7867ce8ad4c09f343c9ef1c24f0802ce",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-652-consolidated-fixture-runtime",
+          "sha256": "2b0f04991312ee4816eb301948004b8951b402857d33c3fe6bc4ae19a1261c8d",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-654-self-contained-corpus-certificate",
+          "sha256": "3d75345f58d8331f96f9cd105a2186dc5478b028e3ae355a95d8909f8f90b82b",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-655-bounded-exhaustive-search",
+          "sha256": "36cc31e172ff2a438f66ffc19302ff5ffa1db5c0f6840193ab5ac7d9d15a1be6",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-656-causal-scoring-v3",
+          "sha256": "d4490b4f9bab430a5521aaf28e6cac30fe614193f7e50651b3e1b1a5aa8b3653",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-664-parser-taxonomy-exact-dispatch-exhaustive",
+          "sha256": "1a5ee32963687ac8c47c5f3374cb1a778e36f14cc13491c96563b900aab9884c",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-666-dynamic-engine-exhaustive-enumerator",
+          "sha256": "1cbf628ad4edb2d3d3f95a2f2f7164a67ebdd271a5fe2c01598ff648184e6c6e",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-667-fallen-virtuous-exact-facade",
+          "sha256": "a463064f4d51e396fdcd7216c1c7981ae5a96ae9808adc546e85b7305f7577fa",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-668-parser-cost-turn-taxonomy",
+          "sha256": "ad02c89b94f1cdb9719b66fb40216b06d22bb2f3fb000712a25dae283bb0a217",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-669-self-contained-exhaustive-parser",
+          "sha256": "83d4af7c0b160f61e0229984a25a218044ff82c78eba028a649fb3bf2976709e",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-670-token-passive-opponent-turn-taxonomy",
+          "sha256": "626067f5beb5a1226e2a1764e24827e165311cff472f4f10d3317bbf17efe66b",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-671-self-contained-taxonomy-complete",
+          "sha256": "3f526bb1f0dc788dfee91f37c1b26d5cb0f6b79f897cc2a1fcddc0342af9ac47",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-672-depth3-exact-gaps",
+          "sha256": "9cc55e9217da87815c706094718f49a350a02de8f29c5a67aade1362084f6050",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-673-exact-state-dedup-material-recipe",
+          "sha256": "475c8a16d3637c44cd6933cc431268060df07a89c0648310ccaa97e5315a9f43",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-674-main-phase-battle-window-gate",
+          "sha256": "7e650af517186514db70c7d5844ca77ceea9bf0167869a4a31a47a0775ebf06d",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-675-summary-restriction-taxonomy",
+          "sha256": "5357598cbb853463f25fb1b2b2de66f373eab90cf1f360bc9c87397cfc32d00a",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-676-depth3-matrix-certificate",
+          "sha256": "6b9fc9c28bdca454e7c8003109c8003177e24b80eb455082503a4ec5e5532164",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-677-domain-exhaustion-rock-exact",
+          "sha256": "8001aedab215fb84a160963ef2ea61e425574b6bdde895afa2399b96a4c16129",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-678-exhaustive-performance-and-cert-semantics",
+          "sha256": "e55084bc61e435ab69a8644c1505ce3dbe9900820eeb44399783581667dcee13",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-679-collision-safe-state-key-memory",
+          "sha256": "74de810e5a49a39930fd442f3b72527f5a6ba4004a6d5a816e5e3655adee7af5",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-680-kings-sarcophagus-exact",
+          "sha256": "509a195356a9aad1dd70526d5bbf0a4fc7b66e2401d5b273b8bbafe481203de9",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-681-kings-sarc-summary-normalization",
+          "sha256": "358f3e42dc086c6a387e5c14fafd561cfebe8ece564fce0eec0c71ed60abff13",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-682-depth4-extra-exact-candidates",
+          "sha256": "8f432cb903258d7e8102994800974c9081ddfc06dbcb40f4121ab1750d74e04a",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-683-text-material-exact-prefilter",
+          "sha256": "dcc0e81bcd5c05ca691ea64cd221cb71c7b1c7d276d6a5e4f74fbffa1a844374",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-684-depth4-matrix-certificate",
+          "sha256": "2caeb72c73c6c61df7acae215deed0dfb8b4b86d7ff3a01f3e3ae462b49731ba",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-685-stake-your-soul-exact",
+          "sha256": "6358d3fbcc946dde6b2a378a6d513e9ae5c43c6181083bd603da8062bd00a8f4",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-686-timestamp-canonical-exhaustive",
+          "sha256": "8f4b5d696bd323b8972e13a961276c7dbe788125d3284b98eaf7e21e5e2d08bc",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-687-fiendsmith-tract-exact",
+          "sha256": "b37a46a62a21b1c2344c0236ac32ee297244806fe4cee766ac75c593ede2c3a0",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-688-physical-copy-symmetry",
+          "sha256": "0b9ed944ae355ef05bf8849f9201c83651b08c9f3ccaceecd8a4f21cef7b3c8b",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-723-consolidated-exact-core",
+          "sha256": "47091444e5f3d3df74f5b1f9aa9e1a161a895a3fbf99e9d7db427d888680f08c",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-730-consolidated-modern-runtime",
+          "sha256": "9958cb8f7763c8f5f6995d95e28cbf6b4f363a47ed1246354c116e9d8e39dd08",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-745-causal-horizon-consolidated",
+          "sha256": "2c65bd7a9410e6389e6a8caa4a02a806aa605185b3914830a7fe580e76b418d4",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-749-consolidated-decision-runtime",
+          "sha256": "50f7d746176e69c0dd6def2ff7c621a33a856d139bfbade4f32577ee7ff07014",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-755-decision-special-causal-consolidated",
+          "sha256": "7241ab6c75619e3f80746a80d8e6eb0bc1779c1b95a076742038f2f10577e8c0",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-756-verified-choice-causal",
+          "sha256": "a2ae8902c34a31e15d5e9fe99b0127f27f97ca2b07234ba9bb8859e0f5af9943",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-757-prioritized-coverage",
+          "sha256": "65b3ba2a5b98714b18e47def36868102151f275ce39e3fa44748981130a3bf29",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-764-high-impact-resource-consolidated",
+          "sha256": "920678bbc8918c04bdb5d4cdac85f66b61e8b9fe58fd0b7d0ab6f7abf949b5ad",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-770-replacement-continuous-dynamic-risk-consolidated",
+          "sha256": "79bf5e54b2283aa6c773a5ae0e4cca77a3695a07a8e68acde968c117e3cbd126",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-774-authority-consolidated",
+          "sha256": "82d319c7cf6d10462341ac54f5e126f2f88cc51bfd5b366b385a541488694268",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-775-catalog-coverage-authority",
+          "sha256": "b7d8d37d703bd21b7c6e4a81dc455f09f230b4dae7cfd0e7522853afe6a0cb33",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-780-stochastic-control-consolidated",
+          "sha256": "c1a2600c7012456145a53f9ff0b0bfba935be331b2a8355bb98a2cb971dc352f",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-782-canonical-hardening",
+          "sha256": "976f6dd1542259ea494f268de9dc64e8c09ce96d73a6b39d375010426515f3a8",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-787-banlist-transition-release",
+          "sha256": "26f53de7faa850e3b5a7b9ef800aa75430800b3888836c9b29d106b24431d96c",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-788-format-mechanics-certification",
+          "sha256": "3d086f7d565fc089161b3e034abe3a4cab8af611ee7bb240d4e9cf00a12f672f",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-789-excavate-branch-engine",
+          "sha256": "29393df727f9247a601e48085bc5128dc50503d9dc9413618d261ca88db8f7fd",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-790-range-target-integration",
+          "sha256": "305edd88aa427dc4f64999245ecfdda296395cf99aa179eda2324897d6bbf470",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-798-modal-domain-certificate",
+          "sha256": "9ab8e31ebc0a1c0f792ff9455228616e95851141c5ff1c77a1984f1adedd9a4e",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-799-shuffle-order-integrity",
+          "sha256": "d015c8dd26ed21372900553e31d8a27c62e50326fb4a143eb1651d0d627bd622",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-800-format-state-runtime",
+          "sha256": "2f6c756575164e0231617bbd8c50c45a684ff82a59bc1e17091a1f4600e058a8",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-802-release-gate-consolidation",
+          "sha256": "0c05e28385fea55bad41184ef81412b2ed73a67c8bdf260cc973046ae30db08b",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-817-pack-808-816",
+          "sha256": "402a42dc75cd677956f19394a494a9014edcdb93f81ce031e9335f5f1c697ceb",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-817-final-pack-and-coverage-backlog",
+          "sha256": "7fcd730b3e01a487ec9c82ae50aeac7a66c0bde32f7375abf483574af0636ba5",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-824-pack-818-823",
+          "sha256": "87f64be3d87c2e7243aa2dd30aa6516cd41d316b924fbf11293228368e3d731a",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-834-pack-825-833",
+          "sha256": "45ae55ec33b34e1b6efc5c3630e79bb7f7c603d3df2868affc68dfc092ce61b5",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-840-pack-835-839",
+          "sha256": "210124e9f874bb12ae5c7611a3e7136c2d1f6f0cee451dc9388fedd9d04d7456",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-841-reconciliation-final-authority",
+          "sha256": "91cbcf77a9890cdddcb08e134cf735c65653de6bd1616f701bb9ac68097e3497",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-844-canonical-runtime-consolidation",
+          "sha256": "ee21f0495605a511ca65124853d69fd830999754411e4d6ec0d5c6ddb6fe74c8",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-846-canonical-catalog-active-deck-gate",
+          "sha256": "09335a484305a9fa5e1cc87cd76242489536929aaf4bde4ead405ce4ac9ab222",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-848-opponent-ydk-matchup-authority",
+          "sha256": "c691440b079cb79fbc47b5171088e436f57e08e3121a1c73c6d54e5cf6dcd24e",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-849-search-truth-top5-authority",
+          "sha256": "6c3f7be7340fe10f2804229dcf61576ce57abb8d40e94c9d69080e5aa9c54cf7",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-851-local-archetype-format-authority",
+          "sha256": "8ccafab3fadba83e4901d6f7506d06c8b163efcb60ad80c7124bc223f982b12f",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-859-pack-854-858",
+          "sha256": "49f64cf19f420b9b98f57200b1733b00773f01e09ba4cd417fbcc854c0d6c9ac",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-865-pack-862-864",
+          "sha256": "1677639035ad922e474fa2a8ef3926c2f72a1f5e1a022dc046dfb5c9e5762343",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-871-pack-867-870",
+          "sha256": "98c95f13e02d21b95ac7ac5843092eb2db1d5e51bef36ca944711772698d1d66",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-872-universal-strict-coverage",
+          "sha256": "6085ddbdedd75199ecc93970458969b0c72976eb358094e10db47508443769db",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-877-pack-874-876",
+          "sha256": "8836aea3fd3173562645a10d8a9e6a763d371bbcca78ea0e2f1e426ff2dd1272",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-879-self-bound-movement-exact",
+          "sha256": "0b9dfb167fa57e64f41d850c4865c7268490db987320a1b9e07e11993e4d7dc2",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-881-state-condition-expansion",
+          "sha256": "86f12c5b8b0dca55f502a2e7f00da1b5ff5860d995ce4b10c682989a2781fa29",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-882-source-self-relocation-exact",
+          "sha256": "2556f59337faf4df91a00d26fa87a57dc8f20577b0abcdee7a864ee8ad38ada6",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-883-modern-condition-exact-bridge",
+          "sha256": "f35f8a8e86aea6265da47e0d5db6221f8799b4df0d8814122723be9a8fd0e8db",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-982-canonical-pack-888-982",
+          "sha256": "ff0ac0a8b4c476edd64aa5c7cad1ef82daf9fe35a80e93f37f1a5231569fcdd7",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-984-universal-closure-runtime",
+          "sha256": "f65445ac3247ec6f872186937136bfcf19dfac40783cbf3e245f0ff441bce538",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-985-exact-cost-target-top5",
+          "sha256": "a686364d3d93dd5258c07ba1df42d8ac0bde1a7438b1210c0bb0c6b99da4d5dd",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-986-trigger-condition-usage-exact",
+          "sha256": "7f1a9d962c14ebe62caf6f7d848d624510b100add0898256819c6fcece48a922",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-1216-canonical-release",
+          "sha256": "dd03251bc29d975ac6f2eebaee54572a4888edc5649d615cb3142cdd7bc3aa0c",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-1217-truth-audit",
+          "sha256": "1320f994eb197d62ff23f5bba28d9b76bf686f381bbd0a12fa40ee7bf1d03f12",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-1218-opening-provenance-crosscheck",
+          "sha256": "56af97fd34402731120a1f294dc92c96b9cbd51f5c1de9748f67058e31934add",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "path": "/workspace/MODERN/Analizador_YuGiOh.html",
+      "bytes": 8609847,
+      "sha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+      "revision": "2026.11-stable.25.2",
+      "buildId": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+      "catalogCardCount": 21986,
+      "scriptBlocks": 56,
+      "javascriptBlocks": 54,
+      "jsonBlocks": 0,
+      "compressedDataBlocks": 2,
+      "deferredScriptsVerified": 88,
+      "externalScriptTags": [],
+      "pass": true,
+      "blocks": [
+        {
+          "index": 0,
+          "attributes": {},
+          "bytes": 1553653,
+          "sha256": "1ad33c78e9c06b8fa844c82979319ba4419445dfac31108673c83ec7fc721662",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 1,
+          "attributes": {},
+          "bytes": 358981,
+          "sha256": "4c9f6ff1a5ba0dc05dce3ac05038418c100a84a81c0e8e110ebe4e14f3010da4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 2,
+          "attributes": {
+            "data-ygo-role": "compatibility-legacy",
+            "id": "ygo-advanced-js"
+          },
+          "bytes": 49875,
+          "sha256": "6398ce453f56f35c0e519b420f70b5ce3c9b08de56b5852d01c9e84d1c581c56",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 3,
+          "attributes": {
+            "id": "final-consolidated-engine"
+          },
+          "bytes": 149910,
+          "sha256": "c78d1016235bef983af5d2ef632103c345cadee0a16742a5cadc0d2f89bf4932",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 4,
+          "attributes": {
+            "id": "ygo-db-embedded",
+            "type": "application/octet-stream"
+          },
+          "bytes": 2276352,
+          "sha256": "b887e17fafdfed77ee6f45dc2cb8d3351437e89b81a1a87cf363b474fef423f0",
+          "check": "BASE64_GZIP_JSON",
+          "passed": true,
+          "decodedBytes": 8509594,
+          "decodedSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+          "catalogueRows": 21986
+        },
+        {
+          "index": 5,
+          "attributes": {
+            "id": "ygo-alpha-1073-bundle-loader"
+          },
+          "bytes": 13259,
+          "sha256": "9a30c28b0f0507ee128dc1cd729389a439ca7c73648b661fdc922693724f054f",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 6,
+          "attributes": {
+            "id": "ygo-deferred-payload-1263",
+            "type": "application/octet-stream"
+          },
+          "bytes": 1855048,
+          "sha256": "31a38618db19d61acf5c13d608245a6a2cec2c348c2d257df4c694b288d9008f",
+          "check": "BASE64_GZIP_JSON",
+          "passed": true,
+          "decodedBytes": 6013946,
+          "decodedSha256": "f23f610e9992d73c5b1ef1ecd3163ef2110419186a321b1968b9d1a6d2c6317f",
+          "deferredScriptsVerified": 88
+        },
+        {
+          "index": 7,
+          "attributes": {
+            "data-ygo-stable-module": "sql-wasm"
+          },
+          "bytes": 48773,
+          "sha256": "7b61439135114a508dfc8066d7efee672bc1764b5fc961110455f5d57b140dac",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 8,
+          "attributes": {
+            "data-ygo-stable-module": "update-store"
+          },
+          "bytes": 10177,
+          "sha256": "59c631c71f89e73abae5e03b4f2dbb5bec6d6007ab1f2429af668ba54d1b8f24",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 9,
+          "attributes": {
+            "data-ygo-stable-module": "catalog"
+          },
+          "bytes": 34373,
+          "sha256": "196ed37510ceb1794c7510d8c672d48705091ab3b2269a0bdcd5c2f4ccfb074f",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 10,
+          "attributes": {
+            "data-ygo-stable-module": "formats"
+          },
+          "bytes": 45036,
+          "sha256": "f579237ce7b47c64a581360f19d26407d5fa32e9f29ae797bc475a00ff1ecf3e",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 11,
+          "attributes": {
+            "data-ygo-stable-module": "provenance"
+          },
+          "bytes": 17085,
+          "sha256": "66a4c90fc5e405c0e01a62e5d7614a190ebd895b8f5fecc8d647e2749634d5df",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 12,
+          "attributes": {
+            "data-ygo-stable-module": "combo-engine"
+          },
+          "bytes": 92526,
+          "sha256": "2cec9378e649d51176e089fb6599448d5eeb825ffdd1cbe6a60e4719e6853b8c",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 13,
+          "attributes": {
+            "data-ygo-stable-module": "duel-phases"
+          },
+          "bytes": 40067,
+          "sha256": "2f0ce5b879e3193140bf9bb9d55a688615a95e0c8d05a03fedf9b6c3b5da393e",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 14,
+          "attributes": {
+            "data-ygo-stable-module": "responses"
+          },
+          "bytes": 51979,
+          "sha256": "1aadbb5ca5c3ea875cf1678dc47828427e287c27373d4d509ba863b2ea201fd7",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 15,
+          "attributes": {
+            "data-ygo-stable-module": "flip-effects"
+          },
+          "bytes": 12368,
+          "sha256": "58efdd6ebe4479b0756243a45e633291c920fe1d8ec5e5153af8206bea52583f",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 16,
+          "attributes": {
+            "data-ygo-stable-module": "archetypes"
+          },
+          "bytes": 17273,
+          "sha256": "92e0c8265020ba05864d44e043a3f17ef53950d2da68ca4437c501da05f1d6a4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 17,
+          "attributes": {
+            "data-ygo-stable-module": "archetypes-expanded"
+          },
+          "bytes": 59758,
+          "sha256": "b6bee996293892823a5cbfdc7d4e443c3531c00311d0c405f4a2d2f3e15ba4c4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 18,
+          "attributes": {
+            "data-ygo-stable-module": "blue-eyes-duel"
+          },
+          "bytes": 13465,
+          "sha256": "93cda000613976027299558327cda74e1029fd09efdfcecc89cbc92e7f6a47d4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 19,
+          "attributes": {
+            "data-ygo-stable-module": "monster-reborn"
+          },
+          "bytes": 12034,
+          "sha256": "209bbd89f4e19e07064d7449bc7f119a0b9f800eca93d83e4218302f717d9705",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 20,
+          "attributes": {
+            "data-ygo-stable-module": "albaz-fusion"
+          },
+          "bytes": 13611,
+          "sha256": "621522828236d24f35bd747eb6c9d5f6c4c5f1f936ac364a31c5d2e564a17884",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 21,
+          "attributes": {
+            "data-ygo-stable-module": "stardust-synchro"
+          },
+          "bytes": 9067,
+          "sha256": "f8d95b014f680fc0277d46226c8e0c7e6a78b71a3e488afdd5b8b379cb6ecbc8",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 22,
+          "attributes": {
+            "data-ygo-stable-module": "azure-synchro"
+          },
+          "bytes": 9058,
+          "sha256": "c6fe356b3a66b64f0f5cab5999117be89e2d5c6a8d1dfda35bc02395b1979e08",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 23,
+          "attributes": {
+            "data-ygo-stable-module": "priority-chain"
+          },
+          "bytes": 41331,
+          "sha256": "bd3d2e2c96709fb55edb6cff57562188380725dd50881864aaabba5288dceb1b",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 24,
+          "attributes": {
+            "data-ygo-stable-module": "trigger-order"
+          },
+          "bytes": 24010,
+          "sha256": "d137ccd623fd0050f08106fcee61b3b679223ac3a9b881b9a920c1e677815b4f",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 25,
+          "attributes": {
+            "data-ygo-stable-module": "damage-step"
+          },
+          "bytes": 18329,
+          "sha256": "8f827559c67515a25e5afadf39274f314d57f9a7fc865add44b553a634d8b0e9",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 26,
+          "attributes": {
+            "data-ygo-stable-module": "xyz-summon"
+          },
+          "bytes": 12594,
+          "sha256": "776aef91b8225f2f2962bcd5d2331e10ac5a9fbc4cbda7f24b7f0c73ce564be8",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 27,
+          "attributes": {
+            "data-ygo-stable-module": "pendulum-summon"
+          },
+          "bytes": 21434,
+          "sha256": "1dd1dfe0d0c96f95fb70271015fe7d81ebe8563a29507d428557df23c341955b",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 28,
+          "attributes": {
+            "data-ygo-stable-module": "priority-fusions"
+          },
+          "bytes": 21360,
+          "sha256": "546b066a222e3068422bbbef7d98c23ee09c129c6d79fb65912ac04d3c526a88",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 29,
+          "attributes": {
+            "data-ygo-stable-module": "priority-responses-expanded"
+          },
+          "bytes": 31427,
+          "sha256": "b0816214fbb2efc55eaa65965c68cce549becbd367aab7a26bee25ce546e0786",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 30,
+          "attributes": {
+            "data-ygo-stable-module": "card-profiles-expanded"
+          },
+          "bytes": 15032,
+          "sha256": "2600357c3413dffe549d94d746bccc3f2f260ea0e35478ce8aa6a0b11641311a",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 31,
+          "attributes": {
+            "data-ygo-stable-module": "metalfoes-effects"
+          },
+          "bytes": 23132,
+          "sha256": "e6edd9859ace76f4ac031de7a127cd0965eee25eb5fb1b45f931e5338d9cfc99",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 32,
+          "attributes": {
+            "data-ygo-stable-module": "strategy"
+          },
+          "bytes": 31618,
+          "sha256": "2e5a3869816850abc07397a20d76b52c5917c553209788c994b0f4b7041c5325",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 33,
+          "attributes": {
+            "data-ygo-stable-module": "recommendations"
+          },
+          "bytes": 25699,
+          "sha256": "b89378004d304209a109e8314a8bf439c904fbe80d56c8f364d3b9a083862e12",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 34,
+          "attributes": {
+            "data-ygo-stable-module": "evaluation"
+          },
+          "bytes": 2263,
+          "sha256": "4293fc2df3dfd54e6a7a04afbf6346b6738f948466ec1f71246bff3292bb32b6",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 35,
+          "attributes": {
+            "data-ygo-stable-module": "search"
+          },
+          "bytes": 20270,
+          "sha256": "d0b7179e6deb12665688432256a17bf6c1d93a80b7c6f450729dc6e8235bf358",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 36,
+          "attributes": {
+            "data-ygo-stable-module": "ui-state"
+          },
+          "bytes": 27720,
+          "sha256": "d863f634082e52453124b0a28ac54db71175719870079af5dc232c5b88ccc4af",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 37,
+          "attributes": {
+            "data-ygo-stable-module": "format-editor"
+          },
+          "bytes": 22077,
+          "sha256": "6374c573ead2a4598ae168192fcae4bde327e23862ae4ab1d13a0dbc775f1c8d",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 38,
+          "attributes": {
+            "data-ygo-stable-module": "scenario-examples"
+          },
+          "bytes": 68121,
+          "sha256": "d60e1619cbb1ae3cd48a50ea1e7479ce3c5ed9d682f7fe284c9c8f0a13f218a0",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 39,
+          "attributes": {
+            "data-ygo-stable-module": "combo-workbench"
+          },
+          "bytes": 35331,
+          "sha256": "c36f63bc067e542a74762150347ecec62af585ea3f08bfbe82b3d55d84b62e96",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 40,
+          "attributes": {
+            "data-ygo-stable-module": "advanced-workbench"
+          },
+          "bytes": 59887,
+          "sha256": "78a80ec069e207eb80de98fa5e2ec395e6e38a3f0feb032796436e44c4c135a5",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 41,
+          "attributes": {
+            "data-ygo-stable-module": "draw-uncertainty"
+          },
+          "bytes": 6247,
+          "sha256": "cf580429133475628c9013fec15468c4a07b61b8b8c5aaa116f0d6c5fa6d8c77",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 42,
+          "attributes": {
+            "data-ygo-stable-module": "draw-continuation"
+          },
+          "bytes": 16960,
+          "sha256": "955a5c60f8d43b69c2106c8a1a9ec9e96bb55f9a6275e0db46f3a7f2fde1e274",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 43,
+          "attributes": {
+            "data-ygo-stable-module": "draw-sequences"
+          },
+          "bytes": 27955,
+          "sha256": "e348ef8171696987b0911e3d8dceecd816af09a861a10e828cff861dc670dc5e",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 44,
+          "attributes": {
+            "data-ygo-stable-module": "draw-continuation-workbench"
+          },
+          "bytes": 12137,
+          "sha256": "2b446d6c32bc46b97fbabb20f4ffe618c931a1b425955045570d0eb2013c2fb3",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 45,
+          "attributes": {
+            "data-ygo-stable-module": "rules-workbench"
+          },
+          "bytes": 17302,
+          "sha256": "a1aa600b340be1592ecf1e8d5b1b8bdb4b3380a411f276987281dcc98f68e08f",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 46,
+          "attributes": {
+            "data-ygo-stable-module": "exports"
+          },
+          "bytes": 5997,
+          "sha256": "9fef99cae89895c5ea94a7f1b588d918d1845598a12fb010a1cdf66bfcc6cda4",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 47,
+          "attributes": {
+            "data-ygo-stable-module": "coverage"
+          },
+          "bytes": 35515,
+          "sha256": "3b5d41d2e0ba2fffcd2a0c961868cb919f3d166e09b0695621ac5e38058411c8",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 48,
+          "attributes": {
+            "data-ygo-stable-module": "data-quality"
+          },
+          "bytes": 35061,
+          "sha256": "126256e650d653be8cdfca2b46aae64f11adb1665ac8bb97d98170b883b7c4b0",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 49,
+          "attributes": {
+            "data-ygo-stable-module": "deck-identity-review"
+          },
+          "bytes": 25541,
+          "sha256": "a1a88c691d0a2a10d1b9fef596c91f32cbfa385dd2264d511d11718fdd7e9ec3",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 50,
+          "attributes": {
+            "data-ygo-stable-module": "accessibility"
+          },
+          "bytes": 25335,
+          "sha256": "bb3cd5340c84e81d112477fe9b5853b2f6e3abbba16901ec32cdc890a24f7959",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 51,
+          "attributes": {
+            "data-ygo-stable-module": "release"
+          },
+          "bytes": 21538,
+          "sha256": "81bb381e970a395cc3aceb5c9c4b9c1baba2bec6cf79c26cdbd7604bbca166af",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 52,
+          "attributes": {
+            "data-ygo-stable-module": "catalog-updater"
+          },
+          "bytes": 23520,
+          "sha256": "06044cb5ad5a16cae4aa51addb8d3a02d80a7931fbcc469d39495d68576c408d",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 53,
+          "attributes": {
+            "data-ygo-stable-module": "banlist-updater"
+          },
+          "bytes": 10886,
+          "sha256": "7e96f749354171f70e9e2836468b19fab374803a23611d64a98e2ab88f60f72a",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 54,
+          "attributes": {
+            "data-ygo-stable-module": "app-updater"
+          },
+          "bytes": 18726,
+          "sha256": "ef58a40caca727b522f3664f6a1c44b18fb7acd556c872c238175cdb6db081f3",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        },
+        {
+          "index": 55,
+          "attributes": {
+            "data-ygo-stable-module": "updates"
+          },
+          "bytes": 24590,
+          "sha256": "9e550c296f24b66cc1f25e86e7d25dc13ac2f6e7f4efb3c62512626ded2a265c",
+          "check": "JAVASCRIPT_SYNTAX",
+          "passed": true
+        }
+      ],
+      "deferred": [
+        {
+          "id": "ygo-alpha-330-script",
+          "sha256": "7945f594ff8ccdcc00018872250ed4cd7b5b324bc26c63f3e88a671c41ba084a",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-239-functional-layer",
+          "sha256": "30ab1d8273a1355f11f434f7c6ef741dc3d02c20b48ba5eb6ece4835c63ea92b",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-243-whole-deck-optimizer",
+          "sha256": "6bf4269c6bbab17c693ed88b955986564bb7b8322e18fb537537d6f3ec0bc0b0",
+          "pass": true
+        },
+        {
+          "id": "ygo-prebundle-inline-7",
+          "sha256": "9008d70ff772006917ddf5e53cfcb759c97a498afcca7db0f6a54a05ecc46c43",
+          "pass": true
+        },
+        {
+          "id": "ygo-prebundle-inline-8",
+          "sha256": "b097633838efc3da07286db1b3ec6e5307309efb8b1a782650ce3313542483f8",
+          "pass": true
+        },
+        {
+          "id": "ygo-prebundle-inline-9",
+          "sha256": "a22af50a38415a6c18d19644bd6350c6d511b9c52fe57a1ee374c2dc876af0cf",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-657-pack-305-360",
+          "sha256": "4426d7ac58b2999115f0568f0d6a2c8691a23d02bc8a397ad696539db1669619",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-657-pack-364-376",
+          "sha256": "7d6aa96d0642ec30d028c0a719af4ba548734ff00249cd4d841cff7773254239",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-657-pack-403-522",
+          "sha256": "865f929a20ce5d997ebe5b21b6276b652ec9fde3f1041088117046ab80549814",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-657-pack-543-593",
+          "sha256": "79b9e7a7dfd13c8eea1d0dfae88b57a08708c59912edc29154f7dc7cc67a24bd",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-653-pack-557-620",
+          "sha256": "7db62f4b6bc7a54a332db5174691b6b9aed70a5f326201d7066abeb81b990338",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-644-bounded-corpus-start-main1-random-extra-composite-runtime",
+          "sha256": "4be826b365b971497c45f0e723db118e7867ce8ad4c09f343c9ef1c24f0802ce",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-652-consolidated-fixture-runtime",
+          "sha256": "2b0f04991312ee4816eb301948004b8951b402857d33c3fe6bc4ae19a1261c8d",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-654-self-contained-corpus-certificate",
+          "sha256": "3d75345f58d8331f96f9cd105a2186dc5478b028e3ae355a95d8909f8f90b82b",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-655-bounded-exhaustive-search",
+          "sha256": "36cc31e172ff2a438f66ffc19302ff5ffa1db5c0f6840193ab5ac7d9d15a1be6",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-656-causal-scoring-v3",
+          "sha256": "d4490b4f9bab430a5521aaf28e6cac30fe614193f7e50651b3e1b1a5aa8b3653",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-664-parser-taxonomy-exact-dispatch-exhaustive",
+          "sha256": "1a5ee32963687ac8c47c5f3374cb1a778e36f14cc13491c96563b900aab9884c",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-666-dynamic-engine-exhaustive-enumerator",
+          "sha256": "1cbf628ad4edb2d3d3f95a2f2f7164a67ebdd271a5fe2c01598ff648184e6c6e",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-667-fallen-virtuous-exact-facade",
+          "sha256": "a463064f4d51e396fdcd7216c1c7981ae5a96ae9808adc546e85b7305f7577fa",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-668-parser-cost-turn-taxonomy",
+          "sha256": "ad02c89b94f1cdb9719b66fb40216b06d22bb2f3fb000712a25dae283bb0a217",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-669-self-contained-exhaustive-parser",
+          "sha256": "83d4af7c0b160f61e0229984a25a218044ff82c78eba028a649fb3bf2976709e",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-670-token-passive-opponent-turn-taxonomy",
+          "sha256": "626067f5beb5a1226e2a1764e24827e165311cff472f4f10d3317bbf17efe66b",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-671-self-contained-taxonomy-complete",
+          "sha256": "3f526bb1f0dc788dfee91f37c1b26d5cb0f6b79f897cc2a1fcddc0342af9ac47",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-672-depth3-exact-gaps",
+          "sha256": "9cc55e9217da87815c706094718f49a350a02de8f29c5a67aade1362084f6050",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-673-exact-state-dedup-material-recipe",
+          "sha256": "475c8a16d3637c44cd6933cc431268060df07a89c0648310ccaa97e5315a9f43",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-674-main-phase-battle-window-gate",
+          "sha256": "7e650af517186514db70c7d5844ca77ceea9bf0167869a4a31a47a0775ebf06d",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-675-summary-restriction-taxonomy",
+          "sha256": "5357598cbb853463f25fb1b2b2de66f373eab90cf1f360bc9c87397cfc32d00a",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-676-depth3-matrix-certificate",
+          "sha256": "6b9fc9c28bdca454e7c8003109c8003177e24b80eb455082503a4ec5e5532164",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-677-domain-exhaustion-rock-exact",
+          "sha256": "8001aedab215fb84a160963ef2ea61e425574b6bdde895afa2399b96a4c16129",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-678-exhaustive-performance-and-cert-semantics",
+          "sha256": "e55084bc61e435ab69a8644c1505ce3dbe9900820eeb44399783581667dcee13",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-679-collision-safe-state-key-memory",
+          "sha256": "74de810e5a49a39930fd442f3b72527f5a6ba4004a6d5a816e5e3655adee7af5",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-680-kings-sarcophagus-exact",
+          "sha256": "509a195356a9aad1dd70526d5bbf0a4fc7b66e2401d5b273b8bbafe481203de9",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-681-kings-sarc-summary-normalization",
+          "sha256": "358f3e42dc086c6a387e5c14fafd561cfebe8ece564fce0eec0c71ed60abff13",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-682-depth4-extra-exact-candidates",
+          "sha256": "8f432cb903258d7e8102994800974c9081ddfc06dbcb40f4121ab1750d74e04a",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-683-text-material-exact-prefilter",
+          "sha256": "dcc0e81bcd5c05ca691ea64cd221cb71c7b1c7d276d6a5e4f74fbffa1a844374",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-684-depth4-matrix-certificate",
+          "sha256": "2caeb72c73c6c61df7acae215deed0dfb8b4b86d7ff3a01f3e3ae462b49731ba",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-685-stake-your-soul-exact",
+          "sha256": "6358d3fbcc946dde6b2a378a6d513e9ae5c43c6181083bd603da8062bd00a8f4",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-686-timestamp-canonical-exhaustive",
+          "sha256": "8f4b5d696bd323b8972e13a961276c7dbe788125d3284b98eaf7e21e5e2d08bc",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-687-fiendsmith-tract-exact",
+          "sha256": "b37a46a62a21b1c2344c0236ac32ee297244806fe4cee766ac75c593ede2c3a0",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-688-physical-copy-symmetry",
+          "sha256": "0b9ed944ae355ef05bf8849f9201c83651b08c9f3ccaceecd8a4f21cef7b3c8b",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-723-consolidated-exact-core",
+          "sha256": "47091444e5f3d3df74f5b1f9aa9e1a161a895a3fbf99e9d7db427d888680f08c",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-730-consolidated-modern-runtime",
+          "sha256": "9958cb8f7763c8f5f6995d95e28cbf6b4f363a47ed1246354c116e9d8e39dd08",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-745-causal-horizon-consolidated",
+          "sha256": "2c65bd7a9410e6389e6a8caa4a02a806aa605185b3914830a7fe580e76b418d4",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-749-consolidated-decision-runtime",
+          "sha256": "50f7d746176e69c0dd6def2ff7c621a33a856d139bfbade4f32577ee7ff07014",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-755-decision-special-causal-consolidated",
+          "sha256": "7241ab6c75619e3f80746a80d8e6eb0bc1779c1b95a076742038f2f10577e8c0",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-756-verified-choice-causal",
+          "sha256": "a2ae8902c34a31e15d5e9fe99b0127f27f97ca2b07234ba9bb8859e0f5af9943",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-757-prioritized-coverage",
+          "sha256": "65b3ba2a5b98714b18e47def36868102151f275ce39e3fa44748981130a3bf29",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-764-high-impact-resource-consolidated",
+          "sha256": "920678bbc8918c04bdb5d4cdac85f66b61e8b9fe58fd0b7d0ab6f7abf949b5ad",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-770-replacement-continuous-dynamic-risk-consolidated",
+          "sha256": "79bf5e54b2283aa6c773a5ae0e4cca77a3695a07a8e68acde968c117e3cbd126",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-774-authority-consolidated",
+          "sha256": "82d319c7cf6d10462341ac54f5e126f2f88cc51bfd5b366b385a541488694268",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-775-catalog-coverage-authority",
+          "sha256": "b7d8d37d703bd21b7c6e4a81dc455f09f230b4dae7cfd0e7522853afe6a0cb33",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-780-stochastic-control-consolidated",
+          "sha256": "c1a2600c7012456145a53f9ff0b0bfba935be331b2a8355bb98a2cb971dc352f",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-782-canonical-hardening",
+          "sha256": "976f6dd1542259ea494f268de9dc64e8c09ce96d73a6b39d375010426515f3a8",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-787-banlist-transition-release",
+          "sha256": "26f53de7faa850e3b5a7b9ef800aa75430800b3888836c9b29d106b24431d96c",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-788-format-mechanics-certification",
+          "sha256": "3d086f7d565fc089161b3e034abe3a4cab8af611ee7bb240d4e9cf00a12f672f",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-789-excavate-branch-engine",
+          "sha256": "29393df727f9247a601e48085bc5128dc50503d9dc9413618d261ca88db8f7fd",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-790-range-target-integration",
+          "sha256": "305edd88aa427dc4f64999245ecfdda296395cf99aa179eda2324897d6bbf470",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-798-modal-domain-certificate",
+          "sha256": "9ab8e31ebc0a1c0f792ff9455228616e95851141c5ff1c77a1984f1adedd9a4e",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-799-shuffle-order-integrity",
+          "sha256": "d015c8dd26ed21372900553e31d8a27c62e50326fb4a143eb1651d0d627bd622",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-800-format-state-runtime",
+          "sha256": "2f6c756575164e0231617bbd8c50c45a684ff82a59bc1e17091a1f4600e058a8",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-802-release-gate-consolidation",
+          "sha256": "0c05e28385fea55bad41184ef81412b2ed73a67c8bdf260cc973046ae30db08b",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-817-pack-808-816",
+          "sha256": "402a42dc75cd677956f19394a494a9014edcdb93f81ce031e9335f5f1c697ceb",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-817-final-pack-and-coverage-backlog",
+          "sha256": "7fcd730b3e01a487ec9c82ae50aeac7a66c0bde32f7375abf483574af0636ba5",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-824-pack-818-823",
+          "sha256": "87f64be3d87c2e7243aa2dd30aa6516cd41d316b924fbf11293228368e3d731a",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-834-pack-825-833",
+          "sha256": "45ae55ec33b34e1b6efc5c3630e79bb7f7c603d3df2868affc68dfc092ce61b5",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-840-pack-835-839",
+          "sha256": "210124e9f874bb12ae5c7611a3e7136c2d1f6f0cee451dc9388fedd9d04d7456",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-841-reconciliation-final-authority",
+          "sha256": "91cbcf77a9890cdddcb08e134cf735c65653de6bd1616f701bb9ac68097e3497",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-844-canonical-runtime-consolidation",
+          "sha256": "ee21f0495605a511ca65124853d69fd830999754411e4d6ec0d5c6ddb6fe74c8",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-846-canonical-catalog-active-deck-gate",
+          "sha256": "09335a484305a9fa5e1cc87cd76242489536929aaf4bde4ead405ce4ac9ab222",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-848-opponent-ydk-matchup-authority",
+          "sha256": "c691440b079cb79fbc47b5171088e436f57e08e3121a1c73c6d54e5cf6dcd24e",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-849-search-truth-top5-authority",
+          "sha256": "6c3f7be7340fe10f2804229dcf61576ce57abb8d40e94c9d69080e5aa9c54cf7",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-851-local-archetype-format-authority",
+          "sha256": "8ccafab3fadba83e4901d6f7506d06c8b163efcb60ad80c7124bc223f982b12f",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-859-pack-854-858",
+          "sha256": "49f64cf19f420b9b98f57200b1733b00773f01e09ba4cd417fbcc854c0d6c9ac",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-865-pack-862-864",
+          "sha256": "1677639035ad922e474fa2a8ef3926c2f72a1f5e1a022dc046dfb5c9e5762343",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-871-pack-867-870",
+          "sha256": "98c95f13e02d21b95ac7ac5843092eb2db1d5e51bef36ca944711772698d1d66",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-872-universal-strict-coverage",
+          "sha256": "6085ddbdedd75199ecc93970458969b0c72976eb358094e10db47508443769db",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-877-pack-874-876",
+          "sha256": "8836aea3fd3173562645a10d8a9e6a763d371bbcca78ea0e2f1e426ff2dd1272",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-879-self-bound-movement-exact",
+          "sha256": "0b9dfb167fa57e64f41d850c4865c7268490db987320a1b9e07e11993e4d7dc2",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-881-state-condition-expansion",
+          "sha256": "86f12c5b8b0dca55f502a2e7f00da1b5ff5860d995ce4b10c682989a2781fa29",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-882-source-self-relocation-exact",
+          "sha256": "2556f59337faf4df91a00d26fa87a57dc8f20577b0abcdee7a864ee8ad38ada6",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-883-modern-condition-exact-bridge",
+          "sha256": "f35f8a8e86aea6265da47e0d5db6221f8799b4df0d8814122723be9a8fd0e8db",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-982-canonical-pack-888-982",
+          "sha256": "ff0ac0a8b4c476edd64aa5c7cad1ef82daf9fe35a80e93f37f1a5231569fcdd7",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-984-universal-closure-runtime",
+          "sha256": "f65445ac3247ec6f872186937136bfcf19dfac40783cbf3e245f0ff441bce538",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-985-exact-cost-target-top5",
+          "sha256": "a686364d3d93dd5258c07ba1df42d8ac0bde1a7438b1210c0bb0c6b99da4d5dd",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-986-trigger-condition-usage-exact",
+          "sha256": "7f1a9d962c14ebe62caf6f7d848d624510b100add0898256819c6fcece48a922",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-1216-canonical-release",
+          "sha256": "dd03251bc29d975ac6f2eebaee54572a4888edc5649d615cb3142cdd7bc3aa0c",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-1217-truth-audit",
+          "sha256": "1320f994eb197d62ff23f5bba28d9b76bf686f381bbd0a12fa40ee7bf1d03f12",
+          "pass": true
+        },
+        {
+          "id": "ygo-alpha-1218-opening-provenance-crosscheck",
+          "sha256": "56af97fd34402731120a1f294dc92c96b9cbd51f5c1de9748f67058e31934add",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

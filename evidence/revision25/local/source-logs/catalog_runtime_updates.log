@@ -1,0 +1,26 @@
+PASS Store reports unavailable IndexedDB and never claims memory durability
+PASS Unknown storage channels are rejected, including malformed format suffixes
+PASS Concurrent store instances preserve serial revisions, last good data and metadata
+PASS Commit promise waits for durable transaction completion and failed writes preserve both slots
+PASS Atomic backup transaction aborts all channels if its second write fails
+PASS Batch caller revisions require the exact channel map and nonnegative safe integers before any write
+PASS Fresh batch expectations commit both channels and return their actual written revisions
+PASS One stale channel aborts the entire batch without changing current, previous, metadata or revision
+PASS A competing commit after history preparation is rejected against the original copied caller map
+PASS Stale compensation cannot overwrite another tab or partially roll back the unaffected channel
+PASS Batches without caller expectations retain serial retry and last good history across instances
+PASS Base snapshot hash retains original byte semantics and exposed rows cannot mutate live state
+PASS New cards, aliases, metadata and indexes appear only after durable catalogue promotion
+PASS Hash tampering, identity removal, unresolved stats substitution and alias cycles never install
+PASS Failed catalogue transaction leaves live arrays, deck metadata and persisted data untouched
+PASS A fresh page restores durable runtime data before catalogue ready resolves
+PASS Corrupt current envelopes recover last good data, while two damaged versions select embedded base
+PASS Valid store envelope with invalid catalogue hash is rejected during startup restoration
+PASS A runtime-added identity later absent upstream survives reopen as unresolved without gaining a profile
+PASS First runtime rollback returns to base, persists across reopen and can select the prior runtime again
+PASS Concurrent catalogue installs serialize validation and preserve the immediately previous version
+PASS A stale second tab cannot overwrite newly added physical identities
+PASS Content-versioned raw fallback requires all double-read receipts and never claims a Git commit
+PASS Atomic null-current base import selects the embedded base rather than resurrecting old history
+{"pass":true,"groups":24,"scope":"Durable protocol fault injection and actual catalogue module; fixture source hashes are synthetic receipts."}
+

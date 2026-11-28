@@ -1,0 +1,333 @@
+{
+  "schema": "ygo-revision-evidence-index/v1",
+  "revision": "2026.11-stable.25.2",
+  "candidateCommit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
+  "buildId": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "htmlSha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+  "files": {
+    "evidence/revision25/local/candidate.json": {
+      "sha256": "a01f128f57e96d04048ba7b5e00e1404e63f0495bf5cb402ff56fb7be28077ab",
+      "bytes": 1299
+    },
+    "evidence/revision25/local/gui-final-results.json": {
+      "sha256": "f56387839480bb07302969888e365db3d2b12e1b225c9e57823f4564214d3d68",
+      "bytes": 1357053
+    },
+    "evidence/revision25/local/source59-summary.json": {
+      "sha256": "9ae6119d1f1ca8a5679b570b3c4d5a75d905990de360dd70b89f1a4bd6f4727e",
+      "bytes": 16730
+    },
+    "evidence/revision25/local/candidate-download.json": {
+      "sha256": "a10c179d5f677489f213fd630e6cbdf111edf5a574eb142d4cc80fb3a469c724",
+      "bytes": 830
+    },
+    "evidence/revision25/build-manifest.json": {
+      "sha256": "ebb076a1125dc8082c314a49f107cadd095efa677d5aaff590e69de23689d9e5",
+      "bytes": 8682
+    },
+    "evidence/revision25/verification-source/observe-ci.py": {
+      "sha256": "aa6948ae99e2a87554fd043d43fe0b35adb295e08829afff1e0cf53aef062ce1",
+      "bytes": 36680
+    },
+    "evidence/revision25/verification-source/expected-verify-html.yml": {
+      "sha256": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
+      "bytes": 10948
+    },
+    "evidence/revision25/verification-source/reviewed-source.json": {
+      "sha256": "97f4977d8faafcbb02d1d7dcdfbd40c369466a4fa3f25fef621b13315bc3b3cf",
+      "bytes": 438
+    },
+    "evidence/revision25/published-feed/original-receipt.json": {
+      "sha256": "63a453921c155cb99d1835010b29a2b1b8a32ff022e3356ac1598294ea4de52c",
+      "bytes": 2419
+    },
+    "evidence/revision25/local/candidate-source-proof.json": {
+      "sha256": "607ed7c2288aced5d04e35a2d95f8d6702b9a0def37670374fa6da4a4baa063e",
+      "bytes": 16141
+    },
+    "evidence/revision25/local/source-logs/catalog_runtime_updates.log": {
+      "sha256": "096d10cbd4c476ab523a3c0ce79ff02956ec37288b0f6ab612552968596543fe",
+      "bytes": 2419
+    },
+    "evidence/revision25/local/source-logs/catalog_update_transport.log": {
+      "sha256": "17b3e0759085e5d17c041f25311e62a0e9f51a02ac3984e7d6ccb0d204135f95",
+      "bytes": 1298
+    },
+    "evidence/revision25/local/source-logs/banlist_updates.log": {
+      "sha256": "7e0624d5cb11e94ae59cd3530dcf8b27b9827b21bcf63b5c14e6520baf2f6cb8",
+      "bytes": 4413
+    },
+    "evidence/revision25/local/source-logs/application_updates.log": {
+      "sha256": "a89f6fa313c5a3f59d191c923ef5e09e92a669f87e34f226b10eca138135a662",
+      "bytes": 4507
+    },
+    "evidence/revision25/local/source-logs/update_context_coherence.log": {
+      "sha256": "d4f7dd3e678ea012c05035e13b7c680325d57e287e96262f82e663476ba07403",
+      "bytes": 1741
+    },
+    "evidence/revision25/local/source-logs/runtime_rule_context.log": {
+      "sha256": "d8bddc3acb7f5dbfc5fc5f7b7f8ba6646de7e9454faee7e76dc3207d924603ed",
+      "bytes": 1720
+    },
+    "evidence/revision25/local/source-logs/updates_manager.log": {
+      "sha256": "086ccccce48b8a5a0dc2071ad9c5e52e2834a8c4a62bde935a48352970d3d71b",
+      "bytes": 3888
+    },
+    "evidence/revision25/local/source-logs/update_feed_publisher.log": {
+      "sha256": "48f8d2233279d293a99601c553044a6d754d627666f73d77306bd0fe668cfd14",
+      "bytes": 3222
+    },
+    "evidence/revision25/local/source-logs/priority_fusions.log": {
+      "sha256": "e3187270e0280aab3052faf77014d0c3dac38acdd42281cf4c63b3b491b3f1b7",
+      "bytes": 21882
+    },
+    "evidence/revision25/local/source-logs/priority_responses_expanded.log": {
+      "sha256": "9cedbb600b638a5429321eeebf41f74545fe0a592c8873f2ed1f9a10e1f20c21",
+      "bytes": 20637
+    },
+    "evidence/revision25/local/source-logs/card_profiles_expanded.log": {
+      "sha256": "3e8fc15a3230c6dacfffeaaab29e18cbd00fbe2e1c0e61a18c6f23dcc8f50900",
+      "bytes": 12845
+    },
+    "evidence/revision25/local/source-logs/metalfoes_effects.log": {
+      "sha256": "67933e5a3c74782b39d1e088eb4225b5a4248bbbe56800dde08eac1921778cb4",
+      "bytes": 4569
+    },
+    "evidence/revision25/local/source-logs/data_formats_r24.log": {
+      "sha256": "38ce1943aad706f1049363470beba4ed47e07653842ab5d97accce776a5f43c3",
+      "bytes": 3905
+    },
+    "evidence/revision25/local/source-logs/priority_extension_contracts.log": {
+      "sha256": "b125843cee6adcab2ce2cb20b8245eb90042714e94a984430973310926ef4341",
+      "bytes": 11440
+    },
+    "evidence/revision25/local/source-logs/priority_chain.log": {
+      "sha256": "4ed38b3b03063781f79e18f6b9bc76cb45f062e8d89df3943f26560437aaaae6",
+      "bytes": 12565
+    },
+    "evidence/revision25/local/source-logs/trigger_order.log": {
+      "sha256": "38b6b297248f79c2e5ced81c7f0b40957a8a8f3c3b50b89a154e0b42c98b3066",
+      "bytes": 4965
+    },
+    "evidence/revision25/local/source-logs/damage_step.log": {
+      "sha256": "b42604069d90cc618129af203df2c86d172d34d7e4c6b46e8f91950442037f7c",
+      "bytes": 16951
+    },
+    "evidence/revision25/local/source-logs/xyz_summon.log": {
+      "sha256": "bc64e8db4fb2aac2c712db38b94b0950c6e4ee6c7751326c9c8cc6e119e28b70",
+      "bytes": 6151
+    },
+    "evidence/revision25/local/source-logs/pendulum_summon.log": {
+      "sha256": "7fc7c3f6cc2fc1125d0e2cdb20aa9a240ecf77c0d13f9d9ad3ace11b01916555",
+      "bytes": 5787
+    },
+    "evidence/revision25/local/source-logs/draw_sequences.log": {
+      "sha256": "f5becb0130a0942eeba8f6111b4c75df303dd2bb20934d844fc7b093ca7c0330",
+      "bytes": 51
+    },
+    "evidence/revision25/local/source-logs/data_review_r23.log": {
+      "sha256": "b28421e4e8bd6b936f29e28915b5dc870c2d2e8a79ca4ca818dbafdf63da2af8",
+      "bytes": 4060
+    },
+    "evidence/revision25/local/source-logs/registered_response_chains.log": {
+      "sha256": "406d11fb46c6a20221784c1d7f455517801b3843f36f72d8b18c273ad3981362",
+      "bytes": 2692
+    },
+    "evidence/revision25/local/source-logs/response_windows.log": {
+      "sha256": "8dac69a0d4d79b95dc70a19a09b375249d029df4b4383ea84d23c98cd0b2a929",
+      "bytes": 1865
+    },
+    "evidence/revision25/local/source-logs/new_card_effects.log": {
+      "sha256": "79e55da332703b47f1d51a60b583cc44b86d7b52c73df4fc716fe9d379f28495",
+      "bytes": 2928
+    },
+    "evidence/revision25/local/source-logs/search_horizons.log": {
+      "sha256": "503518541c7818fd6fffaba8d7dbe3f156b474b4736a819403dbf57b4a6645d0",
+      "bytes": 1568
+    },
+    "evidence/revision25/local/source-logs/draw_uncertainty.log": {
+      "sha256": "b02ce69dc06d79169f032c07ac2e0255cd3bc1e0487c35fb1a4d29902a929bb8",
+      "bytes": 677
+    },
+    "evidence/revision25/local/source-logs/draw_continuation.log": {
+      "sha256": "abbef62a14be7894b282c4203a193908aba65ee57a7bd5dabf411934de66f998",
+      "bytes": 4230
+    },
+    "evidence/revision25/local/source-logs/data_quality.log": {
+      "sha256": "61b110dcd9971046126141d93b76e9d25344dc05dcc5021b47c9e06309dfdc9d",
+      "bytes": 2554
+    },
+    "evidence/revision25/local/source-logs/deck_identity_review.log": {
+      "sha256": "43e9bc657db24df2bc61ca3c6899bb86a921f083f72a273124a8574d6f8afacd",
+      "bytes": 3761
+    },
+    "evidence/revision25/local/source-logs/monster_reborn.log": {
+      "sha256": "57f00086f51f46a075c156643228547de4020ab125369baa79f3d7e47f0164b9",
+      "bytes": 8952
+    },
+    "evidence/revision25/local/source-logs/stardust_synchro.log": {
+      "sha256": "1085db72ac3d8d1c21018c35997f2cc205c64fbeeae17af73ee99638052a5950",
+      "bytes": 8068
+    },
+    "evidence/revision25/local/source-logs/azure_eyes.log": {
+      "sha256": "c11820ceca585201b3f680f41b1b505c12fce2db4db4a07870270af5c35c06c9",
+      "bytes": 10042
+    },
+    "evidence/revision25/local/source-logs/spirit_revival.log": {
+      "sha256": "70f2a162f8145aafbb97514f5b247504efd9a7c598d0e4578040e074761e1208",
+      "bytes": 8242
+    },
+    "evidence/revision25/local/source-logs/wolf_revival.log": {
+      "sha256": "3a4ebf95dc4e8878aae8bc7b1eade62f11da657190e23ee513758af5cc39575f",
+      "bytes": 11144
+    },
+    "evidence/revision25/local/source-logs/albaz_fusion.log": {
+      "sha256": "a5e91800da9739647a49d445ebe22bc6c12faa1402e97a29e140397173769b63",
+      "bytes": 46129
+    },
+    "evidence/revision25/local/source-logs/multiple_attacks.log": {
+      "sha256": "5f073db94e798123d8552bc3af89492d55d1394e4599615eebd0bb1707e13537",
+      "bytes": 33227
+    },
+    "evidence/revision25/local/source-logs/flip_effects.log": {
+      "sha256": "fd9cfef4ef9252f47001a1d772c61da545254d596b051de7cc0bde0e06dbc3e6",
+      "bytes": 38334
+    },
+    "evidence/revision25/local/source-logs/duel_phases.log": {
+      "sha256": "dd472b910ea53f15d26fe601fee13053a048e792dd81f0a8cf31f03263de1a14",
+      "bytes": 4445
+    },
+    "evidence/revision25/local/source-logs/physical_responses.log": {
+      "sha256": "a6e28907a2c6f42138b4513174c27cea7efd024ef5f8e7f1ba7bd9dcef7d50ae",
+      "bytes": 4845
+    },
+    "evidence/revision25/local/source-logs/expanded_archetypes.log": {
+      "sha256": "2d8701ebe523390a5fe56db3739b09876cd00aa4bb4819cda9ec7c345755d0fc",
+      "bytes": 3677
+    },
+    "evidence/revision25/local/source-logs/blue_eyes_duel.log": {
+      "sha256": "7edc35d4323d3af9a571b7e89eeaf2da6f0120745261a7eef3eaf4680af82974",
+      "bytes": 1980
+    },
+    "evidence/revision25/local/source-logs/blue_eyes_protection_and_gy.log": {
+      "sha256": "3e77c420d4c275dc0ccf4924ecb28eda361986dd99edf5452144f9cfdaadd47c",
+      "bytes": 6020
+    },
+    "evidence/revision25/local/source-logs/mechaba_spell_activations.log": {
+      "sha256": "2476eec484596ca6627591b12461e2093496f680bef67cfb6a9df195f24904bd",
+      "bytes": 3436
+    },
+    "evidence/revision25/local/source-logs/mechaba_monster_zones.log": {
+      "sha256": "76c863d9fbaa1660c6262f73a9ab770f531b08282df2f47233247bb13dc096e0",
+      "bytes": 4869
+    },
+    "evidence/revision25/local/source-logs/mechaba_quick_hand.log": {
+      "sha256": "f43a37d45aa86090df9b8e03bec7df26b1ada6d6793e4e1ffa41234cf93d8166",
+      "bytes": 4477
+    },
+    "evidence/revision25/local/source-logs/field_spell_activations.log": {
+      "sha256": "e1714120260e847922165796c743dcc5da98dee6dba668fec183614ce6c4c937",
+      "bytes": 5807
+    },
+    "evidence/revision25/local/source-logs/normal_trap_activations.log": {
+      "sha256": "95167e807cb2dadaa48ecb06c81e2dbd46d7d251ffe18aadf909894e514fa041",
+      "bytes": 8372
+    },
+    "evidence/revision25/local/source-logs/compulsory_evacuation.log": {
+      "sha256": "3af3f68c847ce036088b585847e1ad185429a66455ff838b94a8d8d9581896d2",
+      "bytes": 8395
+    },
+    "evidence/revision25/local/source-logs/typed_field_goals.log": {
+      "sha256": "a9168ac51f7a5034ceb91047cdacd5543387f435fd39c2da139820220e2c1921",
+      "bytes": 3362
+    },
+    "evidence/revision25/local/source-logs/goal_progress.log": {
+      "sha256": "2c43ea89abf6837dc32cf65a8bee6eb60fb881c14880ab920e09e1e08923b813",
+      "bytes": 3259
+    },
+    "evidence/revision25/local/source-logs/card_action_coverage.log": {
+      "sha256": "b6d1a0ce9049dc04db9962e32d900cb1abc41a31c5d4f90fe8a169bc59080184",
+      "bytes": 2591
+    },
+    "evidence/revision25/local/source-logs/builtin_scenarios.log": {
+      "sha256": "2e24ae882ea24dbc574968cf95df3c8a00cbb06902944b603e750c2a787a5155",
+      "bytes": 4090
+    },
+    "evidence/revision25/local/source-logs/recommendations.log": {
+      "sha256": "8b45c25dd428194ef83e441e9eeaa321da5523ee78c85703c9499b7eeee73030",
+      "bytes": 3358
+    },
+    "evidence/revision25/local/source-logs/formats.log": {
+      "sha256": "05b47c7a97da382524638c29d109692964b6f744b14a426318c4a106a6c16642",
+      "bytes": 3132
+    },
+    "evidence/revision25/local/source-logs/provenance.log": {
+      "sha256": "f10acdf7ece7b2480e21df328efeb67879ce9d65a3263165153e7725b1d3c424",
+      "bytes": 1986
+    },
+    "evidence/revision25/local/source-logs/strategy.log": {
+      "sha256": "3c32b73175b867bb0fd98b2e6ed86be49e0b1c21fd8b35cd2a79dfeb16ae0f32",
+      "bytes": 2268
+    },
+    "evidence/revision25/local/source-logs/causal_core.log": {
+      "sha256": "24dc5bd20f6383e10c1b5480083a0499a3b3b33842582c90cf6507ab9b322acc",
+      "bytes": 4348
+    },
+    "evidence/revision25/local/source-logs/archetype_rules.log": {
+      "sha256": "9c22329033ee5a094fd73d7c0f6280eb50aa880cc6d2d46edd7ec6828bc33005",
+      "bytes": 3317
+    },
+    "evidence/revision25/local/source-logs/probability_and_calibration.log": {
+      "sha256": "9e06003b1fb984839cfa6ddd32eaec63176bd3680afee810d3fed254cd2f7134",
+      "bytes": 1460
+    },
+    "evidence/revision25/gui-artifacts/export-release25-synthetic-verified-download.html": {
+      "sha256": "57a7c0bec95f54e5383f56c019f7afa5f3d3f751e2c7e292119820397656650e",
+      "bytes": 451
+    },
+    "evidence/revision25/gui-artifacts/release25-updates-export.json": {
+      "sha256": "6ee29c7581c4029638fb1e52c9226b36ae4a2660c0b315388778e6eb6059bbe6",
+      "bytes": 9529322
+    },
+    "evidence/revision25/remote-ci/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49-run-46089451794.html": {
+      "sha256": "124f2fd44c9f7f6dc401f356355006d3643a21f2f24408a1b2a83b0e0ef23b98",
+      "bytes": 175863
+    },
+    "evidence/revision25/remote-ci/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49-job-140806687456.html": {
+      "sha256": "bb5ead50d0a274750339f8bc1fa9b7a753c88ebe91e086f1e6f35f4e828fbee4",
+      "bytes": 178236
+    },
+    "evidence/revision25/remote-ci/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49-job-140816692517.html": {
+      "sha256": "a2902eb975edc26d2a6355c09d1a484bcf04cd17ca84af9d79c10774c06a4409",
+      "bytes": 155826
+    },
+    "evidence/revision25/remote-ci/capture-index.json": {
+      "sha256": "6de14b69735d0b75d1fdebff7bbab93f7fb801282d0329cfcb418f34a2eeabe3",
+      "bytes": 1439
+    },
+    "evidence/revision25/remote-ci/acceptance-observation.json": {
+      "sha256": "fb9aef4c2a8e648b598246a4d93956f57dcff60b63d9ee9a473901ae78751408",
+      "bytes": 34392
+    },
+    "evidence/revision25/remote-ci/ci-result-summary.json": {
+      "sha256": "9f37f0fae3efce93f1e282a48d371be1dad7d951f708e8ef58c5eca84cc3527a",
+      "bytes": 494
+    },
+    "evidence/revision25/published-feed/app-version.json": {
+      "sha256": "6922be88e4d906b1662fc7ed165e86847b2a96654ac252e20dece72e386f48dc",
+      "bytes": 426
+    },
+    "evidence/revision25/published-feed/Analizador_YuGiOh.html": {
+      "sha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+      "bytes": 8609847
+    },
+    "evidence/revision25/published-feed/receipt.json": {
+      "sha256": "2e45d544c75f0b49b1cf432366e7ae322362a7aeecee00277b2c6fc94cd2aca9",
+      "bytes": 2450
+    },
+    "evidence/revision25/local/candidate-source.html": {
+      "sha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+      "bytes": 8609847
+    }
+  }
+}

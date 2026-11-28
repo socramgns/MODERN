@@ -1,0 +1,37 @@
+{
+  "schema": "ygo-r25-final-docs-update/v1",
+  "acceptedSourceCommit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
+  "revision": "2026.11-stable.25.2",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/46089451794",
+  "remoteGroups": 104,
+  "buildId": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "htmlSha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+  "bytes": 8609847,
+  "sourceJavaScriptFiles": 141,
+  "sourceFocusedGroups": 59,
+  "guiFocusedChecks": 27,
+  "failedRefreshTimerChecks": 23,
+  "actualUpstreamHttpPassed": true,
+  "managedChromiumFileNavigationVerified": false,
+  "globalEstimate": {
+    "percent": 80,
+    "range": [
+      75,
+      85
+    ],
+    "exactMetric": false
+  },
+  "verifiedOperationalCriteria": 27,
+  "totalOperationalCriteria": 32,
+  "competitiveScore": "STRUCTURAL_PROVISIONAL",
+  "indexedEvidenceByteVerification": {
+    "pass": true,
+    "indexedEvidenceFilesByteVerified": 258,
+    "stagedPaths": 272,
+    "protectedApplicationPathsChanged": false,
+    "rawCapturesNormalized": false,
+    "comparedToActualApplyManifest": true
+  },
+  "futureDocsCommitIncludedInOwnHash": false,
+  "updatedAt": "2026-11-28T01:34:20.674864+00:00"
+}

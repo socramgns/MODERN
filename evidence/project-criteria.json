@@ -7,157 +7,157 @@
       "id": "C01",
       "deliverable": "Entrega HTML única",
       "acceptance": "Abrir el archivo sin instalación; catálogo y cálculo incorporados.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C02",
       "deliverable": "Compilación y descarga",
       "acceptance": "Build reproducible, hash del HTML y bytes publicados/descargados iguales.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C03",
       "deliverable": "Catálogo técnico",
       "acceptance": "Fuente CDB fijada, integridad y procedencia contrastadas; incertidumbre explícita.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C04",
       "deliverable": "Editor y construcción",
       "acceptance": "Main, Extra, Side y Skills conservan cantidades y validación de construcción por formato.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C05",
       "deliverable": "Importación",
       "acceptance": "JSON/YDK y escenarios físicos se importan con validación y rechazo de entradas inválidas.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C06",
       "deliverable": "Exportación",
       "acceptance": "JSON/YDK e informes conservan lo que admite cada formato; las limitaciones de YDK se indican.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C07",
       "deliverable": "Estadísticas",
       "acceptance": "Cálculos base verificados y estadísticas desconocidas diferenciadas de cero y variable.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C08",
       "deliverable": "Probabilidad inicial",
       "acceptance": "Probabilidades y muestreo de mano inicial con supuestos, semilla y límites explícitos.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C09",
       "deliverable": "Estado físico y costes",
       "acceptance": "UID, propietario/controlador, inventario, costes y presupuestos se conservan en paquetes registrados.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C10",
       "deliverable": "Búsqueda y replay",
       "acceptance": "Búsqueda acotada y reproducción desde el origen rechazan costes/estados/historias falsificados.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C11",
       "deliverable": "Seis rutas de familias",
       "acceptance": "Los seis ejemplos de familias registradas alcanzan sus objetivos y se reproducen; no todas sus cartas.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C12",
       "deliverable": "Spark y Azure",
       "acceptance": "Synchro real, protección, historial, Reborn y ventanas registradas con sus restricciones.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C13",
       "deliverable": "Spirit",
       "acceptance": "Negación GY y resurrección de Spirit Link conservan costes, origen, uso y restricción continua.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C14",
       "deliverable": "Sunlight Wolf",
       "acceptance": "Geometría declarada, recuperación no dirigida, historial, usos por jugador y bloqueos de nombre.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C15",
       "deliverable": "Tres motores y archivo local",
       "acceptance": "CI completo y comprobación entre Chromium/Firefox/WebKit; entrega por archivo local verificada.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C16",
       "deliverable": "Albaz al invocarse Normal",
       "acceptance": "Descarte real y Fusión a perfiles Lubellion/Mirrorjade usando el propio Albaz y un material rival admitido.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C17",
       "deliverable": "Albaz tras Reborn",
       "acceptance": "Llegada real desde GY, propietario conservado, disparo pertinente, coste/negación/HOPT y replay.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C18",
       "deliverable": "Prioridad y cadenas generales",
       "acceptance": "Componer activaciones y respuestas generales de los perfiles revisados con controles de prioridad.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C19",
       "deliverable": "Efectos simultáneos generales",
       "acceptance": "Registrar SEGOC y cadenas conjuntas de ambos jugadores, además de declinaciones explícitas.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C20",
       "deliverable": "Damage Step completo",
       "acceptance": "Ventanas, respuestas y efectos pertinentes de los perfiles revisados se modelan explícitamente.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C21",
       "deliverable": "Flip",
       "acceptance": "Invocación por Volteo y efectos Flip con sus oportunidades, costes y respuestas.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C22",
       "deliverable": "Ataques múltiples",
       "acceptance": "Presupuestos de ataques adicionales, objetivos y cambios de estado para perfiles registrados.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C23",
       "deliverable": "Xyz",
       "acceptance": "Procedimiento, rangos, materiales superpuestos, costes y consecuencias de perfiles revisados.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C24",
       "deliverable": "Péndulo",
       "acceptance": "Escalas, espacios y llegadas simultáneas desde mano/Extra para perfiles revisados.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C25",
       "deliverable": "Varios robos inciertos",
       "acceptance": "Probabilidades conjuntas con varios eventos de azar, testigos, pesos y masa desconocida.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C26",
       "deliverable": "Decisiones rivales",
       "acceptance": "Ampliar decisiones dentro de rutas probabilísticas, más allá de los paquetes y políticas actuales.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     },
     {
       "id": "C27",
@@ -193,13 +193,13 @@
       "id": "C32",
       "deliverable": "Puntuación provisional e importador",
       "acceptance": "Mantener puntuación estructural claramente provisional e importador de resultados reales; no exigir calibración que el usuario dejó provisional.",
-      "status": "VERIFICADO_R24"
+      "status": "VERIFICADO_R25"
     }
   ],
-  "revision": "2026.11-stable.24",
-  "buildId": "2d7de2e019f18f6524de0f72d8575ec12a981d145e360cd897397b2680a8c0c7",
-  "htmlSha256": "0d955d44e782d57db880a68b2dac80ad288172e570da647e6753cc8d1f6eb63c",
-  "acceptedCandidateCommit": "9977424e6bacee97dc607fa94cd894c46d3db557",
+  "revision": "2026.11-stable.25.2",
+  "buildId": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "htmlSha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+  "acceptedCandidateCommit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
   "verifiedCriteria": 27,
   "totalCriteria": 32,
   "pendingCriteria": 5,
@@ -250,5 +250,9 @@
     "includedExamples": 32,
     "newSourceNodeCases": 191,
     "externalCriteriaClosed": []
+  },
+  "reviewedR25Scope": {
+    "externalCriteriaClosed": [],
+    "scope": "RUNTIME_DATA_UPDATES_AND_VERIFIED_APPLICATION_FEED_NOT_FULL_GAME_CERTIFICATION"
   }
 }

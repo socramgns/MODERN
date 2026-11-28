@@ -1,0 +1,34 @@
+{
+  "schema": "ygo-format-failure-fix-source-checks/v1",
+  "pass": true,
+  "intentionalSourceFiles": [
+    "src/app/formats.js",
+    "tests/banlist_updates.cjs"
+  ],
+  "files": {
+    "src/app/formats.js": "49db078ad30fe07e66ce676e0d72cdaa4bafc40bc293f58e833b01865c503b48",
+    "tests/banlist_updates.cjs": "019ca22794d8c417e7d7fd0ac42d90167d07f0745754f0ea07122c35e86497b3"
+  },
+  "reports": [
+    {
+      "path": "/workspace/r25-validation/patch252/banlist-failure-preservation-results.json",
+      "sha256": "bd9ec912f094ed7013c16b6d948a3a1c163992285f8b9c1aea2be32f078714b7",
+      "groups": 35,
+      "pass": true
+    },
+    {
+      "path": "/workspace/r25-validation/patch252/formats-regressions-results.json",
+      "sha256": "d821d6618396a63a840fe99bfdc41974693a31ed48b87a66d58b14550c98adcd",
+      "groups": 28,
+      "pass": true
+    },
+    {
+      "path": "/workspace/r25-validation/patch252/data-formats-regressions-results.json",
+      "sha256": "bfd32317e2f80a3894b62596bf5b57aeae35e5b77ba47f453037b56fae9fad02",
+      "groups": 28,
+      "pass": true
+    }
+  ],
+  "freshBrowserAcceptanceClaimed": false,
+  "sourceModelScopeOnly": true
+}

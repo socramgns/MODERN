@@ -1,0 +1,46 @@
+{
+  "schema": "ygo-formats-failed-update-diagnosis/v1",
+  "scope": "ACTUAL_BROWSER_OBSERVATION_PLUS_SOURCE_VM_REPRODUCTION_NOT_FRESH_BROWSER_ACCEPTANCE",
+  "originalBrowserEvidence": {
+    "path": "/workspace/r25-validation/patch251/mobile-diagnosis/publication-observation-results.json",
+    "sha256": "7708a1127f0325483c6abb50023e16a32bca9de38e3a8675ab7480b54f5756d8",
+    "htmlSha256": "65b7a685e602298d26275cbc5ce0060dbf12330d060c6e061f880323744a2ba9",
+    "beforeStatus": "CURRENT_CONTEXT",
+    "duringStatus": "CATALOGUE_UPDATE_IN_PROGRESS",
+    "afterStatus": "STALE_CONTEXT",
+    "catalogueHashBefore": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+    "catalogueHashAfter": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+    "beforeDate": "19/10/2026",
+    "afterDate": "2026-10-19",
+    "rows": 255,
+    "hydratedPasscodesBefore": 237,
+    "passcodesAfterFault": 15
+  },
+  "formatsSourceSha256": "49db078ad30fe07e66ce676e0d72cdaa4bafc40bc293f58e833b01865c503b48",
+  "afterFixSourceReproduction": {
+    "seededSnapshotPasscodes": 15,
+    "hydratedLivePasscodesBeforeFailure": 237,
+    "livePasscodesAfter": 237,
+    "previousPreserved": true,
+    "status": "REFRESH_FAILED_USING_PREVIOUS_SNAPSHOT",
+    "rawProfileUnchanged": true,
+    "dataReferenceUnchanged": true,
+    "rawDateAfter": "19/10/2026",
+    "snapshotIdentityUnchanged": true,
+    "formatEvents": []
+  },
+  "afterFixHydrationDuringPendingRequest": {
+    "seededSnapshotPasscodes": 15,
+    "hydratedLivePasscodesBeforeFailure": 237,
+    "livePasscodesAfter": 237,
+    "previousPreserved": true,
+    "status": "REFRESH_FAILED_USING_PREVIOUS_SNAPSHOT",
+    "rawProfileUnchanged": true,
+    "dataReferenceUnchanged": true,
+    "rawDateAfter": "19/10/2026",
+    "snapshotIdentityUnchanged": true,
+    "formatEvents": []
+  },
+  "freshBrowserTimerRetestRequired": true,
+  "pass": true
+}

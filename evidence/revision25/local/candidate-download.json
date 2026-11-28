@@ -1,0 +1,16 @@
+{
+  "schema": "ygo-html-download-verification/v1",
+  "pass": true,
+  "observedAt": "2026-11-28T00:44:48.073590+00:00",
+  "commit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
+  "url": "https://github.com/socramgns/MODERN/raw/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49/Analizador_YuGiOh.html?download=1",
+  "resolvedUrl": "https://raw.githubusercontent.com/socramgns/MODERN/d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49/Analizador_YuGiOh.html",
+  "httpStatus": 200,
+  "contentType": "text/plain; charset=utf-8",
+  "buildId": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "htmlSha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+  "bytes": 8609847,
+  "exactCommittedBytes": true,
+  "tlsValidationDisabled": false,
+  "scope": "TRANSPORT_AND_COMMITTED_HTML_BYTES_NOT_FULL_RULES_ACCEPTANCE"
+}

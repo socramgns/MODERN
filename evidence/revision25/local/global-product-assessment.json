@@ -1,0 +1,71 @@
+{
+  "schema": "ygo-global-product-engineering-estimate/v2",
+  "observedAt": "2026-11-28T00:47:47.561838+00:00",
+  "clientDate": "2026-11-27",
+  "clientTimezone": "America/Chicago",
+  "estimatePercent": 80,
+  "indicativeRangePercent": [
+    75,
+    85
+  ],
+  "exactMetric": false,
+  "method": "SUBJECTIVE_ENGINEERING_MATURITY_WITH_DECLARED_WEIGHTS_NOT_TIME_OR_GAME_COVERAGE",
+  "previousEstimatePercent": 75,
+  "blocks": [
+    {
+      "id": "interface-decks",
+      "weightPercent": 20,
+      "estimatedMaturityPercent": 95
+    },
+    {
+      "id": "analysis-probabilities",
+      "weightPercent": 20,
+      "estimatedMaturityPercent": 90
+    },
+    {
+      "id": "data-formats",
+      "weightPercent": 20,
+      "estimatedMaturityPercent": 75
+    },
+    {
+      "id": "automatic-updates",
+      "weightPercent": 25,
+      "estimatedMaturityPercent": 80
+    },
+    {
+      "id": "integration-recovery-validation",
+      "weightPercent": 15,
+      "estimatedMaturityPercent": 60
+    }
+  ],
+  "weightedArithmeticPercent": 81,
+  "publishedExactPercent": null,
+  "acceptedDeliveredRevisionAtAudit": "2026.11-stable.24",
+  "workingRevision": "2026.11-stable.25.2",
+  "workingRevisionAccepted": true,
+  "sourceCommit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
+  "sourceFocusedGroupsPassed": 59,
+  "deliveredBytesGuiChecksPassed": 27,
+  "failedRefreshRealTimerChecksPassed": 23,
+  "competitiveScore": "STRUCTURAL_PROVISIONAL_BY_USER_CHOICE",
+  "externalPending": [
+    "98 identities",
+    "51 unknown statistics",
+    "32 review proposals",
+    "format pools and dated primary sources",
+    "actual assistive technology and physical devices"
+  ],
+  "operationalChecklist": {
+    "verified": 27,
+    "total": 32,
+    "unweightedPercent": 84.375,
+    "globalProjectPercent": false
+  },
+  "latestAcceptedRevision": "2026.11-stable.25.2",
+  "validatedRemoteGroups": 104,
+  "feedPublicationVerified": true,
+  "liveUpstreamHttpVerified": true,
+  "nativeFileInManagedChromiumVerified": false,
+  "nativeFilePolicyBlockRecorded": true,
+  "acceptanceUpdatedAt": "2026-11-28T01:28:59.567968+00:00"
+}

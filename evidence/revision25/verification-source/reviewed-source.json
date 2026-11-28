@@ -1,0 +1,9 @@
+{
+  "schema": "ygo-reviewed-source-expectations/v1",
+  "runnerSha256": "944ca52ae651bb9477a29f74cc181236f82e513b322e27e0a9189e26467401e9",
+  "workflowSha256": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
+  "expectedGroups": 104,
+  "sourceJsFiles": 141,
+  "revision": "2026.11-stable.25.2",
+  "scope": "ROOT_AUTHORIZED_PATCH252_TARGET_WITH_UNCHANGED_REVIEWED_RUNNER_AND_WORKFLOW_NOT_BUILD_OR_CANDIDATE_ACCEPTANCE"
+}

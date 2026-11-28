@@ -1,0 +1,57 @@
+{
+  "schema": "ygo-live-file-update-probe/v1",
+  "pass": false,
+  "probeCompleted": false,
+  "checkedAt": "2026-11-28T01:22:07.200405Z",
+  "sourceCommit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
+  "sourceBranch": "entrega/analizador-yugioh-estable25",
+  "revision": "2026.11-stable.25.2",
+  "buildId": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "htmlSha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+  "bytes": 8609847,
+  "nativeFileNavigation": true,
+  "networkMode": "REAL_FIXED_TECHNICAL_SOURCES",
+  "sourceInjection": false,
+  "responseMocking": false,
+  "tlsValidationDisabled": false,
+  "officiallyCertified": false,
+  "phases": {},
+  "network": [],
+  "console": [],
+  "pageErrors": [],
+  "limitations": [
+    "A real network HTTP 200 does not establish browser CORS acceptance; production updater results are recorded separately.",
+    "Playwright response bodies are decoded bytes; compressed Content-Length is retained separately.",
+    "An unchanged version proves a live check, not a new catalogue installation.",
+    "A fresh isolated browser context does not cover an existing user profile, every device, or all file-origin browsers.",
+    "Technical catalogue and list updates do not certify official identity, legality, effects, or competitive scores."
+  ],
+  "artifact": {
+    "path": "/workspace/MODERN/Analizador_YuGiOh.html",
+    "fileUrl": "file:///workspace/MODERN/Analizador_YuGiOh.html",
+    "sourceCommitExactBytes": true,
+    "sourceManifestBindingsMatch": true,
+    "sourceManifestSha256": "ef0b61142c61bdab84d67f0bed6d292758c2fa6c8a7e17c20c666cc4c56d355d",
+    "buildMetadataPath": "/workspace/MODERN/dist/build-manifest.json",
+    "distPath": "/workspace/MODERN/dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html"
+  },
+  "proxy": {
+    "configured": true,
+    "environmentKey": "HTTPS_PROXY",
+    "credentialsPresent": false,
+    "bypassPresent": true,
+    "valuesRedacted": true
+  },
+  "browser": {
+    "engine": "chromium",
+    "version": "154.0.8037.57"
+  },
+  "error": {
+    "code": "Error",
+    "message": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/MODERN/Analizador_YuGiOh.html\nCall log:\n  - navigating to \"file:///workspace/MODERN/Analizador_YuGiOh.html\", waiting until \"domcontentloaded\"\n",
+    "phase": "BOOTSTRAP"
+  },
+  "artifactUnchanged": true,
+  "unexpectedExternalRequests": [],
+  "elapsedSeconds": 1.25
+}

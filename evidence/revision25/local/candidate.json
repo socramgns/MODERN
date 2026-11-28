@@ -1,0 +1,29 @@
+{
+  "schema": "ygo-r25-candidate/v1",
+  "status": "CI_PENDING_NOT_ACCEPTED",
+  "revision": "2026.11-stable.25.2",
+  "commit": "d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49",
+  "branch": "entrega/analizador-yugioh-estable25",
+  "recordedAt": "2026-11-28T00:48:59.038325+00:00",
+  "buildId": "540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e",
+  "htmlSha256": "381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300",
+  "bytes": 8609847,
+  "expectedGroups": 104,
+  "sourceJavaScriptFiles": 141,
+  "includedExampleCount": 32,
+  "competitiveScore": "STRUCTURAL_PROVISIONAL",
+  "nativeOfflineHelperSha256": "d8505a6c1ddfb170acc7a6b7c4641723a6681e816d0ea0b283b2d166b59da2f3",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/46089451794",
+  "remoteAcceptanceClaimed": false,
+  "localWitnessBinding": "GUI27_SOURCE59_AND_SEPARATE_FAILED_REFRESH23_BOUND_TO_IDENTICAL_FROZEN_COMPILED_BYTES",
+  "focusedSourceElapsedSeconds": 420.05,
+  "focusedGuiElapsedSeconds": 54.79,
+  "focusedFailedRefreshWitness": {
+    "path": "/workspace/r25-validation/patch252/failed-refresh-browser-results.json",
+    "checks": 23,
+    "pass": true,
+    "scope": "CONTROLLED_UNAVAILABLE_TRANSPORT_ON_COMPILED_CANDIDATE_BYTES",
+    "sourceInjection": false,
+    "functionMonkeypatch": false
+  }
+}

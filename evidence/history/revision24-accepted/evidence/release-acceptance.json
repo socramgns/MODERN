@@ -1,0 +1,161 @@
+{
+  "schema": "ygo-release-acceptance/v1",
+  "pass": true,
+  "revision": "2026.11-stable.24",
+  "candidateCommit": "9977424e6bacee97dc607fa94cd894c46d3db557",
+  "buildId": "2d7de2e019f18f6524de0f72d8575ec12a981d145e360cd897397b2680a8c0c7",
+  "htmlSha256": "0d955d44e782d57db880a68b2dac80ad288172e570da647e6753cc8d1f6eb63c",
+  "bytes": 7546537,
+  "acceptedAt": "2026-11-21T18:52:20.473941+00:00",
+  "acceptanceMode": "OBSERVED_BOUND_REMOTE_CI_AND_FRESH_LOCAL_WITNESSES",
+  "validatedRemoteGroups": 95,
+  "remoteRunUrl": "https://github.com/socramgns/MODERN/actions/runs/44848581354",
+  "sourceJavaScriptFiles": 135,
+  "includedExampleCount": 32,
+  "sourceRunnerGroupCountVerified": true,
+  "verifiedRemoteJobUrls": [
+    "https://github.com/socramgns/MODERN/actions/runs/44848581354/job/136674269837"
+  ],
+  "candidateDownloadVerification": {
+    "schema": "ygo-html-download-verification/v1",
+    "pass": true,
+    "observedAt": "2026-11-21T01:11:17.919981+00:00",
+    "commit": "9977424e6bacee97dc607fa94cd894c46d3db557",
+    "url": "https://github.com/socramgns/MODERN/raw/9977424e6bacee97dc607fa94cd894c46d3db557/Analizador_YuGiOh.html?download=1",
+    "resolvedUrl": "https://raw.githubusercontent.com/socramgns/MODERN/9977424e6bacee97dc607fa94cd894c46d3db557/Analizador_YuGiOh.html",
+    "httpStatus": 200,
+    "contentType": "text/plain; charset=utf-8",
+    "buildId": "2d7de2e019f18f6524de0f72d8575ec12a981d145e360cd897397b2680a8c0c7",
+    "htmlSha256": "0d955d44e782d57db880a68b2dac80ad288172e570da647e6753cc8d1f6eb63c",
+    "bytes": 7546537,
+    "exactCommittedBytes": true,
+    "tlsValidationDisabled": false,
+    "scope": "TRANSPORT_AND_COMMITTED_HTML_BYTES_NOT_FULL_RULES_ACCEPTANCE"
+  },
+  "individualRemoteReportsDownloaded": false,
+  "remoteIndividualBrowserResultJsonObserved": false,
+  "remoteGroupCountInferredFromVersionedRunner": false,
+  "remoteGroupCountObservedInCompactSummary": 95,
+  "remoteCompactValidationSummaryObserved": true,
+  "remoteCompactValidationSummary": {
+    "requiredForAcceptance": true,
+    "observed": true,
+    "pass": true,
+    "bindingVerified": true,
+    "scope": "COMPACT_ANNOTATION_DERIVED_FROM_VALIDATION_REPORT_NOT_INDIVIDUAL_RAW_TEST_ROWS",
+    "fullRawReportDownloaded": false,
+    "upstreamRawReportHashRecomputed": false,
+    "issues": [],
+    "annotationHref": "/socramgns/MODERN/actions/runs/44848581354/job/136674269837#step:16:39",
+    "bodyCharacters": 426,
+    "compactPayloadText": "{\"schema\":\"ygo-ci-result-summary/v1\",\"pass\":true,\"buildId\":\"2d7de2e019f18f6524de0f72d8575ec12a981d145e360cd897397b2680a8c0c7\",\"htmlSha256\":\"0d955d44e782d57db880a68b2dac80ad288172e570da647e6753cc8d1f6eb63c\",\"groups\":95,\"failed\":[],\"buildBindingMatches\":true,\"rawReportSha256\":\"d550b80cde1bf68025735127d4c9f3e5470d1ec78a2750533abdb62632d6787a\",\"sourceCommit\":\"9977424e6bacee97dc607fa94cd894c46d3db557\",\"sourceRun\":\"44848581354\"}",
+    "compactPayloadSha256": "63f06bd2c6e91d462f81a250416d35b17e0f63fd5859dd7bcfb823dde1c4635a",
+    "payload": {
+      "schema": "ygo-ci-result-summary/v1",
+      "pass": true,
+      "buildId": "2d7de2e019f18f6524de0f72d8575ec12a981d145e360cd897397b2680a8c0c7",
+      "htmlSha256": "0d955d44e782d57db880a68b2dac80ad288172e570da647e6753cc8d1f6eb63c",
+      "groups": 95,
+      "failed": [],
+      "buildBindingMatches": true,
+      "rawReportSha256": "d550b80cde1bf68025735127d4c9f3e5470d1ec78a2750533abdb62632d6787a",
+      "sourceCommit": "9977424e6bacee97dc607fa94cd894c46d3db557",
+      "sourceRun": "44848581354"
+    },
+    "reportedPass": true,
+    "upstreamRawReportSha256": "d550b80cde1bf68025735127d4c9f3e5470d1ec78a2750533abdb62632d6787a",
+    "compactSummaryPath": "/workspace/r24-validation/remote-ci/9977424e6bacee97dc607fa94cd894c46d3db557-run-44848581354-ci-result-summary.json",
+    "compactSummaryFileSha256": "63f06bd2c6e91d462f81a250416d35b17e0f63fd5859dd7bcfb823dde1c4635a"
+  },
+  "rawFullRemoteReportRecovered": false,
+  "rawFullRemoteReportHashRecomputed": false,
+  "rawFullRemoteReportSha256Announced": "d550b80cde1bf68025735127d4c9f3e5470d1ec78a2750533abdb62632d6787a",
+  "remoteThreeBrowserInstallationsPassed": true,
+  "remoteCrossBrowserGatePassed": true,
+  "engineCoverageInferredFromWorkflowAndSource": true,
+  "crossBrowserGateContract": "AT_LEAST_TWO_ENGINES_EXECUTED_AND_ALL_EXECUTED_PASS_WITH_THREE_SEPARATE_MANDATORY_REAL_RUNTIME_SMOKE_LAUNCHES",
+  "mandatoryGateCommandsUnchanged": true,
+  "workflowCommandsUnchanged": false,
+  "workflowOnlyTimeoutBudgetsExtended": false,
+  "setupStrategy": "PINNED_OFFICIAL_PLAYWRIGHT_IMAGE",
+  "runtimeDeclaredPinnedImage": "mcr.microsoft.com/playwright/python@sha256:aa81288e738725378becba5b3e06cb0f3a7f012a610e87e8d767a090ea3f740d",
+  "officialImageVerified": true,
+  "officialImageVerification": {
+    "scope": "STORED_OFFICIAL_REGISTRY_MANIFEST_AND_PINNED_WORKFLOW_DECLARATION",
+    "sourceUrl": "https://mcr.microsoft.com/v2/playwright/python/manifests/v1.62.0-noble",
+    "httpStatusAtCapture": 200,
+    "manifestSha256": "aa81288e738725378becba5b3e06cb0f3a7f012a610e87e8d767a090ea3f740d",
+    "manifestBytesRechecked": true,
+    "receiptPath": "/workspace/r23-validation/playwright-image-receipt.json",
+    "receiptSha256": "2236600f6ead8de462901d49d02ec064da2708095911c3574f99b4abdf56dcc7",
+    "manifestPath": "/workspace/r23-validation/playwright-image-manifest.json",
+    "registryRetrievalInThisObserver": false
+  },
+  "remoteOfficialImageSmokePassed": true,
+  "remoteWorkspaceGitCheckPassed": true,
+  "remoteRuntimeDirectoryOwnershipCheckPassed": true,
+  "workspaceGitOwnershipCheck": {
+    "workspaceSource": "GITHUB_WORKSPACE",
+    "mustEqualCurrentWorkingDirectory": true,
+    "gitMetadataRequired": true,
+    "safeDirectoryScope": "ONLY_THE_EXACT_WORKSPACE_PATH",
+    "globalWildcardTrustAllowed": false,
+    "gitTopLevelMustEqualWorkspace": true
+  },
+  "runtimeDirectoryOwnershipCheck": {
+    "path": "/github/home",
+    "nonSymlinkDirectoryRequired": true,
+    "targetOwner": "CURRENT_CONTAINER_UID_AND_GID",
+    "recursive": false,
+    "scope": "EPHEMERAL_GITHUB_RUNNER_MOUNT_ONLY",
+    "homeEnvironmentVariableChanged": false
+  },
+  "nativeOfflinePreflightPassed": true,
+  "nativeOfflineHelperSha256": "d8505a6c1ddfb170acc7a6b7c4641723a6681e816d0ea0b283b2d166b59da2f3",
+  "nativeOfflinePreflightCommand": "python tests/browser_offline.py --probe --output tests/native-offline-preflight-results.json",
+  "expectedWorkflowSha256": "6401ab93472a4b6ea21b8e54786a5270bbad2de87db72afa72caf53b33bde9e3",
+  "nativeOfflineLocalRealHttpControl": {
+    "path": "evidence/revision24/local/native-offline-control.json",
+    "checks": 7,
+    "realServerRequests": 2,
+    "javascriptPropertyShadowing": false
+  },
+  "localFullRun": {
+    "executed": false,
+    "completeResultAvailable": false,
+    "scope": "Fresh51NodeSourceGroupsAnd28DeliveredHtmlGuiChecksAreSeparateFocusedExecutions"
+  },
+  "focusedFollowups": {
+    "gui": {
+      "path": "evidence/revision24/local/gui-final-results.json",
+      "checks": 28,
+      "pass": true,
+      "buildId": "2d7de2e019f18f6524de0f72d8575ec12a981d145e360cd897397b2680a8c0c7",
+      "htmlSha256": "0d955d44e782d57db880a68b2dac80ad288172e570da647e6753cc8d1f6eb63c",
+      "sourceInjection": false
+    },
+    "node": {
+      "path": "evidence/revision24/local/final-node-regressions-summary.json",
+      "groups": 51,
+      "pass": true,
+      "scope": "SOURCE_VM_COMMANDS_ONLY"
+    }
+  },
+  "release24Gui": {
+    "path": "evidence/revision24/local/gui-final-results.json",
+    "checks": 28,
+    "pass": true,
+    "buildId": "2d7de2e019f18f6524de0f72d8575ec12a981d145e360cd897397b2680a8c0c7",
+    "htmlSha256": "0d955d44e782d57db880a68b2dac80ad288172e570da647e6753cc8d1f6eb63c",
+    "sourceInjection": false
+  },
+  "officialTcgRulingCertified": false,
+  "competitiveCertified": false,
+  "limitations": [
+    "Primary acceptance is the observed full95-group remote runner and strict compatibility gate; no local complete runner is claimed.",
+    "Remote raw reports and individual browser rows were not downloaded; the compact actual CI summary binds commit,run,build,HTML SHA and95groups. Its raw report hash was announced, not independently recomputed.",
+    "The51 Node source groups and28 delivered-byte GUI checks are distinct executions and are not added into a fabricated full suite.",
+    "Declared fields, reviewed recipes and action profiles do not certify all game rules, all physical devices or assistive technologies.",
+    "C27–C31 remain pending; competitive scoring remains structural and provisional."
+  ]
+}

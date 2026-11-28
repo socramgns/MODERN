@@ -1,0 +1,53 @@
+{
+  "schema": "ygo-update-context-coherence-tests/v1",
+  "pass": true,
+  "total": 11,
+  "tests": [
+    {
+      "name": "Baseline uncertainty remains 98 identities, 51 unknown-stat monsters and 32 review proposals",
+      "pass": true
+    },
+    {
+      "name": "A validated runtime installation changes the active catalogue while keeping the HTML build fingerprint",
+      "pass": true
+    },
+    {
+      "name": "Active deck metadata is refreshed in place without changing passcodes, quantities, ownership or zones",
+      "pass": true
+    },
+    {
+      "name": "New rows and changed statistics do not resolve legacy uncertainties or silently migrate review decisions",
+      "pass": true
+    },
+    {
+      "name": "Identity review accepts the new exact passcode and aliases while rejecting sources captured under the old hash",
+      "pass": true
+    },
+    {
+      "name": "Coverage uses the active fingerprint and actual compatible handlers, including the physical alias ID",
+      "pass": true
+    },
+    {
+      "name": "Provenance preserves old source hashes and document records without relabeling them as current or certified",
+      "pass": true
+    },
+    {
+      "name": "Only the active format snapshot invalidates the shared UI context",
+      "pass": true
+    },
+    {
+      "name": "An in-flight document review rejects a catalogue change during digest verification",
+      "pass": true
+    },
+    {
+      "name": "Rollback rebinds diagnostics and preserves removed runtime IDs as unknown deck entries",
+      "pass": true
+    },
+    {
+      "name": "A content-verified raw snapshot keeps its source version without inventing a Git commit or official evidence",
+      "pass": true
+    }
+  ],
+  "externalEvidence": false
+}
+
