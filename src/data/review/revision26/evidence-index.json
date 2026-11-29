@@ -1,0 +1,57 @@
+{
+  "schema": "ygo-revision26-script-mapping-evidence-index/v1",
+  "role": "SECONDARY_TECHNICAL_RENAME_EVIDENCE_ONLY",
+  "files": [
+    {
+      "file": "DeltaBagooska-mappings.json",
+      "sha256": "e3d9e0ec542caf21fc28c693e4d242abd93c8fdcaa39acd957f850dd47499687",
+      "bytes": 33560
+    },
+    {
+      "file": "DeltaPuppetOfStrings-mappings.json",
+      "sha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f",
+      "bytes": 44352
+    },
+    {
+      "file": "build_mapping_review.py",
+      "sha256": "7c45fe4c9227f9108995c380e3715562ad4f21118173f0ca6e7b9e8de5c61cd9",
+      "bytes": 5136
+    },
+    {
+      "file": "commit-delta-puppet-repo.yml",
+      "sha256": "e328a96a902a58d9efe72bbadc81830d81a6a89fe41718f22282c83b0ef17fc2",
+      "bytes": 2527
+    },
+    {
+      "file": "generate_mappings.py",
+      "sha256": "9903f200cf6b887583d9ae71f017c6891f3931bd2c16877d47ed48d9a8abaf2d",
+      "bytes": 752
+    },
+    {
+      "file": "legacy-mapping-evidence.json",
+      "sha256": "2e18747b144b704e7a34b692735ad08bd8da7ec56982297eace1bb6809499bb3",
+      "bytes": 173679
+    },
+    {
+      "file": "mapping-mechanism-receipt.json",
+      "sha256": "a573521b9879e7f620ca085acfc890c36182a67541e755525034a4756247f91e",
+      "bytes": 1526
+    },
+    {
+      "file": "network-receipts.json",
+      "sha256": "803838204653a5b37f38a95d88b13d17bf04c9528e4a227933cb16b1bc27ad28",
+      "bytes": 1655
+    },
+    {
+      "file": "technical-script-rename-review.json",
+      "sha256": "174bc534ebf5b8c2a94a45ce26768bf28cae4227414990cca9976f42732121fc",
+      "bytes": 90614
+    }
+  ],
+  "sourceRoleCaveat": "The retained workflow invokes the shared filename-rename generator for DeltaBagooska, despite its historical filename. It is evidence of the shared mechanism, not an individual Git rename history proof for each DeltaPuppetOfStrings row.",
+  "officialIdentityCertified": false,
+  "statisticsRecovered": 0,
+  "catalogueChanged": false,
+  "activeDeckChanged": false,
+  "criteriaClosed": []
+}

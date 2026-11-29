@@ -4,7 +4,7 @@
 Only rendered controls mutate the application. HTTPS routes are controlled
 transport fixtures, not evidence of live GitHub CORS or official source currency.
 The primary CDB is copied from the pinned cache and deliberately changed; its
-new passcode, renamed Normal monster and revision-26 HTML are synthetic fixtures.
+new passcode, renamed Normal monster and newer HTML are synthetic fixtures.
 """
 import argparse
 import copy
@@ -12,6 +12,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import sqlite3
@@ -93,15 +94,18 @@ def fixtures(directory, catalog_directory, build):
         for row in receipt['files']:
             content = lists[LIST_FILES[row['format']]]
             assert sha(content) == row['sha256'] and len(content) == row['bytes']
-    next_build = {'revision': '2026.11-stable.26', 'buildId': sha(b'r25-synthetic-gui-next-html'),
+    revision = re.fullmatch(r'(\d{4}\.\d{2})-stable\.(\d+)(?:\.\d+)?', build['revision'])
+    assert revision, 'The delivered build must declare a supported release revision'
+    next_major = int(revision[2]) + 1
+    next_build = {'revision': f'{revision[1]}-stable.{next_major}', 'buildId': sha(b'r25-synthetic-gui-next-html'),
                   'canonicalId': build['canonicalId']}
-    next_html = ('<!doctype html><html><head><meta charset="utf-8"><title>Synthetic R26 GUI fixture</title>'
+    next_html = ('<!doctype html><html><head><meta charset="utf-8"><title>Synthetic newer GUI fixture</title>'
                  '<script>window.YGO_BUILD_MANIFEST=' + encoded(next_build).decode() + ';</script>'
                  '</head><body><p>Synthetic verified download fixture; not a released application.</p>'
                  '<script>window.__R25_DOWNLOADED_CODE_EXECUTED__=true;</script></body></html>').encode()
     feed = {'schema': 'ygo-application-release/v1', **next_build, 'htmlSha256': sha(next_html),
             'bytes': len(next_html), 'htmlPath': 'Analizador_YuGiOh.html',
-            'sourceCommit': FEED_COMMIT, 'sourceBranch': 'entrega/analizador-yugioh-estable26',
+            'sourceCommit': FEED_COMMIT, 'sourceBranch': f'entrega/analizador-yugioh-estable{next_major}',
             'officialSourceCertified': False}
     return sources, lists, receipt, next_html, feed
 
@@ -114,7 +118,8 @@ def new_online_page(context):
 
 def run(url=None, evidence_dir=None, fixtures_dir=None, catalog_dir=None):
     build = json.loads((ROOT / 'dist/build-manifest.json').read_text())
-    assert build['revision'] == '2026.11-stable.25.2', 'Build the final R25 artifact before this GUI test'
+    expected_revision = json.loads((ROOT / 'manifest.json').read_text())['revision']
+    assert build['revision'] == expected_revision, 'Build the current artifact before this GUI regression test'
     artifact = ROOT / build['output']
     document = artifact.read_bytes()
     digest = sha(document)
@@ -357,7 +362,7 @@ def run(url=None, evidence_dir=None, fixtures_dir=None, catalog_dir=None):
             html_export = evidence_dir / 'export-release25-synthetic-verified-download.html'
             html_export.write_bytes(saved_html)
             exports.append(str(html_export))
-            check('gui_downloads_matching_revision26_html_bytes_without_executing_them',
+            check('gui_downloads_matching_newer_html_bytes_without_executing_them',
                   saved_html == next_html and sha(saved_html) == feed['htmlSha256']
                   and pending.value.suggested_filename == 'Analizador_YuGiOh.html'
                   and read(page)['executed'] is False and read(page)['build'] == build['buildId'])
@@ -530,7 +535,7 @@ def run(url=None, evidence_dir=None, fixtures_dir=None, catalog_dir=None):
                          'compressedResponseScope': 'NATIVE_CORS_FILTERED_DECODED_RESPONSE_FIXTURE'},
             'limitations': ['Transport routes are controlled fixtures, not live public CORS or current-source evidence.',
                 'The gzip fixture models the decoded interception stage and real CORS header filtering; it does not prove gzip wire decompression.',
-                'The copied primary CDB, fixture commit and revision-26 HTML are explicitly synthetic.',
+                'The copied primary CDB, fixture commit and newer HTML are explicitly synthetic.',
                 'LFLists bytes were observed on 2026-11-22; monthly headers establish no exact effective day.',
                 'Native browser storage and offline controls do not prove physical-device or file-navigation use.',
                 'Technical data updates do not implement new effects or certify official identity, legality or competitive scores.']}

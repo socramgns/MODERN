@@ -1,0 +1,25 @@
+{
+  "sourceRole": "SECONDARY_TECHNICAL_IMPLEMENTATION",
+  "archivePath": "/workspace/r23-priority-references/CardScripts.tar.gz",
+  "archiveSha256": "36398e6eb0dd4e84e07c89048fbe4d6775fcdfc107331380299326f864269d75",
+  "archiveRevision": "915c6ff63518a04e18d16ee45962d75a8c8be264",
+  "files": [
+    {
+      "upstreamPath": ".github/generate_mappings.py",
+      "archiveMember": "CardScripts-915c6ff63518a04e18d16ee45962d75a8c8be264/.github/generate_mappings.py",
+      "storedFile": "generate_mappings.py",
+      "bytes": 752,
+      "sha256": "9903f200cf6b887583d9ae71f017c6891f3931bd2c16877d47ed48d9a8abaf2d",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/915c6ff63518a04e18d16ee45962d75a8c8be264/.github/generate_mappings.py"
+    },
+    {
+      "upstreamPath": ".github/workflows/commit-delta-puppet-repo.yml",
+      "archiveMember": "CardScripts-915c6ff63518a04e18d16ee45962d75a8c8be264/.github/workflows/commit-delta-puppet-repo.yml",
+      "storedFile": "commit-delta-puppet-repo.yml",
+      "bytes": 2527,
+      "sha256": "e328a96a902a58d9efe72bbadc81830d81a6a89fe41718f22282c83b0ef17fc2",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/915c6ff63518a04e18d16ee45962d75a8c8be264/.github/workflows/commit-delta-puppet-repo.yml"
+    }
+  ],
+  "meaning": "generate_mappings.py turns renamed c<old>.lua/c<new>.lua paths into exact numeric pairs; workflow invokes it on git diff --name-status --diff-filter=R. This documents technical origin, not official card identity."
+}

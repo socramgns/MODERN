@@ -6,7 +6,8 @@ const clone=value=>value===undefined?undefined:(typeof structuredClone==='functi
 let database=null,lastError=null,state='OPENING';
 const error=(code,detail)=>Object.assign(new Error(code+(detail?': '+String(detail):'')),{code});
 const FORMATS=new Set(['tcg','tcgTraditional','ocg','ocgAE','ocgCN','master','duelLinksSpeed','duelLinksRush','rush','genesys','genesysOCG','speedDuel','goat','timeWizard']);
-const channelKey=channel=>{if(typeof channel!=='string'||!(['catalogue','formats','application','settings'].includes(channel)||channel.startsWith('formats:')&&FORMATS.has(channel.slice(8))))throw error('INVALID_UPDATE_CHANNEL');return channel;};
+const POOL_FORMATS=new Set(['tcg','tcgTraditional','ocg','master','duelLinksSpeed','duelLinksRush','rush','speedDuel','goat','timeWizard']);
+const channelKey=channel=>{if(typeof channel!=='string'||!(['catalogue','formats','application','settings'].includes(channel)||channel.startsWith('formats:')&&FORMATS.has(channel.slice(8))||channel.startsWith('pools:')&&POOL_FORMATS.has(channel.slice(6))))throw error('INVALID_UPDATE_CHANNEL');return channel;};
 const metadata=value=>{if(!value||typeof value!=='object'||Array.isArray(value))throw error('INVALID_UPDATE_METADATA');return clone(value);};
 function status(){return{schema:'ygo-update-store/v1',database:NAME,available:!!database,durable:!!database,status:state,lastError};}
 const ready=new Promise(resolve=>{

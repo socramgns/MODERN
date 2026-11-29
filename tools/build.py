@@ -77,6 +77,36 @@ def rule_references(root=ROOT):
             'retrievalAuthenticatedInThisBuild': False}
 
 
+def legacy_mapping_evidence(root=ROOT):
+    """Recheck stored secondary mapping bytes; this does not authenticate an origin."""
+    directory = root / 'src/data/review/revision26'
+    value = json.loads((directory / 'legacy-mapping-evidence.json').read_text())
+    if value.get('schema') != 'ygo-embedded-legacy-mapping-evidence/v1':
+        raise ValueError('Invalid embedded legacy mapping evidence')
+    receipt = value['receipt']
+    if receipt.get('sourceRole') != 'SECONDARY_TECHNICAL_SCRIPT_RENAME_MAPPING':
+        raise ValueError('Invalid legacy mapping evidence authority')
+    if receipt.get('binding', {}).get('catalogueSha256') != digest((root / 'src/data/cards.json').read_bytes()):
+        raise ValueError('Legacy mapping review belongs to another base catalogue')
+    sources = {row['repository']: row for row in receipt['sources']}
+    payloads = [{'repository': 'ProjectIgnis/DeltaPuppetOfStrings',
+                 'rawMappings': value['rawMappings'], 'rawMappingsSha256': value['rawMappingsSha256']},
+                *value.get('otherRawSources', [])]
+    if {row['repository'] for row in payloads} != set(sources) or len(payloads) != 2:
+        raise ValueError('Missing or duplicate original mapping source')
+    for payload in payloads:
+        source = sources[payload['repository']]
+        raw = payload['rawMappings'].encode('utf-8')
+        name = payload['repository'].split('/')[1] + '-mappings.json'
+        if (digest(raw) != payload['rawMappingsSha256'] or digest(raw) != source['sha256']
+                or len(raw) != source['bytes'] or raw != (directory / name).read_bytes()):
+            raise ValueError('Stored mapping bytes differ from their source receipt')
+        if source['url'] != f"https://raw.githubusercontent.com/{payload['repository']}/{source['revision']}/mappings.json":
+            raise ValueError('Legacy mapping source must refer to its immutable revision')
+        json.loads(raw)
+    return value
+
+
 def build():
     manifest = json.loads((ROOT / "manifest.json").read_text())
     cards_bytes = (ROOT / "src/data/cards.json").read_bytes()
@@ -136,7 +166,9 @@ def build():
     sqlite_asset = {'version': '1.14.2', 'sha256': digest(sqlite_bytes),
                     'wasmBase64': base64.b64encode(sqlite_bytes).decode()}
     policy = json.loads((ROOT / 'src/data/update-policy.json').read_text())
+    mapping_evidence = legacy_mapping_evidence()
     header = "window.YGO_BUILD_MANIFEST=" + js_json(build_manifest) + ";\nwindow.YGO_CATALOG_MANIFEST=" + js_json(catalog_manifest) + ";\nwindow.YGO_OFFICIAL_CONTEXT_VERIFICATION=" + js_json(verification) + ";\nwindow.YGO_RULE_REFERENCES=" + js_json(references) + ";\nwindow.YGO_UPDATE_SQLITE_ASSET=" + js_json(sqlite_asset) + ";\nwindow.YGO_UPDATE_POLICY=" + js_json(policy) + ";"
+    header += "\nwindow.YGO_LEGACY_MAPPING_EVIDENCE=" + js_json(mapping_evidence) + ";"
     html = html.replace("@@BUILD_MANIFEST@@", header)
     extensions = []
     for path in manifest["extensions"]:

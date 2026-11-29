@@ -2,6 +2,7 @@
 
 # Captured third-party lists retain their original bytes for receipt verification.
 tests/fixtures/revision25/*.lflist.conf -text -eol whitespace=-blank-at-eol
+src/data/review/revision26/* -text -eol whitespace=-blank-at-eol,-blank-at-eof
 src/data/official/*.html -text
 *.cdb binary
 *.png binary

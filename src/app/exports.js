@@ -9,7 +9,8 @@ function encode(value){const bytes=new TextEncoder().encode(JSON.stringify(value
 function decode(value){if(typeof value!=='string'||value.length>300000)throw Error('El enlace de baraja supera el límite admitido.');const bytes=Uint8Array.from(atob(value),c=>c.charCodeAt(0));return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}
 async function importShared(value){
  const validated=W.YGOUIState.validateSession(value);
- if(W.YGOUIState.needsFormatAdapter(validated)){const result=await W.YGOUIState.applyDeckSnapshot(validated);notify('Baraja compartida recuperada con sus zonas y contexto; revisa los datos pendientes del formato.');return result;}
+ const pool=validated.formatContext?.poolSnapshot,sealedPool=pool&&typeof pool==='object'&&Object.prototype.hasOwnProperty.call(pool,'contentSha256');
+ if(W.YGOUIState.needsFormatAdapter(validated)||sealedPool){const result=await W.YGOUIState.applyDeckSnapshot(validated);notify('Baraja compartida recuperada con sus zonas y contexto; revisa los datos pendientes del formato.');return result;}
  const format=String(validated.fmt||'TCG'),button=[...D.querySelectorAll('.fmt')].find(b=>b.dataset.f===format);
  if(!button)throw Error('Formato compartido no reconocido.');
  const text=z=>validated.deckState[z].flatMap(c=>Array(Number(c.qty??1)).fill(String(c.id??c.cardId))).join('\n');
@@ -24,7 +25,8 @@ async function importShared(value){
 async function share(){
  try{
   const payload=compact();W.YGOUIState.validateSession(payload);if(!payload.deckState.main.length)throw Error('Añade cartas antes de compartir la baraja.');
-  const url=location.href.split('#')[0]+'#baraja='+encode(payload);history.replaceState(null,'',url);
+  const encoded=encode(payload);if(encoded.length>300000)throw Error('La baraja y su contexto superan el límite de un enlace compartido. Exporta la baraja en JSON para conservarlos.');
+  const url=location.href.split('#')[0]+'#baraja='+encoded;history.replaceState(null,'',url);
   let copied=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);copied=true}}catch(_){}
   notify(copied?(location.protocol==='file:'?'Baraja copiada. El destinatario debe tener esta calculadora para abrir el fragmento.':'Enlace de baraja copiado.'):'La baraja está en la dirección actual; puedes copiarla o exportarla en JSON.');return url;
  }catch(e){notify(String(e?.message||e));return null;}

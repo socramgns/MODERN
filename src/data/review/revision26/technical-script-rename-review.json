@@ -1,0 +1,2379 @@
+{
+  "schema": "ygo-r26-secondary-technical-script-rename-review/v1",
+  "generatedAt": "2026-11-28T02:14:07.475246+00:00",
+  "binding": {
+    "catalogueSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+    "baselineSha256": "a4103ade2eadfff63042acd0aa5a318dc3e708939034c76f4bf65c2283460aeb",
+    "currentSourceReviewSha256": "ffb673da55fa109bcb468e3625692b88f5fad2cd67eccf057426e544a9444443",
+    "projectBaselineCommit": "f48fbd57820bf1fac676180ef2ae41291de9175e"
+  },
+  "sourceRole": "SECONDARY_TECHNICAL_SCRIPT_RENAME_MAPPING",
+  "counts": {
+    "uniqueIds": 98,
+    "incidents": 181,
+    "identities": 98,
+    "unknownStatsIncidents": 51,
+    "migrationProposals": 32,
+    "technicalScriptRenames": 40,
+    "existingProposalsWithExplicitTechnicalRename": 20,
+    "unknownStatsIncidentsWithTechnicalRenameOnly": 21,
+    "withoutTechnicalRename": 58
+  },
+  "sources": [
+    {
+      "repository": "ProjectIgnis/DeltaBagooska",
+      "revision": "e51a1d4d57a7bc146d47fbe5581351efdcbf1ee2",
+      "revisionDiscovery": "git ls-remote refs/heads/master",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/DeltaBagooska/e51a1d4d57a7bc146d47fbe5581351efdcbf1ee2/mappings.json",
+      "httpStatus": 200,
+      "bytes": 33560,
+      "sha256": "e3d9e0ec542caf21fc28c693e4d242abd93c8fdcaa39acd957f850dd47499687",
+      "mappings": 1467,
+      "sourceRole": "SECONDARY_TECHNICAL_SCRIPT_RENAME_MAPPING",
+      "retrievedAt": "2026-11-28T02:12:50.123533+00:00"
+    },
+    {
+      "repository": "ProjectIgnis/DeltaPuppetOfStrings",
+      "revision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+      "revisionDiscovery": "git ls-remote refs/heads/master",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+      "httpStatus": 200,
+      "bytes": 44352,
+      "sha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f",
+      "mappings": 1938,
+      "sourceRole": "SECONDARY_TECHNICAL_SCRIPT_RENAME_MAPPING",
+      "retrievedAt": "2026-11-28T02:12:50.413839+00:00"
+    }
+  ],
+  "records": [
+    {
+      "id": 100000023,
+      "originalName": "Fossil Machine Skull Convoy",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        57157964
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100000026,
+      "originalName": "Cenozoic Fossil Knight - Skullger",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100000028,
+      "originalName": "Paleozoic Fossil Knight - Skullking",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100000041,
+      "originalName": "Efflorescent Knight",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100000159,
+      "originalName": "Assault Dog (TF6)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100000185,
+      "originalName": "Bonds of Rival",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100000620,
+      "originalName": "Fossil Machine Skull Buggy",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        10040267
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100000621,
+      "originalName": "Fossil Dragon Skullgar",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        12015000
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100000622,
+      "originalName": "Fossil Machine Skull Wagon",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        83656563
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100293096,
+      "originalName": "Switch Point",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-slf1.cdb",
+      "technicalScriptRenameTargets": [
+        47961342
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 100293096,
+          "newId": 47961342,
+          "mapRowZeroBased": 604,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        47961342
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100293099,
+      "originalName": "Sweet Room-Maid",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-slf1.cdb",
+      "technicalScriptRenameTargets": [
+        36848764
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 100293099,
+          "newId": 36848764,
+          "mapRowZeroBased": 603,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        36848764
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100293273,
+      "originalName": "The Revived Sky God",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-mp22.cdb",
+      "technicalScriptRenameTargets": [
+        59094601
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 100293273,
+          "newId": 59094601,
+          "mapRowZeroBased": 507,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        59094601
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100293274,
+      "originalName": "The Breaking Ruin God",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-mp22.cdb",
+      "technicalScriptRenameTargets": [
+        85182315
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 100293274,
+          "newId": 85182315,
+          "mapRowZeroBased": 508,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        85182315
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 100293275,
+      "originalName": "The True Sun God",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-mp22.cdb",
+      "technicalScriptRenameTargets": [
+        11587414
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 100293275,
+          "newId": 11587414,
+          "mapRowZeroBased": 506,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        11587414
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111001,
+      "originalName": "Photon Emperor",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        73478096
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111001,
+          "newId": 73478096,
+          "mapRowZeroBased": 565,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        73478096
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111002,
+      "originalName": "Galaxy Summoner",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        863795
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111002,
+          "newId": 863795,
+          "mapRowZeroBased": 573,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        863795
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111003,
+      "originalName": "Galakuriboh",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        46261704
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111003,
+          "newId": 46261704,
+          "mapRowZeroBased": 536,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111006,
+      "originalName": "Kshatri-La Riseheart",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        31149212
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111006,
+          "newId": 31149212,
+          "mapRowZeroBased": 523,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111007,
+      "originalName": "Scareclaw Kshatri-La",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        78534861
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111007,
+          "newId": 78534861,
+          "mapRowZeroBased": 570,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111008,
+      "originalName": "Tearlaments Kshatri-La",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        4928565
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111008,
+          "newId": 4928565,
+          "mapRowZeroBased": 541,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111009,
+      "originalName": "Chaos Witch",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        30327674
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111009,
+          "newId": 30327674,
+          "mapRowZeroBased": 521,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        30327674
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111010,
+      "originalName": "Shell of Chaos",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        77312273
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111010,
+          "newId": 77312273,
+          "mapRowZeroBased": 569,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        77312273
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111011,
+      "originalName": "Core of Chaos",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        3806388
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111011,
+          "newId": 3806388,
+          "mapRowZeroBased": 532,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        3806388
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111012,
+      "originalName": "Mind Tuner",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        30291086
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111012,
+          "newId": 30291086,
+          "mapRowZeroBased": 520,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111013,
+      "originalName": "Chaos Mirage Dragon",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        66699781
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111013,
+          "newId": 66699781,
+          "mapRowZeroBased": 558,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        66699781
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111018,
+      "originalName": "Grim Gishki",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        38356857
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111018,
+          "newId": 38356857,
+          "mapRowZeroBased": 533,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111019,
+      "originalName": "Basiltrice, Familiar of the Evil Eye",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        65351555
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111019,
+          "newId": 65351555,
+          "mapRowZeroBased": 556,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        65351555
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111020,
+      "originalName": "Vara, Seidhr of the Generaider Bosses",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        91749600
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111020,
+          "newId": 91749600,
+          "mapRowZeroBased": 583,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111032,
+      "originalName": "Evigishki Nereimanas",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        88926295
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111032,
+          "newId": 88926295,
+          "mapRowZeroBased": 578,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111039,
+      "originalName": "Chaos Archfiend",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        13076804
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111039,
+          "newId": 13076804,
+          "mapRowZeroBased": 513,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        13076804
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111040,
+      "originalName": "Chaos Beast",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        49565413
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111040,
+          "newId": 49565413,
+          "mapRowZeroBased": 542,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        49565413
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111043,
+      "originalName": "Number C62: Neo Galaxy-Eyes Prime Photon Dragon",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        48348921
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111043,
+          "newId": 48348921,
+          "mapRowZeroBased": 539,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        48348921
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111044,
+      "originalName": "Galaxy Photon Dragon",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        85747929
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111044,
+          "newId": 85747929,
+          "mapRowZeroBased": 571,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        85747929
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111046,
+      "originalName": "Kshatri-La Ariseheart",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        48626373
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111046,
+          "newId": 48626373,
+          "mapRowZeroBased": 540,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111047,
+      "originalName": "Laevateinn, Generaider Boss of Shadows",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        74615388
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111047,
+          "newId": 74615388,
+          "mapRowZeroBased": 568,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111051,
+      "originalName": "Galaxy Hundred",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        897409
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111051,
+          "newId": 897409,
+          "mapRowZeroBased": 580,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        897409
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111052,
+      "originalName": "Numeron Creation",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        46382143
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111052,
+          "newId": 46382143,
+          "mapRowZeroBased": 537,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        46382143
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111057,
+      "originalName": "Kshatri-La Overlap",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        8953369
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111057,
+          "newId": 8953369,
+          "mapRowZeroBased": 579,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111058,
+      "originalName": "Kshatri-La Papiyas",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        34447918
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111058,
+          "newId": 34447918,
+          "mapRowZeroBased": 528,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111059,
+      "originalName": "Prime Planet Paraisos",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        71832012
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111059,
+          "newId": 71832012,
+          "mapRowZeroBased": 559,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111060,
+      "originalName": "Scareclaw Defang",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        7236721
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111060,
+          "newId": 7236721,
+          "mapRowZeroBased": 560,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111061,
+      "originalName": "Tearlaments Perlregia",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        34225426
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111061,
+          "newId": 34225426,
+          "mapRowZeroBased": 527,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111066,
+      "originalName": "Gishki Icemirror",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        36982581
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111066,
+          "newId": 36982581,
+          "mapRowZeroBased": 531,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111067,
+      "originalName": "Aquamirror Focalization",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        72386290
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111067,
+          "newId": 72386290,
+          "mapRowZeroBased": 561,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111068,
+      "originalName": "Evil Eye Resurrection",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        8775395
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111068,
+          "newId": 8775395,
+          "mapRowZeroBased": 576,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111071,
+      "originalName": "Photon Deceleration",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        8653757
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111071,
+          "newId": 8653757,
+          "mapRowZeroBased": 574,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111074,
+      "originalName": "Trivikarma",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        7436169
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111074,
+          "newId": 7436169,
+          "mapRowZeroBased": 567,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        7436169
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111075,
+      "originalName": "Kshatri-La Big Bang",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        33925864
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111075,
+          "newId": 33925864,
+          "mapRowZeroBased": 525,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111076,
+      "originalName": "Chaos Phantasm",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [
+        60329973
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111076,
+          "newId": 60329973,
+          "mapRowZeroBased": 550,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "existingCandidateIds": [
+        60329973
+      ],
+      "supportsExistingProposal": true,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111109,
+      "originalName": "Black Beast Token",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111209,
+      "originalName": "White Beast Token",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 300,
+      "originalName": "Deck Master Functions",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4001,
+      "originalName": "Strings Placeholder 1",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4002,
+      "originalName": "Strings Placeholder 2",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4003,
+      "originalName": "Strings Placeholder 3",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4004,
+      "originalName": "Strings Placeholder 4",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4005,
+      "originalName": "Strings Placeholder 5",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4006,
+      "originalName": "Strings Placeholder 6",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4007,
+      "originalName": "Strings Placeholder 7",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4008,
+      "originalName": "Strings Placeholder 8",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4009,
+      "originalName": "Strings Placeholder 9",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4010,
+      "originalName": "String Placeholder 10",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4011,
+      "originalName": "String Placeholder 11",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4012,
+      "originalName": "String Placeholder 12",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4013,
+      "originalName": "String Placeholder 13",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4015,
+      "originalName": "String Placeholder 15",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4016,
+      "originalName": "String Placeholder 16",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 4017,
+      "originalName": "String Placeholder 17",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511000292,
+      "originalName": "Infernity Sage",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        46435376
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511000576,
+      "originalName": "Trap Sluzer",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511000725,
+      "originalName": "Summon Storm",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        71459861
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511000911,
+      "originalName": "Smile Angel",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511001233,
+      "originalName": "Gachi Battle",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511001365,
+      "originalName": "Tellus Wing",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511001407,
+      "originalName": "Gagagamirage",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511001570,
+      "originalName": "Tribute Ticket",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511001664,
+      "originalName": "Numeron Wall",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        42352091
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511001966,
+      "originalName": "Iron Chain Dragon (Anime)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511002017,
+      "originalName": "Edge Nightmare",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511002094,
+      "originalName": "Speed World",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511002582,
+      "originalName": "Photon Spear",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511002613,
+      "originalName": "Black Luster Soldier (DM)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511005062,
+      "originalName": "Hat Token",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511005063,
+      "originalName": "Magical Hats (Anime)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511009112,
+      "originalName": "Doll Monster Bear-Bear",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        18106132
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511009116,
+      "originalName": "Doll Monster Miss MadChen",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        72717433
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511009215,
+      "originalName": "Slime Token",
+      "classification": "NON_DECK_TOKEN_OR_PLACEHOLDER",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        21770261,
+        79387393
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511009679,
+      "originalName": "Sunseed Genius Loci",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        27520594
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 511030041,
+      "originalName": "Appliancer Vacculephant",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [
+        30118200
+      ],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "linkMarkers",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 513000168,
+      "originalName": "Wisel Top (Anime)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 513000169,
+      "originalName": "Wisel Attack (Anime)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 513000170,
+      "originalName": "Wisel Guard (Anime)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 513000171,
+      "originalName": "Wisel Carrier (Anime)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 513000174,
+      "originalName": "Skiel Top (Anime)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 513000176,
+      "originalName": "Skiel Guard (Anime)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 513000177,
+      "originalName": "Skiel Carrier (Anime)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": true,
+      "statsMissingFields": [
+        "atk",
+        "def",
+        "packedLevel"
+      ],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 810000043,
+      "originalName": "Amplifier (Anime)",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 810000094,
+      "originalName": "Magician's Selection",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "technicalScriptRenameTargets": [],
+      "technicalEvidence": [],
+      "existingCandidateIds": [],
+      "supportsExistingProposal": false,
+      "hasUnknownStatsIncident": false,
+      "statsMissingFields": [],
+      "reviewDisposition": "NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS",
+      "catalogueMutationAuthorizedByThisReport": false,
+      "statisticsTransferAuthorizedByThisReport": false,
+      "officialIdentityCertified": false
+    }
+  ],
+  "limitations": [
+    "A Lua script filename rename is evidence of an explicit secondary technical relation between two exact IDs; it is not official identity certification.",
+    "Mapping targets must not be applied to the catalogue, deck, statistics or effects automatically.",
+    "No statistics were recovered by this mapping audit.",
+    "No migration proposal was generated solely from name equality.",
+    "Absence from these two maps is a bounded negative result, not proof that no historical relation exists."
+  ],
+  "criteriaClosed": [],
+  "changesApplied": false,
+  "officialIdentityCertified": false,
+  "statisticsTransferredByName": false,
+  "scoreRemainsProvisional": true
+}

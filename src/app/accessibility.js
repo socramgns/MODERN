@@ -4,7 +4,7 @@
 const W=window,D=document,MODALS='#v12Modal,#ygoRulingModal';
 let installed=false,scheduled=false,activeModal=null,returnFocus=null,lastOutsideFocus=null;
 const backgroundInert=new Map(),boundModals=new WeakSet();
-const regions=new Set(['ygoCausalWorkbench','ygoAdvancedWorkbench','ygoCardCoverage','ygoFormatEditor','ygoDataQuality','ygoDrawContinuation','ygoManualEvidence']);
+const regions=new Set(['ygoCausalWorkbench','ygoAdvancedWorkbench','ygoCardCoverage','ygoFormatEditor','ygoDataQuality','ygoDrawContinuation','ygoManualEvidence','ygoUpdates']);
 const disabledReasons=new Map(),reasonNodes=new Map(),PREFERENCE_KEY='ygo-accessibility-preferences-v1';
 const MANUAL_SCHEMA='ygo-manual-device-accessibility/v1',FLOW_IDS=['open-import','play-save-resume','keyboard-assistive'];
 const resultValues=new Set(['PASS','FAIL','BLOCKED','NOT_RUN']);

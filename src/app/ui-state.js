@@ -13,6 +13,7 @@ function setFormatContext(value){
  if(JSON.stringify(value).length>4*1024*1024)throw Error('El contexto supera 4 MB.');
  const allowed=['snapshot','poolSnapshot','historicalDate','date','asOfDate','extraDeckLimit','skillConstructionVerified','skill','event','banlistVersion','snapshotVersion'];
  const context={format:key};for(const field of allowed)if(Object.prototype.hasOwnProperty.call(value,field))context[field]=structuredClone(value[field]);
+ W.YGOFormatPools?.retainContext?.(key,context.poolSnapshot||null);
  formatContexts.set(key,context);contextRevision++;evaluatedSignature=null;schedule();return getFormatContextFor(key);
 }
 function getFormatContextFor(key){return structuredClone({format:key,...(formatContexts.get(key)||{})})}
@@ -165,9 +166,17 @@ function validateSession(value){
 }
 function needsFormatAdapter(value){const state=value?.deckState||value?.deck||{},key=sessionFormat(value||{});return arr(state.skills).length>0||arr(state.extra).reduce((n,c)=>n+qty(c),0)>15||['goat','timeWizard','duelLinksSpeed','duelLinksRush','speedDuel','rush','master'].includes(key);}
 function formatButton(value){const key=sessionFormat(value);return [...D.querySelectorAll('.fmt')].find(e=>W.YGOFormats.keyOf(e.dataset.f)===key)||null;}
+async function verifyPoolContext(candidate){
+ const context=candidate.formatContext,pool=context?.poolSnapshot;
+ if(!pool||!Object.prototype.hasOwnProperty.call(pool,'contentSha256'))return;
+ const service=W.YGOFormatPools;if(!service?.verifyContext)throw Error('No se puede comprobar la huella del pool incluido en la baraja. El contexto anterior se conserva.');
+ await service.ready;const result=await service.verifyContext(pool,{format:sessionFormat(candidate),context});
+ if(!result?.pass)throw Error('El pool incluido en la baraja tiene una huella, fecha o formato inválidos. Revisa su contexto antes de importarlo.');
+}
 async function applyDeckSnapshot(value,options={}){
- const candidate=validateSession(value),button=formatButton(candidate);if(!button)throw Error('El formato de la baraja no está disponible en la interfaz.');
+ const candidate=validateSession(structuredClone(value)),button=formatButton(candidate);if(!button)throw Error('El formato de la baraja no está disponible en la interfaz.');
  if(W.YGODataCatalog?.ready)await W.YGODataCatalog.ready;
+ await verifyPoolContext(candidate);
  const hydrated={};for(const zone of ALL_ZONES)hydrated[zone]=arr(candidate.deckState[zone]).map(row=>{const id=Number(row.id??row.cardId),source=W.YGODataCatalog?.rulesCard?.(id)||W.YGODataCatalog?.lookup?.(id);if(!source)throw Error('Passcode desconocido: '+id);return{...structuredClone(row),...structuredClone(source),qty:qty(row)}});
  const old={state:W.deckState,button:D.querySelector('.fmt.active'),context:getFormatContext(),name:D.getElementById('name')?.value||'',arch:D.getElementById('arch')?.value||'',date:D.getElementById('date')?.value||''};
  try{
@@ -202,11 +211,12 @@ async function restoreSession(value){
  let candidate;
  try{
   if(value===undefined){const raw=localStorage.getItem(KEY)||localStorage.getItem(LEGACY_KEY);if(!raw)return{restored:false,status:'NO_SESSION'};if(raw.length>2*1024*1024)throw Error('Sesión demasiado grande.');candidate=validateSession(JSON.parse(raw));}
-  else candidate=validateSession(value);
+  else candidate=validateSession(structuredClone(value));
  }catch(e){storageReadable=false;sessionBanner('Existe una sesión que no se pudo leer. Se conserva sin sobrescribir: '+String(e?.message||e),true);return{restored:false,status:'INVALID_SESSION',error:String(e?.message||e)}}
  if(ALL_ZONES.some(z=>arr(W.deckState?.[z]).length))return{restored:false,status:'CURRENT_DECK_PRESERVED'};
  restoring=true;
  try{
+  try{await verifyPoolContext(candidate);}catch(error){storageReadable=false;throw error;}
   if(needsFormatAdapter(candidate)){const result=await applyDeckSnapshot(candidate,{restoring:true});storageReadable=true;sessionBanner('Sesión anterior recuperada con todas sus zonas y contexto. Revisa los datos pendientes del formato.');return{restored:true,result};}
   const selected=selectedFormat(),format=String(candidate.fmt||selected),button=[...D.querySelectorAll('.fmt')].find(e=>e.dataset.f===format);
   if(!button)throw Error('El formato de la sesión no está disponible: '+format);
@@ -233,6 +243,7 @@ async function install(){
  if(W.YGOAlpha984?.ensureCatalog984)await W.YGOAlpha984.ensureCatalog984();
  if(W.YGODataCatalog?.ready)await W.YGODataCatalog.ready;
  if(W.YGOFormats?.ready)await W.YGOFormats.ready;
+ if(W.YGOFormatPools?.ready)await W.YGOFormatPools.ready;
  installed=true;evaluatedSignature=readScore()?signature():null;
  const observer=new MutationObserver(records=>{
   const scored=records.some(r=>{const node=r.target.nodeType===1?r.target:r.target.parentElement;return !!node?.closest?.('#score,#stats .sv')});

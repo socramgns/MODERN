@@ -8,7 +8,9 @@ function download(value,name){const url=URL.createObjectURL(new Blob([JSON.strin
 function status(){
  const boot=W.__YGO_BOOT_HEALTH_1263?.()||{};
  const calibration=W.YGOAlpha984?.calibrationStatus984?.()||{status:'PENDING',competitiveCertified:false};
- let catalog=null,provenance=null,combo=null,coverage=null;try{catalog=W.YGODataCatalog?.status?.()||null}catch(_){}
+ let catalog=null,provenance=null,combo=null,coverage=null,formatPools=null,legacyMappingEvidence=null;try{catalog=W.YGODataCatalog?.status?.()||null}catch(_){}
+ try{formatPools=W.YGOFormatPools?.status?.()||null}catch(_){}
+ try{const r=W.YGOLegacyMappingEvidence?.report?.();if(r)legacyMappingEvidence={schema:r.schema,status:r.status,pass:r.pass,rawSourceHashesVerified:r.rawSourceHashesVerified,counts:r.counts,binding:r.binding,officialIdentityCertified:false}}catch(_){}
  try{provenance=W.YGOProvenance?.status?.()||null}catch(_){}
  try{coverage=W.YGOCardCoverage?.report?.()||null}catch(_){}
   try{combo={capabilities:W.YGOComboEngine?.capabilities?.()||null,workbench:W.YGOComboWorkbench?.report?.()||null,advanced:W.YGOAdvancedWorkbench?.report?.()||null,responses:W.YGOResponses?.capabilities?.()||null,duel:W.YGODuelPhases?.capabilities?.()||null,flip:W.YGOFlipEffects?.capabilities?.()||null,priority:moduleCapabilities('YGOPriorityChain'),triggerOrder:moduleCapabilities('YGOTriggerOrder'),damageStep:moduleCapabilities('YGODamageStep'),xyz:moduleCapabilities('YGOXyzSummon'),pendulum:moduleCapabilities('YGOPendulumSummon'),drawSequences:moduleCapabilities('YGODrawSequences'),priorityFusions:moduleCapabilities('YGOPriorityFusions'),priorityResponses:moduleCapabilities('YGOPriorityExpandedResponses'),cardProfiles:moduleCapabilities('YGOCardProfilesExpanded'),metalfoesEffects:moduleCapabilities('YGOMetalfoesEffects'),expansion:W.YGOExpandedArchetypes||null,strategyVersion:W.YGOStrategy?.version||null}}catch(_){}
@@ -17,7 +19,7 @@ function status(){
  return{schema:'ygo-supported-scope-status/v1',build:W.YGO_BUILD_MANIFEST,ready:state.ready,format,primaryFormat:'tcg',formatExperimental:!['tcg','tcgAdvanced'].includes(format),
   counts:{main:count('main'),extra:count('extra'),side:count('side')},
   boot:{ready:boot.ready===true,hashesVerified:boot.hashesVerified===true,done:boot.done,total:boot.total},
-  catalog,provenance,coverage,formatsAudit,updates:W.YGOUpdates?.status?.()||null,activeCatalogueFingerprint:W.YGO_CATALOG_MANIFEST?.cardsSha256||null,formatContext:W.YGOUIState?.getFormatContext?.()||null,combo,score:{authority:D.documentElement.dataset.scoreAuthority||'PENDING',certified:false,competitiveCertified:false,total:D.getElementById('total')?.textContent||null},
+  catalog,provenance,coverage,formatsAudit,formatPools,legacyMappingEvidence,updates:W.YGOUpdates?.status?.()||null,activeCatalogueFingerprint:W.YGO_CATALOG_MANIFEST?.cardsSha256||null,formatContext:W.YGOUIState?.getFormatContext?.()||null,combo,score:{authority:D.documentElement.dataset.scoreAuthority||'PENDING',certified:false,competitiveCertified:false,total:D.getElementById('total')?.textContent||null},
   calibration,officialContextVerification:W.YGO_OFFICIAL_CONTEXT_VERIFICATION||null,ruleReferences:W.YGO_RULE_REFERENCES||null,testEvidence:state.testEvidence,lastChecks:state.lastChecks,
   limitations:['La puntuación es estructural y provisional; no mide una tasa de victoria.','Las líneas requieren un escenario y acciones admitidas por el motor.','Prioridad, orden de disparos, Damage Step, Xyz y Péndulo cubren únicamente los perfiles registrados; los modos opcionales requieren su activación en el escenario.','Las secuencias hipotéticas admiten de uno a tres robos de turno inciertos y decisiones MAX propias/MIN rivales en el dominio declarado; no prueban una estrategia óptima general ni una tasa de victoria.','Los formatos distintos de TCG y las cartas sin datos suficientes requieren revisión.'],universalCertified:false};
 }
@@ -74,7 +76,14 @@ function install(){if(host)return;const style=D.createElement('style');style.tex
  for(const input of host.querySelectorAll('input[type=file]'))input.addEventListener('change',async()=>{try{const f=input.files?.[0];if(!f)return;if(f.size>10*1024*1024)throw Error('El JSON supera 10 MB.');const value=JSON.parse(await f.text());
   if(input.dataset.input==='tests'){const r=importEvidence(value);message(r.pass?`Informe registrado: ${r.passed}/${r.tests} pruebas correctas.`:r.issues.join(' '));}
   else if(input.dataset.input==='provenance'){message('Cotejando documentos y citas…');const r=await W.YGOProvenance.import(value);message(r.pass?`${r.accepted} documentos aceptados; ${r.total} guardados. El origen de los documentos no queda autenticado por esta importación.`:'Documentos rechazados: '+arr(r.issues).join(' · '));paint();}
-  else if(input.dataset.input==='format'){const context=W.YGOUIState.setFormatContext(value);W.YGOUIState.sync();message(`Contexto cargado para ${context.format}. Revisa las incidencias y datos pendientes del formato.`);paint();}
+  else if(input.dataset.input==='format'){
+   if(value?.poolSnapshot&&Object.prototype.hasOwnProperty.call(value.poolSnapshot,'contentSha256')){
+    const service=W.YGOFormatPools;if(!service?.verifyContext)throw Error('No se puede comprobar la huella del pool de este contexto.');
+    await service.ready;const checked=await service.verifyContext(value.poolSnapshot,{format:value.format,context:value});
+    if(!checked?.pass)throw Error('El pool del contexto tiene una huella, fecha o formato inválidos. Se conserva el contexto anterior.');
+   }
+   const context=W.YGOUIState.setFormatContext(value);W.YGOUIState.sync();message(`Contexto cargado para ${context.format}. Revisa las incidencias y datos pendientes del formato.`);paint();
+  }
   else{message('Validando barajas y recalculando puntuaciones…');const r=await W.YGOAlpha984.importCalibration984(Array.isArray(value)?value:value.rows,{onProgress:p=>message(`Recalculando ${p.completed}/${p.total} barajas…`)});message(`Calibración: ${r.status}. ${r.validation?.count||0} barajas de validación. ${(r.issues||r.errors)?.length?(r.issues||r.errors).map(x=>typeof x==='string'?x:JSON.stringify(x)).slice(0,3).join(' · '):'La aceptación de datos no acredita validación competitiva independiente.'}`);paint();}
  }catch(err){message('Archivo rechazado: '+String(err?.message||err));}finally{input.value='';}});
  let queued=false;const schedule=()=>{if(queued)return;queued=true;setTimeout(()=>{queued=false;paint();},100);};
