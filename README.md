@@ -10,6 +10,6 @@ También mejora el foco de teclado, los mensajes, los motivos de controles desha
 
 Se mantienen las actualizaciones automáticas de catálogo y listas técnicas TCG/OCG/GOAT y la descarga verificada de nuevas versiones del HTML. La puntuación competitiva sigue **estructural y provisional por decisión del usuario**; el importador de resultados reales continúa disponible.
 
-**Estado de entrega:** candidato R26 en validación. La última aceptación completa sigue siendo [R25.2, HTML sin comprimir](https://github.com/socramgns/MODERN/raw/f48fbd57820bf1fac676180ef2ae41291de9175e/Analizador_YuGiOh.html?download=1). Los resultados de R25.2 se conservan en su [archivo de documentación](evidence/history/revision25-accepted/archive-manifest.json) y no se atribuyen a los bytes nuevos.
+**R26 verificada:** [descargar HTML sin comprimir](https://github.com/socramgns/MODERN/raw/d61648bb184eb0b58fa79c14252ff7c4a052fb61/Analizador_YuGiOh.html?download=1). [CI completo](https://github.com/socramgns/MODERN/actions/runs/46215484122): **108/108 grupos**. La publicación del feed y sus bytes se comprobaron por separado. Build `900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d`; SHA-256 `883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2`; **8814707 bytes**.
 
 [Estado del proyecto](docs/ESTADO_PROYECTO.md) · [Pendientes R26](docs/ANALISIS_PENDIENTES_REVISION26.md) · [Evidencia](evidence/README.md) · [Guía del laboratorio](docs/USO_REGLAS_REVISION24.md).

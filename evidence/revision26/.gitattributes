@@ -1,0 +1,2 @@
+# Verification sources retain the exact bytes bound by their recorded hashes.
+verification-source/* -text -eol whitespace=-blank-at-eol,-blank-at-eof

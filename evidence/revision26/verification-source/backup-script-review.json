@@ -1,0 +1,57 @@
+{
+  "schema": "ygo-r26-backup-helper-review/v1",
+  "pass": true,
+  "helperSha256": "95463cea1ded84a76c3c0b4323c026b3fc78ded9a667f3120c1e1854bddcb32e",
+  "checks": [
+    {
+      "name": "Complete Git history with spaces and newline filenames recovers exactly",
+      "pass": true,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "name": "Omitted tracked project file is rejected",
+      "pass": true,
+      "accepted": false,
+      "error": "AssertionError: Backup project file set differs from recovered Git tree"
+    },
+    {
+      "name": "Duplicate manifest path is rejected",
+      "pass": true,
+      "accepted": false,
+      "error": "AssertionError: Duplicate backup manifest path"
+    },
+    {
+      "name": "Parent traversal path is rejected",
+      "pass": true,
+      "accepted": false,
+      "error": "AssertionError: Invalid backup manifest path"
+    },
+    {
+      "name": "Absolute manifest path is rejected",
+      "pass": true,
+      "accepted": false,
+      "error": "AssertionError: Invalid backup manifest path"
+    },
+    {
+      "name": "Bundle HEAD mismatch is rejected",
+      "pass": true,
+      "accepted": false,
+      "error": "AssertionError: "
+    },
+    {
+      "name": "Changed project bytes are rejected",
+      "pass": true,
+      "accepted": false,
+      "error": "AssertionError: /tmp/ygo-r26-backup-audit-ouz4za97/backup/project/space name.txt"
+    },
+    {
+      "name": "Intact fixture remains recoverable after negative checks",
+      "pass": true,
+      "accepted": true,
+      "error": null
+    }
+  ],
+  "scope": "EXPLICIT_SYNTHETIC_GIT_BUNDLE_FIXTURE_AND_STATIC_HELPER_REVIEW_NOT_REAL_DELIVERY_BACKUP",
+  "repositoryMutated": false
+}

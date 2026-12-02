@@ -1,6 +1,8 @@
-# Alcance del motor de combos y los datos · revisión 25.2
+# Alcance del motor de combos y los datos · revisión 26
 
 El motor trabaja con copias físicas, zonas, propietario/controlador, costes, restricciones e historial. Los recorridos admitidos pueden buscarse y reproducirse desde su origen. El texto de una carta y sus metadatos no se ejecutan como reglas ni acreditan por sí solos todos sus efectos.
+
+R26 añade pools declarados con SHA-256, historial durable y recuperación de contextos sellados; un expediente de 40 renombres técnicos de IDs sin transferir estadísticas; y mejoras de teclado, foco y contraste. [Uso de pools](USO_POOLS_REVISION26.md) · [Revisión de identidades](REVISION_IDENTIDADES_R26.md).
 
 R25 añade actualización y recuperación de datos, listas revisadas y descarga verificada de otro HTML. Conserva las seis familias, procedimientos y **32 ejemplos** de R24, junto a prioridad, SEGOC, Damage Step, Xyz, Péndulo y análisis de robos inciertos dentro de sus perfiles. No amplía automáticamente el dominio del motor por descargar cartas nuevas. La [guía R24](USO_REGLAS_REVISION24.md) sigue describiendo estos perfiles conservados; cargar un ejemplo prepara un estado inicial y no juega automáticamente.
 
@@ -45,10 +47,10 @@ La auditoría actual de ingeniería sitúa el avance global alrededor del **80 %
 
 ## Validación y documentos
 
-El candidato aceptado de R25.2 es `d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49`, con [CI remoto](https://github.com/socramgns/MODERN/actions/runs/46089451794) **104/104 grupos**: 102 comandos más sintaxis y conservación del artefacto. El resumen compacto observado `R25_CI_RESULT` vincula commit, ejecución, build y SHA-256. El trabajo de publicación y la descarga HTTPS real del feed tienen evidencias separadas. No se descargó el informe remoto completo ni se recalculó su hash anunciado sobre bytes recuperados.
+El candidato aceptado de R26 es `d61648bb184eb0b58fa79c14252ff7c4a052fb61`, con [CI remoto](https://github.com/socramgns/MODERN/actions/runs/46215484122) **108/108 grupos**: 106 comandos más sintaxis y conservación del artefacto. El resumen compacto observado vincula commit, ejecución, build y SHA-256. El trabajo de publicación y la descarga HTTPS real del feed tienen evidencias separadas. No se descargó el informe remoto completo ni se recalculó su hash anunciado sobre bytes recuperados.
 
-La GUI focal pasó **27/27** sobre el HTML exacto, sin inyección de fuente, con transporte controlado, SQLite incorporado e IndexedDB real. La batería focal de fuente pasó **59/59 grupos** con igualdad del fingerprint antes y después; incluye modelos y un publicador sintético local. Son ejecuciones independientes y no se suman como una batería local completa de 104 grupos. El transporte controlado no es una observación nueva de los servidores de las fuentes.
+La GUI R26 pasó **44/44**, las actualizaciones **27/27** y la accesibilidad del panel **15/15**, sobre el HTML exacto. Las tres regresiones anteriores de interfaz y accesibilidad sumaron 85 comprobaciones satisfactorias. La ejecución local paralela conservó **59/60 grupos Node**; el grupo restante pasó sus **39/39 casos aisladamente**, con idénticos archivos y sin cambiar límites. El CI completo posterior aprobó los 108 grupos. Son ámbitos independientes y no se suman como una única batería. Los transportes controlados no acreditan fuentes oficiales, tecnologías de asistencia ni dispositivos físicos.
 
-Build `540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e`; SHA-256 del HTML `381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300`; **8.609.847 bytes**, **141 archivos JavaScript** y **32 ejemplos**.
+Build `900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d`; SHA-256 del HTML `883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2`; **8.814.707 bytes**, **143 archivos JavaScript** y **32 ejemplos**.
 
-[Estado R25](ESTADO_PROYECTO.md) · [Pendientes R25](ANALISIS_PENDIENTES_REVISION25.md) · [Evidencia](../evidence/README.md) · [Alcance R24 archivado](../evidence/history/revision24-accepted/docs/ALCANCE_COMBOS.md)
+[Estado R26](ESTADO_PROYECTO.md) · [Pendientes R26](ANALISIS_PENDIENTES_REVISION26.md) · [Evidencia](../evidence/README.md) · [Alcance R24 archivado](../evidence/history/revision24-accepted/docs/ALCANCE_COMBOS.md)

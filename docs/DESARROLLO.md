@@ -1,8 +1,10 @@
-# Desarrollo y entrega · revisión 25.2
+# Desarrollo y entrega · revisión 26
 
-El HTML único se genera desde `src`, `manifest.json` y `tools/build.py`. El usuario final no necesita herramientas de desarrollo. Build `540027188937b0dce219a14f9584cab9484b7095e30e089530f76c59c12e502e`; SHA-256 del HTML `381b584ce6e5132890564d18fe652e8f5a656d7c297ab088acbb39c7ede1f300`; **8.609.847 bytes**, **141 archivos JavaScript** y **32 ejemplos**.
+El HTML único se genera desde `src`, `manifest.json` y `tools/build.py`. El usuario final no necesita herramientas de desarrollo. Build `900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d`; SHA-256 del HTML `883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2`; **8.814.707 bytes**, **143 archivos JavaScript** y **32 ejemplos**.
 
-El candidato aceptado de R25.2 es `d7a7defabaf401ddbbcd09b07ecb1f59d1bcab49`, con [CI remoto](https://github.com/socramgns/MODERN/actions/runs/46089451794) **104/104 grupos**: 102 comandos más sintaxis y conservación del artefacto. El resumen compacto observado `R25_CI_RESULT` vincula commit, ejecución, build y SHA-256. El trabajo de publicación y la descarga HTTPS real del feed tienen evidencias separadas. No se descargó el informe remoto completo ni se recalculó su hash anunciado sobre bytes recuperados.
+El candidato aceptado de R26 es `d61648bb184eb0b58fa79c14252ff7c4a052fb61`, con [CI remoto](https://github.com/socramgns/MODERN/actions/runs/46215484122) **108/108 grupos**: 106 comandos más sintaxis y conservación del artefacto. El resumen compacto observado vincula commit, ejecución, build y SHA-256. El trabajo de publicación y la descarga HTTPS real del feed tienen evidencias separadas. No se descargó el informe remoto completo ni se recalculó su hash anunciado sobre bytes recuperados.
+
+R26 añade pools declarados con SHA-256, historial durable y recuperación de contextos sellados; un expediente de 40 renombres técnicos de IDs sin transferir estadísticas; y mejoras de teclado, foco y contraste. [Uso de pools](USO_POOLS_REVISION26.md) · [Revisión de identidades](REVISION_IDENTIDADES_R26.md).
 
 ## Módulos y contratos de actualización
 
@@ -33,6 +35,10 @@ Invocation, Branded Fusion y Metalfoes Fusion eligen materiales al resolver. Lub
 ```sh
 python3 tools/build.py
 cmp Analizador_YuGiOh.html dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html
+node tests/format_pools.cjs
+node tests/legacy_mapping_evidence.cjs
+python3 tests/format_pools_browser.py
+python3 tests/accessibility_updates_r26.py
 node tests/catalog_runtime_updates.cjs
 node tests/catalog_updater.cjs
 node tests/banlist_updates.cjs
@@ -46,7 +52,7 @@ python3 tests/run_all.py --no-build
 python3 tests/compatibility_browser.py --require-cross-browser
 ```
 
-El runner conserva los 93 comandos anteriores y añade nueve: **102 comandos**, más `source_syntax` y `artifact_unchanged_during_tests`: **104 grupos**. La sintaxis comprende 140 archivos de aplicación, módulos y scripts y un archivo JavaScript de proveedor: **141 archivos JavaScript**. El fingerprint del build también incluye los bytes binarios del WASM. No se omiten fallos para convertir una ejecución en éxito.
+El runner conserva los 102 comandos de R25.2 y añade cuatro: **106 comandos**, más `source_syntax` y `artifact_unchanged_during_tests`: **108 grupos**. La sintaxis comprende 142 archivos de aplicación, módulos y scripts y un archivo JavaScript de proveedor: **143 archivos JavaScript**. El fingerprint del build también incluye los bytes binarios del WASM. No se omiten fallos para convertir una ejecución en éxito.
 
 El workflow mantiene la imagen oficial fijada de Playwright, el helper nativo de desconexión, su control HTTP real y las comprobaciones de workspace y preparación. La puerta estricta requiere al menos dos motores ejecutados y éxito en todos los ejecutados. Otro paso obligatorio comprueba arranques reales de Chromium, Firefox y WebKit con sus versiones. Estas afirmaciones combinan los comandos versionados y sus estados CI observados; no implican recuperar cada informe individual de navegador.
 
@@ -56,10 +62,10 @@ La publicación usa un trabajo separado, dependiente de verificación satisfacto
 
 ## Evidencia de esta entrega
 
-La GUI focal pasó **27/27** sobre el HTML exacto, sin inyección de fuente, con transporte controlado, SQLite incorporado e IndexedDB real. La batería focal de fuente pasó **59/59 grupos** con igualdad del fingerprint antes y después; incluye modelos y un publicador sintético local. Son ejecuciones independientes y no se suman como una batería local completa de 104 grupos. El transporte controlado no es una observación nueva de los servidores de las fuentes.
+La GUI R26 pasó **44/44**, las actualizaciones **27/27** y la accesibilidad del panel **15/15**, sobre el HTML exacto. Las tres regresiones anteriores de interfaz y accesibilidad sumaron 85 comprobaciones satisfactorias. La ejecución local paralela conservó **59/60 grupos Node**; el grupo restante pasó sus **39/39 casos aisladamente**, con idénticos archivos y sin cambiar límites. El CI completo posterior aprobó los 108 grupos. Son ámbitos independientes y no se suman como una única batería. Los transportes controlados no acreditan fuentes oficiales, tecnologías de asistencia ni dispositivos físicos.
 
 La puntuación permanece estructural y provisional por decisión del usuario; el importador de resultados reales satisface C32 sin exigir calibración competitiva externa. C27–C31 siguen pendientes: 98 identidades heredadas, estadísticas de 51 monstruos y 32 propuestas; fuentes de disponibilidad y reglas de formato; evaluación con tecnologías de asistencia y dispositivos físicos. Los 27/32 criterios cerrados equivalen al 84,375 % de ese listado operativo, no a un porcentaje global del producto, esfuerzo o tiempo restante.
 
 La auditoría actual de ingeniería sitúa el avance global alrededor del **80 %**, con intervalo orientativo **75–85 %**, para el analizador autoactualizable de alcance declarado. Es una estimación subjetiva con pesos y grados de madurez explícitos; no mide cobertura de todo el juego ni porcentaje de tiempo o esfuerzo restante. Es independiente de los 27/32 criterios operativos y no se recalcula automáticamente cuando una ejecución CI pasa.
 
-El [índice de evidencia](../evidence/README.md) vincula los registros exactos. La [documentación aceptada R24](../evidence/history/revision24-accepted/docs/DESARROLLO.md) conserva sus bytes, 95 grupos y limitaciones originales. Las pruebas de R24 y los intentos de integración anteriores no se atribuyen al HTML R25.2.
+El [índice de evidencia](../evidence/README.md) vincula los registros exactos. La [documentación aceptada R24](../evidence/history/revision24-accepted/docs/DESARROLLO.md) conserva sus bytes, 95 grupos y limitaciones originales. Las pruebas de R24 y los intentos de integración anteriores no se atribuyen al HTML R26.

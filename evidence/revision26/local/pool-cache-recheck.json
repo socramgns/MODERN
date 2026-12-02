@@ -1,0 +1,19 @@
+{
+  "schema": "ygo-r26-independent-retained-context-probe/v1",
+  "pass": true,
+  "fixture": "SYNTHETIC_EXACT_IDS_REAL_MODULES_INDEXEDDB_DOUBLE",
+  "originalSelectedVersion": "SYNTHETIC_POOL_v1",
+  "retainedAfter70Previews": {
+    "status": "VERIFIED_DECLARED_CONTENT",
+    "verified": true,
+    "contentSha256": "00c4440e7bfa735a2adfaed239cd3c588066dba2dbbecf6a1a111a9ed07e8898"
+  },
+  "durableCurrentVersion": "SYNTHETIC_v3",
+  "durablePreviousVersion": "SYNTHETIC_v2",
+  "reopenedVerification": "POOL_CONTEXT_VERIFIED",
+  "alteredOldContentRejected": "POOL_CONTENT_SHA256_MISMATCH",
+  "reopenedContextRetainedAfter70Previews": true,
+  "durableStateUnchangedByReverification": true,
+  "applicationMutations": false,
+  "sourceHash": "2aa1bdae242f7322b5347b5906cb38ec77d1237c09429ae167bfe272d3b10e09"
+}

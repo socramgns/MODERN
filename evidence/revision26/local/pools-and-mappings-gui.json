@@ -1,0 +1,674 @@
+{
+  "schema": "ygo-revision26-browser-validation/v1",
+  "pass": true,
+  "buildId": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
+  "htmlSha256": "883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2",
+  "artifactMode": "DELIVERED_BYTES",
+  "checks": [
+    {
+      "name": "unmodified_delivered_html_hash_and_build",
+      "pass": true
+    },
+    {
+      "name": "technical_mapping_evidence_verifies_source_hashes_in_browser",
+      "pass": true
+    },
+    {
+      "name": "mapping_counts_preserve_all_unresolved_incidents",
+      "pass": true
+    },
+    {
+      "name": "mapping_ui_paginates_forty_verified_renames",
+      "pass": true
+    },
+    {
+      "name": "mapping_filter_uses_exact_original_passcode",
+      "pass": true
+    },
+    {
+      "name": "mapping_export_contains_full_recomputed_read_only_report",
+      "pass": true
+    },
+    {
+      "name": "mapping_inspection_and_export_preserve_active_deck",
+      "pass": true
+    },
+    {
+      "name": "disabled_pool_controls_have_visible_reasons",
+      "pass": true
+    },
+    {
+      "name": "template_is_empty_incomplete_declaration",
+      "pass": true
+    },
+    {
+      "name": "preview_shows_source_date_version_count_and_hashes",
+      "pass": true
+    },
+    {
+      "name": "preview_preserves_all_cards_and_context",
+      "pass": true
+    },
+    {
+      "name": "install_is_durable_and_does_not_activate_pool",
+      "pass": true
+    },
+    {
+      "name": "keyboard_install_keeps_focus_on_status_when_button_disables",
+      "pass": true
+    },
+    {
+      "name": "native_indexeddb_contains_verified_first_snapshot",
+      "pass": true
+    },
+    {
+      "name": "explicit_use_changes_only_context",
+      "pass": true
+    },
+    {
+      "name": "selected_pool_has_integrity_without_official_certification",
+      "pass": true
+    },
+    {
+      "name": "export_preserves_exact_ids_and_content_digest",
+      "pass": true
+    },
+    {
+      "name": "changed_context_invalidates_pending_preview",
+      "pass": true
+    },
+    {
+      "name": "second_install_preserves_active_context_and_retains_history",
+      "pass": true
+    },
+    {
+      "name": "rollback_restores_previous_pool_without_context_or_deck_change",
+      "pass": true
+    },
+    {
+      "name": "reload_recovers_durable_pool_and_preserves_selected_context",
+      "pass": true
+    },
+    {
+      "name": "recovered_context_hash_is_checked_before_session_ready",
+      "pass": true
+    },
+    {
+      "name": "tampered_digest_rejected_without_mutation",
+      "pass": true
+    },
+    {
+      "name": "cross_format_pool_rejected",
+      "pass": true
+    },
+    {
+      "name": "pool_after_selected_context_date_rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate_ids_rejected_without_losing_good_pool",
+      "pass": true
+    },
+    {
+      "name": "file_larger_than_four_mib_rejected_before_import",
+      "pass": true
+    },
+    {
+      "name": "pool_panel_reflows_at_320_css_pixels",
+      "pass": true
+    },
+    {
+      "name": "digital_pool_selection_preserves_independent_skill_and_zones",
+      "pass": true
+    },
+    {
+      "name": "format_pool_slots_do_not_overwrite_each_other",
+      "pass": true
+    },
+    {
+      "name": "corrupt_current_is_diagnosed_without_autoactivation",
+      "pass": true
+    },
+    {
+      "name": "valid_previous_pool_remains_recoverable_after_current_corruption",
+      "pass": true
+    },
+    {
+      "name": "explicit_recovery_from_valid_previous_preserves_context_and_cards",
+      "pass": true
+    },
+    {
+      "name": "recovered_pool_requires_explicit_context_selection",
+      "pass": true
+    },
+    {
+      "name": "new_installs_can_outlive_history_of_selected_pool_without_replacing_it",
+      "pass": true
+    },
+    {
+      "name": "reload_rehashes_selected_pool_even_when_no_longer_in_durable_history",
+      "pass": true
+    },
+    {
+      "name": "deck_with_tampered_sealed_pool_is_rejected_before_any_mutation",
+      "pass": true
+    },
+    {
+      "name": "shared_tcg_decks_reject_null_malformed_and_altered_pool_hashes_atomically",
+      "pass": true
+    },
+    {
+      "name": "valid_sealed_tcg_share_preserves_exact_cards_and_context",
+      "pass": true
+    },
+    {
+      "name": "sealed_tcg_share_keeps_tcg_scoring_scope_and_provisional_authority",
+      "pass": true
+    },
+    {
+      "name": "raw_context_upload_rejects_tampered_seal_before_changes",
+      "pass": true
+    },
+    {
+      "name": "valid_raw_context_upload_verifies_seal_and_preserves_cards",
+      "pass": true
+    },
+    {
+      "name": "oversized_shared_fragment_is_rejected_before_url_or_deck_changes",
+      "pass": true
+    },
+    {
+      "name": "no_uncaught_page_errors",
+      "pass": true
+    }
+  ],
+  "details": {
+    "disabled_pool_controls_have_visible_reasons": [
+      {
+        "id": "ygoFormatPoolInstall",
+        "reason": "Importa un pool y revisa su vista previa antes de instalarlo."
+      },
+      {
+        "id": "ygoFormatPoolUse",
+        "reason": "Primero instala un pool válido de este formato."
+      },
+      {
+        "id": "ygoFormatPoolExport",
+        "reason": "Primero instala un pool válido de este formato."
+      },
+      {
+        "id": "ygoFormatPoolRollback",
+        "reason": "No hay una copia anterior íntegra disponible para este formato."
+      }
+    ],
+    "pool_panel_reflows_at_320_css_pixels": {
+      "client": 248,
+      "scroll": 248,
+      "right": 268,
+      "viewport": 320
+    },
+    "deck_with_tampered_sealed_pool_is_rejected_before_any_mutation": {
+      "error": "El pool incluido en la baraja tiene una huella, fecha o formato inválidos. Revisa su contexto antes de importarlo.",
+      "deckPreserved": true,
+      "savedPreserved": true
+    },
+    "shared_tcg_decks_reject_null_malformed_and_altered_pool_hashes_atomically": [
+      {
+        "claim": null,
+        "error": "El pool incluido en la baraja tiene una huella, fecha o formato inválidos. Revisa su contexto antes de importarlo.",
+        "deckAndContextPreserved": true,
+        "scorePreserved": true,
+        "savedPoolPreserved": true
+      },
+      {
+        "claim": "",
+        "error": "El pool incluido en la baraja tiene una huella, fecha o formato inválidos. Revisa su contexto antes de importarlo.",
+        "deckAndContextPreserved": true,
+        "scorePreserved": true,
+        "savedPoolPreserved": true
+      },
+      {
+        "claim": "not-a-digest",
+        "error": "El pool incluido en la baraja tiene una huella, fecha o formato inválidos. Revisa su contexto antes de importarlo.",
+        "deckAndContextPreserved": true,
+        "scorePreserved": true,
+        "savedPoolPreserved": true
+      },
+      {
+        "claim": "0000000000000000000000000000000000000000000000000000000000000000",
+        "error": "El pool incluido en la baraja tiene una huella, fecha o formato inválidos. Revisa su contexto antes de importarlo.",
+        "deckAndContextPreserved": true,
+        "scorePreserved": true,
+        "savedPoolPreserved": true
+      },
+      {
+        "claim": "MODIFIED_IDS",
+        "error": "El pool incluido en la baraja tiene una huella, fecha o formato inválidos. Revisa su contexto antes de importarlo.",
+        "deckAndContextPreserved": true,
+        "scorePreserved": true,
+        "savedPoolPreserved": true
+      }
+    ],
+    "sealed_tcg_share_keeps_tcg_scoring_scope_and_provisional_authority": {
+      "result": {
+        "pass": true,
+        "status": "FORMAT_DECK_IMPORTED",
+        "format": "tcg",
+        "counts": {
+          "main": 40,
+          "extra": 2,
+          "side": 3,
+          "skills": 0
+        },
+        "audit": {
+          "schema": "ygo-format-validation/v1",
+          "format": "tcg",
+          "policy": {
+            "mainMin": 40,
+            "mainMax": 60,
+            "extraMax": 15,
+            "sideMax": 15,
+            "skills": 0,
+            "restrictionMode": "PER_IDENTITY",
+            "pool": "TCG"
+          },
+          "counts": {
+            "main": 40,
+            "extra": 2,
+            "side": 3,
+            "skills": 0
+          },
+          "activeSkills": 0,
+          "sideSkills": 0,
+          "extraLimit": 15,
+          "sideLimit": 15,
+          "errors": [],
+          "pending": [
+            {
+              "reason": "POOL_SNAPSHOT_INCOMPLETE",
+              "id": "23771716"
+            },
+            {
+              "reason": "SNAPSHOT_FRESHNESS_UNVERIFIED",
+              "freshness": "CACHED_STALE"
+            }
+          ],
+          "warnings": [
+            {
+              "reason": "PROVIDED_SNAPSHOT_AND_TECHNICAL_POOL_ARE_NOT_OFFICIAL_CERTIFICATION"
+            }
+          ],
+          "pass": false,
+          "constructionValid": true,
+          "complete": false,
+          "legality": null,
+          "snapshot": {
+            "version": "2026-10-19",
+            "effectiveDate": "2026-10-19",
+            "effectiveMonth": "2026-10",
+            "datePrecision": "DAY",
+            "mode": "BLACKLIST",
+            "source": "https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en",
+            "identity": "{\"format\":\"tcg\",\"version\":\"2026-10-19\",\"date\":\"2026-10-19\",\"month\":\"2026-10\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en\",\"rows\":[[13332685,\"amenohabakirinomitsurugi\",0,null],[28642461,\"k966ajokul\",1,null],[30581601,\"yummysnatchy\",1,null],[31425736,\"cupsyyummy\",1,null],[31603289,\"cupsyyummyway\",0,null],[32548318,\"rahudracotail\",1,null],[33760966,\"dracotailarthalion\",2,null],[33854624,\"bystialmagnamhut\",1,null],[46640168,\"fiendsmithslacrima\",1,null],[6153210,\"ketudracotail\",1,null],[67115133,\"radianttyphoonchant\",1,null],[7375867,\"dracotailmululu\",1,null],[75003700,\"dracotaillukias\",2,null],[80181649,\"acasefork9\",1,null],[93156774,\"vanquishsoulholliesue\",1,null],[null,\"abyssdweller\",0,null],[null,\"aerialeater\",0,null],[null,\"agidotheancientsentinel\",0,null],[null,\"albionthebrandeddragon\",0,null],[null,\"amorphagegoliath\",0,null],[null,\"amorphagesloth\",0,null],[null,\"antispellfragrance\",0,null],[null,\"apollousabowofthegoddess\",0,null],[null,\"appointeroftheredlotus\",0,null],[null,\"archlordkristya\",0,null],[null,\"archnemesesprotos\",0,null],[null,\"artifactmjollnir\",0,null],[null,\"artifactscythe\",0,null],[null,\"astrographsorcerer\",1,null],[null,\"azaminailiasilvia\",0,null],[null,\"bahamutshark\",0,null],[null,\"baronnedefleur\",0,null],[null,\"barrierstatueofthedrought\",0,null],[null,\"barrierstatueoftheinferno\",0,null],[null,\"barrierstatueofthestormwinds\",0,null],[null,\"barrierstatueofthetorrent\",0,null],[null,\"beatriceladyoftheeternal\",0,null],[null,\"beelzeofthediabolicdragons\",0,null],[null,\"blackwinggofuthevagueshadow\",0,null],[null,\"blockdragon\",0,null],[null,\"bonfire\",1,null],[null,\"borreloadsavagedragon\",0,null],[null,\"brandedexpulsion\",0,null],[null,\"brandedfusion\",1,null],[null,\"brandedinhighspirits\",1,null],[null,\"brandedopening\",1,null],[null,\"brilliantfusion\",1,null],[null,\"butterflydaggerelma\",0,null],[null,\"bystialdruiswurm\",1,null],[null,\"calledbythegrave\",0,null],[null,\"carddestruction\",1,null],[null,\"cardofdemise\",1,null],[null,\"cardofsafereturn\",0,null],[null,\"chainstrike\",1,null],[null,\"chaosrulerthechaoticmagicaldragon\",0,null],[null,\"chaosspace\",1,null],[null,\"charmerquartetinbloom\",0,null],[null,\"chickengame\",1,null],[null,\"coldwave\",0,null],[null,\"confiscation\",0,null],[null,\"crossoutdesignator\",0,null],[null,\"crosssheep\",0,null],[null,\"crystalwingsynchrodragon\",0,null],[null,\"crystronhalqifibrax\",0,null],[null,\"curiousthelightsworndominion\",0,null],[null,\"cxyzgimmickpuppetfanatixmachinix\",0,null],[null,\"cyberstein\",0,null],[null,\"daigustoemeral\",1,null],[null,\"dandylion\",0,null],[null,\"dddwavehighkingcaesar\",0,null],[null,\"delinquentduo\",0,null],[null,\"dimensionalbarrier\",0,null],[null,\"dimensionfusion\",0,null],[null,\"dimensionshifter\",0,null],[null,\"divinewindofmistvalley\",1,null],[null,\"djinnreleaserofrituals\",0,null],[null,\"drolllockbird\",1,null],[null,\"eclipsewyvern\",0,null],[null,\"elfnotetinia\",0,null],[null,\"evilswarmouroboros\",0,null],[null,\"exodiatheforbiddenone\",1,null],[null,\"extryzeal\",1,null],[null,\"fadawndragster\",0,null],[null,\"fairytailsnow\",1,null],[null,\"fiberjar\",0,null],[null,\"finalcountdown\",1,null],[null,\"fishborgblaster\",0,null],[null,\"foolishburial\",1,null],[null,\"fossildynapachycephalo\",0,null],[null,\"gatewayofthesix\",1,null],[null,\"gemknightmasterdiamond\",1,null],[null,\"gianttrunade\",0,null],[null,\"gimmickpuppetnightmare\",0,null],[null,\"goldsarcophagus\",1,null],[null,\"gozenmatch\",0,null],[null,\"gracefulcharity\",0,null],[null,\"griffoh\",1,null],[null,\"grindergolem\",0,null],[null,\"guardragonagarpain\",0,null],[null,\"guardragonelpy\",0,null],[null,\"harpiesfeatherduster\",1,null],[null,\"harpiesfeatherstorm\",0,null],[null,\"heavymetalfoeselectrumite\",0,null],[null,\"heavystorm\",0,null],[null,\"heraldofthearclight\",0,null],[null,\"hotreddragonarchfiendkingcalamity\",0,null],[null,\"iceryzeal\",2,null],[null,\"imperialorder\",0,null],[null,\"infernitylauncher\",1,null],[null,\"instantfusion\",1,null],[null,\"intothevoid\",1,null],[null,\"isoldetwotalesofthenobleknights\",0,null],[null,\"jowgenthespiritualist\",0,null],[null,\"k904noroi\",0,null],[null,\"kaisercolosseum\",0,null],[null,\"kashtiraariseheart\",0,null],[null,\"kelbektheancientvanguard\",0,null],[null,\"keldothesacredprotector\",1,null],[null,\"kewltunerotary\",0,null],[null,\"kingoftheferalimps\",0,null],[null,\"knightmaregoblin\",0,null],[null,\"knightmaregryphon\",0,null],[null,\"knightmaremermaid\",0,null],[null,\"lastturn\",0,null],[null,\"lastwill\",0,null],[null,\"lavalvalchain\",0,null],[null,\"leftarmoftheforbiddenone\",1,null],[null,\"leftlegoftheforbiddenone\",1,null],[null,\"leveleater\",0,null],[null,\"linkdecoder\",0,null],[null,\"linkross\",0,null],[null,\"linkuriboh\",1,null],[null,\"magicalexplosion\",1,null],[null,\"magicalmidbreakerfield\",1,null],[null,\"magicalscientist\",0,null],[null,\"magicianssouls\",0,null],[null,\"malissinunderground\",2,null],[null,\"malisspdormouse\",1,null],[null,\"malisspwhiterabbit\",1,null],[null,\"malissqwhitebinder\",0,null],[null,\"massdriver\",0,null],[null,\"mathmechcircular\",1,null],[null,\"maxxc\",0,null],[null,\"mechaphantombeastauroradon\",0,null],[null,\"miscellaneousaurus\",1,null],[null,\"monstergate\",1,null],[null,\"monsterreborn\",1,null],[null,\"moonoftheclosedheaven\",0,null],[null,\"mudoratheswordoracle\",1,null],[null,\"mysticmine\",0,null],[null,\"naturiabeast\",0,null],[null,\"naturiarosewhip\",0,null],[null,\"naturiasacredtree\",1,null],[null,\"number16shockmaster\",0,null],[null,\"number40gimmickpuppetofstrings\",1,null],[null,\"number41bagooskatheterriblytiredtapir\",0,null],[null,\"number42galaxytomahawk\",0,null],[null,\"number60dugaresthetimeless\",0,null],[null,\"number67pairadicesmasher\",0,null],[null,\"number86heroicchampionrhongomyniad\",0,null],[null,\"number89diablosisthemindhacker\",0,null],[null,\"number95galaxyeyesdarkmatterdragon\",0,null],[null,\"numberc40gimmickpuppetofdarkstrings\",1,null],[null,\"numbers0utopiczexal\",0,null],[null,\"obedienceschooled\",1,null],[null,\"onedayofpeace\",1,null],[null,\"oneforone\",1,null],[null,\"originalsinfulspoilssnakeeye\",0,null],[null,\"outerentityazathot\",0,null],[null,\"painfulchoice\",0,null],[null,\"phantasmallordultimitlbishbaalkin\",0,null],[null,\"phantomofyubel\",1,null],[null,\"pharaonicadvent\",0,null],[null,\"phoenixianclusteramaryllis\",0,null],[null,\"potofgreed\",0,null],[null,\"potofprosperity\",1,null],[null,\"prankkidsmeowmeowmu\",0,null],[null,\"predaplantverteanaconda\",0,null],[null,\"prohibitedpowerpatronportalterminus\",1,null],[null,\"protectcodetalker\",0,null],[null,\"psyframegeargamma\",1,null],[null,\"psyframelordomega\",0,null],[null,\"purrelysleepymemory\",2,null],[null,\"reasoning\",1,null],[null,\"redeyesdarkdragoon\",0,null],[null,\"redreboot\",0,null],[null,\"reinforcementofthearmy\",1,null],[null,\"reprodocus\",0,null],[null,\"returnfromthedifferentdimension\",0,null],[null,\"rightarmoftheforbiddenone\",1,null],[null,\"rightlegoftheforbiddenone\",1,null],[null,\"rivalryofwarlords\",0,null],[null,\"ronintoadin\",0,null],[null,\"royaloppression\",0,null],[null,\"ryzealdetonator\",1,null],[null,\"sangenkaimen\",1,null],[null,\"sangensummoning\",1,null],[null,\"saryujaskulldread\",0,null],[null,\"secretvillageofthespellcasters\",0,null],[null,\"sekkaslight\",1,null],[null,\"selfdestructbutton\",0,null],[null,\"setrotation\",1,null],[null,\"simorghbirdofsovereignty\",0,null],[null,\"sixthsense\",0,null],[null,\"skilldrain\",1,null],[null,\"skystrikermechahornetdrones\",1,null],[null,\"skystrikermobilizeengage\",2,null],[null,\"slashdraw\",1,null],[null,\"smokegrenadeofthethief\",0,null],[null,\"solemnjudgment\",1,null],[null,\"soulcharge\",0,null],[null,\"spellcanceller\",0,null],[null,\"splashmage\",0,null],[null,\"sprightelf\",0,null],[null,\"spyralmasterplan\",0,null],[null,\"strikerdragon\",1,null],[null,\"substitoad\",1,null],[null,\"summonlimit\",0,null],[null,\"summonsorceress\",1,null],[null,\"sunavalondryas\",1,null],[null,\"sunvinehealer\",1,null],[null,\"superdreadnoughtrailcannongustavmax\",1,null],[null,\"superheavysamuraiscarecrow\",0,null],[null,\"supremekingdragonstarvingvenom\",0,null],[null,\"swordryzeal\",2,null],[null,\"synchroovertake\",1,null],[null,\"tearlamentshavnis\",1,null],[null,\"tearlamentskitkallos\",0,null],[null,\"tearlamentsmerrli\",1,null],[null,\"tearlamentsscheiren\",1,null],[null,\"tempestmagician\",0,null],[null,\"tenpaidragonchundra\",1,null],[null,\"terraforming\",1,null],[null,\"tghyperlibrarian\",1,null],[null,\"thatgrasslooksgreener\",1,null],[null,\"theforcefulsentry\",0,null],[null,\"therecanbeonlyone\",0,null],[null,\"thetyrantneptune\",0,null],[null,\"toonbookmark\",1,null],[null,\"toontableofcontents\",1,null],[null,\"topologicgumblardragon\",0,null],[null,\"trapdustshoot\",0,null],[null,\"tripletacticstalent\",0,null],[null,\"trishuladragonoftheicebarrier\",0,null],[null,\"truekingofallcalamities\",0,null],[null,\"ultimateoffering\",0,null],[null,\"unioncarrier\",0,null],[null,\"vanitysemptiness\",0,null],[null,\"varudrasthefinalbringeroftheendtimes\",0,null],[null,\"victorydragon\",0,null],[null,\"winduphunter\",0,null],[null,\"xxsabergottoms\",0,null],[null,\"zennasdeceivingdollmaidens\",0,null],[null,\"zoodiacbroadbull\",0,null],[null,\"zoodiacratpier\",1,null]]}",
+            "complete": true
+          },
+          "sharedBudgets": {
+            "1": {
+              "maximum": 1,
+              "copies": 0
+            },
+            "2": {
+              "maximum": 2,
+              "copies": 0
+            },
+            "3": {
+              "maximum": 3,
+              "copies": 0
+            }
+          },
+          "historicalDate": null,
+          "scope": "MODELED_CONSTRUCTION_AND_PROVIDED_RESTRICTIONS",
+          "provenance": {
+            "schema": "ygo-format-context-evidence/v1",
+            "format": "tcg",
+            "asOfDate": "2026-11-16",
+            "selectedDate": null,
+            "declaredInputsValid": true,
+            "issues": [],
+            "restrictionSnapshot": {
+              "complete": true,
+              "version": "2026-10-19",
+              "effectiveDate": "2026-10-19",
+              "effectiveMonth": "2026-10",
+              "datePrecision": "DAY",
+              "source": "https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en",
+              "identity": "{\"format\":\"tcg\",\"version\":\"2026-10-19\",\"date\":\"2026-10-19\",\"month\":\"2026-10\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en\",\"rows\":[[13332685,\"amenohabakirinomitsurugi\",0,null],[28642461,\"k966ajokul\",1,null],[30581601,\"yummysnatchy\",1,null],[31425736,\"cupsyyummy\",1,null],[31603289,\"cupsyyummyway\",0,null],[32548318,\"rahudracotail\",1,null],[33760966,\"dracotailarthalion\",2,null],[33854624,\"bystialmagnamhut\",1,null],[46640168,\"fiendsmithslacrima\",1,null],[6153210,\"ketudracotail\",1,null],[67115133,\"radianttyphoonchant\",1,null],[7375867,\"dracotailmululu\",1,null],[75003700,\"dracotaillukias\",2,null],[80181649,\"acasefork9\",1,null],[93156774,\"vanquishsoulholliesue\",1,null],[null,\"abyssdweller\",0,null],[null,\"aerialeater\",0,null],[null,\"agidotheancientsentinel\",0,null],[null,\"albionthebrandeddragon\",0,null],[null,\"amorphagegoliath\",0,null],[null,\"amorphagesloth\",0,null],[null,\"antispellfragrance\",0,null],[null,\"apollousabowofthegoddess\",0,null],[null,\"appointeroftheredlotus\",0,null],[null,\"archlordkristya\",0,null],[null,\"archnemesesprotos\",0,null],[null,\"artifactmjollnir\",0,null],[null,\"artifactscythe\",0,null],[null,\"astrographsorcerer\",1,null],[null,\"azaminailiasilvia\",0,null],[null,\"bahamutshark\",0,null],[null,\"baronnedefleur\",0,null],[null,\"barrierstatueofthedrought\",0,null],[null,\"barrierstatueoftheinferno\",0,null],[null,\"barrierstatueofthestormwinds\",0,null],[null,\"barrierstatueofthetorrent\",0,null],[null,\"beatriceladyoftheeternal\",0,null],[null,\"beelzeofthediabolicdragons\",0,null],[null,\"blackwinggofuthevagueshadow\",0,null],[null,\"blockdragon\",0,null],[null,\"bonfire\",1,null],[null,\"borreloadsavagedragon\",0,null],[null,\"brandedexpulsion\",0,null],[null,\"brandedfusion\",1,null],[null,\"brandedinhighspirits\",1,null],[null,\"brandedopening\",1,null],[null,\"brilliantfusion\",1,null],[null,\"butterflydaggerelma\",0,null],[null,\"bystialdruiswurm\",1,null],[null,\"calledbythegrave\",0,null],[null,\"carddestruction\",1,null],[null,\"cardofdemise\",1,null],[null,\"cardofsafereturn\",0,null],[null,\"chainstrike\",1,null],[null,\"chaosrulerthechaoticmagicaldragon\",0,null],[null,\"chaosspace\",1,null],[null,\"charmerquartetinbloom\",0,null],[null,\"chickengame\",1,null],[null,\"coldwave\",0,null],[null,\"confiscation\",0,null],[null,\"crossoutdesignator\",0,null],[null,\"crosssheep\",0,null],[null,\"crystalwingsynchrodragon\",0,null],[null,\"crystronhalqifibrax\",0,null],[null,\"curiousthelightsworndominion\",0,null],[null,\"cxyzgimmickpuppetfanatixmachinix\",0,null],[null,\"cyberstein\",0,null],[null,\"daigustoemeral\",1,null],[null,\"dandylion\",0,null],[null,\"dddwavehighkingcaesar\",0,null],[null,\"delinquentduo\",0,null],[null,\"dimensionalbarrier\",0,null],[null,\"dimensionfusion\",0,null],[null,\"dimensionshifter\",0,null],[null,\"divinewindofmistvalley\",1,null],[null,\"djinnreleaserofrituals\",0,null],[null,\"drolllockbird\",1,null],[null,\"eclipsewyvern\",0,null],[null,\"elfnotetinia\",0,null],[null,\"evilswarmouroboros\",0,null],[null,\"exodiatheforbiddenone\",1,null],[null,\"extryzeal\",1,null],[null,\"fadawndragster\",0,null],[null,\"fairytailsnow\",1,null],[null,\"fiberjar\",0,null],[null,\"finalcountdown\",1,null],[null,\"fishborgblaster\",0,null],[null,\"foolishburial\",1,null],[null,\"fossildynapachycephalo\",0,null],[null,\"gatewayofthesix\",1,null],[null,\"gemknightmasterdiamond\",1,null],[null,\"gianttrunade\",0,null],[null,\"gimmickpuppetnightmare\",0,null],[null,\"goldsarcophagus\",1,null],[null,\"gozenmatch\",0,null],[null,\"gracefulcharity\",0,null],[null,\"griffoh\",1,null],[null,\"grindergolem\",0,null],[null,\"guardragonagarpain\",0,null],[null,\"guardragonelpy\",0,null],[null,\"harpiesfeatherduster\",1,null],[null,\"harpiesfeatherstorm\",0,null],[null,\"heavymetalfoeselectrumite\",0,null],[null,\"heavystorm\",0,null],[null,\"heraldofthearclight\",0,null],[null,\"hotreddragonarchfiendkingcalamity\",0,null],[null,\"iceryzeal\",2,null],[null,\"imperialorder\",0,null],[null,\"infernitylauncher\",1,null],[null,\"instantfusion\",1,null],[null,\"intothevoid\",1,null],[null,\"isoldetwotalesofthenobleknights\",0,null],[null,\"jowgenthespiritualist\",0,null],[null,\"k904noroi\",0,null],[null,\"kaisercolosseum\",0,null],[null,\"kashtiraariseheart\",0,null],[null,\"kelbektheancientvanguard\",0,null],[null,\"keldothesacredprotector\",1,null],[null,\"kewltunerotary\",0,null],[null,\"kingoftheferalimps\",0,null],[null,\"knightmaregoblin\",0,null],[null,\"knightmaregryphon\",0,null],[null,\"knightmaremermaid\",0,null],[null,\"lastturn\",0,null],[null,\"lastwill\",0,null],[null,\"lavalvalchain\",0,null],[null,\"leftarmoftheforbiddenone\",1,null],[null,\"leftlegoftheforbiddenone\",1,null],[null,\"leveleater\",0,null],[null,\"linkdecoder\",0,null],[null,\"linkross\",0,null],[null,\"linkuriboh\",1,null],[null,\"magicalexplosion\",1,null],[null,\"magicalmidbreakerfield\",1,null],[null,\"magicalscientist\",0,null],[null,\"magicianssouls\",0,null],[null,\"malissinunderground\",2,null],[null,\"malisspdormouse\",1,null],[null,\"malisspwhiterabbit\",1,null],[null,\"malissqwhitebinder\",0,null],[null,\"massdriver\",0,null],[null,\"mathmechcircular\",1,null],[null,\"maxxc\",0,null],[null,\"mechaphantombeastauroradon\",0,null],[null,\"miscellaneousaurus\",1,null],[null,\"monstergate\",1,null],[null,\"monsterreborn\",1,null],[null,\"moonoftheclosedheaven\",0,null],[null,\"mudoratheswordoracle\",1,null],[null,\"mysticmine\",0,null],[null,\"naturiabeast\",0,null],[null,\"naturiarosewhip\",0,null],[null,\"naturiasacredtree\",1,null],[null,\"number16shockmaster\",0,null],[null,\"number40gimmickpuppetofstrings\",1,null],[null,\"number41bagooskatheterriblytiredtapir\",0,null],[null,\"number42galaxytomahawk\",0,null],[null,\"number60dugaresthetimeless\",0,null],[null,\"number67pairadicesmasher\",0,null],[null,\"number86heroicchampionrhongomyniad\",0,null],[null,\"number89diablosisthemindhacker\",0,null],[null,\"number95galaxyeyesdarkmatterdragon\",0,null],[null,\"numberc40gimmickpuppetofdarkstrings\",1,null],[null,\"numbers0utopiczexal\",0,null],[null,\"obedienceschooled\",1,null],[null,\"onedayofpeace\",1,null],[null,\"oneforone\",1,null],[null,\"originalsinfulspoilssnakeeye\",0,null],[null,\"outerentityazathot\",0,null],[null,\"painfulchoice\",0,null],[null,\"phantasmallordultimitlbishbaalkin\",0,null],[null,\"phantomofyubel\",1,null],[null,\"pharaonicadvent\",0,null],[null,\"phoenixianclusteramaryllis\",0,null],[null,\"potofgreed\",0,null],[null,\"potofprosperity\",1,null],[null,\"prankkidsmeowmeowmu\",0,null],[null,\"predaplantverteanaconda\",0,null],[null,\"prohibitedpowerpatronportalterminus\",1,null],[null,\"protectcodetalker\",0,null],[null,\"psyframegeargamma\",1,null],[null,\"psyframelordomega\",0,null],[null,\"purrelysleepymemory\",2,null],[null,\"reasoning\",1,null],[null,\"redeyesdarkdragoon\",0,null],[null,\"redreboot\",0,null],[null,\"reinforcementofthearmy\",1,null],[null,\"reprodocus\",0,null],[null,\"returnfromthedifferentdimension\",0,null],[null,\"rightarmoftheforbiddenone\",1,null],[null,\"rightlegoftheforbiddenone\",1,null],[null,\"rivalryofwarlords\",0,null],[null,\"ronintoadin\",0,null],[null,\"royaloppression\",0,null],[null,\"ryzealdetonator\",1,null],[null,\"sangenkaimen\",1,null],[null,\"sangensummoning\",1,null],[null,\"saryujaskulldread\",0,null],[null,\"secretvillageofthespellcasters\",0,null],[null,\"sekkaslight\",1,null],[null,\"selfdestructbutton\",0,null],[null,\"setrotation\",1,null],[null,\"simorghbirdofsovereignty\",0,null],[null,\"sixthsense\",0,null],[null,\"skilldrain\",1,null],[null,\"skystrikermechahornetdrones\",1,null],[null,\"skystrikermobilizeengage\",2,null],[null,\"slashdraw\",1,null],[null,\"smokegrenadeofthethief\",0,null],[null,\"solemnjudgment\",1,null],[null,\"soulcharge\",0,null],[null,\"spellcanceller\",0,null],[null,\"splashmage\",0,null],[null,\"sprightelf\",0,null],[null,\"spyralmasterplan\",0,null],[null,\"strikerdragon\",1,null],[null,\"substitoad\",1,null],[null,\"summonlimit\",0,null],[null,\"summonsorceress\",1,null],[null,\"sunavalondryas\",1,null],[null,\"sunvinehealer\",1,null],[null,\"superdreadnoughtrailcannongustavmax\",1,null],[null,\"superheavysamuraiscarecrow\",0,null],[null,\"supremekingdragonstarvingvenom\",0,null],[null,\"swordryzeal\",2,null],[null,\"synchroovertake\",1,null],[null,\"tearlamentshavnis\",1,null],[null,\"tearlamentskitkallos\",0,null],[null,\"tearlamentsmerrli\",1,null],[null,\"tearlamentsscheiren\",1,null],[null,\"tempestmagician\",0,null],[null,\"tenpaidragonchundra\",1,null],[null,\"terraforming\",1,null],[null,\"tghyperlibrarian\",1,null],[null,\"thatgrasslooksgreener\",1,null],[null,\"theforcefulsentry\",0,null],[null,\"therecanbeonlyone\",0,null],[null,\"thetyrantneptune\",0,null],[null,\"toonbookmark\",1,null],[null,\"toontableofcontents\",1,null],[null,\"topologicgumblardragon\",0,null],[null,\"trapdustshoot\",0,null],[null,\"tripletacticstalent\",0,null],[null,\"trishuladragonoftheicebarrier\",0,null],[null,\"truekingofallcalamities\",0,null],[null,\"ultimateoffering\",0,null],[null,\"unioncarrier\",0,null],[null,\"vanitysemptiness\",0,null],[null,\"varudrasthefinalbringeroftheendtimes\",0,null],[null,\"victorydragon\",0,null],[null,\"winduphunter\",0,null],[null,\"xxsabergottoms\",0,null],[null,\"zennasdeceivingdollmaidens\",0,null],[null,\"zoodiacbroadbull\",0,null],[null,\"zoodiacratpier\",1,null]]}",
+              "authority": "DECLARED_RESTRICTION_SNAPSHOT"
+            },
+            "poolSnapshot": {
+              "provided": true,
+              "complete": true,
+              "version": "SYNTHETIC-fixture-B",
+              "effectiveDate": "2026-01-02",
+              "source": "https://example.org/synthetic-r26-pool-not-real-evidence",
+              "cardCount": 17,
+              "issues": [],
+              "integrity": {
+                "status": "VERIFIED_DECLARED_CONTENT",
+                "verified": true,
+                "contentSha256": "e2476a75151e5aafd95f49ca70db127d337caf03949b653f3238ef98f29c793b"
+              },
+              "rawByteSha256": "34848c842f6a3de48c078534b9002113557700bc66fbca3f6224cb2f5b2b0a1a",
+              "rawByteScope": "RETAINED_IMPORT_RECEIPT_NOT_RECHECKED_HERE"
+            },
+            "scope": "DATED_INPUT_AND_PROVENANCE_REVIEW_NOT_OFFICIAL_LEGALITY",
+            "officiallyCertified": false,
+            "officialAvailabilityVerified": false,
+            "currentListProven": false,
+            "competitiveCertified": false,
+            "freshness": {
+              "format": "tcg",
+              "status": "CACHED_STALE",
+              "usable": true,
+              "stale": true,
+              "offline": false,
+              "checkedAt": null,
+              "lastAttemptAt": null,
+              "lastFailure": null,
+              "providerId": null,
+              "providerAvailable": true,
+              "version": "2026-10-19",
+              "providerVersion": null,
+              "effectiveDate": "2026-10-19",
+              "effectiveMonth": "2026-10",
+              "datePrecision": "DAY",
+              "historical": false,
+              "selectedDate": null,
+              "asOfDate": "2026-11-28",
+              "ttlMs": 86400000,
+              "ageMs": null,
+              "clockValid": true,
+              "currentListProven": false,
+              "officiallyCertified": false
+            }
+          },
+          "certified": false,
+          "officialLegalityCertified": false,
+          "interfaceConstraints": [],
+          "interfaceFullySupported": true
+        },
+        "evaluationPending": true
+      },
+      "before": {
+        "schema": "ygo-format-deck/v1",
+        "name": "SYNTHETIC corrupt-slot recovery",
+        "fmt": "TCG",
+        "arch": "",
+        "date": "",
+        "formatContext": {
+          "format": "tcg",
+          "poolSnapshot": {
+            "format": "tcg",
+            "version": "SYNTHETIC-fixture-B",
+            "effectiveDate": "2026-01-02",
+            "source": "https://example.org/synthetic-r26-pool-not-real-evidence",
+            "complete": true,
+            "ids": [
+              1561110,
+              17968114,
+              23771716,
+              40155554,
+              42431843,
+              43096270,
+              43230671,
+              47372349,
+              48202661,
+              64428736,
+              65172015,
+              67371383,
+              70924884,
+              89386122,
+              93221206,
+              97127906,
+              99785935
+            ],
+            "contentSha256": "e2476a75151e5aafd95f49ca70db127d337caf03949b653f3238ef98f29c793b",
+            "rawByteSha256": "34848c842f6a3de48c078534b9002113557700bc66fbca3f6224cb2f5b2b0a1a",
+            "authority": "USER_DECLARED_DATED_POOL",
+            "officiallyCertified": false,
+            "officialAvailabilityVerified": false,
+            "currentListProven": false,
+            "competitiveCertified": false
+          },
+          "asOfDate": "2026-11-16"
+        },
+        "deckState": {
+          "main": [
+            {
+              "id": 23771716,
+              "qty": 3
+            },
+            {
+              "id": 47372349,
+              "qty": 3
+            },
+            {
+              "id": 48202661,
+              "qty": 3
+            },
+            {
+              "id": 43096270,
+              "qty": 3
+            },
+            {
+              "id": 97127906,
+              "qty": 3
+            },
+            {
+              "id": 70924884,
+              "qty": 3
+            },
+            {
+              "id": 64428736,
+              "qty": 3
+            },
+            {
+              "id": 40155554,
+              "qty": 3
+            },
+            {
+              "id": 89386122,
+              "qty": 3
+            },
+            {
+              "id": 99785935,
+              "qty": 3
+            },
+            {
+              "id": 17968114,
+              "qty": 3
+            },
+            {
+              "id": 67371383,
+              "qty": 3
+            },
+            {
+              "id": 42431843,
+              "qty": 3
+            },
+            {
+              "id": 93221206,
+              "qty": 1
+            }
+          ],
+          "extra": [
+            {
+              "id": 65172015,
+              "qty": 1
+            },
+            {
+              "id": 1561110,
+              "qty": 1
+            }
+          ],
+          "side": [
+            {
+              "id": 43230671,
+              "qty": 3
+            }
+          ],
+          "skills": []
+        },
+        "authority": "DECLARED_CONSTRUCTION_CONTEXT",
+        "officiallyCertified": false
+      },
+      "after": {
+        "schema": "ygo-format-deck/v1",
+        "name": "SYNTHETIC valid sealed-pool share",
+        "fmt": "TCG",
+        "arch": "",
+        "date": "",
+        "formatContext": {
+          "format": "tcg",
+          "poolSnapshot": {
+            "format": "tcg",
+            "version": "SYNTHETIC-fixture-B",
+            "effectiveDate": "2026-01-02",
+            "source": "https://example.org/synthetic-r26-pool-not-real-evidence",
+            "complete": true,
+            "ids": [
+              1561110,
+              17968114,
+              23771716,
+              40155554,
+              42431843,
+              43096270,
+              43230671,
+              47372349,
+              48202661,
+              64428736,
+              65172015,
+              67371383,
+              70924884,
+              89386122,
+              93221206,
+              97127906,
+              99785935
+            ],
+            "contentSha256": "e2476a75151e5aafd95f49ca70db127d337caf03949b653f3238ef98f29c793b",
+            "rawByteSha256": "34848c842f6a3de48c078534b9002113557700bc66fbca3f6224cb2f5b2b0a1a",
+            "authority": "USER_DECLARED_DATED_POOL",
+            "officiallyCertified": false,
+            "officialAvailabilityVerified": false,
+            "currentListProven": false,
+            "competitiveCertified": false
+          },
+          "asOfDate": "2026-11-16"
+        },
+        "deckState": {
+          "main": [
+            {
+              "id": 23771716,
+              "qty": 3
+            },
+            {
+              "id": 47372349,
+              "qty": 3
+            },
+            {
+              "id": 48202661,
+              "qty": 3
+            },
+            {
+              "id": 43096270,
+              "qty": 3
+            },
+            {
+              "id": 97127906,
+              "qty": 3
+            },
+            {
+              "id": 70924884,
+              "qty": 3
+            },
+            {
+              "id": 64428736,
+              "qty": 3
+            },
+            {
+              "id": 40155554,
+              "qty": 3
+            },
+            {
+              "id": 89386122,
+              "qty": 3
+            },
+            {
+              "id": 99785935,
+              "qty": 3
+            },
+            {
+              "id": 17968114,
+              "qty": 3
+            },
+            {
+              "id": 67371383,
+              "qty": 3
+            },
+            {
+              "id": 42431843,
+              "qty": 3
+            },
+            {
+              "id": 93221206,
+              "qty": 1
+            }
+          ],
+          "extra": [
+            {
+              "id": 65172015,
+              "qty": 1
+            },
+            {
+              "id": 1561110,
+              "qty": 1
+            }
+          ],
+          "side": [
+            {
+              "id": 43230671,
+              "qty": 3
+            }
+          ],
+          "skills": []
+        },
+        "authority": "DECLARED_CONSTRUCTION_CONTEXT",
+        "officiallyCertified": false
+      },
+      "adapterBefore": false,
+      "adapterAfter": false,
+      "scoreAuthority": "BARAJA_MODIFICADA",
+      "scoreCertified": "0",
+      "scope": {
+        "primaryFormat": "TCG",
+        "ranking": "STRUCTURAL_PROVISIONAL",
+        "search": "DECLARED_BOUNDED_SCOPE",
+        "universalCertified": false
+      }
+    },
+    "oversized_shared_fragment_is_rejected_before_url_or_deck_changes": {
+      "result": null,
+      "encodedLength": 427868,
+      "message": "La baraja y su contexto superan el límite de un enlace compartido. Exporta la baraja en JSON para conservarlos.",
+      "urlPreserved": true,
+      "deckAndContextPreserved": true
+    },
+    "no_uncaught_page_errors": []
+  },
+  "fixtureAuthority": "SYNTHETIC_TRANSPORT_FIXTURES_ONLY",
+  "limitations": [
+    "No real format availability or official pool publication is authenticated.",
+    "Headless HTTP Chromium checks do not constitute assistive-technology or physical-device evidence."
+  ],
+  "elapsedSeconds": 122.8
+}

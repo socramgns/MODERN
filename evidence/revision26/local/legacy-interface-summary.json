@@ -1,0 +1,82 @@
+{
+  "schema": "ygo-r26-legacy-ui-regressions/v1",
+  "pass": true,
+  "buildId": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
+  "htmlSha256": "883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2",
+  "artifactUnchanged": true,
+  "testSourcesUnchanged": true,
+  "engine": "chromium",
+  "engineScope": "ONE_HEADLESS_ENGINE_NOT_CROSS_ENGINE_CERTIFICATION",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "sourceInjection": false,
+  "groups": [
+    {
+      "name": "format_interface",
+      "exitCode": 0,
+      "pass": true,
+      "checks": 31,
+      "failed": [],
+      "elapsedSeconds": 90.92,
+      "log": "/workspace/r26-validation/pools-ui/legacy-regressions/format_interface.log",
+      "report": "/workspace/r26-validation/pools-ui/legacy-regressions/format_interface.json",
+      "reportSha256": "6ace4ecb6cddc900a7d2c4f2413a6797783999eeff90d7348d5cfff026b19730",
+      "sourceSha256": "25a5186e35c290cf9d535ed63f38bc910e647cf8d1d0ff1c03e06769e57a81b5",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/format_interface.py",
+        "--url",
+        "http://127.0.0.1:43691/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html",
+        "--output",
+        "/workspace/r26-validation/pools-ui/legacy-regressions/format_interface.json"
+      ],
+      "buildBindingMatches": true,
+      "scope": "DELIVERED_HTML_HTTP_NATIVE_STORAGE"
+    },
+    {
+      "name": "accessibility_workflow",
+      "exitCode": 0,
+      "pass": true,
+      "checks": 30,
+      "failed": [],
+      "elapsedSeconds": 56.54,
+      "log": "/workspace/r26-validation/pools-ui/legacy-regressions/accessibility_workflow.log",
+      "report": "/workspace/r26-validation/pools-ui/legacy-regressions/accessibility_workflow.json",
+      "reportSha256": "0b2d6807bced7bcb5c9a6b6b5c130a2420af34da847d3bcc951b1d7938bb6bbe",
+      "sourceSha256": "682cb8c592b14875bb962d54ae2bf3a24fce321de0c55310edd2f38a24d4f732",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/accessibility_workflow.py",
+        "--url",
+        "http://127.0.0.1:43691/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html",
+        "--output",
+        "/workspace/r26-validation/pools-ui/legacy-regressions/accessibility_workflow.json"
+      ],
+      "buildBindingMatches": true,
+      "scope": "EXACT_DELIVERED_BYTES_ROUTE_FULFILL_NATIVE_OFFLINE_HTTP_ORIGIN"
+    },
+    {
+      "name": "accessibility_r23",
+      "exitCode": 0,
+      "pass": true,
+      "checks": 24,
+      "failed": [],
+      "elapsedSeconds": 25.17,
+      "log": "/workspace/r26-validation/pools-ui/legacy-regressions/accessibility_r23.log",
+      "report": "/workspace/r26-validation/pools-ui/legacy-regressions/accessibility_r23.json",
+      "reportSha256": "69eb7e469cc84581236449ef0f4b55502a0d74c0de14b7bb73188dcc23b5918b",
+      "sourceSha256": "c2660050496cefabdc35e19f8c23d15a26c7ce65ebc4d796b5b1d4ec3921fbd9",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tests/accessibility_r23.py",
+        "--url",
+        "http://127.0.0.1:43691/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html",
+        "--output",
+        "/workspace/r26-validation/pools-ui/legacy-regressions/accessibility_r23.json"
+      ],
+      "buildBindingMatches": true,
+      "scope": "EXACT_DELIVERED_BYTES_ROUTE_FULFILL_NATIVE_OFFLINE_HTTP_ORIGIN"
+    }
+  ],
+  "elapsedSeconds": 172.83
+}

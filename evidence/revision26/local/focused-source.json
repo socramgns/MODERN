@@ -1,0 +1,374 @@
+{
+  "schema": "ygo-r26-focused-source-validation/v1",
+  "pass": false,
+  "groups": 60,
+  "buildId": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
+  "htmlSha256": "883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2",
+  "sourceBefore": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
+  "sourceAfter": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
+  "sourceUnchanged": true,
+  "elapsedSeconds": 271.87,
+  "tests": [
+    {
+      "name": "format_pools",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.296
+    },
+    {
+      "name": "catalog_runtime_updates",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.49
+    },
+    {
+      "name": "catalog_update_transport",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 4.834
+    },
+    {
+      "name": "banlist_updates",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.107
+    },
+    {
+      "name": "application_updates",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.145
+    },
+    {
+      "name": "update_context_coherence",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 8.908
+    },
+    {
+      "name": "runtime_rule_context",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.743
+    },
+    {
+      "name": "updates_manager",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.093
+    },
+    {
+      "name": "legacy_mapping_evidence",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 21.674
+    },
+    {
+      "name": "priority_fusions",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 10.872
+    },
+    {
+      "name": "priority_responses_expanded",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 15.703
+    },
+    {
+      "name": "card_profiles_expanded",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.607
+    },
+    {
+      "name": "data_formats_r24",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.888
+    },
+    {
+      "name": "metalfoes_effects",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 13.279
+    },
+    {
+      "name": "priority_chain",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 8.269
+    },
+    {
+      "name": "priority_extension_contracts",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 10.277
+    },
+    {
+      "name": "trigger_order",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.992
+    },
+    {
+      "name": "xyz_summon",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.963
+    },
+    {
+      "name": "damage_step",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.934
+    },
+    {
+      "name": "pendulum_summon",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 19.195
+    },
+    {
+      "name": "data_review_r23",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 4.383
+    },
+    {
+      "name": "registered_response_chains",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.894
+    },
+    {
+      "name": "response_windows",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.148
+    },
+    {
+      "name": "new_card_effects",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.648
+    },
+    {
+      "name": "search_horizons",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.727
+    },
+    {
+      "name": "draw_uncertainty",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.305
+    },
+    {
+      "name": "draw_continuation",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 38.489
+    },
+    {
+      "name": "data_quality",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.891
+    },
+    {
+      "name": "deck_identity_review",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.985
+    },
+    {
+      "name": "monster_reborn",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 5.747
+    },
+    {
+      "name": "stardust_synchro",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 4.272
+    },
+    {
+      "name": "azure_eyes",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.585
+    },
+    {
+      "name": "spirit_revival",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.119
+    },
+    {
+      "name": "wolf_revival",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 20.215
+    },
+    {
+      "name": "albaz_fusion",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.719
+    },
+    {
+      "name": "multiple_attacks",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 5.808
+    },
+    {
+      "name": "flip_effects",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.711
+    },
+    {
+      "name": "duel_phases",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.488
+    },
+    {
+      "name": "physical_responses",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.132
+    },
+    {
+      "name": "draw_sequences",
+      "pass": false,
+      "returncode": 1,
+      "elapsedSeconds": 163.708
+    },
+    {
+      "name": "blue_eyes_duel",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.746
+    },
+    {
+      "name": "blue_eyes_protection_and_gy",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.305
+    },
+    {
+      "name": "mechaba_spell_activations",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.4
+    },
+    {
+      "name": "mechaba_monster_zones",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 4.12
+    },
+    {
+      "name": "mechaba_quick_hand",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.4
+    },
+    {
+      "name": "field_spell_activations",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.637
+    },
+    {
+      "name": "normal_trap_activations",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.879
+    },
+    {
+      "name": "expanded_archetypes",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 27.237
+    },
+    {
+      "name": "typed_field_goals",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.586
+    },
+    {
+      "name": "goal_progress",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.429
+    },
+    {
+      "name": "compulsory_evacuation",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.213
+    },
+    {
+      "name": "card_action_coverage",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.454
+    },
+    {
+      "name": "builtin_scenarios",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.39
+    },
+    {
+      "name": "formats",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.066
+    },
+    {
+      "name": "provenance",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.118
+    },
+    {
+      "name": "strategy",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.268
+    },
+    {
+      "name": "recommendations",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.404
+    },
+    {
+      "name": "causal_core",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.123
+    },
+    {
+      "name": "probability_and_calibration",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.073
+    },
+    {
+      "name": "archetype_rules",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 12.368
+    }
+  ],
+  "scope": "NODE_GROUPS_ONLY_NOT_FULL_REMOTE_SUITE_OR_BROWSER_COMPATIBILITY"
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "ygo-r26-draw-regression-diagnosis/v1",
+  "observedAt": "2026-11-29T02:25:27.028286+00:00",
+  "sourceBuildReference": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
+  "sourceValidationOnly": true,
+  "compiledHtmlTestedByThisTask": false,
+  "originalAggregate": {
+    "path": "/workspace/r26-validation/release/focused-source/results.json",
+    "sha256": "244340e075c95182e6873554f96916146f479fb4226b1406c24a8639a66f9526",
+    "pass": false,
+    "groups": 60,
+    "failedGroups": [
+      "draw_sequences"
+    ]
+  },
+  "isolatedOriginalSuite": {
+    "path": "/workspace/r26-validation/draw-regression/isolated-result.json",
+    "pass": true,
+    "total": 39,
+    "exitCode": 0,
+    "elapsedSeconds": 156.075,
+    "fullReportPath": "/workspace/r26-validation/draw-regression/isolated-full-results.json"
+  },
+  "priorityDerivedDiagnostic": {
+    "path": "/workspace/r26-validation/draw-regression/priority-diagnostic-result.json",
+    "scope": "DIAGNOSTIC_DERIVED_FIXTURE_NOT_UNMODIFIED_SUITE",
+    "elapsedMs": 19031.928407,
+    "maxMs": 30000,
+    "nodes": 1834,
+    "unknownWeight": {
+      "numerator": "0",
+      "denominator": "1"
+    },
+    "verification": true,
+    "timeBudgetTagsObserved": false
+  },
+  "baselineComparison": {
+    "path": "/workspace/r26-validation/draw-regression/source-comparison.json",
+    "allIdentical": true,
+    "inputCount": 18
+  },
+  "conclusion": "WALL_CLOCK_BUDGET_SENSITIVE_EXACT_FIXTURE_UNDER_CONCURRENT_LOAD_NO_PRODUCT_SOURCE_REGRESSION_FOUND",
+  "confidenceBasis": [
+    "All 18 effective inputs and the harness build stub are identical to the accepted baseline.",
+    "The unmodified suite passes 39 of 39 when run alone with the original maxMs and assertions.",
+    "The derived exact priority fixture finishes in 19.032 seconds with zero omitted uncertainty under the same 30-second limit.",
+    "The engine explicitly preserves TIME_BUDGET uncertainty after a wall-clock deadline."
+  ],
+  "limitations": [
+    "The original failed analysis tree was not retained, so its TIME_BUDGET reason cannot be read back directly; the cause is a diagnostic inference from unchanged inputs and isolated replay.",
+    "The failed 59-of-60 aggregate is not retroactively converted to pass.",
+    "Neither this rerun nor the derived diagnostic is full remote CI acceptance."
+  ],
+  "recommendation": "Run the original resource-sensitive suite without concurrent browser/Node work; preserve the 30-second product limit and all assertions. The canonical CI runner already executes groups sequentially.",
+  "applicationModified": false,
+  "testSourceModified": false,
+  "gatesRelaxed": false,
+  "files": [
+    {
+      "path": "/workspace/r26-validation/draw-regression/isolated-full-results.json",
+      "bytes": 6075,
+      "sha256": "2811150cf21047c3770e270c1abd2e14c552ac6254e098c6602178eb3fba3f60"
+    },
+    {
+      "path": "/workspace/r26-validation/draw-regression/isolated-result.json",
+      "bytes": 292,
+      "sha256": "ec65e168a749f23834c7a23f9f04de4e611be5398bc2f4639dfff9996bfd5486"
+    },
+    {
+      "path": "/workspace/r26-validation/draw-regression/isolated.log",
+      "bytes": 51,
+      "sha256": "f5becb0130a0942eeba8f6111b4c75df303dd2bb20934d844fc7b093ca7c0330"
+    },
+    {
+      "path": "/workspace/r26-validation/draw-regression/priority-diagnostic-result.json",
+      "bytes": 1306,
+      "sha256": "b5a796f761d42e0623b339270758468698d7c1bc5f89c8040e6f29b3ea23904d"
+    },
+    {
+      "path": "/workspace/r26-validation/draw-regression/priority-diagnostic.cjs",
+      "bytes": 6488,
+      "sha256": "82c90b04ee6b547b3208990d4a60c5e17edac54d100015bdbf5236dbe2d60c1a"
+    },
+    {
+      "path": "/workspace/r26-validation/draw-regression/priority-diagnostic.log",
+      "bytes": 1307,
+      "sha256": "a16756a41f29070ff9ba405000f351e3beeefd55d4c74af07be3a449d1ca4dd7"
+    },
+    {
+      "path": "/workspace/r26-validation/draw-regression/runtime-observation.json",
+      "bytes": 199,
+      "sha256": "29a79bd6af72cf06efaa6a1c43e4e60b269011d3d85d6796784bbdb86987abd8"
+    },
+    {
+      "path": "/workspace/r26-validation/draw-regression/source-comparison.json",
+      "bytes": 4913,
+      "sha256": "c84a4687f8226a62250861a885e086d539b901a546fb190c86805954c7bd5d3b"
+    }
+  ]
+}

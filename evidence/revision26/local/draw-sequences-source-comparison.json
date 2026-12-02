@@ -1,0 +1,115 @@
+{
+  "schema": "ygo-draw-regression-source-comparison/v1",
+  "baseline": "f48fbd57820bf1fac676180ef2ae41291de9175e",
+  "allIdentical": true,
+  "files": [
+    {
+      "path": "src/app/catalog.js",
+      "baselineSha256": "b4040efb6fdc9882487b027dabe9960812f49414a5f056396ae2a0ef479fb07a",
+      "currentSha256": "b4040efb6fdc9882487b027dabe9960812f49414a5f056396ae2a0ef479fb07a",
+      "identical": true
+    },
+    {
+      "path": "src/app/combo-engine.js",
+      "baselineSha256": "3a2bcb83b1c869a337ed13a96e3f7b9ed9dbdaa026cb8d468dbeef35030b0d32",
+      "currentSha256": "3a2bcb83b1c869a337ed13a96e3f7b9ed9dbdaa026cb8d468dbeef35030b0d32",
+      "identical": true
+    },
+    {
+      "path": "src/app/archetypes.js",
+      "baselineSha256": "f38386faaf1dcff4a1995f3b029a5a4f193cb7d6d1e1ba45bf605e83cdb20a31",
+      "currentSha256": "f38386faaf1dcff4a1995f3b029a5a4f193cb7d6d1e1ba45bf605e83cdb20a31",
+      "identical": true
+    },
+    {
+      "path": "src/app/duel-phases.js",
+      "baselineSha256": "8c6b21c38a2c29b0a1e1d208692016ec4f475a06f44e63dba1f3db6316c0211f",
+      "currentSha256": "8c6b21c38a2c29b0a1e1d208692016ec4f475a06f44e63dba1f3db6316c0211f",
+      "identical": true
+    },
+    {
+      "path": "src/app/responses.js",
+      "baselineSha256": "f18199ed5cb912c134ec96d8fb625da3ab3bbfd31a1c09365abc5fba28ed3417",
+      "currentSha256": "f18199ed5cb912c134ec96d8fb625da3ab3bbfd31a1c09365abc5fba28ed3417",
+      "identical": true
+    },
+    {
+      "path": "src/app/priority-chain.js",
+      "baselineSha256": "9d8edddb8efe2c78809a7916ee16119964083ff5db6d682cec282af9f495176a",
+      "currentSha256": "9d8edddb8efe2c78809a7916ee16119964083ff5db6d682cec282af9f495176a",
+      "identical": true
+    },
+    {
+      "path": "src/app/archetypes-expanded.js",
+      "baselineSha256": "ca208c57dfdeeae25cdbe27638bfe5702ba8055dcd47731ba6c839b62fdb47f1",
+      "currentSha256": "ca208c57dfdeeae25cdbe27638bfe5702ba8055dcd47731ba6c839b62fdb47f1",
+      "identical": true
+    },
+    {
+      "path": "src/app/blue-eyes-duel.js",
+      "baselineSha256": "da9bba2aff9567bb77bd66a8424c7afd5e51bedbd4d0e95d639006e0a689e0e5",
+      "currentSha256": "da9bba2aff9567bb77bd66a8424c7afd5e51bedbd4d0e95d639006e0a689e0e5",
+      "identical": true
+    },
+    {
+      "path": "src/app/recommendations.js",
+      "baselineSha256": "848ba9f3c4be35d7d313af7667cf5a7dc1993115ee7f0dadd15e025353730e3d",
+      "currentSha256": "848ba9f3c4be35d7d313af7667cf5a7dc1993115ee7f0dadd15e025353730e3d",
+      "identical": true
+    },
+    {
+      "path": "src/app/draw-continuation.js",
+      "baselineSha256": "496267217aecd9ad9f8ce517b31570bfe69deed8af0c5a8ea371660c97c23b7c",
+      "currentSha256": "496267217aecd9ad9f8ce517b31570bfe69deed8af0c5a8ea371660c97c23b7c",
+      "identical": true
+    },
+    {
+      "path": "src/app/draw-sequences.js",
+      "baselineSha256": "5220431575b713c04e2fe723fbefd4df357f9b131beda42eae274d58b6b7b43e",
+      "currentSha256": "5220431575b713c04e2fe723fbefd4df357f9b131beda42eae274d58b6b7b43e",
+      "identical": true
+    },
+    {
+      "path": "tests/combo_engine.cjs",
+      "baselineSha256": "fd7e0bed08259db3039929a549e6ad45be07ede8f813efa6fec8749727751790",
+      "currentSha256": "fd7e0bed08259db3039929a549e6ad45be07ede8f813efa6fec8749727751790",
+      "identical": true
+    },
+    {
+      "path": "tests/draw_sequences.cjs",
+      "baselineSha256": "ee85535898bc637546ff0bde1d5c703822e8610d112fb492a84ddac4b7edd775",
+      "currentSha256": "ee85535898bc637546ff0bde1d5c703822e8610d112fb492a84ddac4b7edd775",
+      "identical": true
+    },
+    {
+      "path": "src/data/cards.json",
+      "baselineSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+      "currentSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+      "identical": true
+    },
+    {
+      "path": "src/data/catalog-manifest.json",
+      "baselineSha256": "bb7ce41310c0d997c23bff7b8f88b32e63ff33e065db4aaf13eb45cd4b241a67",
+      "currentSha256": "bb7ce41310c0d997c23bff7b8f88b32e63ff33e065db4aaf13eb45cd4b241a67",
+      "identical": true
+    },
+    {
+      "path": "src/modules/085-ygo-alpha-1216-canonical-release.js",
+      "baselineSha256": "627048b961071adfd173025d7503655bd3357f64d7bd922af7ae3091dc0f4664",
+      "currentSha256": "627048b961071adfd173025d7503655bd3357f64d7bd922af7ae3091dc0f4664",
+      "identical": true
+    },
+    {
+      "path": "examples/Arquetipo_Invoked.json",
+      "baselineSha256": "e94b11835550e539b33d811e14cb65862b98f915e8b0b7601ca54aa6b34ebb21",
+      "currentSha256": "e94b11835550e539b33d811e14cb65862b98f915e8b0b7601ca54aa6b34ebb21",
+      "identical": true
+    },
+    {
+      "path": "examples/Escenario_Ash_TCG.json",
+      "baselineSha256": "1fd62baa347ebfbd3c6708978cbd0bf09cd4544a8ad45f5233b91733e2650418",
+      "currentSha256": "1fd62baa347ebfbd3c6708978cbd0bf09cd4544a8ad45f5233b91733e2650418",
+      "identical": true
+    }
+  ]
+}

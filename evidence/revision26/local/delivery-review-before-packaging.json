@@ -1,0 +1,59 @@
+{
+  "schema": "ygo-r26-delivery-review/v1",
+  "phase": "FINAL_DOCS_AND_SOURCE",
+  "pass": true,
+  "checks": {
+    "sourceCommit": true,
+    "remoteAccepted": true,
+    "actual108": true,
+    "ciBindings": true,
+    "remoteRawNotClaimed": true,
+    "localFailureRetained": true,
+    "isolatedOriginal39": true,
+    "localArtifact": true,
+    "committedArtifact": true,
+    "cleanProductTree": true,
+    "indexRecordsIntact": true,
+    "acceptedMetadata": true,
+    "sameAcceptanceBindings": true,
+    "feedPass": true,
+    "retainedLocalFailureFields": true,
+    "rawScopeHonest": true,
+    "pendingCriteriaUnchanged": true,
+    "noNewCriteriaClosed": true,
+    "criteriaDefinitionsExact": true,
+    "syntaxRowsCurrent": true,
+    "currentDocLinksExist": true,
+    "docsRetain59and39": true,
+    "docsCurrentRevision": true,
+    "independentPublicDownloadEqualsLocal": true,
+    "finalBackupHelperSyntheticRecovery": true
+  },
+  "helpers": [
+    {
+      "name": "finish-docs.py",
+      "syntaxPass": true,
+      "sha256": "136945bc1147c1fdb7bf8fa2ae276aaf3d72516246c5103c88e78f17498900ed",
+      "hasLiteralBackslashN": false,
+      "hasActualNewline": true,
+      "hasActualNul": false
+    },
+    {
+      "name": "backup-project.py",
+      "syntaxPass": true,
+      "sha256": "95463cea1ded84a76c3c0b4323c026b3fc78ded9a667f3120c1e1854bddcb32e",
+      "hasLiteralBackslashN": false,
+      "hasActualNewline": true,
+      "hasActualNul": true
+    }
+  ],
+  "noRepositoryMutation": true,
+  "fullRawRemoteReportDownloaded": false,
+  "indexRecords": 16,
+  "indexMismatches": [],
+  "localLinksChecked": 45,
+  "missingLinks": [],
+  "productTreeUnchanged": true,
+  "publicByteReview": "delivery-public-byte-review.json",
+  "backupHelperReview": "backup-script-review.json"
+}

@@ -1,0 +1,1709 @@
+{
+  "schema": "ygo-r26-independent-technical-mapping-receipt-audit/v1",
+  "generatedAt": "2026-11-28T20:02:48.539833+00:00",
+  "pass": true,
+  "receiptSha256": "174bc534ebf5b8c2a94a45ce26768bf28cae4227414990cca9976f42732121fc",
+  "catalogueSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+  "counts": {
+    "originalLegacyIds": 98,
+    "technicalScriptRenameIds": 40,
+    "existingProposalsWithExplicitTechnicalRename": 20,
+    "unknownStatsIncidentsWithTechnicalRenameOnly": 21,
+    "unknownStatIdsTotal": 51,
+    "migrationProposalIdsTotal": 32
+  },
+  "sources": [
+    {
+      "file": "DeltaBagooska-mappings.json",
+      "sha256": "e3d9e0ec542caf21fc28c693e4d242abd93c8fdcaa39acd957f850dd47499687",
+      "bytes": 33560,
+      "mappingRows": 1467,
+      "legacyHitRows": 0,
+      "legacyHitIds": 0,
+      "duplicatePairRows": 1,
+      "conflictingOldIds": []
+    },
+    {
+      "file": "DeltaPuppetOfStrings-mappings.json",
+      "sha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f",
+      "bytes": 44352,
+      "mappingRows": 1938,
+      "legacyHitRows": 40,
+      "legacyHitIds": 40,
+      "duplicatePairRows": 0,
+      "conflictingOldIds": []
+    }
+  ],
+  "missingOriginalIds": [],
+  "missingTargets": [],
+  "broadTypeMismatches": [],
+  "cyclesFromLegacyIds": [],
+  "checks": [
+    {
+      "name": "catalogue bytes match receipt binding",
+      "pass": true
+    },
+    {
+      "name": "legacy baseline bytes match receipt binding",
+      "pass": true
+    },
+    {
+      "name": "revision24 source review bytes match receipt binding",
+      "pass": true
+    },
+    {
+      "name": "98 preserved exact IDs and 181 baseline incidents",
+      "pass": true
+    },
+    {
+      "name": "source receipt has exactly the original IDs",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json original SHA-256 and byte count",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact immutable source URL",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json integer-pair shape and count",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100000023",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100000026",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100000028",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100000041",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100000159",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100000185",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100000620",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100000621",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100000622",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100293096",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100293099",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100293273",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100293274",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 100293275",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111001",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111002",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111003",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111006",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111007",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111008",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111009",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111010",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111011",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111012",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111013",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111018",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111019",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111020",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111032",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111039",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111040",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111043",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111044",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111046",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111047",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111051",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111052",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111057",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111058",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111059",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111060",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111061",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111066",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111067",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111068",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111071",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111074",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111075",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111076",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111109",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 101111209",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 300",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4001",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4002",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4003",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4004",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4005",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4006",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4007",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4008",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4009",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4010",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4011",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4012",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4013",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4015",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4016",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 4017",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511000292",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511000576",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511000725",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511000911",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511001233",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511001365",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511001407",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511001570",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511001664",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511001966",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511002017",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511002094",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511002582",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511002613",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511005062",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511005063",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511009112",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511009116",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511009215",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511009679",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 511030041",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 513000168",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 513000169",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 513000170",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 513000171",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 513000174",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 513000176",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 513000177",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 810000043",
+      "pass": true
+    },
+    {
+      "name": "DeltaBagooska-mappings.json exact receipt row 810000094",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json original SHA-256 and byte count",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact immutable source URL",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json integer-pair shape and count",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100000023",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100000026",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100000028",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100000041",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100000159",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100000185",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100000620",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100000621",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100000622",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100293096",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100293099",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100293273",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100293274",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 100293275",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111001",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111002",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111003",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111006",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111007",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111008",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111009",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111010",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111011",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111012",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111013",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111018",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111019",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111020",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111032",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111039",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111040",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111043",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111044",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111046",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111047",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111051",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111052",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111057",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111058",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111059",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111060",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111061",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111066",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111067",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111068",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111071",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111074",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111075",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111076",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111109",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 101111209",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 300",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4001",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4002",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4003",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4004",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4005",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4006",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4007",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4008",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4009",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4010",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4011",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4012",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4013",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4015",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4016",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 4017",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511000292",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511000576",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511000725",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511000911",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511001233",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511001365",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511001407",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511001570",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511001664",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511001966",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511002017",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511002094",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511002582",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511002613",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511005062",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511005063",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511009112",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511009116",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511009215",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511009679",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 511030041",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 513000168",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 513000169",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 513000170",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 513000171",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 513000174",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 513000176",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 513000177",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 810000043",
+      "pass": true
+    },
+    {
+      "name": "DeltaPuppetOfStrings-mappings.json exact receipt row 810000094",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100000023",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100000023",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100000026",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100000026",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100000028",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100000028",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100000041",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100000041",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100000159",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100000159",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100000185",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100000185",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100000620",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100000620",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100000621",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100000621",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100000622",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100000622",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100293096",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100293096",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100293099",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100293099",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100293273",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100293273",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100293274",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100293274",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 100293275",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 100293275",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111001",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111001",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111002",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111002",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111003",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111003",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111006",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111006",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111007",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111007",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111008",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111008",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111009",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111009",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111010",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111010",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111011",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111011",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111012",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111012",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111013",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111013",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111018",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111018",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111019",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111019",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111020",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111020",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111032",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111032",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111039",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111039",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111040",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111040",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111043",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111043",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111044",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111044",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111046",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111046",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111047",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111047",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111051",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111051",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111052",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111052",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111057",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111057",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111058",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111058",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111059",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111059",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111060",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111060",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111061",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111061",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111066",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111066",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111067",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111067",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111068",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111068",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111071",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111071",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111074",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111074",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111075",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111075",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111076",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111076",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111109",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111109",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 101111209",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 101111209",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 300",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 300",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4001",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4001",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4002",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4002",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4003",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4003",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4004",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4004",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4005",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4005",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4006",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4006",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4007",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4007",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4008",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4008",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4009",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4009",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4010",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4010",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4011",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4011",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4012",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4012",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4013",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4013",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4015",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4015",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4016",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4016",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 4017",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 4017",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511000292",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511000292",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511000576",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511000576",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511000725",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511000725",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511000911",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511000911",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511001233",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511001233",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511001365",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511001365",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511001407",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511001407",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511001570",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511001570",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511001664",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511001664",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511001966",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511001966",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511002017",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511002017",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511002094",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511002094",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511002582",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511002582",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511002613",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511002613",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511005062",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511005062",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511005063",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511005063",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511009112",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511009112",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511009116",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511009116",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511009215",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511009215",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511009679",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511009679",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 511030041",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 511030041",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 513000168",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 513000168",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 513000169",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 513000169",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 513000170",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 513000170",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 513000171",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 513000171",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 513000174",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 513000174",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 513000176",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 513000176",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 513000177",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 513000177",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 810000043",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 810000043",
+      "pass": true
+    },
+    {
+      "name": "exact targets and proposal/stat flags 810000094",
+      "pass": true
+    },
+    {
+      "name": "no mutation or identity certification 810000094",
+      "pass": true
+    },
+    {
+      "name": "40 exact technical rename IDs",
+      "pass": true
+    },
+    {
+      "name": "20 existing proposals with explicit technical relation",
+      "pass": true
+    },
+    {
+      "name": "21 unknown-stat incidents have relation only, no values recovered",
+      "pass": true
+    },
+    {
+      "name": "all targets and originals exist in incorporated catalogue",
+      "pass": true
+    },
+    {
+      "name": "broad card classes agree on the 40 relations",
+      "pass": true
+    },
+    {
+      "name": "legacy relations do not encounter cycles",
+      "pass": true
+    },
+    {
+      "name": "generate_mappings.py original mechanism SHA-256 and bytes",
+      "pass": true
+    },
+    {
+      "name": "commit-delta-puppet-repo.yml original mechanism SHA-256 and bytes",
+      "pass": true
+    },
+    {
+      "name": "mechanism explicitly parses numeric Lua renames",
+      "pass": true
+    },
+    {
+      "name": "workflow passes rename-only git diff into generator",
+      "pass": true
+    },
+    {
+      "name": "receipt does not close criteria or transfer statistics",
+      "pass": true
+    }
+  ],
+  "issues": [],
+  "scope": "LOCAL_BYTE_HASHES_AND_EXACT_ID_RELATIONS_NOT_OFFICIAL_IDENTITY",
+  "limitations": [
+    "No network was used; immutable-source origin claims are retained from the previously captured receipt.",
+    "The workflow file is named commit-delta-puppet-repo.yml but its saved contents target DeltaBagooska; it documents the shared generator mechanism, not individual historical rename commits in DeltaPuppetOfStrings.",
+    "No card statistics, migration, alias, catalogue row, effect profile, deck, score or criteria status was changed."
+  ],
+  "criteriaClosed": [],
+  "officialIdentityCertified": false,
+  "statisticsRecovered": 0
+}

@@ -1,0 +1,867 @@
+{
+  "schema": "ygo-r26-source-syntax/v1",
+  "pass": true,
+  "files": 143,
+  "buildId": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
+  "htmlSha256": "883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2",
+  "tests": [
+    {
+      "path": "src/scripts/script-00.js",
+      "sha256": "4c9f6ff1a5ba0dc05dce3ac05038418c100a84a81c0e8e110ebe4e14f3010da4",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/scripts/script-02.js",
+      "sha256": "c78d1016235bef983af5d2ef632103c345cadee0a16742a5cadc0d2f89bf4932",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/scripts/script-04.js",
+      "sha256": "9a30c28b0f0507ee128dc1cd729389a439ca7c73648b661fdc922693724f054f",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/scripts/script-01.js",
+      "sha256": "ad690849013da8de46683b3f9b0f1a992c09101ea938a60fe7962e9ea12cf6aa",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/006-ygo-alpha-657-pack-305-360.js",
+      "sha256": "5a0487399b0cb26637f535d86da29756fb16e5bb66383ed73e393705dbe5e329",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/023-ygo-alpha-672-depth3-exact-gaps.js",
+      "sha256": "0e469a107718ef49dcda126fa8a578207ee49faed4fccd361198e45b8bf29da9",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/039-ygo-alpha-688-physical-copy-symmetry.js",
+      "sha256": "e7357b6655774360b1159f6d14a9e44258074223dce5a1666378a8d70a9b11a1",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/005-ygo-prebundle-inline-9.js",
+      "sha256": "a22af50a38415a6c18d19644bd6350c6d511b9c52fe57a1ee374c2dc876af0cf",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/074-ygo-alpha-871-pack-867-870.js",
+      "sha256": "ccd19763016d398bbc82e79e402c9e37827ea6ba3ec496b9fb7c971182e9efdf",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/000-ygo-alpha-330-script.js",
+      "sha256": "7945f594ff8ccdcc00018872250ed4cd7b5b324bc26c63f3e88a671c41ba084a",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/003-ygo-prebundle-inline-7.js",
+      "sha256": "9008d70ff772006917ddf5e53cfcb759c97a498afcca7db0f6a54a05ecc46c43",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/004-ygo-prebundle-inline-8.js",
+      "sha256": "b097633838efc3da07286db1b3ec6e5307309efb8b1a782650ce3313542483f8",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/059-ygo-alpha-800-format-state-runtime.js",
+      "sha256": "2f6c756575164e0231617bbd8c50c45a684ff82a59bc1e17091a1f4600e058a8",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/041-ygo-alpha-730-consolidated-modern-runtime.js",
+      "sha256": "9958cb8f7763c8f5f6995d95e28cbf6b4f363a47ed1246354c116e9d8e39dd08",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/044-ygo-alpha-755-decision-special-causal-consolidated.js",
+      "sha256": "7241ab6c75619e3f80746a80d8e6eb0bc1779c1b95a076742038f2f10577e8c0",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/081-ygo-alpha-982-canonical-pack-888-982.js",
+      "sha256": "3978b2f4b4493f07f1faf8b0c7f61ae9fd48493bc24bf0caef5b911463c3e2e0",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/051-ygo-alpha-780-stochastic-control-consolidated.js",
+      "sha256": "c1a2600c7012456145a53f9ff0b0bfba935be331b2a8355bb98a2cb971dc352f",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/016-ygo-alpha-664-parser-taxonomy-exact-dispatch-exhaustive.js",
+      "sha256": "a153d36938b4204632db9a90824a5677158c757b4591e68da75a1d7b21b6aa36",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/052-ygo-alpha-782-canonical-hardening.js",
+      "sha256": "976f6dd1542259ea494f268de9dc64e8c09ce96d73a6b39d375010426515f3a8",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/049-ygo-alpha-774-authority-consolidated.js",
+      "sha256": "c1f79937d2fca9971245e310faf252082b771e4b9ada4a54fe372050dd2e75eb",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/067-ygo-alpha-844-canonical-runtime-consolidation.js",
+      "sha256": "ee21f0495605a511ca65124853d69fd830999754411e4d6ec0d5c6ddb6fe74c8",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/012-ygo-alpha-652-consolidated-fixture-runtime.js",
+      "sha256": "4c96be8678ea7fce9b908f266a35fb9bd48747f6a9a0ca8fe998849d7bfd54e9",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/008-ygo-alpha-657-pack-403-522.js",
+      "sha256": "13e07557929c1527ab6cc3ac937ba67258d2e8b8b6f923a68d1fc8d46715b300",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/062-ygo-alpha-817-final-pack-and-coverage-backlog.js",
+      "sha256": "7fcd730b3e01a487ec9c82ae50aeac7a66c0bde32f7375abf483574af0636ba5",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/037-ygo-alpha-686-timestamp-canonical-exhaustive.js",
+      "sha256": "fcdd40e3796dda908720233d9d1d3592863d075552dbc4f3508c06a24d82dd7a",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/053-ygo-alpha-787-banlist-transition-release.js",
+      "sha256": "26f53de7faa850e3b5a7b9ef800aa75430800b3888836c9b29d106b24431d96c",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/061-ygo-alpha-817-pack-808-816.js",
+      "sha256": "402a42dc75cd677956f19394a494a9014edcdb93f81ce031e9335f5f1c697ceb",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/080-ygo-alpha-883-modern-condition-exact-bridge.js",
+      "sha256": "f35f8a8e86aea6265da47e0d5db6221f8799b4df0d8814122723be9a8fd0e8db",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/066-ygo-alpha-841-reconciliation-final-authority.js",
+      "sha256": "91cbcf77a9890cdddcb08e134cf735c65653de6bd1616f701bb9ac68097e3497",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/063-ygo-alpha-824-pack-818-823.js",
+      "sha256": "87f64be3d87c2e7243aa2dd30aa6516cd41d316b924fbf11293228368e3d731a",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/036-ygo-alpha-685-stake-your-soul-exact.js",
+      "sha256": "f5b1a93bdc40fd7802ecd0feb1af781a7cbc2733b9735a2211dbf4e74e40bbf0",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/058-ygo-alpha-799-shuffle-order-integrity.js",
+      "sha256": "d015c8dd26ed21372900553e31d8a27c62e50326fb4a143eb1651d0d627bd622",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/078-ygo-alpha-881-state-condition-expansion.js",
+      "sha256": "86f12c5b8b0dca55f502a2e7f00da1b5ff5860d995ce4b10c682989a2781fa29",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/070-ygo-alpha-849-search-truth-top5-authority.js",
+      "sha256": "6c3f7be7340fe10f2804229dcf61576ce57abb8d40e94c9d69080e5aa9c54cf7",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/019-ygo-alpha-668-parser-cost-turn-taxonomy.js",
+      "sha256": "2fc43b22d359b67c781a8363297a01553ec078fa4ee2e4f5ac526c1057ab4e45",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/022-ygo-alpha-671-self-contained-taxonomy-complete.js",
+      "sha256": "ca41533b384122652eccf46bcc70c351cdcdb7cb85f9abb2d660fef8838986c2",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/046-ygo-alpha-757-prioritized-coverage.js",
+      "sha256": "4f1821928bb444d3cba1b31748b49a28421b8d7563c49331f30cef5bf8ef6602",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/002-ygo-alpha-243-whole-deck-optimizer.js",
+      "sha256": "6bf4269c6bbab17c693ed88b955986564bb7b8322e18fb537537d6f3ec0bc0b0",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/029-ygo-alpha-678-exhaustive-performance-and-cert-semantics.js",
+      "sha256": "74b30bdc1a21e2d95bffa5e9ca164d49f5c857fcfc5c3dc0d1c2a21fd737b676",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/033-ygo-alpha-682-depth4-extra-exact-candidates.js",
+      "sha256": "8a7c60febde1935e07858348785940d85db5c6c97b488cb81d5abd05cd2a760b",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/020-ygo-alpha-669-self-contained-exhaustive-parser.js",
+      "sha256": "e789a967d491fd3cd151bfcc2ee919a2933ddf37d7b73ecd449b0d1a4bdbf166",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/017-ygo-alpha-666-dynamic-engine-exhaustive-enumerator.js",
+      "sha256": "aab47229be08afc6fc75a063e2b33628e325be3a91cbacb975e23fbf5e17c3b3",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/009-ygo-alpha-657-pack-543-593.js",
+      "sha256": "6220cfde3741620a7af0ab305f948418592135917df40e883b09c04c37ea372c",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/071-ygo-alpha-851-local-archetype-format-authority.js",
+      "sha256": "8ccafab3fadba83e4901d6f7506d06c8b163efcb60ad80c7124bc223f982b12f",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/014-ygo-alpha-655-bounded-exhaustive-search.js",
+      "sha256": "36cc31e172ff2a438f66ffc19302ff5ffa1db5c0f6840193ab5ac7d9d15a1be6",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/082-ygo-alpha-984-universal-closure-runtime.js",
+      "sha256": "a013c7835a71108deedfc036a0620b3b48c04fdab0a36e76b2bd434a6da1a79d",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/057-ygo-alpha-798-modal-domain-certificate.js",
+      "sha256": "9ab8e31ebc0a1c0f792ff9455228616e95851141c5ff1c77a1984f1adedd9a4e",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/068-ygo-alpha-846-canonical-catalog-active-deck-gate.js",
+      "sha256": "f051df18544a7dbef5d75ccb1bb3ab096bad7cf87b4892f9775a4a8d61891ad5",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/024-ygo-alpha-673-exact-state-dedup-material-recipe.js",
+      "sha256": "fbbb0b30fbfcba7edc22f9635f7118f9f2619a7bc5eee5e5f7604458c103b2a6",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/065-ygo-alpha-840-pack-835-839.js",
+      "sha256": "210124e9f874bb12ae5c7611a3e7136c2d1f6f0cee451dc9388fedd9d04d7456",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/026-ygo-alpha-675-summary-restriction-taxonomy.js",
+      "sha256": "56aa5e6d8d939b44081de0a51b69781e8a2204555b256b9531c79176cf99cff5",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/013-ygo-alpha-654-self-contained-corpus-certificate.js",
+      "sha256": "603fb6c591b36f4b8e0a0980ec9a39788c700c52f460a2a4edfa4ef613e958dc",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/038-ygo-alpha-687-fiendsmith-tract-exact.js",
+      "sha256": "5591c096e43b6be3821214de2fc87800528dfbd399256cb7784233c1544c5a6b",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/040-ygo-alpha-723-consolidated-exact-core.js",
+      "sha256": "12366b6b579d2c87bc10eb13d4e8866f73c066cac09dea4297e510ccb1499256",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/010-ygo-alpha-653-pack-557-620.js",
+      "sha256": "eac6edaa500eef0c569aef3e9ccd6a9f8c4f379a67bab164b9b4186e05f49493",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/084-ygo-alpha-986-trigger-condition-usage-exact.js",
+      "sha256": "7f1a9d962c14ebe62caf6f7d848d624510b100add0898256819c6fcece48a922",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/069-ygo-alpha-848-opponent-ydk-matchup-authority.js",
+      "sha256": "c691440b079cb79fbc47b5171088e436f57e08e3121a1c73c6d54e5cf6dcd24e",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/034-ygo-alpha-683-text-material-exact-prefilter.js",
+      "sha256": "7141cc0cf10bf8394d8549eefcc0484e738395e1d0a1c8e7f8ae43ad5c5d7620",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/030-ygo-alpha-679-collision-safe-state-key-memory.js",
+      "sha256": "3ff2663e743001df77fc779f9c790ca6eebecf7096de1be7f1886b196022952a",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/054-ygo-alpha-788-format-mechanics-certification.js",
+      "sha256": "3d086f7d565fc089161b3e034abe3a4cab8af611ee7bb240d4e9cf00a12f672f",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/055-ygo-alpha-789-excavate-branch-engine.js",
+      "sha256": "29393df727f9247a601e48085bc5128dc50503d9dc9413618d261ca88db8f7fd",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/031-ygo-alpha-680-kings-sarcophagus-exact.js",
+      "sha256": "7317c8924d893a0b301d8a10728170d3bf43350447ab4f975b793357d7ef5f7a",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/018-ygo-alpha-667-fallen-virtuous-exact-facade.js",
+      "sha256": "19aabf63e4057a911fb8a634002eab405b19c1072146bc0f7d6d243d7aa61dd4",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/025-ygo-alpha-674-main-phase-battle-window-gate.js",
+      "sha256": "3ac2efd5866da1b1169cfe6f49370fb8318405f622fa87302473c94ccc873f7a",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/056-ygo-alpha-790-range-target-integration.js",
+      "sha256": "305edd88aa427dc4f64999245ecfdda296395cf99aa179eda2324897d6bbf470",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/045-ygo-alpha-756-verified-choice-causal.js",
+      "sha256": "a2ae8902c34a31e15d5e9fe99b0127f27f97ca2b07234ba9bb8859e0f5af9943",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/001-ygo-alpha-239-functional-layer.js",
+      "sha256": "30ab1d8273a1355f11f434f7c6ef741dc3d02c20b48ba5eb6ece4835c63ea92b",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/032-ygo-alpha-681-kings-sarc-summary-normalization.js",
+      "sha256": "7bf13520f35489374844409dd5ace7831562bdf11455956d8b1b06825cab1008",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/015-ygo-alpha-656-causal-scoring-v3.js",
+      "sha256": "d4490b4f9bab430a5521aaf28e6cac30fe614193f7e50651b3e1b1a5aa8b3653",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/077-ygo-alpha-879-self-bound-movement-exact.js",
+      "sha256": "0b9dfb167fa57e64f41d850c4865c7268490db987320a1b9e07e11993e4d7dc2",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/073-ygo-alpha-865-pack-862-864.js",
+      "sha256": "1677639035ad922e474fa2a8ef3926c2f72a1f5e1a022dc046dfb5c9e5762343",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/079-ygo-alpha-882-source-self-relocation-exact.js",
+      "sha256": "2556f59337faf4df91a00d26fa87a57dc8f20577b0abcdee7a864ee8ad38ada6",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/085-ygo-alpha-1216-canonical-release.js",
+      "sha256": "627048b961071adfd173025d7503655bd3357f64d7bd922af7ae3091dc0f4664",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/021-ygo-alpha-670-token-passive-opponent-turn-taxonomy.js",
+      "sha256": "01883f6d13f7af79b316ab886af96dd9250c00552c63a90fa62db4b0d453285e",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/048-ygo-alpha-770-replacement-continuous-dynamic-risk-consolidated.js",
+      "sha256": "79bf5e54b2283aa6c773a5ae0e4cca77a3695a07a8e68acde968c117e3cbd126",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/043-ygo-alpha-749-consolidated-decision-runtime.js",
+      "sha256": "50f7d746176e69c0dd6def2ff7c621a33a856d139bfbade4f32577ee7ff07014",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/050-ygo-alpha-775-catalog-coverage-authority.js",
+      "sha256": "df25b93b61501033b4b73956721ca46f06995d1b358e526f02c15b0aec191d28",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/086-ygo-alpha-1217-truth-audit.js",
+      "sha256": "1320f994eb197d62ff23f5bba28d9b76bf686f381bbd0a12fa40ee7bf1d03f12",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/075-ygo-alpha-872-universal-strict-coverage.js",
+      "sha256": "9732c680276bcae976d904918c6c65545c4ba43f77a1cf7562a63c4fd1e4afcb",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/083-ygo-alpha-985-exact-cost-target-top5.js",
+      "sha256": "a686364d3d93dd5258c07ba1df42d8ac0bde1a7438b1210c0bb0c6b99da4d5dd",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/064-ygo-alpha-834-pack-825-833.js",
+      "sha256": "45ae55ec33b34e1b6efc5c3630e79bb7f7c603d3df2868affc68dfc092ce61b5",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/011-ygo-alpha-644-bounded-corpus-start-main1-random-extra-composite-runtime.js",
+      "sha256": "4be826b365b971497c45f0e723db118e7867ce8ad4c09f343c9ef1c24f0802ce",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/042-ygo-alpha-745-causal-horizon-consolidated.js",
+      "sha256": "2c65bd7a9410e6389e6a8caa4a02a806aa605185b3914830a7fe580e76b418d4",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/060-ygo-alpha-802-release-gate-consolidation.js",
+      "sha256": "0c05e28385fea55bad41184ef81412b2ed73a67c8bdf260cc973046ae30db08b",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/072-ygo-alpha-859-pack-854-858.js",
+      "sha256": "49f64cf19f420b9b98f57200b1733b00773f01e09ba4cd417fbcc854c0d6c9ac",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/007-ygo-alpha-657-pack-364-376.js",
+      "sha256": "7d6aa96d0642ec30d028c0a719af4ba548734ff00249cd4d841cff7773254239",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/047-ygo-alpha-764-high-impact-resource-consolidated.js",
+      "sha256": "920678bbc8918c04bdb5d4cdac85f66b61e8b9fe58fd0b7d0ab6f7abf949b5ad",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/028-ygo-alpha-677-domain-exhaustion-rock-exact.js",
+      "sha256": "926f5f61bdee58f857aeff46d2ed36a053cdc0e73827f293fbd1cbb064667610",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/087-ygo-alpha-1218-opening-provenance-crosscheck.js",
+      "sha256": "56af97fd34402731120a1f294dc92c96b9cbd51f5c1de9748f67058e31934add",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/027-ygo-alpha-676-depth3-matrix-certificate.js",
+      "sha256": "7621b76ac78bfdce852ad987e12fcc109b25548b79502e747028d3f36fea2351",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/076-ygo-alpha-877-pack-874-876.js",
+      "sha256": "4ac5d34142f139f6c4bd7e7b34875b730d0a448b68e5863bf4ccede6a9af9adf",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/modules/035-ygo-alpha-684-depth4-matrix-certificate.js",
+      "sha256": "8ac6142a712588a7d855d86a5a1742dfd531b09dbdbdbda57198cae32e4bd393",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/data-quality.js",
+      "sha256": "03031b5d78a5b7d2d219469d3ab0cf7731dd19ffa78c2b9d17ddcd6105d8a42c",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/blue-eyes-duel.js",
+      "sha256": "da9bba2aff9567bb77bd66a8424c7afd5e51bedbd4d0e95d639006e0a689e0e5",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/albaz-fusion.js",
+      "sha256": "82d2ff857e22359bbe8b031b2b7a3ca3ec42361aa8f9f1cdd7088eaf471c34c7",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/rules-workbench.js",
+      "sha256": "d4b413720ae451caf1188938beec2fc465403c89c8c10ef4b848a1933ff4d8f7",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/flip-effects.js",
+      "sha256": "a08ed020978db52895233c6b460f29a81f0160cb4329b6f79888d61260058a7c",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/release.js",
+      "sha256": "766c737dd7d6ea25f432863ec06fe52e7fc5ac3ea63bc9f15260ed7f43652466",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/format-editor.js",
+      "sha256": "c6c37c9ffaf6f163efb6a92d593724cdf6726905458a5e0116edafcdcc3b6238",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/banlist-updater.js",
+      "sha256": "507b5fa91267501019642fe1c51ac6a08a961492315a8500e6bf934989706407",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/accessibility.js",
+      "sha256": "fdc71df28cf469d8de0c8f64f2b915013e58a12724c8bc221a68b113e8b77d41",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/draw-sequences.js",
+      "sha256": "5220431575b713c04e2fe723fbefd4df357f9b131beda42eae274d58b6b7b43e",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/priority-responses-expanded.js",
+      "sha256": "d2a2925283a8959ddd628a1b8d14181364fc422c9eb251460ee77d608159332f",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/draw-continuation-workbench.js",
+      "sha256": "8c2ac25c77737f15060f5bcc3bd18f9d444ff3ec96f025d84808ea2532262d41",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/catalog-updater.js",
+      "sha256": "3afa2c3c4c5723147c2e0667138f5fb3e73b941b80191c666c9a0cfccae2c6a4",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/provenance.js",
+      "sha256": "f3327f81679c3c7958b8a73080778dced669b949e6af86eb102e6167ec7ce081",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/format-pools.js",
+      "sha256": "2aa1bdae242f7322b5347b5906cb38ec77d1237c09429ae167bfe272d3b10e09",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/pendulum-summon.js",
+      "sha256": "f655a72bedd7553b1f535a501d43c555c9e124a03416661a15ba9b98c0696c14",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/scenario-examples.js",
+      "sha256": "2c09474532cdf3667b1cabd4c22bd185bf50d84f65b0d54c9e5c00c43e2d182e",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/recommendations.js",
+      "sha256": "848ba9f3c4be35d7d313af7667cf5a7dc1993115ee7f0dadd15e025353730e3d",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/coverage.js",
+      "sha256": "8e23e7b707d249accf2fcf5c336e1db956df56372e43846be9bb6033026028bf",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/xyz-summon.js",
+      "sha256": "9f7165bb7cc42cd5c8c8e9fa801176a0014fb48ad0c40655f7ba062f07f121ee",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/combo-engine.js",
+      "sha256": "3a2bcb83b1c869a337ed13a96e3f7b9ed9dbdaa026cb8d468dbeef35030b0d32",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/app-updater.js",
+      "sha256": "7e2dc4cf9dd9527087e904e410fab8d1250cfcbe76d47529b4f5468cd833b151",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/combo-workbench.js",
+      "sha256": "842ae442b7b9338a0e5613ac8b2daa15822626d1bf43593f6889849c5b0626b9",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/stardust-synchro.js",
+      "sha256": "91edf4f3acce61722823ce1d832aadfc5a989b28d88a4e9fdc37f5543ffca37f",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/deck-identity-review.js",
+      "sha256": "7809a440ac35d5bd9996973b07008d48b80bf726d7306b16b1afd460d4584f03",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/advanced-workbench.js",
+      "sha256": "c184fd2b0bfe7fcf8893ab8885534a93a011ab9bd47f229a2705a1ba60d160fb",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/update-store.js",
+      "sha256": "fe2674990b0917034a2862ed306fa76245f9bd275bf8fe735f2550967fe57d68",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/draw-continuation.js",
+      "sha256": "496267217aecd9ad9f8ce517b31570bfe69deed8af0c5a8ea371660c97c23b7c",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/duel-phases.js",
+      "sha256": "8c6b21c38a2c29b0a1e1d208692016ec4f475a06f44e63dba1f3db6316c0211f",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/azure-synchro.js",
+      "sha256": "216efaf5d2d74daf4ff8143b5605d1460fa78766abd9e8b0c5d8b852d5952a58",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/strategy.js",
+      "sha256": "2cc81a04573a606d3b4369938f1815742c296b89e9505f986492735776a99640",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/updates.js",
+      "sha256": "09da95625b54786c46235f3ac0e1804128e6c72a7e2bd0482f7e5eb12fab9dee",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/monster-reborn.js",
+      "sha256": "1995f8c5b0be0a9db7edc77671099798ec8f541e216f0bcc49eb7d0bcea79daf",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/responses.js",
+      "sha256": "f18199ed5cb912c134ec96d8fb625da3ab3bbfd31a1c09365abc5fba28ed3417",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/evaluation.js",
+      "sha256": "d13b75af9613eac84f56f3f2a47ee8933f0afab88d8d08acb0b7e83c8559e4f0",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/priority-chain.js",
+      "sha256": "9d8edddb8efe2c78809a7916ee16119964083ff5db6d682cec282af9f495176a",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/archetypes-expanded.js",
+      "sha256": "ca208c57dfdeeae25cdbe27638bfe5702ba8055dcd47731ba6c839b62fdb47f1",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/search.js",
+      "sha256": "51b0dc3e7430157e1c4b9504e16e497efeeb5fc40b1e83b49867487eceb81f16",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/formats.js",
+      "sha256": "f41ed91dd77ac36479056536fa69a217589553a88e31353b74955604af818bef",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/draw-uncertainty.js",
+      "sha256": "b4eee06de6ae0685bc1384e344fd2b45adcc1464f63434fd80663921a0f01f5e",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/damage-step.js",
+      "sha256": "0c3aff485f83402f46d48a4bea33dd74f0302b2ec85ab5498321d5c53cc37e04",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/trigger-order.js",
+      "sha256": "a9d1095b7bc7c48c4e5a543eb854ff50d77b12065dd5cb4d490b615032c78337",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/archetypes.js",
+      "sha256": "f38386faaf1dcff4a1995f3b029a5a4f193cb7d6d1e1ba45bf605e83cdb20a31",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/priority-fusions.js",
+      "sha256": "5418809eaaf532cb74c0d33e8f181289e42043f5425bce0edd99f858e7d9067d",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/ui-state.js",
+      "sha256": "b6b21eb0885ea41cdbcb6873cb592f22b065901fddf6ad2b36b210422953bf41",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/legacy-mapping-evidence.js",
+      "sha256": "e49a6a62917848449c0017fa28cbf348ac95c3c8a4264aac02fb5c473005e5ae",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/catalog.js",
+      "sha256": "b4040efb6fdc9882487b027dabe9960812f49414a5f056396ae2a0ef479fb07a",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/metalfoes-effects.js",
+      "sha256": "cf51207efb71bc7934f6b1a0fb2f561db65c6e80c358d197a4c044e26d129b71",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/exports.js",
+      "sha256": "37fbce90748f607076b35618d29e62234793b67d499a0347523e61b6b3455983",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/app/card-profiles-expanded.js",
+      "sha256": "6f74ec313e7caed11d1209cde51a2c01bc6cce555d0f3b4268bdfad6036eada8",
+      "pass": true,
+      "error": null
+    },
+    {
+      "path": "src/vendor/sqlite/sql-wasm.js",
+      "sha256": "f1c84000dbc856c9d87f4f3aabc4d3654bd436165db4be3da13751db3a9c20d7",
+      "pass": true,
+      "error": null
+    }
+  ]
+}
