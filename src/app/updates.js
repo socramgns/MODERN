@@ -11,6 +11,20 @@ const busyAnalysis=()=>W.YGOComboWorkbench?.isBusy===true||W.YGOAdvancedWorkbenc
 const code=e=>String(e?.code||e?.message||e||'UPDATE_FAILED');
 const dataHash=()=>W.YGO_CATALOG_MANIFEST?.cardsSha256||W.YGO_BUILD_MANIFEST?.catalogSha256||null;
 const baseHash=()=>W.YGO_BUILD_MANIFEST?.catalogSha256||W.YGODataCatalog?.baseSnapshot?.()?.manifest?.cardsSha256||null;
+function persistedCatalogueHash(saved){
+ // A revision read after validation is not evidence that this tab validated
+ // against that durable catalogue. Normalize only references this build knows.
+ const value=saved.current??(saved.issues?.some(issue=>issue.slot==='current')?saved.previous:null);
+ if(value==null)return baseHash();
+ if(!plain(value))throw Error('UPDATE_STORAGE_STALE_CONTEXT');
+ if(value.schema==='ygo-embedded-catalogue-reference/v1'){
+  const history=W.YGODataCatalog.historicalStatisticsStatus?.(),legacy=history?.status==='BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW'&&history.recordCount>0&&value.cardsSha256===history.baselineCatalogueSha256;
+  if(value.cardsSha256===baseHash()||legacy)return baseHash();
+  throw Error('UPDATE_STORAGE_STALE_CONTEXT');
+ }
+ if(value.schema==='ygo-runtime-catalogue/v1'&&/^[a-f0-9]{64}$/.test(value.manifest?.cardsSha256||''))return value.manifest.cardsSha256;
+ throw Error('UPDATE_STORAGE_STALE_CONTEXT');
+}
 const notify=()=>{paint();W.dispatchEvent?.(new CustomEvent('ygo-updates-status',{detail:status()}));};
 function status(){const c=W.YGODataCatalog?.status?.()||{};return{schema:'ygo-update-status/v1',ready:S.ready,busy:S.busy,publishing:S.publishing,online:online(),automatic:S.settings.automatic,storage:W.YGOUpdateStore?.status?.()||{durable:false},catalogue:{cardCount:c.cardCount,expectedCount:c.expectedCount,cardsSha256:dataHash(),sourceCommit:c.sourceCommit||null,sourceVersion:W.YGO_CATALOG_MANIFEST?.sourceVersion||null,dataCheckedAt:c.runtimeCheckedAt||null,mode:c.runtimeActive?'UPDATED_TECHNICAL_SNAPSHOT':'EMBEDDED_BASE',lastCheck:clone(S.catalogueCheck),pending:!!S.pendingCatalogue},formats:Object.fromEntries(policy.formats.map(f=>[f,W.YGOFormats?.freshness?.(f,{online:online()})||null])),application:S.applicationCheck?clone(S.applicationCheck):null,last:clone(S.last),lastError:S.lastError,competitiveCertified:false,officialSourceCertified:false,automaticHtmlInstallation:false};}
 async function meta(channel,patch){try{return await W.YGOUpdateStore.setMeta(channel,patch)}catch(error){return{pass:false,error:code(error)}}}
@@ -51,17 +65,21 @@ async function validateBackup(input){await ready;try{
  if(!plain(value)||value.schema!=='ygo-analyzer-update-backup/v1'||value.officialSourceCertified!==false||!plain(value.integrity)||value.integrity.algorithm!=='SHA-256'||value.integrity.encoding!=='JSON.stringify/UTF-8')throw Error('INVALID_BACKUP_SCHEMA');
  const body=clone(value);delete body.integrity;if(await sha(body)!==value.integrity.sha256)throw Error('BACKUP_DIGEST_MISMATCH');
  if(!plain(value.application)||!Array.isArray(value.formats)||value.formats.length>Object.keys(W.YGOFormats.policies).length||!plain(value.settings)||typeof value.settings.automatic!=='boolean'||Object.keys(value.settings).some(k=>k!=='automatic'))throw Error('INVALID_BACKUP_CONTENT');
- let catalogue=value.catalogue;if(catalogue===null){if(value.baseCatalogueHash!==baseHash())throw Error('BACKUP_EMBEDDED_BASE_MISMATCH');}else{const validation=await W.YGODataCatalog.validateRuntimeSnapshot(catalogue);if(!validation.pass)throw Error(validation.status||'INVALID_BACKUP_CATALOGUE');catalogue=validation.payload||catalogue;}
+ const historical=W.YGODataCatalog.historicalStatisticsStatus?.(),previousEmbeddedBase=historical?.status==='BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW'&&historical.recordCount>0&&value.baseCatalogueHash===historical.baselineCatalogueSha256;
+ let catalogue=value.catalogue;if(catalogue===null){if(value.baseCatalogueHash!==baseHash()&&!previousEmbeddedBase)throw Error('BACKUP_EMBEDDED_BASE_MISMATCH');}else{const validation=await W.YGODataCatalog.validateRuntimeSnapshot(catalogue,{allowOriginalHistoricalStatistics:previousEmbeddedBase===true});if(!validation.pass)throw Error(validation.status||'INVALID_BACKUP_CATALOGUE');catalogue=validation.payload||catalogue;}
  const seen=new Set(),formats=[];for(const row of value.formats){if(!plain(row)||seen.has(row.format)||W.YGOFormats.keyOf(row.format)!==row.format)throw Error('INVALID_BACKUP_FORMAT');seen.add(row.format);const r=W.YGOFormats.validateSnapshot(row.format,row.snapshot,{requireIdentity:true});if(!r.pass)throw Error(r.status||'INVALID_BACKUP_FORMAT_SNAPSHOT');formats.push({format:row.format,snapshot:r.snapshot,metadata:{checkedAt:null,lastStatus:'BACKUP_IMPORTED_RECHECK_REQUIRED',snapshotIdentity:r.identity,providerId:r.snapshot.providerId||null}});}
  return{pass:true,status:'BACKUP_VALIDATED',backup:{...value,catalogue,formats},originalPreserved:true};
  }catch(error){return{pass:false,status:'BACKUP_REJECTED',error:code(error),previousPreserved:true}}
 }
-async function importBackup(input){const checked=await validateBackup(input);if(!checked.pass)return checked;if(S.busy||busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};
+async function importBackup(input){await ready;const activeCatalogueHash=dataHash(),checked=await validateBackup(input);if(!checked.pass)return checked;if(S.busy||busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};
  return publish(async()=>{const backup=checked.backup,entries=[{channel:'catalogue',payload:backup.catalogue,metadata:{lastStatus:'BACKUP_IMPORTED'}},...backup.formats.map(row=>({channel:'formats:'+row.format,payload:row.snapshot,metadata:row.metadata})),{channel:'settings',payload:backup.settings}];
-  const previous=[],expectedRevisions={};let committed=false,writtenRevisions=null;
+  const previous=[],expectedRevisions={};let committed=false,writtenRevisions=null,catalogueSaved=null;
   const restoreCurrent=async()=>{const c=await W.YGODataCatalog.restoreRuntimeSnapshot(),f=await W.YGOFormats.restore(),saved=await W.YGOUpdateStore.load('settings');S.settings=typeof saved.current?.automatic==='boolean'?{automatic:saved.current.automatic}:{automatic:policy.automatic===true};return c.pass===true&&f.pass===true;};
   try{
-   for(const entry of entries){const saved=await W.YGOUpdateStore.load(entry.channel);previous.push({channel:entry.channel,payload:saved.current,metadata:saved.meta});expectedRevisions[entry.channel]=saved.revision;}
+   for(const entry of entries){const saved=await W.YGOUpdateStore.load(entry.channel);if(entry.channel==='catalogue')catalogueSaved=saved;previous.push({channel:entry.channel,payload:saved.current,metadata:saved.meta});expectedRevisions[entry.channel]=saved.revision;}
+   // Guard both an already stale tab and a catalogue installed while the
+   // backup was being validated. CAS below protects changes after these reads.
+   if(activeCatalogueHash!==dataHash()||persistedCatalogueHash(catalogueSaved)!==activeCatalogueHash)throw Error('UPDATE_STORAGE_STALE_CONTEXT');
    const batch=await W.YGOUpdateStore.commitBatch(entries,{expectedRevisions});committed=true;writtenRevisions=Object.fromEntries(batch.channels.map(row=>[row.channel,row.revision]));
    const c=await W.YGODataCatalog.restoreRuntimeSnapshot(),f=await W.YGOFormats.restore();if(!c.pass||!f.pass)throw Error('BACKUP_PUBLICATION_FAILED');S.settings=clone(backup.settings);S.pendingCatalogue=null;S.catalogueCheck=null;S.lastError=null;S.last={pass:true,status:'BACKUP_RESTORED',at:new Date().toISOString()};return clone(S.last);
   }catch(error){

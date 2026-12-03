@@ -73,9 +73,9 @@ async function documentEvidence(W){
  const oldLedger=Q.reviewLedger(),evidence=await documentEvidence(W);assert.equal((await P.import(evidence)).pass,true);
  const savedEvidence=memory.get(P.storageKey),document=await H.startUI(),contextVersion=W.YGOUIState.contextVersion;
  const initialCoverage=C.report({main:[{id:74063034,qty:1},{id:86120751,qty:1}],extra:[],side:[]});
- await test('Baseline uncertainty remains 98 identities, 51 unknown-stat monsters and 32 review proposals',()=>{
-  assert.deepEqual([Q.report().counts.unresolvedIdentities,Q.report().counts.unknownMonsterStats,Q.report().counts.migrationProposals],[98,51,32]);
-  assert.equal(Q.report().officialIdentityCertified,false);assert.equal(P.status().officialIdentityCertified,false);assert(W.YGOUIState.getEvaluation());
+ await test('Reviewed baseline retains98 unresolved identities,3 unknown-stat monsters and32 proposals',()=>{
+  assert.deepEqual([Q.report().counts.unresolvedIdentities,Q.report().counts.unknownMonsterStats,Q.report().counts.migrationProposals],[98,3,32]);
+  assert.deepEqual(Array.from(Q.report().unknownMonsterStats,x=>x.id).sort((a,b)=>a-b),[100000620,101111010,101111011]);assert.equal(W.YGODataCatalog.historicalStatisticsStatus().currentlyApplied,48);assert.equal(baseManifest.historicalStatistics.patchedFieldCount,144);assert.equal(W.YGODataCatalog.historicalBaselineSnapshot().rows.filter(x=>(x[3]&1)&&[x[8],x[9],x[10]].some(v=>!Number.isFinite(v))).length,51);assert.equal(Q.report().officialIdentityCertified,false);assert.equal(P.status().officialIdentityCertified,false);assert(W.YGOUIState.getEvaluation());
   assert(initialCoverage.entries[0].actions.length>0);assert(initialCoverage.entries[1].actions.some(action=>action.id==='ALEISTER_SEARCH'));
  });
  const changed=clone(rows);changed.find(row=>row[0]===89631139)[8]=3100;changed.find(row=>row[0]===74063034)[2]+='\nSynthetic context regression fixture.';
@@ -98,7 +98,7 @@ async function documentEvidence(W){
   assert(events.some(event=>event.type==='ygo-ui-state-updated'&&event.detail.catalogSha256===candidate.manifest.cardsSha256&&event.detail.evaluation===null));
  });
  await test('New rows and changed statistics do not resolve legacy uncertainties or silently migrate review decisions',()=>{
-  const report=Q.report();assert.deepEqual([report.counts.unresolvedIdentities,report.counts.unknownMonsterStats,report.counts.migrationProposals],[98,51,32]);
+  const report=Q.report();assert.deepEqual([report.counts.unresolvedIdentities,report.counts.unknownMonsterStats,report.counts.migrationProposals],[98,3,32]);
   assert(report.unresolvedIdentities.every(row=>row.source.matchedToPinnedTechnicalSource===false&&row.source.pinned===null&&row.source.officialIdentityCertified===false));
   assert.equal(Q.reviewLedger().counts.decisionsRecorded,0);assert.equal(Q.reviewHistory().length,1);assert.equal(Q.reviewHistory()[0].status,'STALE_CATALOGUE_CONTEXT');
   assert.deepEqual(plain(Q.reviewHistory()[0].ledger),plain(oldLedger));assert.equal(Q.verifyReviewLedger(oldLedger).pass,false);assert.equal(Q.verifyDataEvidenceRequest(oldRequest).pass,false);

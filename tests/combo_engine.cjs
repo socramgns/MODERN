@@ -3,6 +3,7 @@
  * dated TCG restriction table. The table is a pinned application snapshot;
  * these tests do not independently authenticate a Konami publication. */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {webcrypto}=require('node:crypto');
 const ROOT=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(ROOT,p),'utf8'),json=p=>JSON.parse(read(p)),copy=structuredClone;
 async function harness(addon=false){
  const rows=json('src/data/cards.json'),manifest=json('src/data/catalog-manifest.json');
@@ -11,7 +12,8 @@ async function harness(addon=false){
  const table=JSON.parse(match[1]);
  const restrictions=Object.entries(table).flatMap(([max,names])=>names.map(name=>({name,max:Number(max)})));
  const W={YGO_CATALOG_MANIFEST:manifest,CARD_CATALOG:rows.map(r=>({id:Number(r[0]),name:r[1],desc:r[2],source:r[6]})),getEmbeddedDB:async()=>rows,dispatchEvent(){},BANLIST_PROFILES:{tcg:{date:'19/10/2026',data:restrictions}},YGO_BUILD_MANIFEST:{buildId:'node-source-test',catalogSha256:manifest.cardsSha256}};
- const ctx=vm.createContext({window:W,structuredClone,console,Date,Promise,setTimeout,clearTimeout,performance,CustomEvent:class{constructor(type,detail){this.type=type;this.detail=detail}}});
+ W.crypto=webcrypto;
+ const ctx=vm.createContext({window:W,structuredClone,console,Date,Promise,TextEncoder,Uint8Array,setTimeout,clearTimeout,performance,CustomEvent:class{constructor(type,detail){this.type=type;this.detail=detail}}});
  vm.runInContext(read('src/app/catalog.js'),ctx,{filename:'catalog.js'});await W.YGODataCatalog.ready;
  vm.runInContext(read('src/app/combo-engine.js'),ctx,{filename:'combo-engine.js'});
  if(addon)vm.runInContext(read('src/app/archetypes.js'),ctx,{filename:'archetypes.js'});

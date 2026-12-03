@@ -1,0 +1,4 @@
+# Preserve third-party source documents verbatim for their pinned receipts.
+*.h -text -eol whitespace=-blank-at-eol,-blank-at-eof
+*.cpp -text -eol whitespace=-blank-at-eol,-blank-at-eof
+*.lua -text -eol whitespace=-blank-at-eol,-blank-at-eof

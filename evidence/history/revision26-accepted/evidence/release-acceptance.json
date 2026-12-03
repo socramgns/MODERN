@@ -1,0 +1,43 @@
+{
+  "schema": "ygo-release-acceptance/v1",
+  "pass": true,
+  "revision": "2026.11-stable.26",
+  "candidateCommit": "d61648bb184eb0b58fa79c14252ff7c4a052fb61",
+  "sourceBranch": "entrega/analizador-yugioh-estable26",
+  "buildId": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
+  "htmlSha256": "883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2",
+  "bytes": 8814707,
+  "acceptedAt": "2026-12-02T05:09:46.392133+00:00",
+  "acceptanceMode": "OBSERVED_BOUND_REMOTE_CI_AND_PUBLISHED_FEED_WITH_LOCAL_WITNESSES",
+  "validatedRemoteGroups": 108,
+  "sourceJavaScriptFiles": 143,
+  "includedExampleCount": 32,
+  "remoteRunUrl": "https://github.com/socramgns/MODERN/actions/runs/46215484122",
+  "remoteCompactValidationSummaryObserved": true,
+  "fullRawRemoteReportDownloaded": false,
+  "upstreamRawReportHashRecomputed": false,
+  "remoteRawReportSha256Announced": "6b51e29220a29ce15f87a5c918fb2d4bedd235717c4fdb775659be8ebf048411",
+  "verifyJobSucceeded": true,
+  "publishJobSucceeded": true,
+  "feedPublicationVerified": true,
+  "feedCommit": "44d1e7e3e0a78adb04a1daa714ac955aa934fbe9",
+  "localParallelAttemptPassedGroups": 59,
+  "localParallelAttemptTotalGroups": 60,
+  "localInitialFailedGroups": [
+    "draw_sequences"
+  ],
+  "localIsolatedDrawRecheckPassed": true,
+  "localIsolatedDrawCases": 39,
+  "provisionalCompetitiveScore": true,
+  "externalCriteriaClosed": [],
+  "pendingCriteria": [
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31"
+  ],
+  "previousAcceptedRelease": "history/revision25-accepted/evidence/release-acceptance.json",
+  "evidenceIndex": "revision26/index.json",
+  "downloadUrl": "https://github.com/socramgns/MODERN/raw/d61648bb184eb0b58fa79c14252ff7c4a052fb61/Analizador_YuGiOh.html?download=1"
+}

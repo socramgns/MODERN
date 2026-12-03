@@ -1,5 +1,7 @@
 # Analizador Yu-Gi-Oh · revisión 26
 
+**R27 en validación:** integra la revisión histórica de estadísticas, las decisiones técnicas de identidad y evidencia Rush Legend en el mismo HTML. [Cambios y límites R27](docs/REVISION_DATOS_R27.md). La aceptación y los enlaces de R26 indicados abajo conservan su alcance original hasta completar la nueva validación.
+
 La aplicación se entrega en **un único HTML sin comprimir**: catálogo, editor, importación y exportación, análisis estructural, probabilidades y laboratorio de jugadas. Para usarla basta abrir el archivo en un navegador.
 
 R26 incorpora pools declarados con comprobación SHA-256, vista previa, guardado por formato, selección explícita, recuperación y reversión. Conserva las cartas de la baraja y comprueba de nuevo los pools incluidos en sesiones recuperadas. [Guía de pools](docs/USO_POOLS_REVISION26.md).

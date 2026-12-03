@@ -77,6 +77,19 @@ def rule_references(root=ROOT):
             'retrievalAuthenticatedInThisBuild': False}
 
 
+def historical_statistics(root=ROOT):
+    """Recheck the frozen historical CDB bytes and the exact shipped overlay."""
+    spec = importlib.util.spec_from_file_location('ygo_build_historical_review', root / 'tools/review_historical_stats.py')
+    reviewer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reviewer)
+    rows = json.loads((root / 'src/data/cards.json').read_bytes())
+    manifest = json.loads((root / 'src/data/catalog-manifest.json').read_bytes())
+    checked, metadata = reviewer.apply_review(rows, manifest, root=root)
+    if checked != rows or manifest.get('historicalStatistics') != metadata:
+        raise ValueError('The shipped historical statistics differ from the reviewed source bytes')
+    return reviewer, rows, metadata
+
+
 def legacy_mapping_evidence(root=ROOT):
     """Recheck stored secondary mapping bytes; this does not authenticate an origin."""
     directory = root / 'src/data/review/revision26'
@@ -86,7 +99,9 @@ def legacy_mapping_evidence(root=ROOT):
     receipt = value['receipt']
     if receipt.get('sourceRole') != 'SECONDARY_TECHNICAL_SCRIPT_RENAME_MAPPING':
         raise ValueError('Invalid legacy mapping evidence authority')
-    if receipt.get('binding', {}).get('catalogueSha256') != digest((root / 'src/data/cards.json').read_bytes()):
+    reviewer, rows, metadata = historical_statistics(root)
+    original = reviewer.reconstruct_baseline(rows, root=root)
+    if receipt.get('binding', {}).get('catalogueSha256') != digest(reviewer.encode(original)):
         raise ValueError('Legacy mapping review belongs to another base catalogue')
     sources = {row['repository']: row for row in receipt['sources']}
     payloads = [{'repository': 'ProjectIgnis/DeltaPuppetOfStrings',
@@ -169,6 +184,14 @@ def build():
     mapping_evidence = legacy_mapping_evidence()
     header = "window.YGO_BUILD_MANIFEST=" + js_json(build_manifest) + ";\nwindow.YGO_CATALOG_MANIFEST=" + js_json(catalog_manifest) + ";\nwindow.YGO_OFFICIAL_CONTEXT_VERIFICATION=" + js_json(verification) + ";\nwindow.YGO_RULE_REFERENCES=" + js_json(references) + ";\nwindow.YGO_UPDATE_SQLITE_ASSET=" + js_json(sqlite_asset) + ";\nwindow.YGO_UPDATE_POLICY=" + js_json(policy) + ";"
     header += "\nwindow.YGO_LEGACY_MAPPING_EVIDENCE=" + js_json(mapping_evidence) + ";"
+    identity_decisions = json.loads((ROOT / 'src/data/review/revision27/identity-decisions.json').read_bytes())
+    header += "\nwindow.YGO_LEGACY_IDENTITY_DECISIONS=" + js_json(identity_decisions) + ";"
+    legend_spec = importlib.util.spec_from_file_location(
+        'ygo_build_rush_legend', ROOT / 'src/data/review/revision27/format-sources/verify_rush_legend.py')
+    legend_verifier = importlib.util.module_from_spec(legend_spec)
+    legend_spec.loader.exec_module(legend_verifier)
+    legend_evidence = legend_verifier.load_evidence(ROOT)
+    header += "\nwindow.YGO_RUSH_LEGEND_EVIDENCE=" + js_json(legend_evidence) + ";"
     html = html.replace("@@BUILD_MANIFEST@@", header)
     extensions = []
     for path in manifest["extensions"]:

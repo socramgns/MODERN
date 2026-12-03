@@ -236,8 +236,23 @@
   }
 
   async function candidate(current,commit,config,downloads,SQL,verification,sourceVersion) {
-    const oldRows = current.rawRows(), previous = current.runtimeSnapshot()?.manifest || current.baseSnapshot().manifest;
+    const base = current.baseSnapshot(), oldRows = current.rawRows(), previous = current.runtimeSnapshot()?.manifest || base.manifest;
     if (!Array.isArray(oldRows) || !oldRows.length) fail('EMPTY_ACTIVE_CATALOGUE');
+    // A restored older runtime can still contain the original NULL statistics.
+    // The catalogue has already bound this narrow overlay to its embedded build;
+    // neither incoming CDBs nor a runtime manifest can create that authority.
+    const historicalStatus = current.historicalStatisticsStatus?.();
+    const historicalReview = historicalStatus?.status === 'BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW' &&
+      historicalStatus.recordCount > 0 ? base.manifest.historicalStatistics : null;
+    const retainedHistoricalRow = old => {
+      const reviewed = historicalReview && current.reviewedHistoricalRow?.(old[0]);
+      if (!Array.isArray(reviewed) || reviewed.length !== 15 || old.length !== 15) return [...old,...Array(15).fill(null)].slice(0,15);
+      const fields = new Set([8,9,10]);
+      // Keep every known value and the complete original identity. A conflict
+      // remains unchanged and is subject to the normal candidate validation.
+      if (!old.every((value,index) => fields.has(index) ? value === null || value === reviewed[index] : value === reviewed[index])) return old.slice();
+      return reviewed;
+    };
     const records = new Map(), sources = [], primary = new Map();
     for (const {file,bytes,sha} of downloads) {
       const parsed = parseSource(SQL,bytes,file);
@@ -258,7 +273,7 @@
         output.push(physical(found.row,old[1],found.file));
         if (found.row[1] !== old[1]) renamed[old[0]] = {canonicalName:found.row[1],legacyNames:[old[1]],source:found.file,passcodeMatched:true};
       } else {
-        output.push([...old,...Array(15).fill(null)].slice(0,15));
+        output.push(retainedHistoricalRow(old));
         missing.push({id:old[0],name:old[1],source:old[6],reason:'PASSCODE_NOT_IN_PINNED_BABELCDB_SNAPSHOT'});
       }
     }
@@ -282,6 +297,8 @@
       primarySourceCoverage:{source:'cards.cdb',sourceCommit:commit,recordCount:primary.size,representedPasscodes:primary.size,
         missingPasscodes:[],completeTechnicalSnapshot:true,officialAvailabilityVerified:false,
         scope:'PINNED_SECONDARY_TECHNICAL_PASSCODES_INCLUDING_ALTERNATIVE_IDENTITIES'}};
+    if (historicalReview) manifest.historicalStatistics = clone(historicalReview);
+    else delete manifest.historicalStatistics;
     // Historical restricted-name diagnostics are not a source of runtime card
     // identity. Keep the reviewed baseline notes; additions above are ID based.
     const payload = {schema:'ygo-runtime-catalogue/v1',hashEncoding:HASH_ENCODING,sourceCommit:commit,sourceVersion,

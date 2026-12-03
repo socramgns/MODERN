@@ -17,6 +17,8 @@
   const normalize = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   let rawById = new Map(), byId = new Map(), byName = new Map(), appliedArray = null;
   let baseRows = [], baseById = new Map(), runtime = null, operations = Promise.resolve();
+  let historicalRecords = new Map(), historicalBaselineRows = null;
+  let historicalReview = {status:'NO_REVIEWED_HISTORICAL_STATISTICS',recordCount:0,patchedFieldCount:0};
   let restoreStatus = {status:'NOT_CHECKED',issues:[]};
   let applying = false, readyResolve, readyReject, lastError = null;
   const ready = new Promise((resolve, reject) => { readyResolve = resolve; readyReject = reject; });
@@ -58,6 +60,64 @@
       pass:ids.length > 0 && families.length === 1, officialIdentityCertified:false};
   }
 
+  // The build checks the original SQLite and compact Python JSON bytes. Large
+  // integers can have a different, equivalent decimal spelling in ECMAScript
+  // (for example 2**62), so runtime JSON.stringify hashes are separate anchors.
+  // This immutable review pins both encodings and every unchanged original row;
+  // it never promotes a legacy identity to the current technical source.
+  const HISTORICAL_CATALOGUE_HASHES=Object.freeze({
+    baselineCatalogueSha256:'cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6',
+    reviewedCatalogueSha256:'0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f',
+    baselineRuntimeSha256:'34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f',
+    reviewedRuntimeSha256:'4a7d53760217f22f47eb2dfcb0a1cb4c9087572f1b1214c16667cf368c5ab323'
+  });
+  async function bindHistoricalStatistics(rows){
+    const review=baseManifest.historicalStatistics;
+    if(review===undefined)return;
+    const reject=code=>{throw Error('HISTORICAL_STATISTICS_'+code);};
+    if(!review||review.schema!=='ygo-reviewed-historical-statistics/v1'||review.authority!=='SECONDARY_HISTORICAL_TECHNICAL_DATABASE'||review.officialIdentityCertified!==false||review.officialAvailabilityVerified!==false||review.automaticRuleImplementation!==false||review.sourceMatchingPromoted!==false||review.statisticsOnly!==true)reject('AUTHORITY_INVALID');
+    if(Object.entries(HISTORICAL_CATALOGUE_HASHES).some(([key,value])=>review[key]!==value)||review.catalogueHashEncoding!=='PYTHON_JSON_COMPACT/UTF-8'||review.runtimeHashEncoding!=='JSON.stringify/UTF-8'||!/^[a-f0-9]{64}$/.test(review.reviewSha256||'')||review.reviewedCatalogueSha256!==baseFingerprint||await sha256(rows)!==review.reviewedRuntimeSha256)reject('CATALOGUE_BINDING_INVALID');
+    if(!Array.isArray(review.records)||!review.records.length||review.records.length>10000||review.recordCount!==review.records.length||!Array.isArray(review.sources)||!review.sources.length||review.sources.length>100)reject('REVIEW_SHAPE_INVALID');
+    const sources=new Map();for(const source of review.sources){
+      if(!source||typeof source.sourceId!=='string'||!source.sourceId||sources.has(source.sourceId)||!/^[a-f0-9]{40}$/.test(source.commit||'')||!/^[a-f0-9]{64}$/.test(source.sha256||'')||!/^[a-f0-9]{40}$/.test(source.gitBlob||'')||!Number.isSafeInteger(source.bytes)||source.bytes<16||source.bytes>32*1024*1024||typeof source.path!=='string'||!source.path.endsWith('.cdb')||source.path.split('/').some(part=>!part||part==='.'||part==='..')||source.url!=='https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/'+source.commit+'/'+source.path)reject('SOURCE_RECEIPT_INVALID');
+      sources.set(source.sourceId,source);
+    }
+    const original=clone(rows),index=new Map(original.map(row=>[row[0],row])),records=new Map(),fields=new Map([[8,'atk'],[9,'defOrLinkMarkers'],[10,'packedLevel']]);let patched=0;
+    for(const record of review.records){
+      const row=index.get(record?.id);if(!row||records.has(record.id)||!unknownSourceIds.has(record.id)||record.typeBits!==row[3]||!(row[3]&1)||record.name!==row[1]||!Array.isArray(record.patchedFields)||!record.patchedFields.length||record.patchedFields.length>3||!Array.isArray(record.sourceIds)||!record.sourceIds.length||new Set(record.sourceIds).size!==record.sourceIds.length||record.sourceIds.some(id=>!sources.has(id)))reject('RECORD_INVALID');
+      const seen=new Set();for(const patch of record.patchedFields){
+        if(!fields.has(patch?.index)||seen.has(patch.index)||patch.field!==fields.get(patch.index)||patch.from!==null||!Number.isSafeInteger(patch.to)||patch.to<(patch.index===10||patch.index===9&&(row[3]&0x4000000)?0:-2)||patch.to>(patch.index===10?4294967295:2147483647)||row[patch.index]!==patch.to)reject('PATCH_INVALID');
+        seen.add(patch.index);row[patch.index]=patch.from;patched++;
+      }
+      for(const [i,name]of fields){if(record.originalStatistics?.[name]!==row[i]||record.statistics?.[name]!==rows.find(value=>value[0]===record.id)[i])reject('STATISTIC_BINDING_INVALID');}
+      if(await sha256(row)!==record.originalRowSha256)reject('ORIGINAL_ROW_HASH_MISMATCH');
+      records.set(record.id,freeze(clone(record)));
+    }
+    if(review.patchedFieldCount!==patched||await sha256(original)!==review.baselineRuntimeSha256)reject('ORIGINAL_CATALOGUE_HASH_MISMATCH');
+    historicalRecords=records;historicalBaselineRows=freeze(original);historicalReview=freeze({...clone(review),status:'BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW',sourceBytesRecheckedInBrowser:false});
+  }
+  function historicalBaselineSnapshot(){
+    return historicalBaselineRows?{schema:'ygo-historical-catalogue-baseline/v1',rows:clone(historicalBaselineRows),catalogueSha256:historicalReview.baselineCatalogueSha256,cardsSha256:historicalReview.baselineCatalogueSha256,hashEncoding:'ORIGINAL_BUILD_BYTES',catalogueHashEncoding:historicalReview.catalogueHashEncoding,baselineRuntimeSha256:historicalReview.baselineRuntimeSha256,reviewedRuntimeSha256:historicalReview.reviewedRuntimeSha256,runtimeHashEncoding:historicalReview.runtimeHashEncoding,reviewSha256:historicalReview.reviewSha256,reviewedCatalogueSha256:historicalReview.reviewedCatalogueSha256,authority:'SECONDARY_HISTORICAL_TECHNICAL_DATABASE',officialIdentityCertified:false}:null;
+  }
+  function reviewedHistoricalRow(id){return historicalRecords.has(Number(id))?clone(baseById.get(Number(id))||null):null;}
+  function historicalVariant(row,retained,options={}){
+    const record=historicalRecords.get(row?.[0]),reviewed=record&&baseById.get(record.id);
+    if(!record||!reviewed||!retained)return false;
+    const original=clone(reviewed);for(const patch of record.patchedFields)original[patch.index]=patch.from;
+    // These are two complete, build-bound row variants. No partially restored
+    // fields, changed identity or conflicting known value can enter the branch.
+    return same(row,reviewed)&&same(retained,original)||
+      (options.restoring===true||options.allowOriginalHistoricalStatistics===true)&&same(row,original)&&same(retained,reviewed);
+  }
+  function historicalStatisticsEvidence(id){
+    const record=historicalRecords.get(Number(id)),row=rawById.get(Number(id));if(!record)return null;
+    const applied=!!row&&unknownSourceIds.has(record.id)&&row[1]===record.name&&row[3]===record.typeBits&&record.patchedFields.every(patch=>row[patch.index]===patch.to);
+    return{schema:'ygo-card-historical-statistics-evidence/v1',id:record.id,typeBits:record.typeBits,applied,status:applied?'REVIEWED_SECONDARY_HISTORICAL_STATISTICS':'REVIEW_AVAILABLE_NOT_APPLIED_TO_ACTIVE_ROW',reviewSha256:historicalReview.reviewSha256,baselineCatalogueSha256:historicalReview.baselineCatalogueSha256,reviewedCatalogueSha256:historicalReview.reviewedCatalogueSha256,catalogueHashEncoding:historicalReview.catalogueHashEncoding,baselineRuntimeSha256:historicalReview.baselineRuntimeSha256,reviewedRuntimeSha256:historicalReview.reviewedRuntimeSha256,runtimeHashEncoding:historicalReview.runtimeHashEncoding,patchedFields:clone(record.patchedFields),sources:clone(historicalReview.sources.filter(source=>record.sourceIds.includes(source.sourceId))),sourceBytesRecheckedInBrowser:false,officialIdentityCertified:false,sourceMatchingPromoted:false,automaticRuleImplementation:false};
+  }
+  function historicalStatisticsStatus(){
+    return{schema:'ygo-historical-statistics-status/v1',status:historicalReview.status,recordCount:historicalRecords.size,currentlyApplied:[...historicalRecords.keys()].filter(id=>historicalStatisticsEvidence(id)?.applied).length,patchedFieldCount:historicalReview.patchedFieldCount||0,reviewSha256:historicalReview.reviewSha256||null,baselineCatalogueSha256:historicalReview.baselineCatalogueSha256||null,reviewedCatalogueSha256:historicalReview.reviewedCatalogueSha256||null,catalogueHashEncoding:historicalReview.catalogueHashEncoding||null,baselineRuntimeSha256:historicalReview.baselineRuntimeSha256||null,reviewedRuntimeSha256:historicalReview.reviewedRuntimeSha256||null,runtimeHashEncoding:historicalReview.runtimeHashEncoding||null,authority:'SECONDARY_HISTORICAL_TECHNICAL_DATABASE',officialIdentityCertified:false,sourceMatchingPromoted:false};
+  }
+
   function enrich(card) {
     if (!card || typeof card !== 'object') return card;
     const id = Number(card.id ?? card.cardId), raw = rawById.get(id);
@@ -78,13 +138,16 @@
       card.catalogueFingerprint = fingerprint;
       card.metadataSourceCommit = null;
       card.metadataSourceVersion = null;
-      if(raw && raw.slice(7).every(value=>value==null)){
-        card.statsKnown = Number(raw[3]) & 1 ? false : null;
-        for(const field of ['atk','def','level','rank','linkval','scaleL','scaleR'])card[field]=null;
-        card.statsStatus='DATOS_DESCONOCIDOS';
-      }
+      const evidence=historicalStatisticsEvidence(id),bits=Number(raw?.[3]),packed=raw?.[10],known=!!(bits&1)&&[raw?.[8],raw?.[9],packed].every(Number.isFinite);
+      card.typeBits=bits;card.statsApplicable=!!(bits&1);card.statsKnown=bits&1?known:null;
+      card.atk=known?raw[8]:null;card.defApplicable=!(bits&0x4000000);card.def=known&&card.defApplicable?raw[9]:null;
+      card.questionAtk=known&&raw[8]===-2;card.questionDef=known&&raw[9]===-2;card.printedAtk=card.questionAtk?'?':card.atk;card.printedDef=card.defApplicable?(card.questionDef?'?':card.def):null;
+      card.linkMarkers=known&&bits&0x4000000?raw[9]:0;card.level=known?(bits&(0x800000|0x4000000)?0:packed&255):null;card.rank=known&&bits&0x800000?packed&255:known?0:null;card.linkval=known&&bits&0x4000000?packed&255:known?0:null;card.scaleL=known?(packed>>>24)&255:null;card.scaleR=known?(packed>>>16)&255:null;
+      card.statsStatus=!(bits&1)?'NO_APLICA':evidence?.applied?'ESTADISTICAS_HISTORICAS_SECUNDARIAS_REVISADAS':known?'ESTADISTICAS_HEREDADAS_SIN_COTEJO':'DATOS_DESCONOCIDOS';
+      if(evidence)card.historicalStatisticsEvidence=evidence;else delete card.historicalStatisticsEvidence;
       return card;
     }
+    delete card.historicalStatisticsEvidence;
     const typeBits = Number(raw[3]), packed = Number(raw[10]);
     card.typeBits = typeBits;
     if (typeof W.decodeCDBType === 'function') card.type = W.decodeCDBType(typeBits);
@@ -246,6 +309,7 @@
       }
       if(!/^[a-f0-9]{64}$/.test(m.cardsSha256||'')||await sha256(rows)!==m.cardsSha256)bad('CATALOGUE_HASH_MISMATCH');
       if(m.cardCount!==rows.length)bad('CATALOGUE_COUNT_MISMATCH');
+      if(m.historicalStatistics!==undefined&&(!historicalRecords.size||!same(m.historicalStatistics,baseManifest.historicalStatistics)))bad('HISTORICAL_STATISTICS_METADATA_MISMATCH');
       const index=new Map(),aliases={},sourceFamilies={},unknown=new Map();
       if(!Array.isArray(m.unmatchedLegacyRows))bad('UNMATCHED_ROWS_REQUIRED');
       for(const entry of m.unmatchedLegacyRows||[]){if(!Number.isSafeInteger(entry?.id)||unknown.has(entry.id))bad('INVALID_UNMATCHED_ROW');else unknown.set(entry.id,entry);}
@@ -264,7 +328,7 @@
           // Reopening its integrity-checked stored snapshot retains that physical
           // identity as unresolved; it does not turn it into a new usable profile.
           const historical=options.restoring&&source==='cards.cdb'&&(m.addedPrimarySourceMatches||[]).some(entry=>entry.id===id&&entry.name===row[1]&&entry.source==='cards.cdb'&&(typeof entry.firstSourceCommit==='string'&&/^[a-f0-9]{40}$/.test(entry.firstSourceCommit)||entry.firstSourceCommit===null&&/^sha256:[a-f0-9]{64}$/.test(entry.firstSourceVersion||'')));
-          if(retained?!same(row,retained):!historical)bad('UNRESOLVED_IDENTITY_OR_STATS_REWRITTEN',id);
+          if(retained?!same(row,retained)&&!historicalVariant(row,retained,options):!historical)bad('UNRESOLVED_IDENTITY_OR_STATS_REWRITTEN',id);
           const entry=unknown.get(id);if(entry.name!==row[1]||entry.source!==source)bad('UNMATCHED_IDENTITY_MISMATCH',id);
         }else{
           for(const field of [3,4,7,8,9,10,12,13,14])if(!Number.isInteger(row[field])||!Number.isFinite(row[field]))bad('TECHNICAL_NUMBER_REQUIRED',id);
@@ -272,6 +336,10 @@
         }
         if(!Number.isSafeInteger(row[5])||row[5]<0)bad('SOURCE_TIMESTAMP',id);
         if(Number.isInteger(row[13])&&row[13]>0)aliases[id]=row[13];
+      }
+      if(historicalRecords.size){
+        const hasReviewed=rows.some(row=>historicalRecords.has(row?.[0])&&unknown.has(row[0])&&same(row,baseById.get(row[0])));
+        if(hasReviewed&&!same(m.historicalStatistics,baseManifest.historicalStatistics))bad('HISTORICAL_STATISTICS_METADATA_REQUIRED');
       }
       const required=options.restoring?baseById:rawById;
       for(const [id] of required)if(!index.has(id))bad('RETAINED_ID_REMOVED',id);
@@ -312,7 +380,9 @@
     return status();
   }
   const baseMarker=()=>({schema:'ygo-embedded-catalogue-reference/v1',cardsSha256:baseFingerprint});
-  const isBaseMarker=value=>value?.schema==='ygo-embedded-catalogue-reference/v1'&&value.cardsSha256===baseFingerprint;
+  const isLegacyBaseMarker=value=>!!historicalBaselineRows&&value?.schema==='ygo-embedded-catalogue-reference/v1'&&value.cardsSha256===historicalReview.baselineCatalogueSha256&&value.cardsSha256!==baseFingerprint;
+  const isBaseMarker=value=>value?.schema==='ygo-embedded-catalogue-reference/v1'&&(value.cardsSha256===baseFingerprint||isLegacyBaseMarker(value));
+  const baseReference=value=>isLegacyBaseMarker(value)?{code:'BASE_REFERENCE_RESOLVED_TO_CURRENT_BUILD',fromCatalogueSha256:value.cardsSha256,toCatalogueSha256:baseFingerprint,informational:true}:null;
   const serial=task=>{const job=operations.then(task,task);operations=job.catch(()=>{});return job;};
   async function installRuntimeSnapshot(payload,options={}){
     await ready;
@@ -347,7 +417,8 @@
         const staged=stagePublication(isBaseMarker(target)?null:freeze(target));
         const result=await store.rollback('catalogue',{expectedRevision:saved.revision});
         if(!same(result.current,target))throw Error('CATALOGUE_ROLLBACK_RACE');
-        return{pass:true,status:'CATALOGUE_ROLLED_BACK',durable:true,active:publish(staged,'RUNTIME_ROLLBACK')};
+        const resolved=baseReference(target);if(resolved)restoreStatus={status:resolved.code,issues:[resolved],baseReference:resolved};
+        return{pass:true,status:'CATALOGUE_ROLLED_BACK',durable:true,...(resolved?{baseReference:resolved}:{}),active:publish(staged,'RUNTIME_ROLLBACK')};
       }catch(error){lastError=String(error?.message||error);return{pass:false,status:'CATALOGUE_ROLLBACK_FAILED',error:lastError,previousPreserved:true};}
     });
   }
@@ -363,7 +434,7 @@
       }
       for(const [slot,value] of [['current',saved.current],['previous',saved.previous]]){
         if(!value)continue;
-        if(isBaseMarker(value)){restoreStatus={status:slot==='current'?'EMBEDDED_BASE_RESTORED':'CORRUPT_RUNTIME_USING_EMBEDDED_BASE',issues};if(options.publishBase)publish(stagePublication(null),restoreStatus.status);return{pass:true,...restoreStatus,active:status()};}
+        if(isBaseMarker(value)){const resolved=baseReference(value);restoreStatus={status:resolved?'BASE_REFERENCE_RESOLVED_TO_CURRENT_BUILD':slot==='current'?'EMBEDDED_BASE_RESTORED':'CORRUPT_RUNTIME_USING_EMBEDDED_BASE',issues:resolved?[...issues,{slot,...resolved}]:issues,...(resolved?{baseReference:resolved}:{})};if(options.publishBase)publish(stagePublication(null),restoreStatus.status);return{pass:true,...restoreStatus,active:status()};}
         const checked=await validateRuntimeSnapshot(value,{restoring:true});
         if(checked.pass){restoreStatus={status:slot==='current'?'RUNTIME_RESTORED':'LAST_GOOD_RUNTIME_RESTORED',issues};publish(stagePublication(freeze(checked.payload)),restoreStatus.status);return{pass:true,...restoreStatus,active:status()};}
         issues.push({slot,code:'INVALID_RUNTIME_CATALOGUE',errors:checked.errors});
@@ -382,7 +453,7 @@
       loaded:expectedCount > 0 && cards.length === expectedCount,
       sourceMatched:cards.filter(card => card.technicalSourceMatched).length,
       monsterCount:monsters.length,knownMonsterStats:monsters.filter(card => card.statsKnown === true).length,
-      unknownMonsterStats:monsters.filter(card => card.statsKnown !== true).length,
+      unknownMonsterStats:monsters.filter(card => card.statsKnown !== true).length,historicalStatistics:historicalStatisticsStatus(),
       unresolvedLegacyRows:manifest.unmatchedLegacyRows || [],
       restrictedNamesNotInCatalogue:manifest.restrictedNamesNotInRetainedCatalogue || [],
       aliases:Object.keys(manifest.aliases || {}).length,error:lastError,officialMetadataCertified:false,
@@ -439,7 +510,7 @@
     return result;
   };
   W.YGODataCatalog = Object.freeze({ready,get manifest(){return manifest;},status,apply,canonicalIdentity,resolveName,poolEvidence,auditDeck,
-    rawRows,baseSnapshot,runtimeSnapshot,validateRuntimeSnapshot,installRuntimeSnapshot,rollbackRuntimeSnapshot,restoreRuntimeSnapshot,resetRuntimeSnapshot,profileCompatible,profileCompatibility,
+    rawRows,baseSnapshot,runtimeSnapshot,historicalBaselineSnapshot,reviewedHistoricalRow,historicalStatisticsEvidence,historicalStatisticsStatus,validateRuntimeSnapshot,installRuntimeSnapshot,rollbackRuntimeSnapshot,restoreRuntimeSnapshot,resetRuntimeSnapshot,profileCompatible,profileCompatibility,
     lookup:id => byId.get(Number(id)) || null,
     // Legacy renderers mutate shared objects (for example race becomes a label).
     // Rules consumers receive a fresh copy restored from the pinned raw row.
@@ -452,6 +523,7 @@
       const rows = await W.getEmbeddedDB?.();
       if (!Array.isArray(rows) || rows.length !== expectedCount) throw new Error('CATALOGUE_MANIFEST_COUNT_MISMATCH');
       baseRows=freeze(clone(rows));baseById=new Map(baseRows.map(row=>[row[0],row]));
+      await bindHistoricalStatistics(baseRows);
       rawById = new Map(baseRows.map(row => [Number(row[0]),row]));
       if (W.__YGO_ENGINE_READY) await W.__YGO_ENGINE_READY;
       if (W.CARD_CATALOG?.length !== expectedCount) await (W.YGOAlpha984?.ensureCatalog984?.() || W.loadOfflineDB?.());

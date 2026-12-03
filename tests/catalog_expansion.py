@@ -73,7 +73,18 @@ class CatalogueExpansionTests(unittest.TestCase):
         self.assertEqual(len(self.by_id), len(self.rows))
         for entry in self.manifest['unmatchedLegacyRows']:
             self.assertEqual(self.by_id[entry['id']][1], entry['name'])
-            self.assertTrue(all(value is None for value in self.by_id[entry['id']][7:]))
+            row = self.by_id[entry['id']]
+            reviewed = {record['id']: record for record in self.manifest['historicalStatistics']['records']}
+            if entry['id'] in reviewed:
+                record = reviewed[entry['id']]
+                self.assertEqual(row[3], record['typeBits'])
+                self.assertEqual(row[6], entry['source'])
+                self.assertEqual(row[8:11], [record['statistics'][field] for field in ['atk', 'defOrLinkMarkers', 'packedLevel']])
+                self.assertTrue(all(row[index] is None for index in [7, 11, 12, 13, 14]))
+            else:
+                self.assertTrue(all(value is None for value in row[7:]))
+        self.assertEqual(len(self.manifest['historicalStatistics']['records']), 48)
+        self.assertEqual(self.manifest['unknownMonsterCount'], 3)
 
     def test_addition_ledger_uses_exact_primary_ids_and_names(self):
         additions = self.manifest['addedPrimarySourceMatches']

@@ -205,8 +205,17 @@ def run(url=None):
             check('data_quality_counts_are_derived_from_the_incorporated_catalogue',
                   data['counts']['catalogueRecords'] == 21986
                   and data['counts']['unresolvedIdentities'] == 98
-                  and data['counts']['unknownMonsterStats'] == 51
+                  and data['counts']['unknownMonsterStats'] == 3
+                  and sorted(row['id'] for row in data['unknownMonsterStats']) == [100000620, 101111010, 101111011]
                   and data['counts']['migrationProposals'] == 32, data['counts'])
+            historical = page.evaluate('''()=>{const baseline=YGODataCatalog.historicalBaselineSnapshot();return{status:YGODataCatalog.historicalStatisticsStatus(),baselineSha256:baseline.catalogueSha256,baselineUnknown:baseline.rows.filter(row=>(row[3]&1)&&[row[8],row[9],row[10]].some(v=>v===null)).length,patchedFieldCount:YGO_CATALOG_MANIFEST.historicalStatistics.patchedFieldCount};}''')
+            check('reviewed_stats_have48_exact_rows144_null_fields_and_original51_unknown_baseline',
+                  historical['status']['recordCount'] == historical['status']['currentlyApplied'] == 48
+                  and historical['patchedFieldCount'] == 144
+                  and historical['status']['sourceMatchingPromoted'] is False
+                  and historical['status']['officialIdentityCertified'] is False
+                  and historical['baselineSha256'] == 'cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6'
+                  and historical['baselineUnknown'] == 51)
             open_details(page, '#ygoDataQualityExport')
             with page.expect_download() as pending:
                 page.locator('#ygoDataQualityExport').click()

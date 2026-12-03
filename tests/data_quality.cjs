@@ -2,7 +2,7 @@
 /* Technical catalogue diagnostics are checked against the pinned SQLite audit,
  * not against fabricated statistics or a name-based passcode rewrite. */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),os=require('node:os');
-const {spawnSync}=require('node:child_process'),assert=require('node:assert/strict');
+const {spawnSync}=require('node:child_process'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
 const {harness,ROOT}=require('./combo_engine.cjs');
 const copy=structuredClone,load=fs.readFileSync(path.join(ROOT,'src/app/data-quality.js'),'utf8');
 const plain=x=>JSON.parse(JSON.stringify(x)),sorted=x=>Array.from(x).sort((a,b)=>a-b);
@@ -13,7 +13,7 @@ const plain=x=>JSON.parse(JSON.stringify(x)),sorted=x=>Array.from(x).sort((a,b)=
  vm.runInNewContext(load,{window:W,structuredClone,console},{filename:'data-quality.js'});
  const Q=W.YGODataQuality;assert(await Q.ready,'Shipped data-quality snapshot must initialize');
  const raw=await W.getEmbeddedDB(),manifest=JSON.parse(fs.readFileSync(path.join(ROOT,'src/data/catalog-manifest.json'),'utf8'));
- const baseline=plain(Q.report());
+ const baseline=plain(Q.report()),remainingStats=[100000620,101111010,101111011],historical=W.YGODataCatalog.historicalBaselineSnapshot();
  async function test(name,fn){try{await fn();tests.push({name,pass:true});}catch(error){tests.push({name,pass:false,error:error.stack});}}
  let oracle;
  await test('The independent pinned-CDB audit is available and checks its source hash before comparison',()=>{
@@ -31,7 +31,7 @@ const plain=x=>JSON.parse(JSON.stringify(x)),sorted=x=>Array.from(x).sort((a,b)=
   const r=Q.report(),c=r.counts;
   assert.equal(r.pass,true);assert.equal(c.catalogueRecords,raw.length);assert.equal(c.activeCatalogueRecords,W.CARD_CATALOG.length);
   assert.equal(c.catalogueRecords,21986);assert.equal(c.technicalSourceMatched+c.unresolvedIdentities,c.catalogueRecords);
-  assert.equal(c.technicalSourceMatched,21888);assert.equal(c.unresolvedIdentities,98);assert.equal(c.unknownMonsterStats,51);assert.equal(c.migrationProposals,32);
+  assert.equal(c.technicalSourceMatched,21888);assert.equal(c.unresolvedIdentities,98);assert.equal(c.unknownMonsterStats,3);assert.deepEqual(sorted(r.unknownMonsterStats.map(x=>x.id)),remainingStats);assert.equal(c.incidentEntries,133);assert.equal(c.migrationProposals,32);
   assert.equal(c.incidentEntries,c.unresolvedIdentities+c.unknownMonsterStats+c.migrationProposals);
   assert.equal(r.activeInventory.matchesShippedSnapshot,true);assert.equal(r.mutatesDeck,false);assert.equal(r.changesApplied,false);
  });
@@ -64,6 +64,12 @@ const plain=x=>JSON.parse(JSON.stringify(x)),sorted=x=>Array.from(x).sort((a,b)=
   }
   assert.equal(r.officialIdentityCertified,false);assert.equal(r.officialAvailabilityVerified,false);assert.equal(r.completeCardRules,false);assert.equal(r.competitiveCertified,false);
  });
+ await test('The historical review fills exactly48 original-ID rows and144 null fields without promoting source or identity',()=>{
+  const review=manifest.historicalStatistics,status=W.YGODataCatalog.historicalStatisticsStatus();assert(historical);assert.equal(historical.catalogueSha256,'cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6');assert.equal(historical.catalogueHashEncoding,'PYTHON_JSON_COMPACT/UTF-8');assert.equal(historical.runtimeHashEncoding,'JSON.stringify/UTF-8');assert.equal(historical.baselineRuntimeSha256,'34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f');assert.equal(createHash('sha256').update(JSON.stringify(historical.rows)).digest('hex'),historical.baselineRuntimeSha256);assert.notEqual(historical.baselineRuntimeSha256,historical.catalogueSha256);assert.notEqual(manifest.cardsSha256,historical.catalogueSha256);
+  assert.equal(review.recordCount,48);assert.equal(review.patchedFieldCount,144);assert.equal(status.recordCount,48);assert.equal(status.currentlyApplied,48);assert.equal(status.sourceMatchingPromoted,false);assert.equal(new Set(review.records.map(x=>x.id)).size,48);
+  const original=new Map(historical.rows.map(x=>[x[0],x]));let fields=0;for(const record of review.records){const before=original.get(record.id),current=raw.find(x=>x[0]===record.id),expected=copy(before);assert.equal(record.typeBits,before[3]);assert.equal(current[3],before[3]);for(const patch of record.patchedFields){assert([8,9,10].includes(patch.index));assert.equal(before[patch.index],null);assert.equal(patch.from,null);assert(Number.isSafeInteger(patch.to));expected[patch.index]=patch.to;fields++;}assert.deepEqual(current,expected);const card=W.YGODataCatalog.lookup(record.id),evidence=W.YGODataCatalog.historicalStatisticsEvidence(record.id);assert.equal(card.technicalSourceMatched,false);assert.equal(evidence.applied,true);assert.equal(evidence.sourceMatchingPromoted,false);assert.equal(evidence.officialIdentityCertified,false);assert.equal(evidence.automaticRuleImplementation,false);}
+  assert.equal(fields,144);assert.equal(historical.rows.filter(x=>(x[3]&1)&&[x[8],x[9],x[10]].some(v=>!Number.isFinite(v))).length,51);assert.deepEqual(sorted(manifest.unknownMonsterIds),remainingStats);assert.equal(Q.report().counts.unresolvedIdentities,98);assert.equal(Q.report().migrationProposals.length,32);
+ });
  await test('Known zero attack and question-mark technical values are not reclassified as missing statistics',()=>{
   const knownZero=raw.find(x=>(Number(x[3])&1)&&x[8]===0&&Number.isFinite(x[9])&&Number.isFinite(x[10]));
   const knownQuestion=raw.find(x=>(Number(x[3])&1)&&x[8]===-2&&Number.isFinite(x[9])&&Number.isFinite(x[10]));
@@ -76,7 +82,7 @@ const plain=x=>JSON.parse(JSON.stringify(x)),sorted=x=>Array.from(x).sort((a,b)=
   try{
    Object.assign(card,{name:'Invented presentation',source:'cards.cdb',technicalSourceMatched:true,statsKnown:true,atk:9000,def:9000,level:4});
    const r=Q.report(),row=r.unknownMonsterStats.find(x=>x.id===missing.id);
-   assert(row);assert.equal(row.name,missing.name);assert.deepEqual(plain(row.source),missing.source);assert.equal(r.counts.unknownMonsterStats,51);
+   assert(row);assert.equal(row.name,missing.name);assert.deepEqual(plain(row.source),missing.source);assert.equal(r.counts.unknownMonsterStats,3);assert.deepEqual(sorted(r.unknownMonsterStats.map(x=>x.id)),remainingStats);
    assert.equal(r.counts.technicalSourceMatched,21888);
   }finally{for(const key of Object.keys(card))delete card[key];Object.assign(card,saved);}
  });
@@ -86,7 +92,7 @@ const plain=x=>JSON.parse(JSON.stringify(x)),sorted=x=>Array.from(x).sort((a,b)=
    row[1]='Unreviewed rename';row[6]='cards.cdb';row[8]=100;row[9]=100;row[10]=4;
    const r=Q.report(),entry=r.unknownMonsterStats.find(x=>x.id===missing.id);
    assert(entry);assert.equal(entry.name,missing.name);assert.equal(entry.source.declaredFile,missing.source.declaredFile);
-   assert.equal(r.counts.unknownMonsterStats,51);assert.equal(r.counts.migrationProposals,32);
+   assert.equal(r.counts.unknownMonsterStats,3);assert.deepEqual(sorted(r.unknownMonsterStats.map(x=>x.id)),remainingStats);assert.equal(r.counts.migrationProposals,32);
   }finally{row.splice(0,row.length,...saved);}
  });
  await test('An active inventory change is visible instead of silently changing the shipped identity baseline',()=>{

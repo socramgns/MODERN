@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import importlib.util
 import json
 import re
 import sqlite3
@@ -200,6 +201,15 @@ def main() -> None:
             "source": "cards.cdb", "firstSourceCommit": commit,
             "reason": "EXACT_PASSCODE_FROM_PINNED_PRIMARY_TECHNICAL_SOURCE"})
     primary_missing = sorted(set(primary_records) - retained_ids)
+    # Historical statistics remain a separate, exact-ID/type review. They do
+    # not make these retained identities matches of the current five CDBs.
+    historical_statistics = None
+    review_path = ROOT / 'src/data/review/revision27/historical-statistics-review.json'
+    if review_path.exists():
+        specification = importlib.util.spec_from_file_location('ygo_catalog_historical_review', ROOT / 'tools/review_historical_stats.py')
+        reviewer = importlib.util.module_from_spec(specification)
+        specification.loader.exec_module(reviewer)
+        output, historical_statistics = reviewer.apply_review(output, {'unmatchedLegacyRows': missing}, strict_baseline=False)
     unknown_monsters = [row[0] for row in output if (int(row[3]) & 1) and
                         not (isinstance(row[8], (int, float)) and isinstance(row[9], (int, float)))]
     alias_map = {str(row[0]): int(row[13]) for row in output if isinstance(row[13], int) and row[13] > 0}
@@ -240,6 +250,8 @@ def main() -> None:
                         "Alternative passcodes are not a count of distinct card names or alias families.",
                         "New unofficial, Rush and Skill identities are not imported automatically."]
     }
+    if historical_statistics is not None:
+        manifest['historicalStatistics'] = historical_statistics
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(encoded)
     previous_path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,29 @@
+[
+  {
+    "sourceId": "data-manager.h",
+    "repository": "edo9300/edopro",
+    "commit": "e34c0b9566c7d2ce0c28ca59bb434bf99458746b",
+    "path": "gframe/data_manager.h",
+    "url": "https://raw.githubusercontent.com/edo9300/edopro/e34c0b9566c7d2ce0c28ca59bb434bf99458746b/gframe/data_manager.h",
+    "bytes": 7632,
+    "sha256": "72faca060ca701729afa5d3bccf71f65fbdf1fc8538016f259b351c9dd20cdb1"
+  },
+  {
+    "sourceId": "deck-manager.cpp",
+    "repository": "edo9300/edopro",
+    "commit": "e34c0b9566c7d2ce0c28ca59bb434bf99458746b",
+    "path": "gframe/deck_manager.cpp",
+    "url": "https://raw.githubusercontent.com/edo9300/edopro/e34c0b9566c7d2ce0c28ca59bb434bf99458746b/gframe/deck_manager.cpp",
+    "bytes": 20293,
+    "sha256": "80034e77b93ece12eeb59ae638abe39108e367c3162206c0fe81f2b64e0a308c"
+  },
+  {
+    "sourceId": "proc_rush.lua",
+    "repository": "ProjectIgnis/CardScripts",
+    "commit": "915c6ff63518a04e18d16ee45962d75a8c8be264",
+    "path": "proc_rush.lua",
+    "url": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/915c6ff63518a04e18d16ee45962d75a8c8be264/proc_rush.lua",
+    "bytes": 18369,
+    "sha256": "d2117b8745f9154f93bc45f59b620982081d428eaa5e430bc90f945fcf4a5e64"
+  }
+]

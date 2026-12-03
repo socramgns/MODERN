@@ -1,0 +1,98 @@
+{
+  "schema": "ygo-historical-statistics-original-source-receipts/v1",
+  "sources": [
+    {
+      "sourceId": "historical-cdb-00",
+      "commit": "c7ed7e2925e16fed63278367e6f9a60d984443e8",
+      "path": "prerelease-phhy.cdb",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/c7ed7e2925e16fed63278367e6f9a60d984443e8/prerelease-phhy.cdb",
+      "sha256": "b0adc63ad21556b16fb903288e9da7908e3f7fc0bece35b4f05bd54653b9876b",
+      "gitBlob": "af3cdf8cacd98e1b0898bf05d30f1b0da8346312",
+      "bytes": 69632,
+      "storedFile": "source/00-c7ed7e2925e16fed63278367e6f9a60d984443e8-prerelease-phhy.cdb",
+      "retrievedAt": "2026-11-29T02:26:42.411734+00:00",
+      "httpStatus": 200,
+      "tlsValidationDisabled": false
+    },
+    {
+      "sourceId": "historical-cdb-01",
+      "commit": "c773a78ec6882c6c3671bccd8426292c652834ad",
+      "path": "cards-unofficial.cdb",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/c773a78ec6882c6c3671bccd8426292c652834ad/cards-unofficial.cdb",
+      "sha256": "fdab28207baf364223b66b96e0609aaacba0363f467c65340a9091b34a357b31",
+      "gitBlob": "d115c17f86bd7cd4e46cc3516e3940d6ebb2736a",
+      "bytes": 2093056,
+      "storedFile": "source/01-c773a78ec6882c6c3671bccd8426292c652834ad-cards-unofficial.cdb",
+      "retrievedAt": "2026-11-29T02:26:42.807116+00:00",
+      "httpStatus": 200,
+      "tlsValidationDisabled": false
+    },
+    {
+      "sourceId": "historical-cdb-02",
+      "commit": "2c3b5efcac848d6fa066ed39198c1faebf7fa059",
+      "path": "cards-unofficial.cdb",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/2c3b5efcac848d6fa066ed39198c1faebf7fa059/cards-unofficial.cdb",
+      "sha256": "75d84e3a8fa2af69144e7132294c4a597a109cf46284b56480dad293c1f6d6d8",
+      "gitBlob": "bb5ac8c4072fbd1937b7c421b856345d98fc8d96",
+      "bytes": 2027520,
+      "storedFile": "source/02-2c3b5efcac848d6fa066ed39198c1faebf7fa059-cards-unofficial.cdb",
+      "retrievedAt": "2026-11-29T02:26:43.188783+00:00",
+      "httpStatus": 200,
+      "tlsValidationDisabled": false
+    },
+    {
+      "sourceId": "historical-cdb-03",
+      "commit": "86b6b8c8709654df615d6cbf4303909f2068e763",
+      "path": "expansions/cards-anime-vg-manga.cdb",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/86b6b8c8709654df615d6cbf4303909f2068e763/expansions/cards-anime-vg-manga.cdb",
+      "sha256": "5257d21a026e48595f4b37b1563817373d30a1cc2b81d7925e758f3c14ec5bea",
+      "gitBlob": "0099de2c35de4560d45497f188f2b8215fe64878",
+      "bytes": 2200576,
+      "storedFile": "source/03-86b6b8c8709654df615d6cbf4303909f2068e763-cards-anime-vg-manga.cdb",
+      "retrievedAt": "2026-11-29T02:26:43.675460+00:00",
+      "httpStatus": 200,
+      "tlsValidationDisabled": false
+    },
+    {
+      "sourceId": "historical-cdb-04",
+      "commit": "86b6b8c8709654df615d6cbf4303909f2068e763",
+      "path": "expansions/unreleased.cdb",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/86b6b8c8709654df615d6cbf4303909f2068e763/expansions/unreleased.cdb",
+      "sha256": "ba892d028a3927f15bad58c1602ad8a1ecee2e2f1d80aa7f8a709ea4bda2aed1",
+      "gitBlob": "6d131113822bc517893c74089d13f3fa50c9888f",
+      "bytes": 8192,
+      "storedFile": "source/04-86b6b8c8709654df615d6cbf4303909f2068e763-unreleased.cdb",
+      "retrievedAt": "2026-11-29T02:26:44.166257+00:00",
+      "httpStatus": 200,
+      "tlsValidationDisabled": false
+    },
+    {
+      "sourceId": "historical-cdb-05",
+      "commit": "86b6b8c8709654df615d6cbf4303909f2068e763",
+      "path": "expansions/prerelease.cdb",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/86b6b8c8709654df615d6cbf4303909f2068e763/expansions/prerelease.cdb",
+      "sha256": "3dac2e8ae568897435bb2735db8c7fa75929613f11ef746fa93d08a4b9bd19e7",
+      "gitBlob": "041c487a414b813aab74c2b10938c7277012c915",
+      "bytes": 69632,
+      "storedFile": "source/05-86b6b8c8709654df615d6cbf4303909f2068e763-prerelease.cdb",
+      "retrievedAt": "2026-11-29T02:26:44.444891+00:00",
+      "httpStatus": 200,
+      "tlsValidationDisabled": false
+    },
+    {
+      "sourceId": "historical-cdb-06",
+      "commit": "3867a6dc5547651e3838b1cabbeda471a3ed46f7",
+      "path": "expansions/cards-anime-vg-manga.cdb",
+      "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/3867a6dc5547651e3838b1cabbeda471a3ed46f7/expansions/cards-anime-vg-manga.cdb",
+      "sha256": "5257d21a026e48595f4b37b1563817373d30a1cc2b81d7925e758f3c14ec5bea",
+      "gitBlob": "0099de2c35de4560d45497f188f2b8215fe64878",
+      "bytes": 2200576,
+      "storedFile": "source/06-3867a6dc5547651e3838b1cabbeda471a3ed46f7-cards-anime-vg-manga.cdb",
+      "retrievedAt": "2026-11-29T02:26:44.764530+00:00",
+      "httpStatus": 200,
+      "tlsValidationDisabled": false
+    }
+  ],
+  "sourceRole": "SECONDARY_HISTORICAL_TECHNICAL_DATABASE",
+  "storedReceiptDoesNotReauthenticateOrigin": true
+}

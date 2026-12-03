@@ -1,0 +1,212 @@
+{
+  "schema": "ygo-accepted-release-document-archive/v1",
+  "sourceCommit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+  "revision": "2026.11-stable.26",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2077,
+      "sha256": "bad8805e3f23fe9d14fd3b8f6af9f6f27c98efec5e991863e5c36b11413b65a5"
+    },
+    {
+      "path": "evidence/README.md",
+      "bytes": 2150,
+      "sha256": "ab1bf74e20715f3533b0e27f8c10864405b90d5793559f4aefd5d306212a1e30"
+    },
+    {
+      "path": "evidence/release-acceptance.json",
+      "bytes": 1754,
+      "sha256": "81549040182861cb7d0546771c0b06cc6d092445ff682beda9d698e96b5d2f2b"
+    },
+    {
+      "path": "evidence/project-criteria.json",
+      "bytes": 10306,
+      "sha256": "b73e2681bd7250dd94f86fd8fec4917928c9855a27fe4db0c6d795ed39d3fc7a"
+    },
+    {
+      "path": "evidence/remote-acceptance.json",
+      "bytes": 34513,
+      "sha256": "5c268e2cf3460501736d0d153b6d9a0c564467150ff6fd3e56e389b62982ff78"
+    },
+    {
+      "path": "docs/ACTUALIZACIONES_REVISION25.md",
+      "bytes": 4060,
+      "sha256": "44b069ff979fd1998b2ff000c6d97e715c46318468c4ea3d9f39bb4cee6d1992"
+    },
+    {
+      "path": "docs/ALCANCE_COMBOS.md",
+      "bytes": 9303,
+      "sha256": "77d0af61e8cce0db9dff672734c36bae2620be29f4683852135668cebbd75856"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION10.md",
+      "bytes": 5081,
+      "sha256": "fcd5b995a3515ad6b4ae87009d0975b5f39692d87d80c166e1c190f2b4deaac8"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION11.md",
+      "bytes": 5166,
+      "sha256": "145cf6c2db8ff26bbe188ce41477ce4002576079c81067e396b3f4105485c62c"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION12.md",
+      "bytes": 6286,
+      "sha256": "2e0b3eac826c3fee02f03958c78b50e11ad2b10bc1f517e53da896a9d987134c"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION13.md",
+      "bytes": 7779,
+      "sha256": "326b436fafd0b2dea5b3aaec777116baaaf36b7e577d42981a0f306709d6d578"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION14.md",
+      "bytes": 7424,
+      "sha256": "4e89c583166baf1dc59d9185bd90707526282d3f16fdae1bbeed7b1804913c47"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION15.md",
+      "bytes": 7762,
+      "sha256": "b775749a0f346e60105a3bf2e9559f436dd8ed0db2602fc847f1e0b83188d1dd"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION16.md",
+      "bytes": 7431,
+      "sha256": "e1152a08a00737dfdc405d79428b112a22647fa832f6c4cc31112b5165114984"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION17.md",
+      "bytes": 7095,
+      "sha256": "91524b881c5174a3990d334153a0022ce01308fdc392e4efea8575e4ea144063"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION18.md",
+      "bytes": 7310,
+      "sha256": "54525d64f4068580448a4859a6f7b7ca13408c99729f8f0f99c81281449b2688"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION19.md",
+      "bytes": 8175,
+      "sha256": "637cdf424de6e3efac622726bfcf158cb0a13797852a3ba11a79c6bbfbbfac6d"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION20.md",
+      "bytes": 11509,
+      "sha256": "94864a5e52cd6a4403be7531c82c247d3fc6d0c029cea4ced8cfa2d35b7e900c"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION21.md",
+      "bytes": 9635,
+      "sha256": "4e2d9dff90fdeacff78f65c51674f7408d32f2d0247de0df3a15bb0e9a8e99b0"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION22.md",
+      "bytes": 11922,
+      "sha256": "1e29dc0b2c9513223bdb3b96593faa8074f15e0b09b3a2d2bac11e7b8ca34d5b"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION23.md",
+      "bytes": 9394,
+      "sha256": "b7e6d9087b815ce8218ad8b69cc4d49b4c3f01c5a03dc68e90a07967a49a285d"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION24.md",
+      "bytes": 2856,
+      "sha256": "36769f7e7cde6a2e063578b9e5ff574026320333b9ab1e590b3ecb731b4fe8e6"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION25.md",
+      "bytes": 3508,
+      "sha256": "c6b2a3b273bc432174fe6c9151e7426935dc8e2bdafc5da1cf040e467e112788"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION26.md",
+      "bytes": 2832,
+      "sha256": "72335dd36f616f2104272bcab69564339d33097ca285d0cc6be9ad2d67c6692a"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION5.md",
+      "bytes": 8756,
+      "sha256": "096ce09e3a8c244d96e4849b9a390dc7ed4c6d9d01ae19d496ceee05966af574"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION7.md",
+      "bytes": 6276,
+      "sha256": "0f9abd8af4ed3d421b9e9d5e8701d544941a4433ad781fa651e4cdb9632f730e"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION8.md",
+      "bytes": 6656,
+      "sha256": "714e14d40c16379a531b066900bebbfc4c8840d681a001ae0ac5fc1cab065cb8"
+    },
+    {
+      "path": "docs/ANALISIS_PENDIENTES_REVISION9.md",
+      "bytes": 6139,
+      "sha256": "b5f5bb78c55acd8092fecdfc823a1d3dcfd27b63a96bb75e59a4251e16a2c4c8"
+    },
+    {
+      "path": "docs/AUDITORIA_DATOS_REVISION21.md",
+      "bytes": 5916,
+      "sha256": "1d1e4476df8cb1ded949982140836cc781fc7e0e957014716c2e2e488b0dde86"
+    },
+    {
+      "path": "docs/DESARROLLO.md",
+      "bytes": 9735,
+      "sha256": "251d68b8c7cd3e3a59711027aabb0d8edd2868e7cee1e62f21e4229a70dd1ec8"
+    },
+    {
+      "path": "docs/ESTADO_PROYECTO.md",
+      "bytes": 4256,
+      "sha256": "654836b84151edbac398c95cca8c68092921ecd13aaac9199dcbc127d84fec4f"
+    },
+    {
+      "path": "docs/FUENTES_OFICIALES.md",
+      "bytes": 18690,
+      "sha256": "ba8d2e25b371866663f3187a5390628b223e111b9ffd28d71046b3589f293c2d"
+    },
+    {
+      "path": "docs/PRUEBAS_MANUALES_ACCESIBILIDAD_DISPOSITIVOS_R23.md",
+      "bytes": 6659,
+      "sha256": "9b4d300c94632bc92abc285116102167f259ca86285179e5a1a61bdae4693997"
+    },
+    {
+      "path": "docs/REFERENCIAS_FLIP_REVISION22.md",
+      "bytes": 7207,
+      "sha256": "7a6380c6d07e7ee41ec67403db709c419822444b6edbf127054d006b1c731d49"
+    },
+    {
+      "path": "docs/REFERENCIAS_REGLAS_REVISION23.md",
+      "bytes": 12317,
+      "sha256": "4b93db0767587f52bebd4deb8884c2433b9c855fc45b54b631684449439d89ed"
+    },
+    {
+      "path": "docs/REVISION_DATOS_FORMATOS_R23.md",
+      "bytes": 5924,
+      "sha256": "e71ab0d0241760af4cbaaf29e49f540ace369fb80d0fe087ce479e011fd739a0"
+    },
+    {
+      "path": "docs/REVISION_DATOS_FORMATOS_R24.md",
+      "bytes": 10068,
+      "sha256": "35b5cfa36fb0e279b20f5516d6086b0c51130abd8810b73a03db2638172504f9"
+    },
+    {
+      "path": "docs/REVISION_IDENTIDADES_R26.md",
+      "bytes": 7216,
+      "sha256": "d13f4d862ced45eca63c9a10005156c355855942919191f752f1f92f89610f6b"
+    },
+    {
+      "path": "docs/USO_POOLS_REVISION26.md",
+      "bytes": 8015,
+      "sha256": "113bededb534e3544baa72288b807448d752a53cdb2acd2e169b0289734417f4"
+    },
+    {
+      "path": "docs/USO_REGLAS_REVISION23.md",
+      "bytes": 14178,
+      "sha256": "ddbd615018116b782fd4d1e1968c66f609e9aee7c1f6521c3a20417436e52bfd"
+    },
+    {
+      "path": "docs/USO_REGLAS_REVISION24.md",
+      "bytes": 6122,
+      "sha256": "22eea3830dc6dda1f33d51fb99c843049d646cf1f8f4261e195951837dbba3bf"
+    }
+  ]
+}

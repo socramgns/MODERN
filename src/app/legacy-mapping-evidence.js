@@ -19,6 +19,10 @@ function plain(value,depth=0){
  const out={};for(const key of Object.keys(value).sort()){if(['__proto__','constructor','prototype'].includes(key))fail('MAPPING_EVIDENCE_RESERVED_KEY');const d=Object.getOwnPropertyDescriptor(value,key);if(!d||!('value' in d))fail('MAPPING_EVIDENCE_EXECUTABLE_PROPERTY');out[key]=plain(d.value,depth+1);}return out;
 }
 const same=(a,b)=>JSON.stringify(plain(a))===JSON.stringify(plain(b));
+async function runtimeCatalogueHash(rows){
+ if(typeof TextEncoder!=='function'||!W.crypto?.subtle)fail('MAPPING_EVIDENCE_HASH_UNAVAILABLE');
+ return Array.from(new Uint8Array(await W.crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(rows)))),n=>n.toString(16).padStart(2,'0')).join('');
+}
 const integer=n=>typeof n==='number'&&Number.isSafeInteger(n)&&n>0;
 const kind=bits=>bits&1?'MONSTER':bits&2?'SPELL':bits&4?'TRAP':'OTHER';
 const flags=()=>({changesApplied:false,activeDeckChanged:false,statisticsTransferred:false,officialIdentityCertified:false,officialAvailabilityVerified:false,competitiveCertified:false,scoreRemainsProvisional:true,criteriaClosed:[]});
@@ -28,14 +32,14 @@ function current(){
  if(!q?.pass||q.buildId!==initialBinding.buildId||q.catalogSha256!==initialBinding.catalogSha256||W.YGO_BUILD_MANIFEST?.buildId!==initialBinding.buildId||W.YGO_CATALOG_MANIFEST?.cardsSha256!==initialBinding.catalogSha256)return{pass:false,status:'STALE_MAPPING_CATALOGUE_CONTEXT'};
  return{pass:true,status:'HASH_VERIFIED_SECONDARY_SCRIPT_RENAME_EVIDENCE'};
 }
-function report(){const state=current();return{schema:VERSION,...state,binding:clone(initialBinding),sourceRole:ROLE,rawSourceHashesVerified:!!verified,sources:clone(verified?.sources||[]),counts:clone(verified?.counts||null),records:state.pass?clone(verified.records):[],...flags(),limitations:[
+function report(){const state=current(),q=state.pass?W.YGODataQuality.report():null,currentCounts=q?{unresolvedIdentities:q.counts.unresolvedIdentities,unknownStatsIncidents:q.counts.unknownMonsterStats,migrationProposals:q.counts.migrationProposals,incidentEntries:q.counts.incidentEntries,mappedUnknownStatsIncidents:verified.records.filter(row=>row.currentUnknownStats&&row.technicalEvidence.length).length}:null;return{schema:VERSION,...state,binding:clone(initialBinding),sourceRole:ROLE,rawSourceHashesVerified:!!verified,sources:clone(verified?.sources||[]),counts:clone(verified?.counts||null),countsScope:'ORIGINAL_RECEIPT_BASELINE',historicalCounts:clone(verified?.counts||null),currentCounts,records:state.pass?clone(verified.records):[],...flags(),limitations:[
  'Los pares proceden de renombres de archivos Lua en una fuente técnica secundaria; no certifican equivalencia oficial de cartas.',
- 'Los passcodes, las estadísticas desconocidas, los perfiles de efectos y las decisiones de la copia revisada se conservan.',
+ 'Este expediente de renombres no aplica estadísticas ni identidades. Conserva las incidencias originales como historia y muestra por separado las estadísticas pendientes actuales.',
  'La ausencia en estos dos mapas es un resultado limitado a esos archivos fijados, no prueba de que nunca existió una relación histórica.',
  'Una huella verificada vincula estos bytes fijados; no constituye una firma digital del publicador ni demuestra disponibilidad por formato.'
  ]};}
 function forId(id){if(!integer(id)||!current().pass)return null;return clone(verified.records.find(row=>row.id===id)||null);}
-async function verifyAsset(input,q,raw){
+async function verifyAsset(input,q,raw,currentQuality=q){
  const asset=plain(input);if(JSON.stringify(asset).length>2*1024*1024||asset.schema!=='ygo-embedded-legacy-mapping-evidence/v1')fail('MAPPING_EVIDENCE_ASSET_INVALID');
  const receipt=asset.receipt;if(receipt?.schema!=='ygo-r26-secondary-technical-script-rename-review/v1'||receipt.sourceRole!==ROLE||receipt.changesApplied!==false||receipt.officialIdentityCertified!==false||receipt.statisticsTransferredByName!==false||receipt.scoreRemainsProvisional!==true||!Array.isArray(receipt.criteriaClosed)||receipt.criteriaClosed.length)fail('MAPPING_EVIDENCE_RECEIPT_INVALID');
  if(receipt.binding?.catalogueSha256!==q.catalogSha256)fail('MAPPING_EVIDENCE_CATALOGUE_MISMATCH');
@@ -63,7 +67,8 @@ async function verifyAsset(input,q,raw){
   const exact=allMappings.filter(hit=>hit.oldId===row.id),targets=[...new Set(exact.map(hit=>hit.newId))].sort((a,b)=>a-b),existing=(proposals.get(row.id)?.candidates||[]).map(c=>c.id),missing=unknown.get(row.id)?.missingFields||[],supports=!!(proposals.has(row.id)&&targets.length===1&&same(targets,existing));
   if(!same(row.technicalEvidence,exact)||!same(row.technicalScriptRenameTargets,targets)||!same(row.existingCandidateIds,existing)||row.supportsExistingProposal!==supports||row.hasUnknownStatsIncident!==unknown.has(row.id)||!same(row.statsMissingFields,missing)||row.reviewDisposition!==(exact.length?'TECHNICAL_SCRIPT_RENAME_FOUND_REQUIRES_EXPLICIT_REVIEW':'NO_EXACT_SCRIPT_RENAME_IN_REVIEWED_MAPS'))fail('MAPPING_EVIDENCE_REVIEW_CONTENT_MISMATCH');
   const targetDiagnostics=targets.map(id=>{const target=rows.get(id);return{id,inCatalogue:!!target,name:target?.name||null,typeBits:target?.typeBits??null,broadTypeMatches:target?kind(target.typeBits)===kind(original.typeBits):null,identityEquivalenceCertified:false};});
-  records.push({...clone(row),originalTypeBits:original.typeBits,targetDiagnostics,rawSourceBytesVerified:true});
+  const currentUnknown=currentQuality.unknownMonsterStats.find(entry=>entry.id===row.id);
+  records.push({...clone(row),originalTypeBits:original.typeBits,targetDiagnostics,rawSourceBytesVerified:true,currentUnknownStats:!!currentUnknown,currentStatsMissingFields:clone(currentUnknown?.missingFields||[])});
  }
  const counts={uniqueIds:records.length,incidents:q.counts.incidentEntries,identities:records.length,unknownStatsIncidents:unknown.size,migrationProposals:proposals.size,technicalScriptRenames:records.filter(r=>r.technicalEvidence.length).length,existingProposalsWithExplicitTechnicalRename:records.filter(r=>r.supportsExistingProposal).length,unknownStatsIncidentsWithTechnicalRenameOnly:records.filter(r=>r.hasUnknownStatsIncident&&r.technicalEvidence.length).length,withoutTechnicalRename:records.filter(r=>!r.technicalEvidence.length).length};
  if(!same(counts,receipt.counts))fail('MAPPING_EVIDENCE_COUNTS_MISMATCH');
@@ -73,7 +78,7 @@ const $=id=>D?.getElementById(id),node=(tag,text)=>{const n=D.createElement(tag)
 function download(){const value=report(),url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'})),a=node('a');a.href=url;a.download='Evidencia_Renombres_Tecnicos_IDs.json';D.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);return value;}
 function paint(){
  if(!mounted)return;const value=report(),body=$('ygoMappingEvidenceRows');body.replaceChildren();
- $('ygoMappingEvidenceSummary').textContent=value.pass?value.counts.technicalScriptRenames+' de '+value.counts.identities+' IDs heredados con relación técnica explícita; '+value.counts.withoutTechnicalRename+' sin relación en estos dos mapas. Las '+value.counts.unknownStatsIncidents+' estadísticas pendientes y los passcodes originales se conservan.':value.status==='STALE_MAPPING_CATALOGUE_CONTEXT'?'El catálogo activo cambió. Este expediente corresponde al catálogo incorporado de la versión; sus relaciones quedan pendientes de revisar para los datos actuales.':'No se pudo comprobar la evidencia de renombres técnicos. Consulta el diagnóstico JSON; las cartas y estadísticas se conservan.';
+ $('ygoMappingEvidenceSummary').textContent=value.pass?value.counts.technicalScriptRenames+' de '+value.counts.identities+' IDs heredados con relación técnica explícita; '+value.counts.withoutTechnicalRename+' sin relación en estos dos mapas. El expediente original registra '+value.counts.unknownStatsIncidents+' incidencias estadísticas; el catálogo activo mantiene '+value.currentCounts.unknownStatsIncidents+' pendientes. Los passcodes originales se conservan.':value.status==='STALE_MAPPING_CATALOGUE_CONTEXT'?'El catálogo activo cambió. Este expediente corresponde al catálogo incorporado de la versión; sus relaciones quedan pendientes de revisar para los datos actuales.':'No se pudo comprobar la evidencia de renombres técnicos. Consulta el diagnóstico JSON; las cartas y estadísticas se conservan.';
  const query=$('ygoMappingEvidenceFilter').value.trim().toLowerCase(),showAll=$('ygoMappingEvidenceAll').checked,filtered=value.records.filter(row=>(showAll||row.technicalEvidence.length)&&(!query||[row.id,row.originalName,...row.targetDiagnostics.flatMap(t=>[t.id,t.name])].join(' ').toLowerCase().includes(query))),pages=Math.max(1,Math.ceil(filtered.length/20));page=Math.min(page,pages-1);
  for(const row of filtered.slice(page*20,page*20+20)){const tr=node('tr'),from=node('td',row.originalName+' · '+row.id),to=node('td',row.targetDiagnostics.length?row.targetDiagnostics.map(t=>(t.name||'ID fuera del catálogo')+' · '+t.id+(t.broadTypeMatches===false?' · revisar tipo de carta':'')).join('; '):'Sin relación en los mapas fijados'),evidence=node('td');
   for(const hit of row.technicalEvidence){const a=node('a',hit.sourceRepository+' · fila '+(hit.mapRowZeroBased+1));a.href=hit.sourceUrl;a.target='_blank';a.rel='noopener noreferrer';evidence.append(a,node('p','Commit '+hit.sourceRevision+' · SHA-256 '+hit.sourceSha256));}
@@ -92,7 +97,13 @@ function mount(){
 }
 async function initialize(){
  try{await W.YGODataCatalog?.ready;await W.YGODataQuality?.ready;const q=W.YGODataQuality?.report?.();if(!q?.pass)fail('MAPPING_EVIDENCE_CATALOGUE_NOT_READY');const raw=typeof W.YGODataCatalog?.rawRows==='function'?W.YGODataCatalog.rawRows():await W.getEmbeddedDB?.();if(!Array.isArray(raw)||raw.length!==q.counts.catalogueRecords)fail('MAPPING_EVIDENCE_CATALOGUE_ROWS_REQUIRED');
-  verified=await verifyAsset(W.YGO_LEGACY_MAPPING_EVIDENCE,q,clone(raw));initialBinding={buildId:q.buildId,catalogSha256:q.catalogSha256,evidenceBaselineCommit:verified.evidenceBaselineCommit};lastError=null;
+  let evidenceQuality=q,evidenceRows=clone(raw);const historical=W.YGODataCatalog?.historicalBaselineSnapshot?.();
+  if(historical&&q.catalogSha256===historical.reviewedCatalogueSha256){
+    if(!Array.isArray(historical.rows)||historical.rows.length!==raw.length||historical.catalogueSha256!==W.YGO_LEGACY_MAPPING_EVIDENCE?.receipt?.binding?.catalogueSha256||historical.hashEncoding!=='ORIGINAL_BUILD_BYTES'||historical.catalogueHashEncoding!=='PYTHON_JSON_COMPACT/UTF-8'||historical.runtimeHashEncoding!=='JSON.stringify/UTF-8'||historical.baselineRuntimeSha256!=='34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f'||await runtimeCatalogueHash(historical.rows)!==historical.baselineRuntimeSha256)fail('MAPPING_EVIDENCE_HISTORICAL_BASELINE_INVALID');
+    const unknown=[];for(const row of historical.rows){if(!(row[3]&1))continue;const fields=[['atk',row[8]],[(row[3]&0x4000000)?'linkMarkers':'def',row[9]],['packedLevel',row[10]]],missingFields=fields.filter(([,value])=>!Number.isFinite(value)).map(([name])=>name);if(missingFields.length)unknown.push({id:row[0],missingFields});}
+    evidenceRows=historical.rows;evidenceQuality={...q,catalogSha256:historical.catalogueSha256,unknownMonsterStats:unknown,counts:{...q.counts,unknownMonsterStats:unknown.length,incidentEntries:q.counts.unresolvedIdentities+unknown.length+q.counts.migrationProposals}};
+  }
+  verified=await verifyAsset(W.YGO_LEGACY_MAPPING_EVIDENCE,evidenceQuality,evidenceRows,q);initialBinding={buildId:q.buildId,catalogSha256:q.catalogSha256,evidenceBaselineCatalogueSha256:evidenceQuality.catalogSha256,evidenceBaselineRuntimeSha256:historical?.baselineRuntimeSha256||null,catalogueHashEncoding:historical?.catalogueHashEncoding||null,runtimeHashEncoding:historical?.runtimeHashEncoding||null,evidenceBaselineCommit:verified.evidenceBaselineCommit};lastError=null;
  }catch(error){lastError=String(error.code||error.message||error);verified=null;}
  if(D){await W.YGODataQuality?.ready;mount();}return!!verified;
 }

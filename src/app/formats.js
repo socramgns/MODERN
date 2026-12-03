@@ -165,6 +165,7 @@ function validateDeck(deck,context={}){
  if(!policy)return{schema:'ygo-format-validation/v1',format,pass:false,constructionValid:false,errors:[{reason:'UNKNOWN_FORMAT'}],pending:[],certified:false};
  const errors=[],pending=[],warnings=[],counts={main:0,extra:0,side:0,skills:0},families=new Map(),restrictionFamilies=new Map(),entries=[],restrictionEntries=[];
  const addPending=(reason,detail={})=>{if(!pending.some(x=>x.reason===reason))pending.push({reason,...detail})};
+ let legendEvidence=null;
  const historicalDate=date(context.historicalDate||context.date||policy.defaultHistoricalDate);
  if(policy.historicalRulesRequireContext&&!historicalDate)addPending('HISTORICAL_DATE_REQUIRED');
  if(policy.historicalRulesRequireContext&&!Number.isSafeInteger(context.extraDeckLimit))addPending('HISTORICAL_EXTRA_RULE_REQUIRED');
@@ -222,11 +223,33 @@ function validateDeck(deck,context={}){
  if(policy.skillMayChangeConstruction&&(activeSkills>0||context.skill!=null)&&context.skillConstructionVerified!==true)addPending('SKILL_CONSTRUCTION_EFFECTS_REQUIRE_CONTEXT');
  if(policy.eventContext&&!context.event?.id)addPending('EVENT_CONTEXT_REQUIRED');
  if(policy.legend){
-  const legends={monster:0,spell:0,trap:0};let unknown=0;
-  for(const {card,q,zone} of entries){if(zone==='side')continue;const value=typeof card.legend==='boolean'?card.legend:typeof card.isLegend==='boolean'?card.isLegend:null;if(value===null||card.legendMetadataVerified!==true){unknown++;continue}if(!value)continue;const bits=Number(card.typeBits),type=bits&1?'monster':bits&2?'spell':bits&4?'trap':null;if(type)legends[type]+=q;else errors.push({reason:'LEGEND_TYPE_UNKNOWN',id:card.id});}
+  const legends={monster:0,spell:0,trap:0},technical=format==='rush'&&typeof W.YGORushLegendEvidence?.forCard==='function'?W.YGORushLegendEvidence:null;
+  const ruleContext=technical?.contextStatus?.({...context,format})||null;let unknown=0,technicalCards=0,declaredCards=0;
+  if(ruleContext&&!ruleContext.usable)addPending(ruleContext.status,{scope:'LEGEND_RULE_CONTEXT'});
+  for(const {card,q,zone} of entries){
+   if(zone==='side')continue;
+   let value=null,category=null;
+   if(technical){
+    const evidence=technical.forCard(card,{...context,format});
+    if(!evidence?.usable){unknown++;continue;}
+    value=evidence.legend;category=evidence.category;technicalCards++;
+    // A declared boolean cannot override the reviewed exact-ID source flag.
+    for(const field of ['legend','isLegend'])if(own(card,field)&&(typeof card[field]!=='boolean'||card[field]!==value))addPending('LEGEND_DECLARATION_SOURCE_CONFLICT',{id:card.id,field,declared:card[field],sourceLegend:value});
+   }else{
+    value=typeof card.legend==='boolean'?card.legend:typeof card.isLegend==='boolean'?card.isLegend:null;
+    if(value===null||card.legendMetadataVerified!==true){unknown++;continue;}
+    const bits=Number(card.typeBits);category=bits&1?'monster':bits&2?'spell':bits&4?'trap':null;declaredCards++;
+   }
+   if(!value)continue;
+   if(!category)errors.push({reason:'LEGEND_TYPE_UNKNOWN',id:card.id});
+   else if(category==='monster'||zone==='main')legends[category]+=q;
+  }
   if(unknown)addPending('LEGEND_METADATA_REQUIRED',{unknownCards:unknown});
   for(const [category,n] of Object.entries(legends))if(n>1)errors.push({reason:'LEGEND_CATEGORY_LIMIT',category,maximum:1,actual:n});
-  if(historicalDate&&historicalDate<'2023-01-01')addPending('HISTORICAL_LEGEND_RULES_REQUIRED');
+  // The retained technical code has no authenticated effective date. Do not
+  // invent a day at which its current construction rule became applicable.
+  if(historicalDate)addPending('HISTORICAL_LEGEND_RULES_REQUIRED');
+  legendEvidence={counts:legends,unknownCards:unknown,technicalCards,declaredCards,ruleContext,technicalSnapshot:technical?.status?.()||null,officialRuleCertified:false,officialAvailabilityVerified:false,historicalApplicabilityVerified:false};
  }
  const snapshot=selectedSnapshot(format,context),snapshotId=snapshotIdentity(snapshot,format);
  if(!snapshot.complete)for(const reason of snapshot.issues)addPending(reason);
@@ -257,7 +280,7 @@ function validateDeck(deck,context={}){
  return{schema:'ygo-format-validation/v1',format,policy,counts,activeSkills,sideSkills,extraLimit:extraMax,sideLimit:sideMax,errors,pending,warnings,
   pass:errors.length===0&&pending.length===0,constructionValid:errors.length===0,complete:pending.length===0,legality:errors.length?false:null,
   snapshot:{version:snapshot.version,effectiveDate:snapshot.effectiveDate,effectiveMonth:snapshot.effectiveMonth,datePrecision:snapshot.datePrecision,mode:snapshot.mode,source:snapshot.source,identity:snapshotId,complete:snapshot.complete},
-  sharedBudgets:Object.fromEntries([...shared].map(([n,v])=>[n,{maximum:n,copies:v.copies}])),historicalDate,scope:'MODELED_CONSTRUCTION_AND_PROVIDED_RESTRICTIONS',provenance:contextEvidence({...context,format}),certified:false,officialLegalityCertified:false};
+  legendEvidence,sharedBudgets:Object.fromEntries([...shared].map(([n,v])=>[n,{maximum:n,copies:v.copies}])),historicalDate,scope:'MODELED_CONSTRUCTION_AND_PROVIDED_RESTRICTIONS',provenance:contextEvidence({...context,format}),certified:false,officialLegalityCertified:false};
 }
 function timingIssues(snapshot,when,historical=false){
  const issues=[];

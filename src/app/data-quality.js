@@ -37,16 +37,18 @@ function report(){
   buildId:snapshot.buildId,catalogSha256:snapshot.catalogHash,sourceCommit:snapshot.manifest.sourceCommit,sourceVersion:snapshot.manifest.sourceVersion||null,context:currentContext(),
   counts:{catalogueRecords:snapshot.rows.length,activeCatalogueRecords:active.length,activeUniquePasscodes:ids.size,
    technicalSourceMatched:snapshot.matchedCount,unresolvedIdentities:snapshot.unresolved.length,unknownMonsterStats:snapshot.unknown.length,
-   migrationProposals:snapshot.proposals.length,incidentEntries:snapshot.unresolved.length+snapshot.unknown.length+snapshot.proposals.length},
+   migrationProposals:snapshot.proposals.length,incidentEntries:snapshot.unresolved.length+snapshot.unknown.length+snapshot.proposals.length,
+   historicalStatisticsReviewed:snapshot.historical?.recordCount||0,historicalStatisticsApplied:snapshot.historical?.currentlyApplied||0},
   activeInventory:{matchesShippedSnapshot:inventoryMatches,invalidOrDuplicateIds:clone(invalid),missingPasscodes:absent,additionalPasscodes:additional},
   sourceSnapshot:{mode:snapshot.runtime?'IMMUTABLE_MINIMUM_COPY_OF_ACTIVE_RUNTIME_ROWS':'IMMUTABLE_MINIMUM_COPY_OF_SHIPPED_EMBEDDED_ROWS',technicalAuthority:'SECONDARY_PROJECT_IGNIS_DATABASE',
    sources:clone(snapshot.manifest.sources||[]),catalogueHashReauthenticatedHere:false},
+  historicalStatistics:clone(snapshot.historical),historicallyReviewedStatistics:clone(snapshot.historicalRows),
   classifications,unresolvedIdentities:clone(snapshot.unresolved),unknownMonsterStats:clone(snapshot.unknown),migrationProposals:clone(snapshot.proposals),
   migrationPolicy:'EXACT_NORMALIZED_NAME_CANDIDATE_ONLY_NO_PASSCODE_REWRITE',mutatesDeck:false,changesApplied:false,
   officialIdentityCertified:false,officialAvailabilityVerified:false,completeCardRules:false,competitiveCertified:false,
   limitations:['El informe describe el catálogo técnico incorporado; no acredita disponibilidad oficial ni efectos implementados.',
    'Los nombres normalizados generan propuestas para revisión, no equivalencias oficiales de passcodes. No se sustituyen cartas ni se modifica la baraja.',
-   'Las estadísticas desconocidas permanecen desconocidas. Cero y los marcadores técnicos conocidos no se confunden con datos ausentes.',
+   'Las estadísticas históricas revisadas conservan passcode y tipo exactos, fuentes y campos originales. Los casos sin evidencia suficiente siguen desconocidos; cero y marcadores conocidos no se confunden con datos ausentes.',
    'Las fuentes heredadas sin cotejo solo conservan su declaración original; no reciben una URL o hash de una fuente distinta.',
    'El inventario activo se contrasta con una copia mínima de las filas incorporadas, sin confiar en objetos de presentación mutables. La puntuación competitiva sigue provisional.']};
 }
@@ -59,7 +61,7 @@ function buildSnapshot(raw){
   rows.push(row);byId.set(row.id,row);
  }
  sourceFiles.clear();for(const source of arr(manifest.sources))sourceFiles.set(source.file,Object.freeze(clone(source)));
- snapshot={rows:Object.freeze(rows),byId,legacyIds,manifest,buildId:W.YGO_BUILD_MANIFEST?.buildId??null,catalogHash:String(manifest.cardsSha256||''),runtime:!!W.YGODataCatalog?.runtimeSnapshot?.(),matchedCount:0,unresolved:[],unknown:[],proposals:[]};
+ snapshot={rows:Object.freeze(rows),byId,legacyIds,manifest,buildId:W.YGO_BUILD_MANIFEST?.buildId??null,catalogHash:String(manifest.cardsSha256||''),runtime:!!W.YGODataCatalog?.runtimeSnapshot?.(),matchedCount:0,unresolved:[],unknown:[],proposals:[],historical:clone(W.YGODataCatalog?.historicalStatisticsStatus?.()||null),historicalRows:[]};
  namesByPrimary.clear();
  for(const row of rows){
   const source=technicalSource(row);if(source.matchedToPinnedTechnicalSource)snapshot.matchedCount++;
@@ -71,7 +73,8 @@ function buildSnapshot(raw){
  }
  const missing=new Map(arr(manifest.unmatchedLegacyRows).map(row=>[Number(row.id),row]));
  for(const row of rows){
-  const source=technicalSource(row),base={id:row.id,name:row.name,typeBits:row.typeBits,source};
+  const source=technicalSource(row),base={id:row.id,name:row.name,typeBits:row.typeBits,source},historical=W.YGODataCatalog?.historicalStatisticsEvidence?.(row.id);
+  if(historical)snapshot.historicalRows.push({...base,...clone(historical),kind:'REVIEWED_HISTORICAL_STATISTICS'});
   if(!source.matchedToPinnedTechnicalSource){
    const entry={...base,kind:'UNRESOLVED_IDENTITY',classification:classification(row),reason:missing.get(row.id)?.reason||'NO_EXACT_PINNED_TECHNICAL_SOURCE_MATCH',preserved:true};
    snapshot.unresolved.push(entry);
@@ -109,6 +112,7 @@ function dataEvidenceRequest(){
  const binding=reviewBinding(),ids=new Set(snapshot.unresolved.map(row=>row.id));
  const records=snapshot.rows.filter(row=>ids.has(row.id)).map(row=>({id:row.id,name:row.name,typeBits:row.typeBits,declaredLegacySource:row.source,
   originalStatistics:{atk:row.atk??null,defOrLinkMarkers:row.def??null,packedLevel:row.packed??null},
+  historicalStatisticsEvidence:clone(snapshot.historicalRows.find(x=>x.id===row.id)||null),
   missingFields:clone(snapshot.unknown.find(x=>x.id===row.id)?.missingFields||[]),candidateIds:clone(snapshot.proposals.find(x=>x.id===row.id)?.candidates.map(x=>x.id)||[])})).sort((a,b)=>a.id-b.id);
  return{schema:'ygo-exact-id-evidence-request/v1',binding,records,counts:{identities:records.length,unknownMonsterStats:snapshot.unknown.length,migrationProposals:snapshot.proposals.length},
   requiredMatch:'ORIGINAL_PASSCODE_AND_CARD_TYPE_IN_HASH_VERIFIED_ORIGINAL_SOURCE_BYTES',
@@ -166,7 +170,7 @@ const node=(tag,text)=>{const el=D.createElement(tag);if(text!==undefined)el.tex
 function paint(reset=false){
  if(!mounted)return report();if(reset)page=0;const data=report();body.replaceChildren();
  if(!data.counts){summary.textContent='El catálogo aún no está disponible.';status.textContent=lastError||'';return data;}
- const c=data.counts;summary.textContent=`${c.catalogueRecords.toLocaleString('es')} registros incorporados · ${c.technicalSourceMatched.toLocaleString('es')} cotejados con fuentes técnicas fijadas · ${c.unresolvedIdentities} identidades sin cotejo · ${c.unknownMonsterStats} monstruos con estadísticas desconocidas · ${c.migrationProposals} propuestas para revisión.`;
+ const c=data.counts;summary.textContent=`${c.catalogueRecords.toLocaleString('es')} registros incorporados · ${c.technicalSourceMatched.toLocaleString('es')} cotejados con fuentes técnicas fijadas · ${c.unresolvedIdentities} identidades sin cotejo · ${c.unknownMonsterStats} monstruos con estadísticas desconocidas · ${c.migrationProposals} propuestas para revisión. ${c.historicalStatisticsApplied} identidades con estadísticas históricas aplicadas de ${c.historicalStatisticsReviewed} revisadas; su identidad técnica sigue sin resolverse.`;
  const query=filter.value.trim().toLocaleLowerCase(),selection=kind.value,all=[...data.unresolvedIdentities,...data.unknownMonsterStats,...data.migrationProposals],filtered=all.filter(row=>(selection==='all'||row.kind===selection)&&(!query||[row.id,row.name,row.source.declaredFile,...arr(row.candidates).flatMap(x=>[x.id,x.name])].join(' ').toLocaleLowerCase().includes(query)));
  page=Math.max(0,Math.min(page,Math.max(0,Math.ceil(filtered.length/PAGE_SIZE)-1)));const start=page*PAGE_SIZE;
  for(const row of filtered.slice(start,start+PAGE_SIZE)){

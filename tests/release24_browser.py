@@ -192,14 +192,18 @@ def run(url=None, evidence_dir=None):
             path.write_text(json.dumps(saved, ensure_ascii=False, indent=2) + '\n')
             exports.append(str(path))
             expected = page.evaluate('()=>YGODataQuality.dataEvidenceRequest()')
-            check('rendered_evidence_export_preserves_98_exact_ids_and_51_32_review_counts_with_build_binding',
+            check('rendered_evidence_export_preserves98_ids3_current_stat_incidents32_proposals_and_historical_review',
                   saved == expected and saved['schema'] == 'ygo-exact-id-evidence-request/v1'
                   and saved['binding']['buildId'] == build['buildId']
                   and saved['binding']['catalogSha256'] == build['catalogSha256']
                   and saved['binding']['sourceCommit'] == page.evaluate('()=>YGO_CATALOG_MANIFEST.sourceCommit')
-                  and saved['counts'] == {'identities': 98, 'unknownMonsterStats': 51, 'migrationProposals': 32}
+                  and saved['counts'] == {'identities': 98, 'unknownMonsterStats': 3, 'migrationProposals': 32}
                   and len(saved['records']) == len({row['id'] for row in saved['records']}) == 98
-                  and sum(bool(row['missingFields']) for row in saved['records']) == 51
+                  and sum(bool(row['missingFields']) for row in saved['records']) == 3
+                  and sorted(row['id'] for row in saved['records'] if row['missingFields']) == [100000620, 101111010, 101111011]
+                  and page.evaluate('()=>YGODataCatalog.historicalStatisticsStatus().currentlyApplied') == 48
+                  and page.evaluate('()=>YGO_CATALOG_MANIFEST.historicalStatistics.patchedFieldCount') == 144
+                  and page.evaluate('()=>YGODataCatalog.historicalBaselineSnapshot().rows.filter(row=>(row[3]&1)&&[row[8],row[9],row[10]].some(x=>x===null)).length') == 51
                   and saved['officialIdentityCertified'] is False and saved['criteriaClosed'] == [])
             verified = page.evaluate('''value=>{
               const forged=structuredClone(value);forged.binding.catalogSha256='0'.repeat(64);
