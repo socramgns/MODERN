@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Persisted format context, stale causal results and document UI regressions."""
+"""Offline incorporated-context, stale causal results and document UI checks.
+
+Live source updates have their own transport/coherence suites. This regression
+keeps the incorporated snapshot fixed while testing sessions and shared decks.
+"""
 import argparse
 import functools
 import hashlib
@@ -11,6 +15,7 @@ import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from browser_offline import new_offline_page
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -24,9 +29,10 @@ def ready(page):
 
 def run(url):
     build=json.loads((ROOT/'dist/build-manifest.json').read_text())
+    html=(ROOT/build['output']).read_bytes()
     fixture=json.loads((ROOT/'examples/Arquetipo_Invoked.json').read_text())
     blue=json.loads((ROOT/'examples/Arquetipo_BlueEyes.json').read_text())
-    checks=[];details={};errors=[]
+    checks=[];details={};errors=[];blocked=[]
     def check(name,passed,detail=None):
         checks.append({'name':name,'pass':bool(passed)})
         if detail is not None:
@@ -35,9 +41,20 @@ def run(url):
     with sync_playwright() as pw:
         executable=os.environ.get('YGO_CHROMIUM') or shutil.which('chromium') or shutil.which('google-chrome')
         browser=pw.chromium.launch(headless=True,executable_path=executable,args=['--no-sandbox'])
-        browser_context=browser.new_context(accept_downloads=True)
-        page=browser_context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+        def offline_context():
+            context=browser.new_context(accept_downloads=True)
+            def deliver(route):
+                if route.request.url==url:
+                    route.fulfill(status=200,content_type='text/html; charset=utf-8',body=html)
+                else:
+                    blocked.append(route.request.url);route.abort()
+            context.route('**/*',deliver)
+            page=new_offline_page(context)
+            page.on('pageerror',lambda e:errors.append(str(e)))
+            return context,page
+        browser_context,page=offline_context()
         page.goto(url,wait_until='domcontentloaded');ready(page)
+        check('incorporated_snapshot_context_uses_native_offline_browser',page.evaluate('()=>navigator.onLine') is False)
         delivered=page.evaluate('()=>YGO_BUILD_MANIFEST')
         html_hash=hashlib.sha256((ROOT/build['output']).read_bytes()).hexdigest()
         check('delivered_build_identity',delivered['buildId']==build['buildId'] and html_hash==build['htmlSha256'])
@@ -55,8 +72,9 @@ def run(url):
         check('compact_payload_preserves_context',compact['formatContext']==expected_context and decoded==compact)
         shared_result=page.evaluate('''async value=>{YGOUIState.setFormatContext({format:'tcg'});YGOUIState.sync();await YGOExports.importShared(value);return{context:YGOUIState.getFormatContext(),fp:YGOComboEngine.deckFingerprint(deckState),counts:YGOUIState.last.counts};}''',compact)
         check('import_shared_restores_context',shared_result['context']==expected_context and shared_result['fp']==loaded['fp'] and shared_result['counts']['main']==40)
-        shared_context=browser.new_context();other=shared_context.new_page();other.on('pageerror',lambda e:errors.append(str(e)))
+        shared_context,other=offline_context()
         other.goto(url+'#baraja='+encoded,wait_until='domcontentloaded');ready(other)
+        check('fresh_shared_context_also_keeps_the_incorporated_snapshot_offline',other.evaluate('()=>navigator.onLine') is False)
         other.wait_for_function('YGOUIState.getFormatContext().event?.tag==="regression" && YGOUIState.last.counts.main===40',timeout=30000)
         actual_shared=other.evaluate('()=>({context:YGOUIState.getFormatContext(),fp:YGOComboEngine.deckFingerprint(deckState)})')
         check('shared_url_restores_context_in_fresh_browser',actual_shared['context']==expected_context and actual_shared['fp']==loaded['fp'])
@@ -99,7 +117,7 @@ def run(url):
         check('document_import_binds_bytes_without_official_claim',review['status']=='TECHNICAL_DOCUMENT_FIELDS_REVIEWED' and review['documentSha256']==specimen['document']['sha256'] and review['officialIdentityCertified'] is False and review['independentlyVerified'] is False and 'no queda autenticado' in reviewed['message'])
         browser_context.close();browser.close()
     check('no_javascript_page_errors',not errors,errors)
-    return{'schema':'ygo-context-browser-validation/v1','artifactMode':'DELIVERED_BYTES','buildId':build['buildId'],'htmlSha256':html_hash,'executedAt':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'pass':all(c['pass'] for c in checks),'checks':checks,'details':details,'limitations':['Causal paths require the incorporated TCG snapshot.','Document review compares supplied bytes and citations; origin is not authenticated.']}
+    return{'schema':'ygo-context-browser-validation/v1','artifactMode':'DELIVERED_BYTES','buildId':build['buildId'],'htmlSha256':html_hash,'executedAt':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'pass':all(c['pass'] for c in checks),'checks':checks,'details':details,'transport':'NATIVE_OFFLINE_DELIVERED_HTML_WITH_EXTERNAL_REQUESTS_BLOCKED','externalRequestsBlocked':len(blocked),'limitations':['Causal paths require the incorporated TCG snapshot.','The offline snapshot-context test does not exercise live automatic source updates; separate update transport and coherence suites cover that behavior.','Document review compares supplied bytes and citations; origin is not authenticated.']}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--url');parser.add_argument('--output',type=Path,default=ROOT/'tests/context-browser-results.json');args=parser.parse_args();server=None

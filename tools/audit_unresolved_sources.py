@@ -16,6 +16,7 @@ import sqlite3
 from pathlib import Path
 
 from audit_catalogue import build_report, category
+from review_historical_stats import apply_review, load_review, reconstruct_baseline
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = frozenset({"cards.cdb", "cards-rush.cdb", "cards-skills.cdb",
@@ -90,12 +91,36 @@ def build_audit(root: Path = ROOT) -> dict:
     require(actual_unknown == unknown and len(unknown) == manifest["unknownMonsterCount"],
             "Unknown-stat IDs/count disagree with catalogue")
     require(unknown <= unresolved, "An unknown-stat ID exists in a pinned source; review required")
-    # Reuse the established primary-SQLite oracle. Name matches remain candidate
-    # IDs only; no value is copied from them into a legacy catalogue row.
+    # Recheck the separate historical statistics review and its original bytes.
+    # The five current CDBs still do not contain these identities: the reviewed
+    # overlay cannot promote any of them to a current-source match.
+    review = load_review(root)
+    checked_rows, historical = apply_review(rows, manifest, review, root=root)
+    require(checked_rows == rows and manifest.get("historicalStatistics") == historical,
+            "Shipped historical statistics do not match their reviewed sources")
+    original_rows = reconstruct_baseline(rows, review, root=root)
+    original_unknown = {row[0] for row in original_rows if row[3] & 1
+                        and not all(finite(value) for value in row[8:11])}
+    reviewed_ids = unique_ids([record["id"] for record in review["records"]],
+                              "Historically reviewed IDs")
+    excluded_ids = unique_ids([record["id"] for record in review["excludedRecords"]],
+                              "Historical review exclusions")
+    require(original_unknown <= unresolved and reviewed_ids <= unresolved,
+            "Historical review changed an unresolved identity's source status")
+    require(original_unknown == reviewed_ids | excluded_ids
+            and not reviewed_ids & excluded_ids and unknown == excluded_ids,
+            "The reviewed and excluded statistics do not partition the original unknown IDs")
+    require(len(original_unknown) == 51 and len(reviewed_ids) == 48
+            and excluded_ids == {100000620, 101111010, 101111011}
+            and historical["patchedFieldCount"] == 144,
+            "The documented historical statistics review scope changed")
+    # Reuse the established primary-SQLite oracle. Its name matches remain
+    # candidate IDs only; only exact original-ID/type historical evidence can
+    # supply the separately reviewed missing statistical fields above.
     oracle = build_report(root)
     proposals = [row for row in oracle["rows"] if row["migrationCandidates"]]
-    require((len(unresolved), len(unknown), len(proposals)) == (98, 51, 32),
-            "The R21 review baseline changed; review the scope explicitly")
+    require((len(unresolved), len(original_unknown), len(proposals)) == (98, 51, 32),
+            "The original unresolved review baseline changed; review the scope explicitly")
     entries = []
     for card_id in sorted(unresolved):
         row = by_id[card_id]
@@ -110,25 +135,45 @@ def build_audit(root: Path = ROOT) -> dict:
                         "unknownStatFields": [key for key, value in fields if not finite(value)]
                             if row[3] & 1 else [],
                         "candidateIdsForReviewOnly": [x["id"] for x in prior["migrationCandidates"]],
-                        "resolution": "PRESERVED_UNRESOLVED_NO_FIELDS_REPLACED"})
+                        "historicalStatisticsReviewed": card_id in reviewed_ids,
+                        "resolution": ("PRESERVED_UNRESOLVED_WITH_EXACT_ID_HISTORICAL_STATISTICS"
+                                       if card_id in reviewed_ids else
+                                       "PRESERVED_UNRESOLVED_NO_FIELDS_REPLACED")})
     return {"schema": "ygo-unresolved-source-audit/v1", "pass": True,
             "scope": "OFFLINE_EXACT_ID_NEGATIVE_CHECK_OF_FIVE_PINNED_SECONDARY_CDB_SOURCES",
             "catalogueHash": manifest["cardsSha256"], "manifestSha256": digest(manifest_bytes),
             "sourceCommit": manifest["sourceCommit"], "cardCount": len(rows),
             "counts": {"sourceFilesChecked": len(checks), "unresolvedIds": len(unresolved),
                        "unknownMonsterStats": len(unknown), "migrationProposals": len(proposals),
+                       "originalUnknownMonsterStats": len(original_unknown),
+                       "historicallyReviewedStatistics": len(reviewed_ids),
+                       "reviewedStatisticalFields": historical["patchedFieldCount"],
                        "candidatePasscodes": sum(len(row["migrationCandidates"]) for row in proposals)},
             "classifications": dict(sorted(collections.Counter(x["classification"] for x in entries).items())),
             "unknownStatsByDeclaredSource": dict(sorted(collections.Counter(by_id[x][6] for x in unknown).items())),
             "allUnknownStatIdsAreUnresolved": True, "sourceChecks": checks, "rows": entries,
+            "historicalStatisticsReview": {
+                "reviewSha256": historical["reviewSha256"],
+                "authority": historical["authority"],
+                "baselineCatalogueSha256": historical["baselineCatalogueSha256"],
+                "reviewedCatalogueSha256": historical["reviewedCatalogueSha256"],
+                "catalogueHashEncoding": historical["catalogueHashEncoding"],
+                "baselineRuntimeSha256": historical["baselineRuntimeSha256"],
+                "reviewedRuntimeSha256": historical["reviewedRuntimeSha256"],
+                "runtimeHashEncoding": historical["runtimeHashEncoding"],
+                "sourceBytesRecheckedByThisAudit": True,
+                "sourceChecks": review["sourceAudits"],
+                "reviewedIds": sorted(reviewed_ids), "excludedIds": sorted(excluded_ids),
+                "sourceMatchingPromoted": False, "officialIdentityCertified": False},
             "catalogueChanged": False, "deckChanged": False, "statisticsTransferredByName": False,
             "officialIdentityCertified": False, "officialAvailabilityVerified": False,
             "criteriaClosed": [], "competitiveScoreStatus": "PROVISIONAL_BY_USER_REQUEST",
             "limitations": [
                 "Absence is proven only for exact IDs in the five pinned technical sources, not every database or official printing.",
                 "The legacy source declarations are preserved; missing legacy source files are not authenticated by another CDB.",
-                "Name candidates do not prove identity equivalence; unknown legacy statistics remain unknown.",
-                "C27, C28 and C29 remain pending. No official card pools, Skills, unlocks or Legend rules are added."]}
+                "Name candidates do not prove identity equivalence; the 48 statistical overlays require separate exact original-ID/type historical evidence, and the three exclusions remain unknown.",
+                "The original 98 identities, 51 statistical incidents and 32 proposals remain the documentary baseline; current unknown statistics are reported separately.",
+                "This audit closes no acceptance criterion and adds no official card pools, Skills, unlocks or Legend rules."]}
 
 
 def main() -> None:
