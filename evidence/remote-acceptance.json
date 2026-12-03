@@ -1,8 +1,8 @@
 {
-  "schema": "ygo-r26-public-ci-observation/v1",
-  "observedAt": "2026-12-02T05:08:04.882598+00:00",
-  "candidateCommit": "d61648bb184eb0b58fa79c14252ff7c4a052fb61",
-  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/46215484122",
+  "schema": "ygo-r27-public-ci-observation/v1",
+  "observedAt": "2026-12-03T19:56:06.538441+00:00",
+  "candidateCommit": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/47178813318",
   "transport": "PUBLIC_GITHUB_HTML",
   "apiUsed": false,
   "individualRemoteReportsDownloaded": false,
@@ -13,16 +13,23 @@
   "conclusion": "success",
   "sourceRunnerGroupCountVerified": true,
   "sourceProof": {
-    "runnerSha256": "53ba5cb3c7425cdd09cebc38299c021ca8debf8fce062e63f1afc5c8243c270e",
-    "reviewedRunnerSha256": "53ba5cb3c7425cdd09cebc38299c021ca8debf8fce062e63f1afc5c8243c270e",
+    "runnerSha256": "13344ba7badd09c675890b14b06f51b7830ec970aa0e3342da59cb91f79e256e",
+    "reviewedRunnerSha256": "13344ba7badd09c675890b14b06f51b7830ec970aa0e3342da59cb91f79e256e",
     "runnerExactReviewedSourceVerified": true,
-    "baselineRunnerCommit": "f48fbd57820bf1fac676180ef2ae41291de9175e",
-    "baselineRunnerSha256": "944ca52ae651bb9477a29f74cc181236f82e513b322e27e0a9189e26467401e9",
+    "baselineRunnerCommit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+    "baselineRunnerSha256": "53ba5cb3c7425cdd09cebc38299c021ca8debf8fce062e63f1afc5c8243c270e",
     "adaptedFromAcceptedR24ObserverSha256": "4ab64debb33cb21a2ae2546932c90f8bed0e86a903f9907de88189dbadc41fde",
     "previousCommandsPreserved": true,
     "previousCommandArgvAndOrderPreserved": true,
-    "commandGroups": 106,
+    "commandGroups": 113,
     "commandNames": [
+      "backup_stale_tabs",
+      "historical_statistics_sources",
+      "historical_statistics_runtime",
+      "legacy_identity_decisions",
+      "rush_legend",
+      "historical_statistics_refresh",
+      "release27_in_browser",
       "format_pools",
       "legacy_mapping_evidence",
       "format_pools_in_browser",
@@ -130,14 +137,14 @@
       "delivered_bytes_e2e",
       "context_in_browser"
     ],
-    "totalGroups": 108,
+    "totalGroups": 115,
     "additionalMandatoryGroups": [
       "source_syntax",
       "artifact_unchanged_during_tests"
     ],
     "allGroupsMustPassForRunnerExitZero": true,
     "workflowSha256": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
-    "expectedWorkflowPath": "/workspace/r26-validation/release/expected-verify-html.yml",
+    "expectedWorkflowPath": "/workspace/r27-validation/release/expected-verify-html.yml",
     "workflowByteExactExpectedTemplate": true,
     "mandatoryGateCommandsUnchanged": true,
     "requiredStepNames": [
@@ -164,34 +171,34 @@
     "publisherTestsSha256": "8a167ee3bcf8ef2670f4a8de2eece4525f0feff903dcfd033ad730730446fc54",
     "publisherFixedFeedNormalNonForcePushReviewedSourceVerified": true,
     "feedBytesRetrievedByThisObserver": false,
-    "candidateCommit": "d61648bb184eb0b58fa79c14252ff7c4a052fb61",
+    "candidateCommit": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
     "sourceMode": "COMMITTED_BYTES",
     "acceptanceEligible": true,
     "nativeOfflineHelperSha256": "d8505a6c1ddfb170acc7a6b7c4641723a6681e816d0ea0b283b2d166b59da2f3",
     "nativeOfflineHelperExactSourceVerified": true,
-    "sourceJavaScriptFiles": 143,
-    "applicationJavaScriptFiles": 142,
+    "sourceJavaScriptFiles": 145,
+    "applicationJavaScriptFiles": 144,
     "vendorJavaScriptFiles": [
       "src/vendor/sqlite/sql-wasm.js"
     ],
     "binaryVendorIncludedInFingerprint": true,
-    "revision": "2026.11-stable.26",
-    "buildId": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
-    "htmlSha256": "883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2",
-    "bytes": 8814707,
+    "revision": "2026.12-stable.27",
+    "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+    "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+    "bytes": 9311159,
     "embeddedBuildManifest": {
       "version": "Alpha 1263",
-      "revision": "2026.11-stable.26",
+      "revision": "2026.12-stable.27",
       "canonicalId": "ygo-alpha-1263-canonical-release",
       "moduleCount": 88,
       "catalogCardCount": 21986,
-      "buildId": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
+      "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
       "catalogueSizePinsCompiled": 164,
       "dataHashes": {
-        "cards": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6"
+        "cards": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f"
       },
-      "catalogSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
-      "dataVersion": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+      "catalogSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "dataVersion": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
       "scope": {
         "primaryFormat": "TCG",
         "ranking": "STRUCTURAL_PROVISIONAL",
@@ -351,10 +358,10 @@
     },
     "applicationReleaseManifest": {
       "schema": "ygo-application-release/v1",
-      "revision": "2026.11-stable.26",
-      "buildId": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
-      "htmlSha256": "883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2",
-      "bytes": 8814707,
+      "revision": "2026.12-stable.27",
+      "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+      "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+      "bytes": 9311159,
       "htmlPath": "Analizador_YuGiOh.html"
     },
     "committedBuildInputsFingerprintVerified": true,
@@ -363,13 +370,13 @@
     "currentUntrackedCriticalFiles": []
   },
   "run": {
-    "url": "https://github.com/socramgns/MODERN/actions/runs/46215484122",
-    "resolvedUrl": "https://github.com/socramgns/MODERN/actions/runs/46215484122",
+    "url": "https://github.com/socramgns/MODERN/actions/runs/47178813318",
+    "resolvedUrl": "https://github.com/socramgns/MODERN/actions/runs/47178813318",
     "httpStatus": 200,
     "contentType": "text/html",
-    "path": "/workspace/r26-validation/release/remote-ci/d61648bb184eb0b58fa79c14252ff7c4a052fb61-run-46215484122.html",
-    "sha256": "32f322b6d788fbbce08305f20f24433965b9c21f770dc13360a0156d7b49758c",
-    "bytes": 176433,
+    "path": "/workspace/r27-validation/release/remote-ci/d85d235fd2dd1aa40ba7eb80607492d32311efeb-run-47178813318.html",
+    "sha256": "8925bb1c97f4f1c58c22489d0f66aeccff32939b057faa30e0f5c5c41540e305",
+    "bytes": 176311,
     "tlsVerificationDisabled": false
   },
   "commitFoundInRun": true,
@@ -378,16 +385,16 @@
   ],
   "jobs": [
     {
-      "url": "https://github.com/socramgns/MODERN/actions/runs/46215484122/job/141198501465",
-      "resolvedUrl": "https://github.com/socramgns/MODERN/actions/runs/46215484122/job/141198501465",
+      "url": "https://github.com/socramgns/MODERN/actions/runs/47178813318/job/144512015298",
+      "resolvedUrl": "https://github.com/socramgns/MODERN/actions/runs/47178813318/job/144512015298",
       "httpStatus": 200,
       "contentType": "text/html",
-      "path": "/workspace/r26-validation/release/remote-ci/d61648bb184eb0b58fa79c14252ff7c4a052fb61-job-141198501465.html",
-      "sha256": "c8aebd9cd20132ad98828a7388972a5cefaa78fc2e6f2e1192404934eb8d78d6",
-      "bytes": 178799,
+      "path": "/workspace/r27-validation/release/remote-ci/d85d235fd2dd1aa40ba7eb80607492d32311efeb-job-144512015298.html",
+      "sha256": "b0a4ac08c8d1a7c5f204de2c39d854e4ebdb42483307ec0fd0f4799a6f3bff74",
+      "bytes": 178684,
       "tlsVerificationDisabled": false,
       "name": "verify",
-      "jobPath": "/socramgns/MODERN/actions/runs/46215484122/job/141198501465",
+      "jobPath": "/socramgns/MODERN/actions/runs/47178813318/job/144512015298",
       "requiredStepsVerified": true,
       "graphConcluded": true,
       "graphSuccessSignature": true,
@@ -396,11 +403,11 @@
           "data-name": "Instalar dependencias Python de comprobación",
           "data-number": "6",
           "data-conclusion": "success",
-          "data-external-id": "93610ddb-57c4-4d03-b064-1d46ddc7bc25",
+          "data-external-id": "e84a985f-d6b2-465a-b60f-ea682b6d8c7f",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:23:00Z",
-          "data-completed-at": "2026-11-29T02:23:02Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/6",
+          "data-started-at": "2026-12-03T18:53:43Z",
+          "data-completed-at": "2026-12-03T18:53:46Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/6",
           "data-job-completed": null,
           "data-use-actions-ux": null
         },
@@ -408,11 +415,11 @@
           "data-name": "Verificar dependencias del sistema para los tres motores",
           "data-number": "7",
           "data-conclusion": "success",
-          "data-external-id": "00552b05-5971-48fc-aaf9-67864518359d",
+          "data-external-id": "391d9599-2b46-401c-93b7-6ffadcc042a3",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:23:02Z",
-          "data-completed-at": "2026-11-29T02:23:04Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/7",
+          "data-started-at": "2026-12-03T18:53:46Z",
+          "data-completed-at": "2026-12-03T18:53:50Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/7",
           "data-job-completed": null,
           "data-use-actions-ux": null
         },
@@ -420,11 +427,11 @@
           "data-name": "Preparar Chromium",
           "data-number": "8",
           "data-conclusion": "success",
-          "data-external-id": "85338ada-7dbd-4a97-b150-1cc5dd2883b3",
+          "data-external-id": "d652a25e-8905-422d-8409-d3d4f096eb14",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:23:04Z",
-          "data-completed-at": "2026-11-29T02:23:04Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/8",
+          "data-started-at": "2026-12-03T18:53:50Z",
+          "data-completed-at": "2026-12-03T18:53:50Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/8",
           "data-job-completed": null,
           "data-use-actions-ux": null
         },
@@ -432,11 +439,11 @@
           "data-name": "Preparar Firefox",
           "data-number": "9",
           "data-conclusion": "success",
-          "data-external-id": "e276ed67-464a-4dcc-be7d-fca1008ee90c",
+          "data-external-id": "43f87f6e-3c0b-4b4f-940d-92428a0ff921",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:23:04Z",
-          "data-completed-at": "2026-11-29T02:23:05Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/9",
+          "data-started-at": "2026-12-03T18:53:50Z",
+          "data-completed-at": "2026-12-03T18:53:51Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/9",
           "data-job-completed": null,
           "data-use-actions-ux": null
         },
@@ -444,11 +451,11 @@
           "data-name": "Preparar WebKit",
           "data-number": "10",
           "data-conclusion": "success",
-          "data-external-id": "73e59f65-3b04-4c9a-891f-a1090d46736d",
+          "data-external-id": "b287605d-30e1-4ec7-9b4f-26acee3aa379",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:23:05Z",
-          "data-completed-at": "2026-11-29T02:23:05Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/10",
+          "data-started-at": "2026-12-03T18:53:51Z",
+          "data-completed-at": "2026-12-03T18:53:51Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/10",
           "data-job-completed": null,
           "data-use-actions-ux": null
         },
@@ -456,11 +463,11 @@
           "data-name": "Registrar la ruta de Chromium para las pruebas existentes",
           "data-number": "11",
           "data-conclusion": "success",
-          "data-external-id": "2309dae4-eb6f-4b6f-9330-ab5eb0611707",
+          "data-external-id": "6a01f28b-9071-42ec-8576-2dbeefb2b1b4",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:23:05Z",
-          "data-completed-at": "2026-11-29T02:23:06Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/11",
+          "data-started-at": "2026-12-03T18:53:51Z",
+          "data-completed-at": "2026-12-03T18:53:53Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/11",
           "data-job-completed": null,
           "data-use-actions-ux": null
         },
@@ -468,11 +475,11 @@
           "data-name": "Recuperar la fuente técnica fijada y comprobar idempotencia",
           "data-number": "12",
           "data-conclusion": "success",
-          "data-external-id": "718062ce-ddc3-4ced-9fd8-fec9b60f6e0d",
+          "data-external-id": "7d2f9bcf-ec84-46ca-b40c-a0685ed88955",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:23:06Z",
-          "data-completed-at": "2026-11-29T02:23:09Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/12",
+          "data-started-at": "2026-12-03T18:53:53Z",
+          "data-completed-at": "2026-12-03T18:53:56Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/12",
           "data-job-completed": null,
           "data-use-actions-ux": null
         },
@@ -480,11 +487,11 @@
           "data-name": "Compilar y comparar el HTML publicado",
           "data-number": "13",
           "data-conclusion": "success",
-          "data-external-id": "a58814d6-1ad8-4d07-84ba-672b2b116830",
+          "data-external-id": "87db0399-7635-419d-bc6b-75502ae87c2c",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:23:09Z",
-          "data-completed-at": "2026-11-29T02:23:10Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/13",
+          "data-started-at": "2026-12-03T18:53:56Z",
+          "data-completed-at": "2026-12-03T18:54:00Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/13",
           "data-job-completed": null,
           "data-use-actions-ux": null
         },
@@ -492,11 +499,11 @@
           "data-name": "Ejecutar pruebas del entregable",
           "data-number": "14",
           "data-conclusion": "success",
-          "data-external-id": "c9dd8a9f-b657-4b15-8987-d9dce73ed911",
+          "data-external-id": "34113934-8f0f-42de-b62e-a9f27f1c1462",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:23:10Z",
-          "data-completed-at": "2026-11-29T02:54:37Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/14",
+          "data-started-at": "2026-12-03T18:54:00Z",
+          "data-completed-at": "2026-12-03T19:52:33Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/14",
           "data-job-completed": null,
           "data-use-actions-ux": null
         },
@@ -504,11 +511,11 @@
           "data-name": "Exigir comprobación entre motores",
           "data-number": "15",
           "data-conclusion": "success",
-          "data-external-id": "da146865-131d-404f-9122-67a933200b03",
+          "data-external-id": "d8e87ec3-d2c1-43e7-9b7e-628feb396a1d",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:54:37Z",
-          "data-completed-at": "2026-11-29T02:56:04Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/15",
+          "data-started-at": "2026-12-03T19:52:33Z",
+          "data-completed-at": "2026-12-03T19:55:14Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/15",
           "data-job-completed": null,
           "data-use-actions-ux": null
         },
@@ -516,11 +523,11 @@
           "data-name": "Publicar el resultado vinculado de CI",
           "data-number": "16",
           "data-conclusion": "success",
-          "data-external-id": "49c63187-ee83-46fa-a36c-f90efc43b3de",
+          "data-external-id": "d1c1e249-c595-47c4-8604-23efe35506a4",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:56:04Z",
-          "data-completed-at": "2026-11-29T02:56:04Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141198501465/logs/16",
+          "data-started-at": "2026-12-03T19:55:14Z",
+          "data-completed-at": "2026-12-03T19:55:15Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144512015298/logs/16",
           "data-job-completed": null,
           "data-use-actions-ux": null
         }
@@ -529,148 +536,148 @@
         {
           "name": "Set up job",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:22:29Z",
-          "completedAt": "2026-11-29T02:22:30Z"
+          "startedAt": "2026-12-03T18:53:12Z",
+          "completedAt": "2026-12-03T18:53:13Z"
         },
         {
           "name": "Initialize containers",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:22:30Z",
-          "completedAt": "2026-11-29T02:22:57Z"
+          "startedAt": "2026-12-03T18:53:13Z",
+          "completedAt": "2026-12-03T18:53:38Z"
         },
         {
           "name": "Run actions/checkout@v4",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:22:57Z",
-          "completedAt": "2026-11-29T02:22:59Z"
+          "startedAt": "2026-12-03T18:53:38Z",
+          "completedAt": "2026-12-03T18:53:43Z"
         },
         {
           "name": "Run actions/setup-python@v5",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:22:59Z",
-          "completedAt": "2026-11-29T02:22:59Z"
+          "startedAt": "2026-12-03T18:53:43Z",
+          "completedAt": "2026-12-03T18:53:43Z"
         },
         {
           "name": "Run actions/setup-node@v4",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:22:59Z",
-          "completedAt": "2026-11-29T02:23:00Z"
+          "startedAt": "2026-12-03T18:53:43Z",
+          "completedAt": "2026-12-03T18:53:43Z"
         },
         {
           "name": "Instalar dependencias Python de comprobación",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:23:00Z",
-          "completedAt": "2026-11-29T02:23:02Z"
+          "startedAt": "2026-12-03T18:53:43Z",
+          "completedAt": "2026-12-03T18:53:46Z"
         },
         {
           "name": "Verificar dependencias del sistema para los tres motores",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:23:02Z",
-          "completedAt": "2026-11-29T02:23:04Z"
+          "startedAt": "2026-12-03T18:53:46Z",
+          "completedAt": "2026-12-03T18:53:50Z"
         },
         {
           "name": "Preparar Chromium",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:23:04Z",
-          "completedAt": "2026-11-29T02:23:04Z"
+          "startedAt": "2026-12-03T18:53:50Z",
+          "completedAt": "2026-12-03T18:53:50Z"
         },
         {
           "name": "Preparar Firefox",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:23:04Z",
-          "completedAt": "2026-11-29T02:23:05Z"
+          "startedAt": "2026-12-03T18:53:50Z",
+          "completedAt": "2026-12-03T18:53:51Z"
         },
         {
           "name": "Preparar WebKit",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:23:05Z",
-          "completedAt": "2026-11-29T02:23:05Z"
+          "startedAt": "2026-12-03T18:53:51Z",
+          "completedAt": "2026-12-03T18:53:51Z"
         },
         {
           "name": "Registrar la ruta de Chromium para las pruebas existentes",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:23:05Z",
-          "completedAt": "2026-11-29T02:23:06Z"
+          "startedAt": "2026-12-03T18:53:51Z",
+          "completedAt": "2026-12-03T18:53:53Z"
         },
         {
           "name": "Recuperar la fuente técnica fijada y comprobar idempotencia",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:23:06Z",
-          "completedAt": "2026-11-29T02:23:09Z"
+          "startedAt": "2026-12-03T18:53:53Z",
+          "completedAt": "2026-12-03T18:53:56Z"
         },
         {
           "name": "Compilar y comparar el HTML publicado",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:23:09Z",
-          "completedAt": "2026-11-29T02:23:10Z"
+          "startedAt": "2026-12-03T18:53:56Z",
+          "completedAt": "2026-12-03T18:54:00Z"
         },
         {
           "name": "Ejecutar pruebas del entregable",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:23:10Z",
-          "completedAt": "2026-11-29T02:54:37Z"
+          "startedAt": "2026-12-03T18:54:00Z",
+          "completedAt": "2026-12-03T19:52:33Z"
         },
         {
           "name": "Exigir comprobación entre motores",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:54:37Z",
-          "completedAt": "2026-11-29T02:56:04Z"
+          "startedAt": "2026-12-03T19:52:33Z",
+          "completedAt": "2026-12-03T19:55:14Z"
         },
         {
           "name": "Publicar el resultado vinculado de CI",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:04Z",
-          "completedAt": "2026-11-29T02:56:04Z"
+          "startedAt": "2026-12-03T19:55:14Z",
+          "completedAt": "2026-12-03T19:55:15Z"
         },
         {
           "name": "Guardar los informes",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:04Z",
-          "completedAt": "2026-11-29T02:56:05Z"
+          "startedAt": "2026-12-03T19:55:15Z",
+          "completedAt": "2026-12-03T19:55:17Z"
         },
         {
           "name": "Post Run actions/setup-node@v4",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:05Z",
-          "completedAt": "2026-11-29T02:56:05Z"
+          "startedAt": "2026-12-03T19:55:17Z",
+          "completedAt": "2026-12-03T19:55:17Z"
         },
         {
           "name": "Post Run actions/setup-python@v5",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:05Z",
-          "completedAt": "2026-11-29T02:56:05Z"
+          "startedAt": "2026-12-03T19:55:17Z",
+          "completedAt": "2026-12-03T19:55:17Z"
         },
         {
           "name": "Post Run actions/checkout@v4",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:05Z",
-          "completedAt": "2026-11-29T02:56:06Z"
+          "startedAt": "2026-12-03T19:55:17Z",
+          "completedAt": "2026-12-03T19:55:18Z"
         },
         {
           "name": "Stop containers",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:06Z",
-          "completedAt": "2026-11-29T02:56:06Z"
+          "startedAt": "2026-12-03T19:55:18Z",
+          "completedAt": "2026-12-03T19:55:18Z"
         },
         {
           "name": "Complete job",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:06Z",
-          "completedAt": "2026-11-29T02:56:06Z"
+          "startedAt": "2026-12-03T19:55:18Z",
+          "completedAt": "2026-12-03T19:55:18Z"
         }
       ]
     },
     {
-      "url": "https://github.com/socramgns/MODERN/actions/runs/46215484122/job/141206474043",
-      "resolvedUrl": "https://github.com/socramgns/MODERN/actions/runs/46215484122/job/141206474043",
+      "url": "https://github.com/socramgns/MODERN/actions/runs/47178813318/job/144553584426",
+      "resolvedUrl": "https://github.com/socramgns/MODERN/actions/runs/47178813318/job/144553584426",
       "httpStatus": 200,
       "contentType": "text/html",
-      "path": "/workspace/r26-validation/release/remote-ci/d61648bb184eb0b58fa79c14252ff7c4a052fb61-job-141206474043.html",
-      "sha256": "547c8d9e35d55613bcd0fd87084ff4fcd1b88190b77bc19ff8b2b860eae8ab2f",
-      "bytes": 156384,
+      "path": "/workspace/r27-validation/release/remote-ci/d85d235fd2dd1aa40ba7eb80607492d32311efeb-job-144553584426.html",
+      "sha256": "e46521c7f0ebe834ea37ca038364e3db68136e2b857bf8346a3cc1863bf69b22",
+      "bytes": 156272,
       "tlsVerificationDisabled": false,
       "name": "publish",
-      "jobPath": "/socramgns/MODERN/actions/runs/46215484122/job/141206474043",
+      "jobPath": "/socramgns/MODERN/actions/runs/47178813318/job/144553584426",
       "requiredStepsVerified": true,
       "graphConcluded": true,
       "graphSuccessSignature": true,
@@ -679,11 +686,11 @@
           "data-name": "Publicar el HTML verificado en el canal dedicado",
           "data-number": "4",
           "data-conclusion": "success",
-          "data-external-id": "5f6022db-5cf9-4951-925e-228308f17898",
+          "data-external-id": "dc5b9755-5fb9-4160-82ac-78bc6cc0c382",
           "data-expand": "",
-          "data-started-at": "2026-11-29T02:56:19Z",
-          "data-completed-at": "2026-11-29T02:56:25Z",
-          "data-log-url": "/socramgns/MODERN/commit/d61648bb184eb0b58fa79c14252ff7c4a052fb61/checks/141206474043/logs/4",
+          "data-started-at": "2026-12-03T19:55:31Z",
+          "data-completed-at": "2026-12-03T19:55:38Z",
+          "data-log-url": "/socramgns/MODERN/commit/d85d235fd2dd1aa40ba7eb80607492d32311efeb/checks/144553584426/logs/4",
           "data-job-completed": null,
           "data-use-actions-ux": null
         }
@@ -692,44 +699,44 @@
         {
           "name": "Set up job",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:11Z",
-          "completedAt": "2026-11-29T02:56:13Z"
+          "startedAt": "2026-12-03T19:55:25Z",
+          "completedAt": "2026-12-03T19:55:26Z"
         },
         {
           "name": "Run actions/checkout@v4",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:13Z",
-          "completedAt": "2026-11-29T02:56:19Z"
+          "startedAt": "2026-12-03T19:55:26Z",
+          "completedAt": "2026-12-03T19:55:31Z"
         },
         {
           "name": "Run actions/setup-python@v5",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:19Z",
-          "completedAt": "2026-11-29T02:56:19Z"
+          "startedAt": "2026-12-03T19:55:31Z",
+          "completedAt": "2026-12-03T19:55:31Z"
         },
         {
           "name": "Publicar el HTML verificado en el canal dedicado",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:19Z",
-          "completedAt": "2026-11-29T02:56:25Z"
+          "startedAt": "2026-12-03T19:55:31Z",
+          "completedAt": "2026-12-03T19:55:38Z"
         },
         {
           "name": "Post Run actions/setup-python@v5",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:25Z",
-          "completedAt": "2026-11-29T02:56:25Z"
+          "startedAt": "2026-12-03T19:55:38Z",
+          "completedAt": "2026-12-03T19:55:38Z"
         },
         {
           "name": "Post Run actions/checkout@v4",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:25Z",
-          "completedAt": "2026-11-29T02:56:25Z"
+          "startedAt": "2026-12-03T19:55:38Z",
+          "completedAt": "2026-12-03T19:55:39Z"
         },
         {
           "name": "Complete job",
           "conclusion": "success",
-          "startedAt": "2026-11-29T02:56:25Z",
-          "completedAt": "2026-11-29T02:56:25Z"
+          "startedAt": "2026-12-03T19:55:39Z",
+          "completedAt": "2026-12-03T19:55:39Z"
         }
       ]
     }
@@ -743,27 +750,27 @@
     "issues": [],
     "fullRawReportDownloaded": false,
     "upstreamRawReportHashRecomputed": false,
-    "annotationHref": "/socramgns/MODERN/actions/runs/46215484122/job/141198501465#step:16:46",
+    "annotationHref": "/socramgns/MODERN/actions/runs/47178813318/job/144512015298#step:16:46",
     "bodyCharacters": 448,
-    "compactPayloadText": "{\"schema\":\"ygo-ci-result-summary/v1\",\"pass\":true,\"buildId\":\"900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d\",\"htmlSha256\":\"883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2\",\"groups\":108,\"expectedGroups\":108,\"failed\":[],\"buildBindingMatches\":true,\"rawReportSha256\":\"6b51e29220a29ce15f87a5c918fb2d4bedd235717c4fdb775659be8ebf048411\",\"sourceCommit\":\"d61648bb184eb0b58fa79c14252ff7c4a052fb61\",\"sourceRun\":\"46215484122\"}",
-    "compactPayloadSha256": "8f3ed2cc6cf285323db2abf1d43b7bd069eadd094ae378fc8947722303d79fb5",
+    "compactPayloadText": "{\"schema\":\"ygo-ci-result-summary/v1\",\"pass\":true,\"buildId\":\"32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12\",\"htmlSha256\":\"5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5\",\"groups\":115,\"expectedGroups\":115,\"failed\":[],\"buildBindingMatches\":true,\"rawReportSha256\":\"4dbbf104758b632fc92f291b8d04c4752fa4759957787d54fe984c7f7a30ea79\",\"sourceCommit\":\"d85d235fd2dd1aa40ba7eb80607492d32311efeb\",\"sourceRun\":\"47178813318\"}",
+    "compactPayloadSha256": "d7b7d69069188283d3dc4cfc0501c3683da8284260731eba702ed8fa9afa1d84",
     "payload": {
       "schema": "ygo-ci-result-summary/v1",
       "pass": true,
-      "buildId": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
-      "htmlSha256": "883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2",
-      "groups": 108,
-      "expectedGroups": 108,
+      "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+      "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+      "groups": 115,
+      "expectedGroups": 115,
       "failed": [],
       "buildBindingMatches": true,
-      "rawReportSha256": "6b51e29220a29ce15f87a5c918fb2d4bedd235717c4fdb775659be8ebf048411",
-      "sourceCommit": "d61648bb184eb0b58fa79c14252ff7c4a052fb61",
-      "sourceRun": "46215484122"
+      "rawReportSha256": "4dbbf104758b632fc92f291b8d04c4752fa4759957787d54fe984c7f7a30ea79",
+      "sourceCommit": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+      "sourceRun": "47178813318"
     },
     "reportedPass": true,
-    "upstreamRawReportSha256": "6b51e29220a29ce15f87a5c918fb2d4bedd235717c4fdb775659be8ebf048411",
-    "compactSummaryPath": "/workspace/r26-validation/release/remote-ci/d61648bb184eb0b58fa79c14252ff7c4a052fb61-run-46215484122-ci-result-summary.json",
-    "compactSummaryFileSha256": "8f3ed2cc6cf285323db2abf1d43b7bd069eadd094ae378fc8947722303d79fb5"
+    "upstreamRawReportSha256": "4dbbf104758b632fc92f291b8d04c4752fa4759957787d54fe984c7f7a30ea79",
+    "compactSummaryPath": "/workspace/r27-validation/release/remote-ci/d85d235fd2dd1aa40ba7eb80607492d32311efeb-run-47178813318-ci-result-summary.json",
+    "compactSummaryFileSha256": "d7b7d69069188283d3dc4cfc0501c3683da8284260731eba702ed8fa9afa1d84"
   },
   "compactCiResultVerified": true,
   "verifyJobSucceeded": true,

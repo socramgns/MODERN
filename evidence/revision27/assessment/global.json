@@ -1,0 +1,268 @@
+{
+  "schema": "ygo-global-project-assessment/v1",
+  "generatedAt": "2026-12-03T20:04:22.571172+00:00",
+  "clientDate": "2026-12-03",
+  "clientTimezone": "America/Chicago",
+  "assessmentScope": "SINGLE_HTML_AUTOUPDATABLE_DECK_ANALYZER_WITH_DECLARED_REGISTERED_RULE_SCOPE",
+  "releaseState": "ACCEPTED_R27",
+  "sourceCommit": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "revision": "2026.12-stable.27",
+  "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+  "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+  "htmlBytes": 9311159,
+  "rootAndDistMatchBuild": true,
+  "buildInputsMatch": true,
+  "applicationAndCatalogueUnchangedSinceIndependentAudits": true,
+  "independentAuditSourceCommit": "1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb",
+  "repositoryMutatedByThisAssessment": false,
+  "networkRequestsByThisAssessment": false,
+  "globalMaturity": {
+    "estimatePercent": 85,
+    "indicativeRangePercent": [
+      80,
+      90
+    ],
+    "exactMeasurement": false,
+    "measuredEffortOrTime": false,
+    "universalGameCoverage": null,
+    "method": "DECLARED_WEIGHTS_AND_ENGINEERING_MATURITY_WITH_COARSE_FIVE_POINT_ROUNDING",
+    "blocks": [
+      {
+        "id": "editor",
+        "weight": 20,
+        "maturity": [
+          95,
+          95
+        ]
+      },
+      {
+        "id": "analysis_registered_scope",
+        "weight": 20,
+        "maturity": [
+          90,
+          90
+        ]
+      },
+      {
+        "id": "data_and_formats",
+        "weight": 20,
+        "maturity": [
+          78,
+          82
+        ]
+      },
+      {
+        "id": "updates",
+        "weight": 25,
+        "maturity": [
+          82,
+          87
+        ]
+      },
+      {
+        "id": "validation_and_real_use",
+        "weight": 15,
+        "maturity": [
+          75,
+          80
+        ]
+      }
+    ],
+    "auxiliaryWeightedRange": [
+      84.35,
+      87.15
+    ],
+    "auxiliaryMidpoint": 85.75,
+    "interpretation": "Maturity judgment for the declared product scope; checklist ratios and test pass ratios are separate."
+  },
+  "operationalChecklist": {
+    "acceptedRevision": "2026.12-stable.27",
+    "acceptedCount": 29,
+    "totalCount": 32,
+    "acceptedRatio": 0.90625,
+    "acceptedPercent": 90.625,
+    "candidateEligibleCount": 29,
+    "candidateEligiblePercent": 90.625,
+    "candidateCriteriaRequireFinalAcceptance": false,
+    "documentaryCriteria": [
+      "C27",
+      "C28"
+    ],
+    "remainingCriteriaAfterR27Acceptance": [
+      "C29",
+      "C30",
+      "C31"
+    ],
+    "notEffortTimeOrUniversalGameCoverage": true
+  },
+  "facts": {
+    "catalogueRecords": 21986,
+    "monsterRecords": 13061,
+    "technicalMatched": 21888,
+    "unresolvedLegacy": 98,
+    "unknownMonsterStatistics": 3,
+    "unknownStatisticIds": [
+      100000620,
+      101111010,
+      101111011
+    ],
+    "historicalStatisticsReviewed": 48,
+    "historicalPatchedFields": 144,
+    "identityDecisionsRecorded": 98,
+    "proposalDecisionsRecorded": 32,
+    "candidateOccurrences": 33,
+    "sourceIdentitiesResolved": 0,
+    "humanDecisionsRecorded": 0,
+    "migrationsApplied": 0,
+    "explicitActionInventoryCards": 56,
+    "explicitActionAssociations": 123,
+    "registeredArchetypes": 6,
+    "includedExamples": 32,
+    "constructionPolicies": 10,
+    "automaticRestrictionProviders": [
+      "tcg",
+      "ocg",
+      "goat"
+    ],
+    "unsupportedRestrictionProviders": [
+      "tcgTraditional",
+      "master",
+      "duelLinksSpeed",
+      "duelLinksRush",
+      "rush",
+      "speedDuel",
+      "timeWizard"
+    ],
+    "rushRetainedRowsReviewed": 1200,
+    "rushLegendTechnicalCards": 43
+  },
+  "autoupdate": {
+    "applicationOpenRequired": true,
+    "automaticOptionEnabledRequired": true,
+    "networkAndDurableStorageRequired": true,
+    "initialDelaySeconds": 15,
+    "pollIntervalSeconds": 60,
+    "catalogueTtlHours": 24,
+    "restrictionAndApplicationTtlHours": 6,
+    "retryMinutes": 15,
+    "catalogueSourcesRead": 5,
+    "newIdsAutomaticallyAddedOnlyFrom": "cards.cdb",
+    "newRushSkillUnofficialIdsAutomaticallyImported": false,
+    "automaticRuleImplementation": false,
+    "newHtmlVerifiedDownload": true,
+    "newHtmlAutomaticInstallation": false,
+    "executesDownloadedHtmlDuringVerification": false,
+    "fileOriginNetworkCompatibilityUniversallyVerified": false,
+    "technicalRestrictionProviders": [
+      "tcg",
+      "ocg",
+      "goat"
+    ],
+    "withoutDirectTechnicalRestrictionProvider": [
+      "tcgTraditional",
+      "master",
+      "duelLinksSpeed",
+      "duelLinksRush",
+      "rush",
+      "speedDuel",
+      "timeWizard"
+    ]
+  },
+  "currentCi": {
+    "runUrl": "https://github.com/socramgns/MODERN/actions/runs/47178813318",
+    "observedAt": "2026-12-03T19:56:06.538441+00:00",
+    "observationMatchesCandidate": true,
+    "conclusion": "success",
+    "remoteAccepted": true,
+    "publishedFeedVerifiedSeparately": true,
+    "releaseAcceptedByCanonicalEvidence": true,
+    "requiredGroups": 115,
+    "fullRawRemoteReportDownloadedByThisAssessment": false
+  },
+  "initialR27Ci": {
+    "runUrl": "https://github.com/socramgns/MODERN/actions/runs/47018775955",
+    "sourceCommit": "1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb",
+    "requiredGroups": 115,
+    "failedGroups": [
+      "unresolved_source_audit",
+      "catalogue",
+      "context_in_browser"
+    ],
+    "passedGroupsFromBoundCompactSummary": 112,
+    "fullRawReportDownloaded": false,
+    "mustRemainFailureInHistory": true
+  },
+  "localRepairs": {
+    "catalogueAndAuditSummary": "/workspace/r27-validation/ci-fixes/audit-catalogue/fix-summary.json",
+    "contextReport": "/workspace/r27-validation/ci-fixes/context/offline-results.json",
+    "contextChecksPassed": 20,
+    "contextOriginalChecksPreserved": 18,
+    "contextNativeOfflineChecksAdded": 2,
+    "originalCiContextFailurePreciselyReproduced": false,
+    "originalTestExternalAutomaticRequestObserved": true,
+    "applicationBehaviorChangedForTestIsolation": false
+  },
+  "localFinalGui": {
+    "report": "/workspace/r27-validation/release27-browser-delivery-final.json",
+    "pass": true,
+    "checks": 36,
+    "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+    "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+    "sourceInjection": false,
+    "artifactMode": "DELIVERED_BYTES"
+  },
+  "priorities": [
+    {
+      "id": "RELEASE",
+      "status": "ACCEPTED"
+    },
+    {
+      "id": "C29",
+      "status": "PENDING",
+      "work": "Dated authentic pools, restriction providers and particular format rules"
+    },
+    {
+      "id": "C30",
+      "status": "PENDING",
+      "work": "Full-flow observed assistive technology evaluation"
+    },
+    {
+      "id": "C31",
+      "status": "PENDING",
+      "work": "Reviewed physical-device evidence"
+    }
+  ],
+  "remainingUncertainties": {
+    "unconfirmedLegacyIdentities": 98,
+    "unknownMonsterStatistics": 3,
+    "historicalReviewDoesNotCertifyOfficialAvailabilityOrEffects": true,
+    "documentedDoesNotMeanOfficiallyResolved": true
+  },
+  "competitiveScore": "STRUCTURAL_PROVISIONAL_BY_EXPLICIT_USER_CHOICE",
+  "competitiveImporterRequiredAndPresent": true,
+  "externalCompetitiveCalibrationIsNotAnAgreedAcceptanceBlocker": true,
+  "universalGameCoveragePercent": null,
+  "remainingEffortPercent": null,
+  "completionDateEstimate": null,
+  "sourceReports": [
+    "/workspace/analisis-global-r27/product/assessment.json",
+    "/workspace/analisis-global-r27/updates/assessment.json",
+    "/workspace/analisis-global-r27/validation/assessment.json"
+  ],
+  "complementaryLiveUpdate": {
+    "receipt": "/workspace/analisis-global-r27/live-update/result.json",
+    "observedAt": "2026-12-03T19:21:32.738599+00:00",
+    "realRequests": 14,
+    "realResponses": 14,
+    "embeddedRecords": 21986,
+    "installedRecords": 22021,
+    "dataSourceCommit": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+    "installedHash": "ccf64177c1edd7f733de7fbd6f96e48199324f1f9310d423cb21aa983339eb7b",
+    "allRequestedUpdatesSucceeded": false,
+    "programFeedAtAudit": "OLDER_RELEASE_BEFORE_R27_PUBLICATION",
+    "goatEffectiveDateRemainedPending": true,
+    "fileOriginTest": false,
+    "physicalDeviceTest": false,
+    "officialValidityClaimed": false
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "ygo-r27-finalizer-input-contract-review/v1",
+  "reviewedAt": "2026-12-03T07:08:11.884388+00:00",
+  "projectFilesChanged": false,
+  "networkUsed": false,
+  "positiveR27AcceptanceObserved": false,
+  "expected": {
+    "sourceCommit": "3146ba6ef962d419eb01f1bacc8b8720653671ec",
+    "revision": "2026.12-stable.27",
+    "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+    "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+    "bytes": 9311159,
+    "remoteGroups": 115,
+    "commandGroups": 113,
+    "sourceJavaScriptFiles": 145,
+    "guiChecks": 36,
+    "runUrl": "https://github.com/socramgns/MODERN/actions/runs/47054595411"
+  },
+  "currentInputsMustReject": [
+    {
+      "case": "Pending current CI cannot be accepted",
+      "observed": {
+        "pass": false,
+        "conclusion": "in_progress",
+        "candidateCommit": "3146ba6ef962d419eb01f1bacc8b8720653671ec"
+      },
+      "correctRejection": true
+    },
+    {
+      "case": "R26 feed receipt must never accept R27",
+      "observedSourceCommit": "d61648bb184eb0b58fa79c14252ff7c4a052fb61",
+      "correctRejection": true
+    },
+    {
+      "case": "Old R27 GUI witness does not bind the current delivered HTML",
+      "observedHtmlSha256": "7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9",
+      "correctRejection": true
+    }
+  ],
+  "requiredOuterCiFlags": [
+    "pass",
+    "sourceRunnerGroupCountVerified",
+    "commitFoundInRun",
+    "compactCiResultVerified",
+    "verifyJobSucceeded",
+    "publishJobSucceeded",
+    "officialImageSmokeVerifiedInCi",
+    "nativeOfflinePreflightVerifiedInCi",
+    "workspaceGitRuntimeVerifiedInCi"
+  ],
+  "requiredSourceProofFlags": [
+    "acceptanceEligible",
+    "runnerExactReviewedSourceVerified",
+    "previousCommandsPreserved",
+    "previousCommandArgvAndOrderPreserved",
+    "allGroupsMustPassForRunnerExitZero",
+    "workflowByteExactExpectedTemplate",
+    "mandatoryGateCommandsUnchanged",
+    "verifyReadOnly",
+    "publishWriteOnlyInSeparateJob",
+    "publisherFixedFeedNormalNonForcePushReviewedSourceVerified",
+    "nativeOfflineHelperExactSourceVerified",
+    "binaryVendorIncludedInFingerprint",
+    "committedBuildInputsFingerprintVerified",
+    "currentCodeTestsWorkflowUnchanged"
+  ],
+  "requiredCompactFlags": [
+    "requiredForAcceptance",
+    "observed",
+    "pass",
+    "bindingVerified"
+  ],
+  "requiredFeedFlags": [
+    "pass",
+    "exactCommittedBytes"
+  ],
+  "requireFalseClaims": [
+    "ci.fullRawReportDownloaded",
+    "ci.individualRemoteReportsDownloaded",
+    "ci.compactCiResult.fullRawReportDownloaded",
+    "ci.compactCiResult.upstreamRawReportHashRecomputed",
+    "feed.tlsValidationDisabled",
+    "gui.sourceInjection"
+  ],
+  "feedMustRehashSavedDownloads": true,
+  "feedImmutableUrlsMustBindFeedCommit": true,
+  "publishedManifestEqualsSourceManifestPlusBindings": true,
+  "sourceManifestAndPublishedManifestAreDifferentSerializedBytes": true,
+  "guiMustBindAllThreeHashes": [
+    "htmlSha256",
+    "servedBytesSha256",
+    "buildId"
+  ],
+  "guiRequiresAll36NamedChecksPass": true,
+  "noRepositoryWritesBeforeAllValidation": true,
+  "helpOrDefaultDryRunMustNotWriteRepoOrUseNetwork": true,
+  "records": [
+    {
+      "path": "/workspace/r27-validation/release/remote-ci/remote-acceptance-observation.json",
+      "bytes": 28583,
+      "sha256": "166e363195b68c5f785a76c08e749fa36b83c90accecfc10641ce5b631a656a8"
+    },
+    {
+      "path": "/workspace/r26-validation/release/published-feed/receipt.json",
+      "bytes": 2445,
+      "sha256": "e87a5743a3ecfcf1debfd286528caae8499973cb059ca2170ca5b2fdbc94ffa7"
+    },
+    {
+      "path": "/workspace/r27-validation/release27-browser-post-guard-final.json",
+      "bytes": 11844,
+      "sha256": "619b013f3390dc97f5ff7aa2c77de15460be8ee26c6d728758a3fd6079b7e8d8"
+    }
+  ]
+}

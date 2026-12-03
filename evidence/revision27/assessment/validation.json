@@ -1,0 +1,189 @@
+{
+  "schema": "ygo-r27-independent-validation-assessment/v1",
+  "assessedAt": "2026-12-03T06:55:51.455767+00:00",
+  "assessmentOfCommit": "1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb",
+  "readOnlyProjectAudit": true,
+  "sourceEdited": false,
+  "candidate": {
+    "revision": "2026.12-stable.27",
+    "buildId": "6f85bc0bf4f5d84f86ee4484982ac47c938b0bf1d2339add069114b97639d308",
+    "htmlSha256": "7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9",
+    "bytes": 9311159
+  },
+  "artifacts": [
+    {
+      "path": "/workspace/MODERN/Analizador_YuGiOh.html",
+      "bytes": 9311159,
+      "sha256": "7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9",
+      "matchesCandidate": true
+    },
+    {
+      "path": "/workspace/MODERN/dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html",
+      "bytes": 9311159,
+      "sha256": "7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9",
+      "matchesCandidate": true
+    },
+    {
+      "path": "/workspace/Analizador_YuGiOh.html",
+      "bytes": 8814707,
+      "sha256": "883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2",
+      "matchesCandidate": false
+    }
+  ],
+  "sourceJavaScriptFiles": 145,
+  "includedExamples": 32,
+  "runner": {
+    "previousCommands": 106,
+    "candidateCommands": 113,
+    "groups": 115,
+    "retainedArgvAndOrderExact": true,
+    "newCommands": [
+      "backup_stale_tabs",
+      "historical_statistics_sources",
+      "historical_statistics_runtime",
+      "legacy_identity_decisions",
+      "rush_legend",
+      "historical_statistics_refresh",
+      "release27_in_browser"
+    ],
+    "workflowEqualsAcceptedR26": true
+  },
+  "localFinalGui": {
+    "path": "/workspace/r27-validation/release27-browser-post-guard-final.json",
+    "pass": true,
+    "checks": 36,
+    "buildId": "6f85bc0bf4f5d84f86ee4484982ac47c938b0bf1d2339add069114b97639d308",
+    "htmlSha256": "7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9"
+  },
+  "sourceReports": [
+    {
+      "path": "/workspace/MODERN/tests/runtime-historical-stats-results.json",
+      "pass": true,
+      "groups": 10,
+      "sha256": "d43f53af5f54f2ad32bcf22b8dcae9092f0e1ea5e033190ad68f7cebbf0d8f6c",
+      "scope": "SOURCE_MODULE_TEST_REPORT_NOT_FULL_RELEASE_ACCEPTANCE"
+    },
+    {
+      "path": "/workspace/MODERN/tests/identity-decisions-results.json",
+      "pass": true,
+      "groups": 19,
+      "sha256": "b7bb70120789a3c60da0eb8c10b3e9feb65cad8f357ba19c836ea8578160b86d",
+      "scope": "SOURCE_MODULE_TEST_REPORT_NOT_FULL_RELEASE_ACCEPTANCE"
+    },
+    {
+      "path": "/workspace/MODERN/tests/rush-legend-results.json",
+      "pass": true,
+      "groups": 20,
+      "sha256": "ecc03990505165340ea09808130c40982a9c06672e4b806a26d268135049a740",
+      "scope": "SOURCE_MODULE_TEST_REPORT_NOT_FULL_RELEASE_ACCEPTANCE"
+    },
+    {
+      "path": "/workspace/MODERN/tests/backup-stale-tabs-results.json",
+      "pass": true,
+      "groups": 9,
+      "sha256": "b20ad66c6bd17abb52efdf54aaabc6003afe2eb36466817fe34dbabd9e2c7450",
+      "scope": "SOURCE_MODULE_TEST_REPORT_NOT_FULL_RELEASE_ACCEPTANCE"
+    }
+  ],
+  "preGuardBroadLocal": {
+    "path": "/workspace/r27-validation/release/focused-source/results.json",
+    "buildId": "32cb879c7aefbcc971b8186293cc9734aff3af97625de142bafc01aad96f2513",
+    "htmlSha256": "9693b68b8e7d2c4bee57e6bcb09a823ecf7c9e61c96f20d4584e00b9a9ed067c",
+    "groups": 64,
+    "passed": 63,
+    "failed": [
+      "data_formats_r24"
+    ],
+    "sourceUnchanged": true,
+    "scope": "OLDER_PRE_GUARD_CANDIDATE_ONLY",
+    "knownFixtureFix": "data_formats_r24 exact IDs normalized across VM realms; isolated28/28 passed; original false report preserved"
+  },
+  "remote": {
+    "runUrl": "https://github.com/socramgns/MODERN/actions/runs/47018775955",
+    "conclusion": "failure",
+    "summaryBindingVerified": true,
+    "groups": 115,
+    "expectedGroups": 115,
+    "passed": 112,
+    "failedGroups": [
+      "unresolved_source_audit",
+      "catalogue",
+      "context_in_browser"
+    ],
+    "strictCompatibilityExecuted": false,
+    "verifyJobSucceeded": false,
+    "publishJobSucceeded": false,
+    "fullRawReportDownloaded": false,
+    "announcedRawReportHashRecomputed": false,
+    "releaseAccepted": false
+  },
+  "criteria": {
+    "acceptedRevision": "2026.11-stable.26",
+    "acceptedCount": 27,
+    "total": 32,
+    "acceptedRatio": 0.84375,
+    "potentialAfterFinalAcceptance": {
+      "eligibleDocumentaryCriteria": [
+        "C27",
+        "C28"
+      ],
+      "count": 29,
+      "ratio": 0.90625,
+      "currentlyClosed": false
+    },
+    "remainingAfterPotentialAcceptance": [
+      "C29",
+      "C30",
+      "C31"
+    ],
+    "globalMaturityPercentCannotBeDerivedFromCriterionRatio": true
+  },
+  "globalEstimateContext": {
+    "priorIndependentEstimate": 85,
+    "range": [
+      80,
+      90
+    ],
+    "scope": "OVERALL_MATURITY_OF_DECLARED_SINGLE_HTML_AUTOUPDATING_ANALYZER_NOT_WHOLE_GAME_OR_REMAINING_EFFORT",
+    "newExactGlobalPercentMeasured": false
+  },
+  "openReleaseTasks": [
+    "Diagnose and fix unresolved_source_audit, catalogue, context_in_browser without dropping prior gates",
+    "Rebuild and rerun mandatory complete115 groups plus strict cross-browser compatibility",
+    "Publish and independently retrieve matching feed manifest/HTML bytes",
+    "Update current docs/evidence only after acceptance; retain historicalR26 and failed attempts",
+    "Only then update friendly delivery HTML from R26 to acceptedR27 and verify its bytes"
+  ],
+  "documentationUpdatesOnAcceptance": [
+    "README.md",
+    "docs/ESTADO_PROYECTO.md",
+    "docs/DESARROLLO.md",
+    "docs/ALCANCE_COMBOS.md",
+    "docs/ANALISIS_PENDIENTES_REVISION27.md (new)",
+    "evidence/README.md",
+    "evidence/release-acceptance.json",
+    "evidence/remote-acceptance.json",
+    "evidence/project-criteria.json",
+    "evidence/revision27/index.json (new)"
+  ],
+  "developmentEnvironmentDraft": {
+    "lastKnownSavedRevision": 11,
+    "lastKnownRepositoryPin": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+    "requiresPublish": true,
+    "draftSaveDoesNotApplyRuntime": true,
+    "notAProductCompletionCriterion": true
+  },
+  "manualEvidence": {
+    "template": "evidence/manual-device-template.json",
+    "flowResults": "NOT_RUN",
+    "physicalAndAssistiveEvidenceNotCertified": true
+  },
+  "acceptedPreviousRelease": {
+    "revision": "2026.11-stable.26",
+    "sourceCommit": "d61648bb184eb0b58fa79c14252ff7c4a052fb61",
+    "groups": 108
+  },
+  "computedCommittedSourceBuildId": "6f85bc0bf4f5d84f86ee4484982ac47c938b0bf1d2339add069114b97639d308",
+  "committedSourceBuildMatchesCandidate": true,
+  "exactBuildInputFiles": 218
+}

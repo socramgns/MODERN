@@ -1,0 +1,357 @@
+{
+  "schema": "ygo-r27-release-observer-independent-review/v1",
+  "generatedAt": "2026-12-03T02:06:53.303076+00:00",
+  "pass": true,
+  "reviewedObserverSha256": "19e2c1c62199ac9c4187b6879a43c4d156f3cac545e86c38f253b811d2414bb1",
+  "baselineCommit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+  "revision": "2026.12-stable.27",
+  "expectedGroups": 115,
+  "expectedJavaScriptFiles": 145,
+  "checks": [
+    {
+      "name": "Observer SHA matches reviewed-source.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Adapted R25 observer SHA matches saved original",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Runner SHA matches reviewed-source.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Frozen workflow and actual workflow match reviewed SHA",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Source-only metadata is not acceptance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "R27 runner preserves 106 command ASTs and adds exactly seven groups",
+      "pass": true,
+      "detail": {
+        "runnerSha256": "13344ba7badd09c675890b14b06f51b7830ec970aa0e3342da59cb91f79e256e",
+        "reviewedRunnerSha256": "13344ba7badd09c675890b14b06f51b7830ec970aa0e3342da59cb91f79e256e",
+        "runnerExactReviewedSourceVerified": true,
+        "baselineRunnerCommit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+        "baselineRunnerSha256": "53ba5cb3c7425cdd09cebc38299c021ca8debf8fce062e63f1afc5c8243c270e",
+        "adaptedFromAcceptedR24ObserverSha256": "4ab64debb33cb21a2ae2546932c90f8bed0e86a903f9907de88189dbadc41fde",
+        "previousCommandsPreserved": true,
+        "previousCommandArgvAndOrderPreserved": true,
+        "commandGroups": 113,
+        "commandNames": [
+          "backup_stale_tabs",
+          "historical_statistics_sources",
+          "historical_statistics_runtime",
+          "legacy_identity_decisions",
+          "rush_legend",
+          "historical_statistics_refresh",
+          "release27_in_browser",
+          "format_pools",
+          "legacy_mapping_evidence",
+          "format_pools_in_browser",
+          "accessibility_updates_r26",
+          "catalog_runtime_updates",
+          "catalog_update_transport",
+          "banlist_updates",
+          "application_updates",
+          "update_context_coherence",
+          "runtime_rule_context",
+          "updates_manager",
+          "update_feed_publisher",
+          "release25_in_browser",
+          "priority_fusions",
+          "priority_responses_expanded",
+          "card_profiles_expanded",
+          "metalfoes_effects",
+          "data_formats_r24",
+          "priority_extension_contracts",
+          "release24_in_browser",
+          "priority_chain",
+          "trigger_order",
+          "damage_step",
+          "xyz_summon",
+          "pendulum_summon",
+          "draw_sequences",
+          "data_review_r23",
+          "release23_in_browser",
+          "accessibility_r23",
+          "release6_in_browser",
+          "laboratory_usability",
+          "local_file_delivery",
+          "registered_response_chains",
+          "response_windows",
+          "new_card_effects",
+          "official_context_at_build",
+          "search_horizons",
+          "catalogue_expansion",
+          "draw_uncertainty",
+          "draw_continuation",
+          "data_quality",
+          "deck_identity_review",
+          "monster_reborn",
+          "stardust_synchro",
+          "azure_eyes",
+          "spirit_revival",
+          "wolf_revival",
+          "albaz_fusion",
+          "multiple_attacks",
+          "flip_effects",
+          "unresolved_source_audit",
+          "official_documents",
+          "duel_phases",
+          "physical_responses",
+          "expanded_archetypes",
+          "blue_eyes_duel",
+          "blue_eyes_protection_and_gy",
+          "mechaba_spell_activations",
+          "mechaba_monster_zones",
+          "mechaba_quick_hand",
+          "field_spell_activations",
+          "normal_trap_activations",
+          "compulsory_evacuation",
+          "typed_field_goals",
+          "goal_progress",
+          "mechaba_official_references",
+          "card_action_coverage",
+          "builtin_scenarios",
+          "expanded_examples_in_browser",
+          "release8_in_browser",
+          "release9_in_browser",
+          "release10_in_browser",
+          "release11_in_browser",
+          "release12_in_browser",
+          "release13_in_browser",
+          "release14_in_browser",
+          "release15_in_browser",
+          "release16_in_browser",
+          "release17_in_browser",
+          "release18_in_browser",
+          "release19_in_browser",
+          "release20_in_browser",
+          "release21_in_browser",
+          "release22_in_browser",
+          "accessibility_workflow",
+          "mobile_accessibility",
+          "release5_in_browser",
+          "blue_eyes_in_browser",
+          "recommendations",
+          "format_interface",
+          "advanced_interface",
+          "browser_compatibility",
+          "formats",
+          "provenance",
+          "strategy",
+          "causal_core",
+          "archetype_rules",
+          "causal_browser",
+          "catalogue",
+          "probability_and_calibration",
+          "probability_in_browser",
+          "ui_and_persistence",
+          "worker",
+          "supported_search",
+          "delivered_bytes_e2e",
+          "context_in_browser"
+        ],
+        "totalGroups": 115,
+        "additionalMandatoryGroups": [
+          "source_syntax",
+          "artifact_unchanged_during_tests"
+        ],
+        "allGroupsMustPassForRunnerExitZero": true
+      }
+    },
+    {
+      "name": "Pinned workflow preserves mandatory runtime/full suite/strict engine/publisher gates",
+      "pass": true,
+      "detail": {
+        "workflowSha256": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
+        "expectedWorkflowPath": "/workspace/r27-validation/release/expected-verify-html.yml",
+        "workflowByteExactExpectedTemplate": true,
+        "mandatoryGateCommandsUnchanged": true,
+        "requiredStepNames": [
+          "Instalar dependencias Python de comprobación",
+          "Verificar dependencias del sistema para los tres motores",
+          "Preparar Chromium",
+          "Preparar Firefox",
+          "Preparar WebKit",
+          "Registrar la ruta de Chromium para las pruebas existentes",
+          "Recuperar la fuente técnica fijada y comprobar idempotencia",
+          "Compilar y comparar el HTML publicado",
+          "Ejecutar pruebas del entregable",
+          "Exigir comprobación entre motores"
+        ],
+        "setupStrategy": "PINNED_OFFICIAL_PLAYWRIGHT_IMAGE",
+        "runtimeDeclaredPinnedImage": "mcr.microsoft.com/playwright/python@sha256:aa81288e738725378becba5b3e06cb0f3a7f012a610e87e8d767a090ea3f740d",
+        "officialImageVerified": true,
+        "officialImageVerificationScope": "RECHECKED_STORED_REGISTRY_MANIFEST_NOT_NEW_REGISTRY_RETRIEVAL",
+        "officialImageSmokeRequiredInCi": true,
+        "nativeOfflinePreflightRequiredInCi": true,
+        "verifyReadOnly": true,
+        "publishWriteOnlyInSeparateJob": true,
+        "publisherSha256": "adfc950c24e5ac33f8a1c93d4b246f92ac898ffbd7b3502aee474abc881020b8",
+        "publisherTestsSha256": "8a167ee3bcf8ef2670f4a8de2eece4525f0feff903dcfd033ad730730446fc54",
+        "publisherFixedFeedNormalNonForcePushReviewedSourceVerified": true,
+        "feedBytesRetrievedByThisObserver": false
+      }
+    },
+    {
+      "name": "Changed runner hash is rejected",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "Synthetic exact 115-group summary binds all expected fields",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic altered sourceCommit is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic altered sourceRun is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic altered buildId is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic altered htmlSha256 is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic altered groups is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic altered expectedGroups is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic altered buildBindingMatches is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic altered rawReportSha256 is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic altered pass is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic altered failed is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic boolean groups is rejected as count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic boolean expectedGroups is rejected as count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synthetic wrong verify-job link is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Legacy annotation title is required and not renamed to a weaker fallback",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Missing annotation is rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Duplicate annotations are rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Saved R25 verify step parser accepts old bound successful fixture",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Saved R25 verify fixture rejects a different source commit",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Saved R25 verify fixture rejects unsuccessful graph",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Saved R25 publish step parser accepts old bound successful fixture",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Saved R25 publish fixture rejects a different source commit",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Saved R25 publish fixture rejects unsuccessful graph",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Unexpected public observation URL rejected: http://github.com/socramgns/MODERN/actions/runs/123",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "Unexpected public observation URL rejected: https://api.github.com/repos/socramgns/MODERN/actions/runs/123",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "Unexpected public observation URL rejected: https://github.com/other/repo/actions/runs/123",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "Unexpected public observation URL rejected: https://github.com/socramgns/MODERN/actions/runs/123?x=1",
+      "pass": true,
+      "detail": true
+    }
+  ],
+  "issues": [],
+  "remoteCiAccepted": false,
+  "remoteRunObservedByThisReview": false,
+  "scope": "READ_ONLY_SOURCE_REVIEW_AND_EXPLICITLY_SYNTHETIC_REJECTION_PROBES",
+  "limitations": [
+    "No new source commit or remote R27 run is accepted by this review.",
+    "Full source proof must be rerun against the final built and committed source; active worktree edits may legitimately make that proof fail.",
+    "Real remote verify and publish success plus the bound 115-group compact summary are still required; feed-byte retrieval remains separate.",
+    "Existing R24 image/observer receipts are external frozen dependencies and must remain available unchanged."
+  ]
+}

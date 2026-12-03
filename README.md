@@ -1,17 +1,17 @@
-# Analizador Yu-Gi-Oh · revisión 26
+# Analizador Yu-Gi-Oh · revisión 27
 
-**R27 en validación:** integra la revisión histórica de estadísticas, las decisiones técnicas de identidad y evidencia Rush Legend en el mismo HTML. [Cambios y límites R27](docs/REVISION_DATOS_R27.md). La aceptación y los enlaces de R26 indicados abajo conservan su alcance original hasta completar la nueva validación.
+La aplicación se entrega en **un único HTML sin comprimir**: catálogo, editor, importación y exportación, análisis estructural, probabilidades y laboratorio de jugadas. El usuario final sólo necesita abrir el archivo en un navegador.
 
-La aplicación se entrega en **un único HTML sin comprimir**: catálogo, editor, importación y exportación, análisis estructural, probabilidades y laboratorio de jugadas. Para usarla basta abrir el archivo en un navegador.
+**R27 verificada:** [descargar Analizador_YuGiOh.html](https://github.com/socramgns/MODERN/raw/d85d235fd2dd1aa40ba7eb80607492d32311efeb/Analizador_YuGiOh.html?download=1) · [CI completo](https://github.com/socramgns/MODERN/actions/runs/47178813318), **115/115 grupos**. La descarga del feed se contrastó por separado con los bytes aceptados. Build `32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12`; SHA-256 `5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5`; **9.311.159 bytes**, **145 archivos JavaScript** y **32 ejemplos**.
 
-R26 incorpora pools declarados con comprobación SHA-256, vista previa, guardado por formato, selección explícita, recuperación y reversión. Conserva las cartas de la baraja y comprueba de nuevo los pools incluidos en sesiones recuperadas. [Guía de pools](docs/USO_POOLS_REVISION26.md).
+R27 documenta las 98 identidades heredadas y 32 propuestas sin sustituir passcodes; completa 144 campos estadísticos de 48 cartas con fuentes históricas revisadas y mantiene tres registros desconocidos por conflicto de evidencia. Añade evidencia técnica para 43 cartas Rush Legend y protege la recuperación de copias cuando otra pestaña cambia el catálogo. [Revisión y límites R27](docs/REVISION_DATOS_R27.md).
 
-El expediente añade **40 correspondencias técnicas exactas entre los 98 IDs heredados**, contrastadas con dos mapas originales fijados por commit y hash. Son evidencia de renombres de scripts; las cartas y sus estadísticas se conservan. [Evidencia y límites](docs/REVISION_IDENTIDADES_R26.md).
+Se conservan los pools declarados, la búsqueda y reproducción de rutas, las seis familias registradas y 32 ejemplos. Los 21.986 registros técnicos no equivalen a efectos implementados para todas las cartas. La puntuación competitiva permanece **estructural y provisional por decisión del usuario** y el importador de resultados reales sigue disponible.
 
-También mejora el foco de teclado, los mensajes, los motivos de controles deshabilitados y el contraste del panel de actualizaciones. Las pruebas automatizadas no acreditan lectores de pantalla ni dispositivos físicos.
+La actualización de catálogo y listas TCG/OCG/GOAT funciona con el HTML abierto, la opción activada y acceso permitido a red y almacenamiento. El nuevo programa se descarga como HTML verificado para guardar y abrir. [Actualización y recuperación](docs/ACTUALIZACIONES_REVISION25.md) · [Uso de pools](docs/USO_POOLS_REVISION26.md).
 
-Se mantienen las actualizaciones automáticas de catálogo y listas técnicas TCG/OCG/GOAT y la descarga verificada de nuevas versiones del HTML. La puntuación competitiva sigue **estructural y provisional por decisión del usuario**; el importador de resultados reales continúa disponible.
+Se han cerrado **29/32 criterios operativos (90,625 %)**. La estimación global es **aproximadamente 85 % (80–90 %)**; son medidas distintas. Siguen pendientes las fuentes y reglas completas por formato, la evaluación con tecnologías de asistencia y las pruebas físicas. [Estado del proyecto](docs/ESTADO_PROYECTO.md) · [Pendientes R27](docs/ANALISIS_PENDIENTES_REVISION27.md) · [Evidencia](evidence/README.md).
 
-**R26 verificada:** [descargar HTML sin comprimir](https://github.com/socramgns/MODERN/raw/d61648bb184eb0b58fa79c14252ff7c4a052fb61/Analizador_YuGiOh.html?download=1). [CI completo](https://github.com/socramgns/MODERN/actions/runs/46215484122): **108/108 grupos**. La publicación del feed y sus bytes se comprobaron por separado. Build `900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d`; SHA-256 `883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2`; **8814707 bytes**.
+R26 conserva [su documentación y aceptación originales](evidence/history/revision26-accepted/archive-manifest.json). Sus 108 grupos y resultados pertenecen a su propio HTML.
 
-[Estado del proyecto](docs/ESTADO_PROYECTO.md) · [Pendientes R26](docs/ANALISIS_PENDIENTES_REVISION26.md) · [Evidencia](evidence/README.md) · [Guía del laboratorio](docs/USO_REGLAS_REVISION24.md).
+[Análisis global detallado](docs/ANALISIS_GLOBAL_REVISION27.md).

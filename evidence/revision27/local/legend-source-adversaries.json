@@ -1,0 +1,43 @@
+{
+  "pass": true,
+  "retainedRush": 1200,
+  "legendFlags": 43,
+  "referenceIds": 137,
+  "mutations": [
+    {
+      "name": "data-manager.h",
+      "rejected": true,
+      "reason": "LEGEND_DOCUMENT_HASH"
+    },
+    {
+      "name": "deck-manager.cpp",
+      "rejected": true,
+      "reason": "LEGEND_DOCUMENT_HASH"
+    },
+    {
+      "name": "proc_rush.lua",
+      "rejected": true,
+      "reason": "LEGEND_DOCUMENT_HASH"
+    },
+    {
+      "name": "source-cards-rush.cdb",
+      "rejected": true,
+      "reason": "LEGEND_CDB_HASH"
+    },
+    {
+      "name": "data-manager.h with recalculated embedding and claims",
+      "rejected": true,
+      "reason": "LEGEND_DOCUMENT_HASH"
+    },
+    {
+      "name": "deck-manager.cpp with recalculated embedding and claims",
+      "rejected": true,
+      "reason": "LEGEND_DOCUMENT_HASH"
+    },
+    {
+      "name": "proc_rush.lua with recalculated embedding and claims",
+      "rejected": true,
+      "reason": "LEGEND_DOCUMENT_HASH"
+    }
+  ]
+}

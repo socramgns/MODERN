@@ -1,0 +1,165 @@
+{
+  "schema": "ygo-r27-rush-source-review/v1",
+  "unitTests": {
+    "schema": "ygo-r27-rush-legend-tests/v1",
+    "pass": true,
+    "groups": 20,
+    "tests": [
+      {
+        "name": "Build verifier rechecks three pinned raw documents and actual SQLite source bytes",
+        "pass": true
+      },
+      {
+        "name": "Runtime binds1200 exact source tuples and43Legend flags after hashing raw reference texts",
+        "pass": true
+      },
+      {
+        "name": "Every retained exact Rush ID agrees with both source bits and137-entry technical reference",
+        "pass": true
+      },
+      {
+        "name": "A full current technical Rush deck has no invented metadata gaps or official certification",
+        "pass": true
+      },
+      {
+        "name": "Technical rule admits one Legend monster, spell and trap and counts physical copies",
+        "pass": true
+      },
+      {
+        "name": "User false or malformed Legend declarations cannot erase the reviewed flag",
+        "pass": true
+      },
+      {
+        "name": "A user true declaration cannot promote a non-Legend exact ID",
+        "pass": true
+      },
+      {
+        "name": "Side cards do not consume the active Legend category budgets",
+        "pass": true
+      },
+      {
+        "name": "Declared synthetic Fusion Legend in Extra shares the monster budget with Main",
+        "pass": true
+      },
+      {
+        "name": "No Rule effective day is invented and every explicit historical context stays pending",
+        "pass": true
+      },
+      {
+        "name": "Malformed dates, another format and same-name TCG cards never gain Rush Legend metadata",
+        "pass": true
+      },
+      {
+        "name": "Supplied identity metadata conflicts cannot be used to forge a reviewed row",
+        "pass": true
+      },
+      {
+        "name": "An altered document byte or source hash/URL/revision makes the asset unavailable",
+        "pass": true
+      },
+      {
+        "name": "Changed rows, claimed Legend IDs, authority/date or certification flags are rejected",
+        "pass": true
+      },
+      {
+        "name": "Unavailable SHA-256, executable properties and reserved JSON keys cannot establish proof",
+        "pass": true
+      },
+      {
+        "name": "Different current Rush source hash or changed type/OT row invalidates all automatic metadata",
+        "pass": true
+      },
+      {
+        "name": "A changed catalogue binding becomes stale until the source tuples are rechecked",
+        "pass": true
+      },
+      {
+        "name": "Changes outside Rush and statistical corrections do not invalidate exact source flag evidence",
+        "pass": true
+      },
+      {
+        "name": "Returned receipts, global asset changes and report arrays cannot mutate private reviewed evidence",
+        "pass": true
+      },
+      {
+        "name": "Build verifier rejects altered saved documents or CDB bytes independently of claimed hashes",
+        "pass": true
+      }
+    ],
+    "scope": "PINNED_SECONDARY_TECHNICAL_SOURCE_FLAGS_AND_DECLARED_CURRENT_RUSH_CONSTRUCTION_NOT_OFFICIAL_OR_HISTORICAL_LEGALITY"
+  },
+  "sourceBindings": {
+    "retainedRushRows": 1200,
+    "retainedLegendIds": 43,
+    "referenceLegendIds": 137,
+    "sourceAuthority": "SECONDARY_TECHNICAL_RULE_AND_METADATA_SNAPSHOT",
+    "limits": {
+      "monsterMainAndExtra": 1,
+      "spellMain": 1,
+      "trapMain": 1
+    },
+    "effectiveDate": null,
+    "officialAvailabilityVerified": false,
+    "officialRuleCertified": false,
+    "historicalApplicabilityVerified": false,
+    "duelLinksRushAutomaticTransfer": false,
+    "criteriaClosed": []
+  },
+  "files": [
+    {
+      "path": "src/app/formats.js",
+      "bytes": 47711,
+      "sha256": "6bd1c2865e2a26c58ab7d833b9aedd31db03b453fb4db472da7121bddc77a15d"
+    },
+    {
+      "path": "src/app/rush-legend-evidence.js",
+      "bytes": 12284,
+      "sha256": "4bf421b2c88e7362bc1f67e9b4e691efb640aa5b88f8ca87fbcf2063a6ca9bce"
+    },
+    {
+      "path": "src/data/review/revision27/format-sources/.gitattributes",
+      "bytes": 242,
+      "sha256": "d66987eea08cae2924d611d2dd518a18173f6f6bcc5cb0a6829414f611d97dd2"
+    },
+    {
+      "path": "src/data/review/revision27/format-sources/data-manager.h",
+      "bytes": 7632,
+      "sha256": "72faca060ca701729afa5d3bccf71f65fbdf1fc8538016f259b351c9dd20cdb1"
+    },
+    {
+      "path": "src/data/review/revision27/format-sources/deck-manager.cpp",
+      "bytes": 20293,
+      "sha256": "80034e77b93ece12eeb59ae638abe39108e367c3162206c0fe81f2b64e0a308c"
+    },
+    {
+      "path": "src/data/review/revision27/format-sources/proc_rush.lua",
+      "bytes": 18369,
+      "sha256": "d2117b8745f9154f93bc45f59b620982081d428eaa5e430bc90f945fcf4a5e64"
+    },
+    {
+      "path": "src/data/review/revision27/format-sources/rush-legend-evidence.json",
+      "bytes": 143246,
+      "sha256": "251937a9936f4374371b9bd19823ad0accd784e0e50166769613401129f8029c"
+    },
+    {
+      "path": "src/data/review/revision27/format-sources/source-cards-rush.cdb",
+      "bytes": 1490944,
+      "sha256": "3aa1263985e5f3cee74e3439977eb330b65e55a9ab1c4746a163d85cb772ecc9"
+    },
+    {
+      "path": "src/data/review/revision27/format-sources/source-receipts.json",
+      "bytes": 1214,
+      "sha256": "552201dba0e5060274465f4889c6348ac53a79869361db5e0a67860e52aaf50b"
+    },
+    {
+      "path": "src/data/review/revision27/format-sources/verify_rush_legend.py",
+      "bytes": 6021,
+      "sha256": "c73c3db92e0758aa4b8994bdeb93c24de180b5be6a0ba982892728b8e7890d54"
+    },
+    {
+      "path": "tests/rush_legend.cjs",
+      "bytes": 14063,
+      "sha256": "31810e71c6fdb777ed511b6ce768a8c0ee53920b3257807957afbd82ec56646a"
+    }
+  ]
+}

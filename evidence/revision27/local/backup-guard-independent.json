@@ -1,0 +1,74 @@
+{
+  "schema": "ygo-r27-independent-backup-guard-verification/v1",
+  "pass": true,
+  "checkedAt": "2026-12-03T02:09:47.346091+00:00",
+  "sourceMutation": false,
+  "sourceSha256": "4ead6742a788fce26c31cc345300d8f8c85010780316d8442ee4da2bbf84e74d",
+  "scope": "REAL_CATALOGUE_VALIDATOR_REAL_COORDINATOR_REAL_UPDATE_STORE_REAL_WEBCRYPTO_TWO_VM_TABS_SHARED_INDEXEDDB_DOUBLE_FORMATS_NOT_REQUESTED",
+  "checks": [
+    {
+      "probe": "stale-tab",
+      "pass": true,
+      "result": {
+        "pass": false,
+        "status": "BACKUP_RECOVERY_CONFLICT",
+        "error": "BACKUP_RECOVERY_CONFLICT",
+        "previousPreserved": true,
+        "recoveryConflict": true,
+        "recoveredCurrent": true,
+        "operationError": "UPDATE_STORAGE_STALE_CONTEXT"
+      },
+      "durableIds": [
+        1,
+        2,
+        3,
+        4,
+        20
+      ],
+      "revision": 1
+    },
+    {
+      "probe": "-during-validation",
+      "pass": true,
+      "result": {
+        "pass": false,
+        "status": "BACKUP_RECOVERY_CONFLICT",
+        "error": "BACKUP_RECOVERY_CONFLICT",
+        "previousPreserved": true,
+        "recoveryConflict": true,
+        "recoveredCurrent": true,
+        "operationError": "UPDATE_STORAGE_STALE_CONTEXT"
+      },
+      "durableIds": [
+        1,
+        2,
+        3,
+        4,
+        20
+      ],
+      "revision": 1
+    },
+    {
+      "probe": "-after-load",
+      "pass": true,
+      "result": {
+        "pass": false,
+        "status": "BACKUP_RECOVERY_CONFLICT",
+        "error": "BACKUP_RECOVERY_CONFLICT",
+        "previousPreserved": true,
+        "recoveryConflict": true,
+        "recoveredCurrent": true,
+        "operationError": "UPDATE_STORAGE_STALE_CONTEXT"
+      },
+      "durableIds": [
+        1,
+        2,
+        3,
+        4,
+        20
+      ],
+      "revision": 1
+    }
+  ],
+  "remoteCiAccepted": false
+}

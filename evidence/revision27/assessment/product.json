@@ -1,0 +1,232 @@
+{
+  "schema": "ygo-r27-product-progress-readonly-assessment/v1",
+  "generatedAt": "2026-12-03T06:56:48.300614+00:00",
+  "clientDate": "2026-12-03",
+  "clientTimezone": "America/Chicago",
+  "sourceCommit": "1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb",
+  "buildId": "6f85bc0bf4f5d84f86ee4484982ac47c938b0bf1d2339add069114b97639d308",
+  "htmlSha256": "7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9",
+  "htmlBytes": 9311159,
+  "repositoryChanged": false,
+  "artifactChanged": false,
+  "assessmentScope": "SINGLE_HTML_DECK_ANALYZER_AND_REGISTERED_TCG_LAB_WITH_DATA_UPDATES_NOT_UNIVERSAL_DUEL_SIMULATOR",
+  "releaseState": {
+    "acceptedRevision": "2026.11-stable.26",
+    "candidateRevision": "2026.12-stable.27",
+    "candidateAccepted": false,
+    "candidateCiRun": "https://github.com/socramgns/MODERN/actions/runs/47018775955",
+    "ciGroups": 115,
+    "ciPassedGroups": 112,
+    "ciFailedGroups": [
+      "unresolved_source_audit",
+      "catalogue",
+      "context_in_browser"
+    ],
+    "ciBuildBindingMatches": true,
+    "publishedCandidateFeedVerified": false,
+    "compactActualSummaryOnly": true,
+    "fullRawRemoteReportDownloaded": false,
+    "initialCiFailureMustRemainHistorical": true
+  },
+  "operationalChecklist": {
+    "acceptedVerified": 27,
+    "total": 32,
+    "acceptedUnweightedPercent": 84.375,
+    "candidateEligibleAfterAcceptance": 29,
+    "conditionalUnweightedPercent": 90.625,
+    "eligibleNewCriteria": [
+      "C27",
+      "C28"
+    ],
+    "remainingCriteriaAfterAcceptance": [
+      "C29",
+      "C30",
+      "C31"
+    ],
+    "notGlobalCompletion": true
+  },
+  "engineeringOpinion": {
+    "estimatePercent": 85,
+    "indicativeRangePercent": [
+      80,
+      90
+    ],
+    "exactMeasurement": false,
+    "measuredEffortOrTime": false,
+    "universalGameCoverage": null,
+    "method": "DECLARED_WEIGHTS_AND_ENGINEERING_MATURITY_WITH_COARSE_FIVE_POINT_ROUNDING",
+    "blocks": [
+      {
+        "id": "editor",
+        "weight": 20,
+        "maturity": [
+          95,
+          95
+        ]
+      },
+      {
+        "id": "analysis_registered_scope",
+        "weight": 20,
+        "maturity": [
+          90,
+          90
+        ]
+      },
+      {
+        "id": "data_and_formats",
+        "weight": 20,
+        "maturity": [
+          78,
+          82
+        ]
+      },
+      {
+        "id": "updates",
+        "weight": 25,
+        "maturity": [
+          82,
+          87
+        ]
+      },
+      {
+        "id": "validation_and_real_use",
+        "weight": 15,
+        "maturity": [
+          75,
+          80
+        ]
+      }
+    ],
+    "auxiliaryWeightedRange": [
+      84.35,
+      87.15
+    ],
+    "auxiliaryMidpoint": 85.75,
+    "interpretation": "Small improvements in technical data and recovery maturity do not justify replacing global85 by conditional checklist90.625; incomplete current CI and external format/AT/device gaps prevent release acceptance."
+  },
+  "measuredFacts": {
+    "catalogueRecords": 21986,
+    "monsterRecords": 13061,
+    "technicalMatched": 21888,
+    "unresolvedLegacy": 98,
+    "unknownMonsterStatistics": 3,
+    "unknownStatisticIds": [
+      100000620,
+      101111010,
+      101111011
+    ],
+    "historicalStatisticsReviewed": 48,
+    "historicalPatchedFields": 144,
+    "identityDecisionsRecorded": 98,
+    "proposalDecisionsRecorded": 32,
+    "candidateOccurrences": 33,
+    "sourceIdentitiesResolved": 0,
+    "humanDecisionsRecorded": 0,
+    "migrationsApplied": 0,
+    "explicitActionInventoryCards": 56,
+    "explicitActionAssociations": 123,
+    "registeredArchetypes": 6,
+    "includedExamples": 32,
+    "constructionPolicies": 10,
+    "automaticRestrictionProviders": [
+      "tcg",
+      "ocg",
+      "goat"
+    ],
+    "unsupportedRestrictionProviders": [
+      "tcgTraditional",
+      "master",
+      "duelLinksSpeed",
+      "duelLinksRush",
+      "rush",
+      "speedDuel",
+      "timeWizard"
+    ],
+    "rushRetainedRowsReviewed": 1200,
+    "rushLegendTechnicalCards": 43
+  },
+  "priorities": [
+    {
+      "priority": "P0",
+      "work": "Diagnose and repair the three failed CI groups; rerun all115 with unchanged acceptance gates and verify exact published feed bytes.",
+      "completionEvidence": "Successful exact-commit verify and publish jobs; complete bound115-group summary; independent immutable feed retrieval."
+    },
+    {
+      "priority": "P1",
+      "work": "Complete authenticated dated format availability and particular rules for the announced construction formats.",
+      "completionEvidence": "Version/region/date-bound pools, references for Skills/unlocks/Legend/Speed prints/events, supported provider validation and documented pending states."
+    },
+    {
+      "priority": "P1",
+      "work": "Perform actual assistive-technology evaluation of the supported end-to-end workflows.",
+      "completionEvidence": "Keyboard, focus, names/roles/announcements, text and nontext contrast, zoom/reflow, flows including updates/backup/pools/identity review; actual AT versions and observations."
+    },
+    {
+      "priority": "P1",
+      "work": "Collect and review physical desktop/mobile device runs.",
+      "completionEvidence": "HTML build+SHA, hardware/OS/browser, local file open/import/play/replay/export/save/reopen/update/persistence and any CORS/download failures, without treating emulation as hardware."
+    },
+    {
+      "priority": "P2",
+      "work": "Keep unresolved legacy identities and three unknown statistical records explicit; resolve only when exact sufficient evidence exists.",
+      "completionEvidence": "Preserve IDs/source/type/known fields; human or authenticated source decisions where relevant; no name-only alias replacement."
+    },
+    {
+      "priority": "P2",
+      "work": "Expand registered effects and archetypes if broadening the product beyond its current TCG laboratory.",
+      "completionEvidence": "Card-specific activation/target/cost/use/window/response/replay tests; catalogue updates never enable effects by text."
+    },
+    {
+      "priority": "P2",
+      "work": "Align canonical docs, acceptance receipts, recovery snapshot and latest verified delivery after acceptance.",
+      "completionEvidence": "No R26 hashes/counts presented as R27, historical snapshots preserved; verified raw HTML delivery."
+    }
+  ],
+  "competitiveScope": "STRUCTURAL_PROVISIONAL_AND_REAL_RESULTS_IMPORTER_ALREADY_ACCEPTED_BY_USER_NOT_A_REMAINING_CALIBRATION_REQUIREMENT",
+  "sourceEvidence": [
+    {
+      "path": "/workspace/MODERN/evidence/project-criteria.json",
+      "sha256": "b73e2681bd7250dd94f86fd8fec4917928c9855a27fe4db0c6d795ed39d3fc7a"
+    },
+    {
+      "path": "/workspace/MODERN/docs/REVISION_DATOS_R27.md",
+      "sha256": "a86909b89c4d34312d34cffb178c07a1e2a36d4cd518d153b6b647cfd4a929b2"
+    },
+    {
+      "path": "/workspace/MODERN/docs/ALCANCE_COMBOS.md",
+      "sha256": "77d0af61e8cce0db9dff672734c36bae2620be29f4683852135668cebbd75856"
+    },
+    {
+      "path": "/workspace/MODERN/src/app/coverage.js",
+      "sha256": "8e23e7b707d249accf2fcf5c336e1db956df56372e43846be9bb6033026028bf"
+    },
+    {
+      "path": "/workspace/MODERN/src/app/combo-engine.js",
+      "sha256": "3a2bcb83b1c869a337ed13a96e3f7b9ed9dbdaa026cb8d468dbeef35030b0d32"
+    },
+    {
+      "path": "/workspace/MODERN/src/app/banlist-updater.js",
+      "sha256": "507b5fa91267501019642fe1c51ac6a08a961492315a8500e6bf934989706407"
+    },
+    {
+      "path": "/workspace/MODERN/src/app/updates.js",
+      "sha256": "4ead6742a788fce26c31cc345300d8f8c85010780316d8442ee4da2bbf84e74d"
+    },
+    {
+      "path": "/workspace/MODERN/src/data/catalog-manifest.json",
+      "sha256": "882c29b841e4ce1672a279daaa828daaf2a07d69bc1645fc76dd2530f0bddc90"
+    },
+    {
+      "path": "/workspace/MODERN/src/data/review/revision27/identity-decisions.json",
+      "sha256": "c444d401508d63c902846ec9ddddf9d3200d4ce015f1c1bd896f46fa96872e50"
+    },
+    {
+      "path": "/workspace/MODERN/docs/PRUEBAS_MANUALES_ACCESIBILIDAD_DISPOSITIVOS_R23.md",
+      "sha256": "9b4d300c94632bc92abc285116102167f259ca86285179e5a1a61bdae4693997"
+    },
+    {
+      "path": "/workspace/r27-validation/release/remote-ci/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb-run-47018775955-ci-result-summary.json",
+      "sha256": "8ea101d812a928e31f6fe29d98b59978c0dac87dca2949fa9708f40077af64a3"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "ygo-r27-source-audit-catalogue-ci-fix/v1",
+  "pass": true,
+  "generatedAt": "2026-12-03T06:58:55.759725+00:00",
+  "failedCiSourceCommit": "1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb",
+  "failedCiRun": "https://github.com/socramgns/MODERN/actions/runs/47018775955",
+  "priorFailedGroupsCovered": [
+    "unresolved_source_audit",
+    "catalogue"
+  ],
+  "runtimeFailureCause": "VM_LACKED_REAL_WEBCRYPTO_CATALOGUE_HASH_UNAVAILABLE",
+  "sourceAuditCause": "OLD_CURRENT_51_UNKNOWN_ASSERTION_NOT_SEPARATED_FROM_ORIGINAL_BASELINE",
+  "catalogueNullCause": "OLD_ALL_LEGACY_FIELDS_NULL_ASSERTION_NOT_SEPARATED_FROM_48_APPROVED_STATISTICS",
+  "sourceAuditPass": true,
+  "sourceAuditCounts": {
+    "sourceFilesChecked": 5,
+    "unresolvedIds": 98,
+    "unknownMonsterStats": 3,
+    "migrationProposals": 32,
+    "originalUnknownMonsterStats": 51,
+    "historicallyReviewedStatistics": 48,
+    "reviewedStatisticalFields": 144,
+    "candidatePasscodes": 33
+  },
+  "catalogueUnitCases": 9,
+  "catalogueUnitPass": true,
+  "adversarialChecks": 9,
+  "adversarialPass": true,
+  "files": [
+    {
+      "path": "tools/audit_unresolved_sources.py",
+      "beforeSha256": "e6d2611a322ad981b99897163e02267262eeaccf7fdaf5c6b248389055ec2180",
+      "afterSha256": "0d15d4cd778f08f4be07884d65dc0cf9b4e796671cb00c8a3692cba62a572661"
+    },
+    {
+      "path": "tests/catalog_probe.py",
+      "beforeSha256": "cfbb77da9866bd6733a70451eff26a5270f028bfdb908eafb39d9c9aeae32c7b",
+      "afterSha256": "44a55a0684114deece043911112bed39ced7bc6d257542e609f187aa98654622"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/workspace/r27-validation/ci-fixes/audit-catalogue/adversarial-results.json",
+      "bytes": 1802,
+      "sha256": "34802b240f12e08565ede82fc6abcc8684ecd843e5797f5eecde90b735ec567d"
+    },
+    {
+      "path": "/workspace/r27-validation/ci-fixes/audit-catalogue/audit-original.log",
+      "bytes": 612,
+      "sha256": "f6ffbf9f71f0ba33cfccb65217a17255fb0007b64f9fd4177be5d26682aaad60"
+    },
+    {
+      "path": "/workspace/r27-validation/ci-fixes/audit-catalogue/audit-revised-result.json",
+      "bytes": 52799,
+      "sha256": "73cbfefa75ca7b1e024b8dfb13ebe608f89bb11f930c765458212bc92d4b5e78"
+    },
+    {
+      "path": "/workspace/r27-validation/ci-fixes/audit-catalogue/audit-revised.log",
+      "bytes": 336,
+      "sha256": "5e163edfbbe7e2bfa6b8a2439af0b2d4de1e2730974b143baf69d57da0ddb71f"
+    },
+    {
+      "path": "/workspace/r27-validation/ci-fixes/audit-catalogue/catalogue-original-runtime-vm.log",
+      "bytes": 198,
+      "sha256": "943d322d4839eb9dd8585be72561ea1bdc84b176c4b43b1970033611257a4d90"
+    },
+    {
+      "path": "/workspace/r27-validation/ci-fixes/audit-catalogue/catalogue-original.log",
+      "bytes": 3690,
+      "sha256": "f2626d543a4f652e82a08b17a2fed15067842eccb30e1c55f3fd077925d77b18"
+    },
+    {
+      "path": "/workspace/r27-validation/ci-fixes/audit-catalogue/catalogue-revised-final.log",
+      "bytes": 1203,
+      "sha256": "e8d56c4381b9a4d1f3b343960d7db34d221d93d1a4915723162be1ed359741be"
+    },
+    {
+      "path": "/workspace/r27-validation/ci-fixes/audit-catalogue/catalogue-revised.log",
+      "bytes": 1203,
+      "sha256": "b548a248b6ca737edf6a0f13d63b1af572a9050df6c0aa2124a2df83585921f8"
+    }
+  ],
+  "scope": "TARGETED_LOCAL_REGRESSIONS_NOT_NEW_CI_ACCEPTANCE",
+  "applicationOrCatalogueDataChanged": false,
+  "oldFailureLogsPreserved": true,
+  "newCiAccepted": false
+}

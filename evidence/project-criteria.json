@@ -163,13 +163,13 @@
       "id": "C27",
       "deliverable": "Identidades y propuestas",
       "acceptance": "Revisión documentada de las 98 identidades heredadas y 32 propuestas sin sustituciones silenciosas.",
-      "status": "PENDIENTE"
+      "status": "VERIFICADO_REVISION_DOCUMENTADA_R27"
     },
     {
       "id": "C28",
       "deliverable": "Estadísticas por revisar",
       "acceptance": "Contrastar los 51 monstruos con estadísticas desconocidas mediante fuentes y decisiones documentadas.",
-      "status": "PENDIENTE"
+      "status": "VERIFICADO_REVISION_DOCUMENTADA_R27"
     },
     {
       "id": "C29",
@@ -196,17 +196,20 @@
       "status": "VERIFICADO_R25"
     }
   ],
-  "revision": "2026.11-stable.26",
-  "buildId": "900b61991aa2ba6985a8f3aad571313f218ec4645f693b0e40f0c5784789873d",
-  "htmlSha256": "883f835fe40c4ff6b5b3181aedf8447b8bf2580ae5f652e1e227d712554f89c2",
-  "acceptedCandidateCommit": "d61648bb184eb0b58fa79c14252ff7c4a052fb61",
-  "verifiedCriteria": 27,
+  "revision": "2026.12-stable.27",
+  "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+  "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+  "acceptedCandidateCommit": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "verifiedCriteria": 29,
   "totalCriteria": 32,
-  "pendingCriteria": 5,
-  "unweightedClosedRatio": 0.84375,
+  "pendingCriteria": 3,
+  "unweightedClosedRatio": 0.90625,
   "wholeGameCoveragePercent": null,
   "remainingEffortPercent": null,
-  "newlyVerifiedCriteria": [],
+  "newlyVerifiedCriteria": [
+    "C27",
+    "C28"
+  ],
   "reviewedC21Scope": {
     "procedure": "REVIEWED_NORMALS_WITHOUT_PENDULUM_PLUS_HAYABUSA_CYBER_TWIN_FAITH",
     "flipEffectCardId": 31560081,
@@ -260,5 +263,49 @@
     "scope": "INTEGRITY_CHECKED_DECLARED_FORMAT_POOLS_SECONDARY_SCRIPT_RENAME_EVIDENCE_AND_AUTOMATED_ACCESSIBILITY_FIXES",
     "secondaryTechnicalRenames": 40,
     "unknownStatisticsFilled": 0
+  },
+  "reviewedR27Scope": {
+    "documentaryCriteriaClosed": [
+      "C27",
+      "C28"
+    ],
+    "externalCriteriaClosed": [],
+    "scope": "DOCUMENTED_TECHNICAL_IDENTITY_AND_EXACT_ID_TYPE_HISTORICAL_STATISTICS_REVIEW",
+    "identityDecisionsRecorded": 98,
+    "proposalDecisionsRecorded": 32,
+    "candidateOccurrencesPreserved": 33,
+    "sourceIdentitiesResolved": 0,
+    "humanDecisionsRecorded": 0,
+    "migrationSelections": 0,
+    "originalUnknownMonsterStats": 51,
+    "historicallyReviewedStatistics": 48,
+    "patchedStatisticalFields": 144,
+    "currentUnknownMonsterStats": 3,
+    "excludedIds": [
+      100000620,
+      101111010,
+      101111011
+    ],
+    "officialIdentityCertified": false,
+    "officialAvailabilityVerified": false,
+    "rushLegendTechnicalRecords": 43,
+    "rushTechnicalRowsReviewed": 1200,
+    "legendEffectiveDateVerified": false,
+    "remainingPendingCriteria": [
+      "C29",
+      "C30",
+      "C31"
+    ]
+  },
+  "globalEngineeringEstimate": {
+    "estimatePercent": 85,
+    "indicativeRangePercent": [
+      80,
+      90
+    ],
+    "exactMeasurement": false,
+    "measuredEffortOrTime": false,
+    "universalGameCoveragePercent": null,
+    "independentOfAcceptanceCriterionRatio": true
   }
 }

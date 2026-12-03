@@ -1,0 +1,55 @@
+{
+  "schema": "ygo-r27-e2e-ci-regression-fix/v1",
+  "pass": true,
+  "sourceCommitBeforeFix": "3146ba6ef962d419eb01f1bacc8b8720653671ec",
+  "ownedFile": "tests/end_to_end.py",
+  "sourceScriptSha256": "b510bd8ad819255d71c4b5fbc96d621305b8b606c72a893fd822c30b27622770",
+  "modifiedTrackedFilesObserved": [
+    "tests/end_to_end.py"
+  ],
+  "applicationSourceChanged": false,
+  "buildExecuted": false,
+  "gitMutatedByAgent": false,
+  "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+  "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+  "artifactBytes": 9311159,
+  "originalExactRun": {
+    "returncode": 0,
+    "elapsedSeconds": 78.395,
+    "passedChecks": 14
+  },
+  "instrumentedOriginalDiagnostic": {
+    "scope": "INSTRUMENTED_TEST_DIAGNOSTIC_NOT_RELEASE_ACCEPTANCE",
+    "returncode": 1,
+    "elapsedSeconds": 72.397,
+    "externalEvents": 32,
+    "assertionsOrBudgetsChanged": false,
+    "observedFailure": "PNG_DOWNLOAD_EVENT_TIMEOUT_30000MS_AFTER_JSON_EXPORT_PASSED",
+    "liveUpdateRequestsObserved": true,
+    "exactCiFailureCauseProven": false
+  },
+  "fix": "KEEP_INCORPORATED_SNAPSHOT_FIXED_USING_EXISTING_NATIVE_OFFLINE_HELPER_AND_EXACT_DELIVERED_HTML_IN_ALL_THREE_CONTEXTS",
+  "finalExecution": {
+    "returncode": 0,
+    "elapsedSeconds": 77.028,
+    "passedChecks": 18,
+    "failedChecks": [],
+    "originalAssertionsPreserved": 14,
+    "newNativeOfflineAndByteInvarianceChecks": 4,
+    "liveUpdatesDisabledInApplication": false,
+    "externalRequestsBlocked": 175,
+    "artifactUnchanged": true
+  },
+  "independentAstReviewPath": "/workspace/r27-validation/ci-fixes/e2e/independent-ast-review.json",
+  "originalBudgetsAndDownloadsPreserved": true,
+  "ciLogRead": {
+    "url": "https://github.com/socramgns/MODERN/commit/3146ba6ef962d419eb01f1bacc8b8720653671ec/checks/144074692382/logs/14",
+    "status": 404,
+    "bytesRead": 65536,
+    "tlsVerificationDisabled": false,
+    "responseReadLimitBytes": 65536,
+    "responseMayBeTruncated": true
+  },
+  "remoteCiAccepted": false,
+  "requiresFullCiRerun": true
+}

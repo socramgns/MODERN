@@ -1,0 +1,298 @@
+{
+  "schema": "ygo-release27-browser/v1",
+  "pass": true,
+  "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+  "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+  "artifactMode": "DELIVERED_BYTES",
+  "sourceInjection": false,
+  "servedBytesSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+  "browser": {
+    "engine": "chromium",
+    "engineVersion": "154.0.8037.57"
+  },
+  "checks": [
+    {
+      "name": "exact_current_html_runs_offline_without_source_injection",
+      "pass": true
+    },
+    {
+      "name": "native_indexeddb_is_available_for_restore_witness",
+      "pass": true
+    },
+    {
+      "name": "forty_eight_exact_id_statistic_reviews_apply_144_fields",
+      "pass": true
+    },
+    {
+      "name": "three_conflicting_or_type_mismatched_ids_remain_unknown",
+      "pass": true
+    },
+    {
+      "name": "active_quality_inventory_retains98_unresolved_ids_and32_proposals",
+      "pass": true
+    },
+    {
+      "name": "historical_statistics_do_not_promote_source_identity_effects_or_availability",
+      "pass": true
+    },
+    {
+      "name": "original51_incidents_and_distinct_raw_runtime_hashes_are_preserved",
+      "pass": true
+    },
+    {
+      "name": "automated_identity_review_documents98_cases_and32_unselected_proposals",
+      "pass": true
+    },
+    {
+      "name": "identity_review_never_claims_human_or_official_approval",
+      "pass": true
+    },
+    {
+      "name": "visible_summary_distinguishes_reviewed_cases_from_unresolved_sources",
+      "pass": true
+    },
+    {
+      "name": "first_identity_page_exposes20_rows_with_disabled_previous_reason",
+      "pass": true
+    },
+    {
+      "name": "pagination_advances_without_repeating_original_cases",
+      "pass": true
+    },
+    {
+      "name": "ambiguous_token_filter_keeps_both_candidates_without_selecting_one",
+      "pass": true
+    },
+    {
+      "name": "filtered_single_page_disables_next_with_an_explanation",
+      "pass": true
+    },
+    {
+      "name": "identity_controls_are_keyboard_focusable_and_table_has_headers",
+      "pass": true
+    },
+    {
+      "name": "downloaded_identity_json_contains_the_complete_recomputed_review",
+      "pass": true
+    },
+    {
+      "name": "filter_pagination_and_export_preserve_deck_catalogue_and_user_notes",
+      "pass": true
+    },
+    {
+      "name": "rush_snapshot_checks1200_exact_rows_and43_legend_flags",
+      "pass": true
+    },
+    {
+      "name": "rush_legend_limits_have_explicit_technical_scope_and_no_invented_date",
+      "pass": true
+    },
+    {
+      "name": "exact_current_rush_legend_evidence_does_not_authenticate_historical_or_digital_contexts",
+      "pass": true
+    },
+    {
+      "name": "current_backup_exports_explicit_embedded_base_without_a_fabricated_runtime",
+      "pass": true
+    },
+    {
+      "name": "rendered_backup_import_accepts_only_the_proven_previous_embedded_base",
+      "pass": true
+    },
+    {
+      "name": "successful_original_base_import_has_visible_feedback",
+      "pass": true
+    },
+    {
+      "name": "a_resigned_unknown_original_base_is_rejected_atomically",
+      "pass": true
+    },
+    {
+      "name": "backup_fixture_retains_the_pinned_browser_canonical_baseline",
+      "pass": true
+    },
+    {
+      "name": "a_real_native_old_runtime_restore_keeps51_unknown_without_silent_statistics_upgrade",
+      "pass": true
+    },
+    {
+      "name": "a_second_real_tab_loads_the_old_durable_runtime_before_the_new_identity_exists",
+      "pass": true
+    },
+    {
+      "name": "a_reviewed_runtime_fixture_can_fill_the48_exact_old_rows_while_retaining_a_new_primary_id",
+      "pass": true
+    },
+    {
+      "name": "the_second_tab_is_stale_while_shared_native_indexeddb_contains_the_new_identity",
+      "pass": true
+    },
+    {
+      "name": "stale_tab_backup_conflict_recovers_the_new_catalogue_without_any_durable_write",
+      "pass": true
+    },
+    {
+      "name": "the_stale_tab_explains_the_conflict_and_main_tab_retains_its_new_identity",
+      "pass": true
+    },
+    {
+      "name": "old_runtime_compatibility_never_drops_a_newer_active_identity",
+      "pass": true
+    },
+    {
+      "name": "reload_restores_native_preferences_without_losing_the48_reviewed_statistics",
+      "pass": true
+    },
+    {
+      "name": "narrow_viewport_keeps_identity_controls_inside_the_document",
+      "pass": true
+    },
+    {
+      "name": "r27_gui_has_no_javascript_page_errors",
+      "pass": true
+    },
+    {
+      "name": "r27_browser_verification_preserves_delivered_html_bytes",
+      "pass": true
+    }
+  ],
+  "details": {
+    "a_real_native_old_runtime_restore_keeps51_unknown_without_silent_statistics_upgrade": {
+      "stats": {
+        "schema": "ygo-historical-statistics-status/v1",
+        "status": "BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW",
+        "recordCount": 48,
+        "currentlyApplied": 0,
+        "patchedFieldCount": 144,
+        "reviewSha256": "f7fa0c55f72bccb808bb4439d5b4416da31a74574996b28a6e917b0e36bbbe9b",
+        "baselineCatalogueSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+        "reviewedCatalogueSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+        "catalogueHashEncoding": "PYTHON_JSON_COMPACT/UTF-8",
+        "baselineRuntimeSha256": "34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f",
+        "reviewedRuntimeSha256": "4a7d53760217f22f47eb2dfcb0a1cb4c9087572f1b1214c16667cf368c5ab323",
+        "runtimeHashEncoding": "JSON.stringify/UTF-8",
+        "authority": "SECONDARY_HISTORICAL_TECHNICAL_DATABASE",
+        "officialIdentityCertified": false,
+        "sourceMatchingPromoted": false
+      },
+      "q": {
+        "catalogueRecords": 21986,
+        "activeCatalogueRecords": 21986,
+        "activeUniquePasscodes": 21986,
+        "technicalSourceMatched": 21888,
+        "unresolvedIdentities": 98,
+        "unknownMonsterStats": 51,
+        "migrationProposals": 32,
+        "incidentEntries": 181,
+        "historicalStatisticsReviewed": 48,
+        "historicalStatisticsApplied": 0
+      },
+      "currentHash": "34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f",
+      "last": {
+        "pass": true,
+        "status": "BACKUP_RESTORED",
+        "at": "2026-12-03T07:06:41.521Z"
+      }
+    },
+    "a_reviewed_runtime_fixture_can_fill_the48_exact_old_rows_while_retaining_a_new_primary_id": {
+      "last": {
+        "pass": true,
+        "status": "BACKUP_RESTORED",
+        "at": "2026-12-03T07:06:57.825Z"
+      },
+      "revision": 3,
+      "hash": "30dae3092d054ed2ca150bbcad899bc2d78336bf77a451a8cf7edb9ac9ff737b",
+      "added": "SYNTHETIC R27 BACKUP RETAINED NORMAL",
+      "stats": {
+        "schema": "ygo-historical-statistics-status/v1",
+        "status": "BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW",
+        "recordCount": 48,
+        "currentlyApplied": 48,
+        "patchedFieldCount": 144,
+        "reviewSha256": "f7fa0c55f72bccb808bb4439d5b4416da31a74574996b28a6e917b0e36bbbe9b",
+        "baselineCatalogueSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+        "reviewedCatalogueSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+        "catalogueHashEncoding": "PYTHON_JSON_COMPACT/UTF-8",
+        "baselineRuntimeSha256": "34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f",
+        "reviewedRuntimeSha256": "4a7d53760217f22f47eb2dfcb0a1cb4c9087572f1b1214c16667cf368c5ab323",
+        "runtimeHashEncoding": "JSON.stringify/UTF-8",
+        "authority": "SECONDARY_HISTORICAL_TECHNICAL_DATABASE",
+        "officialIdentityCertified": false,
+        "sourceMatchingPromoted": false
+      }
+    },
+    "the_second_tab_is_stale_while_shared_native_indexeddb_contains_the_new_identity": {
+      "memoryHash": "34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f",
+      "memoryContainsNewId": false,
+      "durableHash": "30dae3092d054ed2ca150bbcad899bc2d78336bf77a451a8cf7edb9ac9ff737b"
+    },
+    "stale_tab_backup_conflict_recovers_the_new_catalogue_without_any_durable_write": {
+      "last": {
+        "pass": false,
+        "status": "BACKUP_RECOVERY_CONFLICT",
+        "error": "BACKUP_RECOVERY_CONFLICT",
+        "previousPreserved": true,
+        "recoveryConflict": true,
+        "recoveredCurrent": true,
+        "operationError": "UPDATE_STORAGE_STALE_CONTEXT",
+        "at": "2026-12-03T07:07:04.707Z"
+      },
+      "hash": "30dae3092d054ed2ca150bbcad899bc2d78336bf77a451a8cf7edb9ac9ff737b",
+      "added": "SYNTHETIC R27 BACKUP RETAINED NORMAL",
+      "stats": {
+        "schema": "ygo-historical-statistics-status/v1",
+        "status": "BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW",
+        "recordCount": 48,
+        "currentlyApplied": 48,
+        "patchedFieldCount": 144,
+        "reviewSha256": "f7fa0c55f72bccb808bb4439d5b4416da31a74574996b28a6e917b0e36bbbe9b",
+        "baselineCatalogueSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+        "reviewedCatalogueSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+        "catalogueHashEncoding": "PYTHON_JSON_COMPACT/UTF-8",
+        "baselineRuntimeSha256": "34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f",
+        "reviewedRuntimeSha256": "4a7d53760217f22f47eb2dfcb0a1cb4c9087572f1b1214c16667cf368c5ab323",
+        "runtimeHashEncoding": "JSON.stringify/UTF-8",
+        "authority": "SECONDARY_HISTORICAL_TECHNICAL_DATABASE",
+        "officialIdentityCertified": false,
+        "sourceMatchingPromoted": false
+      },
+      "text": "Otra pestaña guardó cambios. Se han recargado los datos guardados y se ha detenido esta restauración."
+    },
+    "old_runtime_compatibility_never_drops_a_newer_active_identity": {
+      "revision": 3,
+      "hash": "30dae3092d054ed2ca150bbcad899bc2d78336bf77a451a8cf7edb9ac9ff737b",
+      "added": "SYNTHETIC R27 BACKUP RETAINED NORMAL",
+      "stats": {
+        "schema": "ygo-historical-statistics-status/v1",
+        "status": "BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW",
+        "recordCount": 48,
+        "currentlyApplied": 48,
+        "patchedFieldCount": 144,
+        "reviewSha256": "f7fa0c55f72bccb808bb4439d5b4416da31a74574996b28a6e917b0e36bbbe9b",
+        "baselineCatalogueSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+        "reviewedCatalogueSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+        "catalogueHashEncoding": "PYTHON_JSON_COMPACT/UTF-8",
+        "baselineRuntimeSha256": "34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f",
+        "reviewedRuntimeSha256": "4a7d53760217f22f47eb2dfcb0a1cb4c9087572f1b1214c16667cf368c5ab323",
+        "runtimeHashEncoding": "JSON.stringify/UTF-8",
+        "authority": "SECONDARY_HISTORICAL_TECHNICAL_DATABASE",
+        "officialIdentityCertified": false,
+        "sourceMatchingPromoted": false
+      }
+    },
+    "r27_gui_has_no_javascript_page_errors": []
+  },
+  "externalRequestsBlocked": 0,
+  "exports": [
+    "/workspace/r27-validation/browser-delivery-final/release27-identity-export.json",
+    "/workspace/r27-validation/browser-delivery-final/release27-current-base-backup.json"
+  ],
+  "limitations": [
+    "Controlled offline transport and a synthetic original-base backup are not live-source or user-backup evidence.",
+    "Historical secondary statistics do not establish identity, card effects or official availability.",
+    "Automated identity review does not claim human decisions or authorize passcode substitution.",
+    "Technical Rush Legend flags do not certify dated rules, digital pools or the complete game.",
+    "Desktop Chromium viewport checks do not replace physical devices or assistive technology."
+  ],
+  "elapsedSeconds": 64.24
+}

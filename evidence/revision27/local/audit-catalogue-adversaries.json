@@ -1,0 +1,50 @@
+{
+  "schema": "ygo-r27-unresolved-audit-adversarial/v1",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Untampered copied sources reproduce51original48reviewed3excludedand98identities",
+      "pass": true
+    },
+    {
+      "name": "An unapproved known statistic cannot be blessed by updating the current catalogue hash",
+      "pass": true,
+      "error": "HISTORICAL_EXISTING_VALUE_CONFLICT"
+    },
+    {
+      "name": "Omitting a required reviewed statistic fails even with self-consistent current unknown counts",
+      "pass": true,
+      "error": "Shipped historical statistics do not match their reviewed sources"
+    },
+    {
+      "name": "An unrelated identity cannot rebind the original baseline with a fresh outer hash",
+      "pass": true,
+      "error": "HISTORICAL_BASELINE_CATALOGUE_MISMATCH"
+    },
+    {
+      "name": "Frozen metadata cannot promote historical statistics to official identity",
+      "pass": true,
+      "error": "Shipped historical statistics do not match their reviewed sources"
+    },
+    {
+      "name": "The browser canonical hash cannot replace the pinned raw source digest",
+      "pass": true,
+      "error": "Shipped historical statistics do not match their reviewed sources"
+    },
+    {
+      "name": "Removing an unresolved ID cannot claim an exact match in the five pinned current sources",
+      "pass": true,
+      "error": "Exact unresolved IDs disagree with pinned sources"
+    },
+    {
+      "name": "Stored historical CDB corruption is detected from actual bytes",
+      "pass": true,
+      "error": "HISTORICAL_SOURCE_BYTES_MISMATCH"
+    },
+    {
+      "name": "Restoring original bytes restores a passing audit",
+      "pass": true
+    }
+  ],
+  "scope": "ACTUAL_AUDIT_WITH_TEMPORARY_COPIES_REAL_CDBS_NO_APPLICATION_OR_REPOSITORY_MUTATIONS"
+}

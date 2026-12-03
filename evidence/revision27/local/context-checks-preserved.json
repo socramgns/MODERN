@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "originalChecks": 18,
+  "currentChecks": 20,
+  "allOriginalCheckExpressionsPreserved": true,
+  "newChecks": [
+    "incorporated_snapshot_context_uses_native_offline_browser",
+    "fresh_shared_context_also_keeps_the_incorporated_snapshot_offline"
+  ],
+  "originalSha256": "e9c6fb7d61b5585b95ebf51f528a97df1c477956425e96db143187cf705216f7",
+  "currentSha256": "8f4d79db5e2b13d67d555a498e37049cf6b0cd50e34db61ef4cdb049d60bc9d5",
+  "originalCiFailureExactlyReproducedLocally": false,
+  "originalLocalRunsPassed": 2,
+  "originalLocalChecksPerRun": 18,
+  "confirmedExternalDependency": "https://api.github.com/repos/ProjectIgnis/BabelCDB/commits/master",
+  "liveLogHttpStatus": 404,
+  "liveLogAttempts": 1,
+  "scope": "TEST_TRANSPORT_FIX_ONLY_NATIVE_OFFLINE_INCORPORATED_SNAPSHOT_WITHOUT_APPLICATION_OR_BUDGET_CHANGES",
+  "finalPass": true,
+  "finalChecks": 20,
+  "finalBuildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+  "finalHtmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+  "finalReportSha256": "db445e2c8311964cf078af02a3834e97052f137e353a4a84579aef2eac912df1",
+  "newSourceOrRuleLogicChanged": false,
+  "executionBudgetsChanged": false
+}

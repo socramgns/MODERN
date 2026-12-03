@@ -1,0 +1,601 @@
+{
+  "schema": "ygo-live-update-browser-audit/v1",
+  "startedAt": "2026-12-03T19:21:10.458483+00:00",
+  "sourceCommit": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+  "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+  "htmlBytes": 9311159,
+  "documentUrl": "https://ygo-live-update-audit.test/Analizador_YuGiOh.html",
+  "documentTransport": "CONTROLLED_HTTPS_EXACT_HTML_BYTES",
+  "updaterTransport": "REAL_BROWSER_FETCH_NO_SOURCE_RESPONSES_FULFILLED",
+  "manualCheckCount": 1,
+  "sourceResponsesFulfilled": 0,
+  "requestRetriesByAudit": 0,
+  "tlsValidationDisabled": false,
+  "sourceEditedByAudit": false,
+  "configurationChangedByAudit": false,
+  "officialValidityClaimed": false,
+  "physicalDeviceTest": false,
+  "fileOriginTest": false,
+  "releaseAcceptanceClaimed": false,
+  "cancelRequested": false,
+  "limitations": [
+    "Controlled HTTPS origin is not a file-origin CORS or storage test.",
+    "A technical source response is not official rule, pool or current-list certification.",
+    "Temporary IndexedDB writes are discarded with this browser context.",
+    "Application-feed discovery is not acceptance or publication verification for R27."
+  ],
+  "browser": {
+    "engine": "chromium",
+    "version": "154.0.8037.57",
+    "headless": true
+  },
+  "before": {
+    "online": true,
+    "build": {
+      "revision": "2026.12-stable.27",
+      "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+      "catalogSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f"
+    },
+    "updates": {
+      "ready": true,
+      "busy": false,
+      "publishing": false,
+      "automatic": false,
+      "lastError": null,
+      "competitiveCertified": false,
+      "officialSourceCertified": false,
+      "automaticHtmlInstallation": false
+    },
+    "catalogue": {
+      "cardCount": 21986,
+      "expectedCount": 21986,
+      "sourceMatched": 21888,
+      "unknownMonsterStats": 3,
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "sourceVersion": null,
+      "retrievalMode": "EMBEDDED_BUILD",
+      "activeCatalogueFingerprint": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "baseCatalogueFingerprint": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "runtimeActive": false,
+      "runtimeCheckedAt": null,
+      "officialMetadataCertified": false
+    },
+    "manifest": {
+      "cardCount": 21986,
+      "matchedSourceCount": 21888,
+      "unknownSourceCount": 98,
+      "unknownMonsterCount": 3,
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "cardsSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "metadataAuthority": "SECONDARY_TECHNICAL_PROJECT_IGNIS_NOT_OFFICIAL_RULING_CERTIFICATION"
+    },
+    "sources": [
+      {
+        "file": "cards.cdb",
+        "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/ae5dedb957c2c48ab86554fee08a0fca73d8b1cf/cards.cdb",
+        "sha256": "d5166c35296a6c65dcc0230c7bc0e9f25721639159b80fa78bf724be61183a6a",
+        "bytes": 7958528,
+        "records": 14759,
+        "commit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+        "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS"
+      },
+      {
+        "file": "cards-rush.cdb",
+        "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/ae5dedb957c2c48ab86554fee08a0fca73d8b1cf/cards-rush.cdb",
+        "sha256": "3aa1263985e5f3cee74e3439977eb330b65e55a9ab1c4746a163d85cb772ecc9",
+        "bytes": 1490944,
+        "records": 3586,
+        "commit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+        "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS"
+      },
+      {
+        "file": "cards-skills.cdb",
+        "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/ae5dedb957c2c48ab86554fee08a0fca73d8b1cf/cards-skills.cdb",
+        "sha256": "4bb2e1ad111d780a9dc217e865c3a915c4a8ea6606ea60c7141646c0ed443009",
+        "bytes": 136192,
+        "records": 208,
+        "commit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+        "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS"
+      },
+      {
+        "file": "cards-unofficial.cdb",
+        "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/ae5dedb957c2c48ab86554fee08a0fca73d8b1cf/cards-unofficial.cdb",
+        "sha256": "ca4de42364bf872f4fefb04bfe4b5c5d278210141350e86517565e359ae6b281",
+        "bytes": 2228224,
+        "records": 5880,
+        "commit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+        "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS"
+      },
+      {
+        "file": "cards-skills-unofficial.cdb",
+        "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/ae5dedb957c2c48ab86554fee08a0fca73d8b1cf/cards-skills-unofficial.cdb",
+        "sha256": "d64bd027d347e3aa0bad2ab00af3d4749623542ab4323f5c1ce43593e674d933",
+        "bytes": 13312,
+        "records": 19,
+        "commit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+        "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS"
+      }
+    ],
+    "historical": {
+      "schema": "ygo-historical-statistics-status/v1",
+      "status": "BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW",
+      "recordCount": 48,
+      "currentlyApplied": 48,
+      "patchedFieldCount": 144,
+      "reviewSha256": "f7fa0c55f72bccb808bb4439d5b4416da31a74574996b28a6e917b0e36bbbe9b",
+      "baselineCatalogueSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+      "reviewedCatalogueSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "catalogueHashEncoding": "PYTHON_JSON_COMPACT/UTF-8",
+      "baselineRuntimeSha256": "34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f",
+      "reviewedRuntimeSha256": "4a7d53760217f22f47eb2dfcb0a1cb4c9087572f1b1214c16667cf368c5ab323",
+      "runtimeHashEncoding": "JSON.stringify/UTF-8",
+      "authority": "SECONDARY_HISTORICAL_TECHNICAL_DATABASE",
+      "officialIdentityCertified": false,
+      "sourceMatchingPromoted": false
+    },
+    "storage": {
+      "schema": "ygo-update-store/v1",
+      "database": "YGO_RUNTIME_UPDATES_V1",
+      "available": true,
+      "durable": true,
+      "status": "READY",
+      "lastError": null
+    },
+    "catalogueDurable": {
+      "revision": 0,
+      "currentSchema": null,
+      "currentCardsSha256": null,
+      "currentCardCount": null,
+      "previousSchema": null,
+      "issues": [],
+      "metadata": {}
+    },
+    "formats": {
+      "tcg": {
+        "freshness": {
+          "format": "tcg",
+          "status": "CACHED_STALE",
+          "usable": true,
+          "stale": true,
+          "offline": false,
+          "checkedAt": null,
+          "lastAttemptAt": null,
+          "lastFailure": null,
+          "providerId": null,
+          "providerAvailable": true,
+          "version": "2026-05-18",
+          "providerVersion": null,
+          "effectiveDate": "2026-05-18",
+          "effectiveMonth": "2026-05",
+          "datePrecision": "DAY",
+          "historical": false,
+          "selectedDate": null,
+          "asOfDate": "2026-12-03",
+          "ttlMs": 86400000,
+          "ageMs": null,
+          "clockValid": true,
+          "currentListProven": false,
+          "officiallyCertified": false
+        },
+        "snapshot": {
+          "format": "tcg",
+          "effectiveDate": "2026-05-18",
+          "effectiveMonth": "2026-05",
+          "version": "2026-05-18",
+          "source": "https://www.yugioh-card.com/en/limited/list_2026-09-21/",
+          "sourceCommit": null,
+          "providerVersion": "",
+          "providerId": "",
+          "contentSha256": null,
+          "checkedAt": null,
+          "retrievalMode": ""
+        },
+        "durable": {
+          "revision": 0,
+          "currentSchema": null,
+          "currentSourceCommit": null,
+          "currentContentSha256": null
+        }
+      },
+      "ocg": {
+        "freshness": {
+          "format": "ocg",
+          "status": "CACHED_STALE",
+          "usable": true,
+          "stale": true,
+          "offline": false,
+          "checkedAt": null,
+          "lastAttemptAt": null,
+          "lastFailure": null,
+          "providerId": null,
+          "providerAvailable": true,
+          "version": "2026-10-01",
+          "providerVersion": null,
+          "effectiveDate": "2026-10-01",
+          "effectiveMonth": "2026-10",
+          "datePrecision": "DAY",
+          "historical": false,
+          "selectedDate": null,
+          "asOfDate": "2026-12-03",
+          "ttlMs": 86400000,
+          "ageMs": null,
+          "clockValid": true,
+          "currentListProven": false,
+          "officiallyCertified": false
+        },
+        "snapshot": {
+          "format": "ocg",
+          "effectiveDate": "2026-10-01",
+          "effectiveMonth": "2026-10",
+          "version": "2026-10-01",
+          "source": "https://www.yugioh-card.com/japan/event/limitregulation/?list=202610",
+          "sourceCommit": null,
+          "providerVersion": "",
+          "providerId": "",
+          "contentSha256": null,
+          "checkedAt": null,
+          "retrievalMode": ""
+        },
+        "durable": {
+          "revision": 0,
+          "currentSchema": null,
+          "currentSourceCommit": null,
+          "currentContentSha256": null
+        }
+      },
+      "goat": {
+        "freshness": {
+          "format": "goat",
+          "status": "PENDING_NO_VALID_SNAPSHOT",
+          "usable": false,
+          "stale": false,
+          "offline": false,
+          "checkedAt": null,
+          "lastAttemptAt": null,
+          "lastFailure": null,
+          "providerId": null,
+          "providerAvailable": true,
+          "version": null,
+          "providerVersion": null,
+          "effectiveDate": null,
+          "effectiveMonth": null,
+          "datePrecision": null,
+          "historical": true,
+          "selectedDate": "2005-04-01",
+          "asOfDate": "2026-12-03",
+          "ttlMs": 86400000,
+          "ageMs": null,
+          "clockValid": true,
+          "currentListProven": false,
+          "officiallyCertified": false
+        },
+        "snapshot": {},
+        "durable": {
+          "revision": 0,
+          "currentSchema": null,
+          "currentSourceCommit": null,
+          "currentContentSha256": null
+        }
+      }
+    },
+    "application": null,
+    "last": null
+  },
+  "after": {
+    "online": true,
+    "build": {
+      "revision": "2026.12-stable.27",
+      "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+      "catalogSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f"
+    },
+    "updates": {
+      "ready": true,
+      "busy": false,
+      "publishing": false,
+      "automatic": false,
+      "lastError": "CHECK_COMPLETE_WITH_PENDING",
+      "competitiveCertified": false,
+      "officialSourceCertified": false,
+      "automaticHtmlInstallation": false
+    },
+    "catalogue": {
+      "cardCount": 22021,
+      "expectedCount": 22021,
+      "sourceMatched": 21923,
+      "unknownMonsterStats": 3,
+      "sourceCommit": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+      "sourceVersion": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+      "retrievalMode": "IMMUTABLE_COMMIT",
+      "activeCatalogueFingerprint": "ccf64177c1edd7f733de7fbd6f96e48199324f1f9310d423cb21aa983339eb7b",
+      "baseCatalogueFingerprint": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "runtimeActive": true,
+      "runtimeCheckedAt": "2026-12-03T19:21:24.992Z",
+      "officialMetadataCertified": false
+    },
+    "manifest": {
+      "cardCount": 22021,
+      "matchedSourceCount": 21923,
+      "unknownSourceCount": 98,
+      "unknownMonsterCount": 3,
+      "sourceCommit": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+      "sourceVersion": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+      "cardsSha256": "ccf64177c1edd7f733de7fbd6f96e48199324f1f9310d423cb21aa983339eb7b",
+      "retrievalMode": "IMMUTABLE_COMMIT",
+      "metadataAuthority": "SECONDARY_TECHNICAL_PROJECT_IGNIS_NOT_OFFICIAL_RULING_CERTIFICATION"
+    },
+    "sources": [
+      {
+        "file": "cards.cdb",
+        "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/8a1be306f427df0fb8177c3bfddc93300e5e46dc/cards.cdb",
+        "sha256": "3aab211ae722881dad79fe25fb5d5c9636d3e5d03e8e3ca3e52078ca79666fa7",
+        "bytes": 7987200,
+        "records": 14794,
+        "commit": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+        "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS"
+      },
+      {
+        "file": "cards-rush.cdb",
+        "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/8a1be306f427df0fb8177c3bfddc93300e5e46dc/cards-rush.cdb",
+        "sha256": "a4cb621576ab87af0b11315474ff7727a4bddb22b7d9ba985fdf0fa077733207",
+        "bytes": 1527808,
+        "records": 3667,
+        "commit": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+        "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS"
+      },
+      {
+        "file": "cards-skills.cdb",
+        "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/8a1be306f427df0fb8177c3bfddc93300e5e46dc/cards-skills.cdb",
+        "sha256": "4bb2e1ad111d780a9dc217e865c3a915c4a8ea6606ea60c7141646c0ed443009",
+        "bytes": 136192,
+        "records": 208,
+        "commit": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+        "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS"
+      },
+      {
+        "file": "cards-unofficial.cdb",
+        "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/8a1be306f427df0fb8177c3bfddc93300e5e46dc/cards-unofficial.cdb",
+        "sha256": "35fda53b7a1562b52669ca81b4bf6aced3ca8a162c7d24f9548cd9c11ec5f3b4",
+        "bytes": 2228224,
+        "records": 5880,
+        "commit": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+        "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS"
+      },
+      {
+        "file": "cards-skills-unofficial.cdb",
+        "url": "https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/8a1be306f427df0fb8177c3bfddc93300e5e46dc/cards-skills-unofficial.cdb",
+        "sha256": "d64bd027d347e3aa0bad2ab00af3d4749623542ab4323f5c1ce43593e674d933",
+        "bytes": 13312,
+        "records": 19,
+        "commit": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+        "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS"
+      }
+    ],
+    "historical": {
+      "schema": "ygo-historical-statistics-status/v1",
+      "status": "BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW",
+      "recordCount": 48,
+      "currentlyApplied": 48,
+      "patchedFieldCount": 144,
+      "reviewSha256": "f7fa0c55f72bccb808bb4439d5b4416da31a74574996b28a6e917b0e36bbbe9b",
+      "baselineCatalogueSha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+      "reviewedCatalogueSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "catalogueHashEncoding": "PYTHON_JSON_COMPACT/UTF-8",
+      "baselineRuntimeSha256": "34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f",
+      "reviewedRuntimeSha256": "4a7d53760217f22f47eb2dfcb0a1cb4c9087572f1b1214c16667cf368c5ab323",
+      "runtimeHashEncoding": "JSON.stringify/UTF-8",
+      "authority": "SECONDARY_HISTORICAL_TECHNICAL_DATABASE",
+      "officialIdentityCertified": false,
+      "sourceMatchingPromoted": false
+    },
+    "storage": {
+      "schema": "ygo-update-store/v1",
+      "database": "YGO_RUNTIME_UPDATES_V1",
+      "available": true,
+      "durable": true,
+      "status": "READY",
+      "lastError": null
+    },
+    "catalogueDurable": {
+      "revision": 3,
+      "currentSchema": "ygo-runtime-catalogue/v1",
+      "currentCardsSha256": "ccf64177c1edd7f733de7fbd6f96e48199324f1f9310d423cb21aa983339eb7b",
+      "currentCardCount": 22021,
+      "previousSchema": "ygo-embedded-catalogue-reference/v1",
+      "issues": [],
+      "metadata": {
+        "lastAttemptAt": "2026-12-03T19:21:24.513Z",
+        "checkedAt": "2026-12-03T19:21:24.992Z",
+        "sourceCommit": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+        "sourceVersion": "8a1be306f427df0fb8177c3bfddc93300e5e46dc",
+        "installedAt": "2026-12-03T19:21:28.196Z",
+        "lastSuccessAt": "2026-12-03T19:21:24.513Z",
+        "lastStatus": "RUNTIME_CATALOGUE_INSTALLED"
+      }
+    },
+    "formats": {
+      "tcg": {
+        "freshness": {
+          "format": "tcg",
+          "status": "CHECKED_TECHNICAL_SNAPSHOT",
+          "usable": true,
+          "stale": false,
+          "offline": false,
+          "checkedAt": "2026-12-03T19:21:29.824Z",
+          "lastAttemptAt": "2026-12-03T19:21:29.824Z",
+          "lastFailure": null,
+          "providerId": "ProjectIgnis/LFLists",
+          "providerAvailable": true,
+          "version": "LFLists:2026.10 TCG:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "providerVersion": "git:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "effectiveDate": null,
+          "effectiveMonth": "2026-10",
+          "datePrecision": "MONTH",
+          "historical": false,
+          "selectedDate": null,
+          "asOfDate": "2026-12-03",
+          "ttlMs": 86400000,
+          "ageMs": 2429,
+          "clockValid": true,
+          "currentListProven": false,
+          "officiallyCertified": false
+        },
+        "snapshot": {
+          "format": "tcg",
+          "effectiveDate": null,
+          "effectiveMonth": "2026-10",
+          "version": "LFLists:2026.10 TCG:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "source": "https://raw.githubusercontent.com/ProjectIgnis/LFLists/dc884d8d5bb0c9375513ec8c0208feda229cbba8/0TCG.lflist.conf",
+          "sourceCommit": "dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "providerVersion": "git:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "providerId": "ProjectIgnis/LFLists",
+          "contentSha256": "24a78cae14a067b41b1aa669011ae725e4a7c0bacfbcdf6aba5bf9dfcced128c",
+          "checkedAt": "2026-12-03T19:21:29.824Z",
+          "retrievalMode": "IMMUTABLE_GIT_COMMIT"
+        },
+        "durable": {
+          "revision": 1,
+          "currentSchema": null,
+          "currentSourceCommit": "dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "currentContentSha256": "24a78cae14a067b41b1aa669011ae725e4a7c0bacfbcdf6aba5bf9dfcced128c"
+        }
+      },
+      "ocg": {
+        "freshness": {
+          "format": "ocg",
+          "status": "CHECKED_TECHNICAL_SNAPSHOT",
+          "usable": true,
+          "stale": false,
+          "offline": false,
+          "checkedAt": "2026-12-03T19:21:30.487Z",
+          "lastAttemptAt": "2026-12-03T19:21:30.487Z",
+          "lastFailure": null,
+          "providerId": "ProjectIgnis/LFLists",
+          "providerAvailable": true,
+          "version": "LFLists:2026.10 OCG:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "providerVersion": "git:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "effectiveDate": null,
+          "effectiveMonth": "2026-10",
+          "datePrecision": "MONTH",
+          "historical": false,
+          "selectedDate": null,
+          "asOfDate": "2026-12-03",
+          "ttlMs": 86400000,
+          "ageMs": 1767,
+          "clockValid": true,
+          "currentListProven": false,
+          "officiallyCertified": false
+        },
+        "snapshot": {
+          "format": "ocg",
+          "effectiveDate": null,
+          "effectiveMonth": "2026-10",
+          "version": "LFLists:2026.10 OCG:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "source": "https://raw.githubusercontent.com/ProjectIgnis/LFLists/dc884d8d5bb0c9375513ec8c0208feda229cbba8/OCG.lflist.conf",
+          "sourceCommit": "dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "providerVersion": "git:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "providerId": "ProjectIgnis/LFLists",
+          "contentSha256": "e85912d33eaada6817477c3a8fac0ef0c3e77b6ca25de924826e7f5cbc7e25ab",
+          "checkedAt": "2026-12-03T19:21:30.487Z",
+          "retrievalMode": "IMMUTABLE_GIT_COMMIT"
+        },
+        "durable": {
+          "revision": 1,
+          "currentSchema": null,
+          "currentSourceCommit": "dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "currentContentSha256": "e85912d33eaada6817477c3a8fac0ef0c3e77b6ca25de924826e7f5cbc7e25ab"
+        }
+      },
+      "goat": {
+        "freshness": {
+          "format": "goat",
+          "status": "PENDING_EFFECTIVE_DATE",
+          "usable": false,
+          "stale": false,
+          "offline": false,
+          "checkedAt": "2026-12-03T19:21:30.940Z",
+          "lastAttemptAt": "2026-12-03T19:21:30.940Z",
+          "lastFailure": null,
+          "providerId": "ProjectIgnis/LFLists",
+          "providerAvailable": true,
+          "version": "LFLists:2005.4 GOAT:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "providerVersion": "git:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "effectiveDate": null,
+          "effectiveMonth": "2005-04",
+          "datePrecision": "MONTH",
+          "historical": true,
+          "selectedDate": "2005-04-01",
+          "asOfDate": "2026-12-03",
+          "ttlMs": 86400000,
+          "ageMs": 1314,
+          "clockValid": true,
+          "currentListProven": false,
+          "officiallyCertified": false
+        },
+        "snapshot": {
+          "format": "goat",
+          "effectiveDate": null,
+          "effectiveMonth": "2005-04",
+          "version": "LFLists:2005.4 GOAT:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "source": "https://raw.githubusercontent.com/ProjectIgnis/LFLists/dc884d8d5bb0c9375513ec8c0208feda229cbba8/GOAT.lflist.conf",
+          "sourceCommit": "dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "providerVersion": "git:dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "providerId": "ProjectIgnis/LFLists",
+          "contentSha256": "2159b6eb0868816860c4913571b514c27fd777755a09c358f250e6cc7cc5db37",
+          "checkedAt": "2026-12-03T19:21:30.940Z",
+          "retrievalMode": "IMMUTABLE_GIT_COMMIT"
+        },
+        "durable": {
+          "revision": 1,
+          "currentSchema": null,
+          "currentSourceCommit": "dc884d8d5bb0c9375513ec8c0208feda229cbba8",
+          "currentContentSha256": "2159b6eb0868816860c4913571b514c27fd777755a09c358f250e6cc7cc5db37"
+        }
+      }
+    },
+    "application": {
+      "pass": false,
+      "status": "ERROR",
+      "code": "OLDER_RELEASE",
+      "manifest": {},
+      "source": {}
+    },
+    "last": {
+      "pass": false,
+      "status": "CHECK_COMPLETE_WITH_PENDING",
+      "at": "2026-12-03T19:21:32.186Z",
+      "results": [
+        {
+          "component": "catalogue",
+          "pass": true,
+          "status": "RUNTIME_CATALOGUE_INSTALLED"
+        },
+        {
+          "component": "formats",
+          "pass": true
+        },
+        {
+          "component": "application",
+          "pass": false,
+          "status": "ERROR"
+        }
+      ]
+    }
+  },
+  "visibleStatus": "La operación no se completó (CHECK_COMPLETE_WITH_PENDING). Consulta el diagnóstico y las versiones activas.",
+  "checkElapsedSeconds": 8.074,
+  "finishedAt": "2026-12-03T19:21:32.738599+00:00",
+  "elapsedSeconds": 22.34,
+  "actualUpdaterNetworkRequests": 14,
+  "actualUpdaterHttpResponses": 14,
+  "pageErrors": [],
+  "artifactUnchanged": true,
+  "initialGitHead": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "finalGitHead": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "initialGitStatus": "",
+  "finalGitStatus": "",
+  "auditCompleted": true,
+  "allRequestedUpdatesSucceeded": false,
+  "catalogueInstalled": true,
+  "pass": true
+}

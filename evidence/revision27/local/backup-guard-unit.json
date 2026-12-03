@@ -1,0 +1,45 @@
+{
+  "pass": true,
+  "groups": 9,
+  "updatesSha256": "4ead6742a788fce26c31cc345300d8f8c85010780316d8442ee4da2bbf84e74d",
+  "testSha256": "ced03e75030680da72cbce3a096c7dfdf0da27035517ce8ce7aaf3f42c56054c",
+  "scope": "REAL_COORDINATOR_CATALOGUE_STORE_AND_WEBCRYPTO_WITH_SHARED_INDEXEDDB_DOUBLE_FORMATS_NOT_REQUESTED",
+  "tests": [
+    {
+      "name": "A stale tab cannot replace another tab catalogue or settings, and reloads the preserved newer identity",
+      "pass": true
+    },
+    {
+      "name": "The prevalidation hash rejects a same-tab install that synchronizes memory and durable state during validation",
+      "pass": true
+    },
+    {
+      "name": "The existing CAS rejects another tab write after the captured catalogue load without compensating over it",
+      "pass": true
+    },
+    {
+      "name": "A synchronized runtime import and a deliberate null-base reset remain available",
+      "pass": true
+    },
+    {
+      "name": "A synchronized current-build base reference is normalized before importing a runtime snapshot",
+      "pass": true
+    },
+    {
+      "name": "Unknown or unbound legacy base references are rejected before writes rather than treated as the active base",
+      "pass": true
+    },
+    {
+      "name": "A verified previous snapshot can be used after a corrupt current envelope without losing its durable history",
+      "pass": true
+    },
+    {
+      "name": "Only the bound R27 review can normalize its exact R26 embedded-base reference",
+      "pass": true
+    },
+    {
+      "name": "A synchronized R26 full runtime backup still preserves its original NULL statistics until a later reviewed install",
+      "pass": true
+    }
+  ]
+}

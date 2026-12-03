@@ -1,0 +1,341 @@
+{
+  "schema": "ygo-r27-independent-final-data-audit/v1",
+  "pass": true,
+  "baselineCommit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+  "checks": [
+    {
+      "name": "raw original source pinned",
+      "pass": true
+    },
+    {
+      "name": "raw reviewed source pinned",
+      "pass": true
+    },
+    {
+      "name": "all identities and catalogue order retained",
+      "pass": true
+    },
+    {
+      "name": "only144 approved null statistics changed",
+      "pass": true
+    },
+    {
+      "name": "exact48 IDs and full types retain all other fields",
+      "pass": true
+    },
+    {
+      "name": "51 original unknown retain3 unresolved",
+      "pass": true
+    },
+    {
+      "name": "no source availability effect certification promoted",
+      "pass": true
+    },
+    {
+      "name": "historical source hash historical-cdb-00",
+      "pass": true
+    },
+    {
+      "name": "historical SQLite integrity historical-cdb-00",
+      "pass": true
+    },
+    {
+      "name": "historical source hash historical-cdb-01",
+      "pass": true
+    },
+    {
+      "name": "historical SQLite integrity historical-cdb-01",
+      "pass": true
+    },
+    {
+      "name": "historical source hash historical-cdb-02",
+      "pass": true
+    },
+    {
+      "name": "historical SQLite integrity historical-cdb-02",
+      "pass": true
+    },
+    {
+      "name": "historical source hash historical-cdb-03",
+      "pass": true
+    },
+    {
+      "name": "historical SQLite integrity historical-cdb-03",
+      "pass": true
+    },
+    {
+      "name": "historical source hash historical-cdb-04",
+      "pass": true
+    },
+    {
+      "name": "historical SQLite integrity historical-cdb-04",
+      "pass": true
+    },
+    {
+      "name": "historical source hash historical-cdb-05",
+      "pass": true
+    },
+    {
+      "name": "historical SQLite integrity historical-cdb-05",
+      "pass": true
+    },
+    {
+      "name": "historical source hash historical-cdb-06",
+      "pass": true
+    },
+    {
+      "name": "historical SQLite integrity historical-cdb-06",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 100000023",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 100000026",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 100000028",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 100000041",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 100000159",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 100000621",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 100000622",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111001",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111002",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111003",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111006",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111007",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111008",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111009",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111012",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111013",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111018",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111019",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111020",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111032",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111039",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111040",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111043",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111044",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111046",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111047",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111109",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 101111209",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511000292",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511000576",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511000911",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511001365",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511001664",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511001966",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511002613",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511005062",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511009112",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511009116",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511009215",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511009679",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 511030041",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 513000168",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 513000169",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 513000170",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 513000171",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 513000174",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 513000176",
+      "pass": true
+    },
+    {
+      "name": "ID full-type statistics agree 513000177",
+      "pass": true
+    },
+    {
+      "name": "exclusion 100000620",
+      "pass": true
+    },
+    {
+      "name": "exclusion 101111010",
+      "pass": true
+    },
+    {
+      "name": "exclusion 101111011",
+      "pass": true
+    },
+    {
+      "name": "actual ECMAScript hash original",
+      "pass": true,
+      "details": "34374aa25cc8be0ac7d4027d7182704b0b5439db721621d74fb83cb60811f15f"
+    },
+    {
+      "name": "actual ECMAScript hash reviewed",
+      "pass": true,
+      "details": "4a7d53760217f22f47eb2dfcb0a1cb4c9087572f1b1214c16667cf368c5ab323"
+    }
+  ],
+  "groups": 74,
+  "scope": "READ_ONLY_SOURCE_AND_ORIGINAL_SQLITE_DATA_REVIEW_NOT_REMOTE_CI_ACCEPTANCE",
+  "remoteCiAccepted": false,
+  "sourceFiles": [
+    {
+      "path": "src/data/cards.json",
+      "sha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "bytes": 8509365
+    },
+    {
+      "path": "src/data/catalog-manifest.json",
+      "sha256": "882c29b841e4ce1672a279daaa828daaf2a07d69bc1645fc76dd2530f0bddc90",
+      "bytes": 687757
+    },
+    {
+      "path": "tools/review_historical_stats.py",
+      "sha256": "0a93868856f30acb48df3f13ed88d5cfdfa2e0ade76ea48d87ef9244df3a0d5c",
+      "bytes": 21640
+    },
+    {
+      "path": "src/data/review/revision27/historical-statistics-review.json",
+      "sha256": "0f8f28ca5655c57e19e31c26a9cb6eece961e5d944093ec9436e4d7e76f164b9",
+      "bytes": 56125
+    },
+    {
+      "path": "src/data/review/revision27/historical-statistics-original-targets.json",
+      "sha256": "691a20555278b90d9b6a316d210fdd8b8e8abe51993ec696d3587598ef2755d8",
+      "bytes": 20851
+    },
+    {
+      "path": "src/data/review/revision27/historical-statistics-source-receipts.json",
+      "sha256": "adc4303610aed796984a3e58aa30b7d79d5cc2ce92b1900579082b8bf2b19ba0",
+      "bytes": 4937
+    }
+  ],
+  "auditDoesNotAcceptWholeBuild": true
+}

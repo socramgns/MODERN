@@ -1,0 +1,48 @@
+{
+  "schema": "ygo-runtime-historical-statistics-tests/v1",
+  "pass": true,
+  "groups": 10,
+  "tests": [
+    {
+      "name": "The reviewed build reconstructs original rows, preserves raw anchors and verifies both runtime hashes without source promotion",
+      "pass": true
+    },
+    {
+      "name": "Review getters return detached copies and unknown/conflicting IDs stay unknown",
+      "pass": true
+    },
+    {
+      "name": "Tampered frozen base review metadata, row, source and authority reject before catalogue readiness",
+      "pass": true
+    },
+    {
+      "name": "Valid runtime review metadata is exact, and no historical authority can be added by a payload",
+      "pass": true
+    },
+    {
+      "name": "LegacyNULL is accepted only by explicit restore policy while preserving exact identity and known fields",
+      "pass": true
+    },
+    {
+      "name": "Explicit compatibility does not allow backups to remove a newer active catalogue identity",
+      "pass": true
+    },
+    {
+      "name": "Restoring an old durable runtime keeps51 unknown honestly and later reviewed install safely adds48",
+      "pass": true
+    },
+    {
+      "name": "The narrow legacy base reference resolves to the current build and rollback remains usable",
+      "pass": true
+    },
+    {
+      "name": "Diagnostics separate the133 current incidents from181 original evidence without changing source identities",
+      "pass": true
+    },
+    {
+      "name": "Original mapping receipts stay intact while reporting current3 unknown and2 mapped unknown separately",
+      "pass": true
+    }
+  ],
+  "scope": "REAL_REVIEWED_SOURCE_DATA_REAL_CRYPTO_AND_RUNTIME_MODULES_INDEXEDDB_DOUBLE_NO_OFFICIAL_CERTIFICATION"
+}

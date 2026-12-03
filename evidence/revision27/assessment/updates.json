@@ -1,0 +1,171 @@
+{
+  "schema": "ygo-r27-autoupdate-readonly-assessment/v1",
+  "generatedAt": "2026-12-03T06:58:04.286535+00:00",
+  "sourceCommit": "1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb",
+  "sourceRevision": "2026.12-stable.27",
+  "buildId": "6f85bc0bf4f5d84f86ee4484982ac47c938b0bf1d2339add069114b97639d308",
+  "htmlSha256": "7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9",
+  "htmlBytes": 9311159,
+  "repositoryMutatedByAssessment": false,
+  "networkRequestsByAssessment": false,
+  "newTestsExecutedByAssessment": false,
+  "scope": "STATIC_SOURCE_REVIEW_AND_EXACT_DATA_COUNTS_PLUS_EXISTING_BOUND_CI_RECEIPT",
+  "candidateNotAccepted": true,
+  "ciReceipt": {
+    "runUrl": "https://github.com/socramgns/MODERN/actions/runs/47018775955",
+    "observedAt": "2026-12-03T06:52:09.281844+00:00",
+    "conclusion": "failure",
+    "groups": 115,
+    "failed": [
+      "unresolved_source_audit",
+      "catalogue",
+      "context_in_browser"
+    ],
+    "buildBindingMatches": true,
+    "remoteRawReportDownloaded": false,
+    "separatePublishAccepted": false
+  },
+  "counts": {
+    "catalogueRecords": 21986,
+    "unresolvedLegacyIdentities": 98,
+    "unknownMonsterStatistics": 3,
+    "unknownMonsterIds": [
+      100000620,
+      101111010,
+      101111011
+    ],
+    "historicallyReviewedStatisticsRecords": 48,
+    "fieldsFilled": 144,
+    "identityDecisions": 98,
+    "proposalDecisions": 32,
+    "humanIdentityDecisions": 0,
+    "officialLegacyIdentitiesResolved": 0,
+    "migrationsApplied": 0,
+    "constructionPolicyCount": 10,
+    "technicalRestrictionProviderCount": 3,
+    "specificCardActionRegistryCards": 56,
+    "specificCardActionAssociations": 123,
+    "rushSourceRetainedRows": 1200,
+    "rushLegendFlagRecords": 43,
+    "luaReferenceLegendIds": 137,
+    "matchedTechnicalRecords": 21888
+  },
+  "autoupdate": {
+    "applicationOpenRequired": true,
+    "automaticOptionEnabledRequired": true,
+    "networkAndDurableStorageRequired": true,
+    "initialDelaySeconds": 15,
+    "pollIntervalSeconds": 60,
+    "catalogueTtlHours": 24,
+    "restrictionAndApplicationTtlHours": 6,
+    "retryMinutes": 15,
+    "catalogueSourcesRead": 5,
+    "newIdsAutomaticallyAddedOnlyFrom": "cards.cdb",
+    "newRushSkillUnofficialIdsAutomaticallyImported": false,
+    "automaticRuleImplementation": false,
+    "newHtmlVerifiedDownload": true,
+    "newHtmlAutomaticInstallation": false,
+    "executesDownloadedHtmlDuringVerification": false,
+    "fileOriginNetworkCompatibilityUniversallyVerified": false,
+    "technicalRestrictionProviders": [
+      "tcg",
+      "ocg",
+      "goat"
+    ],
+    "withoutDirectTechnicalRestrictionProvider": [
+      "tcgTraditional",
+      "master",
+      "duelLinksSpeed",
+      "duelLinksRush",
+      "rush",
+      "speedDuel",
+      "timeWizard"
+    ]
+  },
+  "acceptedCriteriaBeforeCandidate": {
+    "verified": 27,
+    "total": 32,
+    "ratio": 0.84375,
+    "percentage": 84.375
+  },
+  "candidateDocumentaryReviewEligibleCriteria": {
+    "verifiedIfFinallyAccepted": 29,
+    "total": 32,
+    "ratio": 0.90625,
+    "percentage": 90.625,
+    "condition": "C27/C28 formal documented-review scope and final release acceptance, not 98 official identities resolved"
+  },
+  "globalProgressJudgment": {
+    "lastSupportedEstimatePercent": 85,
+    "orientationRangePercent": [
+      80,
+      90
+    ],
+    "notExact": true,
+    "noJustifiedLargeJumpFromDocumentaryReviewAlone": true,
+    "notWholeGameRulesCoverage": true,
+    "notRemainingTimeOrEffortPercent": true,
+    "suggestedPresentation": "Alrededor del 85% de la versión operativa de alcance declarado, con intervalo orientativo80–90%; R27 aún requiere cerrar tres fallos de CI. No hay porcentaje defendible para un simulador universal."
+  },
+  "priorities": [
+    {
+      "priority": 0,
+      "type": "IMPLEMENTABLE_RELEASE_GATE",
+      "item": "Diagnosticar y cerrar unresolved_source_audit, catalogue y context_in_browser; repetir CI115, puerta estricta de motores y publicación/feed exactos.",
+      "evidence": "Bound CI failure on this exact build. The source audit still hardcodes51 current unknown records. Other two causes not presumed."
+    },
+    {
+      "priority": 1,
+      "type": "REQUIRES_REVIEWED_EXTERNAL_DATA_AND_INTEGRATION",
+      "criterion": "C29",
+      "item": "Completar inventarios de disponibilidad fechados, restricciones y reglas particulares de los formatos anunciados; Skills/desbloqueos/eventos/digitales. Legend técnico es una mejora parcial, no certificación del formato completo."
+    },
+    {
+      "priority": 2,
+      "type": "REQUIRES_OBSERVED_ASSISTIVE_TECHNOLOGY_USE",
+      "criterion": "C30",
+      "item": "Cerrar tareas de extremo a extremo con tecnología de asistencia y revisar fallos. Teclado/ARIA/contraste automatizados no sustituyen esta evidencia."
+    },
+    {
+      "priority": 2,
+      "type": "REQUIRES_PHYSICAL_DEVICE_EVIDENCE",
+      "criterion": "C31",
+      "item": "Registrar y revisar uso en equipos físicos y los navegadores/orígenes previstos, incluida actualización real desde HTML guardado."
+    },
+    {
+      "priority": 3,
+      "type": "PRESERVE_UNCERTAINTY_OR_ADD_EXACT_SOURCE",
+      "item": "Mantener tres estadísticas desconocidas y98 identidades no resueltas; cualquier futura corrección exige evidencia exacta, no equivalencia de nombre."
+    },
+    {
+      "priority": 3,
+      "type": "SCOPE_DECISION_AND_CONTINUING_MAINTENANCE",
+      "item": "Ampliar perfiles sólo si se desea admitir más cartas/familias o formatos en el motor. Actualizar metadatos no implementa sus efectos."
+    }
+  ],
+  "notRequiredForAgreed100Percent": [
+    "Backend, ZIP o CLI para el usuario final",
+    "Calibración competitiva externa: el usuario eligió puntuación provisional y el importador ya satisface C32",
+    "Resolver oficialmente todas las 98 identidades para cerrar el literal documental C27",
+    "Rellenar valores conflictivos por obligación de llegar a cero desconocidos"
+  ],
+  "references": {
+    "automaticScheduler": "src/app/updates.js:6",
+    "durableStore": "src/app/update-store.js:86",
+    "staleTabGuard": "src/app/updates.js:74",
+    "newCatalogueIds": "src/app/catalog-updater.js:280",
+    "profileCompatibility": "src/app/catalog.js:268",
+    "constructionPolicies": "src/app/formats.js:12",
+    "banlistProviderCapabilities": "src/app/banlist-updater.js:86",
+    "availabilityEvidence": "src/app/formats.js:133",
+    "declaredPoolAuthority": "src/app/format-pools.js:8",
+    "legendContext": "src/app/rush-legend-evidence.js:34",
+    "verifiedHtmlDownload": "src/app/app-updater.js:192",
+    "scopeOfRegisteredActions": "src/app/coverage.js:149",
+    "officialDatedEvidence": "src/data/official-context-verification.json:25",
+    "sourceAuditStaleCount": "tools/audit_unresolved_sources.py:97",
+    "provisionalScore": "src/app/release.js:24",
+    "actualHttpSupplementalEvidence": "docs/ACTUALIZACIONES_REVISION25.md:23",
+    "manualEvidenceProtocol": "docs/PRUEBAS_MANUALES_ACCESIBILIDAD_DISPOSITIVOS_R23.md:5"
+  }
+}

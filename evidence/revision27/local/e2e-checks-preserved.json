@@ -1,0 +1,59 @@
+{
+  "schema": "ygo-r27-e2e-independent-ast-review/v1",
+  "pass": true,
+  "scope": "READ_ONLY_STATIC_REVIEW_NO_BROWSER_EXECUTION_OR_REPOSITORY_EDITS",
+  "originalSha256": "31caeb711406f0a9f871667a6f780e2d4a07715a9eceb793bf2a3ca0a3932c15",
+  "newSha256": "b510bd8ad819255d71c4b5fbc96d621305b8b606c72a893fd822c30b27622770",
+  "originalChecks": 14,
+  "retainedChecks": 14,
+  "addedChecks": [
+    "delivered_html_bytes_unchanged",
+    "incorporated_snapshot_uses_native_offline_browser",
+    "shared_deck_uses_native_offline_browser",
+    "standalone_bytes_use_native_offline_browser"
+  ],
+  "checks": [
+    {
+      "name": "All14 original named record calls preserve their full AST and relative order",
+      "pass": true
+    },
+    {
+      "name": "Only four explicit native-offline and delivered-byte-invariance checks were added",
+      "pass": true
+    },
+    {
+      "name": "Every existing wait_for_function and wait_for_timeout call preserves predicate arguments and timeout",
+      "pass": true
+    },
+    {
+      "name": "All three expect_download operations and their user clicks preserve exact AST",
+      "pass": true
+    },
+    {
+      "name": "PNG/PDF export/save/print calls preserve exact AST",
+      "pass": true
+    },
+    {
+      "name": "Fixture enumeration and snapshot pass formula preserve exact AST",
+      "pass": true
+    },
+    {
+      "name": "No JavaScript navigator or application-state property override introduced",
+      "pass": true
+    },
+    {
+      "name": "Controlled document route serves the exact cached HTML bytes and aborts other requests",
+      "pass": true
+    },
+    {
+      "name": "All three independent browser contexts use the native-offline factory",
+      "pass": true
+    },
+    {
+      "name": "Report preserves errors and declares delivered-byte/no-injection transport scope",
+      "pass": true
+    }
+  ],
+  "runtimeResultReviewedByThisAgent": false,
+  "exactFailedCiCauseProvenByThisAgent": false
+}

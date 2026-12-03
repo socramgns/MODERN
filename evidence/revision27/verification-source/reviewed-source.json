@@ -1,0 +1,8 @@
+{
+  "schema": "ygo-r27-reviewed-release-tools/v1",
+  "runnerSha256": "13344ba7badd09c675890b14b06f51b7830ec970aa0e3342da59cb91f79e256e",
+  "workflowSha256": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
+  "observerSha256": "19e2c1c62199ac9c4187b6879a43c4d156f3cac545e86c38f253b811d2414bb1",
+  "remoteCiAccepted": false,
+  "adaptedObserverSha256": "ff9f426b3833f49c5858943e6a244306ec53fdf1f17b4c880d7bd7ce78587cff"
+}

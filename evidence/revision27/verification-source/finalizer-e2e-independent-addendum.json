@@ -1,0 +1,140 @@
+{
+  "schema": "ygo-r27-finalizer-e2e-review-addendum/v1",
+  "reviewedAt": "2026-12-03T19:05:41.824782+00:00",
+  "pass": true,
+  "checkCount": 27,
+  "checks": [
+    {
+      "name": "Previous validate_ci implementation unchanged",
+      "pass": true
+    },
+    {
+      "name": "Previous validate_gui implementation unchanged",
+      "pass": true
+    },
+    {
+      "name": "Previous validate_feed implementation unchanged",
+      "pass": true
+    },
+    {
+      "name": "Previous validate_archive implementation unchanged",
+      "pass": true
+    },
+    {
+      "name": "Previous source_fingerprint implementation unchanged",
+      "pass": true
+    },
+    {
+      "name": "Previous apply_plan implementation unchanged",
+      "pass": true
+    },
+    {
+      "name": "Previous main implementation unchanged",
+      "pass": true
+    },
+    {
+      "name": "load_inputs preserves every earlier gate in identical relative order",
+      "pass": true
+    },
+    {
+      "name": "New E2E binding is an additional AND before published-feed validation",
+      "pass": true
+    },
+    {
+      "name": "SOURCE and RUN identify the final pending execution",
+      "pass": true
+    },
+    {
+      "name": "Build/SHA/size pins remain exact final artifact",
+      "pass": true
+    },
+    {
+      "name": "Actual delivered-byte E2E18 receipt passes additional gate",
+      "pass": true
+    },
+    {
+      "name": "Actual E2E contains18 distinct named tests and all pass",
+      "pass": true
+    },
+    {
+      "name": "Synthetic E2E failed result rejected",
+      "pass": true
+    },
+    {
+      "name": "Synthetic E2E old build rejected",
+      "pass": true
+    },
+    {
+      "name": "Synthetic E2E wrong hash rejected",
+      "pass": true
+    },
+    {
+      "name": "Synthetic E2E wrong served hash rejected",
+      "pass": true
+    },
+    {
+      "name": "Synthetic E2E source diagnostic mode rejected",
+      "pass": true
+    },
+    {
+      "name": "Synthetic E2E source injection rejected",
+      "pass": true
+    },
+    {
+      "name": "Synthetic E2E missing test rejected",
+      "pass": true
+    },
+    {
+      "name": "Synthetic E2E failed test rejected",
+      "pass": true
+    },
+    {
+      "name": "Actual supporting ci-fixes/e2e/fix-summary.json passes",
+      "pass": true
+    },
+    {
+      "name": "Actual supporting ci-fixes/e2e/independent-ast-review.json passes",
+      "pass": true
+    },
+    {
+      "name": "CI2 remains a failed114/115 history receipt",
+      "pass": true
+    },
+    {
+      "name": "Actual dry-run rejects pending CI before writes",
+      "pass": true
+    },
+    {
+      "name": "Actual dry-run preserves Git working tree",
+      "pass": true
+    },
+    {
+      "name": "Finalizer remained unchanged throughout addendum review",
+      "pass": true
+    }
+  ],
+  "finalizerSha256": "05c655b98ec546aa293a642bf5cc8f2158210cd81e32249eb4df5c078be9a58d",
+  "previousFinalizerSha256": "a8e4549af85d8988ef1af016b7a43b729ce10ab1dfee9d55cc26e63d98ac1e40",
+  "sourceCommit": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/47178813318",
+  "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
+  "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
+  "bytes": 9311159,
+  "scope": "READ_ONLY_AST_AND_ACTUAL_LOCAL_E2E_CONTRACT_REVIEW_WITH_EXPLICIT_SYNTHETIC_REJECTION_PROBES",
+  "repoWrites": 0,
+  "gitMutations": 0,
+  "networkRequests": 0,
+  "actualCiAccepted": false,
+  "dryRun": {
+    "returncode": 1,
+    "result": {
+      "pass": false,
+      "mode": "VALIDATED_DRY_RUN",
+      "errorType": "ValueError",
+      "error": "CI_NOT_ACCEPTED",
+      "networkRequests": 0
+    },
+    "workingTreeUnchanged": true
+  },
+  "findings": []
+}

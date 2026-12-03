@@ -1,0 +1,732 @@
+{
+  "schema": "ygo-r27-public-ci-observation/v1",
+  "observedAt": "2026-12-03T06:52:09.281844+00:00",
+  "candidateCommit": "1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/47018775955",
+  "transport": "PUBLIC_GITHUB_HTML",
+  "apiUsed": false,
+  "individualRemoteReportsDownloaded": false,
+  "fullRawReportDownloaded": false,
+  "feedBytesRetrievedByThisObserver": false,
+  "feedPublicationBytesVerified": false,
+  "pass": false,
+  "conclusion": "failure",
+  "sourceRunnerGroupCountVerified": true,
+  "sourceProof": {
+    "runnerSha256": "13344ba7badd09c675890b14b06f51b7830ec970aa0e3342da59cb91f79e256e",
+    "reviewedRunnerSha256": "13344ba7badd09c675890b14b06f51b7830ec970aa0e3342da59cb91f79e256e",
+    "runnerExactReviewedSourceVerified": true,
+    "baselineRunnerCommit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+    "baselineRunnerSha256": "53ba5cb3c7425cdd09cebc38299c021ca8debf8fce062e63f1afc5c8243c270e",
+    "adaptedFromAcceptedR24ObserverSha256": "4ab64debb33cb21a2ae2546932c90f8bed0e86a903f9907de88189dbadc41fde",
+    "previousCommandsPreserved": true,
+    "previousCommandArgvAndOrderPreserved": true,
+    "commandGroups": 113,
+    "commandNames": [
+      "backup_stale_tabs",
+      "historical_statistics_sources",
+      "historical_statistics_runtime",
+      "legacy_identity_decisions",
+      "rush_legend",
+      "historical_statistics_refresh",
+      "release27_in_browser",
+      "format_pools",
+      "legacy_mapping_evidence",
+      "format_pools_in_browser",
+      "accessibility_updates_r26",
+      "catalog_runtime_updates",
+      "catalog_update_transport",
+      "banlist_updates",
+      "application_updates",
+      "update_context_coherence",
+      "runtime_rule_context",
+      "updates_manager",
+      "update_feed_publisher",
+      "release25_in_browser",
+      "priority_fusions",
+      "priority_responses_expanded",
+      "card_profiles_expanded",
+      "metalfoes_effects",
+      "data_formats_r24",
+      "priority_extension_contracts",
+      "release24_in_browser",
+      "priority_chain",
+      "trigger_order",
+      "damage_step",
+      "xyz_summon",
+      "pendulum_summon",
+      "draw_sequences",
+      "data_review_r23",
+      "release23_in_browser",
+      "accessibility_r23",
+      "release6_in_browser",
+      "laboratory_usability",
+      "local_file_delivery",
+      "registered_response_chains",
+      "response_windows",
+      "new_card_effects",
+      "official_context_at_build",
+      "search_horizons",
+      "catalogue_expansion",
+      "draw_uncertainty",
+      "draw_continuation",
+      "data_quality",
+      "deck_identity_review",
+      "monster_reborn",
+      "stardust_synchro",
+      "azure_eyes",
+      "spirit_revival",
+      "wolf_revival",
+      "albaz_fusion",
+      "multiple_attacks",
+      "flip_effects",
+      "unresolved_source_audit",
+      "official_documents",
+      "duel_phases",
+      "physical_responses",
+      "expanded_archetypes",
+      "blue_eyes_duel",
+      "blue_eyes_protection_and_gy",
+      "mechaba_spell_activations",
+      "mechaba_monster_zones",
+      "mechaba_quick_hand",
+      "field_spell_activations",
+      "normal_trap_activations",
+      "compulsory_evacuation",
+      "typed_field_goals",
+      "goal_progress",
+      "mechaba_official_references",
+      "card_action_coverage",
+      "builtin_scenarios",
+      "expanded_examples_in_browser",
+      "release8_in_browser",
+      "release9_in_browser",
+      "release10_in_browser",
+      "release11_in_browser",
+      "release12_in_browser",
+      "release13_in_browser",
+      "release14_in_browser",
+      "release15_in_browser",
+      "release16_in_browser",
+      "release17_in_browser",
+      "release18_in_browser",
+      "release19_in_browser",
+      "release20_in_browser",
+      "release21_in_browser",
+      "release22_in_browser",
+      "accessibility_workflow",
+      "mobile_accessibility",
+      "release5_in_browser",
+      "blue_eyes_in_browser",
+      "recommendations",
+      "format_interface",
+      "advanced_interface",
+      "browser_compatibility",
+      "formats",
+      "provenance",
+      "strategy",
+      "causal_core",
+      "archetype_rules",
+      "causal_browser",
+      "catalogue",
+      "probability_and_calibration",
+      "probability_in_browser",
+      "ui_and_persistence",
+      "worker",
+      "supported_search",
+      "delivered_bytes_e2e",
+      "context_in_browser"
+    ],
+    "totalGroups": 115,
+    "additionalMandatoryGroups": [
+      "source_syntax",
+      "artifact_unchanged_during_tests"
+    ],
+    "allGroupsMustPassForRunnerExitZero": true,
+    "workflowSha256": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
+    "expectedWorkflowPath": "/workspace/r27-validation/release/expected-verify-html.yml",
+    "workflowByteExactExpectedTemplate": true,
+    "mandatoryGateCommandsUnchanged": true,
+    "requiredStepNames": [
+      "Instalar dependencias Python de comprobación",
+      "Verificar dependencias del sistema para los tres motores",
+      "Preparar Chromium",
+      "Preparar Firefox",
+      "Preparar WebKit",
+      "Registrar la ruta de Chromium para las pruebas existentes",
+      "Recuperar la fuente técnica fijada y comprobar idempotencia",
+      "Compilar y comparar el HTML publicado",
+      "Ejecutar pruebas del entregable",
+      "Exigir comprobación entre motores"
+    ],
+    "setupStrategy": "PINNED_OFFICIAL_PLAYWRIGHT_IMAGE",
+    "runtimeDeclaredPinnedImage": "mcr.microsoft.com/playwright/python@sha256:aa81288e738725378becba5b3e06cb0f3a7f012a610e87e8d767a090ea3f740d",
+    "officialImageVerified": true,
+    "officialImageVerificationScope": "RECHECKED_STORED_REGISTRY_MANIFEST_NOT_NEW_REGISTRY_RETRIEVAL",
+    "officialImageSmokeRequiredInCi": true,
+    "nativeOfflinePreflightRequiredInCi": true,
+    "verifyReadOnly": true,
+    "publishWriteOnlyInSeparateJob": true,
+    "publisherSha256": "adfc950c24e5ac33f8a1c93d4b246f92ac898ffbd7b3502aee474abc881020b8",
+    "publisherTestsSha256": "8a167ee3bcf8ef2670f4a8de2eece4525f0feff903dcfd033ad730730446fc54",
+    "publisherFixedFeedNormalNonForcePushReviewedSourceVerified": true,
+    "feedBytesRetrievedByThisObserver": false,
+    "candidateCommit": "1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb",
+    "sourceMode": "COMMITTED_BYTES",
+    "acceptanceEligible": true,
+    "nativeOfflineHelperSha256": "d8505a6c1ddfb170acc7a6b7c4641723a6681e816d0ea0b283b2d166b59da2f3",
+    "nativeOfflineHelperExactSourceVerified": true,
+    "sourceJavaScriptFiles": 145,
+    "applicationJavaScriptFiles": 144,
+    "vendorJavaScriptFiles": [
+      "src/vendor/sqlite/sql-wasm.js"
+    ],
+    "binaryVendorIncludedInFingerprint": true,
+    "revision": "2026.12-stable.27",
+    "buildId": "6f85bc0bf4f5d84f86ee4484982ac47c938b0bf1d2339add069114b97639d308",
+    "htmlSha256": "7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9",
+    "bytes": 9311159,
+    "embeddedBuildManifest": {
+      "version": "Alpha 1263",
+      "revision": "2026.12-stable.27",
+      "canonicalId": "ygo-alpha-1263-canonical-release",
+      "moduleCount": 88,
+      "catalogCardCount": 21986,
+      "buildId": "6f85bc0bf4f5d84f86ee4484982ac47c938b0bf1d2339add069114b97639d308",
+      "catalogueSizePinsCompiled": 164,
+      "dataHashes": {
+        "cards": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f"
+      },
+      "catalogSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "dataVersion": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "scope": {
+        "primaryFormat": "TCG",
+        "ranking": "STRUCTURAL_PROVISIONAL",
+        "search": "DECLARED_BOUNDED_SCOPE",
+        "universalCertified": false
+      },
+      "officialContextVerification": {
+        "schema": "ygo-official-context-verification/v1",
+        "status": "DATED_TCG_RESTRICTION_TABLE_MATCH",
+        "pass": true,
+        "format": "tcg",
+        "effectiveDate": "2026-10-19",
+        "reviewedAt": "2026-10-26T23:35:20.067328+00:00",
+        "asOfDate": "2026-10-26",
+        "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en",
+        "documentPath": "src/data/official/tcg-2026-10-19.html",
+        "receiptPath": "src/data/official/tcg-2026-10-19-receipt.json",
+        "documentSha256": "3f6a5c8dbeca3007e98eb29dacbce8c66e4a11d1542a387fa3c573666e53ec9d",
+        "snapshotSha256": "930199011717285782cadb8b232341bb6446bac3f9afc21a3813a45fafff4f3c",
+        "embeddedTableSha256": "359e33e72b769b89049a8872352753885c1658a5599dd3d8313d6cd2b9a4d82e",
+        "normalizedRestrictionsSha256": "8e48282787baba3fba98638cb3006bd3bd4c4ac4616353b7f4dda3c1ebdab72b",
+        "tableEquivalent": true,
+        "restrictionCounts": {
+          "0": 156,
+          "1": 92,
+          "2": 7,
+          "3": 0
+        },
+        "restrictedNamesCompared": 255,
+        "extraction": "RECOGNIZED_NEURON_SECTIONS",
+        "transportAuthenticatedAtReview": true,
+        "scope": "DATED_TCG_RESTRICTION_NAMES_LIMITS_AND_DATE_ONLY",
+        "currentListProven": false,
+        "officialPoolVerified": false,
+        "officialRulingsVerified": false,
+        "officialPasscodesVerified": false,
+        "competitiveCertified": false,
+        "limitations": [
+          "A local source URL or external receipt does not authenticate document origin.",
+          "A complete-table assertion is supplied by the reviewer; PDF/text rows require exact witnesses.",
+          "Matching table names and limits do not authenticate passcodes, card availability, rulings or all formats.",
+          "A dated matching publication does not prove it is the latest effective list."
+        ],
+        "storedBytesRecheckedAtBuild": true,
+        "retrievalAuthenticatedInThisBuild": false
+      },
+      "ruleReferences": {
+        "schema": "ygo-mechaba-ruling-references/v1",
+        "reviewedAt": "2026-10-27T06:33:19.827134+00:00",
+        "technicalCardId": 75286621,
+        "officialCardCid": 12849,
+        "scope": "TCG_REFERENCE_NOT_TCG_RULING_CERTIFICATION",
+        "principle": "SAME_ACTIVATION_LOCATION_FOR_ASSOCIATED_BANISH",
+        "captureActivationLocationBeforeCosts": true,
+        "negationCanApplyAfterSourceChangesLocation": true,
+        "associatedBanishRequiresSourceAtItsActivationLocation": true,
+        "sourceLocationChangeIsNotUndone": true,
+        "references": [
+          {
+            "id": "mechaba-field-source-tributed-as-cost",
+            "faqId": 16041,
+            "officialCardCid": 12849,
+            "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=16041&request_locale=ja",
+            "documentPath": "src/data/official/mechaba-faq-16041.html",
+            "metadataPath": "src/data/official/mechaba-faq-16041.metadata.json",
+            "rawSha256": "73787504a798bfef58bf8e821328809763f3b42b753ce40932063662d517a0a0",
+            "fieldSha256": {
+              "question_text": "59ce73e02a8fdf4b9481aa75b6e6b7a81417384f913a6d498f39ce22f09d7474",
+              "answer_text": "fab29216d235de9d61328da4e528da6029621ba1a47b748c052bc43f0e5e6aaa"
+            },
+            "formatAuthority": "OCG",
+            "language": "ja",
+            "scope": "TCG_REFERENCE_NOT_TCG_RULING_CERTIFICATION",
+            "quotes": [
+              {
+                "field": "answer_text",
+                "originalJapanese": "「ダイナレスラー・パンクラトプス」が自身をリリースして『②』の効果を発動し、これに対して「召喚獣メルカバー」の効果が発動した場合、「ダイナレスラー・パンクラトプス」の『②』の効果の発動は無効になりますが、フィールドで効果を発動し、フィールドに存在しなくなった「ダイナレスラー・パンクラトプス」が除外されることはありません。",
+                "originalTextSha256": "c5d5c6ac498bf52196cc9ba8a29b03dd873ab2228ff100c3ef674d1d502a3eff",
+                "explanatorySpanish": "Si Pankratops se tributa para activar su efecto, Mechaba niega esa activación, pero no destierra al monstruo que ya dejó el campo. Si Pankratops permanece en el campo, sí se aplica el destierro al resolver.",
+                "translationIsPrimaryEvidence": false
+              }
+            ],
+            "mechabaNamedInOriginalAnswer": true
+          },
+          {
+            "id": "mechaba-hand-source-sent-as-cost",
+            "faqId": 22388,
+            "officialCardCid": 12849,
+            "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=22388&request_locale=ja",
+            "documentPath": "src/data/official/mechaba-faq-22388.html",
+            "metadataPath": "src/data/official/mechaba-faq-22388.metadata.json",
+            "rawSha256": "2d3144d9f406f49d62f72a121a0dc9d6fa72c4348340a22069a0ed4fb0ff3394",
+            "fieldSha256": {
+              "question_text": "ace89570b9d93c21c3d2a9a4a9cbb7d2d5734e9e3c67793807d69a17f66618b9",
+              "answer_text": "d0de06cd4df65f4ea575141a505e62433ddf330e9b82e856790945f7ac3e3ae9"
+            },
+            "formatAuthority": "OCG",
+            "language": "ja",
+            "scope": "TCG_REFERENCE_NOT_TCG_RULING_CERTIFICATION",
+            "quotes": [
+              {
+                "field": "answer_text",
+                "originalJapanese": "「増殖するG」の効果の発動は無効になりますが、効果を発動したところに存在しなくなった（手札で効果を発動しコストとして墓地に送られた）「増殖するG」は除外されずに墓地に残ります。",
+                "originalTextSha256": "ae3b4fffdd7edcc550e4daa52a440fd70caef2087a0c7f2197b8b89b3df128af",
+                "explanatorySpanish": "La activación de Maxx \"C\" se niega, pero la copia enviada de la mano al Cementerio como coste permanece en el Cementerio. La respuesta enumera expresamente a Mechaba entre las cartas con el mismo tratamiento.",
+                "translationIsPrimaryEvidence": false
+              }
+            ],
+            "mechabaNamedInOriginalAnswer": true
+          },
+          {
+            "id": "mechaba-activation-location-general-principle",
+            "faqId": 23949,
+            "officialCardCid": 12849,
+            "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23949&request_locale=ja",
+            "documentPath": "src/data/official/mechaba-faq-23949.html",
+            "metadataPath": "src/data/official/mechaba-faq-23949.metadata.json",
+            "rawSha256": "2dade63f26e749b48b573112cca9b887cb71f6a6c9bb60e3a0f3e00dfcd09096",
+            "fieldSha256": {
+              "question_text": "c3cd5e5c30f2b32dccbf0241ce63789c7b3e8cc0a30ca9d5c1fb3b5c675a09f6",
+              "answer_text": "50c3f20ad19c67526802d7ebdecda057cffeb361df70174db5aa6d063bb776c1"
+            },
+            "formatAuthority": "OCG",
+            "language": "ja",
+            "scope": "TCG_REFERENCE_NOT_TCG_RULING_CERTIFICATION",
+            "quotes": [
+              {
+                "field": "answer_text",
+                "originalJapanese": "以下の効果についても同様に、直前のチェーンブロックで効果を発動したモンスターが効果を発動した場所に存在しない場合、破壊する処理や除外する処理は行いません。",
+                "originalTextSha256": "522f10911dfd4c2640cb7a3e81d5678296aabf0ecef1a6b8c06bbf0816a141c3",
+                "explanatorySpanish": "La respuesta general incluye a Mechaba: cuando el monstruo ya no está en el lugar donde activó su efecto, no se aplica la destrucción o el destierro asociado. La negación de la activación o del efecto sigue aplicándose según la carta.",
+                "translationIsPrimaryEvidence": false
+              }
+            ],
+            "mechabaNamedInOriginalAnswer": true
+          }
+        ],
+        "extraction": "HTMLParser entity decoding; BR to LF; surrounding indentation stripped per line; no lexical substitution.",
+        "officialTcgRulingCertified": false,
+        "officialPoolVerified": false,
+        "competitiveCertified": false,
+        "universalCertified": false,
+        "savedReceiptAuthenticatesOriginInLaterRuns": false,
+        "limitations": [
+          "The primary evidence is Japanese official OCG FAQ text; explanatory Spanish translations are separate review notes.",
+          "This is a scoped reference for registered TCG transitions, not a claim that every OCG ruling or card implementation is TCG-certified.",
+          "Identity changes, leaving and returning, replacement copies, arbitrary chains and global banish-prevention effects need their own modeled rules.",
+          "A stored HTTPS URL and receipt do not authenticate the origin of a newly supplied local document.",
+          "Mechaba cannot use this reference to negate Spell/Trap effects that are not Spell/Trap Card activations."
+        ],
+        "storedBytesRechecked": true,
+        "verifiedReferenceCount": 3,
+        "sourceAuthenticatedInThisRun": false,
+        "storedBytesRecheckedAtBuild": true,
+        "retrievalAuthenticatedInThisBuild": false
+      }
+    },
+    "applicationReleaseManifest": {
+      "schema": "ygo-application-release/v1",
+      "revision": "2026.12-stable.27",
+      "buildId": "6f85bc0bf4f5d84f86ee4484982ac47c938b0bf1d2339add069114b97639d308",
+      "htmlSha256": "7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9",
+      "bytes": 9311159,
+      "htmlPath": "Analizador_YuGiOh.html"
+    },
+    "committedBuildInputsFingerprintVerified": true,
+    "currentCodeTestsWorkflowUnchanged": true,
+    "currentCriticalDifferences": [],
+    "currentUntrackedCriticalFiles": []
+  },
+  "run": {
+    "url": "https://github.com/socramgns/MODERN/actions/runs/47018775955",
+    "resolvedUrl": "https://github.com/socramgns/MODERN/actions/runs/47018775955",
+    "httpStatus": 200,
+    "contentType": "text/html",
+    "path": "/workspace/r27-validation/release/remote-ci/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb-run-47018775955.html",
+    "sha256": "00713659e25f8188c8d9a4a0e412647b2af80b26b786f0950a8166f8d334f2de",
+    "bytes": 178381,
+    "tlsVerificationDisabled": false
+  },
+  "commitFoundInRun": true,
+  "visibleStatus": [
+    "Failure"
+  ],
+  "jobs": [
+    {
+      "url": "https://github.com/socramgns/MODERN/actions/runs/47018775955/job/143954906598",
+      "resolvedUrl": "https://github.com/socramgns/MODERN/actions/runs/47018775955/job/143954906598",
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "path": "/workspace/r27-validation/release/remote-ci/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb-job-143954906598.html",
+      "sha256": "ef38bd44b6e7d654b97735d08d5223982072cf12ae6dad1f902c245f68e6e8c6",
+      "bytes": 182736,
+      "tlsVerificationDisabled": false,
+      "name": "verify",
+      "jobPath": "/socramgns/MODERN/actions/runs/47018775955/job/143954906598",
+      "requiredStepsVerified": false,
+      "graphConcluded": true,
+      "graphSuccessSignature": false,
+      "requiredSteps": [
+        {
+          "data-name": "Instalar dependencias Python de comprobación",
+          "data-number": "6",
+          "data-conclusion": "success",
+          "data-external-id": "b7a17a25-e095-4730-8c79-ddef88b63e25",
+          "data-expand": "",
+          "data-started-at": "2026-12-03T02:20:15Z",
+          "data-completed-at": "2026-12-03T02:20:21Z",
+          "data-log-url": "/socramgns/MODERN/commit/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb/checks/143954906598/logs/6",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        },
+        {
+          "data-name": "Verificar dependencias del sistema para los tres motores",
+          "data-number": "7",
+          "data-conclusion": "success",
+          "data-external-id": "58f69e2f-dcf1-444f-b47c-28a6cf0a2933",
+          "data-expand": "",
+          "data-started-at": "2026-12-03T02:20:21Z",
+          "data-completed-at": "2026-12-03T02:20:24Z",
+          "data-log-url": "/socramgns/MODERN/commit/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb/checks/143954906598/logs/7",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        },
+        {
+          "data-name": "Preparar Chromium",
+          "data-number": "8",
+          "data-conclusion": "success",
+          "data-external-id": "c1cdf00b-4e3b-47e3-a008-b5521ca5274e",
+          "data-expand": "",
+          "data-started-at": "2026-12-03T02:20:24Z",
+          "data-completed-at": "2026-12-03T02:20:24Z",
+          "data-log-url": "/socramgns/MODERN/commit/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb/checks/143954906598/logs/8",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        },
+        {
+          "data-name": "Preparar Firefox",
+          "data-number": "9",
+          "data-conclusion": "success",
+          "data-external-id": "afdb63f2-1552-46cf-a537-69be87c9d4a0",
+          "data-expand": "",
+          "data-started-at": "2026-12-03T02:20:24Z",
+          "data-completed-at": "2026-12-03T02:20:24Z",
+          "data-log-url": "/socramgns/MODERN/commit/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb/checks/143954906598/logs/9",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        },
+        {
+          "data-name": "Preparar WebKit",
+          "data-number": "10",
+          "data-conclusion": "success",
+          "data-external-id": "fbec2ddb-10f0-44d3-945f-2d5891ce458e",
+          "data-expand": "",
+          "data-started-at": "2026-12-03T02:20:24Z",
+          "data-completed-at": "2026-12-03T02:20:25Z",
+          "data-log-url": "/socramgns/MODERN/commit/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb/checks/143954906598/logs/10",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        },
+        {
+          "data-name": "Registrar la ruta de Chromium para las pruebas existentes",
+          "data-number": "11",
+          "data-conclusion": "success",
+          "data-external-id": "2581d3a7-f954-45f4-8e58-b9c6418b3788",
+          "data-expand": "",
+          "data-started-at": "2026-12-03T02:20:25Z",
+          "data-completed-at": "2026-12-03T02:20:26Z",
+          "data-log-url": "/socramgns/MODERN/commit/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb/checks/143954906598/logs/11",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        },
+        {
+          "data-name": "Recuperar la fuente técnica fijada y comprobar idempotencia",
+          "data-number": "12",
+          "data-conclusion": "success",
+          "data-external-id": "176f8cdd-4296-4ffc-963b-a953a283520e",
+          "data-expand": "",
+          "data-started-at": "2026-12-03T02:20:26Z",
+          "data-completed-at": "2026-12-03T02:20:29Z",
+          "data-log-url": "/socramgns/MODERN/commit/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb/checks/143954906598/logs/12",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        },
+        {
+          "data-name": "Compilar y comparar el HTML publicado",
+          "data-number": "13",
+          "data-conclusion": "success",
+          "data-external-id": "57a0b0f3-e250-4025-b69c-6b83654a2b5a",
+          "data-expand": "",
+          "data-started-at": "2026-12-03T02:20:29Z",
+          "data-completed-at": "2026-12-03T02:20:32Z",
+          "data-log-url": "/socramgns/MODERN/commit/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb/checks/143954906598/logs/13",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        },
+        {
+          "data-name": "Ejecutar pruebas del entregable",
+          "data-number": "14",
+          "data-conclusion": "failure",
+          "data-external-id": "ab130bf2-4a60-46f6-9d52-682d213bfefb",
+          "data-expand": "",
+          "data-started-at": "2026-12-03T02:20:32Z",
+          "data-completed-at": "2026-12-03T03:00:02Z",
+          "data-log-url": "/socramgns/MODERN/commit/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb/checks/143954906598/logs/14",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        },
+        {
+          "data-name": "Exigir comprobación entre motores",
+          "data-number": "15",
+          "data-conclusion": "skipped",
+          "data-external-id": "a301aa88-2f86-4947-8820-533918e86473",
+          "data-expand": "",
+          "data-started-at": "2026-12-03T03:00:02Z",
+          "data-completed-at": "2026-12-03T03:00:02Z",
+          "data-log-url": "",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        },
+        {
+          "data-name": "Publicar el resultado vinculado de CI",
+          "data-number": "16",
+          "data-conclusion": "failure",
+          "data-external-id": "fc5d274b-dfc0-4750-a32e-33cccc93e529",
+          "data-expand": "true",
+          "data-started-at": "2026-12-03T03:00:02Z",
+          "data-completed-at": "2026-12-03T03:00:02Z",
+          "data-log-url": "/socramgns/MODERN/commit/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb/checks/143954906598/logs/16",
+          "data-job-completed": null,
+          "data-use-actions-ux": null
+        }
+      ],
+      "allStepStates": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:19:37Z",
+          "completedAt": "2026-12-03T02:19:40Z"
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:19:40Z",
+          "completedAt": "2026-12-03T02:20:00Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:00Z",
+          "completedAt": "2026-12-03T02:20:08Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:08Z",
+          "completedAt": "2026-12-03T02:20:09Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:09Z",
+          "completedAt": "2026-12-03T02:20:15Z"
+        },
+        {
+          "name": "Instalar dependencias Python de comprobación",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:15Z",
+          "completedAt": "2026-12-03T02:20:21Z"
+        },
+        {
+          "name": "Verificar dependencias del sistema para los tres motores",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:21Z",
+          "completedAt": "2026-12-03T02:20:24Z"
+        },
+        {
+          "name": "Preparar Chromium",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:24Z",
+          "completedAt": "2026-12-03T02:20:24Z"
+        },
+        {
+          "name": "Preparar Firefox",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:24Z",
+          "completedAt": "2026-12-03T02:20:24Z"
+        },
+        {
+          "name": "Preparar WebKit",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:24Z",
+          "completedAt": "2026-12-03T02:20:25Z"
+        },
+        {
+          "name": "Registrar la ruta de Chromium para las pruebas existentes",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:25Z",
+          "completedAt": "2026-12-03T02:20:26Z"
+        },
+        {
+          "name": "Recuperar la fuente técnica fijada y comprobar idempotencia",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:26Z",
+          "completedAt": "2026-12-03T02:20:29Z"
+        },
+        {
+          "name": "Compilar y comparar el HTML publicado",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T02:20:29Z",
+          "completedAt": "2026-12-03T02:20:32Z"
+        },
+        {
+          "name": "Ejecutar pruebas del entregable",
+          "conclusion": "failure",
+          "startedAt": "2026-12-03T02:20:32Z",
+          "completedAt": "2026-12-03T03:00:02Z"
+        },
+        {
+          "name": "Exigir comprobación entre motores",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-03T03:00:02Z",
+          "completedAt": "2026-12-03T03:00:02Z"
+        },
+        {
+          "name": "Publicar el resultado vinculado de CI",
+          "conclusion": "failure",
+          "startedAt": "2026-12-03T03:00:02Z",
+          "completedAt": "2026-12-03T03:00:02Z"
+        },
+        {
+          "name": "Guardar los informes",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T03:00:02Z",
+          "completedAt": "2026-12-03T03:00:05Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-03T03:00:05Z",
+          "completedAt": "2026-12-03T03:00:05Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "skipped",
+          "startedAt": "2026-12-03T03:00:05Z",
+          "completedAt": "2026-12-03T03:00:05Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T03:00:05Z",
+          "completedAt": "2026-12-03T03:00:05Z"
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T03:00:05Z",
+          "completedAt": "2026-12-03T03:00:05Z"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "startedAt": "2026-12-03T03:00:05Z",
+          "completedAt": "2026-12-03T03:00:05Z"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/socramgns/MODERN/actions/runs/47018775955/job/143972990883",
+      "resolvedUrl": "https://github.com/socramgns/MODERN/actions/runs/47018775955/job/143972990883",
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "path": "/workspace/r27-validation/release/remote-ci/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb-job-143972990883.html",
+      "sha256": "4384b9025d797ce9e2a125f90ce4b0002a969c3fa48956618dc182f50b95d10f",
+      "bytes": 143504,
+      "tlsVerificationDisabled": false,
+      "name": "publish",
+      "jobPath": "/socramgns/MODERN/actions/runs/47018775955/job/143972990883",
+      "requiredStepsVerified": false,
+      "graphConcluded": true,
+      "graphSuccessSignature": false,
+      "requiredSteps": [],
+      "allStepStates": []
+    }
+  ],
+  "compactCiResult": {
+    "requiredForAcceptance": true,
+    "observed": true,
+    "pass": false,
+    "bindingVerified": true,
+    "scope": "ACTUAL_COMPACT_ANNOTATION_NOT_INDIVIDUAL_RAW_TEST_ROWS",
+    "issues": [
+      "CI_RESULT_VALIDATION_REPORT_DID_NOT_PASS",
+      "CI_RESULT_HAS_FAILED_GROUPS"
+    ],
+    "fullRawReportDownloaded": false,
+    "upstreamRawReportHashRecomputed": false,
+    "annotationHref": "/socramgns/MODERN/actions/runs/47018775955/job/143954906598#step:16:49",
+    "bodyCharacters": 507,
+    "compactPayloadText": "{\"schema\":\"ygo-ci-result-summary/v1\",\"pass\":false,\"buildId\":\"6f85bc0bf4f5d84f86ee4484982ac47c938b0bf1d2339add069114b97639d308\",\"htmlSha256\":\"7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9\",\"groups\":115,\"expectedGroups\":115,\"failed\":[\"unresolved_source_audit\",\"catalogue\",\"context_in_browser\"],\"buildBindingMatches\":true,\"rawReportSha256\":\"1e581e30d3fee8d868185fec813bcf8e6772e2831530ebe2d0532a002b41ee2c\",\"sourceCommit\":\"1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb\",\"sourceRun\":\"47018775955\"}",
+    "compactPayloadSha256": "8ea101d812a928e31f6fe29d98b59978c0dac87dca2949fa9708f40077af64a3",
+    "payload": {
+      "schema": "ygo-ci-result-summary/v1",
+      "pass": false,
+      "buildId": "6f85bc0bf4f5d84f86ee4484982ac47c938b0bf1d2339add069114b97639d308",
+      "htmlSha256": "7ad20e8ee987d7a85e944277efd6b89133a9012d2aa38c741b8cbafe4f929bf9",
+      "groups": 115,
+      "expectedGroups": 115,
+      "failed": [
+        "unresolved_source_audit",
+        "catalogue",
+        "context_in_browser"
+      ],
+      "buildBindingMatches": true,
+      "rawReportSha256": "1e581e30d3fee8d868185fec813bcf8e6772e2831530ebe2d0532a002b41ee2c",
+      "sourceCommit": "1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb",
+      "sourceRun": "47018775955"
+    },
+    "reportedPass": false,
+    "upstreamRawReportSha256": "1e581e30d3fee8d868185fec813bcf8e6772e2831530ebe2d0532a002b41ee2c",
+    "compactSummaryPath": "/workspace/r27-validation/release/remote-ci/1c6966bdbf6d23f9abee2038cfd4ad05f25b74cb-run-47018775955-ci-result-summary.json",
+    "compactSummaryFileSha256": "8ea101d812a928e31f6fe29d98b59978c0dac87dca2949fa9708f40077af64a3"
+  },
+  "compactCiResultVerified": false,
+  "verifyJobSucceeded": false,
+  "publishJobSucceeded": false,
+  "officialImageSmokeVerifiedInCi": false,
+  "nativeOfflinePreflightVerifiedInCi": false,
+  "workspaceGitRuntimeVerifiedInCi": false
+}

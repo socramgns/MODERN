@@ -1,0 +1,127 @@
+{
+  "schema": "ygo-r27-independent-final-scope-audit/v1",
+  "pass": true,
+  "checks": [
+    {
+      "name": "identity baseline raw text matches pinned original bytes",
+      "pass": true
+    },
+    {
+      "name": "98 identity and32 proposal reviews complete",
+      "pass": true
+    },
+    {
+      "name": "zero source identities resolved selections and human decisions",
+      "pass": true
+    },
+    {
+      "name": "identity approval and certification remain false",
+      "pass": true
+    },
+    {
+      "name": "provisional score remains declared",
+      "pass": true
+    },
+    {
+      "name": "all98 preserve original IDs without migration",
+      "pass": true
+    },
+    {
+      "name": "all32 proposals choose no identity",
+      "pass": true
+    },
+    {
+      "name": "Legend current technical snapshot1200 cards43 flags137references",
+      "pass": true
+    },
+    {
+      "name": "Legend no invented effective date or certification",
+      "pass": true
+    },
+    {
+      "name": "Legend construction contract1 monster spell trap",
+      "pass": true
+    },
+    {
+      "name": "Legend module before formats without circular dependency",
+      "pass": true
+    },
+    {
+      "name": "Identity module after dataquality and mapping modules",
+      "pass": true
+    },
+    {
+      "name": "Legend source bytes data-manager.h",
+      "pass": true
+    },
+    {
+      "name": "Legend source bytes deck-manager.cpp",
+      "pass": true
+    },
+    {
+      "name": "Legend source bytes proc_rush.lua",
+      "pass": true
+    },
+    {
+      "name": "Listed TCG engine components unchanged",
+      "pass": true,
+      "detail": {
+        "comparedFiles": [
+          "src/app/combo-engine.js",
+          "src/app/priority-chain.js"
+        ],
+        "comparison": "EXACT_B06_SOURCE_BYTES",
+        "scope": "ONLY_LISTED_ENGINE_COMPONENTS"
+      }
+    }
+  ],
+  "groups": 16,
+  "conditionalCriteriaClosure": {
+    "C27": "DOCUMENTED_REVIEW_ONLY_AFTER_INTEGRATION_ACCEPTANCE_NOT_OFFICIAL_IDENTITY_RESOLUTION",
+    "C28": "DOCUMENTED_CONTRAST_OF_ALL51_INCLUDING_3_EXPLICIT_PRESERVE_UNKNOWN_DECISIONS"
+  },
+  "pendingExternalCriteria": [
+    "C29",
+    "C30",
+    "C31"
+  ],
+  "remoteCiAccepted": false,
+  "sourceFiles": [
+    {
+      "path": "src/app/legacy-identity-decisions.js",
+      "sha256": "ef600d638c9bd65383dfdf093dc56b11d4b4aff96d1c13c5f72fa48d1d8839c0",
+      "bytes": 23774
+    },
+    {
+      "path": "src/app/rush-legend-evidence.js",
+      "sha256": "4bf421b2c88e7362bc1f67e9b4e691efb640aa5b88f8ca87fbcf2063a6ca9bce",
+      "bytes": 12284
+    },
+    {
+      "path": "src/app/formats.js",
+      "sha256": "6bd1c2865e2a26c58ab7d833b9aedd31db03b453fb4db472da7121bddc77a15d",
+      "bytes": 47711
+    },
+    {
+      "path": "src/app/data-quality.js",
+      "sha256": "0074aeb04ce074ff5ec38fdf2a1db9a13dfdbce46a721a977bccdf822601ac3c",
+      "bytes": 35944
+    },
+    {
+      "path": "src/app/legacy-mapping-evidence.js",
+      "sha256": "08484a74b9ce2fbc3a6deba004c5dd6efc1950313150cf6a2706e85d55e95b0a",
+      "bytes": 20571
+    },
+    {
+      "path": "src/data/review/revision27/identity-decisions.json",
+      "sha256": "c444d401508d63c902846ec9ddddf9d3200d4ce015f1c1bd896f46fa96872e50",
+      "bytes": 387553
+    },
+    {
+      "path": "src/data/review/revision27/format-sources/rush-legend-evidence.json",
+      "sha256": "251937a9936f4374371b9bd19823ad0accd784e0e50166769613401129f8029c",
+      "bytes": 143246
+    }
+  ],
+  "auditDoesNotAcceptWholeBuild": true
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "ygo-r27-independent-base-marker-backup-probes/v1",
+  "pass": true,
+  "scope": "REAL_CATALOGUE_COORDINATOR_STORE_AND_WEBCRYPTO_ACTUAL_R27_DATA_FOR_LEGACY_CASE_INDEXEDDB_DOUBLE_FORMATS_NOT_REQUESTED",
+  "sourceMutation": false,
+  "sourceSha256": "4ead6742a788fce26c31cc345300d8f8c85010780316d8442ee4da2bbf84e74d",
+  "checks": [
+    {
+      "name": "Known current embedded marker permits an explicit base backup restore",
+      "pass": true,
+      "result": {
+        "pass": true,
+        "status": "BACKUP_RESTORED",
+        "at": "2026-12-03T02:11:24.426Z"
+      }
+    },
+    {
+      "name": "The verified R26 marker resolves to the actual R27 embedded base and permits its exact original-base backup",
+      "pass": true,
+      "result": {
+        "pass": true,
+        "status": "BACKUP_RESTORED",
+        "at": "2026-12-03T02:11:26.709Z"
+      },
+      "historicalRecordCount": 48
+    },
+    {
+      "name": "Unknown embedded marker rejects without changing durable catalogue revision",
+      "pass": true,
+      "result": {
+        "pass": false,
+        "status": "BACKUP_RECOVERY_CONFLICT",
+        "error": "BACKUP_RECOVERY_CONFLICT",
+        "previousPreserved": true,
+        "recoveryConflict": true,
+        "recoveredCurrent": true,
+        "operationError": "UPDATE_STORAGE_STALE_CONTEXT"
+      },
+      "revisionBefore": 3,
+      "revisionAfter": 3
+    }
+  ]
+}

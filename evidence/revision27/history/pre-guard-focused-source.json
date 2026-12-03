@@ -1,0 +1,399 @@
+{
+  "schema": "ygo-r27-focused-source-validation/v1",
+  "pass": false,
+  "groups": 64,
+  "buildId": "32cb879c7aefbcc971b8186293cc9734aff3af97625de142bafc01aad96f2513",
+  "htmlSha256": "9693b68b8e7d2c4bee57e6bcb09a823ecf7c9e61c96f20d4584e00b9a9ed067c",
+  "sourceBefore": "32cb879c7aefbcc971b8186293cc9734aff3af97625de142bafc01aad96f2513",
+  "sourceAfter": "32cb879c7aefbcc971b8186293cc9734aff3af97625de142bafc01aad96f2513",
+  "sourceUnchanged": true,
+  "elapsedSeconds": 401.05,
+  "tests": [
+    {
+      "name": "rush_legend",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.404
+    },
+    {
+      "name": "historical_statistics_runtime",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 38.463
+    },
+    {
+      "name": "legacy_identity_decisions",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 62.56
+    },
+    {
+      "name": "format_pools",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.218
+    },
+    {
+      "name": "historical_statistics_refresh",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 50.936
+    },
+    {
+      "name": "catalog_runtime_updates",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.279
+    },
+    {
+      "name": "legacy_mapping_evidence",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 33.274
+    },
+    {
+      "name": "banlist_updates",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.755
+    },
+    {
+      "name": "application_updates",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.157
+    },
+    {
+      "name": "catalog_update_transport",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 6.313
+    },
+    {
+      "name": "runtime_rule_context",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.704
+    },
+    {
+      "name": "updates_manager",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.108
+    },
+    {
+      "name": "update_context_coherence",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 10.017
+    },
+    {
+      "name": "priority_fusions",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.174
+    },
+    {
+      "name": "card_profiles_expanded",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 4.772
+    },
+    {
+      "name": "priority_responses_expanded",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.288
+    },
+    {
+      "name": "data_formats_r24",
+      "pass": false,
+      "returncode": 1,
+      "elapsedSeconds": 5.112
+    },
+    {
+      "name": "metalfoes_effects",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 7.203
+    },
+    {
+      "name": "priority_chain",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 5.347
+    },
+    {
+      "name": "priority_extension_contracts",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 6.442
+    },
+    {
+      "name": "trigger_order",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.629
+    },
+    {
+      "name": "xyz_summon",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.648
+    },
+    {
+      "name": "damage_step",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 6.57
+    },
+    {
+      "name": "data_review_r23",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.364
+    },
+    {
+      "name": "registered_response_chains",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.522
+    },
+    {
+      "name": "response_windows",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.077
+    },
+    {
+      "name": "new_card_effects",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.133
+    },
+    {
+      "name": "search_horizons",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.312
+    },
+    {
+      "name": "pendulum_summon",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 12.633
+    },
+    {
+      "name": "draw_uncertainty",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.75
+    },
+    {
+      "name": "data_quality",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.958
+    },
+    {
+      "name": "deck_identity_review",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 7.18
+    },
+    {
+      "name": "monster_reborn",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 4.814
+    },
+    {
+      "name": "stardust_synchro",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 4.255
+    },
+    {
+      "name": "draw_continuation",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 24.243
+    },
+    {
+      "name": "azure_eyes",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 7.971
+    },
+    {
+      "name": "spirit_revival",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 7.857
+    },
+    {
+      "name": "albaz_fusion",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.396
+    },
+    {
+      "name": "wolf_revival",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 16.69
+    },
+    {
+      "name": "flip_effects",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.958
+    },
+    {
+      "name": "multiple_attacks",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 5.683
+    },
+    {
+      "name": "duel_phases",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.873
+    },
+    {
+      "name": "physical_responses",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.455
+    },
+    {
+      "name": "blue_eyes_duel",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.009
+    },
+    {
+      "name": "blue_eyes_protection_and_gy",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.306
+    },
+    {
+      "name": "mechaba_spell_activations",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.117
+    },
+    {
+      "name": "mechaba_monster_zones",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 4.284
+    },
+    {
+      "name": "mechaba_quick_hand",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.457
+    },
+    {
+      "name": "field_spell_activations",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.645
+    },
+    {
+      "name": "normal_trap_activations",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.402
+    },
+    {
+      "name": "compulsory_evacuation",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.318
+    },
+    {
+      "name": "expanded_archetypes",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 27.17
+    },
+    {
+      "name": "typed_field_goals",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.113
+    },
+    {
+      "name": "card_action_coverage",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.96
+    },
+    {
+      "name": "goal_progress",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.691
+    },
+    {
+      "name": "builtin_scenarios",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 2.752
+    },
+    {
+      "name": "formats",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.064
+    },
+    {
+      "name": "provenance",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.132
+    },
+    {
+      "name": "strategy",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.265
+    },
+    {
+      "name": "recommendations",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 4.046
+    },
+    {
+      "name": "causal_core",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.557
+    },
+    {
+      "name": "probability_and_calibration",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.079
+    },
+    {
+      "name": "archetype_rules",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 12.697
+    },
+    {
+      "name": "draw_sequences",
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 158.732
+    }
+  ],
+  "scope": "NODE_GROUPS_ONLY_NOT_FULL_REMOTE_SUITE_OR_BROWSER_COMPATIBILITY",
+  "executionPolicy": "RUSH_RAW_TAMPERING_ISOLATED_THEN_TWO_PARALLEL_WORKERS_THEN_DRAW_SEQUENCES_ISOLATED"
+}
