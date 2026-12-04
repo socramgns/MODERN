@@ -17,6 +17,24 @@
     "src/app/ui-state.js": "b052086dd1c64a6d4fea43efee2916969dc8c557b9d3048cfba73f9f0c2d0004",
     ".github/workflows/verify-html.yml": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
     "tools/publish_update_feed.py": "adfc950c24e5ac33f8a1c93d4b246f92ac898ffbd7b3502aee474abc881020b8",
-    "tests/publish_update_feed.py": "8a167ee3bcf8ef2670f4a8de2eece4525f0feff903dcfd033ad730730446fc54"
+    "tests/publish_update_feed.py": "8a167ee3bcf8ef2670f4a8de2eece4525f0feff903dcfd033ad730730446fc54",
+    "tests/compatibility_browser.py": "1c1df3abdc0ecb0b9a388834973b2468f6f8051a2d119d34b57174e243f13126"
+  },
+  "compatibilityRepair": {
+    "previousRun": "https://github.com/socramgns/MODERN/actions/runs/47244726717",
+    "previousSource": "9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec",
+    "previousPassedGroups": 117,
+    "previousTotalGroups": 118,
+    "previousFailedGroups": [
+      "browser_compatibility"
+    ],
+    "applicationSourceChanged": false,
+    "htmlBytesChanged": false,
+    "originalCompatibilityCheckNodesRetained": 12,
+    "nativeOfflineChecksAdded": 2,
+    "directFileBranchChanged": false,
+    "remoteFailureCauseConfirmed": false,
+    "fullRemoteFailedLogRetrieved": false,
+    "remoteLogHttpStatus": 403
   }
 }

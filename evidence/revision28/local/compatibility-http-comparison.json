@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-r28-http-only-compatibility-diagnostic/v1",
+  "sourceCommit": "9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec",
+  "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "originalHttpAssertionsPreserved": true,
+  "originalCompatibilitySourceSha256": "df7d9c9dfa125868b5d2a93238652778aa46dccad7db729a1c1e0cb732b1aac0",
+  "directFileBranchExecuted": false,
+  "productionSourceMutated": false,
+  "modes": [
+    {
+      "mode": "actual_online",
+      "pass": true,
+      "elapsedSeconds": 20.86,
+      "failed": []
+    }
+  ],
+  "limitations": [
+    "Only local Chromium HTTP was exercised, not the remote failing engine or its unpublished report.",
+    "An online pass does not disprove a timing-dependent automatic update race."
+  ]
+}

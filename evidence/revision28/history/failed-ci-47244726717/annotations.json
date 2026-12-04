@@ -1,0 +1,110 @@
+[
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec/.github",
+    "start_line": 2,
+    "start_column": null,
+    "end_line": 2,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "",
+    "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec/.github",
+    "start_line": 50,
+    "start_column": null,
+    "end_line": 50,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "Process completed with exit code 1.",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec/.github",
+    "start_line": 49,
+    "start_column": null,
+    "end_line": 49,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "R25_CI_RESULT",
+    "message": "{\"schema\":\"ygo-ci-result-summary/v1\",\"pass\":false,\"buildId\":\"3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d\",\"htmlSha256\":\"fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628\",\"groups\":118,\"expectedGroups\":118,\"failed\":[\"browser_compatibility\"],\"buildBindingMatches\":true,\"rawReportSha256\":\"24df167bc884ce6ed1f717d37425d6ea6c2dd1ce9a73af51047cb262b5ac2ffc\",\"sourceCommit\":\"9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec\",\"sourceRun\":\"47244726717\"}",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec/.github",
+    "start_line": 250,
+    "start_column": null,
+    "end_line": 250,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "Process completed with exit code 1.",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec/.github",
+    "start_line": 47,
+    "start_column": null,
+    "end_line": 47,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "R23_OFFLINE_CONTROL",
+    "message": "{\"schema\":\"ygo-browser-offline-control/v1\",\"pass\":true,\"checks\":[{\"name\":\"online_control_returns_real_server_sentinel\",\"pass\":true},{\"name\":\"online_control_reached_server_once\",\"pass\":true},{\"name\":\"unintercepted_http_request_fails_with_internet_disconnected\",\"pass\":true},{\"name\":\"blocked_request_never_reached_real_server\",\"pass\":true},{\"name\":\"restored_control_returns_real_server_sentinel\",\"pass\":true},{\"name\":\"restored_document_reports_online\",\"pass\":true},{\"name\":\"exactly_two_real_server_requests_received\",\"pass\":true}],\"executable\":\"/ms-playwright/chromium-1234/chrome-linux64/chrome\",\"engineVersion\":\"151.0.7922.34\",\"onlineNavigator\":true,\"navigatorBeforeOfflineRequest\":false,\"offlineNavigationError\":\"Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:41833/r23-control?phase=offline&nonce=d703177956b044a7b22c4e1132adc0cf\\nCall log:\\n  - navigating to \\\"http://127.0.0.1:41833/r23-control?phase=offline&nonce=d703177956b044a7b22c4e1132adc0cf\\\", waiting until \\\"domcontentloaded\\\"\\n\",\"restoredNavigator\":true,\"serverRequests\":[\"/r23-control?phase=online&nonce=d703177956b044a7b22c4e1132adc0cf\",\"/r23-control?phase=restored&nonce=d703177956b044a7b22c4e1132adc0cf\"],\"serverRequestCount\":2}",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec/.github",
+    "start_line": 40,
+    "start_column": null,
+    "end_line": 40,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "R25_GIT_RUNTIME",
+    "message": "{\"gitMetadataPresent\":true,\"version\":{\"returncode\":0,\"output\":\"git version 2.43.0\\n\"},\"rootBefore\":{\"returncode\":128,\"output\":\"fatal: detected dubious ownership in repository at '/__w/MODERN/MODERN'\\nTo add an exception for this directory, call:\\n\\n\\tgit config --global --add safe.directory /__w/MODERN/MODERN\\n\"},\"rootAfter\":{\"returncode\":0,\"output\":\"/__w/MODERN/MODERN\\n\"}}",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec/.github",
+    "start_line": 48,
+    "start_column": null,
+    "end_line": 48,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "R25_RUNTIME_CHECK",
+    "message": "{\"engine\":\"webkit\",\"version\":\"26.5\",\"title\":\"R25 runtime check\",\"pass\":true}",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec/.github",
+    "start_line": 47,
+    "start_column": null,
+    "end_line": 47,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "R25_RUNTIME_CHECK",
+    "message": "{\"engine\":\"firefox\",\"version\":\"153.0\",\"title\":\"R25 runtime check\",\"pass\":true}",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec/.github",
+    "start_line": 46,
+    "start_column": null,
+    "end_line": 46,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "R25_RUNTIME_CHECK",
+    "message": "{\"engine\":\"chromium\",\"version\":\"151.0.7922.34\",\"title\":\"R25 runtime check\",\"pass\":true}",
+    "raw_details": ""
+  }
+]

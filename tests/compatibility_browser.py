@@ -2,7 +2,9 @@
 """Smoke-test delivered bytes in installed browser engines without policy changes.
 
 Unavailable engines remain explicit pending coverage. Use --require-cross-browser
-in an environment that is expected to provide a second engine.
+in an environment that is expected to provide a second engine. The HTTP flow
+uses the incorporated snapshot in a native offline context; update transports
+and installation have their own suites. Direct file navigation remains normal.
 """
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -17,6 +19,7 @@ import threading
 import time
 
 from playwright.sync_api import sync_playwright
+from browser_offline import new_offline_page
 
 ROOT = Path(__file__).resolve().parents[1]
 FILENAME = 'Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html'
@@ -48,6 +51,8 @@ def browser_run(browser, engine, url, build, fixture):
     tests = []
     details = {}
     errors = []
+    blocked_requests = []
+    html = (ROOT / build['output']).read_bytes()
 
     def check(name, passed, detail=None):
         tests.append({'name': name, 'pass': bool(passed)})
@@ -55,12 +60,20 @@ def browser_run(browser, engine, url, build, fixture):
             details[name] = detail
 
     context = browser.new_context(viewport={'width': 1440, 'height': 1000}, accept_downloads=True)
-    page = context.new_page()
+    def deliver(route):
+        if route.request.url == url:
+            route.fulfill(status=200, content_type='text/html; charset=utf-8', body=html)
+        else:
+            blocked_requests.append(route.request.url)
+            route.abort()
+    context.route('**/*', deliver)
+    page = new_offline_page(context)
     page.on('pageerror', lambda error: errors.append(str(error)))
     response = page.goto(url, wait_until='domcontentloaded')
     served_hash = hashlib.sha256(response.body()).hexdigest() if response else None
     check('delivered_document_bytes_match_manifest', served_hash == build['htmlSha256'], served_hash)
     wait_ready(page)
+    check('incorporated_snapshot_uses_native_offline_browser', page.evaluate('()=>navigator.onLine') is False)
     boot = page.evaluate('()=>({boot:__YGO_BOOT_HEALTH_1263(),catalog:YGODataCatalog.status(),build:YGO_BUILD_MANIFEST.buildId})')
     check('catalogue_and_engine_boot', boot['boot'].get('ready') is True and boot['catalog']['loaded'] is True
           and boot['build'] == build['buildId'], boot)
@@ -87,6 +100,7 @@ def browser_run(browser, engine, url, build, fixture):
     check('session_write_confirmed', session['saved'].get('saved') is True, session['saved'])
     page.reload(wait_until='domcontentloaded')
     wait_ready(page)
+    check('session_reload_uses_native_offline_browser', page.evaluate('()=>navigator.onLine') is False)
     page.wait_for_function('YGOUIState.last?.counts.main===40', timeout=60000)
     restored = page.evaluate('()=>({fingerprint:YGOComboEngine.deckFingerprint(deckState),name:document.getElementById("name").value,context:YGOUIState.getFormatContext()})')
     check('session_reload_preserves_identity_and_context', restored == {key: session[key] for key in ['fingerprint', 'name', 'context']}, restored)
@@ -96,6 +110,7 @@ def browser_run(browser, engine, url, build, fixture):
     mobile = page.evaluate('()=>({viewport:innerWidth,width:document.documentElement.scrollWidth})')
     check('mobile_layout_no_document_overflow', mobile['width'] <= mobile['viewport'] + 1, mobile)
     check('no_page_errors', not errors, errors)
+    details['httpExternalRequestsBlocked'] = len(blocked_requests)
     context.close()
 
     # Normal navigation only. A browser-policy rejection is reported as a
@@ -122,6 +137,7 @@ def browser_run(browser, engine, url, build, fixture):
 
     return {'engine': engine, 'status': 'PASSED' if all(t['pass'] for t in tests) else 'FAILED',
             'pass': all(t['pass'] for t in tests), 'tests': tests, 'details': details,
+            'httpTransport': 'NATIVE_OFFLINE_CONTROLLED_HTTP_ORIGIN_EXACT_DELIVERED_BYTES',
             'fileNavigation': file_result, 'pageErrors': errors}
 
 
@@ -166,6 +182,7 @@ def run(url, require_cross_browser=False):
             'pendingEngines': missing, 'browsers': records,
             'limitations': ['Passing installed engines does not close unavailable-engine coverage.',
                             'Browser-policy restrictions are reported and are not disabled.',
+                            'The HTTP regression uses the incorporated snapshot with native offline request blocking; dedicated update suites cover live transport and installation.',
                             'This is a smoke regression, not complete compatibility coverage.']}
 
 

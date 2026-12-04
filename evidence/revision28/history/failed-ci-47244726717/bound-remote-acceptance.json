@@ -1,0 +1,262 @@
+{
+  "schema": "ygo-r28-bound-remote-ci/v1",
+  "observedAt": "2026-12-04T05:12:42.695044+00:00",
+  "pass": false,
+  "sourceCommit": "9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec",
+  "run": "47244726717",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/47244726717",
+  "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "expectedGroups": 118,
+  "checks": {
+    "run_completed": true,
+    "run_success": false,
+    "verify_job_success": false,
+    "publisher_job_success": false,
+    "verify_check_success": false,
+    "exactly_one_bound_compact_annotation": true,
+    "compact_schema": true,
+    "compact_pass": false,
+    "source_commit_matches": true,
+    "source_run_matches": true,
+    "build_matches": true,
+    "html_sha_matches": true,
+    "groups_match": true,
+    "expected_groups_match": true,
+    "all_groups_pass": false,
+    "build_binding_matches": true,
+    "raw_report_hash_announced": true,
+    "source_proof_matches_committed_bytes": true,
+    "source_proof_has_required_groups": true,
+    "committed_source_hash:src/app/formats.js": true,
+    "committed_source_hash:src/app/format-editor.js": true,
+    "committed_source_hash:src/app/ui-state.js": true,
+    "committed_source_hash:.github/workflows/verify-html.yml": true,
+    "committed_source_hash:tools/publish_update_feed.py": true,
+    "committed_source_hash:tests/publish_update_feed.py": true,
+    "committed_runner_hash_matches": true
+  },
+  "compactCiResult": {
+    "schema": "ygo-ci-result-summary/v1",
+    "pass": false,
+    "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+    "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+    "groups": 118,
+    "expectedGroups": 118,
+    "failed": [
+      "browser_compatibility"
+    ],
+    "buildBindingMatches": true,
+    "rawReportSha256": "24df167bc884ce6ed1f717d37425d6ea6c2dd1ce9a73af51047cb262b5ac2ffc",
+    "sourceCommit": "9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec",
+    "sourceRun": "47244726717"
+  },
+  "nativeRunStatus": {
+    "conclusion": "failure",
+    "createdAt": "2026-12-04T01:35:20Z",
+    "headSha": "9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec",
+    "status": "completed",
+    "updatedAt": "2026-12-04T02:36:05Z",
+    "url": "https://github.com/socramgns/MODERN/actions/runs/47244726717"
+  },
+  "jobs": [
+    {
+      "id": 144744936045,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T01:35:24Z",
+          "completed_at": "2026-12-04T01:35:26Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T01:35:26Z",
+          "completed_at": "2026-12-04T01:35:52Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T01:35:52Z",
+          "completed_at": "2026-12-04T01:35:56Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T01:35:56Z",
+          "completed_at": "2026-12-04T01:35:56Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T01:35:56Z",
+          "completed_at": "2026-12-04T01:35:57Z"
+        },
+        {
+          "name": "Instalar dependencias Python de comprobación",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T01:35:57Z",
+          "completed_at": "2026-12-04T01:36:03Z"
+        },
+        {
+          "name": "Verificar dependencias del sistema para los tres motores",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T01:36:03Z",
+          "completed_at": "2026-12-04T01:36:07Z"
+        },
+        {
+          "name": "Preparar Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T01:36:07Z",
+          "completed_at": "2026-12-04T01:36:07Z"
+        },
+        {
+          "name": "Preparar Firefox",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T01:36:07Z",
+          "completed_at": "2026-12-04T01:36:08Z"
+        },
+        {
+          "name": "Preparar WebKit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T01:36:08Z",
+          "completed_at": "2026-12-04T01:36:08Z"
+        },
+        {
+          "name": "Registrar la ruta de Chromium para las pruebas existentes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T01:36:08Z",
+          "completed_at": "2026-12-04T01:36:10Z"
+        },
+        {
+          "name": "Recuperar la fuente técnica fijada y comprobar idempotencia",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T01:36:10Z",
+          "completed_at": "2026-12-04T01:36:13Z"
+        },
+        {
+          "name": "Compilar y comparar el HTML publicado",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-04T01:36:13Z",
+          "completed_at": "2026-12-04T01:36:16Z"
+        },
+        {
+          "name": "Ejecutar pruebas del entregable",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 14,
+          "started_at": "2026-12-04T01:36:16Z",
+          "completed_at": "2026-12-04T02:35:59Z"
+        },
+        {
+          "name": "Exigir comprobación entre motores",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-12-04T02:35:59Z",
+          "completed_at": "2026-12-04T02:35:59Z"
+        },
+        {
+          "name": "Publicar el resultado vinculado de CI",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 16,
+          "started_at": "2026-12-04T02:35:59Z",
+          "completed_at": "2026-12-04T02:35:59Z"
+        },
+        {
+          "name": "Guardar los informes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-04T02:35:59Z",
+          "completed_at": "2026-12-04T02:36:01Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 31,
+          "started_at": "2026-12-04T02:36:01Z",
+          "completed_at": "2026-12-04T02:36:01Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 32,
+          "started_at": "2026-12-04T02:36:01Z",
+          "completed_at": "2026-12-04T02:36:01Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-04T02:36:01Z",
+          "completed_at": "2026-12-04T02:36:01Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-04T02:36:01Z",
+          "completed_at": "2026-12-04T02:36:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-04T02:36:02Z",
+          "completed_at": "2026-12-04T02:36:02Z"
+        }
+      ]
+    },
+    {
+      "id": 144772666419,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "skipped",
+      "steps": []
+    }
+  ],
+  "fullRawRemoteReportDownloaded": false,
+  "upstreamRawReportHashRecomputed": false,
+  "feedPublicationBytesVerified": false,
+  "limitations": [
+    "Bound compact annotation and reviewed runner/workflow; complete raw report not downloaded.",
+    "Successful publisher job is not an independent verification of the published feed bytes."
+  ]
+}

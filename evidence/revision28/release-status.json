@@ -1,6 +1,6 @@
 {
   "schema": "ygo-r28-release-status/v1",
-  "status": "LOCAL_VALIDATION_PASSED_REMOTE_CI_PENDING",
+  "status": "LOCAL_VALIDATION_PASSED_REMOTE_CI_RETRY_PENDING",
   "revision": "2026.12-stable.28",
   "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
   "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
@@ -22,5 +22,11 @@
     80,
     90
   ],
-  "competitiveScore": "STRUCTURAL_PROVISIONAL_BY_USER_REQUEST"
+  "competitiveScore": "STRUCTURAL_PROVISIONAL_BY_USER_REQUEST",
+  "lastBoundRemoteGroupsPassed": 117,
+  "lastBoundRemoteGroupsTotal": 118,
+  "lastFailedGroups": [
+    "browser_compatibility"
+  ],
+  "lastFailedRun": "https://github.com/socramgns/MODERN/actions/runs/47244726717"
 }

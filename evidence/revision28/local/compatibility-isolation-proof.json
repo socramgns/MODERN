@@ -1,0 +1,21 @@
+{
+  "schema": "ygo-r28-compatibility-test-isolation-review/v1",
+  "pass": true,
+  "baselineSourceCommit": "9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec",
+  "baselineTestSha256": "df7d9c9dfa125868b5d2a93238652778aa46dccad7db729a1c1e0cb732b1aac0",
+  "isolatedTestSha256": "1c1df3abdc0ecb0b9a388834973b2468f6f8051a2d119d34b57174e243f13126",
+  "originalCheckCallNodesRetainedExactly": 12,
+  "newNativeOfflineChecks": [
+    "incorporated_snapshot_uses_native_offline_browser",
+    "session_reload_uses_native_offline_browser"
+  ],
+  "directFileBranchBytesUnchanged": true,
+  "budgetsAndThreeEnginesAndStrictCrossBrowserPreserved": true,
+  "nativeOfflineHelperUnchanged": true,
+  "nativeOfflineHelperSha256": "d8505a6c1ddfb170acc7a6b7c4641723a6681e816d0ea0b283b2d166b59da2f3",
+  "runnerWorkflowFixtureManifestAndHtmlUnchanged": true,
+  "syntaxValid": true,
+  "remoteFailureSpecificCauseEstablished": false,
+  "scope": "TEST_SETUP_ONLY_NO_APPLICATION_SOURCE_OR_API_MOCKING_NO_LOCAL_FILE_POLICY_RETRY",
+  "originalCheckRelativeOrderPreserved": true
+}
