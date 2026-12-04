@@ -15,6 +15,11 @@
       "sha256": "ab3f540c7f217cb9bf4b421a38b80377ede6f096b46a049cf23ae8ac4d3ee895"
     },
     {
+      "path": "evidence/revision28/history/diagnostic-47282225736.json",
+      "bytes": 3696,
+      "sha256": "4f0a40d566a181d5a81228825d9f0a20e35e4b4fedb4d034b3693c208fb1b544"
+    },
+    {
       "path": "evidence/revision28/history/failed-ci-47244726717/annotations.json",
       "bytes": 5934,
       "sha256": "054a3d2fbd9eb45554024a9e09cc693f68899df2df8cd781c9aa7adeba03fb3f"
@@ -38,6 +43,31 @@
       "path": "evidence/revision28/history/failed-ci-47244726717/native-run-status.json",
       "bytes": 263,
       "sha256": "f8c3fe36346d702ea75245ba76f2b6957364d81d8b0d69cf4e0d1eeb67cec92b"
+    },
+    {
+      "path": "evidence/revision28/history/failed-ci-47273029409/annotations.json",
+      "bytes": 5934,
+      "sha256": "64053c532bc4689693946b2ed98a94eae8ec2b1b9cc5ada7424dd51bca0e16b1"
+    },
+    {
+      "path": "evidence/revision28/history/failed-ci-47273029409/bound-remote-acceptance.json",
+      "bytes": 8873,
+      "sha256": "acf467c6ffb1c1598dc8e6d240a787e2b6c3039656460aa9d7f3e71076bed04a"
+    },
+    {
+      "path": "evidence/revision28/history/failed-ci-47273029409/check-run.json",
+      "bytes": 3790,
+      "sha256": "35890eda227887041ae7aa22b4978d3c9aeb0b30c7a36f1cef5bd119f8b6822a"
+    },
+    {
+      "path": "evidence/revision28/history/failed-ci-47273029409/native-run-jobs.json",
+      "bytes": 8011,
+      "sha256": "4fd9e1615fe6a463bdb7671b56940e8c13769f2e516a973578e19a22dd5da6cf"
+    },
+    {
+      "path": "evidence/revision28/history/failed-ci-47273029409/native-run-status.json",
+      "bytes": 263,
+      "sha256": "6c46127958270bb1f8e704e543b9c9580b12e2dbcb00e40215bd75adb874b61c"
     },
     {
       "path": "evidence/revision28/local/compatibility-http-comparison.json",
@@ -90,14 +120,24 @@
       "sha256": "15cdf27a6446e0d05bc2aa4beccb24f19f1779ad802284f6395ede224cbbc7cd"
     },
     {
+      "path": "evidence/revision28/local/portable-navigation-http-results.json",
+      "bytes": 26925,
+      "sha256": "51565f8d18f02b31645a427a431a55d619f3ceb76c44ce41e08d4acc01d19f6a"
+    },
+    {
+      "path": "evidence/revision28/local/portable-navigation-proof.json",
+      "bytes": 977,
+      "sha256": "bd849562b9755d981c2e2e5db1a3d2fcdd04fe251206fda578b34a00ccbb7f38"
+    },
+    {
       "path": "evidence/revision28/release-status.json",
-      "bytes": 1008,
-      "sha256": "f8361be8e155954d201720b5e7915dc504fe11052781dc7e348256f201c1a7e0"
+      "bytes": 1209,
+      "sha256": "a0fdeb4fdb3872f0041e406bd1fb9bf062eb10ebe47c41633621f2bb837f702e"
     },
     {
       "path": "evidence/revision28/source-proof.json",
-      "bytes": 1952,
-      "sha256": "18ca0792b7b5ecdae3c3cb10b97d76c2d0951687a9a8a6e498574e5c0ebe8ba9"
+      "bytes": 2924,
+      "sha256": "393783914b278b667c5b76a0e38ca9ec3a23014b94d0e5b47a7917f618c957a7"
     },
     {
       "path": "evidence/revision28/verification-source/accepted-r27-formats.js",

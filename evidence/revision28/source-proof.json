@@ -18,7 +18,9 @@
     ".github/workflows/verify-html.yml": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
     "tools/publish_update_feed.py": "adfc950c24e5ac33f8a1c93d4b246f92ac898ffbd7b3502aee474abc881020b8",
     "tests/publish_update_feed.py": "8a167ee3bcf8ef2670f4a8de2eece4525f0feff903dcfd033ad730730446fc54",
-    "tests/compatibility_browser.py": "1c1df3abdc0ecb0b9a388834973b2468f6f8051a2d119d34b57174e243f13126"
+    "tests/compatibility_browser.py": "128848d9ec7a0dd25c415abff85a818413e837d2272206c0d814194f37dc0691",
+    "tests/compatibility_diagnostic.py": "94c82f2a5e69d3ec4b69d788ac5f167f0d92aafae35750e0c61bfc79be5255d1",
+    ".github/workflows/diagnose-compatibility.yml": "ab05f7dc3b5c04774db0367646366de33c78c46e2332cf39a3186104f68b975a"
   },
   "compatibilityRepair": {
     "previousRun": "https://github.com/socramgns/MODERN/actions/runs/47244726717",
@@ -36,5 +38,22 @@
     "remoteFailureCauseConfirmed": false,
     "fullRemoteFailedLogRetrieved": false,
     "remoteLogHttpStatus": 403
+  },
+  "portableCompatibilityNavigationRepair": {
+    "observedDiagnosticRun": "47282225736",
+    "observedDiagnosticSource": "57790cd1754b45279f0d596a9a735215dd0d474f",
+    "observedChromiumChecksPassed": 13,
+    "firefoxFailure": "NS_ERROR_OFFLINE_BEFORE_TESTS",
+    "webkitFailure": "INTERNAL_ERROR_AT_OFFLINE_DOCUMENT_NAVIGATION_BEFORE_TESTS",
+    "originalFirstCiCauseConfirmed": false,
+    "navigationUsesRealLocalHttp": true,
+    "externalRequestsAlwaysBlocked": true,
+    "nativeOfflineBetweenNavigations": true,
+    "originalCheckNodesRetained": 12,
+    "nativeOfflineChecksRetained": 2,
+    "fileBranchUnchanged": true,
+    "applicationSourceChanged": false,
+    "htmlBytesChanged": false,
+    "mandatoryMainWorkflowUnchanged": true
   }
 }

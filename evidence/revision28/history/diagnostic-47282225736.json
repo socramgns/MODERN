@@ -1,0 +1,121 @@
+{
+  "schema": "ygo-r28-observed-remote-diagnostic/v1",
+  "observedAt": "2026-12-04T06:35:40.182527+00:00",
+  "sourceCommit": "57790cd1754b45279f0d596a9a735215dd0d474f",
+  "sourceRun": "47282225736",
+  "checkRunId": "144870335052",
+  "checkHeadMatchesSource": true,
+  "diagnostic": {
+    "schema": "ygo-compatibility-diagnostic/v1",
+    "sourceCommit": "57790cd1754b45279f0d596a9a735215dd0d474f",
+    "sourceRun": "47282225736",
+    "run": "47282225736",
+    "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+    "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+    "pass": false,
+    "compatibilityPass": false,
+    "buildBindingMatches": true,
+    "identifiersValid": true,
+    "allThreeRuntimeChecksPassed": true,
+    "allThreeCompatibilityEnginesPassed": false,
+    "report": {
+      "status": "READ",
+      "bytes": 31311,
+      "sha256": "38ba32af40e02c7ee41b8c98194a934843f0538047174b8085ffaf2765604eb4"
+    },
+    "runtimeReport": {
+      "status": "READ",
+      "bytes": 336,
+      "sha256": "efefc3423177c95e747caae72a8bf792b4e40afbc6b99bdb17702ebd49c05309"
+    },
+    "buildReport": {
+      "status": "READ",
+      "bytes": 9775,
+      "sha256": "bdb6c5336d80432236cfbfc14c10c809d93454ea67bbddf09ded18876eadbd1b"
+    },
+    "executedEngines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "pendingEngines": [],
+    "browsers": [
+      {
+        "engine": "chromium",
+        "status": "PASSED",
+        "pass": true,
+        "tests": 13,
+        "passedTests": 13,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "fileNavigation": {
+          "status": "VERIFIED",
+          "verified": true,
+          "detail": "{\"ready\":true,\"catalog\":true}"
+        },
+        "pageErrors": []
+      },
+      {
+        "engine": "firefox",
+        "status": "FAILED",
+        "pass": false,
+        "tests": 0,
+        "passedTests": 0,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "error": "Page.goto: NS_ERROR_OFFLINE\nCall log:\n  - navigating to \"[URL]\", waiting until \"domcontentloaded\"\n"
+      },
+      {
+        "engine": "webkit",
+        "status": "FAILED",
+        "pass": false,
+        "tests": 0,
+        "passedTests": 0,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "error": "Page.goto: WebKit encountered an internal error\nCall log:\n  - navigating to \"[URL]\", waiting until \"domcontentloaded\"\n"
+      }
+    ],
+    "runtimeChecks": [
+      {
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "title": "R25 runtime check",
+        "pass": true
+      },
+      {
+        "engine": "firefox",
+        "version": "153.0",
+        "title": "R25 runtime check",
+        "pass": true
+      },
+      {
+        "engine": "webkit",
+        "version": "26.5",
+        "title": "R25 runtime check",
+        "pass": true
+      }
+    ],
+    "diagnosticTruncated": false,
+    "browserRecordsOmitted": 0,
+    "runtimeRecordsOmitted": 0,
+    "scope": "EXISTING_STRICT_COMPATIBILITY_TEST_DIAGNOSTIC_NOT_COMPLETE_RELEASE_ACCEPTANCE"
+  },
+  "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "bindingVerified": true,
+  "bindingChecks": {
+    "schema": true,
+    "sourceCommit": true,
+    "sourceRun": true,
+    "run": true,
+    "buildId": true,
+    "htmlSha256": true,
+    "githubBuildBinding": true,
+    "githubIdentifiersValid": true,
+    "notTruncated": true,
+    "noBrowserRecordsOmitted": true,
+    "noRuntimeRecordsOmitted": true
+  },
+  "diagnosticStatus": "COMPLETE_BOUND_DIAGNOSTIC_WITH_BROWSER_FAILURES"
+}

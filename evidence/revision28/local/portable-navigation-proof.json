@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-r28-portable-navigation-proof/v1",
+  "pass": true,
+  "originalCheckNodesRetained": 12,
+  "nativeOfflineChecksRetained": 2,
+  "allFourteenCheckNodesIdenticalToPriorTest": true,
+  "fileBranchByteIdentical": true,
+  "nativeOfflineHelperUnchanged": true,
+  "nativeOfflineHelperSha256": "d8505a6c1ddfb170acc7a6b7c4641723a6681e816d0ea0b283b2d166b59da2f3",
+  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "testSha256": "128848d9ec7a0dd25c415abff85a818413e837d2272206c0d814194f37dc0691",
+  "actualLocalHttpNavigation": true,
+  "sourceFulfillUsed": false,
+  "applicationPreferencesChanged": false,
+  "applicationApisModified": false,
+  "directFileExecutedLocally": false,
+  "chromiumHttpOnlyChecks": 12,
+  "chromiumHttpOnlyPass": true,
+  "chromiumActualLocalDocumentRequests": 2,
+  "chromiumElapsedSeconds": 21.58,
+  "chromiumHttpReportPath": "/workspace/r28-validation/compatibility-fix/portable-navigation-http-results.json"
+}

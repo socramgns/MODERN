@@ -1,6 +1,6 @@
 {
   "schema": "ygo-r28-release-status/v1",
-  "status": "LOCAL_VALIDATION_PASSED_REMOTE_CI_RETRY_PENDING",
+  "status": "PORTABLE_NAVIGATION_LOCAL_PASSED_REMOTE_RETRY_PENDING",
   "revision": "2026.12-stable.28",
   "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
   "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
@@ -28,5 +28,9 @@
   "lastFailedGroups": [
     "browser_compatibility"
   ],
-  "lastFailedRun": "https://github.com/socramgns/MODERN/actions/runs/47244726717"
+  "lastFailedRun": "https://github.com/socramgns/MODERN/actions/runs/47273029409",
+  "diagnosticRun": "47282225736",
+  "diagnosticSource": "57790cd1754b45279f0d596a9a735215dd0d474f",
+  "diagnosticHarnessNavigationCauseConfirmed": true,
+  "firstOriginalCiCauseConfirmed": false
 }

@@ -3,8 +3,9 @@
 
 Unavailable engines remain explicit pending coverage. Use --require-cross-browser
 in an environment that is expected to provide a second engine. The HTTP flow
-uses the incorporated snapshot in a native offline context; update transports
-and installation have their own suites. Direct file navigation remains normal.
+uses real local HTTP navigation, then native disconnection while exercising the
+incorporated snapshot. Update transports and installation have their own suites.
+Direct file navigation remains normal.
 """
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -19,7 +20,7 @@ import threading
 import time
 
 from playwright.sync_api import sync_playwright
-from browser_offline import new_offline_page
+from browser_offline import _override_chromium_network_state
 
 ROOT = Path(__file__).resolve().parents[1]
 FILENAME = 'Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html'
@@ -52,7 +53,6 @@ def browser_run(browser, engine, url, build, fixture):
     details = {}
     errors = []
     blocked_requests = []
-    html = (ROOT / build['output']).read_bytes()
 
     def check(name, passed, detail=None):
         tests.append({'name': name, 'pass': bool(passed)})
@@ -62,16 +62,24 @@ def browser_run(browser, engine, url, build, fixture):
     context = browser.new_context(viewport={'width': 1440, 'height': 1000}, accept_downloads=True)
     def deliver(route):
         if route.request.url == url:
-            route.fulfill(status=200, content_type='text/html; charset=utf-8', body=html)
+            route.continue_()
         else:
             blocked_requests.append(route.request.url)
             route.abort()
     context.route('**/*', deliver)
-    page = new_offline_page(context)
+    page = context.new_page()
+
+    def set_offline(offline):
+        context.set_offline(offline)
+        if engine == 'chromium':
+            # Chromium 151 resets renderer state at navigation commit. Apply
+            # the supported native state after each real HTTP navigation.
+            _override_chromium_network_state(page, offline)
     page.on('pageerror', lambda error: errors.append(str(error)))
     response = page.goto(url, wait_until='domcontentloaded')
     served_hash = hashlib.sha256(response.body()).hexdigest() if response else None
     check('delivered_document_bytes_match_manifest', served_hash == build['htmlSha256'], served_hash)
+    set_offline(True)
     wait_ready(page)
     check('incorporated_snapshot_uses_native_offline_browser', page.evaluate('()=>navigator.onLine') is False)
     boot = page.evaluate('()=>({boot:__YGO_BOOT_HEALTH_1263(),catalog:YGODataCatalog.status(),build:YGO_BUILD_MANIFEST.buildId})')
@@ -98,7 +106,11 @@ def browser_run(browser, engine, url, build, fixture):
 
     session = page.evaluate('()=>({saved:YGOUIState.saveSession(),fingerprint:YGOComboEngine.deckFingerprint(deckState),name:document.getElementById("name").value,context:YGOUIState.getFormatContext()})')
     check('session_write_confirmed', session['saved'].get('saved') is True, session['saved'])
+    # Firefox and WebKit reject disconnected navigation before interception.
+    # Permit only the exact local document while navigating, then disconnect.
+    set_offline(False)
     page.reload(wait_until='domcontentloaded')
+    set_offline(True)
     wait_ready(page)
     check('session_reload_uses_native_offline_browser', page.evaluate('()=>navigator.onLine') is False)
     page.wait_for_function('YGOUIState.last?.counts.main===40', timeout=60000)
@@ -137,7 +149,7 @@ def browser_run(browser, engine, url, build, fixture):
 
     return {'engine': engine, 'status': 'PASSED' if all(t['pass'] for t in tests) else 'FAILED',
             'pass': all(t['pass'] for t in tests), 'tests': tests, 'details': details,
-            'httpTransport': 'NATIVE_OFFLINE_CONTROLLED_HTTP_ORIGIN_EXACT_DELIVERED_BYTES',
+            'httpTransport': 'REAL_LOCAL_HTTP_NAVIGATIONS_NATIVE_OFFLINE_BETWEEN_NAVIGATIONS',
             'fileNavigation': file_result, 'pageErrors': errors}
 
 
