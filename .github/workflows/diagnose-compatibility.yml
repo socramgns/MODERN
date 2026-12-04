@@ -1,0 +1,128 @@
+name: Diagnosticar compatibilidad del HTML
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['entrega/analizador-yugioh-estable28']
+    paths:
+      - '.github/workflows/diagnose-compatibility.yml'
+      - 'tests/compatibility_diagnostic.py'
+      - 'tests/compatibility_browser.py'
+      - 'src/**'
+      - 'tools/**'
+      - 'manifest.json'
+      - 'Analizador_YuGiOh.html'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright/python@sha256:aa81288e738725378becba5b3e06cb0f3a7f012a610e87e8d767a090ea3f740d
+      options: --shm-size=1g
+    defaults:
+      run:
+        shell: bash
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+      PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '90000'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar las dependencias fijadas de comprobación
+        timeout-minutes: 4
+        run: |
+          python --version
+          python -m pip --version
+          python -m pip install --timeout 45 --retries 2 -r requirements-dev.txt
+          python -m playwright --version
+      - name: Comprobar el arranque real de los tres motores
+        timeout-minutes: 3
+        run: |
+          python - <<'PY'
+          import importlib.metadata, json, os
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          assert importlib.metadata.version('playwright') == '1.62.0'
+          runtime_directory = Path('/github/home')
+          assert runtime_directory.is_dir() and not runtime_directory.is_symlink()
+          if runtime_directory.stat().st_uid != os.getuid():
+              os.chown(runtime_directory, os.getuid(), os.getgid())
+          checks = []
+          with sync_playwright() as runtime:
+              for name in ['chromium', 'firefox', 'webkit']:
+                  try:
+                      engine = getattr(runtime, name)
+                      assert Path(engine.executable_path).is_file(), engine.executable_path
+                      browser = engine.launch(headless=True, args=['--no-sandbox'] if name == 'chromium' else [])
+                      try:
+                          page = browser.new_page()
+                          page.set_content('<!doctype html><title>R25 runtime check</title><p>Ready</p>')
+                          assert page.title() == 'R25 runtime check'
+                          checks.append({'engine': name, 'version': browser.version, 'title': page.title(), 'pass': True})
+                      finally:
+                          browser.close()
+                  except Exception as error:
+                      checks.append({'engine': name, 'pass': False, 'error': str(error)[-2400:]})
+          Path('tests/compatibility-diagnostic-runtime-results.json').write_text(json.dumps(checks, ensure_ascii=False, indent=2))
+          assert len(checks) == 3 and all(check['pass'] for check in checks), 'One or more browser runtime checks failed'
+          PY
+      - name: Preparar Chromium
+        timeout-minutes: 5
+        run: python -m playwright install chromium
+      - name: Preparar Firefox
+        timeout-minutes: 5
+        run: python -m playwright install firefox
+      - name: Preparar WebKit
+        timeout-minutes: 5
+        run: python -m playwright install webkit
+      - name: Registrar el checkout y la ruta de Chromium
+        timeout-minutes: 1
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import os, subprocess
+          from playwright.sync_api import sync_playwright
+          workspace_directory = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          assert workspace_directory == Path.cwd().resolve()
+          assert (workspace_directory / '.git').exists()
+          subprocess.run(['git', 'config', '--global', '--add', 'safe.directory', str(workspace_directory)], check=True)
+          result = subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True, check=True)
+          assert Path(result.stdout.strip()).resolve() == workspace_directory
+          with sync_playwright() as runtime:
+              executable = Path(runtime.chromium.executable_path)
+          assert executable.is_file()
+          alias = Path('/usr/bin/chromium')
+          if not os.access(alias, os.X_OK):
+              alias.symlink_to(executable)
+          assert os.access(alias, os.X_OK)
+          PY
+          python tests/browser_offline.py --probe --output tests/compatibility-diagnostic-offline-results.json
+      - name: Recuperar la fuente técnica fijada y comprobar idempotencia
+        timeout-minutes: 4
+        run: |
+          python tools/update_catalog.py --commit ae5dedb957c2c48ab86554fee08a0fca73d8b1cf
+          git diff --exit-code -- src/data
+      - name: Compilar y comparar el mismo HTML
+        timeout-minutes: 3
+        run: |
+          python tools/build.py
+          cmp Analizador_YuGiOh.html dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html
+      - name: Ejecutar la prueba existente de compatibilidad estricta
+        timeout-minutes: 5
+        run: |
+          set -o pipefail
+          python tests/compatibility_browser.py --require-cross-browser --output tests/compatibility-diagnostic-results.json 2>&1 | tee tests/compatibility-diagnostic.log
+      - name: Publicar el diagnóstico acotado y vinculado
+        if: always()
+        timeout-minutes: 1
+        run: python tests/compatibility_diagnostic.py
