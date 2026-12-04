@@ -48,11 +48,52 @@ def wait_ready(page):
     page.evaluate('async()=>{await YGODataCatalog.ready;await YGOUIState.ready;await YGOComboWorkbench.ready;}')
 
 
-def browser_run(browser, engine, url, build, fixture):
+
+def failure_record(engine, error, trace):
+    """Read bounded boot state while the failing page is still available."""
+    state = {'probe': 'UNAVAILABLE'}
+    page = trace.get('page')
+    if page is not None and not page.is_closed():
+        try:
+            handle = page.wait_for_function("""()=>{
+                const W=window,safe=fn=>{try{return fn()}catch(e){return {error:String(e).slice(0,180)}}};
+                const c=safe(()=>W.YGODataCatalog?.status?.()),b=safe(()=>W.__YGO_BOOT_HEALTH_1263?.());
+                return {documentState:document.readyState,online:navigator.onLine,
+                    catalogue:{present:!!W.YGODataCatalog,loaded:c?.loaded??null,count:c?.cardCount??c?.count??null,error:String(c?.error||c?.lastError||'').slice(0,180)},
+                    ui:{present:!!W.YGOUIState,last:!!W.YGOUIState?.last,main:W.YGOUIState?.last?.counts?.main??null},
+                    workbench:{present:!!W.YGOComboWorkbench,readyPromisePresent:!!W.YGOComboWorkbench?.ready},
+                    boot:{present:typeof W.__YGO_BOOT_HEALTH_1263==='function',ready:b?.ready??null,done:b?.done??null,total:b?.total??null,error:String(b?.error||b?.lastError||'').slice(0,180),errors:(Array.isArray(b?.errors)?b.errors:[]).slice(0,3).map(e=>String(e).slice(0,180))},
+                    visibleText:(document.body?.innerText||'').slice(0,300)};
+            }""", timeout=2000)
+            try:
+                state = handle.json_value()
+            finally:
+                handle.dispose()
+        except Exception as probe_error:
+            state = {'probe': 'FAILED', 'error': str(probe_error)[:180]}
+    schemes = {}
+    for value in trace.get('blocked', []):
+        scheme = str(value).partition(':')[0][:20]
+        schemes[scheme] = schemes.get(scheme, 0) + 1
+    diagnostic = {'phase': trace.get('phase', 'UNKNOWN'), 'state': state,
+                  'partialChecks': len(trace.get('tests', [])),
+                  'pageErrors': [str(value)[:200] for value in trace.get('errors', [])[:3]],
+                  'blockedRequestSchemes': schemes, 'requestFailures': trace.get('requestFailures', [])[-4:]}
+    message = 'COMPATIBILITY_DIAGNOSTIC ' + json.dumps(diagnostic, ensure_ascii=True, separators=(',', ':'))
+    message += ' ORIGINAL_ERROR ' + str(error)[:700]
+    return {'engine': engine, 'status': 'FAILED', 'pass': False,
+            'tests': list(trace.get('tests', [])), 'details': dict(trace.get('details', {})),
+            'error': message[:3000], 'failurePhase': diagnostic['phase'],
+            'pageErrors': list(trace.get('errors', []))}
+
+
+def browser_run(browser, engine, url, build, fixture, trace=None):
     tests = []
     details = {}
     errors = []
     blocked_requests = []
+    trace = {} if trace is None else trace
+    trace.update(phase='HTTP_SETUP', tests=tests, details=details, errors=errors, blocked=blocked_requests, requestFailures=[])
 
     def check(name, passed, detail=None):
         tests.append({'name': name, 'pass': bool(passed)})
@@ -68,6 +109,8 @@ def browser_run(browser, engine, url, build, fixture):
             route.abort()
     context.route('**/*', deliver)
     page = context.new_page()
+    trace['page'] = page
+    page.on('requestfailed', lambda request: trace['requestFailures'].append({'scheme': request.url.partition(':')[0][:20], 'type': request.resource_type, 'error': str(request.failure)[:120]}))
 
     def set_offline(offline):
         context.set_offline(offline)
@@ -76,47 +119,58 @@ def browser_run(browser, engine, url, build, fixture):
             # the supported native state after each real HTTP navigation.
             _override_chromium_network_state(page, offline)
     page.on('pageerror', lambda error: errors.append(str(error)))
+    trace['phase'] = 'HTTP_NAVIGATE'
     response = page.goto(url, wait_until='domcontentloaded')
     served_hash = hashlib.sha256(response.body()).hexdigest() if response else None
     check('delivered_document_bytes_match_manifest', served_hash == build['htmlSha256'], served_hash)
     set_offline(True)
+    trace['phase'] = 'BOOT_WAIT'
     wait_ready(page)
     check('incorporated_snapshot_uses_native_offline_browser', page.evaluate('()=>navigator.onLine') is False)
     boot = page.evaluate('()=>({boot:__YGO_BOOT_HEALTH_1263(),catalog:YGODataCatalog.status(),build:YGO_BUILD_MANIFEST.buildId})')
     check('catalogue_and_engine_boot', boot['boot'].get('ready') is True and boot['catalog']['loaded'] is True
           and boot['build'] == build['buildId'], boot)
 
+    trace['phase'] = 'FIXTURE_IMPORT'
     page.locator('#ygoCausalFile').set_input_files({
         'name': 'Invoked_browser_compatibility.json',
         'mimeType': 'application/json',
         'buffer': json.dumps(fixture).encode(),
     })
+    trace['phase'] = 'FIXTURE_WAIT'
     page.wait_for_function('YGOUIState.last?.counts.main===40 && YGOComboWorkbench.report().openingIds[0]===86120751', timeout=60000)
     imported = page.evaluate('()=>({counts:YGOUIState.last.counts,opening:YGOComboWorkbench.report().openingIds,name:document.getElementById("name").value})')
     check('physical_fixture_file_import', imported['counts']['main'] == 40 and imported['opening'] == fixture['openingIds'], imported)
 
+    trace['phase'] = 'SEARCH'
     result = page.evaluate('async()=>{const r=await YGOComboWorkbench.run({maxDepth:14,maxStates:5000,maxMs:10000});return{pass:r.pass,count:r.lines?.length||0,goals:(r.lines||[]).map(l=>YGOComboWorkbench.goalMatches(l.state,r.goal)),replays:(r.lines||[]).map(l=>YGOComboEngine.replay(l,{deck:deckState}).pass),report:YGOComboWorkbench.report().competitiveScore};}')
     check('invoked_goal_with_fresh_replay', result['pass'] is True and result['count'] > 0
           and all(result['goals']) and all(result['replays']) and result['report'] is None, result)
     check('replay_results_rendered', page.locator('#ygoCausalResults article').count() > 0)
 
+    trace['phase'] = 'TRANSPORT'
     transport = page.evaluate('async()=>{const before=YGOComboEngine.deckFingerprint(deckState),payload=YGOExports.compact();YGOUIState.validateSession(payload);const result=await YGOExports.importShared(payload);return{same:before===YGOComboEngine.deckFingerprint(deckState),error:result?.error||null,counts:YGOUIState.last.counts,format:document.querySelector(".fmt.active").dataset.f};}')
     check('json_shared_transport_roundtrip', transport['same'] is True and transport['error'] is None
           and transport['counts']['main'] == 40 and transport['format'] == 'TCG', transport)
 
+    trace['phase'] = 'SESSION_WRITE'
     session = page.evaluate('()=>({saved:YGOUIState.saveSession(),fingerprint:YGOComboEngine.deckFingerprint(deckState),name:document.getElementById("name").value,context:YGOUIState.getFormatContext()})')
     check('session_write_confirmed', session['saved'].get('saved') is True, session['saved'])
     # Firefox and WebKit reject disconnected navigation before interception.
     # Permit only the exact local document while navigating, then disconnect.
+    trace['phase'] = 'SESSION_RELOAD'
     set_offline(False)
     page.reload(wait_until='domcontentloaded')
     set_offline(True)
+    trace['phase'] = 'RELOAD_WAIT'
     wait_ready(page)
     check('session_reload_uses_native_offline_browser', page.evaluate('()=>navigator.onLine') is False)
+    trace['phase'] = 'SESSION_RESTORE_WAIT'
     page.wait_for_function('YGOUIState.last?.counts.main===40', timeout=60000)
     restored = page.evaluate('()=>({fingerprint:YGOComboEngine.deckFingerprint(deckState),name:document.getElementById("name").value,context:YGOUIState.getFormatContext()})')
     check('session_reload_preserves_identity_and_context', restored == {key: session[key] for key in ['fingerprint', 'name', 'context']}, restored)
 
+    trace['phase'] = 'MOBILE'
     page.set_viewport_size({'width': 390, 'height': 844})
     page.wait_for_timeout(100)
     mobile = page.evaluate('()=>({viewport:innerWidth,width:document.documentElement.scrollWidth})')
@@ -125,6 +179,7 @@ def browser_run(browser, engine, url, build, fixture):
     details['httpExternalRequestsBlocked'] = len(blocked_requests)
     context.close()
 
+    trace['phase'] = 'FILE_FLOW'
     # Normal navigation only. A browser-policy rejection is reported as a
     # limitation; no flag, policy or alternate protocol is used to evade it.
     local = browser.new_context()
@@ -175,8 +230,12 @@ def run(url, require_cross_browser=False):
             try:
                 args = ['--no-sandbox'] if engine == 'chromium' else []
                 browser = browser_type.launch(executable_path=executable, headless=True, args=args)
+                trace = {}
                 try:
-                    records.append(browser_run(browser, engine, url, build, fixture))
+                    try:
+                        records.append(browser_run(browser, engine, url, build, fixture, trace))
+                    except Exception as error:
+                        records.append(failure_record(engine, error, trace))
                 finally:
                     browser.close()
             except Exception as error:
