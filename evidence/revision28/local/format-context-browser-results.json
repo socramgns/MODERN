@@ -1,9 +1,9 @@
 {
   "schema": "ygo-r28-format-context-browser/v1",
   "artifactMode": "DELIVERED_BYTES",
-  "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
-  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
-  "htmlBytes": 9317977,
+  "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
+  "htmlSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
+  "htmlBytes": 9320880,
   "transport": "NATIVE_OFFLINE_UNMODIFIED_DELIVERED_HTML",
   "scope": "SYNTHETIC_DATED_EVENT_DECLARATIONS_NATIVE_BROWSER_STORAGE_AND_DOWNLOADS",
   "checks": [
@@ -61,6 +61,18 @@
     },
     {
       "name": "old_undated_session_is_recoverable_with_explicit_pending_event_evidence",
+      "pass": true
+    },
+    {
+      "name": "native_snapshot_boolean_transitions_have_distinct_identities_and_preserve_deck",
+      "pass": true
+    },
+    {
+      "name": "native_snapshot_rollback_restores_boolean_and_previous_slot",
+      "pass": true
+    },
+    {
+      "name": "native_snapshot_reload_preserves_false_flag_profile_and_twenty_card_deck",
       "pass": true
     },
     {
@@ -131,6 +143,55 @@
         }
       ]
     },
+    "native_snapshot_boolean_transitions_have_distinct_identities_and_preserve_deck": {
+      "steps": [
+        {
+          "pass": true,
+          "status": "SNAPSHOT_INSTALLED",
+          "flag": false,
+          "profile": false,
+          "identity": "{\"format\":\"speedDuel\",\"version\":\"SYNTHETIC_NATIVE_IDENTITY_R28\",\"date\":\"2026-01-01\",\"month\":\"2026-01\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://example.org/synthetic-native-identity\",\"rows\":[]}",
+          "revision": 1,
+          "durableFlag": false
+        },
+        {
+          "pass": true,
+          "status": "SNAPSHOT_INSTALLED",
+          "flag": true,
+          "profile": true,
+          "identity": "{\"format\":\"speedDuel\",\"version\":\"SYNTHETIC_NATIVE_IDENTITY_R28\",\"date\":\"2026-01-01\",\"month\":\"2026-01\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://example.org/synthetic-native-identity\",\"rows\":[],\"noGeneralList\":true}",
+          "revision": 2,
+          "durableFlag": true
+        },
+        {
+          "pass": true,
+          "status": "SNAPSHOT_INSTALLED",
+          "flag": false,
+          "profile": false,
+          "identity": "{\"format\":\"speedDuel\",\"version\":\"SYNTHETIC_NATIVE_IDENTITY_R28\",\"date\":\"2026-01-01\",\"month\":\"2026-01\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://example.org/synthetic-native-identity\",\"rows\":[]}",
+          "revision": 3,
+          "durableFlag": false
+        }
+      ],
+      "preserved": true
+    },
+    "native_snapshot_rollback_restores_boolean_and_previous_slot": {
+      "pass": true,
+      "current": true,
+      "previous": false,
+      "profile": true
+    },
+    "native_snapshot_reload_preserves_false_flag_profile_and_twenty_card_deck": {
+      "current": false,
+      "active": false,
+      "profile": false,
+      "counts": {
+        "main": 20,
+        "extra": 0,
+        "side": 0,
+        "skills": 0
+      }
+    },
     "no_javascript_page_errors": []
   },
   "limitations": [
@@ -139,7 +200,7 @@
     "Live update transports are covered by separate suites."
   ],
   "engineVersion": "154.0.8037.57",
-  "externalRequestsBlocked": 28,
+  "externalRequestsBlocked": 35,
   "pass": true,
-  "elapsedSeconds": 35.62
+  "elapsedSeconds": 48.41
 }

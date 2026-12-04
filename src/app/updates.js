@@ -67,8 +67,14 @@ async function validateBackup(input){await ready;try{
  if(!plain(value.application)||!Array.isArray(value.formats)||value.formats.length>Object.keys(W.YGOFormats.policies).length||!plain(value.settings)||typeof value.settings.automatic!=='boolean'||Object.keys(value.settings).some(k=>k!=='automatic'))throw Error('INVALID_BACKUP_CONTENT');
  const historical=W.YGODataCatalog.historicalStatisticsStatus?.(),previousEmbeddedBase=historical?.status==='BUILD_BOUND_EXACT_ID_TYPE_STATISTICS_REVIEW'&&historical.recordCount>0&&value.baseCatalogueHash===historical.baselineCatalogueSha256;
  let catalogue=value.catalogue;if(catalogue===null){if(value.baseCatalogueHash!==baseHash()&&!previousEmbeddedBase)throw Error('BACKUP_EMBEDDED_BASE_MISMATCH');}else{const validation=await W.YGODataCatalog.validateRuntimeSnapshot(catalogue,{allowOriginalHistoricalStatistics:previousEmbeddedBase===true});if(!validation.pass)throw Error(validation.status||'INVALID_BACKUP_CATALOGUE');catalogue=validation.payload||catalogue;}
- const seen=new Set(),formats=[];for(const row of value.formats){if(!plain(row)||seen.has(row.format)||W.YGOFormats.keyOf(row.format)!==row.format)throw Error('INVALID_BACKUP_FORMAT');seen.add(row.format);const r=W.YGOFormats.validateSnapshot(row.format,row.snapshot,{requireIdentity:true});if(!r.pass)throw Error(r.status||'INVALID_BACKUP_FORMAT_SNAPSHOT');formats.push({format:row.format,snapshot:r.snapshot,metadata:{checkedAt:null,lastStatus:'BACKUP_IMPORTED_RECHECK_REQUIRED',snapshotIdentity:r.identity,providerId:r.snapshot.providerId||null}});}
- return{pass:true,status:'BACKUP_VALIDATED',backup:{...value,catalogue,formats},originalPreserved:true};
+ const seen=new Set(),formats=[],legacyIdentityRebounds=[];for(const row of value.formats){if(!plain(row)||seen.has(row.format)||W.YGOFormats.keyOf(row.format)!==row.format)throw Error('INVALID_BACKUP_FORMAT');seen.add(row.format);
+  // The complete backup body hash above binds the original noGeneralList flag.
+  const r=W.YGOFormats.validateSnapshot(row.format,row.snapshot,{requireIdentity:true,allowLegacyNoGeneralListIdentity:true});if(!r.pass)throw Error(r.status||'INVALID_BACKUP_FORMAT_SNAPSHOT');
+  const metadata={checkedAt:null,lastStatus:'BACKUP_IMPORTED_RECHECK_REQUIRED',snapshotIdentity:r.identity,providerId:r.snapshot.providerId||null};
+  if(r.legacyIdentityRebound){Object.assign(metadata,{legacyIdentityRebound:true,legacySnapshotIdentity:r.legacyIdentity});legacyIdentityRebounds.push({format:row.format,scope:'HASH_VERIFIED_BACKUP_BODY',legacyIdentity:r.legacyIdentity,identity:r.identity});}
+  formats.push({format:row.format,snapshot:r.snapshot,metadata});
+ }
+ return{pass:true,status:'BACKUP_VALIDATED',backup:{...value,catalogue,formats},originalPreserved:true,...(legacyIdentityRebounds.length?{legacyIdentityRebounds}:{})};
  }catch(error){return{pass:false,status:'BACKUP_REJECTED',error:code(error),previousPreserved:true}}
 }
 async function importBackup(input){await ready;const activeCatalogueHash=dataHash(),checked=await validateBackup(input);if(!checked.pass)return checked;if(S.busy||busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};
@@ -81,7 +87,7 @@ async function importBackup(input){await ready;const activeCatalogueHash=dataHas
    // backup was being validated. CAS below protects changes after these reads.
    if(activeCatalogueHash!==dataHash()||persistedCatalogueHash(catalogueSaved)!==activeCatalogueHash)throw Error('UPDATE_STORAGE_STALE_CONTEXT');
    const batch=await W.YGOUpdateStore.commitBatch(entries,{expectedRevisions});committed=true;writtenRevisions=Object.fromEntries(batch.channels.map(row=>[row.channel,row.revision]));
-   const c=await W.YGODataCatalog.restoreRuntimeSnapshot(),f=await W.YGOFormats.restore();if(!c.pass||!f.pass)throw Error('BACKUP_PUBLICATION_FAILED');S.settings=clone(backup.settings);S.pendingCatalogue=null;S.catalogueCheck=null;S.lastError=null;S.last={pass:true,status:'BACKUP_RESTORED',at:new Date().toISOString()};return clone(S.last);
+   const c=await W.YGODataCatalog.restoreRuntimeSnapshot(),f=await W.YGOFormats.restore();if(!c.pass||!f.pass)throw Error('BACKUP_PUBLICATION_FAILED');S.settings=clone(backup.settings);S.pendingCatalogue=null;S.catalogueCheck=null;S.lastError=null;S.last={pass:true,status:'BACKUP_RESTORED',at:new Date().toISOString(),...(checked.legacyIdentityRebounds?.length?{legacyIdentityRebounds:clone(checked.legacyIdentityRebounds)}:{})};return clone(S.last);
   }catch(error){
    let previousPreserved=!committed,recoveryConflict=code(error)==='UPDATE_STORAGE_STALE_CONTEXT',recoveredCurrent=false,recoveryError=null;
    try{

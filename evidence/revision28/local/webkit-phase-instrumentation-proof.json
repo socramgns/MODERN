@@ -1,0 +1,11 @@
+{
+  "schema": "ygo-r28-phase-diagnostic-proof/v1",
+  "pass": true,
+  "sourceTestSha256": "ea099f02bbbc1e9e95d4c990fc875a838fc0c71ea1126d3b8997448b42c009fa",
+  "checkComparisonOrder": "SOURCE_POSITION_NOT_AST_BREADTH_FIRST_TRAVERSAL",
+  "allFourteenCheckNodesUnchanged": true,
+  "fileBranchByteIdentical": true,
+  "phaseReportingPreservesFailureWithPassingPartialChecks": true,
+  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "applicationUnchanged": true
+}

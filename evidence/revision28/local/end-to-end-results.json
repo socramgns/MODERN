@@ -1,11 +1,11 @@
 {
   "schema": "ygo-analyzer-e2e/v1",
   "runner": "Playwright/Chromium",
-  "executedAt": "2026-12-04T01:33:58Z",
-  "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
-  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "executedAt": "2026-12-04T18:48:13Z",
+  "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
+  "htmlSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
   "artifactMode": "DELIVERED_BYTES",
-  "servedBytesSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "servedBytesSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
   "sourceInjection": false,
   "externalRequestsBlocked": 20,
   "pass": true,
@@ -93,8 +93,8 @@
         "total": 88,
         "done": 88,
         "lastProgressOrder": 88,
-        "elapsedMs": 8971,
-        "waitingMs": 7266,
+        "elapsedMs": 9551,
+        "waitingMs": 7648,
         "slowLoading": false,
         "hashesVerified": true,
         "hashesChecked": 88,
@@ -754,11 +754,11 @@
       },
       "build": {
         "version": "Alpha 1263",
-        "revision": "2026.12-stable.28",
+        "revision": "2026.12-stable.28.1",
         "canonicalId": "ygo-alpha-1263-canonical-release",
         "moduleCount": 88,
         "catalogCardCount": 21986,
-        "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+        "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
         "catalogueSizePinsCompiled": 164,
         "dataHashes": {
           "cards": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f"
@@ -1416,7 +1416,7 @@
       "bytes": 91529
     },
     "print_pdf_render": {
-      "bytes": 16388085
+      "bytes": 16388086
     },
     "shared_deck_uses_native_offline_browser": null,
     "shared_link_restores_deck_and_format": {

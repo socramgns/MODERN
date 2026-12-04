@@ -1,4 +1,4 @@
-# Fechas y contexto de eventos · revisión 28
+# Fechas y contexto de eventos · revisión 28.1
 
 R28 corrige aprobaciones incompletas de construcción por formato. La declaración «sin lista general» se admite únicamente en el ámbito de eventos de Speed Duel. Para completar esa revisión hace falta un evento declarado con formato, identificador, versión, fecha efectiva, fuente HTTPS, jurisdicción y un booleano que indique si exige una lista de restricciones. Importar estos datos no autentica una publicación oficial.
 
@@ -30,8 +30,10 @@ Las filas de restricciones y sus presupuestos compartidos siguen aplicándose au
 
 ## Validación y límites
 
-Las suites nuevas revisan la normalización de restricciones, los eventos declarados y el flujo real del HTML con almacenamiento y descargas nativos. Las pruebas utilizan datos sintéticos identificados como tales y no acreditan eventos, pools, tecnologías de asistencia o equipos físicos. Se conservan los 113 comandos obligatorios de R27 y se añaden tres: 116 comandos y dos invariantes, para 118 grupos en el runner completo.
+Las suites nuevas revisan la normalización de restricciones, los eventos declarados y el flujo real del HTML con almacenamiento y descargas nativos. Las pruebas utilizan datos sintéticos identificados como tales y no acreditan eventos, pools, tecnologías de asistencia o equipos físicos. Se conservan los 113 comandos obligatorios de R27 y se añaden cuatro: 117 comandos y dos invariantes, para 119 grupos en el runner completo.
 
 R28 avanza en C29 sin cerrarlo: siguen faltando fuentes y reglas completas aplicables a todos los formatos anunciados. C30 y C31 requieren evaluación con tecnologías de asistencia y dispositivos físicos. La estimación global permanece en aproximadamente 85%, con rango orientativo 80–90%; los 29/32 criterios de R27 no miden esfuerzo ni cobertura universal.
 
-La puntuación competitiva permanece estructural y provisional por decisión del usuario. No se amplía el catálogo ni la cobertura de efectos en esta revisión. La identidad canónica anterior de los snapshots no se cambia aquí; su omisión del campo `noGeneralList` queda registrada para revisar la compatibilidad de cachés y recuperación antes de modificarla.
+La puntuación competitiva permanece estructural y provisional por decisión del usuario. No se amplía el catálogo ni la cobertura de efectos en esta revisión. La identidad de las declaraciones sin lista general incluye ahora el booleano verdadero. Las identidades ordinarias conservan sus bytes. Cambiar la declaración en cualquiera de los dos sentidos instala y publica el cambio. Las cachés y copias antiguas se compatibilizan únicamente después de verificar su hash completo y su identidad heredada exacta; la recuperación no consume historial ni reutiliza como nueva una comprobación de vigencia anterior.
+
+La versión 28.1 permite que el actualizador distinga esta entrega de la vista previa 28. La verificación de compatibilidad conserva las comprobaciones originales, usa cargas HTTP locales reales y bloquea solicitudes externas. Las lecturas del archivo seleccionado se hacen con conexión nativa habilitada y se restaura la desconexión antes de explorar las jugadas; este orden evita los errores de lectura observados en la emulación WebKit.

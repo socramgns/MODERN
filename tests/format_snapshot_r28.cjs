@@ -1,7 +1,7 @@
 /* Synthetic declared restriction snapshots exercise the actual normalizer and
  * its public consumers. These fixtures do not certify official rules or lists. */
 'use strict';
-const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const ROOT=path.resolve(__dirname,'..'),NOW=Date.parse('2026-12-03T12:00:00Z'),tests=[];
 class TestDate extends Date{constructor(value){super(value===undefined?NOW:value)}static now(){return NOW}}
 const plain=value=>JSON.parse(JSON.stringify(value));
@@ -154,6 +154,6 @@ async function test(name,fn){try{await fn();tests.push({name,pass:true});}catch(
   const retained=engine.getSnapshot('tcg');assert.equal(retained.effectiveDate,'2026-10-19');assert.equal(retained.effectiveMonth,'2026-10');assert.equal(retained.datePrecision,'DAY');assert.equal(retained.version,'SYNTHETIC_R28');assert.deepEqual(plain(retained.data).map(row=>row.id),[2]);
  });
  const report={schema:'ygo-format-snapshot-r28-tests/v1',pass:tests.every(row=>row.pass),groups:tests.length,tests,scope:'SYNTHETIC_DECLARED_INPUTS_REAL_NORMALIZER_AND_CONSUMERS_NOT_OFFICIAL_AVAILABILITY_OR_LIVE_TRANSPORT'};
- const output=process.env.YGO_R28_FORMAT_SNAPSHOT_RESULTS||path.join(os.tmpdir(),'ygo-format-snapshot-r28-results.json');fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({pass:report.pass,groups:report.groups,output}));
+ const output=process.env.YGO_R28_FORMAT_SNAPSHOT_RESULTS||path.join(ROOT,'tests/format-snapshot-r28-results.json');fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({pass:report.pass,groups:report.groups,output}));
  if(!report.pass){for(const row of tests.filter(row=>!row.pass))console.error(row.name+'\n'+row.error);process.exitCode=1;}
 })().catch(error=>{console.error(error);process.exitCode=1});

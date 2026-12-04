@@ -1,0 +1,24 @@
+{
+  "schema": "ygo-r28-identity-implementation/v1",
+  "pass": true,
+  "groups": 18,
+  "sourceFiles": {
+    "src/app/formats.js": "942fe9dd392256af496a36cb3458dd8c26480f0cadb2807a80888ecec3202a72",
+    "src/app/updates.js": "31501ffda97abb10f944d2a3c0d8339a9994e5cd8c0ec4a9db0735f0a641e989",
+    "tests/snapshot_identity_r28.cjs": "d074b4ae1d00f88cdd69b16e21f24079d27495cb9f7cf252285a8ef910e354ef"
+  },
+  "ordinaryIdentityEncodingUnchanged": true,
+  "strictByDefault": true,
+  "legacyCompatibilityOnlyAfterVerifiedPayloadConsumers": true,
+  "restoreWritesDurableSlots": false,
+  "legacyFreshnessInvalidatedBeforeSynchronousPublication": true,
+  "htmlBuildNotExecuted": true,
+  "gitWritesNotExecuted": true,
+  "baselineGroups": 18,
+  "baselinePassedGroups": 8,
+  "baselineFailedGroups": 10,
+  "baselineSourceCommit": "d2ef01375c2cd72e5770e2518807f66a46b99e12",
+  "independentReadOnlyReviewPassed": true,
+  "synchronousRebindEventFreshnessRegressionCovered": true,
+  "frozenClockUsed": true
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "ygo-r28-independent-identity-review/v1",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Byte-identical ordinary serialization against frozen baseline across dates, modes, rows, names and all ten formats",
+      "cases": 960,
+      "pass": true
+    },
+    {
+      "name": "Managed identical-content hash optimization cannot swallow either semantic flag transition",
+      "pass": true
+    },
+    {
+      "name": "Validation, input, import result and repeated status receipts remain detached and uncertified",
+      "pass": true
+    }
+  ],
+  "sourceSha256": "942fe9dd392256af496a36cb3458dd8c26480f0cadb2807a80888ecec3202a72",
+  "scope": "Source-module adversarial checks using IndexedDB double; no compiled HTML, browser or official-source authentication claim"
+}

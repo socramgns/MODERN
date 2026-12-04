@@ -83,7 +83,7 @@ function snapshotIdentity(snapshot,format){
  const key=keyOf(format||snapshot?.format),normalized=normalizeSnapshot(snapshot,key);
  const rows=normalized.data.map(r=>[r.id,normalize(r.name),r.max,r.sharedGroup]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
  // A canonical serialization avoids treating a short, mutable hash as proof.
- return JSON.stringify({format:key,version:normalized.version,date:normalized.effectiveDate,month:normalized.effectiveMonth,precision:normalized.datePrecision,mode:normalized.mode,source:normalized.source,rows});
+ return JSON.stringify({format:key,version:normalized.version,date:normalized.effectiveDate,month:normalized.effectiveMonth,precision:normalized.datePrecision,mode:normalized.mode,source:normalized.source,rows,...(key==='speedDuel'&&normalized.noGeneralList===true?{noGeneralList:true}:{})});
 }
 const snapshots=new Map(),refreshes=new Map(),providers=new Map(),updateMeta=new Map(),generations=new Map(),mutations=new Map();
 const DEFAULT_TTL_MS=24*60*60*1000;
@@ -343,7 +343,7 @@ function freshness(format,options={}){
  return{format:key,status,usable,stale,offline:!online,checkedAt,lastAttemptAt:meta.lastAttemptAt||null,lastFailure:meta.lastFailure||null,providerId:meta.providerId||snapshot?.providerId||null,providerAvailable:providers.has(key),version:snapshot?.version||null,providerVersion:snapshot?.providerVersion||null,effectiveDate:snapshot?.effectiveDate||null,effectiveMonth:snapshot?.effectiveMonth||null,datePrecision:snapshot?.datePrecision||null,historical,selectedDate:fixedDate,asOfDate:today,ttlMs,ageMs:validNow&&Number.isFinite(checked)?Math.max(0,now-checked):null,clockValid:validNow&&(!checkedAt||checked<=now),currentListProven:false,officiallyCertified:false};
 }
 function registerProvider(format,provider){const key=keyOf(format);if(!key||typeof provider!=='function')throw Error('INVALID_SNAPSHOT_PROVIDER');providers.set(key,provider);return{pass:true,format:key};}
-function publish(key,value){snapshots.set(key,clone(value));changed(key);const profile=W.BANLIST_PROFILES?.[key];if(profile){profile.data=clone(value.data);for(const field of ['effectiveDate','effectiveMonth','datePrecision','mode','source','version','checkedAt','providerVersion','providerId','sourceCommit','contentSha256','retrievalMode'])profile[field]=value[field];profile.date=value.effectiveDate;profile.officialEffective=value.effectiveDate;}emit(key,'snapshot-installed');}
+function publish(key,value){snapshots.set(key,clone(value));changed(key);const profile=W.BANLIST_PROFILES?.[key];if(profile){profile.data=clone(value.data);for(const field of ['effectiveDate','effectiveMonth','datePrecision','mode','source','version','checkedAt','providerVersion','providerId','sourceCommit','contentSha256','retrievalMode','noGeneralList'])profile[field]=value[field];profile.date=value.effectiveDate;profile.officialEffective=value.effectiveDate;}emit(key,'snapshot-installed');}
 async function metadata(key,patch){const previous=updateMeta.get(key)||{},next={...previous,...patch};try{if(W.YGOUpdateStore){await W.YGOUpdateStore.ready;await W.YGOUpdateStore.setMeta('formats:'+key,next);}}catch(error){next.metadataPersistenceError=String(error?.message||error)}updateMeta.set(key,next);return next;}
 function serialized(key,task){const previous=mutations.get(key)||Promise.resolve(),job=previous.catch(()=>{}).then(task);mutations.set(key,job);return job.finally(()=>{if(mutations.get(key)===job)mutations.delete(key)});}
 function validateSnapshot(format,input,options={}){
@@ -353,18 +353,28 @@ function validateSnapshot(format,input,options={}){
  if(input?.checkedAt!=null&&(!timestamp(input.checkedAt)||Date.parse(input.checkedAt)>now))issues.push('INVALID_CHECKED_AT');
  if(input?.sourceCommit!=null&&!/^[a-f0-9]{40}$/.test(String(input.sourceCommit)))issues.push('INVALID_SOURCE_COMMIT');
  if(input?.contentSha256!=null&&!/^[a-f0-9]{64}$/.test(String(input.contentSha256)))issues.push('INVALID_CONTENT_SHA256');
- const identity=snapshotIdentity(snapshot,key);if(options.requireIdentity&&input?.identity!==identity)issues.push('SNAPSHOT_IDENTITY_MISMATCH');
- return{pass:snapshot.complete&&issues.length===0,status:issues.length?'INVALID_SNAPSHOT':'VALID_SNAPSHOT',issues:[...new Set(issues)],snapshot:{...snapshot,identity},identity,officiallyCertified:false,currentListProven:false};
+ const identity=snapshotIdentity(snapshot,key);let legacyIdentityRebound=false;
+ if(options.requireIdentity&&input?.identity!==identity){
+  // This opt-in is compatibility, never authentication. State-changing callers
+  // enable it only after the store envelope or complete backup body hash has
+  // covered the original strict boolean. The undated legacy true declaration
+  // is valid even though its false counterpart would need a restriction date.
+  legacyIdentityRebound=options.allowLegacyNoGeneralListIdentity===true&&key==='speedDuel'&&input?.noGeneralList===true&&snapshot.noGeneralList===true&&snapshot.complete&&issues.length===0&&input.identity===snapshotIdentity({...snapshot,noGeneralList:false},key);
+  if(!legacyIdentityRebound)issues.push('SNAPSHOT_IDENTITY_MISMATCH');
+ }
+ return{pass:snapshot.complete&&issues.length===0,status:issues.length?'INVALID_SNAPSHOT':'VALID_SNAPSHOT',issues:[...new Set(issues)],snapshot:{...snapshot,...(legacyIdentityRebound?{checkedAt:null}:{}),identity},identity,legacyIdentityRebound,...(legacyIdentityRebound?{legacyIdentity:input.identity}:{}),officiallyCertified:false,currentListProven:false};
 }
 async function installSnapshot(format,input,options={}){
  const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};
  return serialized(key,async()=>{
   seedSnapshots();const previous=getSnapshot(key),generation=generations.get(key)||0,candidate=normalizeSnapshot(input,key),now=options.now===undefined?Date.now():Number(new Date(options.now)),today=Number.isFinite(now)?new Date(now).toISOString().slice(0,10):null;
-  const validation=validateSnapshot(key,input,options);if(!validation.pass)return{pass:false,status:'INVALID_SNAPSHOT',issues:validation.issues,previousPreserved:true};
+  // A fresh installation is not a hash-verified legacy recovery route.
+  const validation=validateSnapshot(key,input,{...options,allowLegacyNoGeneralListIdentity:false});if(!validation.pass)return{pass:false,status:'INVALID_SNAPSHOT',issues:validation.issues,previousPreserved:true};
   if(!today||timingIssues(candidate,today).includes('SNAPSHOT_NOT_YET_EFFECTIVE'))return{pass:false,status:'SNAPSHOT_NOT_YET_EFFECTIVE',previousPreserved:true};
   if(options.expectedGeneration!==undefined&&options.expectedGeneration!==generation)return{pass:false,status:'SNAPSHOT_CHANGED_DURING_REFRESH',previousPreserved:true};
   const checkedAt=timestamp(input.checkedAt);if(checkedAt&&Date.parse(checkedAt)>now)return{pass:false,status:'INVALID_CHECKED_AT',previousPreserved:true};
   const value={...candidate,identity:snapshotIdentity(candidate,key)},meta={...(updateMeta.get(key)||{}),checkedAt:options.managed?checkedAt:null,lastAttemptAt:options.managed?checkedAt:null,lastStatus:options.managed?'SUCCESS':'DECLARED',lastFailure:null,providerId:candidate.providerId||null,snapshotIdentity:value.identity};
+  if(meta.legacyIdentityRebound===true){meta.legacyIdentityRebound=false;meta.legacySnapshotIdentity=null;}
   try{
    const store=W.YGOUpdateStore;if(options.persist!==false){if(!store)throw Error('DURABLE_UPDATE_STORE_UNAVAILABLE');await store.ready;
     const unchanged=previous?.identity===value.identity||options.managed&&previous?.contentSha256&&previous.contentSha256===value.contentSha256&&snapshotIdentity({...previous,version:value.version,source:value.source},key)===value.identity;
@@ -376,18 +386,29 @@ async function installSnapshot(format,input,options={}){
 }
 async function restore(){
  const store=W.YGOUpdateStore;if(!store)return{pass:true,status:'NO_UPDATE_STORE',restored:[],issues:[]};await store.ready;
- const restored=[],issues=[];for(const key of Object.keys(policies)){try{const saved=await store.load('formats:'+key);if(saved.issues?.length)issues.push({format:key,issues:saved.issues});if(saved.current){const validation=validateSnapshot(key,saved.current,{requireIdentity:true});if(!validation.pass)throw Error(validation.issues.join(', '));const candidate=validation.snapshot;publish(key,{...candidate,identity:snapshotIdentity(candidate,key)});restored.push(key);}updateMeta.set(key,clone(saved.meta||{}));}catch(error){issues.push({format:key,error:String(error?.message||error)});}}
- return{pass:issues.length===0,status:issues.length?'RESTORED_WITH_PENDING_ISSUES':'RESTORED',restored,issues};
+ const restored=[],issues=[],legacyIdentityRebounds=[];
+ for(const key of Object.keys(policies)){try{
+  // load() authenticates the complete payload of each returned durable slot.
+  const saved=await store.load('formats:'+key),meta=clone(saved.meta||{});if(saved.issues?.length)issues.push({format:key,issues:saved.issues});
+  if(saved.current){const validation=validateSnapshot(key,saved.current,{requireIdentity:true,allowLegacyNoGeneralListIdentity:true});if(!validation.pass)throw Error(validation.issues.join(', '));
+   if(validation.legacyIdentityRebound){Object.assign(meta,{checkedAt:null,lastAttemptAt:null,lastStatus:'LEGACY_IDENTITY_REBOUND_RECHECK_REQUIRED',snapshotIdentity:validation.identity,legacyIdentityRebound:true,legacySnapshotIdentity:validation.legacyIdentity});legacyIdentityRebounds.push({format:key,scope:'HASH_VERIFIED_DURABLE_CURRENT_SLOT',legacyIdentity:validation.legacyIdentity,identity:validation.identity});}
+   updateMeta.set(key,meta);publish(key,validation.snapshot);restored.push(key);
+  }else updateMeta.set(key,meta);
+ }catch(error){issues.push({format:key,error:String(error?.message||error)});}}
+ return{pass:issues.length===0,status:issues.length?'RESTORED_WITH_PENDING_ISSUES':'RESTORED',restored,issues,...(legacyIdentityRebounds.length?{legacyIdentityRebounds}: {})};
 }
 async function rollbackSnapshot(format){
  const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};
  return serialized(key,async()=>{try{
   const store=W.YGOUpdateStore;if(!store)throw Error('DURABLE_UPDATE_STORE_UNAVAILABLE');
-  const saved=await store.load('formats:'+key),validation=validateSnapshot(key,saved.previous,{requireIdentity:true});
+  const saved=await store.load('formats:'+key),validation=validateSnapshot(key,saved.previous,{requireIdentity:true,allowLegacyNoGeneralListIdentity:true});
   if(!validation.pass)throw Error('NO_VALID_PREVIOUS_SNAPSHOT');
   await store.rollback('formats:'+key,{expectedRevision:saved.revision});
-  publish(key,validation.snapshot);updateMeta.set(key,{...(saved.meta||{}),checkedAt:validation.snapshot.checkedAt,snapshotIdentity:validation.identity,lastStatus:'ROLLED_BACK'});
-  return{pass:true,status:'SNAPSHOT_ROLLED_BACK',snapshot:getSnapshot(key)};
+  const meta={...(saved.meta||{}),checkedAt:validation.snapshot.checkedAt,snapshotIdentity:validation.identity,lastStatus:'ROLLED_BACK'};
+  if(validation.legacyIdentityRebound)Object.assign(meta,{checkedAt:null,lastAttemptAt:null,lastStatus:'LEGACY_IDENTITY_REBOUND_RECHECK_REQUIRED',legacyIdentityRebound:true,legacySnapshotIdentity:validation.legacyIdentity});
+  else if(meta.legacyIdentityRebound===true){meta.legacyIdentityRebound=false;meta.legacySnapshotIdentity=null;}
+  updateMeta.set(key,meta);publish(key,validation.snapshot);
+  return{pass:true,status:'SNAPSHOT_ROLLED_BACK',snapshot:getSnapshot(key),...(validation.legacyIdentityRebound?{legacyIdentityRebounds:[{format:key,scope:'HASH_VERIFIED_DURABLE_PREVIOUS_SLOT',legacyIdentity:validation.legacyIdentity,identity:validation.identity}]}:{})};
  }catch(error){return{pass:false,status:'SNAPSHOT_ROLLBACK_FAILED',error:String(error?.message||error),previousPreserved:true};}});
 }
 async function refreshSnapshot(format,loader,options={}){

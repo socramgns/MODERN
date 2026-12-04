@@ -138,14 +138,16 @@ def browser_run(browser, engine, url, build, fixture, trace=None):
     check('catalogue_and_engine_boot', boot['boot'].get('ready') is True and boot['catalog']['loaded'] is True
           and boot['build'] == build['buildId'], boot)
 
+    # WebKit's emulated offline mode rejects its local uploaded File I/O.
+    # Keep all external routes blocked while the real file input is read.
+    set_offline(False)
     trace['phase'] = 'FIXTURE_IMPORT'
-    page.locator('#ygoCausalFile').set_input_files({
-        'name': 'Invoked_browser_compatibility.json',
-        'mimeType': 'application/json',
-        'buffer': json.dumps(fixture).encode(),
-    })
+    # Use the repository's actual JSON file, as in a user's file selection.
+    page.locator('#ygoCausalFile').set_input_files(str(ROOT / 'examples/Arquetipo_Invoked.json'))
     trace['phase'] = 'FIXTURE_WAIT'
     page.wait_for_function('YGOUIState.last?.counts.main===40 && YGOComboWorkbench.report().openingIds[0]===86120751', timeout=60000)
+    set_offline(True)
+    check('physical_file_import_restores_native_offline_browser', page.evaluate('()=>navigator.onLine') is False)
     imported = page.evaluate('()=>({counts:YGOUIState.last.counts,opening:YGOComboWorkbench.report().openingIds,name:document.getElementById("name").value})')
     check('physical_fixture_file_import', imported['counts']['main'] == 40 and imported['opening'] == fixture['openingIds'], imported)
 

@@ -1,9 +1,9 @@
 {
   "schema": "ygo-context-browser-validation/v1",
   "artifactMode": "DELIVERED_BYTES",
-  "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
-  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
-  "executedAt": "2026-12-04T01:32:40Z",
+  "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
+  "htmlSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
+  "executedAt": "2026-12-04T18:46:58Z",
   "pass": true,
   "checks": [
     {
@@ -122,5 +122,5 @@
     "The offline snapshot-context test does not exercise live automatic source updates; separate update transport and coherence suites cover that behavior.",
     "Document review compares supplied bytes and citations; origin is not authenticated."
   ],
-  "elapsedSeconds": 41.34
+  "elapsedSeconds": 46.24
 }

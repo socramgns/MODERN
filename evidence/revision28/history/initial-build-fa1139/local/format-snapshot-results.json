@@ -1,0 +1,100 @@
+{
+  "schema": "ygo-format-snapshot-r28-tests/v1",
+  "pass": true,
+  "groups": 23,
+  "tests": [
+    {
+      "name": "Valid day snapshots remain stable across JSON normalization and retain exact dates",
+      "pass": true
+    },
+    {
+      "name": "Equivalent effectiveDate, officialEffective and legacy DD/MM/YYYY aliases agree",
+      "pass": true
+    },
+    {
+      "name": "Empty or null date aliases do not invalidate an otherwise dated legacy list",
+      "pass": true
+    },
+    {
+      "name": "Month-only provider snapshots retain null day precision through JSON round trips",
+      "pass": true
+    },
+    {
+      "name": "A supplied month never invents its effective day or resolves uncertainty within that month",
+      "pass": true
+    },
+    {
+      "name": "Boolean noGeneralList is usable only in event-context Speed Duel without inventing a date",
+      "pass": true
+    },
+    {
+      "name": "Only the exact retained Speed Duel event sentinel pair is accepted without inventing dates",
+      "pass": true
+    },
+    {
+      "name": "No-general-list truthy and null impostors cannot remove date and version requirements",
+      "pass": true
+    },
+    {
+      "name": "Explicit complete declarations reject all non-boolean values even on dated nonempty lists",
+      "pass": true
+    },
+    {
+      "name": "Explicit false noGeneralList never exempts date/version or completeness",
+      "pass": true
+    },
+    {
+      "name": "Every non-event construction format rejects noGeneralList even with dates and no rows",
+      "pass": true
+    },
+    {
+      "name": "A true Speed Duel no-general-list declaration cannot carry restriction rows or incomplete data",
+      "pass": true
+    },
+    {
+      "name": "Invalid declared day aliases cannot silently downgrade to a supplied valid month",
+      "pass": true
+    },
+    {
+      "name": "An invalid secondary day rejects a list even when the preferred alias is a valid day",
+      "pass": true
+    },
+    {
+      "name": "Contradictory valid date aliases reject every pair and preserve rejection after normalization",
+      "pass": true
+    },
+    {
+      "name": "A valid day alias incompatible with effectiveMonth is rejected even with explicit null primary day",
+      "pass": true
+    },
+    {
+      "name": "Invalid declarations remain pending and cannot apply provided prohibitions in deck evaluation",
+      "pass": true
+    },
+    {
+      "name": "recordSnapshot rejects malformed declarations without replacing the previous list",
+      "pass": true
+    },
+    {
+      "name": "Invalid installation preserves both durable snapshots and live prior context",
+      "pass": true
+    },
+    {
+      "name": "Explicit loaders replace every old date alias when returning a new effective day",
+      "pass": true
+    },
+    {
+      "name": "Explicit month-only loader declarations remove an old day rather than inheriting it",
+      "pass": true
+    },
+    {
+      "name": "An explicit contradictory loader payload is rejected while preserving the live and durable list",
+      "pass": true
+    },
+    {
+      "name": "An explicit array loader replacing rows retains its prior coherent date context",
+      "pass": true
+    }
+  ],
+  "scope": "SYNTHETIC_DECLARED_INPUTS_REAL_NORMALIZER_AND_CONSUMERS_NOT_OFFICIAL_AVAILABILITY_OR_LIVE_TRANSPORT"
+}

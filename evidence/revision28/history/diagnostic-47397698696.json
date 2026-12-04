@@ -1,0 +1,130 @@
+{
+  "schema": "ygo-r28-bound-compatibility-diagnostic/v1",
+  "observedAt": "2026-12-04T18:31:14.352161+00:00",
+  "sourceCommit": "a932e6c530df789da557b4e819d7110a73f951e2",
+  "sourceRun": "47397698696",
+  "checkRunId": "145267511918",
+  "checkHeadMatchesSource": true,
+  "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "bindingVerified": true,
+  "bindingChecks": {
+    "source": true,
+    "run": true,
+    "build": true,
+    "html": true,
+    "schema": true,
+    "reportBuildBinding": true,
+    "identifiers": true,
+    "notTruncated": true
+  },
+  "diagnostic": {
+    "schema": "ygo-compatibility-diagnostic/v1",
+    "sourceCommit": "a932e6c530df789da557b4e819d7110a73f951e2",
+    "sourceRun": "47397698696",
+    "run": "47397698696",
+    "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+    "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+    "pass": false,
+    "compatibilityPass": false,
+    "buildBindingMatches": true,
+    "identifiersValid": true,
+    "allThreeRuntimeChecksPassed": true,
+    "allThreeCompatibilityEnginesPassed": false,
+    "report": {
+      "status": "READ",
+      "bytes": 88697,
+      "sha256": "684495cd3d79ff71ea99c1cc727942dc12dd139e770abbf9c293b7b74c31d6b9"
+    },
+    "runtimeReport": {
+      "status": "READ",
+      "bytes": 336,
+      "sha256": "efefc3423177c95e747caae72a8bf792b4e40afbc6b99bdb17702ebd49c05309"
+    },
+    "buildReport": {
+      "status": "READ",
+      "bytes": 9775,
+      "sha256": "bdb6c5336d80432236cfbfc14c10c809d93454ea67bbddf09ded18876eadbd1b"
+    },
+    "executedEngines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "pendingEngines": [],
+    "browsers": [
+      {
+        "engine": "chromium",
+        "status": "PASSED",
+        "pass": true,
+        "tests": 13,
+        "passedTests": 13,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "fileNavigation": {
+          "status": "VERIFIED",
+          "verified": true,
+          "detail": "{\"ready\":true,\"catalog\":true}"
+        },
+        "pageErrors": []
+      },
+      {
+        "engine": "firefox",
+        "status": "PASSED",
+        "pass": true,
+        "tests": 13,
+        "passedTests": 13,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "fileNavigation": {
+          "status": "VERIFIED",
+          "verified": true,
+          "detail": "{\"ready\":true,\"catalog\":true}"
+        },
+        "pageErrors": []
+      },
+      {
+        "engine": "webkit",
+        "status": "FAILED",
+        "pass": false,
+        "tests": 3,
+        "passedTests": 3,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "error": "COMPATIBILITY_DIAGNOSTIC {\"phase\":\"FIXTURE_WAIT\",\"state\":{\"documentState\":\"complete\",\"online\":false,\"catalogue\":{\"present\":true,\"loaded\":true,\"count\":21986,\"error\":\"\"},\"ui\":{\"present\":true,\"last\":true,\"main\":0},\"workbench\":{\"present\":true,\"readyPromisePresent\":true,\"busy\":false,\"opening\":[]},\"importMessages\":{\"causal\":\"No completado: The I/O read operation failed.\",\"format\":\"\",\"session\":\"\"},\"fileInput\":{\"present\":true,\"disabled\":false,\"handler\":\"function\",\"files\":0,\"name\":null,\"size\":null,\"type\":null,\"textMethod\":\"undefined\"},\"boot\":{\"present\":true,\"ready\":true,\"done\":88,\"total\":88,\"error\":\"\",\"errors\":[]},\"visibleText\":\"Saltar a los datos de la baraja\\nSaltar al laboratorio de jugadas\\nSaltar a la base de cartas\\nCALCULADORA DE BARAJAS\\n\\nESTAD\\u00cdSTICAS \\u25c6 ESTRATEGIA \\u25c6 L\\u00cdNEAS DE JUEGO\\n\\nALCANCE DEL AN\\u00c1LISIS\\n\\nImporta una baraja para comenzar. \\u00b7 TCG: an\\u00e1lisis de estructura y escenarios declarados.\\n\\nVolteo registrado: Normales\",\"fileReadProbe\":{\"status\":\"UNAVAILABLE\"}},\"partialChecks\":3,\"pageErrors\":[],\"blockedRequestSchemes\":{},\"requestFailures\":[]} ORIGINAL_ERROR Page.wait_for_function: Timeout 60000ms exceeded.",
+        "pageErrors": []
+      }
+    ],
+    "runtimeChecks": [
+      {
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "title": "R25 runtime check",
+        "pass": true
+      },
+      {
+        "engine": "firefox",
+        "version": "153.0",
+        "title": "R25 runtime check",
+        "pass": true
+      },
+      {
+        "engine": "webkit",
+        "version": "26.5",
+        "title": "R25 runtime check",
+        "pass": true
+      }
+    ],
+    "diagnosticTruncated": false,
+    "browserRecordsOmitted": 0,
+    "runtimeRecordsOmitted": 0,
+    "scope": "EXISTING_STRICT_COMPATIBILITY_TEST_DIAGNOSTIC_NOT_COMPLETE_RELEASE_ACCEPTANCE"
+  },
+  "diagnosticStatus": "COMPLETE_BOUND_DIAGNOSTIC",
+  "runStatus": {
+    "conclusion": "failure",
+    "headSha": "a932e6c530df789da557b4e819d7110a73f951e2",
+    "status": "completed",
+    "url": "https://github.com/socramgns/MODERN/actions/runs/47397698696"
+  }
+}

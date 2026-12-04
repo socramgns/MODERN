@@ -236,6 +236,33 @@ def run(url):
                       and not legacy_restored['audit']['pass'] and not legacy_restored['audit']['complete']
                       and any(item['reason'].startswith('EVENT_') for item in legacy_restored['audit']['pending']),
                       {'pending': legacy_restored['audit']['pending']})
+                toggles = page.evaluate('''async()=>{
+                    const before=JSON.stringify(YGOFormatEditor.export().deckState),F=YGOFormats;
+                    const base={format:'speedDuel',version:'SYNTHETIC_NATIVE_IDENTITY_R28',effectiveDate:'2026-01-01',source:'https://example.org/synthetic-native-identity',complete:true,data:[]};
+                    const steps=[];
+                    for(const flag of [false,true,false]){
+                        const result=await F.installSnapshot('speedDuel',{...base,noGeneralList:flag});
+                        const saved=await YGOUpdateStore.load('formats:speedDuel');
+                        steps.push({pass:result.pass,status:result.status,flag:F.getSnapshot('speedDuel').noGeneralList,profile:BANLIST_PROFILES.speedDuel.noGeneralList,identity:F.getSnapshot('speedDuel').identity,revision:saved.revision,durableFlag:saved.current.noGeneralList});
+                    }
+                    return{steps,preserved:before===JSON.stringify(YGOFormatEditor.export().deckState)};
+                }''')
+                steps = toggles['steps']
+                check('native_snapshot_boolean_transitions_have_distinct_identities_and_preserve_deck',
+                      toggles['preserved'] and all(item['pass'] and item['status']=='SNAPSHOT_INSTALLED' for item in steps)
+                      and [item['flag'] for item in steps]==[False,True,False]
+                      and [item['profile'] for item in steps]==[False,True,False]
+                      and [item['durableFlag'] for item in steps]==[False,True,False]
+                      and steps[0]['identity']==steps[2]['identity']!=steps[1]['identity']
+                      and steps[2]['revision']==steps[0]['revision']+2, toggles)
+                rolled = page.evaluate('''async()=>{const r=await YGOFormats.rollbackSnapshot('speedDuel'),s=await YGOUpdateStore.load('formats:speedDuel');return{pass:r.pass,current:s.current.noGeneralList,previous:s.previous.noGeneralList,profile:BANLIST_PROFILES.speedDuel.noGeneralList};}''')
+                check('native_snapshot_rollback_restores_boolean_and_previous_slot',
+                      rolled['pass'] and rolled['current'] is True and rolled['previous'] is False and rolled['profile'] is True, rolled)
+                page.evaluate('''async()=>{const s=YGOFormats.getSnapshot('speedDuel');await YGOFormats.installSnapshot('speedDuel',{...s,noGeneralList:false,identity:undefined});}''')
+                page.reload(wait_until='domcontentloaded'); ready(page)
+                durable = page.evaluate('''async()=>{const s=await YGOUpdateStore.load('formats:speedDuel');return{current:s.current.noGeneralList,active:YGOFormats.getSnapshot('speedDuel').noGeneralList,profile:BANLIST_PROFILES.speedDuel.noGeneralList,counts:YGOUIState.last.counts};}''')
+                check('native_snapshot_reload_preserves_false_flag_profile_and_twenty_card_deck',
+                      durable['current'] is False and durable['active'] is False and durable['profile'] is False and durable['counts']['main']==20, durable)
                 check('no_javascript_page_errors', not errors, errors)
             finally:
                 context.close(); browser.close()
