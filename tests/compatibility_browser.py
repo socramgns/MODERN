@@ -61,7 +61,9 @@ def failure_record(engine, error, trace):
                 return {documentState:document.readyState,online:navigator.onLine,
                     catalogue:{present:!!W.YGODataCatalog,loaded:c?.loaded??null,count:c?.cardCount??c?.count??null,error:String(c?.error||c?.lastError||'').slice(0,180)},
                     ui:{present:!!W.YGOUIState,last:!!W.YGOUIState?.last,main:W.YGOUIState?.last?.counts?.main??null},
-                    workbench:{present:!!W.YGOComboWorkbench,readyPromisePresent:!!W.YGOComboWorkbench?.ready},
+                    workbench:{present:!!W.YGOComboWorkbench,readyPromisePresent:!!W.YGOComboWorkbench?.ready,busy:W.YGOComboWorkbench?.isBusy??null,opening:safe(()=>W.YGOComboWorkbench?.report?.().openingIds?.slice(0,5))},
+                    importMessages:{causal:document.getElementById('ygoCausalStatus')?.textContent?.slice(0,500)||'',format:document.getElementById('ygoFormatEditorStatus')?.textContent?.slice(0,200)||'',session:document.getElementById('ygoSessionStatus')?.textContent?.slice(0,200)||''},
+                    fileInput:safe(()=>{const i=document.getElementById('ygoCausalFile'),f=i?.files?.[0];return{present:!!i,disabled:!!i?.disabled,handler:typeof i?.onchange,files:i?.files?.length??null,name:f?.name||null,size:f?.size??null,type:f?.type||null,textMethod:typeof f?.text}}),
                     boot:{present:typeof W.__YGO_BOOT_HEALTH_1263==='function',ready:b?.ready??null,done:b?.done??null,total:b?.total??null,error:String(b?.error||b?.lastError||'').slice(0,180),errors:(Array.isArray(b?.errors)?b.errors:[]).slice(0,3).map(e=>String(e).slice(0,180))},
                     visibleText:(document.body?.innerText||'').slice(0,300)};
             }""", timeout=2000)
@@ -71,6 +73,11 @@ def failure_record(engine, error, trace):
                 handle.dispose()
         except Exception as probe_error:
             state = {'probe': 'FAILED', 'error': str(probe_error)[:180]}
+    if trace.get('phase') == 'FIXTURE_WAIT' and page is not None and not page.is_closed():
+        try:
+            state['fileReadProbe'] = page.evaluate('''async()=>{const f=document.getElementById('ygoCausalFile')?.files?.[0];if(!f||typeof f.text!=='function')return{status:'UNAVAILABLE'};return await Promise.race([f.text().then(t=>({status:'READ',characters:t.length,jsonObject:t.trim().startsWith('{')}),e=>({status:'ERROR',error:String(e).slice(0,160)})),new Promise(resolve=>setTimeout(()=>resolve({status:'PENDING_AFTER_250_MS'}),250))]);}''')
+        except Exception as probe_error:
+            state['fileReadProbe'] = {'status': 'PROBE_FAILED', 'error': str(probe_error)[:160]}
     schemes = {}
     for value in trace.get('blocked', []):
         scheme = str(value).partition(':')[0][:20]
