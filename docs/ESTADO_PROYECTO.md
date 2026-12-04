@@ -1,4 +1,6 @@
-# Estado del proyecto · revisión 27
+# Estado del proyecto · revisión 28
+
+R28 está en verificación. Corrige la validación de fechas, la declaración sin lista general y las fuentes de eventos Speed Duel; incluye una plantilla y mantiene recuperables las sesiones anteriores. [Uso y alcance](REVISION_FORMATOS_R28.md). No cierra C29, C30 ni C31 ni modifica la estimación global. Los resultados aceptados siguientes corresponden a R27 hasta completar la verificación de R28.
 
 **R27 aceptada en su alcance operativo.** [Descargar el HTML sin comprimir](https://github.com/socramgns/MODERN/raw/d85d235fd2dd1aa40ba7eb80607492d32311efeb/Analizador_YuGiOh.html?download=1) · [CI remoto](https://github.com/socramgns/MODERN/actions/runs/47178813318). Build `32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12`; SHA-256 `5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5`; **9.311.159 bytes**, **145 archivos JavaScript** y **32 ejemplos**.
 

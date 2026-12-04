@@ -1,0 +1,232 @@
+{
+  "schema": "ygo-format-event-r28-tests/v1",
+  "pass": false,
+  "total": 45,
+  "passed": 5,
+  "sourcePath": "/workspace/r28-validation/accepted-r27-formats.js",
+  "sourceSha256": "6bd1c2865e2a26c58ab7d833b9aedd31db03b453fb4db472da7121bddc77a15d",
+  "fixturesOnly": true,
+  "networkRequests": 0,
+  "tests": [
+    {
+      "name": "Event evidence API exposes a declared dated context with no official certification",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at /workspace/MODERN/tests/format_event_r28.cjs:20:113\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:20:8\n    at Object.<anonymous> (/workspace/MODERN/tests/format_event_r28.cjs:50:3)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)\n    at Object..js (node:internal/modules/cjs/loader:2003:10)\n    at Module.load (node:internal/modules/cjs/loader:1594:32)\n    at Module._load (node:internal/modules/cjs/loader:1396:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)"
+    },
+    {
+      "name": "Missing Speed Duel event remains pending in both context and deck evidence",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:21:136\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:21:8"
+    },
+    {
+      "name": "An event ID and requiresBanlist false cannot remove missing dated event evidence",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:22:196\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:22:8"
+    },
+    {
+      "name": "requiresBanlist false alone cannot stand in for event rules",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:23:129\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:23:8"
+    },
+    {
+      "name": "Declared event requires format",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:213\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:111"
+    },
+    {
+      "name": "Declared event requires id",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:213\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:111"
+    },
+    {
+      "name": "Declared event requires version",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:213\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:111"
+    },
+    {
+      "name": "Declared event requires source",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:213\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:111"
+    },
+    {
+      "name": "Declared event requires effectiveDate",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:213\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:111"
+    },
+    {
+      "name": "Declared event requires jurisdiction",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:213\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:111"
+    },
+    {
+      "name": "Declared event requires requiresBanlist",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:213\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:24:111"
+    },
+    {
+      "name": "Blank id is not event evidence",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:25:117\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:25:68"
+    },
+    {
+      "name": "Blank version is not event evidence",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:25:117\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:25:68"
+    },
+    {
+      "name": "Blank source is not event evidence",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:25:117\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:25:68"
+    },
+    {
+      "name": "Blank jurisdiction is not event evidence",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:25:117\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:25:68"
+    },
+    {
+      "name": "Event format must match the selected format",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:26:111\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:26:8"
+    },
+    {
+      "name": "A future event is not effective at the selected asOf date",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:27:139\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:27:8"
+    },
+    {
+      "name": "Historical selection takes precedence over a later asOf date for event rules",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:28:144\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:28:8"
+    },
+    {
+      "name": "An event effective on the selected historical day is usable as a declaration",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at /workspace/MODERN/tests/format_event_r28.cjs:29:159\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:29:8"
+    },
+    {
+      "name": "Nonexistent calendar day cannot date event evidence",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:30:71\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:30:8"
+    },
+    {
+      "name": "HTTP and malformed sources cannot supply event provenance",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:31:165\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:31:8"
+    },
+    {
+      "name": "Event ID, version and jurisdiction are strings rather than coerced numbers",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:32:146\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:32:8"
+    },
+    {
+      "name": "requiresBanlist accepts booleans without coercing imported values",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:33:147\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:33:8"
+    },
+    {
+      "name": "Event value must be an object rather than an array or scalar",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:34:127\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:34:8"
+    },
+    {
+      "name": "Optional side capacity accepts zero and the Speed Duel maximum",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at /workspace/MODERN/tests/format_event_r28.cjs:35:121\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:35:8"
+    },
+    {
+      "name": "Event side capacity rejects coercion, fractions, negative and excessive values",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at incomplete (/workspace/MODERN/tests/format_event_r28.cjs:18:38)\n    at /workspace/MODERN/tests/format_event_r28.cjs:36:140\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:36:8"
+    },
+    {
+      "name": "The declared zero-side event limit is enforced on the actual deck",
+      "pass": true
+    },
+    {
+      "name": "Complete declared event and no-general-list context can pass modeled construction",
+      "pass": true
+    },
+    {
+      "name": "Event requiring a banlist cannot use no-general-list as that banlist",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at /workspace/MODERN/tests/format_event_r28.cjs:39:186\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:39:8"
+    },
+    {
+      "name": "A dated event-specific forbidden row remains enforced when an event requires a list",
+      "pass": true
+    },
+    {
+      "name": "Existing list enforcement survives incomplete event metadata",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(hasPending(r,/EVENT/))\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:41:240\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:41:8"
+    },
+    {
+      "name": "Shared Limit1 budget remains shared under dated event metadata",
+      "pass": true
+    },
+    {
+      "name": "Context provenance includes the same event evidence and all of its issues",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at /workspace/MODERN/tests/format_event_r28.cjs:43:175\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:43:8"
+    },
+    {
+      "name": "Evidence generation and deck validation do not mutate supplied context or deck",
+      "pass": false,
+      "error": "TypeError: F.eventEvidence is not a function\n    at /workspace/MODERN/tests/format_event_r28.cjs:44:157\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:44:8"
+    },
+    {
+      "name": "No-general-list cannot bypass restrictions in tcg",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:252\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:128"
+    },
+    {
+      "name": "No-general-list cannot bypass restrictions in tcgTraditional",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:252\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:128"
+    },
+    {
+      "name": "No-general-list cannot bypass restrictions in ocg",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:252\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:128"
+    },
+    {
+      "name": "No-general-list cannot bypass restrictions in master",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:252\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:128"
+    },
+    {
+      "name": "No-general-list cannot bypass restrictions in duelLinksSpeed",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:252\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:128"
+    },
+    {
+      "name": "No-general-list cannot bypass restrictions in duelLinksRush",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:252\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:128"
+    },
+    {
+      "name": "No-general-list cannot bypass restrictions in rush",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:252\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:128"
+    },
+    {
+      "name": "No-general-list cannot bypass restrictions in goat",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:252\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:128"
+    },
+    {
+      "name": "No-general-list cannot bypass restrictions in timeWizard",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:252\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:45:128"
+    },
+    {
+      "name": "Truthy nonboolean noGeneralList cannot erase date and version requirements",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_event_r28.cjs:46:283\n    at test (/workspace/MODERN/tests/format_event_r28.cjs:17:40)\n    at /workspace/MODERN/tests/format_event_r28.cjs:46:8"
+    },
+    {
+      "name": "Speed Duel legitimate no-general-list snapshots still normalize idempotently",
+      "pass": true
+    }
+  ]
+}

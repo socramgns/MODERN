@@ -40,11 +40,25 @@ function ruleMaximum(rule){if(/^(forbidden|prohibida)$/i.test(String(rule?.statu
 function normalizeSnapshot(input,format){
  const source=Array.isArray(input)?{data:input}:input||{},rows=arr(source.data??source.rows??source.regulation),issues=[],out=[];
  if(!Array.isArray(source.data??source.rows??source.regulation))issues.push('RESTRICTION_ROWS_REQUIRED');
- const effectiveMonth=monthValue(source.effectiveMonth),effective=date(own(source,'effectiveDate')&&source.effectiveDate===null&&effectiveMonth?null:source.effectiveDate||source.officialEffective||source.date),version=String(source.version||source.revision||effective||effectiveMonth||'').trim();
- if(!effective&&!effectiveMonth&&!source.noGeneralList)issues.push('RESTRICTION_DATE_REQUIRED');
- if((!version||version.length>240)&&!source.noGeneralList)issues.push('RESTRICTION_VERSION_REQUIRED');
+ for(const field of ['complete','noGeneralList'])if(own(source,field)&&typeof source[field]!=='boolean')issues.push('RESTRICTION_BOOLEAN_REQUIRED:'+field);
+ const noGeneralList=source.noGeneralList===true&&policies[format]?.eventContext===true;
+ if(source.noGeneralList===true&&!noGeneralList)issues.push('NO_GENERAL_LIST_UNSUPPORTED_FORMAT');
+ const effectiveMonth=monthValue(source.effectiveMonth),dayAliases=[];
+ // These two retained Speed Duel sentinels describe event scope, not days.
+ // Admit only the exact pair and declaration used by the embedded profile.
+ const legacyEventMarkers=format==='speedDuel'&&noGeneralList&&source.date==='NO_GENERAL_FNL'&&source.officialEffective==='EVENT_SPECIFIC_ONLY';
+ for(const field of ['effectiveDate','officialEffective','date'])if(source[field]!=null&&String(source[field]).trim()!==''){
+  if(legacyEventMarkers&&(field==='date'||field==='officialEffective'))continue;
+  const value=date(source[field]);if(!value)issues.push('RESTRICTION_DATE_INVALID:'+field);else dayAliases.push(value);
+ }
+ if(new Set(dayAliases).size>1)issues.push('RESTRICTION_DATE_ALIAS_MISMATCH');
+ // Explicit null plus a month retains the provider's month-only precision.
+ // Invalid supplied days are still rejected instead of becoming month-only.
+ const effective=own(source,'effectiveDate')&&source.effectiveDate===null&&effectiveMonth?null:dayAliases[0]||null,version=String(source.version||source.revision||effective||effectiveMonth||'').trim();
+ if(!effective&&!effectiveMonth&&!noGeneralList)issues.push('RESTRICTION_DATE_REQUIRED');
+ if((!version||version.length>240)&&!noGeneralList)issues.push('RESTRICTION_VERSION_REQUIRED');
  if(source.effectiveMonth!=null&&!effectiveMonth)issues.push('RESTRICTION_MONTH_INVALID');
- if(effective&&effectiveMonth&&effective.slice(0,7)!==effectiveMonth)issues.push('RESTRICTION_DATE_MONTH_MISMATCH');
+ if(effectiveMonth&&dayAliases.some(value=>value.slice(0,7)!==effectiveMonth))issues.push('RESTRICTION_DATE_MONTH_MISMATCH');
  if(source.mode!==undefined&&!['BLACKLIST','WHITELIST'].includes(source.mode))issues.push('RESTRICTION_MODE_INVALID');
  if(rows.length>100000)issues.push('RESTRICTION_ROWS_EXCESSIVE');
  if(!sourceURL(source.source||source.authoritySource||source.url))issues.push('RESTRICTION_SOURCE_REQUIRED');
@@ -61,9 +75,9 @@ function normalizeSnapshot(input,format){
   if(seen.has(identity)){const previous=seen.get(identity);if(previous.max!==max||previous.sharedGroup!==normalized.sharedGroup)issues.push('CONFLICTING_RESTRICTION_ROWS');continue}
   seen.set(identity,normalized);out.push(normalized);
  }
- if(!rows.length&&source.complete!==true&&!source.noGeneralList)issues.push('EMPTY_LIST_NOT_DECLARED_COMPLETE');
+ if(!rows.length&&source.complete!==true&&!noGeneralList)issues.push('EMPTY_LIST_NOT_DECLARED_COMPLETE');
  if(source.format&&keyOf(source.format)!==format)issues.push('RESTRICTION_FORMAT_MISMATCH');
- return{format,version:version||(source.noGeneralList?'NO_GENERAL_LIST':null),effectiveDate:effective,effectiveMonth:effectiveMonth||effective?.slice(0,7)||null,datePrecision:effective?'DAY':effectiveMonth?'MONTH':null,mode:source.mode||'BLACKLIST',checkedAt:timestampValue(source.checkedAt),providerVersion:String(source.providerVersion||''),sourceCommit:/^[a-f0-9]{40}$/.test(String(source.sourceCommit||''))?source.sourceCommit:null,contentSha256:/^[a-f0-9]{64}$/.test(String(source.contentSha256||''))?source.contentSha256:null,retrievalMode:String(source.retrievalMode||''),providerId:String(source.providerId||''),source:String(source.source||source.authoritySource||source.url||''),data:out,noGeneralList:source.noGeneralList===true,complete:source.complete!==false&&issues.length===0,issues};
+ return{format,version:version||(noGeneralList?'NO_GENERAL_LIST':null),effectiveDate:effective,effectiveMonth:effectiveMonth||effective?.slice(0,7)||null,datePrecision:effective?'DAY':effectiveMonth?'MONTH':null,mode:source.mode||'BLACKLIST',checkedAt:timestampValue(source.checkedAt),providerVersion:String(source.providerVersion||''),sourceCommit:/^[a-f0-9]{40}$/.test(String(source.sourceCommit||''))?source.sourceCommit:null,contentSha256:/^[a-f0-9]{64}$/.test(String(source.contentSha256||''))?source.contentSha256:null,retrievalMode:String(source.retrievalMode||''),providerId:String(source.providerId||''),source:String(source.source||source.authoritySource||source.url||''),data:out,noGeneralList,complete:source.complete!==false&&issues.length===0,issues};
 }
 function snapshotIdentity(snapshot,format){
  const key=keyOf(format||snapshot?.format),normalized=normalizeSnapshot(snapshot,key);
@@ -112,14 +126,42 @@ function normalizePoolSnapshot(input,format,context={}){
  if(own(pool,'rawByteSha256')&&pool.rawByteSha256!==null&&(typeof pool.rawByteSha256!=='string'||!/^[a-f0-9]{64}$/.test(pool.rawByteSha256)))issues.push('POOL_RAW_SHA256_INVALID');
  return{format:key,version:version||null,effectiveDate,source,ids,complete:issues.length===0,issues:[...new Set(issues)],selectedDate,asOfDate,...(own(pool,'contentSha256')?{contentSha256:pool.contentSha256}:{}),...(own(pool,'rawByteSha256')?{rawByteSha256:pool.rawByteSha256}:{}),integrity,scope:'DECLARED_VERSIONED_POOL_NOT_AUTHENTICATED_OFFICIAL_AVAILABILITY',officiallyCertified:false,currentPoolProven:false};
 }
+function eventEvidence(context={}){
+ const format=keyOf(context.format||'tcg'),policy=policies[format],provided=own(context,'event'),issues=[];
+ const value=context.event,object=value&&typeof value==='object'&&!Array.isArray(value),event=object?value:{};
+ const text=(name,code,maximum=240)=>{const value=event[name];if(typeof value!=='string'||!value.trim()||value.trim().length>maximum){issues.push(code);return null;}return value.trim();};
+ if(!format)issues.push('UNKNOWN_FORMAT');
+ if(!provided){if(policy?.eventContext)issues.push('EVENT_CONTEXT_REQUIRED');}
+ else if(!object)issues.push('EVENT_CONTEXT_OBJECT_REQUIRED');
+ let id=null,version=null,source=null,effectiveDate=null,jurisdiction=null,requiresBanlist=true,sideMax=null;
+ if(object){
+  id=text('id','EVENT_ID_REQUIRED');version=text('version','EVENT_VERSION_REQUIRED');jurisdiction=text('jurisdiction','EVENT_JURISDICTION_REQUIRED');
+  source=typeof event.source==='string'&&sourceURL(event.source)?event.source:null;
+  if(source)try{const url=new URL(source);if(url.protocol!=='https:'||!url.hostname||url.username||url.password)source=null;}catch(_){source=null;}
+  if(!source)issues.push('EVENT_SOURCE_REQUIRED');
+  if(typeof event.format!=='string'||keyOf(event.format)!==format)issues.push('EVENT_FORMAT_MISMATCH');
+  const declaredDay=event.effectiveDate||event.date;effectiveDate=typeof declaredDay==='string'?date(declaredDay):null;if(!effectiveDate)issues.push('EVENT_DATE_REQUIRED');
+  for(const name of ['effectiveDate','date'])if(own(event,name)&&(typeof event[name]!=='string'||!date(event[name])))issues.push('EVENT_DATE_INVALID:'+name);
+  if(own(event,'effectiveDate')&&own(event,'date')&&date(event.effectiveDate)!==date(event.date))issues.push('EVENT_DATE_ALIAS_MISMATCH');
+  if(typeof event.requiresBanlist!=='boolean')issues.push('EVENT_REQUIRES_BANLIST_BOOLEAN_REQUIRED');else requiresBanlist=event.requiresBanlist;
+  if(requiresBanlist===false&&!policy?.eventContext)issues.push('EVENT_NO_GENERAL_LIST_UNSUPPORTED_FORMAT');
+  if(own(event,'sideMax')){if(Number.isSafeInteger(event.sideMax)&&event.sideMax>=0&&event.sideMax<=policy?.sideMax)sideMax=event.sideMax;else issues.push('EVENT_SIDE_LIMIT_INVALID');}
+  for(const name of ['officiallyCertified','officialAvailabilityVerified','officialLegalityCertified','currentListProven','currentPoolProven','competitiveCertified','certified'])if(own(event,name)&&event[name]!==false)issues.push('EVENT_CERTIFICATION_NOT_ALLOWED');
+  const selectedDate=date(context.historicalDate||context.date||policy?.defaultHistoricalDate),asOfDate=date(context.asOfDate)||new Date().toISOString().slice(0,10);
+  for(const name of ['asOfDate','historicalDate','date'])if(own(context,name)&&!date(context[name]))issues.push('FORMAT_CONTEXT_DATE_INVALID:'+name);
+  if(effectiveDate&&effectiveDate>(selectedDate||asOfDate))issues.push(selectedDate?'EVENT_AFTER_SELECTED_DATE':'EVENT_NOT_YET_EFFECTIVE');
+ }
+ return{format,provided,complete:issues.length===0,issues:[...new Set(issues)],id,version,source,effectiveDate,jurisdiction,requiresBanlist,sideMax,scope:'DECLARED_DATED_EVENT_CONTEXT',officiallyCertified:false,officialAvailabilityVerified:false,currentListProven:false,competitiveCertified:false};
+}
 function contextEvidence(context={}){
  const format=keyOf(context.format||'tcg');if(!format)return{schema:'ygo-format-context-evidence/v1',format:null,declaredInputsValid:false,issues:['UNKNOWN_FORMAT'],officiallyCertified:false,currentListProven:false};
- const snapshot=selectedSnapshot(format,context),issues=[...snapshot.issues],pool=context.poolSnapshot?normalizePoolSnapshot(context.poolSnapshot,format,context):null,asOfDate=date(context.asOfDate)||new Date().toISOString().slice(0,10),selectedDate=date(context.historicalDate||context.date||policies[format].defaultHistoricalDate);
+ const snapshot=selectedSnapshot(format,context),event=eventEvidence({...context,format}),issues=[...snapshot.issues,...event.issues],pool=context.poolSnapshot?normalizePoolSnapshot(context.poolSnapshot,format,context):null,asOfDate=date(context.asOfDate)||new Date().toISOString().slice(0,10),selectedDate=date(context.historicalDate||context.date||policies[format].defaultHistoricalDate);
  for(const field of ['asOfDate','historicalDate','date'])if(context[field]!==undefined&&!date(context[field]))issues.push('FORMAT_CONTEXT_DATE_INVALID:'+field);
  issues.push(...timingIssues(snapshot,selectedDate||asOfDate,!!selectedDate));
+ if(snapshot.noGeneralList&&(!event.provided||!event.complete||event.requiresBanlist!==false))issues.push('EVENT_RESTRICTION_SNAPSHOT_REQUIRED');
  const requestedVersion=context.banlistVersion||context.snapshotVersion;if(requestedVersion&&String(requestedVersion)!==snapshot.version)issues.push('SNAPSHOT_VERSION_MISMATCH');
  if(pool)issues.push(...pool.issues);else if(policies[format].pool==='DIGITAL_VERSIONED')issues.push('DIGITAL_POOL_SNAPSHOT_REQUIRED');else if(policies[format].pool==='HISTORICAL_VERSIONED')issues.push('HISTORICAL_POOL_SNAPSHOT_REQUIRED');
- return{schema:'ygo-format-context-evidence/v1',format,asOfDate,selectedDate,declaredInputsValid:issues.length===0,issues:[...new Set(issues)],restrictionSnapshot:{complete:snapshot.complete,version:snapshot.version,effectiveDate:snapshot.effectiveDate,effectiveMonth:snapshot.effectiveMonth,datePrecision:snapshot.datePrecision,source:snapshot.source,identity:snapshotIdentity(snapshot,format),authority:'DECLARED_RESTRICTION_SNAPSHOT'},poolSnapshot:pool?{provided:true,complete:pool.complete,version:pool.version,effectiveDate:pool.effectiveDate,source:pool.source,cardCount:pool.ids.length,issues:pool.issues,integrity:clone(pool.integrity),...(own(pool,'rawByteSha256')?{rawByteSha256:pool.rawByteSha256,rawByteScope:'RETAINED_IMPORT_RECEIPT_NOT_RECHECKED_HERE'}:{})}:{provided:false,status:'NO_AUTHENTICATED_FORMAT_POOL_SUPPLIED'},scope:'DATED_INPUT_AND_PROVENANCE_REVIEW_NOT_OFFICIAL_LEGALITY',officiallyCertified:false,officialAvailabilityVerified:false,currentListProven:false,competitiveCertified:false,freshness:freshness(format,{context})};
+ return{schema:'ygo-format-context-evidence/v1',format,asOfDate,selectedDate,declaredInputsValid:issues.length===0,issues:[...new Set(issues)],eventEvidence:event,restrictionSnapshot:{complete:snapshot.complete,version:snapshot.version,effectiveDate:snapshot.effectiveDate,effectiveMonth:snapshot.effectiveMonth,datePrecision:snapshot.datePrecision,source:snapshot.source,identity:snapshotIdentity(snapshot,format),authority:'DECLARED_RESTRICTION_SNAPSHOT'},poolSnapshot:pool?{provided:true,complete:pool.complete,version:pool.version,effectiveDate:pool.effectiveDate,source:pool.source,cardCount:pool.ids.length,issues:pool.issues,integrity:clone(pool.integrity),...(own(pool,'rawByteSha256')?{rawByteSha256:pool.rawByteSha256,rawByteScope:'RETAINED_IMPORT_RECEIPT_NOT_RECHECKED_HERE'}:{})}:{provided:false,status:'NO_AUTHENTICATED_FORMAT_POOL_SUPPLIED'},scope:'DATED_INPUT_AND_PROVENANCE_REVIEW_NOT_OFFICIAL_LEGALITY',officiallyCertified:false,officialAvailabilityVerified:false,currentListProven:false,competitiveCertified:false,freshness:freshness(format,{context})};
 }
 function restrictionEvidence(card,context={}){
  const format=keyOf(context.format||'tcg');if(!format)return{status:'UNKNOWN_FORMAT',maximum:null,officiallyCertified:false};const snapshot=selectedSnapshot(format,context),evidence=contextEvidence(context);
@@ -221,7 +263,7 @@ function validateDeck(deck,context={}){
  if(counts.side>sideMax)errors.push({reason:'SIDE_SIZE',maximum:sideMax,actual:counts.side});
  for(const [id,q] of families)if(q>3)errors.push({reason:'ALIAS_FAMILY_OVER_THREE',id,actual:q});
  if(policy.skillMayChangeConstruction&&(activeSkills>0||context.skill!=null)&&context.skillConstructionVerified!==true)addPending('SKILL_CONSTRUCTION_EFFECTS_REQUIRE_CONTEXT');
- if(policy.eventContext&&!context.event?.id)addPending('EVENT_CONTEXT_REQUIRED');
+ const event=eventEvidence({...context,format});for(const reason of event.issues)addPending(reason);
  if(policy.legend){
   const legends={monster:0,spell:0,trap:0},technical=format==='rush'&&typeof W.YGORushLegendEvidence?.forCard==='function'?W.YGORushLegendEvidence:null;
   const ruleContext=technical?.contextStatus?.({...context,format})||null;let unknown=0,technicalCards=0,declaredCards=0;
@@ -275,7 +317,7 @@ function validateDeck(deck,context={}){
  }
  if(restrictionUsable&&snapshot.mode==='WHITELIST')for(const [id,copies]of restrictionFamilies)if(!matched.has(id))errors.push({reason:'BANLIST_WHITELIST_ABSENT',id,maximum:0,actual:copies});
  for(const [limit,entry] of shared)if(entry.copies>limit)errors.push({reason:'SHARED_LIMIT_BUDGET_EXCEEDED',group:limit,maximum:limit,actual:entry.copies});
- if(snapshot.noGeneralList&&policy.eventContext&&context.event?.requiresBanlist!==false)addPending('EVENT_RESTRICTION_SNAPSHOT_REQUIRED');
+ if(snapshot.noGeneralList&&(!event.provided||!event.complete||event.requiresBanlist!==false))addPending('EVENT_RESTRICTION_SNAPSHOT_REQUIRED');
  warnings.push({reason:'PROVIDED_SNAPSHOT_AND_TECHNICAL_POOL_ARE_NOT_OFFICIAL_CERTIFICATION'});
  return{schema:'ygo-format-validation/v1',format,policy,counts,activeSkills,sideSkills,extraLimit:extraMax,sideLimit:sideMax,errors,pending,warnings,
   pass:errors.length===0&&pending.length===0,constructionValid:errors.length===0,complete:pending.length===0,legality:errors.length?false:null,
@@ -357,6 +399,11 @@ async function refreshSnapshot(format,loader,options={}){
   const staged=clone(profile||{format:key});delete staged.data;
   const load=loader||providers.get(key);if(typeof load!=='function')throw Error('MANAGED_SNAPSHOT_PROVIDER_UNAVAILABLE');
   const loaded=await load(staged,options);if(loaded?.pass===false)throw Error(loaded.error||loaded.status||'PROVIDER_FAILED');
+  // An explicit loader's date declaration replaces the entire old date group.
+  // Mixing its new day/month with old aliases would manufacture a conflict or
+  // silently retain an exact day for a source that now establishes only a month.
+  const payload=loaded?.snapshot||loaded,dateFields=['effectiveDate','officialEffective','date','effectiveMonth','datePrecision'];
+  if(loader&&!Array.isArray(loaded)&&payload&&typeof payload==='object'&&dateFields.some(field=>own(payload,field)))for(const field of dateFields)delete staged[field];
   const candidate=Array.isArray(loaded)?{...staged,data:loaded,format:key}:loader?{...staged,...(loaded?.snapshot||loaded),format:key}:{...(loaded?.snapshot||loaded),format:key};
   if((generations.get(key)||0)!==generation)throw Error('SNAPSHOT_CHANGED_DURING_REFRESH');
   const stored=await installSnapshot(key,candidate,{...options,managed:!loader,persist:options.persist??!loader,expectedGeneration:generation});if(!stored.pass)throw Error(stored.error||stored.issues?.join(', ')||stored.status);
@@ -393,6 +440,6 @@ function installSnapshotGuard(){
  guard.__ygoFormatsGuard=true;W.fetchBanData=guard;return true;
 }
 const ready=Promise.resolve(W.__YGO_ENGINE_READY).then(async()=>{seedSnapshots();const result=await restore();installSnapshotGuard();if(typeof W.dispatchEvent==='function'&&typeof W.CustomEvent==='function')W.dispatchEvent(new W.CustomEvent('ygo-formats-ready'));return result;});
-W.YGOFormats=Object.freeze({version:'construction-formats-v2',ready,policies,references,keyOf,normalizeDate:date,normalizeSnapshot,validateSnapshot,validateDeck,snapshotIdentity,recordSnapshot,refreshSnapshot,installSnapshot,rollbackSnapshot,restore,registerProvider,freshness,refreshStaleSnapshots,availability,normalizePoolSnapshot,contextEvidence,restrictionEvidence,availabilityEvidence,installSnapshotGuard,getSnapshot,defaultTtlMs:DEFAULT_TTL_MS});
+W.YGOFormats=Object.freeze({version:'construction-formats-v2',ready,policies,references,keyOf,normalizeDate:date,normalizeSnapshot,validateSnapshot,validateDeck,snapshotIdentity,recordSnapshot,refreshSnapshot,installSnapshot,rollbackSnapshot,restore,registerProvider,freshness,refreshStaleSnapshots,availability,normalizePoolSnapshot,eventEvidence,contextEvidence,restrictionEvidence,availabilityEvidence,installSnapshotGuard,getSnapshot,defaultTtlMs:DEFAULT_TTL_MS});
 ready.catch(()=>{});
 })();

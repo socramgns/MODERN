@@ -1,0 +1,398 @@
+/* Construction rules and versioned restriction snapshots. This is not a duel
+ * simulator or a claim that a declared list is independently official. */
+(()=>{'use strict';
+const W=typeof window==='object'?window:globalThis;
+const arr=x=>Array.isArray(x)?x:[],own=(x,k)=>Object.prototype.hasOwnProperty.call(x||{},k);
+const clone=x=>typeof structuredClone==='function'?structuredClone(x):JSON.parse(JSON.stringify(x));
+const freeze=x=>{if(x&&typeof x==='object'){Object.freeze(x);for(const y of Object.values(x))if(y&&typeof y==='object'&&!Object.isFrozen(y))freeze(y)}return x};
+const normalize=x=>String(x??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const sourceURL=x=>/^https:\/\/[^\s/?#]+(?:[/?#][^\s]*)?$/.test(String(x||''))&&String(x).length<=2048;
+const aliases={tcg:'tcg',tcgadvanced:'tcg',tcgtraditional:'tcgTraditional',ocg:'ocg',master:'master',masterduel:'master',duellinks:'duelLinksSpeed',duellinksspeed:'duelLinksSpeed',duellinksrush:'duelLinksRush',rush:'rush',rushduel:'rush',speedduel:'speedDuel',goat:'goat',goatformat:'goat',timewizard:'timeWizard'};
+const keyOf=x=>aliases[normalize(x)]||null;
+const policies=freeze({
+ tcg:{mainMin:40,mainMax:60,extraMax:15,sideMax:15,skills:0,restrictionMode:'PER_IDENTITY',pool:'TCG'},
+ tcgTraditional:{mainMin:40,mainMax:60,extraMax:15,sideMax:15,skills:0,restrictionMode:'PER_IDENTITY',pool:'TCG',forbiddenMaximum:1},
+ ocg:{mainMin:40,mainMax:60,extraMax:15,sideMax:15,skills:0,restrictionMode:'PER_IDENTITY',pool:'OCG'},
+ master:{mainMin:40,mainMax:60,extraMax:15,sideMax:0,skills:0,restrictionMode:'PER_IDENTITY',pool:'DIGITAL_VERSIONED'},
+ duelLinksSpeed:{mainMin:20,mainMax:30,extraMax:null,extraSafetyMax:15,sideMax:0,skills:1,restrictionMode:'SHARED_LIMIT_GROUPS',pool:'DIGITAL_VERSIONED',extraLimitRequiresContext:true,skillMayChangeConstruction:true},
+ duelLinksRush:{mainMin:30,mainMax:40,extraMax:null,extraSafetyMax:15,sideMax:0,skills:1,restrictionMode:'SHARED_LIMIT_GROUPS',pool:'DIGITAL_VERSIONED',extraLimitRequiresContext:true,skillMayChangeConstruction:true,legend:true},
+ rush:{mainMin:40,mainMax:60,extraMax:15,sideMax:15,skills:0,restrictionMode:'PER_IDENTITY',pool:'RUSH',legend:true},
+ speedDuel:{mainMin:20,mainMax:30,extraMax:6,sideMax:6,skills:1,restrictionMode:'SHARED_LIMIT_GROUPS',pool:'SPEED_PRINT_AND_EVENT',sideSkills:true,eventContext:true},
+ goat:{mainMin:40,mainMax:60,extraMax:null,extraUnlimited:true,sideMax:15,skills:0,restrictionMode:'PER_IDENTITY',pool:'HISTORICAL_VERSIONED',defaultHistoricalDate:'2005-04-01',fusionOnly:true},
+ timeWizard:{mainMin:40,mainMax:60,extraMax:null,sideMax:15,skills:0,restrictionMode:'PER_IDENTITY',pool:'HISTORICAL_VERSIONED',historicalRulesRequireContext:true}
+});
+const references=freeze({
+ standard:'https://www.yugioh-card.com/en/rulebook/',
+ speed:'https://www.yugioh-card.com/en/play/speed-duel/',
+ digital:'https://www.konami.com/yugioh/duel_links/en/',
+ historical:'https://www.yugioh-card.com/en/play/organizedplay/time-wizard/',
+ rush:'https://www.konami.com/yugioh/rushduel/howto/'
+});
+function date(value){
+ const s=String(value||'').trim(),m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/),iso=m?`${m[3]}-${m[2]}-${m[1]}`:s;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(iso))return null;
+ const n=Date.parse(iso+'T00:00:00Z');return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===iso?iso:null;
+}
+function timestampValue(value){if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T/.test(value))return null;const n=Date.parse(value);return Number.isFinite(n)?new Date(n).toISOString():null;}
+function monthValue(value){const m=String(value||'').match(/^(\d{4})-(\d{2})$/);return m&&Number(m[2])>=1&&Number(m[2])<=12?m[0]:null;}
+function group(rule){const explicit=rule?.sharedGroup??rule?.limitGroup;if(Number.isInteger(explicit)&&explicit>=1&&explicit<=3)return explicit;const m=String(rule?.status||rule?.limitGroup||'').match(/^(?:limited|limit)\s*([123])$/i);return m?Number(m[1]):null;}
+function ruleMaximum(rule){if(/^(forbidden|prohibida)$/i.test(String(rule?.status)))return 0;if(group(rule))return group(rule);if(rule?.max!==null&&rule?.max!==''&&Number.isInteger(Number(rule?.max))&&Number(rule.max)>=0&&Number(rule.max)<=3)return Number(rule.max);return({limited:1,'semi-limited':2,legal:3})[String(rule?.status||'').toLowerCase()]??null;}
+function normalizeSnapshot(input,format){
+ const source=Array.isArray(input)?{data:input}:input||{},rows=arr(source.data??source.rows??source.regulation),issues=[],out=[];
+ if(!Array.isArray(source.data??source.rows??source.regulation))issues.push('RESTRICTION_ROWS_REQUIRED');
+ const effectiveMonth=monthValue(source.effectiveMonth),effective=date(own(source,'effectiveDate')&&source.effectiveDate===null&&effectiveMonth?null:source.effectiveDate||source.officialEffective||source.date),version=String(source.version||source.revision||effective||effectiveMonth||'').trim();
+ if(!effective&&!effectiveMonth&&!source.noGeneralList)issues.push('RESTRICTION_DATE_REQUIRED');
+ if((!version||version.length>240)&&!source.noGeneralList)issues.push('RESTRICTION_VERSION_REQUIRED');
+ if(source.effectiveMonth!=null&&!effectiveMonth)issues.push('RESTRICTION_MONTH_INVALID');
+ if(effective&&effectiveMonth&&effective.slice(0,7)!==effectiveMonth)issues.push('RESTRICTION_DATE_MONTH_MISMATCH');
+ if(source.mode!==undefined&&!['BLACKLIST','WHITELIST'].includes(source.mode))issues.push('RESTRICTION_MODE_INVALID');
+ if(rows.length>100000)issues.push('RESTRICTION_ROWS_EXCESSIVE');
+ if(!sourceURL(source.source||source.authoritySource||source.url))issues.push('RESTRICTION_SOURCE_REQUIRED');
+ if(source.complete===false)issues.push('RESTRICTION_DECLARED_INCOMPLETE');
+ if(source.noGeneralList===true&&rows.length)issues.push('NO_GENERAL_LIST_WITH_RESTRICTION_ROWS');
+ const seen=new Map();
+ for(const row of rows){
+  if(row?.id!==undefined&&row.id!==null&&(!Number.isSafeInteger(row.id)||row.id<1)){issues.push('INVALID_RESTRICTION_PASSCODE');continue}
+  const id=Number(row?.id),name=String(row?.name||'').trim(),sourceMaximum=ruleMaximum(row),max=format==='tcgTraditional'&&sourceMaximum===0?1:sourceMaximum,identity=Number.isSafeInteger(id)&&id>0?'id:'+id:name?'name:'+normalize(name):null;
+  if(!identity||max===null){issues.push('INVALID_RESTRICTION_ROW');continue}
+  const statusMaximum=group(row)??({forbidden:0,limited:1,'semi-limited':2,legal:3})[String(row.status||'').toLowerCase()];
+  if(statusMaximum!==undefined&&row.max!==undefined&&Number(row.max)!==statusMaximum){issues.push('RESTRICTION_STATUS_MAXIMUM_MISMATCH');continue}
+  const normalized={id:Number.isSafeInteger(id)&&id>0?id:null,name,max,status:format==='tcgTraditional'&&sourceMaximum===0?'Limited':String(row.status||''),sharedGroup:group(row)};
+  if(seen.has(identity)){const previous=seen.get(identity);if(previous.max!==max||previous.sharedGroup!==normalized.sharedGroup)issues.push('CONFLICTING_RESTRICTION_ROWS');continue}
+  seen.set(identity,normalized);out.push(normalized);
+ }
+ if(!rows.length&&source.complete!==true&&!source.noGeneralList)issues.push('EMPTY_LIST_NOT_DECLARED_COMPLETE');
+ if(source.format&&keyOf(source.format)!==format)issues.push('RESTRICTION_FORMAT_MISMATCH');
+ return{format,version:version||(source.noGeneralList?'NO_GENERAL_LIST':null),effectiveDate:effective,effectiveMonth:effectiveMonth||effective?.slice(0,7)||null,datePrecision:effective?'DAY':effectiveMonth?'MONTH':null,mode:source.mode||'BLACKLIST',checkedAt:timestampValue(source.checkedAt),providerVersion:String(source.providerVersion||''),sourceCommit:/^[a-f0-9]{40}$/.test(String(source.sourceCommit||''))?source.sourceCommit:null,contentSha256:/^[a-f0-9]{64}$/.test(String(source.contentSha256||''))?source.contentSha256:null,retrievalMode:String(source.retrievalMode||''),providerId:String(source.providerId||''),source:String(source.source||source.authoritySource||source.url||''),data:out,noGeneralList:source.noGeneralList===true,complete:source.complete!==false&&issues.length===0,issues};
+}
+function snapshotIdentity(snapshot,format){
+ const key=keyOf(format||snapshot?.format),normalized=normalizeSnapshot(snapshot,key);
+ const rows=normalized.data.map(r=>[r.id,normalize(r.name),r.max,r.sharedGroup]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
+ // A canonical serialization avoids treating a short, mutable hash as proof.
+ return JSON.stringify({format:key,version:normalized.version,date:normalized.effectiveDate,month:normalized.effectiveMonth,precision:normalized.datePrecision,mode:normalized.mode,source:normalized.source,rows});
+}
+const snapshots=new Map(),refreshes=new Map(),providers=new Map(),updateMeta=new Map(),generations=new Map(),mutations=new Map();
+const DEFAULT_TTL_MS=24*60*60*1000;
+const timestamp=x=>{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}T/.test(x))return null;const n=Date.parse(x);return Number.isFinite(n)?new Date(n).toISOString():null};
+function changed(key){generations.set(key,(generations.get(key)||0)+1);}
+function emit(key,reason){try{if(typeof W.dispatchEvent==='function'&&typeof W.CustomEvent==='function')W.dispatchEvent(new W.CustomEvent('ygo-format-snapshot-updated',{detail:{format:key,reason,snapshot:getSnapshot(key)}}))}catch(_){}}
+function getSnapshot(format){seedSnapshots();const value=snapshots.get(keyOf(format));return value?clone(value):null;}
+
+function seedSnapshots(){for(const [key,profile] of Object.entries(W.BANLIST_PROFILES||{})){const format=keyOf(key);if(!format||snapshots.has(format)||!Array.isArray(profile?.data))continue;const value=normalizeSnapshot({...profile,format},format);if(value.complete)snapshots.set(format,{...value,identity:snapshotIdentity(value,format)})}}
+function recordSnapshot(format,input){const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};if(mutations.has(key))return{pass:false,status:'SNAPSHOT_UPDATE_IN_PROGRESS',previousPreserved:true};const candidate=normalizeSnapshot(input,key);if(!candidate.complete)return{pass:false,status:'INVALID_SNAPSHOT',issues:candidate.issues,previousPreserved:true};const value={...candidate,identity:snapshotIdentity(candidate,key)};snapshots.set(key,value);changed(key);return{pass:true,status:'SNAPSHOT_STORED',snapshot:clone(value),officialSourceCertified:false};}
+function selectedSnapshot(key,context){
+ if(own(context,'snapshot'))return normalizeSnapshot(context.snapshot,key);
+ seedSnapshots();const retained=snapshots.get(key);if(retained)return clone(retained);
+ const profile=W.BANLIST_PROFILES?.[key];return normalizeSnapshot(profile?{...profile,format:key}:null,key);
+}
+function identity(card){
+ const data=W.YGODataCatalog?.canonicalIdentity?.(card);if(data?.canonicalId!=null)return String(data.canonicalId);
+ let id=Number(card?.id??card?.cardId),alias=Number(card?.alias);if(Number.isSafeInteger(alias)&&alias>0)id=alias;
+ return Number.isSafeInteger(id)&&id>0?String(id):null;
+}
+function normalizePoolSnapshot(input,format,context={}){
+ const key=keyOf(format),pool=input&&typeof input==='object'&&!Array.isArray(input)?input:{},issues=[],ids=[];
+ const effectiveDate=date(pool.effectiveDate||pool.date),selectedDate=date(context.historicalDate||context.date||policies[key]?.defaultHistoricalDate),asOfDate=date(context.asOfDate)||new Date().toISOString().slice(0,10),source=String(pool.source||''),version=String(pool.version||'').trim();
+ if(!key||keyOf(pool.format)!==key)issues.push('POOL_FORMAT_MISMATCH');
+ for(const field of ['asOfDate','historicalDate','date'])if(context[field]!==undefined&&!date(context[field]))issues.push('FORMAT_CONTEXT_DATE_INVALID:'+field);
+ if(!effectiveDate)issues.push('POOL_DATE_REQUIRED');if(!version||version.length>240)issues.push('POOL_VERSION_REQUIRED');
+ if(!/^https:\/\/[^\s/?#]+(?:[/?#][^\s]*)?$/.test(source)||source.length>2048)issues.push('POOL_SOURCE_REQUIRED');
+  if(pool.complete!==true)issues.push('POOL_COMPLETENESS_DECLARATION_REQUIRED');
+ if(!Array.isArray(pool.ids)||pool.ids.length>100000)issues.push('POOL_IDS_REQUIRED');
+ else{const seen=new Set();for(const id of pool.ids){if(!Number.isSafeInteger(id)||id<1){issues.push('POOL_INVALID_PASSCODE');continue;}if(seen.has(id)){issues.push('POOL_DUPLICATE_PASSCODE');continue;}seen.add(id);ids.push(id);}}
+ if(effectiveDate&&selectedDate&&effectiveDate>selectedDate)issues.push('POOL_SNAPSHOT_AFTER_SELECTED_DATE');
+ else if(effectiveDate&&!selectedDate&&effectiveDate>asOfDate)issues.push('POOL_SNAPSHOT_NOT_YET_EFFECTIVE');
+ for(const flag of ['officiallyCertified','officialAvailabilityVerified','officialLegalityCertified','currentListProven','currentPoolProven','competitiveCertified','certified'])if(own(pool,flag)&&pool[flag]!==false)issues.push('POOL_CERTIFICATION_NOT_ALLOWED');
+ let integrity={status:'LEGACY_DECLARATION_UNSEALED',verified:false,contentSha256:null};
+ if(own(pool,'contentSha256')){
+  const validHash=typeof pool.contentSha256==='string'&&/^[a-f0-9]{64}$/.test(pool.contentSha256),checked=validHash?W.YGOFormatPools?.checkIntegrity?.(pool):null;
+  integrity={status:validHash?(checked?.pass?'VERIFIED_DECLARED_CONTENT':'POOL_INTEGRITY_UNVERIFIED'):'POOL_CONTENT_SHA256_INVALID',verified:validHash&&checked?.pass===true,contentSha256:pool.contentSha256};
+  if(!integrity.verified)issues.push(integrity.status);
+ }
+ if(own(pool,'rawByteSha256')&&pool.rawByteSha256!==null&&(typeof pool.rawByteSha256!=='string'||!/^[a-f0-9]{64}$/.test(pool.rawByteSha256)))issues.push('POOL_RAW_SHA256_INVALID');
+ return{format:key,version:version||null,effectiveDate,source,ids,complete:issues.length===0,issues:[...new Set(issues)],selectedDate,asOfDate,...(own(pool,'contentSha256')?{contentSha256:pool.contentSha256}:{}),...(own(pool,'rawByteSha256')?{rawByteSha256:pool.rawByteSha256}:{}),integrity,scope:'DECLARED_VERSIONED_POOL_NOT_AUTHENTICATED_OFFICIAL_AVAILABILITY',officiallyCertified:false,currentPoolProven:false};
+}
+function contextEvidence(context={}){
+ const format=keyOf(context.format||'tcg');if(!format)return{schema:'ygo-format-context-evidence/v1',format:null,declaredInputsValid:false,issues:['UNKNOWN_FORMAT'],officiallyCertified:false,currentListProven:false};
+ const snapshot=selectedSnapshot(format,context),issues=[...snapshot.issues],pool=context.poolSnapshot?normalizePoolSnapshot(context.poolSnapshot,format,context):null,asOfDate=date(context.asOfDate)||new Date().toISOString().slice(0,10),selectedDate=date(context.historicalDate||context.date||policies[format].defaultHistoricalDate);
+ for(const field of ['asOfDate','historicalDate','date'])if(context[field]!==undefined&&!date(context[field]))issues.push('FORMAT_CONTEXT_DATE_INVALID:'+field);
+ issues.push(...timingIssues(snapshot,selectedDate||asOfDate,!!selectedDate));
+ const requestedVersion=context.banlistVersion||context.snapshotVersion;if(requestedVersion&&String(requestedVersion)!==snapshot.version)issues.push('SNAPSHOT_VERSION_MISMATCH');
+ if(pool)issues.push(...pool.issues);else if(policies[format].pool==='DIGITAL_VERSIONED')issues.push('DIGITAL_POOL_SNAPSHOT_REQUIRED');else if(policies[format].pool==='HISTORICAL_VERSIONED')issues.push('HISTORICAL_POOL_SNAPSHOT_REQUIRED');
+ return{schema:'ygo-format-context-evidence/v1',format,asOfDate,selectedDate,declaredInputsValid:issues.length===0,issues:[...new Set(issues)],restrictionSnapshot:{complete:snapshot.complete,version:snapshot.version,effectiveDate:snapshot.effectiveDate,effectiveMonth:snapshot.effectiveMonth,datePrecision:snapshot.datePrecision,source:snapshot.source,identity:snapshotIdentity(snapshot,format),authority:'DECLARED_RESTRICTION_SNAPSHOT'},poolSnapshot:pool?{provided:true,complete:pool.complete,version:pool.version,effectiveDate:pool.effectiveDate,source:pool.source,cardCount:pool.ids.length,issues:pool.issues,integrity:clone(pool.integrity),...(own(pool,'rawByteSha256')?{rawByteSha256:pool.rawByteSha256,rawByteScope:'RETAINED_IMPORT_RECEIPT_NOT_RECHECKED_HERE'}:{})}:{provided:false,status:'NO_AUTHENTICATED_FORMAT_POOL_SUPPLIED'},scope:'DATED_INPUT_AND_PROVENANCE_REVIEW_NOT_OFFICIAL_LEGALITY',officiallyCertified:false,officialAvailabilityVerified:false,currentListProven:false,competitiveCertified:false,freshness:freshness(format,{context})};
+}
+function restrictionEvidence(card,context={}){
+ const format=keyOf(context.format||'tcg');if(!format)return{status:'UNKNOWN_FORMAT',maximum:null,officiallyCertified:false};const snapshot=selectedSnapshot(format,context),evidence=contextEvidence(context);
+ if(!snapshot.complete||evidence.issues.some(x=>/^SNAPSHOT_|FORMAT_CONTEXT_DATE_INVALID/.test(x)))return{status:'RESTRICTION_UNDETERMINED',maximum:null,source:snapshot.source,effectiveDate:snapshot.effectiveDate,officiallyCertified:false};
+ if(snapshot.noGeneralList)return{status:'NO_GENERAL_LIST_DECLARED_REQUIRES_EVENT_CONTEXT',maximum:null,source:snapshot.source,effectiveDate:snapshot.effectiveDate,officiallyCertified:false,currentListProven:false};
+ const family=identity(card),names=[card?.name,card?.canonicalName,...arr(card?.legacyNames)].filter(Boolean).map(normalize),matched=snapshot.data.filter(row=>row.id?identity({id:row.id,alias:W.YGODataCatalog?.lookup?.(row.id)?.alias})===family:row.name&&names.includes(normalize(row.name)));
+ const maximum=matched.length?Math.min(...matched.map(row=>row.max)):snapshot.mode==='WHITELIST'?0:3;
+ return{status:maximum===0?'FORBIDDEN_IN_PROVIDED_RESTRICTIONS':matched.length?'LIMIT_IN_PROVIDED_RESTRICTIONS':'NO_RESTRICTION_ROW_IN_PROVIDED_SNAPSHOT',maximum,matchedRows:clone(matched),source:snapshot.source,effectiveDate:snapshot.effectiveDate,version:snapshot.version,officiallyCertified:false,currentListProven:false};
+}
+function availabilityEvidence(card,context={}){const pool=availability(card,context),restriction=restrictionEvidence(card,context);return{schema:'ygo-card-format-evidence/v1',cardId:Number(card?.id??card?.cardId),format:keyOf(context.format||'tcg'),pool,restriction,poolDecision:pool.eligible===null||pool.eligible===undefined?'UNKNOWN_AVAILABILITY':pool.eligible?'MATCHES_DECLARED_OR_TECHNICAL_POOL':'OUTSIDE_DECLARED_OR_TECHNICAL_POOL',restrictionDecision:restriction.status,officialLegalityCertified:false,competitiveCertified:false};}
+function availability(card,context={}){
+ const format=keyOf(context.format||'tcg'),policy=policies[format];if(!policy)return{eligible:null,status:'UNKNOWN_FORMAT'};
+ const id=Number(card?.id??card?.cardId),when=date(context.historicalDate||context.date||policy.defaultHistoricalDate);
+ const pool=context.poolSnapshot;
+ if(pool){
+  const checked=normalizePoolSnapshot(pool,format,context),timing=checked.issues.find(x=>x==='POOL_SNAPSHOT_AFTER_SELECTED_DATE'||x==='POOL_SNAPSHOT_NOT_YET_EFFECTIVE');
+  if(timing)return{eligible:null,status:timing,snapshotDate:checked.effectiveDate,source:checked.source,officiallyCertified:false};
+  if(checked.complete){const present=checked.ids.includes(id);return{eligible:present,status:present?'PROVIDED_POOL_MATCH':'OUTSIDE_PROVIDED_POOL',snapshotDate:checked.effectiveDate,source:checked.source,officiallyCertified:false};}
+  return{eligible:null,status:'POOL_SNAPSHOT_INCOMPLETE',issues:checked.issues};
+ }
+ if(policy.pool==='DIGITAL_VERSIONED')return{eligible:null,status:'DIGITAL_POOL_SNAPSHOT_REQUIRED'};
+ if(policy.pool==='HISTORICAL_VERSIONED'){
+  const released=date(card?.releaseDates?.tcg||card?.tcgReleaseDate);
+  if(when&&released&&released>when)return{eligible:false,status:'CARD_RELEASED_AFTER_HISTORICAL_DATE',released,selectedDate:when};
+  return{eligible:null,status:'HISTORICAL_POOL_SNAPSHOT_REQUIRED',selectedDate:when};
+ }
+ if(policy.pool==='SPEED_PRINT_AND_EVENT'){
+  if(card?.speedDuelPrintVerified===false)return{eligible:false,status:'SPEED_DUEL_PRINT_INELIGIBLE'};
+  return card?.speedDuelPrintVerified===true?{eligible:true,status:'DECLARED_SPEED_PRINT_VERIFICATION',officiallyCertified:false}:{eligible:null,status:'SPEED_DUEL_PRINT_VERIFICATION_REQUIRED'};
+ }
+ if(typeof W.YGODataCatalog?.poolEvidence==='function')return W.YGODataCatalog.poolEvidence(card,format,when);
+ const ot=Number(card?.ot),source=String(card?.source||'');
+ if(/unofficial|skills|deckmaster/i.test(source)||(ot&(4|8|16|32)))return{eligible:false,status:'UNOFFICIAL_OR_NONSTANDARD_POOL'};
+ if(!Number.isSafeInteger(ot))return{eligible:null,status:'TECHNICAL_POOL_METADATA_REQUIRED'};
+ const rush=/rush/i.test(source)||!!(ot&512);
+ if(format==='rush')return{eligible:rush,status:rush?'TECHNICAL_POOL_MATCH':'NOT_A_RUSH_CARD',officiallyCertified:false};
+ if(rush)return{eligible:false,status:'RUSH_CARD_IN_STANDARD_FORMAT'};
+ if(ot&256)return{eligible:null,status:'PRERELEASE_AVAILABILITY_NOT_CONFIRMED'};
+ const bit=format==='ocg'?1:2;return{eligible:!!(ot&bit),status:(ot&bit)?'TECHNICAL_POOL_MATCH':'NO_REGIONAL_SCOPE_FLAG',officiallyCertified:false};
+}
+function validateDeck(deck,context={}){
+ const format=keyOf(context.format||W.__YGO_ACTIVE_BAN_KEY||'tcg'),policy=policies[format];
+ if(!policy)return{schema:'ygo-format-validation/v1',format,pass:false,constructionValid:false,errors:[{reason:'UNKNOWN_FORMAT'}],pending:[],certified:false};
+ const errors=[],pending=[],warnings=[],counts={main:0,extra:0,side:0,skills:0},families=new Map(),restrictionFamilies=new Map(),entries=[],restrictionEntries=[];
+ const addPending=(reason,detail={})=>{if(!pending.some(x=>x.reason===reason))pending.push({reason,...detail})};
+ let legendEvidence=null;
+ const historicalDate=date(context.historicalDate||context.date||policy.defaultHistoricalDate);
+ if(policy.historicalRulesRequireContext&&!historicalDate)addPending('HISTORICAL_DATE_REQUIRED');
+ if(policy.historicalRulesRequireContext&&!Number.isSafeInteger(context.extraDeckLimit))addPending('HISTORICAL_EXTRA_RULE_REQUIRED');
+ let extraMax=policy.extraMax;
+ const dynamicExtra=policy.extraLimitRequiresContext||policy.historicalRulesRequireContext;
+ const extraContextValid=Number.isSafeInteger(context.extraDeckLimit)&&context.extraDeckLimit>=0&&context.extraDeckLimit<=(policy.extraSafetyMax||1000);
+ if(context.extraDeckLimit!==undefined&&!extraContextValid)addPending('EXTRA_LIMIT_CONTEXT_INVALID');
+ if(dynamicExtra&&extraContextValid)extraMax=context.extraDeckLimit;
+ else if(policy.extraLimitRequiresContext)extraMax=policy.extraSafetyMax;
+ if(!dynamicExtra&&context.extraDeckLimit!==undefined&&context.extraDeckLimit!==policy.extraMax)addPending('FIXED_EXTRA_LIMIT_OVERRIDE_UNSUPPORTED');
+ let sideMax=policy.sideMax;
+ if(context.event?.sideMax!==undefined){if(Number.isSafeInteger(context.event.sideMax)&&context.event.sideMax>=0&&context.event.sideMax<=policy.sideMax)sideMax=context.event.sideMax;else addPending('EVENT_SIDE_LIMIT_INVALID');}
+ let activeSkills=0,sideSkills=0;
+ for(const zone of ['main','extra','side','skills']){
+  const cards=deck?.[zone];if(zone==='skills'&&cards===undefined)continue;
+  if(!Array.isArray(cards)){errors.push({zone,reason:'ZONE_NOT_ARRAY'});continue}
+  for(const supplied of cards){
+   const passcode=supplied?.id??supplied?.cardId,q=supplied?.qty??1;
+   if(!Number.isSafeInteger(passcode)||passcode<1){errors.push({zone,reason:'UNKNOWN_IDENTITY',id:passcode});continue}
+   const original=typeof W.YGODataCatalog?.rulesCard==='function'?W.YGODataCatalog.rulesCard(passcode):typeof W.YGODataCatalog?.lookup==='function'?W.YGODataCatalog.lookup(passcode):supplied;
+   if(!original){errors.push({zone,reason:'UNKNOWN_IDENTITY',id:passcode});continue}
+   // Identity, type and technical pool metadata come from the retained source.
+   // Only explicitly declared construction evidence can supplement that row.
+   const card={...original,qty:q};for(const field of ['legend','isLegend','legendMetadataVerified','speedDuelPrintVerified','releaseDates','tcgReleaseDate','constructionEvidence'])if(own(supplied,field))card[field]=clone(supplied[field]);
+   const id=identity(card),bits=Number(card?.typeBits),skill=!!(bits&0x8000000)||/skill/i.test(String(card?.type||''));
+   if(!Number.isSafeInteger(q)||q<1||q>60){errors.push({zone,reason:'INVALID_QUANTITY',id:card?.id});continue}
+   counts[zone]+=q;
+   if(skill){
+    const pool=availability(card,{...context,format,historicalDate});if(pool.eligible===false)errors.push({id,zone,reason:pool.status});else if(pool.eligible!==true)addPending(pool.status,{id});
+    if(id!==null){restrictionFamilies.set(id,(restrictionFamilies.get(id)||0)+q);restrictionEntries.push({card,q,zone,id});}
+    if(zone==='skills'){activeSkills+=q;if(!policy.skills)errors.push({zone,reason:'SKILLS_NOT_ALLOWED'})}
+    else if(zone==='side'&&policy.sideSkills)sideSkills+=q;
+    else errors.push({zone,reason:'SKILL_IN_CARD_DECK'});
+    continue;
+   }
+   if(zone==='skills'){errors.push({zone,reason:'NON_SKILL_IN_SKILL_ZONE'});continue}
+   if(id===null){errors.push({zone,reason:'UNKNOWN_IDENTITY',id:card?.id});continue}
+   families.set(id,(families.get(id)||0)+q);restrictionFamilies.set(id,(restrictionFamilies.get(id)||0)+q);const entry={card,q,zone,id};entries.push(entry);restrictionEntries.push(entry);
+   if(bits&0x4000)errors.push({id,zone,reason:'TOKEN_NOT_IN_DECK'});
+   const knownType=Number.isSafeInteger(bits)&&bits>0,extraOnly=!!(bits&(0x40|0x2000|0x800000|0x4000000));
+   if(!knownType)addPending('CARD_TYPE_METADATA_REQUIRED',{id});
+   if(knownType&&(zone==='main'&&extraOnly||zone==='extra'&&!extraOnly))errors.push({id,zone,reason:'WRONG_DECK_ZONE'});
+   if(knownType&&policy.fusionOnly&&zone==='extra'&&!(bits&0x40))errors.push({id,zone,reason:'HISTORICAL_FUSION_DECK_ONLY'});
+   const pool=availability(card,{...context,format,historicalDate});
+   if(pool.eligible===false)errors.push({id,zone,reason:pool.status});
+   else if(pool.eligible!==true)addPending(pool.status,{id});
+  }
+ }
+ if(policy.extraLimitRequiresContext&&counts.extra>0&&!Number.isSafeInteger(context.extraDeckLimit))addPending('EXTRA_UNLOCK_OR_SKILL_LIMIT_REQUIRED');
+ if(activeSkills>policy.skills)errors.push({reason:'TOO_MANY_ACTIVE_SKILLS',maximum:policy.skills,actual:activeSkills});
+ if(counts.main<policy.mainMin||counts.main>policy.mainMax)errors.push({reason:'MAIN_SIZE',minimum:policy.mainMin,maximum:policy.mainMax,actual:counts.main});
+ if(extraMax!==null&&counts.extra>extraMax)errors.push({reason:'EXTRA_SIZE',maximum:extraMax,actual:counts.extra});
+ if(counts.side>sideMax)errors.push({reason:'SIDE_SIZE',maximum:sideMax,actual:counts.side});
+ for(const [id,q] of families)if(q>3)errors.push({reason:'ALIAS_FAMILY_OVER_THREE',id,actual:q});
+ if(policy.skillMayChangeConstruction&&(activeSkills>0||context.skill!=null)&&context.skillConstructionVerified!==true)addPending('SKILL_CONSTRUCTION_EFFECTS_REQUIRE_CONTEXT');
+ if(policy.eventContext&&!context.event?.id)addPending('EVENT_CONTEXT_REQUIRED');
+ if(policy.legend){
+  const legends={monster:0,spell:0,trap:0},technical=format==='rush'&&typeof W.YGORushLegendEvidence?.forCard==='function'?W.YGORushLegendEvidence:null;
+  const ruleContext=technical?.contextStatus?.({...context,format})||null;let unknown=0,technicalCards=0,declaredCards=0;
+  if(ruleContext&&!ruleContext.usable)addPending(ruleContext.status,{scope:'LEGEND_RULE_CONTEXT'});
+  for(const {card,q,zone} of entries){
+   if(zone==='side')continue;
+   let value=null,category=null;
+   if(technical){
+    const evidence=technical.forCard(card,{...context,format});
+    if(!evidence?.usable){unknown++;continue;}
+    value=evidence.legend;category=evidence.category;technicalCards++;
+    // A declared boolean cannot override the reviewed exact-ID source flag.
+    for(const field of ['legend','isLegend'])if(own(card,field)&&(typeof card[field]!=='boolean'||card[field]!==value))addPending('LEGEND_DECLARATION_SOURCE_CONFLICT',{id:card.id,field,declared:card[field],sourceLegend:value});
+   }else{
+    value=typeof card.legend==='boolean'?card.legend:typeof card.isLegend==='boolean'?card.isLegend:null;
+    if(value===null||card.legendMetadataVerified!==true){unknown++;continue;}
+    const bits=Number(card.typeBits);category=bits&1?'monster':bits&2?'spell':bits&4?'trap':null;declaredCards++;
+   }
+   if(!value)continue;
+   if(!category)errors.push({reason:'LEGEND_TYPE_UNKNOWN',id:card.id});
+   else if(category==='monster'||zone==='main')legends[category]+=q;
+  }
+  if(unknown)addPending('LEGEND_METADATA_REQUIRED',{unknownCards:unknown});
+  for(const [category,n] of Object.entries(legends))if(n>1)errors.push({reason:'LEGEND_CATEGORY_LIMIT',category,maximum:1,actual:n});
+  // The retained technical code has no authenticated effective date. Do not
+  // invent a day at which its current construction rule became applicable.
+  if(historicalDate)addPending('HISTORICAL_LEGEND_RULES_REQUIRED');
+  legendEvidence={counts:legends,unknownCards:unknown,technicalCards,declaredCards,ruleContext,technicalSnapshot:technical?.status?.()||null,officialRuleCertified:false,officialAvailabilityVerified:false,historicalApplicabilityVerified:false};
+ }
+ const snapshot=selectedSnapshot(format,context),snapshotId=snapshotIdentity(snapshot,format);
+ if(!snapshot.complete)for(const reason of snapshot.issues)addPending(reason);
+ const requestedVersion=context.banlistVersion||context.snapshotVersion;
+ if(requestedVersion&&String(requestedVersion)!==snapshot.version)addPending('SNAPSHOT_VERSION_MISMATCH');
+ if(historicalDate&&snapshot.effectiveDate&&snapshot.effectiveDate>historicalDate)addPending('SNAPSHOT_AFTER_SELECTED_DATE');
+ for(const field of ['asOfDate','historicalDate','date'])if(context[field]!==undefined&&!date(context[field]))addPending('FORMAT_CONTEXT_DATE_INVALID',{field});
+ const asOf=date(context.asOfDate)||new Date().toISOString().slice(0,10);
+ if(!historicalDate&&snapshot.effectiveDate&&snapshot.effectiveDate>asOf)addPending('SNAPSHOT_NOT_YET_EFFECTIVE',{effectiveDate:snapshot.effectiveDate,asOfDate:asOf});
+ const shared=new Map([[1,{copies:0,ids:new Set()}],[2,{copies:0,ids:new Set()}],[3,{copies:0,ids:new Set()}]]);
+ const matched=new Set(),restrictionContext=contextEvidence({...context,format});
+ for(const reason of timingIssues(snapshot,historicalDate||asOf,!!historicalDate))addPending(reason);
+ if(!own(context,'snapshot')&&!historicalDate){const f=freshness(format,{context});if(f.stale)addPending(f.checkedAt?'SNAPSHOT_CACHED_STALE':'SNAPSHOT_FRESHNESS_UNVERIFIED',{freshness:f.status});}
+ const restrictionUsable=snapshot.complete&&!restrictionContext.issues.some(reason=>/^SNAPSHOT_|^FORMAT_CONTEXT_DATE_INVALID/.test(reason));
+ if(restrictionUsable)for(const restriction of snapshot.data){
+  const ids=new Set();if(restriction.id){const id=identity({id:restriction.id,alias:W.YGODataCatalog?.lookup?.(restriction.id)?.alias});if(id)ids.add(id)}
+  if(!restriction.id&&restriction.name){for(const entry of restrictionEntries){const names=[entry.card.name,entry.card.canonicalName,...arr(entry.card.legacyNames)];if(names.some(n=>normalize(n)===normalize(restriction.name)))ids.add(entry.id)}
+   const resolved=W.YGODataCatalog?.resolveName?.(restriction.name,{format});for(const id of resolved?.canonicalIds||[])if(id!=null)ids.add(String(id));}
+  const copies=[...ids].reduce((n,id)=>n+(restrictionFamilies.get(id)||0),0);
+  if(policy.restrictionMode==='SHARED_LIMIT_GROUPS'&&restriction.sharedGroup){const target=shared.get(restriction.sharedGroup);for(const id of ids){if(!target.ids.has(id)){target.ids.add(id);target.copies+=restrictionFamilies.get(id)||0}}}
+  else if(copies>restriction.max)errors.push({reason:'BANLIST_MAXIMUM',name:restriction.name,id:restriction.id,maximum:restriction.max,actual:copies});
+  if(copies)for(const id of ids)matched.add(id);
+ }
+ if(restrictionUsable&&snapshot.mode==='WHITELIST')for(const [id,copies]of restrictionFamilies)if(!matched.has(id))errors.push({reason:'BANLIST_WHITELIST_ABSENT',id,maximum:0,actual:copies});
+ for(const [limit,entry] of shared)if(entry.copies>limit)errors.push({reason:'SHARED_LIMIT_BUDGET_EXCEEDED',group:limit,maximum:limit,actual:entry.copies});
+ if(snapshot.noGeneralList&&policy.eventContext&&context.event?.requiresBanlist!==false)addPending('EVENT_RESTRICTION_SNAPSHOT_REQUIRED');
+ warnings.push({reason:'PROVIDED_SNAPSHOT_AND_TECHNICAL_POOL_ARE_NOT_OFFICIAL_CERTIFICATION'});
+ return{schema:'ygo-format-validation/v1',format,policy,counts,activeSkills,sideSkills,extraLimit:extraMax,sideLimit:sideMax,errors,pending,warnings,
+  pass:errors.length===0&&pending.length===0,constructionValid:errors.length===0,complete:pending.length===0,legality:errors.length?false:null,
+  snapshot:{version:snapshot.version,effectiveDate:snapshot.effectiveDate,effectiveMonth:snapshot.effectiveMonth,datePrecision:snapshot.datePrecision,mode:snapshot.mode,source:snapshot.source,identity:snapshotId,complete:snapshot.complete},
+  legendEvidence,sharedBudgets:Object.fromEntries([...shared].map(([n,v])=>[n,{maximum:n,copies:v.copies}])),historicalDate,scope:'MODELED_CONSTRUCTION_AND_PROVIDED_RESTRICTIONS',provenance:contextEvidence({...context,format}),certified:false,officialLegalityCertified:false};
+}
+function timingIssues(snapshot,when,historical=false){
+ const issues=[];
+ if(snapshot.effectiveDate&&when<snapshot.effectiveDate)issues.push(historical?'SNAPSHOT_AFTER_SELECTED_DATE':'SNAPSHOT_NOT_YET_EFFECTIVE');
+ else if(!snapshot.effectiveDate&&snapshot.effectiveMonth){if(when.slice(0,7)<snapshot.effectiveMonth)issues.push(historical?'SNAPSHOT_AFTER_SELECTED_DATE':'SNAPSHOT_NOT_YET_EFFECTIVE');else if(when.slice(0,7)===snapshot.effectiveMonth)issues.push('SNAPSHOT_MONTH_EFFECTIVE_DAY_UNVERIFIED');}
+ return issues;
+}
+function freshness(format,options={}){
+ const key=keyOf(format),context=options.context||{},now=options.now===undefined?Date.now():Number(new Date(options.now)),validNow=Number.isFinite(now),today=validNow?new Date(now).toISOString().slice(0,10):null;
+ const snapshot=key?(own(context,'snapshot')?normalizeSnapshot(context.snapshot,key):getSnapshot(key)):null,meta=updateMeta.get(key)||{};
+ const fixedDate=date(context.historicalDate||context.date||policies[key]?.defaultHistoricalDate),historical=options.historical!==false&&!!fixedDate;
+ const checkedAt=timestamp(meta.snapshotIdentity===snapshot?.identity?meta.checkedAt:null),checked=checkedAt?Date.parse(checkedAt):NaN,ttlMs=Number.isFinite(options.ttlMs)&&options.ttlMs>=0?options.ttlMs:DEFAULT_TTL_MS;
+ const checkedFresh=validNow&&Number.isFinite(checked)&&checked<=now&&now-checked<ttlMs,usable=!!snapshot?.complete&&!timingIssues(snapshot,fixedDate||today||'',historical).length;
+ const online=options.online!==undefined?options.online:W.navigator?.onLine!==false,stale=!historical&&!checkedFresh;
+ let status=!snapshot?.complete?'PENDING_NO_VALID_SNAPSHOT':!usable?'PENDING_EFFECTIVE_DATE':historical?'HISTORICAL_FIXED_SNAPSHOT':stale?'CACHED_STALE':'CHECKED_TECHNICAL_SNAPSHOT';
+ if(!online&&!historical)status=snapshot?.complete?(stale?'OFFLINE_CACHED_STALE':'OFFLINE_CACHED_RECENT_CHECK'):'OFFLINE_NO_SNAPSHOT';
+ else if(meta.lastStatus==='FAILED'&&!historical)status=snapshot?.complete?'CHECK_FAILED_USING_LAST_GOOD':'CHECK_FAILED_NO_SNAPSHOT';
+ return{format:key,status,usable,stale,offline:!online,checkedAt,lastAttemptAt:meta.lastAttemptAt||null,lastFailure:meta.lastFailure||null,providerId:meta.providerId||snapshot?.providerId||null,providerAvailable:providers.has(key),version:snapshot?.version||null,providerVersion:snapshot?.providerVersion||null,effectiveDate:snapshot?.effectiveDate||null,effectiveMonth:snapshot?.effectiveMonth||null,datePrecision:snapshot?.datePrecision||null,historical,selectedDate:fixedDate,asOfDate:today,ttlMs,ageMs:validNow&&Number.isFinite(checked)?Math.max(0,now-checked):null,clockValid:validNow&&(!checkedAt||checked<=now),currentListProven:false,officiallyCertified:false};
+}
+function registerProvider(format,provider){const key=keyOf(format);if(!key||typeof provider!=='function')throw Error('INVALID_SNAPSHOT_PROVIDER');providers.set(key,provider);return{pass:true,format:key};}
+function publish(key,value){snapshots.set(key,clone(value));changed(key);const profile=W.BANLIST_PROFILES?.[key];if(profile){profile.data=clone(value.data);for(const field of ['effectiveDate','effectiveMonth','datePrecision','mode','source','version','checkedAt','providerVersion','providerId','sourceCommit','contentSha256','retrievalMode'])profile[field]=value[field];profile.date=value.effectiveDate;profile.officialEffective=value.effectiveDate;}emit(key,'snapshot-installed');}
+async function metadata(key,patch){const previous=updateMeta.get(key)||{},next={...previous,...patch};try{if(W.YGOUpdateStore){await W.YGOUpdateStore.ready;await W.YGOUpdateStore.setMeta('formats:'+key,next);}}catch(error){next.metadataPersistenceError=String(error?.message||error)}updateMeta.set(key,next);return next;}
+function serialized(key,task){const previous=mutations.get(key)||Promise.resolve(),job=previous.catch(()=>{}).then(task);mutations.set(key,job);return job.finally(()=>{if(mutations.get(key)===job)mutations.delete(key)});}
+function validateSnapshot(format,input,options={}){
+ const key=keyOf(format),issues=[];if(!key)return{pass:false,status:'UNKNOWN_FORMAT',issues:['UNKNOWN_FORMAT']};
+ const snapshot=normalizeSnapshot(input,key),now=options.now===undefined?Date.now():Number(new Date(options.now)),today=Number.isFinite(now)?new Date(now).toISOString().slice(0,10):null;
+ issues.push(...snapshot.issues);if(!today)issues.push('INVALID_UPDATE_CLOCK');else if(timingIssues(snapshot,today).includes('SNAPSHOT_NOT_YET_EFFECTIVE'))issues.push('SNAPSHOT_NOT_YET_EFFECTIVE');
+ if(input?.checkedAt!=null&&(!timestamp(input.checkedAt)||Date.parse(input.checkedAt)>now))issues.push('INVALID_CHECKED_AT');
+ if(input?.sourceCommit!=null&&!/^[a-f0-9]{40}$/.test(String(input.sourceCommit)))issues.push('INVALID_SOURCE_COMMIT');
+ if(input?.contentSha256!=null&&!/^[a-f0-9]{64}$/.test(String(input.contentSha256)))issues.push('INVALID_CONTENT_SHA256');
+ const identity=snapshotIdentity(snapshot,key);if(options.requireIdentity&&input?.identity!==identity)issues.push('SNAPSHOT_IDENTITY_MISMATCH');
+ return{pass:snapshot.complete&&issues.length===0,status:issues.length?'INVALID_SNAPSHOT':'VALID_SNAPSHOT',issues:[...new Set(issues)],snapshot:{...snapshot,identity},identity,officiallyCertified:false,currentListProven:false};
+}
+async function installSnapshot(format,input,options={}){
+ const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};
+ return serialized(key,async()=>{
+  seedSnapshots();const previous=getSnapshot(key),generation=generations.get(key)||0,candidate=normalizeSnapshot(input,key),now=options.now===undefined?Date.now():Number(new Date(options.now)),today=Number.isFinite(now)?new Date(now).toISOString().slice(0,10):null;
+  const validation=validateSnapshot(key,input,options);if(!validation.pass)return{pass:false,status:'INVALID_SNAPSHOT',issues:validation.issues,previousPreserved:true};
+  if(!today||timingIssues(candidate,today).includes('SNAPSHOT_NOT_YET_EFFECTIVE'))return{pass:false,status:'SNAPSHOT_NOT_YET_EFFECTIVE',previousPreserved:true};
+  if(options.expectedGeneration!==undefined&&options.expectedGeneration!==generation)return{pass:false,status:'SNAPSHOT_CHANGED_DURING_REFRESH',previousPreserved:true};
+  const checkedAt=timestamp(input.checkedAt);if(checkedAt&&Date.parse(checkedAt)>now)return{pass:false,status:'INVALID_CHECKED_AT',previousPreserved:true};
+  const value={...candidate,identity:snapshotIdentity(candidate,key)},meta={...(updateMeta.get(key)||{}),checkedAt:options.managed?checkedAt:null,lastAttemptAt:options.managed?checkedAt:null,lastStatus:options.managed?'SUCCESS':'DECLARED',lastFailure:null,providerId:candidate.providerId||null,snapshotIdentity:value.identity};
+  try{
+   const store=W.YGOUpdateStore;if(options.persist!==false){if(!store)throw Error('DURABLE_UPDATE_STORE_UNAVAILABLE');await store.ready;
+    const unchanged=previous?.identity===value.identity||options.managed&&previous?.contentSha256&&previous.contentSha256===value.contentSha256&&snapshotIdentity({...previous,version:value.version,source:value.source},key)===value.identity;
+    if(unchanged){meta.snapshotIdentity=previous.identity;meta.lastProviderVersion=value.providerVersion;await store.setMeta('formats:'+key,meta);updateMeta.set(key,meta);return{pass:true,status:'SNAPSHOT_UNCHANGED',snapshot:previous,durable:true,previousPreserved:true,officialSourceCertified:false};}
+    await store.commit('formats:'+key,value,meta,{initialPrevious:previous});}
+   publish(key,value);updateMeta.set(key,meta);return{pass:true,status:'SNAPSHOT_INSTALLED',snapshot:clone(value),durable:options.persist!==false,previousPreserved:false,previous:previous?{version:previous.version,identity:previous.identity}:null,officialSourceCertified:false};
+  }catch(error){return{pass:false,status:'SNAPSHOT_PERSISTENCE_FAILED',error:String(error?.message||error),snapshot:previous,previousPreserved:true};}
+ });
+}
+async function restore(){
+ const store=W.YGOUpdateStore;if(!store)return{pass:true,status:'NO_UPDATE_STORE',restored:[],issues:[]};await store.ready;
+ const restored=[],issues=[];for(const key of Object.keys(policies)){try{const saved=await store.load('formats:'+key);if(saved.issues?.length)issues.push({format:key,issues:saved.issues});if(saved.current){const validation=validateSnapshot(key,saved.current,{requireIdentity:true});if(!validation.pass)throw Error(validation.issues.join(', '));const candidate=validation.snapshot;publish(key,{...candidate,identity:snapshotIdentity(candidate,key)});restored.push(key);}updateMeta.set(key,clone(saved.meta||{}));}catch(error){issues.push({format:key,error:String(error?.message||error)});}}
+ return{pass:issues.length===0,status:issues.length?'RESTORED_WITH_PENDING_ISSUES':'RESTORED',restored,issues};
+}
+async function rollbackSnapshot(format){
+ const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};
+ return serialized(key,async()=>{try{
+  const store=W.YGOUpdateStore;if(!store)throw Error('DURABLE_UPDATE_STORE_UNAVAILABLE');
+  const saved=await store.load('formats:'+key),validation=validateSnapshot(key,saved.previous,{requireIdentity:true});
+  if(!validation.pass)throw Error('NO_VALID_PREVIOUS_SNAPSHOT');
+  await store.rollback('formats:'+key,{expectedRevision:saved.revision});
+  publish(key,validation.snapshot);updateMeta.set(key,{...(saved.meta||{}),checkedAt:validation.snapshot.checkedAt,snapshotIdentity:validation.identity,lastStatus:'ROLLED_BACK'});
+  return{pass:true,status:'SNAPSHOT_ROLLED_BACK',snapshot:getSnapshot(key)};
+ }catch(error){return{pass:false,status:'SNAPSHOT_ROLLBACK_FAILED',error:String(error?.message||error),previousPreserved:true};}});
+}
+async function refreshSnapshot(format,loader,options={}){
+ const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};
+ if(refreshes.has(key))return refreshes.get(key);
+ seedSnapshots();const previous=getSnapshot(key),generation=generations.get(key)||0,profile=W.BANLIST_PROFILES?.[key],rawProfile=profile?clone(profile):null,rawData=profile?.data;
+ const job=(async()=>{const attempted=new Date(options.now===undefined?Date.now():Number(new Date(options.now))).toISOString();try{
+  if(!loader&&(options.online===false||W.navigator?.onLine===false)){await metadata(key,{lastAttemptAt:attempted,lastStatus:'OFFLINE'});return{pass:false,status:'OFFLINE_USING_LAST_GOOD',previousPreserved:!!previous,snapshot:previous};}
+  const staged=clone(profile||{format:key});delete staged.data;
+  const load=loader||providers.get(key);if(typeof load!=='function')throw Error('MANAGED_SNAPSHOT_PROVIDER_UNAVAILABLE');
+  const loaded=await load(staged,options);if(loaded?.pass===false)throw Error(loaded.error||loaded.status||'PROVIDER_FAILED');
+  const candidate=Array.isArray(loaded)?{...staged,data:loaded,format:key}:loader?{...staged,...(loaded?.snapshot||loaded),format:key}:{...(loaded?.snapshot||loaded),format:key};
+  if((generations.get(key)||0)!==generation)throw Error('SNAPSHOT_CHANGED_DURING_REFRESH');
+  const stored=await installSnapshot(key,candidate,{...options,managed:!loader,persist:options.persist??!loader,expectedGeneration:generation});if(!stored.pass)throw Error(stored.error||stored.issues?.join(', ')||stored.status);
+  return{...stored,status:'SNAPSHOT_REFRESHED'};
+ }catch(error){
+  const retained=getSnapshot(key);
+  const sameProfile=profile&&W.BANLIST_PROFILES?.[key]===profile&&(generations.get(key)||0)===generation;
+  const recoverMissing=sameProfile&&!Array.isArray(rawProfile.data)&&!Array.isArray(profile.data)&&retained;
+  if(sameProfile&&(loader&&Array.isArray(rawProfile.data)||recoverMissing)){
+   // Managed providers only receive a staged copy. Preserve the live profile,
+   // including legitimate passcode hydration while a request was pending.
+   // Explicit legacy loaders may mutate globals and need their raw rollback.
+   const restore=clone(loader?rawProfile:profile);
+   if(recoverMissing){
+    restore.data=clone(retained.data);
+    if(!date(restore.date))restore.date=retained.effectiveDate;
+    for(const field of ['officialEffective','source','version','effectiveDate','effectiveMonth','datePrecision','mode'])if(!own(restore,field))restore[field]=field==='officialEffective'?retained.effectiveDate:retained[field];
+   }
+   if(JSON.stringify(profile)!==JSON.stringify(restore)){
+    if(Array.isArray(rawData)&&JSON.stringify(rawData)===JSON.stringify(rawProfile.data))restore.data=rawData;
+    for(const field of Object.keys(profile))delete profile[field];
+    Object.assign(profile,restore);
+   }
+  }
+  if((generations.get(key)||0)===generation)await metadata(key,{lastAttemptAt:attempted,lastStatus:'FAILED',lastFailure:String(error?.message||error)});
+  return{pass:false,status:previous?'REFRESH_FAILED_USING_PREVIOUS_SNAPSHOT':'REFRESH_FAILED_NO_USABLE_SNAPSHOT',error:String(error?.message||error),previousPreserved:!!previous,snapshot:retained};
+ }finally{refreshes.delete(key)}})();refreshes.set(key,job);return job;
+}
+async function refreshStaleSnapshots(options={}){await ready;const keys=options.formats||[...providers.keys()],results=[];for(const format of keys){const key=keyOf(format),state=freshness(key,{...options,historical:false});if(!key||!providers.has(key)){results.push({format:key||format,pass:false,status:'PENDING_UNSUPPORTED_PROVIDER'});continue}if(!options.force&&!state.stale){results.push({format:key,pass:true,status:'CHECK_NOT_DUE',freshness:state});continue}results.push({format:key,...await refreshSnapshot(key,null,options)});}return{pass:results.every(x=>x.pass),results};}
+function installSnapshotGuard(){
+ seedSnapshots();const base=W.fetchBanData;if(typeof base!=='function'||base.__ygoFormatsGuard)return false;
+ W.__YGO_FORMAT_BASE_FETCH=base;
+ const guard=async function(profile){const pair=Object.entries(W.BANLIST_PROFILES||{}).find(([,value])=>value===profile),key=keyOf(pair?.[0]||profile?.format);if(!key)throw Error('UNMANAGED_BANLIST_PROFILE_PENDING');await ready;const cached=getSnapshot(key);if(cached?.complete){profile.data=clone(cached.data);return clone(cached.data);}const error=Error('NO_VALID_MANAGED_BANLIST_SNAPSHOT');error.previousSnapshotPreserved=false;throw error;};
+ guard.__ygoFormatsGuard=true;W.fetchBanData=guard;return true;
+}
+const ready=Promise.resolve(W.__YGO_ENGINE_READY).then(async()=>{seedSnapshots();const result=await restore();installSnapshotGuard();if(typeof W.dispatchEvent==='function'&&typeof W.CustomEvent==='function')W.dispatchEvent(new W.CustomEvent('ygo-formats-ready'));return result;});
+W.YGOFormats=Object.freeze({version:'construction-formats-v2',ready,policies,references,keyOf,normalizeDate:date,normalizeSnapshot,validateSnapshot,validateDeck,snapshotIdentity,recordSnapshot,refreshSnapshot,installSnapshot,rollbackSnapshot,restore,registerProvider,freshness,refreshStaleSnapshots,availability,normalizePoolSnapshot,contextEvidence,restrictionEvidence,availabilityEvidence,installSnapshotGuard,getSnapshot,defaultTtlMs:DEFAULT_TTL_MS});
+ready.catch(()=>{});
+})();

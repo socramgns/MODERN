@@ -1,0 +1,63 @@
+{
+  "schema": "ygo-r28-evidence-index/v1",
+  "revision": "2026.12-stable.28",
+  "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "records": [
+    {
+      "path": "evidence/revision28/baseline/format-event-baseline-results.json",
+      "bytes": 17749,
+      "sha256": "f27233e023491aee5f25553eadc6d3b006339337f9bdd924bb4e68431cc41342"
+    },
+    {
+      "path": "evidence/revision28/baseline/format-snapshot-baseline-results.json",
+      "bytes": 7447,
+      "sha256": "ab3f540c7f217cb9bf4b421a38b80377ede6f096b46a049cf23ae8ac4d3ee895"
+    },
+    {
+      "path": "evidence/revision28/local/context-browser-results.json",
+      "bytes": 3485,
+      "sha256": "f26d86c1dfbc9fb6ad402519762afe71f7ccb6311b3228e59f67ce6c236f31e1"
+    },
+    {
+      "path": "evidence/revision28/local/end-to-end-results.json",
+      "bytes": 46548,
+      "sha256": "bccff855af97daaab0b33c392680bc879c14ce843c4bf160b9a98ecd96b253aa"
+    },
+    {
+      "path": "evidence/revision28/local/format-context-browser-results.json",
+      "bytes": 5701,
+      "sha256": "a8d2ef7af227db6cc60c1f01c798d7733b0816b07c8badb6ed9c271327d9dc88"
+    },
+    {
+      "path": "evidence/revision28/local/format-event-results.json",
+      "bytes": 5519,
+      "sha256": "ffb22c0352443f868dc43756080048d2202026e829bfffd9ce8bbcb3735c484c"
+    },
+    {
+      "path": "evidence/revision28/local/format-interface-results.json",
+      "bytes": 3630,
+      "sha256": "3188d26ec4f8ffaaff03122bd6bef23798633bc4ba49cc139a49a33f9d57fcad"
+    },
+    {
+      "path": "evidence/revision28/local/format-snapshot-results.json",
+      "bytes": 3315,
+      "sha256": "15cdf27a6446e0d05bc2aa4beccb24f19f1779ad802284f6395ede224cbbc7cd"
+    },
+    {
+      "path": "evidence/revision28/release-status.json",
+      "bytes": 787,
+      "sha256": "d3697df49ada9a90a55e985902d417f2a6ea53c95908065f7f1652dc44ab4cbe"
+    },
+    {
+      "path": "evidence/revision28/source-proof.json",
+      "bytes": 1223,
+      "sha256": "c063b495b2ff414820ed3e1893b83cfd6652b168648f982c20caa9fa6eb41bb5"
+    },
+    {
+      "path": "evidence/revision28/verification-source/accepted-r27-formats.js",
+      "bytes": 47711,
+      "sha256": "6bd1c2865e2a26c58ab7d833b9aedd31db03b453fb4db472da7121bddc77a15d"
+    }
+  ]
+}

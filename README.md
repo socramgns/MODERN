@@ -1,6 +1,10 @@
-# Analizador Yu-Gi-Oh · revisión 27
+# Analizador Yu-Gi-Oh · revisión 28
 
 La aplicación se entrega en **un único HTML sin comprimir**: catálogo, editor, importación y exportación, análisis estructural, probabilidades y laboratorio de jugadas. El usuario final sólo necesita abrir el archivo en un navegador.
+
+**R28 en verificación:** el mismo [HTML de desarrollo](Analizador_YuGiOh.html) corrige las declaraciones sin lista general, la coherencia de fechas y el contexto de eventos Speed Duel. Añade una plantilla descargable, diagnóstico y recuperación de sesiones anteriores como pendientes. [Uso y alcance R28](docs/REVISION_FORMATOS_R28.md). La aceptación de 115 grupos que sigue pertenece a R27; el runner R28 exige 118 grupos.
+
+**Última entrega aceptada: R27.**
 
 **R27 verificada:** [descargar Analizador_YuGiOh.html](https://github.com/socramgns/MODERN/raw/d85d235fd2dd1aa40ba7eb80607492d32311efeb/Analizador_YuGiOh.html?download=1) · [CI completo](https://github.com/socramgns/MODERN/actions/runs/47178813318), **115/115 grupos**. La descarga del feed se contrastó por separado con los bytes aceptados. Build `32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12`; SHA-256 `5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5`; **9.311.159 bytes**, **145 archivos JavaScript** y **32 ejemplos**.
 

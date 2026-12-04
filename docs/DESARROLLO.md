@@ -1,4 +1,8 @@
-# Desarrollo y entrega · revisión 27
+# Desarrollo y entrega · revisión 28
+
+R28 añade `node tests/format_snapshot_r28.cjs`, `node tests/format_event_r28.cjs` y `python tests/format_context_r28_browser.py`. Conserva los 113 comandos de R27, sus argumentos y orden; exige 118 grupos contando sintaxis y conservación del HTML. [Contratos y límites](REVISION_FORMATOS_R28.md). Los bytes y la aceptación documentados a continuación pertenecen a R27; no se atribuyen a R28.
+
+## Referencia de la entrega aceptada R27
 
 El HTML único se genera desde `src`, `manifest.json` y `tools/build.py`. El usuario final no necesita herramientas de desarrollo. Build `32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12`; SHA-256 `5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5`; **9.311.159 bytes**, **145 archivos JavaScript** y **32 ejemplos**.
 

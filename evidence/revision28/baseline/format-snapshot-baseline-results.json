@@ -1,0 +1,91 @@
+{
+  "schema": "ygo-format-snapshot-r28-tests/v1",
+  "pass": false,
+  "groups": 18,
+  "tests": [
+    {
+      "name": "Valid day snapshots remain stable across JSON normalization and retain exact dates",
+      "pass": true
+    },
+    {
+      "name": "Equivalent effectiveDate, officialEffective and legacy DD/MM/YYYY aliases agree",
+      "pass": true
+    },
+    {
+      "name": "Empty or null date aliases do not invalidate an otherwise dated legacy list",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:38:128\n    at test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:40)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:36:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "name": "Month-only provider snapshots retain null day precision through JSON round trips",
+      "pass": true
+    },
+    {
+      "name": "A supplied month never invents its effective day or resolves uncertainty within that month",
+      "pass": true
+    },
+    {
+      "name": "Boolean noGeneralList is usable only in event-context Speed Duel without inventing a date",
+      "pass": true
+    },
+    {
+      "name": "No-general-list truthy and null impostors cannot remove date and version requirements",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at invalidAgain (/workspace/MODERN/tests/format_snapshot_r28.cjs:23:60)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:62:21\n    at test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:40)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:59:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "name": "Explicit complete declarations reject all non-boolean values even on dated nonempty lists",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at invalidAgain (/workspace/MODERN/tests/format_snapshot_r28.cjs:23:60)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:66:82\n    at test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:40)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:65:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "name": "Explicit false noGeneralList never exempts date/version or completeness",
+      "pass": true
+    },
+    {
+      "name": "Every non-event construction format rejects noGeneralList even with dates and no rows",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at invalidAgain (/workspace/MODERN/tests/format_snapshot_r28.cjs:23:60)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:77:60\n    at test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:40)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:75:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "name": "A true Speed Duel no-general-list declaration cannot carry restriction rows or incomplete data",
+      "pass": true
+    },
+    {
+      "name": "Invalid declared day aliases cannot silently downgrade to a supplied valid month",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at invalidAgain (/workspace/MODERN/tests/format_snapshot_r28.cjs:23:60)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:86:96\n    at test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:40)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:84:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "name": "An invalid secondary day rejects a list even when the preferred alias is a valid day",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at invalidAgain (/workspace/MODERN/tests/format_snapshot_r28.cjs:23:60)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:90:69\n    at test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:40)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:89:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "name": "Contradictory valid date aliases reject every pair and preserve rejection after normalization",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at invalidAgain (/workspace/MODERN/tests/format_snapshot_r28.cjs:23:60)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:94:116\n    at test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:40)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:92:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "name": "A valid day alias incompatible with effectiveMonth is rejected even with explicit null primary day",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at invalidAgain (/workspace/MODERN/tests/format_snapshot_r28.cjs:23:60)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:98:140\n    at test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:40)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:97:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "name": "Invalid declarations remain pending and cannot apply provided prohibitions in deck evaluation",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:107:11\n    at test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:40)\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:104:8\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "name": "recordSnapshot rejects malformed declarations without replacing the previous list",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:112:88\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:34)\n    at async /workspace/MODERN/tests/format_snapshot_r28.cjs:110:2"
+    },
+    {
+      "name": "Invalid installation preserves both durable snapshots and live prior context",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/format_snapshot_r28.cjs:119:105\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async test (/workspace/MODERN/tests/format_snapshot_r28.cjs:26:34)\n    at async /workspace/MODERN/tests/format_snapshot_r28.cjs:114:2"
+    }
+  ],
+  "scope": "SYNTHETIC_DECLARED_INPUTS_REAL_NORMALIZER_AND_CONSUMERS_NOT_OFFICIAL_AVAILABILITY_OR_LIVE_TRANSPORT"
+}

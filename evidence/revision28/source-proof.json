@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-r28-source-proof/v1",
+  "pass": true,
+  "previousAcceptedSource": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "runnerSha256": "dffbf8a7bbe0b7e0435ba51c9f9830141e5a8e38823bce0e64cf583fecad9a42",
+  "previousCommandGroupsRetained": 113,
+  "newCommandGroups": 3,
+  "totalCommandGroups": 116,
+  "requiredGroups": 118,
+  "commandArgumentsAndRelativeOrderPreserved": true,
+  "workflowAndPublisherUnchanged": true,
+  "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "sourceFiles": {
+    "src/app/formats.js": "dc745e7410f0a377f8c901933b624e853adba9ec16b91dc5191ffec3321a5f45",
+    "src/app/format-editor.js": "680b0b29a43732c9cfb1798468fc257e2f87b16fdc25342a21f3a6c2aaaf9c3a",
+    "src/app/ui-state.js": "b052086dd1c64a6d4fea43efee2916969dc8c557b9d3048cfba73f9f0c2d0004",
+    ".github/workflows/verify-html.yml": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
+    "tools/publish_update_feed.py": "adfc950c24e5ac33f8a1c93d4b246f92ac898ffbd7b3502aee474abc881020b8",
+    "tests/publish_update_feed.py": "8a167ee3bcf8ef2670f4a8de2eece4525f0feff903dcfd033ad730730446fc54"
+  }
+}

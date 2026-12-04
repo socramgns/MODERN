@@ -1,0 +1,26 @@
+{
+  "schema": "ygo-r28-release-status/v1",
+  "status": "LOCAL_VALIDATION_PASSED_REMOTE_CI_PENDING",
+  "revision": "2026.12-stable.28",
+  "buildId": "3af960517c392f250b919193a8b9c8903adf331e23b71120bd47ecd925bf295d",
+  "htmlSha256": "fa1139a397f46032d98091df29bcaf39c19df22b6a63fbe1eda2d3219ac39628",
+  "bytes": 9317977,
+  "requiredRemoteGroups": 118,
+  "remoteAccepted": false,
+  "previousAcceptedRevision": "2026.12-stable.27",
+  "previousAcceptedSource": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "criteriaVerified": 29,
+  "criteriaTotal": 32,
+  "criteriaClosedByR28": [],
+  "remainingCriteria": [
+    "C29",
+    "C30",
+    "C31"
+  ],
+  "globalEstimatePercent": 85,
+  "indicativeRangePercent": [
+    80,
+    90
+  ],
+  "competitiveScore": "STRUCTURAL_PROVISIONAL_BY_USER_REQUEST"
+}
