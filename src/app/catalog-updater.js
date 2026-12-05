@@ -22,6 +22,7 @@
 
   const clone = value => JSON.parse(JSON.stringify(value));
   function fail(code, message, status) { const error = new Error(message || code); error.code = code; if (status) error.status = status; throw error; }
+  function requireActive(config) { if (config.signal?.aborted) fail('ABORTED','Catalogue update was cancelled'); }
   function integer(value, min, max) { return typeof value === 'number' && Number.isInteger(value) && value >= min && value <= max; }
   function sourceURL(commit, file) { return RAW + commit + '/' + file; }
   function errorResult(error, checkedAt) {
@@ -98,6 +99,7 @@
       const identityLength = encoding === 'identity' || (!encoding && response.type !== 'cors');
       if (declared !== null && identityLength && bytes.byteLength !== declared) fail('INCOMPLETE_DOWNLOAD');
       if (!bytes.byteLength) fail('EMPTY_DOWNLOAD');
+      requireActive(config);
       return bytes;
     } finally {
       clearTimeout(timer);
@@ -127,10 +129,11 @@
       config = controls(options);
       const current = await catalog();
       let sourceCommit;
-      try { sourceCommit = await discover(config); }
+      try { sourceCommit = await discover(config); requireActive(config); }
       catch (error) {
         if (!discoveryFallbackAllowed(error,config)) throw error;
         const result = await prepareDownload(current,null,config,options);
+        requireActive(config);
         if (result.status === 'candidate') {
           pendingCandidate = {payload:result.payload,activeHash:current.status().cardsSha256,testFetcher:config.testFetcher};
           return {...result,status:'available',payload:undefined,sourceAPIFailure:{status:error.status||null,code:error.code||error.name},sourceAPI:API};
@@ -324,7 +327,8 @@
         total += bytes.byteLength;
         if (total > MAX_TOTAL) fail('TOTAL_SOURCE_SIZE_LIMIT');
         sqliteHeader(bytes);
-        const sha = await sha256(bytes), receipt = expected.get(file);
+        const sha = await sha256(bytes); requireActive(config);
+        const receipt = expected.get(file);
         if (receipt && (receipt.sha256 !== sha || receipt.bytes !== bytes.byteLength)) fail('SOURCE_RECEIPT_MISMATCH',file + ' does not match the saved immutable source receipt');
         downloads.push({file,bytes,sha});
       }
@@ -336,18 +340,23 @@
           const bytes = await boundedFetch(sourceURL('master',file),MAX_SOURCE,config);
           sqliteHeader(bytes);
           second.push({file,sha256:await sha256(bytes)});
+          requireActive(config);
         }
         const secondHashes = inventory(second);
         if (JSON.stringify(firstHashes) !== JSON.stringify(secondHashes)) fail('SOURCE_CHANGED_DURING_DOWNLOAD','The raw branch changed between complete reads');
         verification = {rounds:2,firstHashes,secondHashes};
         sourceVersion = 'sha256:' + await sha256(new TextEncoder().encode(JSON.stringify(firstHashes)));
+        requireActive(config);
         if (options.sourceVersion && options.sourceVersion !== sourceVersion) fail('SOURCE_CHANGED_SINCE_CHECK','The source inventory differs from the checked candidate');
         const priorVersion = prior.sources?.length === FILES.length ? 'sha256:' + await sha256(new TextEncoder().encode(JSON.stringify(inventory(prior.sources)))) : null;
+        requireActive(config);
         if (sourceVersion === priorVersion && options.force !== true) return {status:'unchanged',available:false,sourceCommit:null,
           sourceVersion,retrievalMode:'RAW_BRANCH_DOUBLE_READ',verification,checkedAt:config.checkedAt,sourceRepository:REPOSITORY};
       }
       const SQL = await sqlite();
+      requireActive(config);
       const payload = await candidate(current,commit,config,downloads,SQL,verification,sourceVersion);
+      requireActive(config);
       return {status:'candidate',available:true,payload,sourceCommit:commit,sourceVersion,retrievalMode:payload.retrievalMode,
         checkedAt:config.checkedAt,sourceRepository:REPOSITORY};
   }
@@ -362,6 +371,9 @@
         try { commit = await discover(config); }
         catch (error) { if (!discoveryFallbackAllowed(error,config)) throw error; commit = null; }
       }
+      // A cached candidate is still a download result. Cancellation must be
+      // checked before returning its payload, including after catalog.ready.
+      requireActive(config);
       if (commit === null && options.force !== true && pendingCandidate && pendingCandidate.activeHash === current.status().cardsSha256 &&
           pendingCandidate.testFetcher === config.testFetcher && Date.parse(config.checkedAt) >= Date.parse(pendingCandidate.payload.checkedAt) &&
           Date.parse(config.checkedAt)-Date.parse(pendingCandidate.payload.checkedAt) < 300000 &&
@@ -370,7 +382,9 @@
         return {status:'candidate',available:true,payload,sourceCommit:null,sourceVersion:payload.sourceVersion,
           retrievalMode:payload.retrievalMode,checkedAt:payload.checkedAt,sourceRepository:REPOSITORY};
       }
-      return await prepareDownload(current,commit,config,options);
+      const result = await prepareDownload(current,commit,config,options);
+      requireActive(config);
+      return result;
     } catch (error) { return errorResult(error,config?.checkedAt || new Date().toISOString()); }
   }
 

@@ -1,0 +1,109 @@
+{
+  "schema": "ygo-r283-independent-catalog-final-guard/v1",
+  "observedAt": "2026-12-05T21:22:47.140643+00:00",
+  "pass": true,
+  "checks": {
+    "baseline_exposes_candidate_after_final_validation_abort": true,
+    "fixed_returns_aborted_without_candidate": true,
+    "neither_probe_installs_data": true,
+    "transport_suite_all_21_groups_pass": true,
+    "all_six_target_files_parse": true
+  },
+  "sourceFiles": {
+    "src/app/catalog-updater.js": "3bb4165d8857b04ec3109f8756c83c3d2aaedaaaea5cacc3fc8440a28956b7f9",
+    "tests/catalog_updater.cjs": "ff19cf0184236eb8248cb703f78e623a5a80ca468b3019a1eed54196515b2d73",
+    "src/app/app-updater.js": "870aea53a280dc4335dadf63f7b7e1e7f405f5db519225c93ffdabec11dc52b2",
+    "tests/app_updates.cjs": "cf2974ef43b5350dfdb395518de8c6eee6aa2a7e4fc8d1a6f794384370cf5f43",
+    "src/app/banlist-updater.js": "438160fc5ea57be65ed7d8aa49f5ae785126572a21b1b4b60b7c3383fbd6fd2e",
+    "tests/banlist_updates.cjs": "154b78b24c366c0ec22dbceffd91d0736e053fc16f557a36dabc72335618a3f9"
+  },
+  "baseline": {
+    "sourcePath": "/workspace/r28-validation/r283-cancellation/baseline-catalog-updater.js",
+    "sourceSha256": "149feded925af12b47794398523e31758bb6f8de35a63705b579944c19993a0b",
+    "probe": {
+      "probe": "catalogue_abort_during_final_candidate_validation",
+      "aborted": true,
+      "status": "candidate",
+      "available": true,
+      "payloadReturned": true,
+      "validated": 1,
+      "installations": 0,
+      "networkRequests": 5,
+      "liveNetwork": false
+    },
+    "independentCounterproofGroups": 1
+  },
+  "afterFix": {
+    "probe": {
+      "probe": "catalogue_abort_during_final_candidate_validation",
+      "aborted": true,
+      "status": "error",
+      "available": false,
+      "payloadReturned": false,
+      "validated": 1,
+      "installations": 0,
+      "networkRequests": 5,
+      "liveNetwork": false
+    },
+    "suite": {
+      "pass": true,
+      "groups": 21,
+      "sqliteVersion": "SQL.js 1.14.2",
+      "realCachedSourceBytes": true,
+      "liveNetworkUsed": false
+    },
+    "addedRegressionGroups": 3,
+    "addedCases": [
+      "abort-during-final-validation-direct-and-fallback-no-cache-entry",
+      "abort-after-discovery-body-no-available-version",
+      "abort-during-last-raw-inventory-digest-no-unchanged-result"
+    ]
+  },
+  "applicationAndBanlistSuitesObserved": {
+    "application": {
+      "pass": true,
+      "groups": 37
+    },
+    "banlist": {
+      "pass": true,
+      "groups": 45
+    }
+  },
+  "syntaxChecks": [
+    {
+      "path": "src/app/catalog-updater.js",
+      "pass": true
+    },
+    {
+      "path": "tests/catalog_updater.cjs",
+      "pass": true
+    },
+    {
+      "path": "src/app/app-updater.js",
+      "pass": true
+    },
+    {
+      "path": "tests/app_updates.cjs",
+      "pass": true
+    },
+    {
+      "path": "src/app/banlist-updater.js",
+      "pass": true
+    },
+    {
+      "path": "tests/banlist_updates.cjs",
+      "pass": true
+    }
+  ],
+  "runtimeSourceFilesChanged": [
+    "src/app/catalog-updater.js"
+  ],
+  "testFilesChanged": [
+    "tests/catalog_updater.cjs"
+  ],
+  "liveNetworkUsed": false,
+  "compiledHtmlTested": false,
+  "gitMutations": false,
+  "browserUsed": false,
+  "scope": "SOURCE_TRANSPORT_CANCELLATION_CONTRACT_AND_SYNTHETIC_SQLITE_FIXTURES_NOT_DELIVERED_HTML_OR_OFFICIAL_DATA"
+}

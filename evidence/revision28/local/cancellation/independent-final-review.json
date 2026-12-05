@@ -1,0 +1,64 @@
+{
+  "schema": "ygo-r283-independent-final-cancellation-review/v1",
+  "observedAt": "2026-12-05T21:23:26.904851+00:00",
+  "pass": true,
+  "sourceFiles": {
+    "src/app/updates.js": "4b81a0f8eaefd52ee005fe2c6d98024093a6dc53af6f8181d142c2dabd7ac4fe",
+    "src/app/formats.js": "17ba7caa4455d636a87230ff73f65daeacb1940638fceebc45be4da8a1556fc8",
+    "src/app/catalog.js": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6",
+    "src/app/catalog-updater.js": "3bb4165d8857b04ec3109f8756c83c3d2aaedaaaea5cacc3fc8440a28956b7f9",
+    "tests/catalog_updater.cjs": "ff19cf0184236eb8248cb703f78e623a5a80ca468b3019a1eed54196515b2d73",
+    "src/app/app-updater.js": "870aea53a280dc4335dadf63f7b7e1e7f405f5db519225c93ffdabec11dc52b2",
+    "tests/app_updates.cjs": "cf2974ef43b5350dfdb395518de8c6eee6aa2a7e4fc8d1a6f794384370cf5f43",
+    "src/app/banlist-updater.js": "438160fc5ea57be65ed7d8aa49f5ae785126572a21b1b4b60b7c3383fbd6fd2e",
+    "tests/banlist_updates.cjs": "154b78b24c366c0ec22dbceffd91d0736e053fc16f557a36dabc72335618a3f9"
+  },
+  "actualSourceMatchesReviewedHashes": {
+    "src/app/updates.js": true,
+    "src/app/formats.js": true,
+    "src/app/catalog.js": true,
+    "src/app/catalog-updater.js": true,
+    "tests/catalog_updater.cjs": true,
+    "src/app/app-updater.js": true,
+    "tests/app_updates.cjs": true,
+    "src/app/banlist-updater.js": true,
+    "tests/banlist_updates.cjs": true
+  },
+  "suites": [
+    {
+      "name": "coordinator",
+      "groups": 34,
+      "pass": true
+    },
+    {
+      "name": "catalogue-runtime",
+      "groups": 28,
+      "pass": true
+    },
+    {
+      "name": "banlist-and-format-refresh",
+      "groups": 45,
+      "pass": true
+    },
+    {
+      "name": "application-updater",
+      "groups": 37,
+      "pass": true
+    },
+    {
+      "name": "catalogue-transport",
+      "groups": 21,
+      "pass": true
+    }
+  ],
+  "sourceModuleReviewOnly": true,
+  "compiledHtmlTested": false,
+  "remoteCiAccepted": false,
+  "nativeBrowserTested": false,
+  "scoreRemainsProvisional": true,
+  "reviewReceipts": [
+    "independent-local-review.json",
+    "independent-catalog-final-guard.json"
+  ],
+  "scope": "CURRENT_CANCELLATION_FIX_ONLY_NO_UNIVERSAL_ENGINE_COVERAGE_OR_RELEASE_ACCEPTANCE"
+}

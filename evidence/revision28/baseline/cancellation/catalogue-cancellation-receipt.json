@@ -1,0 +1,29 @@
+{
+  "schema": "ygo-r283-catalogue-cancellation-fix/v1",
+  "pass": true,
+  "observedAt": "2026-12-05T04:56:16.319916+00:00",
+  "sourceFiles": {
+    "src/app/catalog.js": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6",
+    "tests/catalog_runtime_updates.cjs": "cb5a20461666d4f20b7c9b9e9bc108ceef83058b378c1dbd2507ca3cfaadc199"
+  },
+  "groups": 28,
+  "originalGroupsRetained": 24,
+  "newRegressionGroups": 4,
+  "baseline": {
+    "originalPassedGroups": 24,
+    "firstNewRegressionFailed": true,
+    "remainingNewGroupsNotReached": 3,
+    "log": "/workspace/r28-validation/r283-cancellation/catalogue-before-fix.log"
+  },
+  "checks": {
+    "preAbortedInstallPreservesSlotsAndLiveData": true,
+    "abortDuringValidationDigestPreventsCommit": true,
+    "abortAfterStoreReadPreventsCommit": true,
+    "abortAfterInvokedCommitCompletesDurablePublication": true,
+    "noCancellationRollbackInvented": true,
+    "existingPublicationFailureRecoveryAndCASPreserved": true,
+    "originalTestPrefixUnchanged": true
+  },
+  "boundary": "Cancellation prevents submission up to the final check immediately before store.commit; an invoked commit is completed and published, with cancellationRequestedAfterCommit:true if cancellation arrives during it.",
+  "scope": "Actual catalogue and update-store modules with atomic IndexedDB double; no browser, network, HTML build or release acceptance claim."
+}

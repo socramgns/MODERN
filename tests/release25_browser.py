@@ -135,6 +135,7 @@ def run(url=None, evidence_dir=None, fixtures_dir=None, catalog_dir=None):
     assert urlparse(target).scheme in ('http', 'https'), 'Use a secure route-fulfilled document origin'
     checks, details, errors, blocked, requests, responses, exports = [], {}, [], [], [], [], []
     transport = {'catalogue': 'valid', 'lists': 'valid', 'application': 'valid'}
+    held_application_routes = []
 
     def check(name, passed, detail=None):
         checks.append({'name': name, 'pass': bool(passed)})
@@ -244,6 +245,9 @@ def run(url=None, evidence_dir=None, fixtures_dir=None, catalog_dir=None):
             elif requested == 'https://raw.githubusercontent.com/socramgns/MODERN/' + FEED_COMMIT + '/app-version.json':
                 fulfill(route, encoded(feed), 'application/json')
             elif requested == 'https://raw.githubusercontent.com/socramgns/MODERN/' + FEED_COMMIT + '/Analizador_YuGiOh.html':
+                if transport['application'] == 'cancel-pending':
+                    held_application_routes.append(route)
+                    return
                 body = next_html
                 if transport['application'] == 'hash':
                     body = body.replace(b'Synthetic verified', b'SYNTHETIC verified')
@@ -346,6 +350,43 @@ def run(url=None, evidence_dir=None, fixtures_dir=None, catalog_dir=None):
             page.locator('.deck-tab[data-zone="main"]').click()
             page.locator('#catalog .catalog-draggable').filter(has_text=NEW_NAME).locator('.ygo-catalog-add').click()
             page.wait_for_function('()=>deckState.main.some(c=>c.id===99999991)')
+            # Hold a real browser request, cancel through the rendered button,
+            # then offer the matching body late. It must never become a download.
+            before_cancel = read(page)
+            stored_before_cancel = native_storage_digest(page)
+            cancelled_downloads = []
+            cancellation_listener = lambda download: cancelled_downloads.append(download.suggested_filename)
+            page.on('download', cancellation_listener)
+            transport['application'] = 'cancel-pending'
+            page.locator('#ygoUpdatesDownloadApplication').click()
+            deadline = time.monotonic() + 15
+            while not held_application_routes and time.monotonic() < deadline:
+                page.wait_for_timeout(25)
+            assert held_application_routes, 'The actual program request must start before cancellation'
+            page.locator('#ygoUpdatesCancel').click()
+            late_response_rejected = False
+            for held in held_application_routes:
+                try:
+                    fulfill(held, next_html, 'text/html; charset=utf-8')
+                except Exception:
+                    # An aborted native request may already have lost its route.
+                    late_response_rejected = True
+            held_application_routes.clear()
+            settled(page)
+            page.wait_for_timeout(100)
+            page.remove_listener('download', cancellation_listener)
+            cancelled = read(page)
+            check('gui_cancelled_html_request_never_downloads_late_verified_bytes_or_changes_storage',
+                  not cancelled_downloads and cancelled['updates']['last']['status'] == 'UPDATE_CANCELLED'
+                  and cancelled['updates']['busy'] is False
+                  and page.locator('#ygoUpdatesCancel').is_disabled()
+                  and not page.locator('#ygoUpdatesDownloadApplication').is_disabled()
+                  and 'cancelada' in page.locator('#ygoUpdatesStatus').inner_text().lower()
+                  and cancelled['deck'] == before_cancel['deck']
+                  and cancelled['catalogue'] == before_cancel['catalogue']
+                  and native_storage_digest(page) == stored_before_cancel
+                  and cancelled['build'] == build['buildId'] and cancelled['executed'] is False,
+                  {'downloads': cancelled_downloads, 'lateResponseRouteUnavailable': late_response_rejected})
             transport['application'] = 'compressed'
             html_url = 'https://raw.githubusercontent.com/socramgns/MODERN/' + FEED_COMMIT + '/Analizador_YuGiOh.html'
             # This is an ordinary read-only fetch, using the browser's actual CORS header filtering.

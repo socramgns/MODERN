@@ -263,6 +263,34 @@ async function expectError(h,data,code,options = {}) {
     const identity=async(url,init)=>{const response=await fetch(url,init);response.headers.set('content-encoding','identity');return response};
     assert.equal((await harness({testMode:false,fetch:identity}).updater.download({sourceCommit:commit})).error.code,'INCOMPLETE_DOWNLOAD');
   });
+  await group('a cancelled cached raw candidate download returns no payload and preserves the reusable cache',async()=>{
+    const fetch=fakeFetch(data,{raw:true,apiStatus:403}),h=harness({testMode:false,fetch});
+    const checked=await h.updater.check();assert.equal(checked.status,'available',JSON.stringify(checked));assert.equal(checked.sourceCommit,null);assert.equal(fetch.calls.length,11);
+    const active=h.window.YGODataCatalog.status().cardsSha256,validated=h.validated(),controller=new AbortController();controller.abort(Error('USER_CANCELLED'));
+    const cancelled=await h.updater.download({sourceCommit:null,sourceVersion:checked.sourceVersion,signal:controller.signal});
+    assert.equal(cancelled.status,'error');assert.equal(cancelled.error.code,'ABORTED');assert.equal(cancelled.available,false);assert.equal(cancelled.payload,undefined);assert.equal(fetch.calls.length,11);assert.equal(h.validated(),validated);assert.equal(h.installations(),0);assert.equal(h.window.YGODataCatalog.status().cardsSha256,active);
+    const resumed=await h.updater.download({sourceCommit:null,sourceVersion:checked.sourceVersion});assert.equal(resumed.status,'candidate',JSON.stringify(resumed));assert.equal(resumed.sourceVersion,checked.sourceVersion);assert.equal(fetch.calls.length,11);assert.equal(h.installations(),0);
+  });
+  await group('cancellation during final validation exposes no candidate or fallback cache entry',async()=>{
+    for(const fallback of [false,true]){
+      const fetch=fakeFetch(data,fallback?{raw:true,apiStatus:403}:{}),h=harness({testMode:false,fetch}),controller=new AbortController(),validate=h.window.YGODataCatalog.validateRuntimeSnapshot;
+      let cancel=true;h.window.YGODataCatalog.validateRuntimeSnapshot=async payload=>{if(cancel)controller.abort();return validate(payload)};
+      const result=fallback?await h.updater.check({signal:controller.signal}):await h.updater.download({sourceCommit:commit,signal:controller.signal});
+      assert.equal(result.status,'error');assert.equal(result.error.code,'ABORTED');assert.equal(result.available,false);assert.equal(result.payload,undefined);assert.equal(h.validated(),1);assert.equal(h.installations(),0);
+      const requests=fetch.calls.length;assert.equal(requests,fallback?11:5);cancel=false;
+      const retried=await h.updater.download({sourceCommit:fallback?null:commit});assert.equal(retried.status,'candidate',JSON.stringify(retried));assert.equal(fetch.calls.length,requests+(fallback?10:5));assert.equal(h.validated(),2);assert.equal(h.installations(),0);
+    }
+  });
+  await group('cancellation after discovery body completion cannot announce an available version',async()=>{
+    const controller=new AbortController(),base=fakeFetch(data),fetch=async(url,init)=>{const response=await base(url,init);return{ok:response.ok,status:response.status,headers:response.headers,arrayBuffer:async()=>{const bytes=await response.arrayBuffer();controller.abort();return bytes}}},h=harness({testMode:false,fetch});
+    const result=await h.updater.check({signal:controller.signal});assert.equal(result.status,'error');assert.equal(result.error.code,'ABORTED');assert.equal(result.available,false);assert.equal(result.sourceCommit,undefined);assert.equal(result.payload,undefined);assert.equal(base.calls.length,1);assert.equal(h.validated(),0);assert.equal(h.installations(),0);
+  });
+  await group('cancellation during the final raw inventory digest cannot report unchanged',async()=>{
+    const initial=harness(),manifest=clone(initial.manifest);manifest.sources=files.map(file=>({file,sha256:sha(data[file])}));
+    const fetch=fakeFetch(data,{raw:true}),h=harness({testMode:false,fetch,manifest}),controller=new AbortController();let inventoryDigests=0;
+    h.window.crypto={subtle:{digest:async(algorithm,bytes)=>{if(new TextDecoder().decode(bytes).startsWith('[["cards')){inventoryDigests++;if(inventoryDigests===2)controller.abort()}return webcrypto.subtle.digest(algorithm,bytes)}}};
+    const result=await h.updater.download({sourceCommit:null,signal:controller.signal});assert.equal(inventoryDigests,2);assert.equal(result.status,'error');assert.equal(result.error.code,'ABORTED');assert.equal(result.available,false);assert.equal(result.payload,undefined);assert.equal(fetch.calls.length,10);assert.equal(h.validated(),0);assert.equal(h.installations(),0);
+  });
   if(process.env.YGO_CATALOG_LIVE_FIXTURE_DIR)await group('separately fetched real raw double-read bytes with actual runtime validator',async()=>{
     const manifest=JSON.parse(fs.readFileSync(path.join(root,'src/data/catalog-manifest.json'),'utf8'));
     const rows=JSON.parse(fs.readFileSync(path.join(root,'src/data/cards.json'),'utf8'));

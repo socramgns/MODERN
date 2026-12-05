@@ -9,10 +9,10 @@
   "requiredGroups": 119,
   "commandArgumentsAndRelativeOrderPreserved": true,
   "workflowAndPublisherUnchanged": true,
-  "buildId": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e",
-  "htmlSha256": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
+  "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+  "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
   "sourceFiles": {
-    "src/app/formats.js": "5202ace5ed1774187e092cc9955cfd002f908d23ffb655fde55faa2001a6a95b",
+    "src/app/formats.js": "17ba7caa4455d636a87230ff73f65daeacb1940638fceebc45be4da8a1556fc8",
     "src/app/format-editor.js": "680b0b29a43732c9cfb1798468fc257e2f87b16fdc25342a21f3a6c2aaaf9c3a",
     "src/app/ui-state.js": "b052086dd1c64a6d4fea43efee2916969dc8c557b9d3048cfba73f9f0c2d0004",
     ".github/workflows/verify-html.yml": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
@@ -21,7 +21,7 @@
     "tests/compatibility_browser.py": "1dc9f7055b1b33f56bb915771c3bd45a861634f3e81422dc8942fe4a7c6875db",
     "tests/compatibility_diagnostic.py": "94c82f2a5e69d3ec4b69d788ac5f167f0d92aafae35750e0c61bfc79be5255d1",
     ".github/workflows/diagnose-compatibility.yml": "ab05f7dc3b5c04774db0367646366de33c78c46e2332cf39a3186104f68b975a",
-    "src/app/updates.js": "31501ffda97abb10f944d2a3c0d8339a9994e5cd8c0ec4a9db0735f0a641e989",
+    "src/app/updates.js": "4b81a0f8eaefd52ee005fe2c6d98024093a6dc53af6f8181d142c2dabd7ac4fe",
     "tests/snapshot_identity_r28.cjs": "d074b4ae1d00f88cdd69b16e21f24079d27495cb9f7cf252285a8ef910e354ef",
     "tests/format_context_r28_browser.py": "5554ee9fea0c625ff1bb2f3c4d6d5918e30c22d9ea8bbe8f477cd68c0903761a",
     "tests/format_snapshot_r28.cjs": "e8166bcbbe83b0cabcd6e3f0a6186ae679aa2147b585c0920726a7b163c3b014",
@@ -35,7 +35,17 @@
     "src/data/official/tcg-2026-10-19-receipt.json": "98e288bce5639b857b54c555d3c934720eabcc6ae00701de8467463ad8f81461",
     "src/data/review/revision28/official-tcg-comparison-2026-12-04.json": "f46c7d4a01627753779aa805c2cc429db598af4c432f8cdc15ef2918e52016ce",
     "src/data/review/format-source-register-r23.json": "f427984541adeeddc758c08b129e348515da927ed4aa9725248bc917e2693ff9",
-    "tests/official_context_build.py": "24a6d2024669490c1e9561d84f0fcdae5b7c2899d90b35fc5a05c37cdaaec607"
+    "tests/official_context_build.py": "24a6d2024669490c1e9561d84f0fcdae5b7c2899d90b35fc5a05c37cdaaec607",
+    "src/app/app-updater.js": "870aea53a280dc4335dadf63f7b7e1e7f405f5db519225c93ffdabec11dc52b2",
+    "src/app/banlist-updater.js": "438160fc5ea57be65ed7d8aa49f5ae785126572a21b1b4b60b7c3383fbd6fd2e",
+    "src/app/catalog-updater.js": "3bb4165d8857b04ec3109f8756c83c3d2aaedaaaea5cacc3fc8440a28956b7f9",
+    "src/app/catalog.js": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6",
+    "tests/app_updates.cjs": "cf2974ef43b5350dfdb395518de8c6eee6aa2a7e4fc8d1a6f794384370cf5f43",
+    "tests/banlist_updates.cjs": "154b78b24c366c0ec22dbceffd91d0736e053fc16f557a36dabc72335618a3f9",
+    "tests/catalog_runtime_updates.cjs": "cb5a20461666d4f20b7c9b9e9bc108ceef83058b378c1dbd2507ca3cfaadc199",
+    "tests/catalog_updater.cjs": "ff19cf0184236eb8248cb703f78e623a5a80ca468b3019a1eed54196515b2d73",
+    "tests/updates_manager.cjs": "df9f622984ec73a019e986056509620745cab632ba899cb77c43250f7a1a899b",
+    "tests/release25_browser.py": "49d98e8842233f3fc41535bad6210c02948d149e8be1807a3682ac7b1b5b82b1"
   },
   "compatibilityRepair": {
     "previousRun": "https://github.com/socramgns/MODERN/actions/runs/47244726717",
@@ -133,5 +143,32 @@
     "remoteCauseConfirmed": false,
     "offlineStartupClaimedByHarness": false,
     "remoteAcceptancePending": true
+  },
+  "updateCancellationRepair": {
+    "status": "IMPLEMENTED_LOCAL_SOURCE_AND_NATIVE_GUI_PASSED",
+    "cancelledProgramReturnsNoDownloadPayload": true,
+    "preCommitCancellationPreservesInstalledDataAndPreviousPendingCandidate": true,
+    "postCommitResultsRemainPublishedAndIdentified": true,
+    "sharedWaiterDoesNotAbortOwner": true,
+    "cancelledCachedOrValidatedCatalogueReturnsNoPayload": true,
+    "sourceRegressionSuites": 14,
+    "nativeUpdateGuiChecks": 28,
+    "nativeUpdateAccessibilityChecks": 15,
+    "mainRunnerGroupsUnchanged": 119,
+    "ordinarySnapshotIdentityComparisonsRetained": 960,
+    "independentSourceReviewPassed": true,
+    "remoteAcceptancePending": true
+  },
+  "sameCompatibilityHarnessPreviouslyVerified": {
+    "sourceCommit": "dc8357ba7765bb38024bab7a18dde038d8917350",
+    "diagnosticRun": "47480604687",
+    "engines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "checksPerEngine": 14,
+    "directFileVerifiedAllThree": true,
+    "appliesToCurrentHtmlBytes": false
   }
 }

@@ -1,0 +1,80 @@
+{
+  "schema": "ygo-r28-snapshot-identity-tests/v1",
+  "pass": true,
+  "groups": 18,
+  "tests": [
+    {
+      "name": "Ordinary identities retain the exact R27 serialization for all ten modeled formats",
+      "pass": true
+    },
+    {
+      "name": "True no-list semantics produce a distinct explicit identity and remain declared rather than certified",
+      "pass": true
+    },
+    {
+      "name": "Durable false -> true installs semantic change and publishes the same flag",
+      "pass": true
+    },
+    {
+      "name": "Durable true -> false installs semantic change and publishes the same flag",
+      "pass": true
+    },
+    {
+      "name": "An actual unchanged declaration retains its durable history and publishes no replacement event",
+      "pass": true
+    },
+    {
+      "name": "Strict identity validation rejects a changed flag, including the formerly colliding legacy true flag",
+      "pass": true
+    },
+    {
+      "name": "Compatibility is exact, strict-boolean Speed only and never treats malformed identity as a migration",
+      "pass": true
+    },
+    {
+      "name": "Hash-verified legacy current and previous slots rebind without rewriting slots, revisions or history",
+      "pass": true
+    },
+    {
+      "name": "The undated legacy Speed default remains recoverable without inventing an effective day",
+      "pass": true
+    },
+    {
+      "name": "Synchronous restore and rollback listeners never observe recycled freshness during a rebind",
+      "pass": true
+    },
+    {
+      "name": "A corrupt full-payload store hash is rejected before legacy compatibility can publish",
+      "pass": true
+    },
+    {
+      "name": "A changed flag under a new identity is rejected even when its enclosing store hash is valid",
+      "pass": true
+    },
+    {
+      "name": "A valid legacy backup rebinds after its body hash, installs atomically and preserves deck identities",
+      "pass": true
+    },
+    {
+      "name": "Changing the flag without the global backup hash never invokes the compatibility validator",
+      "pass": true
+    },
+    {
+      "name": "A recomputed backup body hash cannot disguise an inconsistent new snapshot identity",
+      "pass": true
+    },
+    {
+      "name": "A rollback CAS conflict preserves the other tab write and the current live declaration",
+      "pass": true
+    },
+    {
+      "name": "A backup import CAS conflict preserves the newer format slot and reloads its declaration",
+      "pass": true
+    },
+    {
+      "name": "A storage failure does not publish the backup rebind or replace either durable slot",
+      "pass": true
+    }
+  ],
+  "scope": "REAL_STORE_FORMATS_CATALOGUE_AND_COORDINATOR_WITH_INDEXEDDB_DOUBLE_NOT_OFFICIAL_OR_BROWSER_DEVICE_CERTIFICATION"
+}

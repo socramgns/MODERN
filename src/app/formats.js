@@ -368,6 +368,8 @@ async function installSnapshot(format,input,options={}){
  const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};
  return serialized(key,async()=>{
   seedSnapshots();const previous=getSnapshot(key),generation=generations.get(key)||0,candidate=normalizeSnapshot(input,key),now=options.now===undefined?Date.now():Number(new Date(options.now)),today=Number.isFinite(now)?new Date(now).toISOString().slice(0,10):null;
+  const cancelled=()=>({pass:false,status:'SNAPSHOT_REFRESH_CANCELLED',error:'REQUEST_ABORTED',snapshot:previous,previousPreserved:true});
+  if(options.signal?.aborted)return cancelled();
   // A fresh installation is not a hash-verified legacy recovery route.
   const validation=validateSnapshot(key,input,{...options,allowLegacyNoGeneralListIdentity:false});if(!validation.pass)return{pass:false,status:'INVALID_SNAPSHOT',issues:validation.issues,previousPreserved:true};
   if(!today||timingIssues(candidate,today).includes('SNAPSHOT_NOT_YET_EFFECTIVE'))return{pass:false,status:'SNAPSHOT_NOT_YET_EFFECTIVE',previousPreserved:true};
@@ -377,10 +379,15 @@ async function installSnapshot(format,input,options={}){
   if(meta.legacyIdentityRebound===true){meta.legacyIdentityRebound=false;meta.legacySnapshotIdentity=null;}
   try{
    const store=W.YGOUpdateStore;if(options.persist!==false){if(!store)throw Error('DURABLE_UPDATE_STORE_UNAVAILABLE');await store.ready;
+    if(options.signal?.aborted)return cancelled();
     const unchanged=previous?.identity===value.identity||options.managed&&previous?.contentSha256&&previous.contentSha256===value.contentSha256&&snapshotIdentity({...previous,version:value.version,source:value.source},key)===value.identity;
-    if(unchanged){meta.snapshotIdentity=previous.identity;meta.lastProviderVersion=value.providerVersion;await store.setMeta('formats:'+key,meta);updateMeta.set(key,meta);return{pass:true,status:'SNAPSHOT_UNCHANGED',snapshot:previous,durable:true,previousPreserved:true,officialSourceCertified:false};}
+    // Calling a durable mutation is the cancellation boundary. Its transaction
+    // may already commit before its Promise settles; publish that result rather
+    // than claiming cancellation restored the old durable/current state.
+    if(unchanged){meta.snapshotIdentity=previous.identity;meta.lastProviderVersion=value.providerVersion;await store.setMeta('formats:'+key,meta);updateMeta.set(key,meta);return{pass:true,status:'SNAPSHOT_UNCHANGED',snapshot:previous,durable:true,previousPreserved:true,officialSourceCertified:false,...(options.signal?.aborted?{cancellationRequestedAfterCommit:true}:{})};}
     await store.commit('formats:'+key,value,meta,{initialPrevious:previous});}
-   publish(key,value);updateMeta.set(key,meta);return{pass:true,status:'SNAPSHOT_INSTALLED',snapshot:clone(value),durable:options.persist!==false,previousPreserved:false,previous:previous?{version:previous.version,identity:previous.identity}:null,officialSourceCertified:false};
+   if(options.persist===false&&options.signal?.aborted)return cancelled();
+   publish(key,value);updateMeta.set(key,meta);return{pass:true,status:'SNAPSHOT_INSTALLED',snapshot:clone(value),durable:options.persist!==false,previousPreserved:false,previous:previous?{version:previous.version,identity:previous.identity}:null,officialSourceCertified:false,...(options.signal?.aborted?{cancellationRequestedAfterCommit:true}:{})};
   }catch(error){return{pass:false,status:'SNAPSHOT_PERSISTENCE_FAILED',error:String(error?.message||error),snapshot:previous,previousPreserved:true};}
  });
 }
@@ -413,13 +420,19 @@ async function rollbackSnapshot(format){
 }
 async function refreshSnapshot(format,loader,options={}){
  const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};
- if(refreshes.has(key))return refreshes.get(key);
+ if(refreshes.has(key)){
+  const job=refreshes.get(key),signal=options.signal;if(!signal)return job;
+  const cancelled=()=>({pass:false,status:'SNAPSHOT_REFRESH_CANCELLED',error:'REQUEST_ABORTED',sharedRefreshContinues:true,ownedByOtherCaller:true});
+  if(signal.aborted)return cancelled();
+  return new Promise((resolve,reject)=>{let settled=false;const cleanup=()=>signal.removeEventListener?.('abort',onAbort),finish=value=>{if(settled)return;settled=true;cleanup();resolve(value)},onAbort=()=>finish(cancelled());signal.addEventListener?.('abort',onAbort,{once:true});job.then(value=>finish(signal.aborted?cancelled():value),error=>{if(settled)return;settled=true;cleanup();reject(error)});if(signal.aborted)onAbort();});
+ }
+ if(options.signal?.aborted)return{pass:false,status:'SNAPSHOT_REFRESH_CANCELLED',error:'REQUEST_ABORTED',previousPreserved:true,snapshot:getSnapshot(key)};
  seedSnapshots();const previous=getSnapshot(key),generation=generations.get(key)||0,profile=W.BANLIST_PROFILES?.[key],rawProfile=profile?clone(profile):null,rawData=profile?.data;
  const job=(async()=>{const attempted=new Date(options.now===undefined?Date.now():Number(new Date(options.now))).toISOString();try{
   if(!loader&&(options.online===false||W.navigator?.onLine===false)){await metadata(key,{lastAttemptAt:attempted,lastStatus:'OFFLINE'});return{pass:false,status:'OFFLINE_USING_LAST_GOOD',previousPreserved:!!previous,snapshot:previous};}
   const staged=clone(profile||{format:key});delete staged.data;
   const load=loader||providers.get(key);if(typeof load!=='function')throw Error('MANAGED_SNAPSHOT_PROVIDER_UNAVAILABLE');
-  const loaded=await load(staged,options);if(loaded?.pass===false)throw Error(loaded.error||loaded.status||'PROVIDER_FAILED');
+  const loaded=await load(staged,options);if(options.signal?.aborted)throw Error('REQUEST_ABORTED');if(loaded?.pass===false)throw Error(loaded.error||loaded.status||'PROVIDER_FAILED');
   // An explicit loader's date declaration replaces the entire old date group.
   // Mixing its new day/month with old aliases would manufacture a conflict or
   // silently retain an exact day for a source that now establishes only a month.
@@ -449,11 +462,12 @@ async function refreshSnapshot(format,loader,options={}){
     Object.assign(profile,restore);
    }
   }
-  if((generations.get(key)||0)===generation)await metadata(key,{lastAttemptAt:attempted,lastStatus:'FAILED',lastFailure:String(error?.message||error)});
-  return{pass:false,status:previous?'REFRESH_FAILED_USING_PREVIOUS_SNAPSHOT':'REFRESH_FAILED_NO_USABLE_SNAPSHOT',error:String(error?.message||error),previousPreserved:!!previous,snapshot:retained};
+  const cancelled=options.signal?.aborted===true;
+  if((generations.get(key)||0)===generation)await metadata(key,{lastAttemptAt:attempted,lastStatus:cancelled?'CANCELLED':'FAILED',lastFailure:cancelled?null:String(error?.message||error)});
+  return{pass:false,status:cancelled?'SNAPSHOT_REFRESH_CANCELLED':previous?'REFRESH_FAILED_USING_PREVIOUS_SNAPSHOT':'REFRESH_FAILED_NO_USABLE_SNAPSHOT',error:String(error?.message||error),previousPreserved:!!previous,snapshot:retained};
  }finally{refreshes.delete(key)}})();refreshes.set(key,job);return job;
 }
-async function refreshStaleSnapshots(options={}){await ready;const keys=options.formats||[...providers.keys()],results=[];for(const format of keys){const key=keyOf(format),state=freshness(key,{...options,historical:false});if(!key||!providers.has(key)){results.push({format:key||format,pass:false,status:'PENDING_UNSUPPORTED_PROVIDER'});continue}if(!options.force&&!state.stale){results.push({format:key,pass:true,status:'CHECK_NOT_DUE',freshness:state});continue}results.push({format:key,...await refreshSnapshot(key,null,options)});}return{pass:results.every(x=>x.pass),results};}
+async function refreshStaleSnapshots(options={}){await ready;const keys=options.formats||[...providers.keys()],results=[];for(const format of keys){const key=keyOf(format);if(options.signal?.aborted){results.push({format:key||format,pass:false,status:'SNAPSHOT_REFRESH_CANCELLED',error:'REQUEST_ABORTED',previousPreserved:true});break}const state=freshness(key,{...options,historical:false});if(!key||!providers.has(key)){results.push({format:key||format,pass:false,status:'PENDING_UNSUPPORTED_PROVIDER'});continue}if(!options.force&&!state.stale){results.push({format:key,pass:true,status:'CHECK_NOT_DUE',freshness:state});continue}results.push({format:key,...await refreshSnapshot(key,null,options)});}return{pass:results.every(x=>x.pass),results};}
 function installSnapshotGuard(){
  seedSnapshots();const base=W.fetchBanData;if(typeof base!=='function'||base.__ygoFormatsGuard)return false;
  W.__YGO_FORMAT_BASE_FETCH=base;

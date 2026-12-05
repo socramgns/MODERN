@@ -1,0 +1,11 @@
+{
+  "scope": "FROZEN_REAL_FORMATS_AND_BANLIST_MODULES_WITH_SYNTHETIC_FETCH_NO_NETWORK_NO_STORAGE",
+  "externalSignalAborted": true,
+  "requestStillRunningAfterCancel": true,
+  "resultPass": true,
+  "status": "SNAPSHOT_REFRESHED",
+  "activeVersion": "LFLists:2026.12.01 TCG:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "activeMax": 0,
+  "fetchCount": 2,
+  "bugReproduced": true
+}

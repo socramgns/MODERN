@@ -1,0 +1,30 @@
+{
+  "schema": "ygo-r282-matrix-repro-completion/v1",
+  "pass": true,
+  "sourceCommit": "dc8357ba7765bb38024bab7a18dde038d8917350",
+  "buildId": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e",
+  "htmlSha256": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
+  "bytes": 9320947,
+  "checks": {
+    "committed_source": true,
+    "reproducible_build_pass": true,
+    "matrix_hash": true,
+    "markdown_hash": true,
+    "identity_plan_hash": true,
+    "current_artifact_in_identity_plan": true,
+    "criteria_pending": true,
+    "global_estimate_unchanged": true,
+    "zero_network": true,
+    "repo_clean": true
+  },
+  "paths": {
+    "reproducibleBuild": "release/reproducible-build.json",
+    "matrix": "remaining/formats-matrix.json",
+    "matrixMarkdown": "remaining/formats-matrix.md",
+    "matrixReceipt": "remaining/matrix-revalidation-receipt.json",
+    "identityPlan": "remaining/snapshot-identity-plan.md"
+  },
+  "repositoryMutated": false,
+  "networkRequests": 0,
+  "acceptanceClaimed": false
+}

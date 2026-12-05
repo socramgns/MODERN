@@ -75,6 +75,25 @@ async function rejectedDownload(config,code){const env=environment(config),check
  await test('Unavailable persistence still permits an explicit verified download and reports non-durability',async()=>{for(const config of [{noStore:true},{storageAvailable:false}]){const env=environment(config),check=await env.api.check(env.options);assert.equal(check.pass,true);assert.equal(check.storage.durable,false);assert.equal((await env.api.download({candidate:check})).pass,true)}});
  await test('A persisted candidate can be restored for download, while corrupt saved checks are rejected',async()=>{const first=environment(),checked=await first.api.check(first.options),restored=environment({saved:first.stored()});assert.equal((await restored.api.download(restored.options)).pass,true);const corrupt=environment({saved:first.stored(),corruptStored:true}),before=corrupt.snapshot(),result=await corrupt.api.download(corrupt.options);assert.equal(result.code,'CORRUPT_STORED_CHECK');assert.equal(corrupt.snapshot(),before);const bad=clone(checked);bad.source.manifestSha256='not-a-digest';assert.equal((await restored.api.download({candidate:bad})).code,'INVALID_MANIFEST_DIGEST')});
  await test('Aborted requests do not silently retry against the mutable feed',async()=>{const env=environment(),controller=new AbortController();controller.abort();const result=await env.api.check({...env.options,signal:controller.signal});assert.equal(result.code,'REQUEST_ABORTED');assert.equal(env.calls.length,0)});
+ await test('Cancellation during HTML digest verification prevents persistence and a verified file result',async()=>{
+  const env=environment(),candidate=await env.api.check(env.options),before=env.snapshot(),controller=new AbortController();
+  env.W.crypto={subtle:{digest:async(algorithm,bytes)=>{if(bytes.byteLength===candidate.manifest.bytes)controller.abort();return webcrypto.subtle.digest(algorithm,bytes)}}};
+  const result=await env.api.download({...env.options,candidate,signal:controller.signal});
+  assert.equal(controller.signal.aborted,true);assert.equal(result.pass,false);assert.equal(result.code,'REQUEST_ABORTED');assert.equal(result.verified,undefined);assert.equal(result.bytes,undefined);assert.equal(env.snapshot(),before);
+ });
+ await test('Cancellation while awaiting durable storage prevents the program receipt commit',async()=>{
+  const env=environment(),candidate=await env.api.check(env.options),before=env.snapshot(),controller=new AbortController();let start,release;
+  const entered=new Promise(resolve=>start=resolve),gate=new Promise(resolve=>release=resolve);
+  env.W.YGOUpdateStore.ready={then(resolve,reject){start();return gate.then(resolve,reject)}};
+  const job=env.api.download({...env.options,candidate,signal:controller.signal});await entered;controller.abort();release();const result=await job;
+  assert.equal(result.pass,false);assert.equal(result.code,'REQUEST_ABORTED');assert.equal(result.verified,undefined);assert.equal(env.snapshot(),before);
+ });
+ await test('A cancellation after the program receipt commits reports it and never offers HTML bytes',async()=>{
+  const env=environment(),candidate=await env.api.check(env.options),before=env.snapshot(),controller=new AbortController(),commit=env.W.YGOUpdateStore.commit;
+  env.W.YGOUpdateStore.commit=async(...args)=>{const result=await commit(...args);controller.abort();return result};
+  const result=await env.api.download({...env.options,candidate,signal:controller.signal});
+  assert.equal(result.pass,false);assert.equal(result.code,'REQUEST_ABORTED');assert.equal(result.cancellationRequestedAfterCommit,true);assert.equal(result.previousPreserved,false);assert.equal(result.storage.status,'STORED');assert.equal(result.verified,undefined);assert.equal(result.bytes,undefined);assert.equal(result.blob,undefined);assert.notEqual(env.snapshot(),before);assert.equal(env.stored().manifest.buildId,candidate.manifest.buildId);
+ });
  await test('Overlapping requests are rejected and do not race persisted state',async()=>{let unblock;const gate=new Promise(resolve=>{unblock=resolve}),env=environment({respond:async({url})=>{if(url===API)await gate}}),first=env.api.check(env.options),second=await env.api.check(env.options);assert.equal(second.code,'BUSY');unblock();assert.equal((await first).pass,true)});
  const report={pass:tests.every(row=>row.pass),total:tests.length,tests};console.log(JSON.stringify(report,null,2));if(!report.pass)process.exitCode=1;
 })().catch(error=>{console.error(error);process.exitCode=1});

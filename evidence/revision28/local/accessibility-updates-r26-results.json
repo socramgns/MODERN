@@ -1,0 +1,240 @@
+{
+  "schema": "ygo-updates-accessibility-r26/v1",
+  "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+  "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
+  "sourceInjection": false,
+  "transport": "PRIVATE_HTTP",
+  "deviceKind": "REMOTE_VIRTUAL",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "completeAccessibilityCertified": false,
+  "checks": [
+    {
+      "name": "exact_delivered_html_ready_with_automatic_fixture_checks_disabled",
+      "pass": true
+    },
+    {
+      "name": "updates_controls_are_registered_named_and_have_valid_references",
+      "pass": true
+    },
+    {
+      "name": "disabled_controls_explain_unavailability_visibly",
+      "pass": true
+    },
+    {
+      "name": "updates_announcements_are_atomic_polite_status",
+      "pass": true
+    },
+    {
+      "name": "backup_scope_identifies_separate_deck_and_pool_exports",
+      "pass": true
+    },
+    {
+      "name": "starting_a_check_moves_focus_to_enabled_cancel",
+      "pass": true
+    },
+    {
+      "name": "cancel_completion_restores_focus_and_announces_cancellation",
+      "pass": true
+    },
+    {
+      "name": "completion_preserves_focus_chosen_outside_the_updates_panel",
+      "pass": true
+    },
+    {
+      "name": "invalid_backup_announces_the_actual_digest_error_without_changes",
+      "pass": true
+    },
+    {
+      "name": "a_new_offline_result_replaces_the_previous_import_error",
+      "pass": true
+    },
+    {
+      "name": "automatic_preference_remains_keyboard_operable_and_named",
+      "pass": true
+    },
+    {
+      "name": "high_contrast_covers_enabled_and_disabled_update_buttons",
+      "pass": true
+    },
+    {
+      "name": "update_keyboard_focus_has_a_visible_high_contrast_outline",
+      "pass": true
+    },
+    {
+      "name": "update_controls_reflow_at_mobile_and_desktop_widths",
+      "pass": true
+    },
+    {
+      "name": "final_structure_audit_and_engine_state_remain_valid",
+      "pass": true
+    }
+  ],
+  "details": {
+    "updates_controls_are_registered_named_and_have_valid_references": {
+      "schema": "ygo-accessibility-structure-audit/v1",
+      "pass": true,
+      "controlsChecked": 207,
+      "issues": [],
+      "scope": "VISIBLE_REGISTERED_CONTROLS_NAMES_AND_REFERENCES",
+      "contrastAudited": false,
+      "assistiveTechnologyTested": false,
+      "physicalDevicesTested": false,
+      "completeAccessibilityCertified": false
+    },
+    "disabled_controls_explain_unavailability_visibly": [
+      {
+        "id": "ygoUpdatesCancel",
+        "described": [
+          {
+            "id": "ygoA11yReason-ygoUpdatesCancel",
+            "text": "No hay una comprobación en curso.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "ygoUpdatesApplyCatalogue",
+        "described": [
+          {
+            "id": "ygoA11yReason-ygoUpdatesApplyCatalogue",
+            "text": "No hay un catálogo descargado pendiente de aplicar.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "ygoUpdatesDownloadApplication",
+        "described": [
+          {
+            "id": "ygoA11yReason-ygoUpdatesDownloadApplication",
+            "text": "No se ha encontrado una versión nueva del HTML para descargar.",
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "high_contrast_covers_enabled_and_disabled_update_buttons": [
+      {
+        "id": "ygoUpdatesCheck",
+        "opacity": 1,
+        "backgroundImage": "none",
+        "ratio": 13.610437499100314,
+        "height": 44
+      },
+      {
+        "id": "ygoUpdatesCancel",
+        "opacity": 1,
+        "backgroundImage": "none",
+        "ratio": 9.770402333408107,
+        "height": 44
+      },
+      {
+        "id": "ygoUpdatesApplyCatalogue",
+        "opacity": 1,
+        "backgroundImage": "none",
+        "ratio": 9.770402333408107,
+        "height": 44
+      },
+      {
+        "id": "ygoUpdatesRollbackCatalogue",
+        "opacity": 1,
+        "backgroundImage": "none",
+        "ratio": 13.610437499100314,
+        "height": 44
+      },
+      {
+        "id": "ygoUpdatesDownloadApplication",
+        "opacity": 1,
+        "backgroundImage": "none",
+        "ratio": 9.770402333408107,
+        "height": 44
+      },
+      {
+        "id": "ygoUpdatesExport",
+        "opacity": 1,
+        "backgroundImage": "none",
+        "ratio": 13.610437499100314,
+        "height": 44
+      },
+      {
+        "id": "ygoUpdatesRollback-tcg",
+        "opacity": 1,
+        "backgroundImage": "none",
+        "ratio": 13.610437499100314,
+        "height": 44
+      },
+      {
+        "id": "ygoUpdatesRollback-ocg",
+        "opacity": 1,
+        "backgroundImage": "none",
+        "ratio": 13.610437499100314,
+        "height": 44
+      },
+      {
+        "id": "ygoUpdatesRollback-goat",
+        "opacity": 1,
+        "backgroundImage": "none",
+        "ratio": 13.610437499100314,
+        "height": 44
+      }
+    ],
+    "update_keyboard_focus_has_a_visible_high_contrast_outline": {
+      "style": "solid",
+      "width": 3
+    },
+    "update_controls_reflow_at_mobile_and_desktop_widths": [
+      {
+        "viewport": 320,
+        "documentWidth": 320,
+        "hostWidth": 312,
+        "checkboxWidth": 24,
+        "checkboxHeight": 24,
+        "overflow": []
+      },
+      {
+        "viewport": 390,
+        "documentWidth": 390,
+        "hostWidth": 382,
+        "checkboxWidth": 24,
+        "checkboxHeight": 24,
+        "overflow": []
+      },
+      {
+        "viewport": 768,
+        "documentWidth": 768,
+        "hostWidth": 760,
+        "checkboxWidth": 24,
+        "checkboxHeight": 24,
+        "overflow": []
+      },
+      {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "hostWidth": 1258,
+        "checkboxWidth": 24,
+        "checkboxHeight": 24,
+        "overflow": []
+      }
+    ],
+    "final_structure_audit_and_engine_state_remain_valid": {
+      "schema": "ygo-accessibility-structure-audit/v1",
+      "pass": true,
+      "controlsChecked": 207,
+      "issues": [],
+      "scope": "VISIBLE_REGISTERED_CONTROLS_NAMES_AND_REFERENCES",
+      "contrastAudited": false,
+      "assistiveTechnologyTested": false,
+      "physicalDevicesTested": false,
+      "completeAccessibilityCertified": false
+    }
+  },
+  "pageErrors": [],
+  "browserVersion": "154.0.8037.57",
+  "pass": true,
+  "elapsedSeconds": 13.142,
+  "remoteRequests": [
+    "https://api.github.com/repos/ProjectIgnis/BabelCDB/commits/master",
+    "https://api.github.com/repos/ProjectIgnis/BabelCDB/commits/master"
+  ]
+}

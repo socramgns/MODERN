@@ -385,20 +385,28 @@
   const baseReference=value=>isLegacyBaseMarker(value)?{code:'BASE_REFERENCE_RESOLVED_TO_CURRENT_BUILD',fromCatalogueSha256:value.cardsSha256,toCatalogueSha256:baseFingerprint,informational:true}:null;
   const serial=task=>{const job=operations.then(task,task);operations=job.catch(()=>{});return job;};
   async function installRuntimeSnapshot(payload,options={}){
+    const cancelled=()=>({pass:false,status:'UPDATE_CANCELLED',previousPreserved:true});
+    if(options.signal?.aborted)return cancelled();
     await ready;
+    if(options.signal?.aborted)return cancelled();
     return serial(async()=>{
-      const checked=await validateRuntimeSnapshot(payload);if(!checked.pass)return checked;
+      if(options.signal?.aborted)return cancelled();
+      const checked=await validateRuntimeSnapshot(payload);if(options.signal?.aborted)return cancelled();if(!checked.pass)return checked;
       const store=W.YGOUpdateStore;if(!store)return{pass:false,status:'UPDATE_STORAGE_UNAVAILABLE',previousPreserved:true};
       let committed=null,previousStage=null;
       try{
         const candidate=freeze(checked.payload),staged=stagePublication(candidate),saved=await store.load('catalogue');
+        if(options.signal?.aborted)return cancelled();
         const persisted=saved.current||(saved.issues?.some(issue=>issue.slot==='current')?saved.previous:null);
         const persistedHash=persisted?.manifest?.cardsSha256||(isBaseMarker(persisted)?baseFingerprint:null);
         if(persistedHash&&persistedHash!==fingerprint)return{pass:false,status:'STALE_PERSISTED_CATALOGUE_RELOAD_REQUIRED',previousPreserved:true};
         previousStage=stagePublication(runtime);
+        if(options.signal?.aborted)return cancelled();
+        // Cancellation can prevent submission. Once commit is invoked, finish
+        // publishing its durable result; cancellation does not undo history.
         committed=await store.commit('catalogue',candidate,{checkedAt:candidate.checkedAt,sourceCommit:candidate.sourceCommit,sourceVersion:candidate.sourceVersion||null,installedAt:new Date().toISOString()},{expectedRevision:saved.revision,initialPrevious:baseMarker()});
         const active=publish(staged,options.reason||'RUNTIME_INSTALLED');
-        return{pass:true,status:'RUNTIME_CATALOGUE_INSTALLED',durable:true,active,officialMetadataCertified:false};
+        return{pass:true,status:'RUNTIME_CATALOGUE_INSTALLED',durable:true,active,officialMetadataCertified:false,...(options.signal?.aborted?{cancellationRequestedAfterCommit:true}:{})};
       }catch(error){
         const detail=String(error?.message||error);let previousPreserved=!committed;
         if(committed){try{await store.rollback('catalogue',{expectedRevision:committed.revision});publish(previousStage,'INSTALL_PUBLICATION_RECOVERED');previousPreserved=true;}catch(_){} }

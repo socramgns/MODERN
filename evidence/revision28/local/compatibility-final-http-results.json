@@ -55,7 +55,7 @@
     }
   ],
   "details": {
-    "delivered_document_bytes_match_manifest": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
+    "delivered_document_bytes_match_manifest": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
     "catalogue_and_engine_boot": {
       "boot": {
         "version": "Alpha 1263",
@@ -64,8 +64,8 @@
         "total": 88,
         "done": 88,
         "lastProgressOrder": 88,
-        "elapsedMs": 11461,
-        "waitingMs": 8991,
+        "elapsedMs": 10769,
+        "waitingMs": 8218,
         "slowLoading": false,
         "hashesVerified": true,
         "hashesChecked": 88,
@@ -723,7 +723,7 @@
           "lastError": null
         }
       },
-      "build": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e"
+      "build": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879"
     },
     "physical_fixture_file_import": {
       "counts": {
@@ -779,16 +779,16 @@
       "width": 390
     },
     "no_page_errors": [],
-    "httpExternalRequestsBlocked": 2
+    "httpExternalRequestsBlocked": 4
   },
   "pageErrors": [],
   "schema": "ygo-r28-new-http-only-compatibility-diagnostic/v1",
-  "buildId": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e",
-  "htmlSha256": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
+  "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+  "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
   "testSourceSha256": "1dc9f7055b1b33f56bb915771c3bd45a861634f3e81422dc8942fe4a7c6875db",
   "directFileBranchExecuted": false,
   "productionSourceMutated": false,
-  "elapsedSeconds": 33.87,
+  "elapsedSeconds": 24.23,
   "scope": "LOCAL_CHROMIUM_REAL_HTTP_NAVIGATION_NATIVE_OFFLINE_BETWEEN_NAVIGATIONS_NOT_REMOTE_CI_OR_OTHER_ENGINES",
   "serverRequests": [
     "/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html",

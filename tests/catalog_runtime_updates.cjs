@@ -234,6 +234,36 @@ async function run(){let passed=0;const test=async(name,fn)=>{await fn();passed+
   await h.S.commitBatch([{channel:'catalogue',payload:null},{channel:'settings',payload:{auto:false}}]);
   assert.equal((await h.C.restoreRuntimeSnapshot()).pass,true);assert.equal(h.C.runtimeSnapshot(),null);assert.equal(h.C.rulesCard(2).atk,2000);
  });
+ await test('A pre-aborted catalogue install leaves both durable slots and active data untouched',async()=>{
+  const h=await harness(),controller=new AbortController(),rows=copy(h.rows);rows[1][8]=2800;
+  const saved=await h.S.load('catalogue'),before=h.W.CARD_CATALOG;controller.abort();
+  const result=await h.C.installRuntimeSnapshot(payloadFor(rows,h.manifest),{signal:controller.signal});
+  assert.equal(result.pass,false);assert.equal(result.status,'UPDATE_CANCELLED');assert.equal(result.previousPreserved,true);assert.equal(h.W.CARD_CATALOG,before);assert.deepEqual(await h.S.load('catalogue'),saved);
+ });
+ await test('Cancellation during catalogue validation digest prevents a later durable commit',async()=>{
+  const h=await harness(),controller=new AbortController(),rows=copy(h.rows);rows[1][8]=2800;
+  const saved=await h.S.load('catalogue'),before=h.W.CARD_CATALOG;let release,entered;
+  const gate=new Promise(resolve=>release=resolve),started=new Promise(resolve=>entered=resolve);let first=true;
+  h.W.crypto={subtle:{digest:async(...args)=>{if(first){first=false;entered();await gate;}return webcrypto.subtle.digest(...args);}}};
+  const job=h.C.installRuntimeSnapshot(payloadFor(rows,h.manifest),{signal:controller.signal});await started;controller.abort();release();const result=await job;
+  assert.equal(result.pass,false);assert.equal(result.status,'UPDATE_CANCELLED');assert.equal(result.previousPreserved,true);assert.equal(h.W.CARD_CATALOG,before);assert.deepEqual(await h.S.load('catalogue'),saved);
+ });
+ await test('Cancellation after catalogue durable context read prevents its commit without changing history',async()=>{
+  const h=await harness(),controller=new AbortController(),rows=copy(h.rows);rows[1][8]=2800;
+  const saved=await h.S.load('catalogue'),before=h.W.CARD_CATALOG;let release,entered;
+  const gate=new Promise(resolve=>release=resolve),started=new Promise(resolve=>entered=resolve);
+  h.W.YGOUpdateStore={...h.S,async load(...args){const result=await h.S.load(...args);entered();await gate;return result;}};
+  const job=h.C.installRuntimeSnapshot(payloadFor(rows,h.manifest),{signal:controller.signal});await started;controller.abort();release();const result=await job;
+  assert.equal(result.pass,false);assert.equal(result.status,'UPDATE_CANCELLED');assert.equal(result.previousPreserved,true);assert.equal(h.W.CARD_CATALOG,before);assert.deepEqual(await h.S.load('catalogue'),saved);
+ });
+ await test('Cancellation after an invoked durable catalogue commit completes publication without an invented rollback',async()=>{
+  const h=await harness(),controller=new AbortController(),rows=copy(h.rows);rows[1][8]=2800;let release,entered,rollbacks=0;
+  const gate=new Promise(resolve=>release=resolve),started=new Promise(resolve=>entered=resolve);
+  h.W.YGOUpdateStore={...h.S,async commit(...args){const result=await h.S.commit(...args);entered();await gate;return result;},async rollback(...args){rollbacks++;return h.S.rollback(...args);}};
+  const job=h.C.installRuntimeSnapshot(payloadFor(rows,h.manifest),{signal:controller.signal});await started;
+  assert.equal((await h.S.load('catalogue')).current.rows[1][8],2800);assert.equal(h.C.rulesCard(2).atk,2000);controller.abort();release();const result=await job;
+  assert.equal(result.pass,true);assert.equal(result.cancellationRequestedAfterCommit,true);assert.equal(result.previousPreserved,undefined);assert.equal(h.C.rulesCard(2).atk,2800);assert.equal((await h.S.load('catalogue')).current.rows[1][8],2800);assert.equal(rollbacks,0);
+ });
  console.log(JSON.stringify({pass:true,groups:passed,scope:'Durable protocol fault injection and actual catalogue module; fixture source hashes are synthetic receipts.'}));
 }
 module.exports={harness,fakeIndexedDB,payloadFor,derive,hash};

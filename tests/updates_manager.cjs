@@ -218,5 +218,43 @@ const resign=backup=>{const value=copy(backup);delete value.integrity;return{...
   const h=await environment();await h.U.check({force:true,catalogue:false,formats:false});const before=h.state(),result=await h.U.downloadApplication();assert.equal(result.pass,true);assert.equal(result.verified,true);assert.equal(crypto.createHash('sha256').update(result.bytes).digest('hex'),result.sha256);assert.equal(h.calls('application-check').length,1);assert.equal(h.calls('application-download').length,1);assert.equal(h.W.__REMOTE_EXECUTED,false);assert.deepEqual(h.state(),before);assert.equal(h.U.isBusy,false);
   h.control.applicationDownload=async()=>({pass:false,status:'ERROR',code:'HASH_MISMATCH',workingCopyPreserved:true});const failed=await h.U.downloadApplication();assert.equal(failed.pass,false);assert.equal(failed.code,'HASH_MISMATCH');assert.deepEqual(h.state(),before);assert.equal(h.W.__REMOTE_EXECUTED,false);
  });
+ await test('Cancelling a program download signals the transport and suppresses a late verified file',async()=>{
+  const h=await environment();await h.U.check({force:true,catalogue:false,formats:false});const before=h.state(),started=deferred(),gate=deferred();let signal;
+  h.control.applicationDownload=config=>{signal=config.signal;started.resolve();return gate.promise};
+  const job=h.U.downloadApplication();await started.promise;h.U.cancel();
+  gate.resolve({pass:true,verified:true,bytes:new Uint8Array([1,2,3]),filename:'late.html'});
+  const result=await job;assert.equal(signal?.aborted,true);assert.equal(result.pass,false);assert.equal(result.status,'UPDATE_CANCELLED');assert.equal(result.verified,undefined);assert.equal(result.bytes,undefined);assert.equal(result.blob,undefined);assert.deepEqual(h.state(),before);assert.equal(h.U.isBusy,false);assert.equal(h.U.status().last.status,'UPDATE_CANCELLED');
+  h.control.applicationDownload=undefined;const retried=await h.U.downloadApplication();assert.equal(retried.pass,true);assert.equal(retried.verified,true);assert.equal(h.U.status().last.status,'APPLICATION_DOWNLOAD_READY');assert.deepEqual(h.state(),before);
+ });
+ await test('Cancelling a required program check cannot start the subsequent HTML download',async()=>{
+  const h=await environment(),started=deferred(),gate=deferred();let signal;
+  h.control.applicationCheck=config=>{signal=config.signal;started.resolve();return gate.promise};
+  const job=h.U.downloadApplication();await started.promise;h.U.cancel();gate.resolve(copy(h.appCandidate));const result=await job;
+  assert.equal(signal?.aborted,true);assert.equal(result.pass,false);assert.equal(result.status,'UPDATE_CANCELLED');assert.equal(h.calls('application-download').length,0);assert.equal(h.U.status().application,null);assert.equal(h.U.isBusy,false);
+ });
+ await test('Cancellation discards late catalogue checks before downloading or publishing their candidate',async()=>{
+  const started=deferred(),gate=deferred(),h=await environment({control:{catalogueCheck:()=>{started.resolve();return gate.promise}}}),before=h.state();
+  const job=h.U.check({force:true});await started.promise;h.U.cancel();gate.resolve({status:'available',available:true,sourceCommit:COMMIT,sourceVersion:COMMIT});const result=await job;
+  assert.equal(result.pass,false);assert.equal(result.status,'UPDATE_CANCELLED');assert.equal(h.calls('catalogue-download').length,0);assert.equal(h.calls('catalogue-install').length,0);assert.equal(h.calls('formats-refresh').length,0);assert.equal(h.calls('application-check').length,0);assert.deepEqual(h.state(),before);assert.equal(h.U.status().catalogue.pending,false);
+ });
+ await test('Cancellation discards a late catalogue body before it can become pending or active',async()=>{
+  const started=deferred(),gate=deferred(),h=await environment({control:{catalogueAvailable:true,catalogueDownload:()=>{started.resolve();return gate.promise}}}),before=h.state();
+  const job=h.U.check({force:true});await started.promise;h.U.cancel();gate.resolve({status:'candidate',payload:copy(h.candidate)});const result=await job;
+  assert.equal(result.pass,false);assert.equal(result.status,'UPDATE_CANCELLED');assert.equal(h.calls('catalogue-install').length,0);assert.equal(h.calls('formats-refresh').length,0);assert.equal(h.calls('application-check').length,0);assert.deepEqual(h.state(),before);assert.equal(h.U.status().catalogue.pending,false);
+ });
+ await test('Cancelling before a new catalogue commit restores the earlier manually pending candidate',async()=>{
+  const h=await environment({control:{catalogueAvailable:true}});await h.U.check({force:true,apply:false,formats:false,application:false});const before=h.state(),previousVersion=h.candidate.sourceVersion,next=copy(h.candidate),started=deferred(),gate=deferred();next.sourceVersion='LATER_SYNTHETIC_PENDING_CANDIDATE';
+  h.control.catalogueDownload=async()=>({status:'candidate',payload:next});
+  h.W.YGODataCatalog.installRuntimeSnapshot=async(payload,{signal}={})=>{started.resolve();await gate.promise;return{pass:false,status:signal?.aborted?'UPDATE_CANCELLED':'UNEXPECTED',previousPreserved:true}};
+  const job=h.U.check({force:true,formats:false,application:false});await started.promise;h.U.cancel();gate.resolve();const result=await job;
+  let appliedVersion;h.W.YGODataCatalog.installRuntimeSnapshot=async payload=>{appliedVersion=payload.sourceVersion;return{pass:false,status:'REVIEW_ONLY_NO_MUTATION',previousPreserved:true}};
+  await h.U.applyCatalogue();assert.equal(appliedVersion,previousVersion);assert.equal(result.status,'UPDATE_CANCELLED');assert.equal(result.pass,false);assert.deepEqual(h.state(),before);
+ });
+ await test('Cancelled checks retain a committed application receipt flag instead of claiming the old candidate survived',async()=>{
+  const h=await environment(),started=deferred(),gate=deferred();
+  h.control.applicationCheck=async()=>{started.resolve();await gate.promise;return{pass:false,status:'ERROR',code:'REQUEST_ABORTED',cancellationRequestedAfterCommit:true,previousPreserved:false,storage:{status:'STORED'}}};
+  const job=h.U.check({force:true,catalogue:false,formats:false});await started.promise;h.U.cancel();gate.resolve();const result=await job;
+  assert.equal(result.pass,false);assert.equal(result.status,'UPDATE_CANCELLED');assert.equal(result.previousPreserved,undefined);assert.equal(component(result,'application').cancellationRequestedAfterCommit,true);assert.equal(h.U.status().application,null);
+ });
  const report={schema:'ygo-updates-manager-tests/v1',pass:tests.every(row=>row.pass),total:tests.length,fixture:'Synthetic child APIs and atomic in-memory store; actual transport/SQLite/IDB tested elsewhere',tests};console.log(JSON.stringify(report,null,2));if(!report.pass)process.exitCode=1;
 })().catch(error=>{console.error(error);process.exitCode=1});

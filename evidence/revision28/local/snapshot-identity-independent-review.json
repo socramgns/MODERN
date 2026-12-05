@@ -16,6 +16,6 @@
       "pass": true
     }
   ],
-  "sourceSha256": "5202ace5ed1774187e092cc9955cfd002f908d23ffb655fde55faa2001a6a95b",
+  "sourceSha256": "17ba7caa4455d636a87230ff73f65daeacb1940638fceebc45be4da8a1556fc8",
   "scope": "Source-module adversarial checks using IndexedDB double; no compiled HTML, browser or official-source authentication claim"
 }

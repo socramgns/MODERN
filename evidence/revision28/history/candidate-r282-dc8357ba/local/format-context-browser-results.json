@@ -1,0 +1,206 @@
+{
+  "schema": "ygo-r28-format-context-browser/v1",
+  "artifactMode": "DELIVERED_BYTES",
+  "buildId": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e",
+  "htmlSha256": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
+  "htmlBytes": 9320947,
+  "transport": "NATIVE_OFFLINE_UNMODIFIED_DELIVERED_HTML",
+  "scope": "SYNTHETIC_DATED_EVENT_DECLARATIONS_NATIVE_BROWSER_STORAGE_AND_DOWNLOADS",
+  "checks": [
+    {
+      "name": "native_offline_browser_keeps_the_incorporated_snapshot",
+      "pass": true
+    },
+    {
+      "name": "delivered_html_matches_current_build_and_sha256",
+      "pass": true
+    },
+    {
+      "name": "speed_duel_editor_preserves_twenty_cards_and_requires_event_evidence",
+      "pass": true
+    },
+    {
+      "name": "event_template_download_is_empty_declared_context_not_evidence",
+      "pass": true
+    },
+    {
+      "name": "empty_event_template_is_rejected_without_changing_cards_or_context",
+      "pass": true
+    },
+    {
+      "name": "dated_event_import_by_ui_preserves_cards_and_can_complete_declared_construction",
+      "pass": true
+    },
+    {
+      "name": "visible_context_summary_includes_event_version_and_jurisdiction",
+      "pass": true
+    },
+    {
+      "name": "malformed_cross_format_future_and_coercible_events_reject_without_mutation",
+      "pass": true
+    },
+    {
+      "name": "event_cannot_import_an_official_certification_claim",
+      "pass": true
+    },
+    {
+      "name": "context_json_export_preserves_exact_dated_event_and_declared_authority",
+      "pass": true
+    },
+    {
+      "name": "downloaded_diagnostic_includes_event_provenance_without_official_promotion",
+      "pass": true
+    },
+    {
+      "name": "deck_json_roundtrip_preserves_all_event_fields_and_quantities",
+      "pass": true
+    },
+    {
+      "name": "native_session_reload_preserves_dated_event_and_twenty_card_deck",
+      "pass": true
+    },
+    {
+      "name": "old_undated_session_is_recoverable_with_explicit_pending_event_evidence",
+      "pass": true
+    },
+    {
+      "name": "native_snapshot_boolean_transitions_have_distinct_identities_and_preserve_deck",
+      "pass": true
+    },
+    {
+      "name": "native_snapshot_rollback_restores_boolean_and_previous_slot",
+      "pass": true
+    },
+    {
+      "name": "native_snapshot_reload_preserves_false_flag_profile_and_twenty_card_deck",
+      "pass": true
+    },
+    {
+      "name": "no_javascript_page_errors",
+      "pass": true
+    }
+  ],
+  "details": {
+    "dated_event_import_by_ui_preserves_cards_and_can_complete_declared_construction": {
+      "pending": [],
+      "errors": []
+    },
+    "visible_context_summary_includes_event_version_and_jurisdiction": "Lista declarada: NO_GENERAL_LIST · sin fecha. Pool: sin inventario de disponibilidad autenticado. Evento: SYNTHETIC-event · SYNTHETIC-R28-v1 · 2026-01-01 · SYNTHETIC · datos declarados completos. 0 datos pendientes de contexto. Las prohibiciones y la disponibilidad se revisan por separado.",
+    "malformed_cross_format_future_and_coercible_events_reject_without_mutation": [
+      {
+        "name": "missing_metadata",
+        "error": "El evento está incompleto o no corresponde al formato y fecha seleccionados. Revisa identificador, versión, fecha efectiva, fuente HTTPS, jurisdicción y si exige lista de restricciones.",
+        "preserved": true
+      },
+      {
+        "name": "wrong_format",
+        "error": "El evento está incompleto o no corresponde al formato y fecha seleccionados. Revisa identificador, versión, fecha efectiva, fuente HTTPS, jurisdicción y si exige lista de restricciones.",
+        "preserved": true
+      },
+      {
+        "name": "future_date",
+        "error": "El evento está incompleto o no corresponde al formato y fecha seleccionados. Revisa identificador, versión, fecha efectiva, fuente HTTPS, jurisdicción y si exige lista de restricciones.",
+        "preserved": true
+      },
+      {
+        "name": "invalid_date",
+        "error": "El evento está incompleto o no corresponde al formato y fecha seleccionados. Revisa identificador, versión, fecha efectiva, fuente HTTPS, jurisdicción y si exige lista de restricciones.",
+        "preserved": true
+      },
+      {
+        "name": "missing_jurisdiction",
+        "error": "El evento está incompleto o no corresponde al formato y fecha seleccionados. Revisa identificador, versión, fecha efectiva, fuente HTTPS, jurisdicción y si exige lista de restricciones.",
+        "preserved": true
+      },
+      {
+        "name": "boolean_coercion",
+        "error": "El evento está incompleto o no corresponde al formato y fecha seleccionados. Revisa identificador, versión, fecha efectiva, fuente HTTPS, jurisdicción y si exige lista de restricciones.",
+        "preserved": true
+      }
+    ],
+    "event_cannot_import_an_official_certification_claim": {
+      "error": "El evento está incompleto o no corresponde al formato y fecha seleccionados. Revisa identificador, versión, fecha efectiva, fuente HTTPS, jurisdicción y si exige lista de restricciones."
+    },
+    "old_undated_session_is_recoverable_with_explicit_pending_event_evidence": {
+      "pending": [
+        {
+          "reason": "EVENT_VERSION_REQUIRED"
+        },
+        {
+          "reason": "EVENT_JURISDICTION_REQUIRED"
+        },
+        {
+          "reason": "EVENT_SOURCE_REQUIRED"
+        },
+        {
+          "reason": "EVENT_FORMAT_MISMATCH"
+        },
+        {
+          "reason": "EVENT_DATE_REQUIRED"
+        },
+        {
+          "reason": "EVENT_RESTRICTION_SNAPSHOT_REQUIRED"
+        }
+      ]
+    },
+    "native_snapshot_boolean_transitions_have_distinct_identities_and_preserve_deck": {
+      "steps": [
+        {
+          "pass": true,
+          "status": "SNAPSHOT_INSTALLED",
+          "flag": false,
+          "profile": false,
+          "identity": "{\"format\":\"speedDuel\",\"version\":\"SYNTHETIC_NATIVE_IDENTITY_R28\",\"date\":\"2026-01-01\",\"month\":\"2026-01\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://example.org/synthetic-native-identity\",\"rows\":[]}",
+          "revision": 1,
+          "durableFlag": false
+        },
+        {
+          "pass": true,
+          "status": "SNAPSHOT_INSTALLED",
+          "flag": true,
+          "profile": true,
+          "identity": "{\"format\":\"speedDuel\",\"version\":\"SYNTHETIC_NATIVE_IDENTITY_R28\",\"date\":\"2026-01-01\",\"month\":\"2026-01\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://example.org/synthetic-native-identity\",\"rows\":[],\"noGeneralList\":true}",
+          "revision": 2,
+          "durableFlag": true
+        },
+        {
+          "pass": true,
+          "status": "SNAPSHOT_INSTALLED",
+          "flag": false,
+          "profile": false,
+          "identity": "{\"format\":\"speedDuel\",\"version\":\"SYNTHETIC_NATIVE_IDENTITY_R28\",\"date\":\"2026-01-01\",\"month\":\"2026-01\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://example.org/synthetic-native-identity\",\"rows\":[]}",
+          "revision": 3,
+          "durableFlag": false
+        }
+      ],
+      "preserved": true
+    },
+    "native_snapshot_rollback_restores_boolean_and_previous_slot": {
+      "pass": true,
+      "current": true,
+      "previous": false,
+      "profile": true
+    },
+    "native_snapshot_reload_preserves_false_flag_profile_and_twenty_card_deck": {
+      "current": false,
+      "active": false,
+      "profile": false,
+      "counts": {
+        "main": 20,
+        "extra": 0,
+        "side": 0,
+        "skills": 0
+      }
+    },
+    "no_javascript_page_errors": []
+  },
+  "limitations": [
+    "Synthetic event and print declarations establish no official publication, availability or current rules.",
+    "Native browser automation does not establish assistive-technology or physical-device acceptance.",
+    "Live update transports are covered by separate suites."
+  ],
+  "engineVersion": "154.0.8037.57",
+  "externalRequestsBlocked": 35,
+  "pass": true,
+  "elapsedSeconds": 64.05
+}

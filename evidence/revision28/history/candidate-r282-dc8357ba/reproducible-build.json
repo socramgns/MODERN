@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-reproducible-build-check/v1",
+  "pass": true,
+  "sourceCommit": "dc8357ba7765bb38024bab7a18dde038d8917350",
+  "revision": "2026.12-stable.28.2",
+  "buildId": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e",
+  "htmlSha256": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
+  "bytes": 9320947,
+  "buildManifestIdentical": true,
+  "htmlBytesIdentical": true,
+  "isolatedNonGitArchiveCopy": true,
+  "trackedWorkspaceUnchanged": true,
+  "builds": 2,
+  "elapsedSeconds": 8.85,
+  "archiveSha256": "220b5ffbcff203011f34ec69c60299b46cc6faea5cb00b51311c2102f6c7c682",
+  "isolatedBuildDirectory": "/workspace/r28-validation/reproducibility-r282-gm4slduv",
+  "independentCleanArchiveCopies": 2,
+  "canonicalCommittedHtmlBytesIdentical": true,
+  "localDistHtmlBytesIdentical": true,
+  "localDistBuildManifestIdentical": true,
+  "trackedFilesRechecked": 1646,
+  "previousReceiptPreservedAt": "/workspace/r28-validation/release/history/pre-r282-reproducibility/reproducible-build.json"
+}

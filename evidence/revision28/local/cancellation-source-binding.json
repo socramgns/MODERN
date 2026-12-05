@@ -1,0 +1,31 @@
+{
+  "schema": "ygo-r283-cancellation-source-binding/v1",
+  "pass": true,
+  "revision": "2026.12-stable.28.3",
+  "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+  "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
+  "bytes": 9328672,
+  "sourceFiles": {
+    "src/app/app-updater.js": "870aea53a280dc4335dadf63f7b7e1e7f405f5db519225c93ffdabec11dc52b2",
+    "src/app/banlist-updater.js": "438160fc5ea57be65ed7d8aa49f5ae785126572a21b1b4b60b7c3383fbd6fd2e",
+    "src/app/catalog-updater.js": "3bb4165d8857b04ec3109f8756c83c3d2aaedaaaea5cacc3fc8440a28956b7f9",
+    "src/app/catalog.js": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6",
+    "src/app/formats.js": "17ba7caa4455d636a87230ff73f65daeacb1940638fceebc45be4da8a1556fc8",
+    "src/app/updates.js": "4b81a0f8eaefd52ee005fe2c6d98024093a6dc53af6f8181d142c2dabd7ac4fe",
+    "tests/app_updates.cjs": "cf2974ef43b5350dfdb395518de8c6eee6aa2a7e4fc8d1a6f794384370cf5f43",
+    "tests/banlist_updates.cjs": "154b78b24c366c0ec22dbceffd91d0736e053fc16f557a36dabc72335618a3f9",
+    "tests/catalog_runtime_updates.cjs": "cb5a20461666d4f20b7c9b9e9bc108ceef83058b378c1dbd2507ca3cfaadc199",
+    "tests/catalog_updater.cjs": "ff19cf0184236eb8248cb703f78e623a5a80ca468b3019a1eed54196515b2d73",
+    "tests/updates_manager.cjs": "df9f622984ec73a019e986056509620745cab632ba899cb77c43250f7a1a899b",
+    "tests/release25_browser.py": "49d98e8842233f3fc41535bad6210c02948d149e8be1807a3682ac7b1b5b82b1"
+  },
+  "sourceModuleSuitesPassed": 14,
+  "independentSourceReviewReceipt": "evidence/revision28/local/cancellation/independent-final-review.json",
+  "nativeGuiReceipt": "evidence/revision28/local/release25-browser-results.json",
+  "nativeGuiChecks": 28,
+  "nativeAccessibilityUpdateChecks": 15,
+  "ordinarySnapshotIdentityComparisons": 960,
+  "remoteAccepted": false,
+  "frozenPreFixSourceCommit": "dc8357ba7765bb38024bab7a18dde038d8917350",
+  "scope": "CURRENT_CANCELLATION_SOURCE_BINDING_AND_CONTROLLED_NATIVE_BROWSER_GUI_NOT_LIVE_CORS_OFFICIAL_SOURCES_ASSISTIVE_TECH_OR_PHYSICAL_DEVICES"
+}

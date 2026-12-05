@@ -38,10 +38,23 @@ function parse(text,format,options={}){
 function createClient(dependencies={}){
  const fetcher=dependencies.fetch||((...args)=>W.fetch(...args)),clock=dependencies.now||(()=>Date.now()),crypto=dependencies.crypto||W.crypto||globalThis.crypto;
  const jobs=new Map();
+ const aborted=signal=>{if(signal?.aborted)throw Object.assign(Error('REQUEST_ABORTED'),{code:'REQUEST_ABORTED',cause:signal.reason});};
+ function sharedResult(job,signal){
+  if(!signal)return job;
+  // Only the first caller owns the underlying request's controller. A waiter
+  // can cancel its subscription without cancelling the owner's source work.
+  const cancelled=()=>({pass:false,status:'BANLIST_CHECK_CANCELLED',error:'REQUEST_ABORTED',sharedRefreshContinues:true,ownedByOtherCaller:true,officiallyCertified:false,currentListProven:false});
+  if(signal.aborted)return Promise.resolve(cancelled());
+  return new Promise((resolve,reject)=>{let settled=false;const cleanup=()=>signal.removeEventListener?.('abort',onAbort),finish=value=>{if(settled)return;settled=true;cleanup();resolve(value)},onAbort=()=>finish(cancelled());signal.addEventListener?.('abort',onAbort,{once:true});job.then(value=>finish(signal.aborted?cancelled():value),error=>{if(settled)return;settled=true;cleanup();reject(error)});if(signal.aborted)onAbort();});
+ }
  async function digest(value){if(!crypto?.subtle||typeof TextEncoder!=='function')throw Error('SHA256_UNAVAILABLE');const bytes=typeof value==='string'?new TextEncoder().encode(value):value;return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');}
  async function request(url,options={}){
-  const controller=typeof AbortController==='function'?new AbortController():null,timeout=typeof setTimeout==='function'&&controller?setTimeout(()=>controller.abort(),DEFAULT_TIMEOUT_MS):null;
-  try{const response=await fetcher(url,{cache:'no-store',credentials:'omit',redirect:'error',headers:{Accept:options.json?'application/vnd.github+json':'text/plain'},...(controller?{signal:controller.signal}:{})});
+  const signal=options.signal;aborted(signal);
+  const controller=typeof AbortController==='function'?new AbortController():null,relay=()=>controller?.abort(signal.reason);
+  signal?.addEventListener?.('abort',relay,{once:true});
+  const timeout=typeof setTimeout==='function'&&controller?setTimeout(()=>controller.abort(Object.assign(Error('SOURCE_REQUEST_TIMEOUT'),{code:'SOURCE_REQUEST_TIMEOUT'})),DEFAULT_TIMEOUT_MS):null;
+  try{aborted(signal);const response=await fetcher(url,{cache:'no-store',credentials:'omit',redirect:'error',headers:{Accept:options.json?'application/vnd.github+json':'text/plain'},signal:controller?.signal||signal});
+   aborted(signal);
    if(!response?.ok)throw Error('HTTP_'+(response?.status||'UNAVAILABLE'));
    if(response.redirected||response.status===206)throw Error('UNEXPECTED_PARTIAL_OR_REDIRECTED_SOURCE');
    if(response.url&&response.url!==url)throw Error('UNEXPECTED_SOURCE_REDIRECT');
@@ -50,12 +63,14 @@ function createClient(dependencies={}){
    if(response.body?.getReader){const reader=response.body.getReader(),chunks=[];let size=0;try{while(true){const item=await reader.read();if(item.done)break;size+=item.value.byteLength;if(size>MAX_BYTES)throw Error('SOURCE_EXCEEDS_SIZE_LIMIT');chunks.push(item.value);}}catch(error){try{await reader.cancel()}catch(_){}throw error;}finally{try{reader.releaseLock()}catch(_){}}bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}}
    else if(typeof response.arrayBuffer==='function')bytes=new Uint8Array(await response.arrayBuffer());
    else bytes=new TextEncoder().encode(await response.text());
+   aborted(signal);if(controller?.signal.aborted)throw controller.signal.reason;
    if(bytes.byteLength>MAX_BYTES)throw Error('SOURCE_EXCEEDS_SIZE_LIMIT');
    let text;if(typeof TextDecoder!=='function')throw Error('UTF8_DECODER_UNAVAILABLE');try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch(_){throw Error('INVALID_SOURCE_UTF8');}
    return{text,bytes};
-  }finally{if(timeout!==null)clearTimeout(timeout);}
+  }catch(error){aborted(signal);if(controller?.signal.aborted)throw controller.signal.reason;throw error;}
+  finally{if(timeout!==null)clearTimeout(timeout);signal?.removeEventListener?.('abort',relay);}
  }
- async function resolve(){let response,value;try{response=await request(API,{json:true});}catch(error){if(/^(?:UNEXPECTED_|SOURCE_EXCEEDS_|INVALID_)/.test(String(error?.message||error)))throw error;return{commit:null,apiError:String(error?.message||error)}}
+ async function resolve(options){let response,value;try{response=await request(API,{json:true,signal:options.signal});}catch(error){aborted(options.signal);if(/^(?:UNEXPECTED_|SOURCE_EXCEEDS_|INVALID_|REQUEST_ABORTED|SOURCE_REQUEST_TIMEOUT)/.test(String(error?.message||error)))throw error;return{commit:null,apiError:String(error?.message||error)}}
   try{value=JSON.parse(response.text);}catch(_){throw Error('INVALID_SOURCE_API_JSON');}
   if(!value||!/^[a-f0-9]{40}$/.test(String(value.sha||'')))throw Error('INVALID_SOURCE_COMMIT');return{commit:value.sha,apiError:null};
  }
@@ -64,22 +79,23 @@ function createClient(dependencies={}){
   const now=options.now===undefined?clock():Number(new Date(options.now)),checkedAt=Number.isFinite(now)?new Date(now).toISOString():null;
   if(!checkedAt)return fail('INVALID_UPDATE_CLOCK');if(options.online===false||W.navigator?.onLine===false)return fail('OFFLINE_USING_LAST_GOOD');
   try{
-   const source=await resolve(),ref=source.commit||BRANCH,urls=Object.fromEntries(keys.map(key=>[key,'https://raw.githubusercontent.com/'+REPO+'/'+ref+'/'+FILES[key].file]));
-   const first={};for(const key of keys)first[key]=await request(urls[key]);
+   aborted(options.signal);const source=await resolve(options),ref=source.commit||BRANCH,urls=Object.fromEntries(keys.map(key=>[key,'https://raw.githubusercontent.com/'+REPO+'/'+ref+'/'+FILES[key].file]));
+   const first={};for(const key of keys){aborted(options.signal);first[key]=await request(urls[key],{signal:options.signal});}
    // Span the whole candidate set: a moving branch must be stable across both
    // reads before any format is offered for installation.
-   if(!source.commit)for(const key of keys){const second=await request(urls[key]);if(await digest(first[key].bytes)!==await digest(second.bytes))throw Error('SOURCE_CHANGED_DURING_DOUBLE_READ');}
+   if(!source.commit)for(const key of keys){aborted(options.signal);const second=await request(urls[key],{signal:options.signal});if(await digest(first[key].bytes)!==await digest(second.bytes))throw Error('SOURCE_CHANGED_DURING_DOUBLE_READ');}
    const results=[];
    for(const key of keys){const parsed=parse(first[key].text,key,{now}),contentSha256=await digest(first[key].bytes),current=options.current?.[key]||W.YGOFormats?.getSnapshot?.(key),currentPeriod=current?.effectiveMonth||current?.effectiveDate?.slice(0,7);
+    aborted(options.signal);
     if(currentPeriod&&parsed.effectiveMonth<currentPeriod)throw Error('SOURCE_LIST_OLDER_THAN_ACTIVE_SNAPSHOT');
     const providerVersion=(source.commit?'git:'+source.commit:'sha256:'+contentSha256),snapshot={...parsed,version:'LFLists:'+parsed.header+':'+(source.commit||contentSha256),providerVersion,providerId:'ProjectIgnis/LFLists',source:urls[key],sourceCommit:source.commit,contentSha256,checkedAt,retrievalMode:source.commit?'IMMUTABLE_GIT_COMMIT':'RAW_BRANCH_DOUBLE_READ'};
     const unchanged=current?.contentSha256===contentSha256;
     results.push({pass:true,status:unchanged?'SOURCE_UNCHANGED':'CANDIDATE_VALIDATED',format:key,snapshot,unchanged,checkedAt,sourceApiError:source.apiError,officiallyCertified:false,currentListProven:false,limitations:['Technical LFLists snapshot; not official format availability.','Monthly headers do not establish an exact effective day.','A catalogue or list update does not implement new card effects.']});
    }
-   return{pass:true,status:'CANDIDATES_VALIDATED',results,checkedAt,sourceCommit:source.commit,retrievalMode:source.commit?'IMMUTABLE_GIT_COMMIT':'RAW_BRANCH_DOUBLE_READ',officiallyCertified:false,currentListProven:false};
-  }catch(error){return fail('BANLIST_CHECK_FAILED',error,{checkedAt});}
+   aborted(options.signal);return{pass:true,status:'CANDIDATES_VALIDATED',results,checkedAt,sourceCommit:source.commit,retrievalMode:source.commit?'IMMUTABLE_GIT_COMMIT':'RAW_BRANCH_DOUBLE_READ',officiallyCertified:false,currentListProven:false};
+  }catch(error){return fail(options.signal?.aborted?'BANLIST_CHECK_CANCELLED':'BANLIST_CHECK_FAILED',error,{checkedAt});}
  }
- function check(format,options={}){const key=canonical(format);if(!FILES[key])return Promise.resolve(fail('PENDING_UNSUPPORTED_PROVIDER','No reviewed LFLists provider for '+format));if(jobs.has(key))return jobs.get(key);const job=checkMany([key],options).then(result=>result.pass?result.results[0]:result);jobs.set(key,job);return job.finally(()=>{if(jobs.get(key)===job)jobs.delete(key)});}
+ function check(format,options={}){const key=canonical(format);if(!FILES[key])return Promise.resolve(fail('PENDING_UNSUPPORTED_PROVIDER','No reviewed LFLists provider for '+format));if(jobs.has(key))return sharedResult(jobs.get(key),options.signal);if(options.signal?.aborted)return Promise.resolve(fail('BANLIST_CHECK_CANCELLED','REQUEST_ABORTED'));const job=checkMany([key],options).then(result=>result.pass?result.results[0]:result);jobs.set(key,job);return job.finally(()=>{if(jobs.get(key)===job)jobs.delete(key)});}
  return Object.freeze({check,checkAll:options=>checkMany(Object.keys(FILES),options||{})});
 }
 const client=createClient();

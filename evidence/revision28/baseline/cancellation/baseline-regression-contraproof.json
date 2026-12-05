@@ -1,0 +1,44 @@
+{
+  "schema": "ygo-r283-baseline-cancellation-contraproof/v1",
+  "scope": "SEVEN_UNCHANGED_NEW_REGRESSION_CALLBACKS_AGAINST_FROZEN_PRE_FIX_APP_SOURCES_NO_NETWORK_OR_STORAGE",
+  "groups": 7,
+  "passed": 0,
+  "failed": 7,
+  "tests": [
+    {
+      "name": "A pre-cancelled banlist check makes no source request",
+      "pass": false,
+      "error": "ReferenceError: URL is not defined\n    at environment (baseline-cancellation-contraproof.cjs:14:210)\n    at baseline-cancellation-contraproof.cjs:18:94\n    at test (baseline-cancellation-contraproof.cjs:16:40)\n    at baseline-cancellation-contraproof.cjs:18:8\n    at baseline-cancellation-contraproof.cjs:25:502\n    at Script.runInContext (node:vm:149:12)\n    at Script.runInNewContext (node:vm:154:17)\n    at Object.runInNewContext (node:vm:310:38)\n    at Object.<anonymous> (/workspace/r28-validation/r283-cancellation/baseline-regression-contraproof.cjs:21:4)\n    at Module._compile (node:internal/modules/cjs/loader:1872:14)"
+    },
+    {
+      "name": "Cancellation during a raw file body stops sequential formats and the fallback reread",
+      "pass": false,
+      "error": "ReferenceError: URL is not defined\n    at environment (baseline-cancellation-contraproof.cjs:14:210)\n    at baseline-cancellation-contraproof.cjs:19:125\n    at test (baseline-cancellation-contraproof.cjs:16:40)\n    at baseline-cancellation-contraproof.cjs:19:8"
+    },
+    {
+      "name": "A cancelled managed fetch cannot install or discard the active raw context",
+      "pass": false,
+      "error": "ReferenceError: URL is not defined\n    at environment (baseline-cancellation-contraproof.cjs:14:210)\n    at baseline-cancellation-contraproof.cjs:20:391\n    at test (baseline-cancellation-contraproof.cjs:16:40)\n    at baseline-cancellation-contraproof.cjs:20:8"
+    },
+    {
+      "name": "Cancelling a non-cooperative provider prevents installation and skips later providers",
+      "pass": false,
+      "error": "ReferenceError: URL is not defined\n    at environment (baseline-cancellation-contraproof.cjs:14:210)\n    at baseline-cancellation-contraproof.cjs:21:259\n    at test (baseline-cancellation-contraproof.cjs:16:40)\n    at baseline-cancellation-contraproof.cjs:21:8"
+    },
+    {
+      "name": "Cancellation while waiting for durable readiness happens before commit invocation",
+      "pass": false,
+      "error": "ReferenceError: URL is not defined\n    at environment (baseline-cancellation-contraproof.cjs:14:210)\n    at baseline-cancellation-contraproof.cjs:22:255\n    at test (baseline-cancellation-contraproof.cjs:16:40)\n    at baseline-cancellation-contraproof.cjs:22:8"
+    },
+    {
+      "name": "A cancelled queued installation cannot replace a completed newer snapshot",
+      "pass": false,
+      "error": "ReferenceError: URL is not defined\n    at environment (baseline-cancellation-contraproof.cjs:14:210)\n    at baseline-cancellation-contraproof.cjs:23:247\n    at test (baseline-cancellation-contraproof.cjs:16:40)\n    at baseline-cancellation-contraproof.cjs:23:8"
+    },
+    {
+      "name": "Cancellation after durable commit invocation reports the committed publication accurately",
+      "pass": false,
+      "error": "ReferenceError: URL is not defined\n    at environment (baseline-cancellation-contraproof.cjs:14:210)\n    at baseline-cancellation-contraproof.cjs:24:263\n    at test (baseline-cancellation-contraproof.cjs:16:40)\n    at baseline-cancellation-contraproof.cjs:24:8"
+    }
+  ]
+}

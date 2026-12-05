@@ -151,18 +151,24 @@ async function probe(options){
  const source={repository:REPOSITORY,feedBranch:FEED_BRANCH,...feed,manifestUrl,htmlUrl,manifestSha256:await sha256(bytes),sourceCommit:manifest.sourceCommit,sourceBranch:manifest.sourceBranch};
  return{schema:CANDIDATE_SCHEMA,manifest,source,checkedAt:checkedAt(options),status,current};
 }
-async function persist(candidate,metadata={}){
+async function persist(candidate,metadata={},options={}){
+ requireThat(!options.signal?.aborted,'REQUEST_ABORTED');
  const store=W.YGOUpdateStore;if(!store?.commit)return{durable:false,status:'UNAVAILABLE'};
  await store.ready;
+ requireThat(!options.signal?.aborted,'REQUEST_ABORTED');
  const state=store.status?.();if(state?.available===false)return{durable:false,status:state.status||'UNAVAILABLE'};
  const payload={schema:CANDIDATE_SCHEMA,manifest:copy(candidate.manifest),source:copy(candidate.source),checkedAt:candidate.checkedAt};
+ // The commit invocation is the boundary: cancellation cannot undo a durable
+ // receipt or another tab's later work once that transaction has begun.
+ requireThat(!options.signal?.aborted,'REQUEST_ABORTED');
  const result=await store.commit('application',payload,{lastCheck:candidate.checkedAt,...metadata});
  requireThat(result?.pass!==false,'PERSISTENCE_FAILED');return{durable:result?.durable===true,status:'STORED'};
 }
 function errorResult(error){return{pass:false,status:'ERROR',code:error.code||'FETCH_FAILED',issues:[error.code||'FETCH_FAILED'],message:String(error.message||error).slice(0,240),previousPreserved:true,workingCopyPreserved:true,autoInstalled:false,officialSourceCertified:false}}
+function cancelledAfterStorage(storage){const committed=storage.status==='STORED';return{...errorResult(failure('REQUEST_ABORTED')),previousPreserved:!committed,storage,cancellationRequestedAfterCommit:committed};}
 async function check(options={}){
  if(busy)return errorResult(failure('BUSY'));busy=true;
- try{validateOptions(options);const candidate=await probe(options),storage=await persist(candidate);retained=copy(candidate);return{pass:true,status:candidate.status,available:candidate.status==='UPDATE_AVAILABLE',...copy(candidate),storage,officialSourceCertified:false,autoInstalled:false,workingCopyPreserved:true}}
+ try{validateOptions(options);const candidate=await probe(options),storage=await persist(candidate,{},options);if(options.signal?.aborted)return cancelledAfterStorage(storage);retained=copy(candidate);return{pass:true,status:candidate.status,available:candidate.status==='UPDATE_AVAILABLE',...copy(candidate),storage,officialSourceCertified:false,autoInstalled:false,workingCopyPreserved:true}}
  catch(error){return errorResult(error)}finally{busy=false}
 }
 // Extract one JSON object from the fixed inline header. JSON.parse is the only
@@ -202,7 +208,8 @@ async function download(options={}){
   const digest=await sha256(bytes);requireThat(digest===candidate.manifest.htmlSha256,'HTML_DIGEST_MISMATCH');
   const build=htmlBuild(bytes);requireThat(build.buildId===candidate.manifest.buildId&&build.revision===candidate.manifest.revision,'HTML_BUILD_MISMATCH');
   if(!candidate.source.immutable){const after=await request(candidate.source.manifestUrl,options,MAX_MANIFEST_BYTES);requireThat(await sha256(after)===candidate.source.manifestSha256,'FEED_CHANGED')}
-  const verifiedAt=checkedAt(options),storage=await persist(candidate,{lastDownload:{verifiedAt,revision:candidate.manifest.revision,buildId:candidate.manifest.buildId,htmlSha256:digest,bytes:bytes.byteLength}});
+  const verifiedAt=checkedAt(options),storage=await persist(candidate,{lastDownload:{verifiedAt,revision:candidate.manifest.revision,buildId:candidate.manifest.buildId,htmlSha256:digest,bytes:bytes.byteLength}},options);
+  if(options.signal?.aborted)return cancelledAfterStorage(storage);
   const BlobType=W.Blob||globalThis.Blob,blob=typeof BlobType==='function'?new BlobType([bytes],{type:'text/html;charset=utf-8'}):null;
   retained=copy(candidate);
   return{pass:true,status:'DOWNLOAD_VERIFIED',verified:true,manifest:copy(candidate.manifest),source:copy(candidate.source),checkedAt:candidate.checkedAt,verifiedAt,filename:HTML_PATH,sha256:digest,bytes,blob,storage,autoInstalled:false,workingCopyPreserved:true,officialSourceCertified:false,verificationScope:'KNOWN_REPOSITORY_MANIFEST_SHA256_SIZE_AND_EMBEDDED_BUILD'};

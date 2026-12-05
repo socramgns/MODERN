@@ -1,0 +1,140 @@
+{
+  "schema": "ygo-updates-manager-tests/v1",
+  "pass": false,
+  "total": 32,
+  "fixture": "Synthetic child APIs and atomic in-memory store; actual transport/SQLite/IDB tested elsewhere",
+  "tests": [
+    {
+      "name": "Ready waits for child initialization and restores preferences without DOM or source calls",
+      "pass": true
+    },
+    {
+      "name": "Offline checks and unavailable durable storage retain all live data without network",
+      "pass": true
+    },
+    {
+      "name": "Concurrent checks deduplicate one network job and clear busy state",
+      "pass": true
+    },
+    {
+      "name": "Active analysis blocks checks, pending installation and rollback publication",
+      "pass": true
+    },
+    {
+      "name": "TTL skips fresh catalogue/application checks and retries after bounded failure backoff",
+      "pass": true
+    },
+    {
+      "name": "Future stored clocks cannot suppress update checks indefinitely",
+      "pass": true
+    },
+    {
+      "name": "Format failures back off independently and retry at the exact fifteen-minute boundary",
+      "pass": true
+    },
+    {
+      "name": "Recent failures suppress all format source work until an explicit forced check",
+      "pass": true
+    },
+    {
+      "name": "Future, malformed and absent format attempt clocks cannot suppress retries",
+      "pass": true
+    },
+    {
+      "name": "Available catalogue checks download the identified candidate, validate and persist before publication",
+      "pass": true
+    },
+    {
+      "name": "Manual candidate staging does not publish until explicitly applied",
+      "pass": true
+    },
+    {
+      "name": "Storage failure or invalid downloaded catalogue retains the old catalogue and pending candidate",
+      "pass": true
+    },
+    {
+      "name": "Catalogue transport failure still permits independent stale formats and available application",
+      "pass": true
+    },
+    {
+      "name": "Format provider failure does not hide an available HTML update",
+      "pass": true
+    },
+    {
+      "name": "Cancellation aborts source work, skips later channels and preserves live state",
+      "pass": true
+    },
+    {
+      "name": "Settings publish only after durable save and invalid or failed settings keep previous preference",
+      "pass": true
+    },
+    {
+      "name": "Exported backup digest covers complete data and tampering is rejected before writes",
+      "pass": true
+    },
+    {
+      "name": "Even correctly rehashed backups must pass catalogue, identity, duplicate format and base validation",
+      "pass": true
+    },
+    {
+      "name": "Backup size is bounded before parsing or child validation",
+      "pass": true
+    },
+    {
+      "name": "Backup import commits all channels atomically before live publication",
+      "pass": true
+    },
+    {
+      "name": "Atomic batch failure never exposes any candidate catalogue or format",
+      "pass": true
+    },
+    {
+      "name": "Failed live backup publication restores durable previous channels and old live data",
+      "pass": true
+    },
+    {
+      "name": "An initial backup revision conflict writes no import channels and reloads the newer durable settings",
+      "pass": true
+    },
+    {
+      "name": "Backup compensation preserves a later tab catalogue and all unchanged imported channels on conflict",
+      "pass": true
+    },
+    {
+      "name": "Backup conflict reports incomplete recovery when any current durable component cannot be reloaded",
+      "pass": true
+    },
+    {
+      "name": "Overlapping backup imports cannot begin a second durable publication",
+      "pass": true
+    },
+    {
+      "name": "Catalogue and format rollback use persisted previous snapshots and honor active checks",
+      "pass": true
+    },
+    {
+      "name": "Application downloads return verified inert HTML and leave working state unchanged",
+      "pass": true
+    },
+    {
+      "name": "Cancelling a program download signals the transport and suppresses a late verified file",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- true\n\n    at /workspace/MODERN/tests/updates_manager.cjs:226:33\n    at async test (/workspace/MODERN/tests/updates_manager.cjs:92:35)\n    at async /workspace/MODERN/tests/updates_manager.cjs:221:2"
+    },
+    {
+      "name": "Cancelling a required program check cannot start the subsequent HTML download",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- true\n\n    at /workspace/MODERN/tests/updates_manager.cjs:232:10\n    at async test (/workspace/MODERN/tests/updates_manager.cjs:92:35)\n    at async /workspace/MODERN/tests/updates_manager.cjs:228:2"
+    },
+    {
+      "name": "Cancellation discards late catalogue checks before downloading or publishing their candidate",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/updates_manager.cjs:237:10\n    at async test (/workspace/MODERN/tests/updates_manager.cjs:92:35)\n    at async /workspace/MODERN/tests/updates_manager.cjs:234:2"
+    },
+    {
+      "name": "Cancellation discards a late catalogue body before it can become pending or active",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/MODERN/tests/updates_manager.cjs:242:10\n    at async test (/workspace/MODERN/tests/updates_manager.cjs:92:35)\n    at async /workspace/MODERN/tests/updates_manager.cjs:239:2"
+    }
+  ]
+}

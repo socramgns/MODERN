@@ -1,0 +1,35 @@
+{
+  "schema": "ygo-r283-independent-coordinator-formats-catalogue-review/v1",
+  "pass": true,
+  "sourceFiles": {
+    "src/app/updates.js": "4b81a0f8eaefd52ee005fe2c6d98024093a6dc53af6f8181d142c2dabd7ac4fe",
+    "src/app/formats.js": "17ba7caa4455d636a87230ff73f65daeacb1940638fceebc45be4da8a1556fc8",
+    "src/app/catalog.js": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6"
+  },
+  "sourcesUnchangedDuringReview": true,
+  "suites": [
+    {
+      "name": "coordinator",
+      "pass": true,
+      "groups": 34,
+      "seconds": 0.102
+    },
+    {
+      "name": "catalogue",
+      "pass": true,
+      "groups": 28,
+      "seconds": 1.478
+    },
+    {
+      "name": "formats",
+      "pass": true,
+      "groups": 45,
+      "seconds": 0.122
+    }
+  ],
+  "cancelledPendingCandidateRestoredOnlyBeforeCommit": true,
+  "casBoundaryRetained": true,
+  "noRollbackTriggeredSolelyByCancellation": true,
+  "sharedWaiterOwnerNotAbortedAndListenersCleaned": true,
+  "scope": "SOURCE_MODULE_TARGETED_REVIEW_NO_BUILD_BROWSER_NETWORK_OR_GIT"
+}

@@ -1,0 +1,238 @@
+{
+  "schema": "ygo-r283-local-node-regression/v1",
+  "pass": true,
+  "observedAt": "2026-12-05T21:22:45.131536+00:00",
+  "sourceFiles": {
+    "src/app/formats.js": "17ba7caa4455d636a87230ff73f65daeacb1940638fceebc45be4da8a1556fc8",
+    "src/app/updates.js": "4b81a0f8eaefd52ee005fe2c6d98024093a6dc53af6f8181d142c2dabd7ac4fe",
+    "src/scripts/script-02.js": "8fbedc93128281e0c46be76b3364a4068775e71195c240658e554892f6aa01cc",
+    "src/modules/085-ygo-alpha-1216-canonical-release.js": "3687d1a10fe99cbd91b506ce3ef4dd8ebe5be7dec8f266da08e351c36fcfb6d2",
+    "src/data/official-context-verification.json": "80990b555e570f3858a2e641646e66066032b5ac32967c54a50127cacbb43607",
+    "tests/snapshot_identity_r28.cjs": "d074b4ae1d00f88cdd69b16e21f24079d27495cb9f7cf252285a8ef910e354ef",
+    "tests/format_snapshot_r28.cjs": "e8166bcbbe83b0cabcd6e3f0a6186ae679aa2147b585c0920726a7b163c3b014",
+    "tests/format_event_r28.cjs": "896d47b019f2f53947d44dcf1d9678d29869243fdddf2e44d9e6db3611ef730c",
+    "tests/formats.cjs": "9b2dc9284269a18bbe80ba64e7004dbf30dfcc9471598a5d452f953414fc1455",
+    "tests/banlist_updates.cjs": "154b78b24c366c0ec22dbceffd91d0736e053fc16f557a36dabc72335618a3f9",
+    "tests/update_context_coherence.cjs": "1aa258be09698a8449a62406971833c0e995a8b09f059ed6cb04b0ff0e07f67d",
+    "tests/updates_manager.cjs": "df9f622984ec73a019e986056509620745cab632ba899cb77c43250f7a1a899b",
+    "tests/backup_stale_tabs.cjs": "ced03e75030680da72cbce3a096c7dfdf0da27035517ce8ce7aaf3f42c56054c",
+    "tests/runtime_rule_context.cjs": "03d061c8dc21948cbde268a7e18232e288fb115dc1641cba1ae14748f7fa4561",
+    "tests/blue_eyes_pending.cjs": "5a45970f380727f63072dc8338f31339223934cdbe1726585d26c0ac4dbb2d2b",
+    "src/app/app-updater.js": "870aea53a280dc4335dadf63f7b7e1e7f405f5db519225c93ffdabec11dc52b2",
+    "src/app/banlist-updater.js": "438160fc5ea57be65ed7d8aa49f5ae785126572a21b1b4b60b7c3383fbd6fd2e",
+    "src/app/catalog.js": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6",
+    "src/app/catalog-updater.js": "3bb4165d8857b04ec3109f8756c83c3d2aaedaaaea5cacc3fc8440a28956b7f9",
+    "tests/app_updates.cjs": "cf2974ef43b5350dfdb395518de8c6eee6aa2a7e4fc8d1a6f794384370cf5f43",
+    "tests/catalog_runtime_updates.cjs": "cb5a20461666d4f20b7c9b9e9bc108ceef83058b378c1dbd2507ca3cfaadc199",
+    "tests/catalog_updater.cjs": "ff19cf0184236eb8248cb703f78e623a5a80ca468b3019a1eed54196515b2d73"
+  },
+  "sourcesUnchangedDuringValidation": true,
+  "suites": [
+    {
+      "name": "independent_identity",
+      "command": [
+        "node",
+        "/workspace/r28-validation/identity-fix/review/independent-repro.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.187,
+      "log": "/workspace/r28-validation/r283-local/independent_identity.log",
+      "report": "/workspace/r28-validation/r283-local/independent-identity-results.json",
+      "reportedGroups": 3
+    },
+    {
+      "name": "snapshot_identity",
+      "command": [
+        "node",
+        "tests/snapshot_identity_r28.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.272,
+      "log": "/workspace/r28-validation/r283-local/snapshot_identity.log"
+    },
+    {
+      "name": "format_snapshot",
+      "command": [
+        "node",
+        "tests/format_snapshot_r28.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.107,
+      "log": "/workspace/r28-validation/r283-local/format_snapshot.log",
+      "report": "/workspace/r28-validation/r283-local/format_snapshot-results.json",
+      "reportedGroups": 23
+    },
+    {
+      "name": "format_event",
+      "command": [
+        "node",
+        "tests/format_event_r28.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.107,
+      "log": "/workspace/r28-validation/r283-local/format_event.log",
+      "report": "/workspace/r28-validation/r283-local/format_event-results.json",
+      "reportedGroups": 48
+    },
+    {
+      "name": "formats",
+      "command": [
+        "node",
+        "tests/formats.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.112,
+      "log": "/workspace/r28-validation/r283-local/formats.log",
+      "report": "/workspace/r28-validation/r283-local/formats-results.json",
+      "reportedGroups": 28
+    },
+    {
+      "name": "banlist_updates",
+      "command": [
+        "node",
+        "tests/banlist_updates.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.253,
+      "log": "/workspace/r28-validation/r283-local/banlist_updates.log",
+      "report": "/workspace/r28-validation/r283-local/banlist_updates-results.json",
+      "reportedGroups": 45
+    },
+    {
+      "name": "update_context_coherence",
+      "command": [
+        "node",
+        "tests/update_context_coherence.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 12.514,
+      "log": "/workspace/r28-validation/r283-local/update_context_coherence.log",
+      "report": "/workspace/r28-validation/r283-local/update-context-coherence-results.json",
+      "reportedGroups": 11
+    },
+    {
+      "name": "updates_manager",
+      "command": [
+        "node",
+        "tests/updates_manager.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.243,
+      "log": "/workspace/r28-validation/r283-local/updates_manager.log",
+      "report": "/workspace/r28-validation/r283-local/updates_manager-results.json",
+      "reportedGroups": 34
+    },
+    {
+      "name": "backup_stale_tabs",
+      "command": [
+        "node",
+        "tests/backup_stale_tabs.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 9.064,
+      "log": "/workspace/r28-validation/r283-local/backup_stale_tabs.log",
+      "report": "/workspace/r28-validation/r283-local/backup-stale-tabs-results.json",
+      "reportedGroups": 9
+    },
+    {
+      "name": "runtime_rule_context",
+      "command": [
+        "node",
+        "tests/runtime_rule_context.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 5.343,
+      "log": "/workspace/r28-validation/r283-local/runtime_rule_context.log",
+      "report": "/workspace/r28-validation/r283-local/runtime-rule-context-results.json",
+      "reportedGroups": 11
+    },
+    {
+      "name": "blue_eyes_pending",
+      "command": [
+        "node",
+        "tests/blue_eyes_pending.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 3.87,
+      "log": "/workspace/r28-validation/r283-local/blue_eyes_pending.log",
+      "report": "/workspace/r28-validation/r283-local/blue-eyes-pending-results.json",
+      "reportedGroups": 38
+    },
+    {
+      "name": "application",
+      "command": [
+        "node",
+        "tests/app_updates.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 0.139,
+      "log": "/workspace/r28-validation/r283-local/application.log",
+      "report": "/workspace/r28-validation/r283-local/application-results.json",
+      "reportedGroups": 37
+    },
+    {
+      "name": "catalogue_runtime",
+      "command": [
+        "node",
+        "tests/catalog_runtime_updates.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 1.501,
+      "log": "/workspace/r28-validation/r283-local/catalogue_runtime.log"
+    },
+    {
+      "name": "catalogue_transport",
+      "command": [
+        "node",
+        "tests/catalog_updater.cjs"
+      ],
+      "pass": true,
+      "returncode": 0,
+      "elapsedSeconds": 6.582,
+      "log": "/workspace/r28-validation/r283-local/catalogue_transport.log"
+    }
+  ],
+  "bindingChecks": [
+    {
+      "report": "snapshot-identity-r28-results.json",
+      "expectedGroups": 18,
+      "actualGroups": 18,
+      "pass": true
+    },
+    {
+      "report": "format-snapshot-r28-results.json",
+      "expectedGroups": 23,
+      "actualGroups": 23,
+      "pass": true
+    },
+    {
+      "report": "format-event-r28-results.json",
+      "expectedGroups": 48,
+      "actualGroups": 48,
+      "pass": true
+    },
+    {
+      "report": "independent-identity-results.json",
+      "expectedOrdinaryComparisons": 960,
+      "actualOrdinaryComparisons": 960,
+      "pass": true
+    }
+  ],
+  "browserValidationPerformed": false,
+  "officialIdentityCertificationAdded": false,
+  "catalogueIdentityMigrationsAdded": false,
+  "scope": "LOCAL_SOURCE_MODULE_REGRESSIONS_NOT_DELIVERED_HTML_REMOTE_CI_OR_DEVICE_ACCEPTANCE"
+}

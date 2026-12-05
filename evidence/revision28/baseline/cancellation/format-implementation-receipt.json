@@ -1,0 +1,92 @@
+{
+  "schema": "ygo-r283-format-cancellation-implementation/v1",
+  "pass": true,
+  "sourceCommitBeforeChanges": "dc8357ba7765bb38024bab7a18dde038d8917350",
+  "sourceFiles": {
+    "src/app/formats.js": "17ba7caa4455d636a87230ff73f65daeacb1940638fceebc45be4da8a1556fc8",
+    "src/app/banlist-updater.js": "438160fc5ea57be65ed7d8aa49f5ae785126572a21b1b4b60b7c3383fbd6fd2e",
+    "tests/banlist_updates.cjs": "154b78b24c366c0ec22dbceffd91d0736e053fc16f557a36dabc72335618a3f9",
+    "src/app/catalog-updater.js": "53d5aebb55ae047005cbcc643f434c247288b1b203055214db4e86b28178fe0f",
+    "tests/catalog_updater.cjs": "e3fa316e1066e4d08885f7805a199e5fec632f027851110fef29651c1ec4a91a"
+  },
+  "retainedPreviousBanlistTestGroups": 35,
+  "newCancellationGroups": 10,
+  "banlistGroups": 45,
+  "cachedCatalogueGroups": 18,
+  "newCachedCatalogueRegressionGroups": 1,
+  "preFixContraproofGroupsFailed": 7,
+  "preFixContraproofGroupsPassed": 0,
+  "frozenPreFixBugReproduced": true,
+  "cachedCandidateRegressionFailedBeforeFix": true,
+  "originalBanlistTestsPrefixByteIdentical": true,
+  "previousCatalogueTestBytesIdenticalWhenNewGroupRemoved": true,
+  "externalAbortRelayedToFetch": true,
+  "externalAbortReasonPreservedAtFetch": true,
+  "abortDoesNotFallbackToRawBranch": true,
+  "sequentialSourceReadsStopAfterAbort": true,
+  "queuedInstallAndReadyAwaitGuarded": true,
+  "cancelledNonCooperativeProviderCannotInstall": true,
+  "sharedWaiterCancellationReturnsBeforeOwnerFinishes": true,
+  "sharedWaiterCancellationCannotAbortOwner": true,
+  "sharedWaiterReceivesNoSnapshotPayloadOrPreviousPreservedClaim": true,
+  "sharedWaiterAbortListenersCleanedOnCancelAndSuccess": true,
+  "durableCommitInvocationIsCancellationBoundary": true,
+  "postCommitCancellationPublishesDurableResult": true,
+  "postCommitCancellationNotReportedAsPreviousPreserved": true,
+  "cancelledAttemptMetadataCanBeWritten": true,
+  "cancelledCachedCatalogueCandidateHasNoPayload": true,
+  "cancelledCachedCandidateCanBeRetriedWithoutAnotherFetch": true,
+  "applicationHtmlRebuilt": false,
+  "gitWritten": false,
+  "networkUsed": false,
+  "suites": [
+    {
+      "suite": "banlist-updates",
+      "pass": true,
+      "groups": 45,
+      "path": "/workspace/r28-validation/r283-cancellation/banlist-updates-results.json"
+    },
+    {
+      "suite": "snapshot-identity",
+      "pass": true,
+      "groups": 18,
+      "path": "/workspace/r28-validation/r283-cancellation/snapshot-identity-results.json"
+    },
+    {
+      "suite": "format-snapshot",
+      "pass": true,
+      "groups": 23,
+      "path": "/workspace/r28-validation/r283-cancellation/format-snapshot-results.json"
+    },
+    {
+      "suite": "format-event",
+      "pass": true,
+      "groups": 48,
+      "path": "/workspace/r28-validation/r283-cancellation/format-event-results.json"
+    },
+    {
+      "suite": "update-context-coherence",
+      "pass": true,
+      "groups": 11,
+      "path": "/workspace/r28-validation/r283-cancellation/update-context-coherence-results.json"
+    },
+    {
+      "suite": "formats",
+      "pass": true,
+      "groups": 28,
+      "path": "/workspace/r28-validation/r283-cancellation/formats-results.json"
+    },
+    {
+      "suite": "independent-identity",
+      "pass": true,
+      "groups": 3,
+      "path": "/workspace/r28-validation/r283-cancellation/independent-identity-results.json"
+    },
+    {
+      "suite": "cached-catalogue",
+      "pass": true,
+      "groups": 18,
+      "path": "/workspace/r28-validation/r283-cancellation/catalog-cache-results.json"
+    }
+  ]
+}
