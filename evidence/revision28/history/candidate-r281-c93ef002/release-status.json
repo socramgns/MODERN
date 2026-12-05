@@ -1,0 +1,37 @@
+{
+  "schema": "ygo-r28-release-status/v1",
+  "status": "LOCAL_R28_1_VALIDATION_PASSED_REMOTE_119_PENDING",
+  "revision": "2026.12-stable.28.1",
+  "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
+  "htmlSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
+  "bytes": 9320880,
+  "requiredRemoteGroups": 119,
+  "remoteAccepted": false,
+  "previousAcceptedRevision": "2026.12-stable.27",
+  "previousAcceptedSource": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "criteriaVerified": 29,
+  "criteriaTotal": 32,
+  "criteriaClosedByR28": [],
+  "remainingCriteria": [
+    "C29",
+    "C30",
+    "C31"
+  ],
+  "globalEstimatePercent": 85,
+  "indicativeRangePercent": [
+    80,
+    90
+  ],
+  "competitiveScore": "STRUCTURAL_PROVISIONAL_BY_USER_REQUEST",
+  "lastBoundRemoteGroupsPassed": 117,
+  "lastBoundRemoteGroupsTotal": 118,
+  "lastFailedGroups": [
+    "browser_compatibility"
+  ],
+  "lastFailedRun": "https://github.com/socramgns/MODERN/actions/runs/47273029409",
+  "diagnosticRun": "47397698696",
+  "diagnosticSource": "a932e6c530df789da557b4e819d7110a73f951e2",
+  "diagnosticHarnessNavigationCauseConfirmed": true,
+  "firstOriginalCiCauseConfirmed": false,
+  "snapshotIdentityIssueFixed": true
+}

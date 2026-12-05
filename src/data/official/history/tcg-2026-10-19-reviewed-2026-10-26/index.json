@@ -1,0 +1,32 @@
+{
+  "schema": "ygo-historical-official-restriction-review/v1",
+  "sourceCommitBeforeReview": "c93ef002ec6eb9e3c7408476120a307aca942266",
+  "originalReviewDate": "2026-10-26",
+  "role": "EXACT_ORIGINAL_BYTES_NOT_CURRENT_CONTEXT",
+  "originalPathsInPreservedContextAreHistorical": true,
+  "records": [
+    {
+      "originalPath": "src/data/official/tcg-2026-10-19.html",
+      "preservedPath": "src/data/official/history/tcg-2026-10-19-reviewed-2026-10-26/tcg-2026-10-19.html",
+      "sha256": "3f6a5c8dbeca3007e98eb29dacbce8c66e4a11d1542a387fa3c573666e53ec9d",
+      "bytes": 253693
+    },
+    {
+      "originalPath": "src/data/official/tcg-2026-10-19-receipt.json",
+      "preservedPath": "src/data/official/history/tcg-2026-10-19-reviewed-2026-10-26/tcg-2026-10-19-receipt.json",
+      "sha256": "bbbd8eb1b85b5e809c25fa4acc6b45febc1116d9915e81c5554098ffec8425fe",
+      "bytes": 643
+    },
+    {
+      "originalPath": "src/data/official-context-verification.json",
+      "preservedPath": "src/data/official/history/tcg-2026-10-19-reviewed-2026-10-26/official-context-verification.json",
+      "sha256": "b532b8343346205c8dbb8cf4998d7bb47e4cc54004176cad15d7ef8db9ded7db",
+      "bytes": 1718
+    },
+    {
+      "preservedPath": "src/data/official/history/tcg-2026-10-19-reviewed-2026-10-26/embedded-snapshot.json",
+      "sha256": "bec1c83debdac6233727588e9d652eb7c03e0affb4165e71a7506afe7d0600a5",
+      "bytes": 17554
+    }
+  ]
+}

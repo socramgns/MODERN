@@ -23,9 +23,9 @@ const policies=freeze({
 });
 const references=freeze({
  standard:'https://www.yugioh-card.com/en/rulebook/',
- speed:'https://www.yugioh-card.com/en/play/speed-duel/',
+ speed:'https://www.yugioh-card.com/en/speedduel/',
  digital:'https://www.konami.com/yugioh/duel_links/en/',
- historical:'https://www.yugioh-card.com/en/play/organizedplay/time-wizard/',
+ historical:'https://www.yugioh-card.com/en/play/alternate_format_tournaments/time-wizard/',
  rush:'https://www.konami.com/yugioh/rushduel/howto/'
 });
 function date(value){

@@ -1,8 +1,8 @@
 {
   "schema": "ygo-format-interface-validation/v1",
   "pass": true,
-  "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
-  "htmlSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
+  "buildId": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e",
+  "htmlSha256": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
   "artifactMode": "DELIVERED_BYTES",
   "checks": [
     {
@@ -140,5 +140,5 @@
     "Provided historical and digital pool membership is not authenticated by transport tests.",
     "YDK lacks a portable independent Skill zone; JSON preserves it."
   ],
-  "elapsedSeconds": 41.09
+  "elapsedSeconds": 50.05
 }

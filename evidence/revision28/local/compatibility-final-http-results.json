@@ -55,7 +55,7 @@
     }
   ],
   "details": {
-    "delivered_document_bytes_match_manifest": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
+    "delivered_document_bytes_match_manifest": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
     "catalogue_and_engine_boot": {
       "boot": {
         "version": "Alpha 1263",
@@ -64,8 +64,8 @@
         "total": 88,
         "done": 88,
         "lastProgressOrder": 88,
-        "elapsedMs": 31228,
-        "waitingMs": 2318,
+        "elapsedMs": 11461,
+        "waitingMs": 8991,
         "slowLoading": false,
         "hashesVerified": true,
         "hashesChecked": 88,
@@ -723,7 +723,7 @@
           "lastError": null
         }
       },
-      "build": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c"
+      "build": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e"
     },
     "physical_fixture_file_import": {
       "counts": {
@@ -779,16 +779,16 @@
       "width": 390
     },
     "no_page_errors": [],
-    "httpExternalRequestsBlocked": 3
+    "httpExternalRequestsBlocked": 2
   },
   "pageErrors": [],
   "schema": "ygo-r28-new-http-only-compatibility-diagnostic/v1",
-  "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
-  "htmlSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
-  "testSourceSha256": "7f01e514df44dce23400acfdf3b2d9340e7e9dfcb0282cb96dd24c554d313489",
+  "buildId": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e",
+  "htmlSha256": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
+  "testSourceSha256": "1dc9f7055b1b33f56bb915771c3bd45a861634f3e81422dc8942fe4a7c6875db",
   "directFileBranchExecuted": false,
   "productionSourceMutated": false,
-  "elapsedSeconds": 46.24,
+  "elapsedSeconds": 33.87,
   "scope": "LOCAL_CHROMIUM_REAL_HTTP_NAVIGATION_NATIVE_OFFLINE_BETWEEN_NAVIGATIONS_NOT_REMOTE_CI_OR_OTHER_ENGINES",
   "serverRequests": [
     "/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html",

@@ -1,0 +1,49 @@
+{
+  "schema": "ygo-official-document-comparison/v1",
+  "pass": false,
+  "status": "SNAPSHOT_DISCREPANCIES",
+  "executedAt": "2026-12-04T19:02:13.340426+00:00",
+  "format": "tcg",
+  "asOfDate": "2026-12-04",
+  "snapshotEffectiveDate": "2026-10-19",
+  "documentEffectiveDate": "2026-10-19",
+  "dateMatch": true,
+  "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en",
+  "documentSha256": "13cafde39cdd0f9e835f0bd1f13c050023ce206f8ed75553916141460cf2604b",
+  "snapshotSha256": "930199011717285782cadb8b232341bb6446bac3f9afc21a3813a45fafff4f3c",
+  "extraction": "RECOGNIZED_NEURON_SECTIONS",
+  "transportAuthenticatedInThisRun": true,
+  "officialTableCompared": true,
+  "currentListProven": false,
+  "officialLegalityCertified": false,
+  "officialIdentityCertified": false,
+  "universalCertified": false,
+  "rowsMatch": false,
+  "missingFromSnapshot": [
+    {
+      "name": "Perfectron Hydradrive Dragon",
+      "max": 1
+    }
+  ],
+  "missingFromDocument": [],
+  "differentLimits": [],
+  "snapshotCounts": {
+    "0": 156,
+    "1": 92,
+    "2": 7,
+    "3": 10
+  },
+  "documentCounts": {
+    "0": 156,
+    "1": 93,
+    "2": 7,
+    "3": 0
+  },
+  "namesMatchedWithoutFuzzySubstitution": true,
+  "limitations": [
+    "A local source URL or external receipt does not authenticate document origin.",
+    "A complete-table assertion is supplied by the reviewer; PDF/text rows require exact witnesses.",
+    "Matching table names and limits do not authenticate passcodes, card availability, rulings or all formats.",
+    "A dated matching publication does not prove it is the latest effective list."
+  ]
+}

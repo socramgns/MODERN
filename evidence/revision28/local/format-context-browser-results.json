@@ -1,9 +1,9 @@
 {
   "schema": "ygo-r28-format-context-browser/v1",
   "artifactMode": "DELIVERED_BYTES",
-  "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
-  "htmlSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
-  "htmlBytes": 9320880,
+  "buildId": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e",
+  "htmlSha256": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
+  "htmlBytes": 9320947,
   "transport": "NATIVE_OFFLINE_UNMODIFIED_DELIVERED_HTML",
   "scope": "SYNTHETIC_DATED_EVENT_DECLARATIONS_NATIVE_BROWSER_STORAGE_AND_DOWNLOADS",
   "checks": [
@@ -202,5 +202,5 @@
   "engineVersion": "154.0.8037.57",
   "externalRequestsBlocked": 35,
   "pass": true,
-  "elapsedSeconds": 48.41
+  "elapsedSeconds": 64.05
 }

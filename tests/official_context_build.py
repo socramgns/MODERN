@@ -29,7 +29,38 @@ class OfficialBuildTests(unittest.TestCase):
         self.assertTrue(result['storedBytesRecheckedAtBuild'])
         self.assertFalse(result['retrievalAuthenticatedInThisBuild'])
         self.assertFalse(result['currentListProven'])
-        self.assertEqual(result['restrictedNamesCompared'], 255)
+        self.assertEqual(result['restrictedNamesCompared'], 256)
+        self.assertEqual(result['restrictionCounts'], {'0': 156, '1': 93, '2': 7, '3': 0})
+
+    def test_newly_reviewed_limit_remains_a_name_without_official_passcode_claims(self):
+        verifier_spec = importlib.util.spec_from_file_location('ygo_reviewed_restrictions', ROOT / 'tools/verify_official.py')
+        verifier = importlib.util.module_from_spec(verifier_spec)
+        verifier_spec.loader.exec_module(verifier)
+        snapshot = verifier.embedded_snapshot(ROOT)
+        matches = [row for row in snapshot['data']
+                   if verifier.normalized(row['name']) == 'perfectron hydradrive dragon']
+        self.assertEqual(matches, [{'name': 'PERFECTRON HYDRADRIVE DRAGON', 'max': 1}])
+        catalogue = json.loads((ROOT / 'src/data/cards.json').read_text())
+        candidates = [row[0] for row in catalogue
+                      if verifier.normalized(row[1]) == 'perfectron hydradrive dragon']
+        self.assertEqual(sorted(candidates), [13203964, 511027001])
+        self.assertFalse(build.official_context(ROOT)['officialPasscodesVerified'])
+
+    def test_pre_correction_table_fails_against_the_new_saved_document(self):
+        verifier_spec = importlib.util.spec_from_file_location('ygo_reviewed_restriction_regression', ROOT / 'tools/verify_official.py')
+        verifier = importlib.util.module_from_spec(verifier_spec)
+        verifier_spec.loader.exec_module(verifier)
+        snapshot = verifier.embedded_snapshot(ROOT)
+        snapshot['data'] = [row for row in snapshot['data']
+                            if verifier.normalized(row['name']) != 'perfectron hydradrive dragon']
+        metadata = json.loads((ROOT / 'src/data/official/tcg-2026-10-19-receipt.json').read_text())
+        document = (ROOT / 'src/data/official/tcg-2026-10-19.html').read_bytes()
+        comparison = verifier.review_document(document, metadata, snapshot, as_of='2026-12-04')
+        self.assertFalse(comparison['pass'])
+        self.assertFalse(comparison['transportAuthenticatedInThisRun'])
+        self.assertEqual(comparison['missingFromSnapshot'], [{'name': 'Perfectron Hydradrive Dragon', 'max': 1}])
+        self.assertEqual(comparison['missingFromDocument'], [])
+        self.assertEqual(comparison['differentLimits'], [])
 
     def test_altered_document_bytes_fail_before_compilation(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -1,10 +1,10 @@
 {
   "version": "Alpha 1263",
-  "revision": "2026.12-stable.28.1",
+  "revision": "2026.12-stable.28.2",
   "canonicalId": "ygo-alpha-1263-canonical-release",
   "moduleCount": 88,
   "catalogCardCount": 21986,
-  "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
+  "buildId": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e",
   "catalogueSizePinsCompiled": 164,
   "dataHashes": {
     "cards": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f"
@@ -23,23 +23,23 @@
     "pass": true,
     "format": "tcg",
     "effectiveDate": "2026-10-19",
-    "reviewedAt": "2026-10-26T23:35:20.067328+00:00",
-    "asOfDate": "2026-10-26",
+    "reviewedAt": "2026-12-04T19:10:29.229890+00:00",
+    "asOfDate": "2026-12-04",
     "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en",
     "documentPath": "src/data/official/tcg-2026-10-19.html",
     "receiptPath": "src/data/official/tcg-2026-10-19-receipt.json",
-    "documentSha256": "3f6a5c8dbeca3007e98eb29dacbce8c66e4a11d1542a387fa3c573666e53ec9d",
-    "snapshotSha256": "930199011717285782cadb8b232341bb6446bac3f9afc21a3813a45fafff4f3c",
-    "embeddedTableSha256": "359e33e72b769b89049a8872352753885c1658a5599dd3d8313d6cd2b9a4d82e",
-    "normalizedRestrictionsSha256": "8e48282787baba3fba98638cb3006bd3bd4c4ac4616353b7f4dda3c1ebdab72b",
+    "documentSha256": "cb8a1fb61d0088e701ed50634d7fc8bb44f64bffda2d34699e1b14178528d886",
+    "snapshotSha256": "243095ef85e5991bcc01bed7fc3d04a756c7a18342108be51be8d7e5d0043509",
+    "embeddedTableSha256": "bd89a4816e29ac4caf622ba9835c05459ea742b923a2c397f89a255c954ec774",
+    "normalizedRestrictionsSha256": "dccc38bd1402b250cab803b08672e1a6854bc51baf1452a27fc60dc4da326b50",
     "tableEquivalent": true,
     "restrictionCounts": {
       "0": 156,
-      "1": 92,
+      "1": 93,
       "2": 7,
       "3": 0
     },
-    "restrictedNamesCompared": 255,
+    "restrictedNamesCompared": 256,
     "extraction": "RECOGNIZED_NEURON_SECTIONS",
     "transportAuthenticatedAtReview": true,
     "scope": "DATED_TCG_RESTRICTION_NAMES_LIMITS_AND_DATE_ONLY",
@@ -167,7 +167,7 @@
     "storedBytesRecheckedAtBuild": true,
     "retrievalAuthenticatedInThisBuild": false
   },
-  "htmlSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
-  "bytes": 9320880,
+  "htmlSha256": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
+  "bytes": 9320947,
   "output": "dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html"
 }

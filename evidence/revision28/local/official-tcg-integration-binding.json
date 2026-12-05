@@ -1,0 +1,25 @@
+{
+  "schema": "ygo-r282-integration-source-binding/v1",
+  "pass": true,
+  "buildId": "a0143fb0a115af8a56ea6386d734caa0d276ceaf882607a266e3008c88c2e69e",
+  "htmlSha256": "e9d017a894c0750b5509df90c48da70515cb7cc00af4b67a098043322e0e8451",
+  "bytes": 9320947,
+  "officialTcgRestrictedNames": 256,
+  "officialComparisonStoredReceipt": "src/data/review/revision28/official-tcg-comparison-2026-12-04.json",
+  "originalImplementationReceiptRetained": "evidence/revision28/history/official-tcg-before-runtime-url-correction.json",
+  "runtimeReferenceUrlsUpdatedAfterOriginalImplementationReceipt": true,
+  "sourceFiles": {
+    ".gitattributes": "7acd50506cc00ed3979e898a7efda3ad3f6c9b43f554a23be6888ed81feecc75",
+    "src/scripts/script-02.js": "8fbedc93128281e0c46be76b3364a4068775e71195c240658e554892f6aa01cc",
+    "src/modules/085-ygo-alpha-1216-canonical-release.js": "3687d1a10fe99cbd91b506ce3ef4dd8ebe5be7dec8f266da08e351c36fcfb6d2",
+    "src/data/official-context-verification.json": "80990b555e570f3858a2e641646e66066032b5ac32967c54a50127cacbb43607",
+    "src/data/official/tcg-2026-10-19.html": "cb8a1fb61d0088e701ed50634d7fc8bb44f64bffda2d34699e1b14178528d886",
+    "src/data/official/tcg-2026-10-19-receipt.json": "98e288bce5639b857b54c555d3c934720eabcc6ae00701de8467463ad8f81461",
+    "src/data/review/revision28/official-tcg-comparison-2026-12-04.json": "f46c7d4a01627753779aa805c2cc429db598af4c432f8cdc15ef2918e52016ce",
+    "src/data/review/format-source-register-r23.json": "f427984541adeeddc758c08b129e348515da927ed4aa9725248bc917e2693ff9",
+    "tests/official_context_build.py": "24a6d2024669490c1e9561d84f0fcdae5b7c2899d90b35fc5a05c37cdaaec607",
+    "src/app/formats.js": "5202ace5ed1774187e092cc9955cfd002f908d23ffb655fde55faa2001a6a95b"
+  },
+  "catalogueCardIdsMigrated": 0,
+  "remoteAcceptancePending": true
+}

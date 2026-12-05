@@ -1,0 +1,8 @@
+{
+  "schema": "ygo-application-release/v1",
+  "revision": "2026.12-stable.28.1",
+  "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
+  "htmlSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
+  "bytes": 9320880,
+  "htmlPath": "Analizador_YuGiOh.html"
+}

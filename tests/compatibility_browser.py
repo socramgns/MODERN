@@ -3,8 +3,9 @@
 
 Unavailable engines remain explicit pending coverage. Use --require-cross-browser
 in an environment that is expected to provide a second engine. The HTTP flow
-uses real local HTTP navigation, then native disconnection while exercising the
-incorporated snapshot. Update transports and installation have their own suites.
+uses real local HTTP navigation and incorporated-data decoding, then native
+disconnection while exercising the snapshot. Update transports and installation
+have their own suites.
 Direct file navigation remains normal.
 """
 from pathlib import Path
@@ -40,9 +41,12 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
-def wait_ready(page):
+def wait_ready(page, require_boot=False):
+    condition = 'window.YGODataCatalog?.status().loaded && window.YGOUIState?.last && window.YGOComboWorkbench'
+    if require_boot:
+        condition += ' && window.__YGO_BOOT_HEALTH_1263?.().ready === true'
     page.wait_for_function(
-        'window.YGODataCatalog?.status().loaded && window.YGOUIState?.last && window.YGOComboWorkbench',
+        condition,
         timeout=60000,
     )
     page.evaluate('async()=>{await YGODataCatalog.ready;await YGOUIState.ready;await YGOComboWorkbench.ready;}')
@@ -130,9 +134,11 @@ def browser_run(browser, engine, url, build, fixture, trace=None):
     response = page.goto(url, wait_until='domcontentloaded')
     served_hash = hashlib.sha256(response.body()).hexdigest() if response else None
     check('delivered_document_bytes_match_manifest', served_hash == build['htmlSha256'], served_hash)
-    set_offline(True)
     trace['phase'] = 'BOOT_WAIT'
-    wait_ready(page)
+    # Keep emulated disconnection out of asynchronous embedded Blob decoding.
+    # Finish local decoding and boot with every foreign route still blocked.
+    wait_ready(page, require_boot=True)
+    set_offline(True)
     check('incorporated_snapshot_uses_native_offline_browser', page.evaluate('()=>navigator.onLine') is False)
     boot = page.evaluate('()=>({boot:__YGO_BOOT_HEALTH_1263(),catalog:YGODataCatalog.status(),build:YGO_BUILD_MANIFEST.buildId})')
     check('catalogue_and_engine_boot', boot['boot'].get('ready') is True and boot['catalog']['loaded'] is True
@@ -166,13 +172,14 @@ def browser_run(browser, engine, url, build, fixture, trace=None):
     session = page.evaluate('()=>({saved:YGOUIState.saveSession(),fingerprint:YGOComboEngine.deckFingerprint(deckState),name:document.getElementById("name").value,context:YGOUIState.getFormatContext()})')
     check('session_write_confirmed', session['saved'].get('saved') is True, session['saved'])
     # Firefox and WebKit reject disconnected navigation before interception.
-    # Permit only the exact local document while navigating, then disconnect.
+    # Permit only the exact local document and its incorporated-data decoding,
+    # then restore native disconnection before asserting the saved session.
     trace['phase'] = 'SESSION_RELOAD'
     set_offline(False)
     page.reload(wait_until='domcontentloaded')
-    set_offline(True)
     trace['phase'] = 'RELOAD_WAIT'
-    wait_ready(page)
+    wait_ready(page, require_boot=True)
+    set_offline(True)
     check('session_reload_uses_native_offline_browser', page.evaluate('()=>navigator.onLine') is False)
     trace['phase'] = 'SESSION_RESTORE_WAIT'
     page.wait_for_function('YGOUIState.last?.counts.main===40', timeout=60000)
@@ -213,7 +220,7 @@ def browser_run(browser, engine, url, build, fixture, trace=None):
 
     return {'engine': engine, 'status': 'PASSED' if all(t['pass'] for t in tests) else 'FAILED',
             'pass': all(t['pass'] for t in tests), 'tests': tests, 'details': details,
-            'httpTransport': 'REAL_LOCAL_HTTP_NAVIGATIONS_NATIVE_OFFLINE_BETWEEN_NAVIGATIONS',
+            'httpTransport': 'REAL_LOCAL_HTTP_PREPARATION_NATIVE_OFFLINE_ANALYSIS_AND_SESSION_CHECKS',
             'fileNavigation': file_result, 'pageErrors': errors}
 
 
@@ -263,6 +270,7 @@ def run(url, require_cross_browser=False):
             'limitations': ['Passing installed engines does not close unavailable-engine coverage.',
                             'Browser-policy restrictions are reported and are not disabled.',
                             'The HTTP regression uses the incorporated snapshot with native offline request blocking; dedicated update suites cover live transport and installation.',
+                            'Local HTTP boot, embedded-data decoding and selected-file reading complete before native disconnection; this flow does not establish offline navigation or offline Blob/File I/O.',
                             'This is a smoke regression, not complete compatibility coverage.']}
 
 

@@ -1,0 +1,1068 @@
+{
+  "format": "tcg",
+  "effectiveDate": "2026-10-19",
+  "data": [
+    {
+      "name": "ABYSS DWELLER",
+      "max": 0
+    },
+    {
+      "name": "AERIAL EATER",
+      "max": 0
+    },
+    {
+      "name": "AGIDO THE ANCIENT SENTINEL",
+      "max": 0
+    },
+    {
+      "name": "ALBION THE BRANDED DRAGON",
+      "max": 0
+    },
+    {
+      "name": "AME NO HABAKIRI NO MITSURUGI",
+      "max": 0
+    },
+    {
+      "name": "AMORPHAGE GOLIATH",
+      "max": 0
+    },
+    {
+      "name": "AMORPHAGE SLOTH",
+      "max": 0
+    },
+    {
+      "name": "ANTI-SPELL FRAGRANCE",
+      "max": 0
+    },
+    {
+      "name": "APOLLOUSA, BOW OF THE GODDESS",
+      "max": 0
+    },
+    {
+      "name": "APPOINTER OF THE RED LOTUS",
+      "max": 0
+    },
+    {
+      "name": "ARCHLORD KRISTYA",
+      "max": 0
+    },
+    {
+      "name": "ARCHNEMESES PROTOS",
+      "max": 0
+    },
+    {
+      "name": "ARTIFACT MJOLLNIR",
+      "max": 0
+    },
+    {
+      "name": "ARTIFACT SCYTHE",
+      "max": 0
+    },
+    {
+      "name": "AZAMINA ILIA SILVIA",
+      "max": 0
+    },
+    {
+      "name": "BAHAMUT SHARK",
+      "max": 0
+    },
+    {
+      "name": "BARONNE DE FLEUR",
+      "max": 0
+    },
+    {
+      "name": "BARRIER STATUE OF THE DROUGHT",
+      "max": 0
+    },
+    {
+      "name": "BARRIER STATUE OF THE INFERNO",
+      "max": 0
+    },
+    {
+      "name": "BARRIER STATUE OF THE STORMWINDS",
+      "max": 0
+    },
+    {
+      "name": "BARRIER STATUE OF THE TORRENT",
+      "max": 0
+    },
+    {
+      "name": "BEATRICE, LADY OF THE ETERNAL",
+      "max": 0
+    },
+    {
+      "name": "BEELZE OF THE DIABOLIC DRAGONS",
+      "max": 0
+    },
+    {
+      "name": "BLACKWING - GOFU THE VAGUE SHADOW",
+      "max": 0
+    },
+    {
+      "name": "BLOCK DRAGON",
+      "max": 0
+    },
+    {
+      "name": "BORRELOAD SAVAGE DRAGON",
+      "max": 0
+    },
+    {
+      "name": "BRANDED EXPULSION",
+      "max": 0
+    },
+    {
+      "name": "BUTTERFLY DAGGER - ELMA",
+      "max": 0
+    },
+    {
+      "name": "CALLED BY THE GRAVE",
+      "max": 0
+    },
+    {
+      "name": "CARD OF SAFE RETURN",
+      "max": 0
+    },
+    {
+      "name": "CHAOS RULER, THE CHAOTIC MAGICAL DRAGON",
+      "max": 0
+    },
+    {
+      "name": "CHARMER QUARTET IN BLOOM",
+      "max": 0
+    },
+    {
+      "name": "COLD WAVE",
+      "max": 0
+    },
+    {
+      "name": "CONFISCATION",
+      "max": 0
+    },
+    {
+      "name": "CROSS-SHEEP",
+      "max": 0
+    },
+    {
+      "name": "CROSSOUT DESIGNATOR",
+      "max": 0
+    },
+    {
+      "name": "CRYSTAL WING SYNCHRO DRAGON",
+      "max": 0
+    },
+    {
+      "name": "CRYSTRON HALQIFIBRAX",
+      "max": 0
+    },
+    {
+      "name": "CUPSY★YUMMY WAY",
+      "max": 0
+    },
+    {
+      "name": "CURIOUS, THE LIGHTSWORN DOMINION",
+      "max": 0
+    },
+    {
+      "name": "CXYZ GIMMICK PUPPET FANATIX MACHINIX",
+      "max": 0
+    },
+    {
+      "name": "CYBER-STEIN",
+      "max": 0
+    },
+    {
+      "name": "D/D/D WAVE HIGH KING CAESAR",
+      "max": 0
+    },
+    {
+      "name": "DANDYLION",
+      "max": 0
+    },
+    {
+      "name": "DELINQUENT DUO",
+      "max": 0
+    },
+    {
+      "name": "DIMENSION FUSION",
+      "max": 0
+    },
+    {
+      "name": "DIMENSION SHIFTER",
+      "max": 0
+    },
+    {
+      "name": "DIMENSIONAL BARRIER",
+      "max": 0
+    },
+    {
+      "name": "DJINN RELEASER OF RITUALS",
+      "max": 0
+    },
+    {
+      "name": "ECLIPSE WYVERN",
+      "max": 0
+    },
+    {
+      "name": "ELFNOTE TINIA",
+      "max": 0
+    },
+    {
+      "name": "EVILSWARM OUROBOROS",
+      "max": 0
+    },
+    {
+      "name": "F.A. DAWN DRAGSTER",
+      "max": 0
+    },
+    {
+      "name": "FIBER JAR",
+      "max": 0
+    },
+    {
+      "name": "FISHBORG BLASTER",
+      "max": 0
+    },
+    {
+      "name": "FOSSIL DYNA PACHYCEPHALO",
+      "max": 0
+    },
+    {
+      "name": "GIANT TRUNADE",
+      "max": 0
+    },
+    {
+      "name": "GIMMICK PUPPET NIGHTMARE",
+      "max": 0
+    },
+    {
+      "name": "GOZEN MATCH",
+      "max": 0
+    },
+    {
+      "name": "GRACEFUL CHARITY",
+      "max": 0
+    },
+    {
+      "name": "GRINDER GOLEM",
+      "max": 0
+    },
+    {
+      "name": "GUARDRAGON AGARPAIN",
+      "max": 0
+    },
+    {
+      "name": "GUARDRAGON ELPY",
+      "max": 0
+    },
+    {
+      "name": "HARPIE'S FEATHER STORM",
+      "max": 0
+    },
+    {
+      "name": "HEAVY STORM",
+      "max": 0
+    },
+    {
+      "name": "HEAVYMETALFOES ELECTRUMITE",
+      "max": 0
+    },
+    {
+      "name": "HERALD OF THE ARC LIGHT",
+      "max": 0
+    },
+    {
+      "name": "HOT RED DRAGON ARCHFIEND KING CALAMITY",
+      "max": 0
+    },
+    {
+      "name": "IMPERIAL ORDER",
+      "max": 0
+    },
+    {
+      "name": "ISOLDE, TWO TALES OF THE NOBLE KNIGHTS",
+      "max": 0
+    },
+    {
+      "name": "JOWGEN THE SPIRITUALIST",
+      "max": 0
+    },
+    {
+      "name": "K9-04 NOROI",
+      "max": 0
+    },
+    {
+      "name": "KAISER COLOSSEUM",
+      "max": 0
+    },
+    {
+      "name": "KASHTIRA ARISE-HEART",
+      "max": 0
+    },
+    {
+      "name": "KELBEK THE ANCIENT VANGUARD",
+      "max": 0
+    },
+    {
+      "name": "KEWL TUNE ROTARY",
+      "max": 0
+    },
+    {
+      "name": "KING OF THE FERAL IMPS",
+      "max": 0
+    },
+    {
+      "name": "KNIGHTMARE GOBLIN",
+      "max": 0
+    },
+    {
+      "name": "KNIGHTMARE GRYPHON",
+      "max": 0
+    },
+    {
+      "name": "KNIGHTMARE MERMAID",
+      "max": 0
+    },
+    {
+      "name": "LAST TURN",
+      "max": 0
+    },
+    {
+      "name": "LAST WILL",
+      "max": 0
+    },
+    {
+      "name": "LAVALVAL CHAIN",
+      "max": 0
+    },
+    {
+      "name": "LEVEL EATER",
+      "max": 0
+    },
+    {
+      "name": "LINK DECODER",
+      "max": 0
+    },
+    {
+      "name": "LINKROSS",
+      "max": 0
+    },
+    {
+      "name": "MAGICAL SCIENTIST",
+      "max": 0
+    },
+    {
+      "name": "MAGICIANS' SOULS",
+      "max": 0
+    },
+    {
+      "name": "MALISS <Q> WHITE BINDER",
+      "max": 0
+    },
+    {
+      "name": "MASS DRIVER",
+      "max": 0
+    },
+    {
+      "name": "MAXX \"C\"",
+      "max": 0
+    },
+    {
+      "name": "MECHA PHANTOM BEAST AURORADON",
+      "max": 0
+    },
+    {
+      "name": "MOON OF THE CLOSED HEAVEN",
+      "max": 0
+    },
+    {
+      "name": "MYSTIC MINE",
+      "max": 0
+    },
+    {
+      "name": "NATURIA BEAST",
+      "max": 0
+    },
+    {
+      "name": "NATURIA ROSEWHIP",
+      "max": 0
+    },
+    {
+      "name": "NUMBER 16: SHOCK MASTER",
+      "max": 0
+    },
+    {
+      "name": "NUMBER 41: BAGOOSKA THE TERRIBLY TIRED TAPIR",
+      "max": 0
+    },
+    {
+      "name": "NUMBER 42: GALAXY TOMAHAWK",
+      "max": 0
+    },
+    {
+      "name": "NUMBER 60: DUGARES THE TIMELESS",
+      "max": 0
+    },
+    {
+      "name": "NUMBER 67: PAIR-A-DICE SMASHER",
+      "max": 0
+    },
+    {
+      "name": "NUMBER 86: HEROIC CHAMPION - RHONGOMYNIAD",
+      "max": 0
+    },
+    {
+      "name": "NUMBER 89: DIABLOSIS THE MIND HACKER",
+      "max": 0
+    },
+    {
+      "name": "NUMBER 95: GALAXY-EYES DARK MATTER DRAGON",
+      "max": 0
+    },
+    {
+      "name": "NUMBER S0: UTOPIC ZEXAL",
+      "max": 0
+    },
+    {
+      "name": "ORIGINAL SINFUL SPOILS - SNAKE-EYE",
+      "max": 0
+    },
+    {
+      "name": "OUTER ENTITY AZATHOT",
+      "max": 0
+    },
+    {
+      "name": "PAINFUL CHOICE",
+      "max": 0
+    },
+    {
+      "name": "PHANTASMAL LORD ULTIMITL BISHBAALKIN",
+      "max": 0
+    },
+    {
+      "name": "PHARAONIC ADVENT",
+      "max": 0
+    },
+    {
+      "name": "PHOENIXIAN CLUSTER AMARYLLIS",
+      "max": 0
+    },
+    {
+      "name": "POT OF GREED",
+      "max": 0
+    },
+    {
+      "name": "PRANK-KIDS MEOW-MEOW-MU",
+      "max": 0
+    },
+    {
+      "name": "PREDAPLANT VERTE ANACONDA",
+      "max": 0
+    },
+    {
+      "name": "PROTECTCODE TALKER",
+      "max": 0
+    },
+    {
+      "name": "PSY-FRAMELORD OMEGA",
+      "max": 0
+    },
+    {
+      "name": "RED REBOOT",
+      "max": 0
+    },
+    {
+      "name": "RED-EYES DARK DRAGOON",
+      "max": 0
+    },
+    {
+      "name": "REPRODOCUS",
+      "max": 0
+    },
+    {
+      "name": "RETURN FROM THE DIFFERENT DIMENSION",
+      "max": 0
+    },
+    {
+      "name": "RIVALRY OF WARLORDS",
+      "max": 0
+    },
+    {
+      "name": "RONINTOADIN",
+      "max": 0
+    },
+    {
+      "name": "ROYAL OPPRESSION",
+      "max": 0
+    },
+    {
+      "name": "SARYUJA SKULL DREAD",
+      "max": 0
+    },
+    {
+      "name": "SECRET VILLAGE OF THE SPELLCASTERS",
+      "max": 0
+    },
+    {
+      "name": "SELF-DESTRUCT BUTTON",
+      "max": 0
+    },
+    {
+      "name": "SIMORGH, BIRD OF SOVEREIGNTY",
+      "max": 0
+    },
+    {
+      "name": "SIXTH SENSE",
+      "max": 0
+    },
+    {
+      "name": "SMOKE GRENADE OF THE THIEF",
+      "max": 0
+    },
+    {
+      "name": "SOUL CHARGE",
+      "max": 0
+    },
+    {
+      "name": "SPELL CANCELLER",
+      "max": 0
+    },
+    {
+      "name": "SPLASH MAGE",
+      "max": 0
+    },
+    {
+      "name": "SPRIGHT ELF",
+      "max": 0
+    },
+    {
+      "name": "SPYRAL MASTER PLAN",
+      "max": 0
+    },
+    {
+      "name": "SUMMON LIMIT",
+      "max": 0
+    },
+    {
+      "name": "SUPERHEAVY SAMURAI SCARECROW",
+      "max": 0
+    },
+    {
+      "name": "SUPREME KING DRAGON STARVING VENOM",
+      "max": 0
+    },
+    {
+      "name": "TEARLAMENTS KITKALLOS",
+      "max": 0
+    },
+    {
+      "name": "TEMPEST MAGICIAN",
+      "max": 0
+    },
+    {
+      "name": "THE FORCEFUL SENTRY",
+      "max": 0
+    },
+    {
+      "name": "THE TYRANT NEPTUNE",
+      "max": 0
+    },
+    {
+      "name": "THERE CAN BE ONLY ONE",
+      "max": 0
+    },
+    {
+      "name": "TOPOLOGIC GUMBLAR DRAGON",
+      "max": 0
+    },
+    {
+      "name": "TRAP DUSTSHOOT",
+      "max": 0
+    },
+    {
+      "name": "TRIPLE TACTICS TALENT",
+      "max": 0
+    },
+    {
+      "name": "TRISHULA, DRAGON OF THE ICE BARRIER",
+      "max": 0
+    },
+    {
+      "name": "TRUE KING OF ALL CALAMITIES",
+      "max": 0
+    },
+    {
+      "name": "ULTIMATE OFFERING",
+      "max": 0
+    },
+    {
+      "name": "UNION CARRIER",
+      "max": 0
+    },
+    {
+      "name": "VANITY'S EMPTINESS",
+      "max": 0
+    },
+    {
+      "name": "VARUDRAS, THE FINAL BRINGER OF THE END TIMES",
+      "max": 0
+    },
+    {
+      "name": "VICTORY DRAGON",
+      "max": 0
+    },
+    {
+      "name": "WIND-UP HUNTER",
+      "max": 0
+    },
+    {
+      "name": "XX-SABER GOTTOMS",
+      "max": 0
+    },
+    {
+      "name": "ZENNA'S DECEIVING DOLL MAIDENS",
+      "max": 0
+    },
+    {
+      "name": "ZOODIAC BROADBULL",
+      "max": 0
+    },
+    {
+      "name": "\"A CASE FOR K9\"",
+      "max": 1
+    },
+    {
+      "name": "ASTROGRAPH SORCERER",
+      "max": 1
+    },
+    {
+      "name": "BONFIRE",
+      "max": 1
+    },
+    {
+      "name": "BRANDED FUSION",
+      "max": 1
+    },
+    {
+      "name": "BRANDED IN HIGH SPIRITS",
+      "max": 1
+    },
+    {
+      "name": "BRANDED OPENING",
+      "max": 1
+    },
+    {
+      "name": "BRILLIANT FUSION",
+      "max": 1
+    },
+    {
+      "name": "BYSTIAL DRUISWURM",
+      "max": 1
+    },
+    {
+      "name": "BYSTIAL MAGNAMHUT",
+      "max": 1
+    },
+    {
+      "name": "CARD DESTRUCTION",
+      "max": 1
+    },
+    {
+      "name": "CARD OF DEMISE",
+      "max": 1
+    },
+    {
+      "name": "CHAIN STRIKE",
+      "max": 1
+    },
+    {
+      "name": "CHAOS SPACE",
+      "max": 1
+    },
+    {
+      "name": "CHICKEN GAME",
+      "max": 1
+    },
+    {
+      "name": "CUPSY☆YUMMY",
+      "max": 1
+    },
+    {
+      "name": "DAIGUSTO EMERAL",
+      "max": 1
+    },
+    {
+      "name": "DIVINE WIND OF MIST VALLEY",
+      "max": 1
+    },
+    {
+      "name": "DRACOTAIL MULULU",
+      "max": 1
+    },
+    {
+      "name": "DROLL & LOCK BIRD",
+      "max": 1
+    },
+    {
+      "name": "EXODIA THE FORBIDDEN ONE",
+      "max": 1
+    },
+    {
+      "name": "EXT RYZEAL",
+      "max": 1
+    },
+    {
+      "name": "FAIRY TAIL - SNOW",
+      "max": 1
+    },
+    {
+      "name": "FIENDSMITH'S LACRIMA",
+      "max": 1
+    },
+    {
+      "name": "FINAL COUNTDOWN",
+      "max": 1
+    },
+    {
+      "name": "FOOLISH BURIAL",
+      "max": 1
+    },
+    {
+      "name": "GATEWAY OF THE SIX",
+      "max": 1
+    },
+    {
+      "name": "GEM-KNIGHT MASTER DIAMOND",
+      "max": 1
+    },
+    {
+      "name": "GOLD SARCOPHAGUS",
+      "max": 1
+    },
+    {
+      "name": "GRIFFOH",
+      "max": 1
+    },
+    {
+      "name": "HARPIE'S FEATHER DUSTER",
+      "max": 1
+    },
+    {
+      "name": "INFERNITY LAUNCHER",
+      "max": 1
+    },
+    {
+      "name": "INSTANT FUSION",
+      "max": 1
+    },
+    {
+      "name": "INTO THE VOID",
+      "max": 1
+    },
+    {
+      "name": "K9-66A JOKUL",
+      "max": 1
+    },
+    {
+      "name": "KELDO THE SACRED PROTECTOR",
+      "max": 1
+    },
+    {
+      "name": "KETU DRACOTAIL",
+      "max": 1
+    },
+    {
+      "name": "LEFT ARM OF THE FORBIDDEN ONE",
+      "max": 1
+    },
+    {
+      "name": "LEFT LEG OF THE FORBIDDEN ONE",
+      "max": 1
+    },
+    {
+      "name": "LINKURIBOH",
+      "max": 1
+    },
+    {
+      "name": "MAGICAL EXPLOSION",
+      "max": 1
+    },
+    {
+      "name": "MAGICAL MID-BREAKER FIELD",
+      "max": 1
+    },
+    {
+      "name": "MALISS <P> DORMOUSE",
+      "max": 1
+    },
+    {
+      "name": "MALISS <P> WHITE RABBIT",
+      "max": 1
+    },
+    {
+      "name": "MATHMECH CIRCULAR",
+      "max": 1
+    },
+    {
+      "name": "MISCELLANEOUSAURUS",
+      "max": 1
+    },
+    {
+      "name": "MONSTER GATE",
+      "max": 1
+    },
+    {
+      "name": "MONSTER REBORN",
+      "max": 1
+    },
+    {
+      "name": "MUDORA THE SWORD ORACLE",
+      "max": 1
+    },
+    {
+      "name": "NATURIA SACRED TREE",
+      "max": 1
+    },
+    {
+      "name": "NUMBER 40: GIMMICK PUPPET OF STRINGS",
+      "max": 1
+    },
+    {
+      "name": "NUMBER C40: GIMMICK PUPPET OF DARK STRINGS",
+      "max": 1
+    },
+    {
+      "name": "OBEDIENCE SCHOOLED",
+      "max": 1
+    },
+    {
+      "name": "ONE DAY OF PEACE",
+      "max": 1
+    },
+    {
+      "name": "ONE FOR ONE",
+      "max": 1
+    },
+    {
+      "name": "PHANTOM OF YUBEL",
+      "max": 1
+    },
+    {
+      "name": "POT OF PROSPERITY",
+      "max": 1
+    },
+    {
+      "name": "PROHIBITED POWER PATRON PORTAL - TERMINUS",
+      "max": 1
+    },
+    {
+      "name": "PSY-FRAMEGEAR GAMMA",
+      "max": 1
+    },
+    {
+      "name": "RADIANT TYPHOON CHANT",
+      "max": 1
+    },
+    {
+      "name": "RAHU DRACOTAIL",
+      "max": 1
+    },
+    {
+      "name": "REASONING",
+      "max": 1
+    },
+    {
+      "name": "REINFORCEMENT OF THE ARMY",
+      "max": 1
+    },
+    {
+      "name": "RIGHT ARM OF THE FORBIDDEN ONE",
+      "max": 1
+    },
+    {
+      "name": "RIGHT LEG OF THE FORBIDDEN ONE",
+      "max": 1
+    },
+    {
+      "name": "RYZEAL DETONATOR",
+      "max": 1
+    },
+    {
+      "name": "SANGEN KAIMEN",
+      "max": 1
+    },
+    {
+      "name": "SANGEN SUMMONING",
+      "max": 1
+    },
+    {
+      "name": "SEKKA'S LIGHT",
+      "max": 1
+    },
+    {
+      "name": "SET ROTATION",
+      "max": 1
+    },
+    {
+      "name": "SKILL DRAIN",
+      "max": 1
+    },
+    {
+      "name": "SKY STRIKER MECHA - HORNET DRONES",
+      "max": 1
+    },
+    {
+      "name": "SLASH DRAW",
+      "max": 1
+    },
+    {
+      "name": "SOLEMN JUDGMENT",
+      "max": 1
+    },
+    {
+      "name": "STRIKER DRAGON",
+      "max": 1
+    },
+    {
+      "name": "SUBSTITOAD",
+      "max": 1
+    },
+    {
+      "name": "SUMMON SORCERESS",
+      "max": 1
+    },
+    {
+      "name": "SUNAVALON DRYAS",
+      "max": 1
+    },
+    {
+      "name": "SUNVINE HEALER",
+      "max": 1
+    },
+    {
+      "name": "SUPERDREADNOUGHT RAIL CANNON GUSTAV MAX",
+      "max": 1
+    },
+    {
+      "name": "SYNCHRO OVERTAKE",
+      "max": 1
+    },
+    {
+      "name": "T.G. HYPER LIBRARIAN",
+      "max": 1
+    },
+    {
+      "name": "TEARLAMENTS HAVNIS",
+      "max": 1
+    },
+    {
+      "name": "TEARLAMENTS MERRLI",
+      "max": 1
+    },
+    {
+      "name": "TEARLAMENTS SCHEIREN",
+      "max": 1
+    },
+    {
+      "name": "TENPAI DRAGON CHUNDRA",
+      "max": 1
+    },
+    {
+      "name": "TERRAFORMING",
+      "max": 1
+    },
+    {
+      "name": "THAT GRASS LOOKS GREENER",
+      "max": 1
+    },
+    {
+      "name": "TOON BOOKMARK",
+      "max": 1
+    },
+    {
+      "name": "TOON TABLE OF CONTENTS",
+      "max": 1
+    },
+    {
+      "name": "VANQUISH SOUL HOLLIE SUE",
+      "max": 1
+    },
+    {
+      "name": "YUMMY★SNATCHY",
+      "max": 1
+    },
+    {
+      "name": "ZOODIAC RATPIER",
+      "max": 1
+    },
+    {
+      "name": "DRACOTAIL ARTHALION",
+      "max": 2
+    },
+    {
+      "name": "DRACOTAIL LUKIAS",
+      "max": 2
+    },
+    {
+      "name": "ICE RYZEAL",
+      "max": 2
+    },
+    {
+      "name": "MALISS IN UNDERGROUND",
+      "max": 2
+    },
+    {
+      "name": "PURRELY SLEEPY MEMORY",
+      "max": 2
+    },
+    {
+      "name": "SKY STRIKER MOBILIZE - ENGAGE!",
+      "max": 2
+    },
+    {
+      "name": "SWORD RYZEAL",
+      "max": 2
+    },
+    {
+      "name": "ELDER ENTITY NORDEN",
+      "max": 3
+    },
+    {
+      "name": "M-X-SABER INVOKER",
+      "max": 3
+    },
+    {
+      "name": "METAMORPHOSIS",
+      "max": 3
+    },
+    {
+      "name": "MIND MASTER",
+      "max": 3
+    },
+    {
+      "name": "MIRAGE OF NIGHTMARE",
+      "max": 3
+    },
+    {
+      "name": "PREMATURE BURIAL",
+      "max": 3
+    },
+    {
+      "name": "PURRELY DELICIOUS MEMORY",
+      "max": 3
+    },
+    {
+      "name": "RUNICK FOUNTAIN",
+      "max": 3
+    },
+    {
+      "name": "UNCHAINED SOUL OF SHARVARA",
+      "max": 3
+    },
+    {
+      "name": "WIND-UP CARRIER ZENMAITY",
+      "max": 3
+    }
+  ],
+  "source": "EMBEDDED_APPLICATION_CLAIM",
+  "sha256": "359e33e72b769b89049a8872352753885c1658a5599dd3d8313d6cd2b9a4d82e"
+}

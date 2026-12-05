@@ -1,4 +1,4 @@
-# Fechas y contexto de eventos · revisión 28.1
+# Fechas y contexto de eventos · revisión 28.2
 
 R28 corrige aprobaciones incompletas de construcción por formato. La declaración «sin lista general» se admite únicamente en el ámbito de eventos de Speed Duel. Para completar esa revisión hace falta un evento declarado con formato, identificador, versión, fecha efectiva, fuente HTTPS, jurisdicción y un booleano que indique si exige una lista de restricciones. Importar estos datos no autentica una publicación oficial.
 
@@ -36,4 +36,4 @@ R28 avanza en C29 sin cerrarlo: siguen faltando fuentes y reglas completas aplic
 
 La puntuación competitiva permanece estructural y provisional por decisión del usuario. No se amplía el catálogo ni la cobertura de efectos en esta revisión. La identidad de las declaraciones sin lista general incluye ahora el booleano verdadero. Las identidades ordinarias conservan sus bytes. Cambiar la declaración en cualquiera de los dos sentidos instala y publica el cambio. Las cachés y copias antiguas se compatibilizan únicamente después de verificar su hash completo y su identidad heredada exacta; la recuperación no consume historial ni reutiliza como nueva una comprobación de vigencia anterior.
 
-La versión 28.1 permite que el actualizador distinga esta entrega de la vista previa 28. La verificación de compatibilidad conserva las comprobaciones originales, usa cargas HTTP locales reales y bloquea solicitudes externas. Las lecturas del archivo seleccionado se hacen con conexión nativa habilitada y se restaura la desconexión antes de explorar las jugadas; este orden evita los errores de lectura observados en la emulación WebKit.
+La versión 28.2 permite que el actualizador distinga esta entrega de las vistas previas 28 y 28.1. La verificación de compatibilidad conserva las comprobaciones originales, usa cargas HTTP locales reales y bloquea solicitudes externas. La carga del catálogo incorporado y la lectura del archivo seleccionado se completan antes de activar la desconexión nativa; la búsqueda y la revisión de la sesión se ejecutan después, sin conexión. Este arnés no acredita el arranque desconectado ni la lectura desconectada de archivos en WebKit.

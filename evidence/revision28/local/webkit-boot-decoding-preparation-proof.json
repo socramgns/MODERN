@@ -1,0 +1,55 @@
+{
+  "schema": "ygo-r28-webkit-boot-decoding-preparation/v1",
+  "pass": true,
+  "recordedAt": "2026-12-04T19:09:06.443662+00:00",
+  "baselineSourceCommit": "c93ef002ec6eb9e3c7408476120a307aca942266",
+  "diagnosticRun": "47403440531",
+  "testPath": "tests/compatibility_browser.py",
+  "testSourceSha256": "1dc9f7055b1b33f56bb915771c3bd45a861634f3e81422dc8942fe4a7c6875db",
+  "observedRemoteFailure": {
+    "engine": "webkit",
+    "phase": "RELOAD_WAIT",
+    "passedAssertionsBeforeFailure": 9,
+    "catalogueLoaded": false,
+    "catalogueCount": 0,
+    "error": "CATALOGUE_MANIFEST_COUNT_MISMATCH",
+    "nativeOnline": false,
+    "pageErrors": [
+      "Error: CATALOGUE_MANIFEST_COUNT_MISMATCH"
+    ],
+    "externalRequestFailures": 0
+  },
+  "causeHypothesis": "Native emulated offline state was enabled after DOMContentLoaded while asynchronous local Blob.stream/decompression still ran; getEmbeddedDB catches read/decode failure and returns [] which catalogue count validation rejects.",
+  "causeHypothesisProven": false,
+  "webkitInstalledLocally": false,
+  "browserRuntimeExecutedForThisChange": false,
+  "changes": {
+    "initialHttpBootAndReloadAwaitBootHealthCatalogueUiAndWorkbenchBeforeNativeOffline": true,
+    "realHttpNavigationRetained": true,
+    "allForeignRoutesRemainAborted": true,
+    "realFixtureFileReadOnlineThenOfflineBeforeSearchRetained": true,
+    "noNewNativeOfflineMocks": true,
+    "noAppSourceChangeByThisTask": true
+  },
+  "checks": {
+    "allPreviousCheckAstsIdenticalAndOrdered": true,
+    "previousCheckNodes": 15,
+    "currentCheckNodes": 15,
+    "directFileBranchByteIdentical": true,
+    "defaultFileWaitSemanticsUnchanged": true,
+    "requestInterceptionBodyAstIdentical": true,
+    "nativeOfflineHelperBodyAstIdentical": true,
+    "explicitTimeoutBudgetsIdentical": true,
+    "strictWorkflowAndPublisherByteIdentical": true
+  },
+  "frozenSourceSha256": {
+    ".github/workflows/verify-html.yml": "f732df960cde2e73ad3d8b945e68a69f0b249a812052dcde70b83a983d7d1dad",
+    "tools/publish_update_feed.py": "adfc950c24e5ac33f8a1c93d4b246f92ac898ffbd7b3502aee474abc881020b8",
+    "tests/browser_offline.py": "d8505a6c1ddfb170acc7a6b7c4641723a6681e816d0ea0b283b2d166b59da2f3"
+  },
+  "scope": "STATIC_SOURCE_HARNESS_ORDERING_AND_ASSERTION_PRESERVATION_NOT_WEBKIT_RUNTIME_OR_RELEASE_ACCEPTANCE",
+  "remaining": [
+    "Run actual WebKit Chromium and Firefox on the next committed candidate.",
+    "Existing compatibility flow does not establish offline navigation, boot decoding or uploaded File I/O; native offline analysis and persistence assertions remain mandatory."
+  ]
+}

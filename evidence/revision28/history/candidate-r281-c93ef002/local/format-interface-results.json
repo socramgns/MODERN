@@ -1,0 +1,144 @@
+{
+  "schema": "ygo-format-interface-validation/v1",
+  "pass": true,
+  "buildId": "345683252ef845916f670af305c45efd482600fb8f8d5b8472a0471833f5d54c",
+  "htmlSha256": "970225ef6595aa9cf30900dd58135d4e1093e61956c4f4875ea98f59edb76f8e",
+  "artifactMode": "DELIVERED_BYTES",
+  "checks": [
+    {
+      "name": "delivered_build_identity",
+      "pass": true
+    },
+    {
+      "name": "goat_import_keeps_18_real_fusions_without_truncation",
+      "pass": true
+    },
+    {
+      "name": "json_import_preserves_deck_name",
+      "pass": true
+    },
+    {
+      "name": "goat_historical_pool_stays_pending",
+      "pass": true
+    },
+    {
+      "name": "extended_interface_constraints_removed",
+      "pass": true
+    },
+    {
+      "name": "unvalidated_historical_score_is_unknown",
+      "pass": true
+    },
+    {
+      "name": "tcg_extra_limit_stays_15_and_current_state_preserved",
+      "pass": true
+    },
+    {
+      "name": "historical_transport_safety_cap_1000_is_enforced",
+      "pass": true
+    },
+    {
+      "name": "unknown_passcode_rejected_transactionally",
+      "pass": true
+    },
+    {
+      "name": "json_download_keeps_historical_deck_and_context",
+      "pass": true
+    },
+    {
+      "name": "ydk_roundtrip_keeps_all_historical_extra_copies",
+      "pass": true
+    },
+    {
+      "name": "format_library_and_session_save_extended_deck",
+      "pass": true
+    },
+    {
+      "name": "session_restores_goat_fusion_deck_over_15",
+      "pass": true
+    },
+    {
+      "name": "shared_import_preserves_historical_zones",
+      "pass": true
+    },
+    {
+      "name": "session_and_shared_transport_preserve_roundtrip_name",
+      "pass": true
+    },
+    {
+      "name": "skill_selector_places_skill_outside_main",
+      "pass": true
+    },
+    {
+      "name": "ordinary_refresh_preserves_independent_skill",
+      "pass": true
+    },
+    {
+      "name": "skill_rules_and_digital_pool_remain_pending",
+      "pass": true
+    },
+    {
+      "name": "skill_cannot_be_added_to_main_by_editor",
+      "pass": true
+    },
+    {
+      "name": "two_active_skills_rejected_without_mutation",
+      "pass": true
+    },
+    {
+      "name": "tcg_does_not_acquire_skill_zone_capacity",
+      "pass": true
+    },
+    {
+      "name": "ydk_export_rejects_silent_skill_loss",
+      "pass": true
+    },
+    {
+      "name": "compact_share_payload_includes_skill_zone",
+      "pass": true
+    },
+    {
+      "name": "skill_deck_named_and_session_save",
+      "pass": true
+    },
+    {
+      "name": "session_restores_independent_skill",
+      "pass": true
+    },
+    {
+      "name": "skill_session_keeps_name_and_format_context",
+      "pass": true
+    },
+    {
+      "name": "shared_import_restores_independent_skill_and_context",
+      "pass": true
+    },
+    {
+      "name": "named_library_switch_restores_historical_context_and_no_skill",
+      "pass": true
+    },
+    {
+      "name": "named_library_preserves_historical_deck_name",
+      "pass": true
+    },
+    {
+      "name": "diagnostic_four_copies_remain_invalid_not_masked",
+      "pass": true
+    },
+    {
+      "name": "no_page_errors",
+      "pass": true
+    }
+  ],
+  "details": {
+    "tcg_extra_limit_stays_15_and_current_state_preserved": "Demasiadas entradas en extra",
+    "historical_transport_safety_cap_1000_is_enforced": "La zona extra excede la capacidad de recuperación del formato (1000).",
+    "pageErrors": [],
+    "no_page_errors": []
+  },
+  "limitations": [
+    "Provided historical and digital pool membership is not authenticated by transport tests.",
+    "YDK lacks a portable independent Skill zone; JSON preserves it."
+  ],
+  "elapsedSeconds": 41.09
+}
