@@ -1,0 +1,53 @@
+{
+  "schema": "ygo-accepted-release-document-archive/v1",
+  "revision": "2026.12-stable.27",
+  "sourceCommit": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "documentationCommit": "487f981cc795ee99c6c0e15ea1f74658b4a23ad2",
+  "scope": "SEVEN_COMMON_DOCUMENTS_AND_RECEIPTS_EXACT_GIT_BYTES_REVISION27_EVIDENCE_REMAINS_IN_PLACE",
+  "files": [
+    {
+      "path": "evidence/history/revision27-accepted/README.md",
+      "originalPath": "README.md",
+      "bytes": 2625,
+      "sha256": "60dfb5d2e5cca87b7276c7113585afcbc837d2d69631990778cbf44c8735107b"
+    },
+    {
+      "path": "evidence/history/revision27-accepted/docs/ESTADO_PROYECTO.md",
+      "originalPath": "docs/ESTADO_PROYECTO.md",
+      "bytes": 5907,
+      "sha256": "2d2778b275d2d22dc738d3c31da15b85071e2379f25fae6eab87f2f5acdee657"
+    },
+    {
+      "path": "evidence/history/revision27-accepted/docs/DESARROLLO.md",
+      "originalPath": "docs/DESARROLLO.md",
+      "bytes": 9024,
+      "sha256": "05150e6a6b5169e57baafb5b0b849cc06d25124b55f069b8172cdbd6003715b4"
+    },
+    {
+      "path": "evidence/history/revision27-accepted/evidence/README.md",
+      "originalPath": "evidence/README.md",
+      "bytes": 3485,
+      "sha256": "c269ca757656de7b91257d0cc140eb409404c6e01dc46a416f872124b700688d"
+    },
+    {
+      "path": "evidence/history/revision27-accepted/evidence/release-acceptance.json",
+      "originalPath": "evidence/release-acceptance.json",
+      "bytes": 2102,
+      "sha256": "96a640260e7aef341f419ced78a52cf2c4c67b16b9bb5cde647a2b019aabdd29"
+    },
+    {
+      "path": "evidence/history/revision27-accepted/evidence/remote-acceptance.json",
+      "originalPath": "evidence/remote-acceptance.json",
+      "bytes": 34743,
+      "sha256": "e12fce6f4ef2a42bfce1efabfb346fa754c3dbc55d181116d09fe7e7b4660dcc"
+    },
+    {
+      "path": "evidence/history/revision27-accepted/evidence/project-criteria.json",
+      "originalPath": "evidence/project-criteria.json",
+      "bytes": 11612,
+      "sha256": "3cd8f9cf5e18f8e5162da11973066722320d703917885e7a8a4e368863c4e538"
+    }
+  ],
+  "filesArchived": 7,
+  "bytesReadFromCommittedGitObjects": true
+}

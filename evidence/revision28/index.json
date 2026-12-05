@@ -1,6 +1,7 @@
 {
   "schema": "ygo-r28-evidence-index/v1",
   "revision": "2026.12-stable.28.3",
+  "candidateCommit": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
   "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
   "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
   "records": [
@@ -316,8 +317,8 @@
     },
     {
       "path": "evidence/revision28/local/build-manifest.json",
-      "bytes": 9777,
-      "sha256": "0448ec56280e5385e02c2a7a339547fdfa658f2ec6a93d152bf2c3357332b83e"
+      "bytes": 9778,
+      "sha256": "59b27bbe10bde1e729f733247ca3c6f8f8a1c5c25acc9572d0d634b484e0b449"
     },
     {
       "path": "evidence/revision28/local/cancellation/independent-catalog-final-guard.json",
@@ -395,6 +396,16 @@
       "sha256": "15cdf27a6446e0d05bc2aa4beccb24f19f1779ad802284f6395ede224cbbc7cd"
     },
     {
+      "path": "evidence/revision28/local/global-assessment.json",
+      "bytes": 3894,
+      "sha256": "4a4a5a9aa399fb53f6bcde764dd6292159b99b3f46f73c77b2bb04e948ab64cc"
+    },
+    {
+      "path": "evidence/revision28/local/live-program-download-receipt.json",
+      "bytes": 609,
+      "sha256": "6ef472c45f2055f4b802c5c8573164e1cc3751c849efec369e6dd4b7c33bbabb"
+    },
+    {
       "path": "evidence/revision28/local/node-summary.json",
       "bytes": 8461,
       "sha256": "6c7ebe6d3a3dc4eb701db02a3d2b3655f1f5790655b962b58bd17d459ef0b60c"
@@ -418,6 +429,11 @@
       "path": "evidence/revision28/local/release25-browser-results.json",
       "bytes": 1363278,
       "sha256": "0429f21f9e2fe1553433c5d71790d8537b4f9dc1d736667150f555c23c9c0b77"
+    },
+    {
+      "path": "evidence/revision28/local/reproducible-build.json",
+      "bytes": 1120,
+      "sha256": "ef84e4911cbb4a908cb2e442bfc2a3cb49d3aed47ec6838a890912649aa11bc4"
     },
     {
       "path": "evidence/revision28/local/snapshot-identity-implementation.json",
@@ -445,9 +461,59 @@
       "sha256": "18a37ebffab35f4f0e3b595ba516c779292ac4e7160c4a3dd98d6e4194267c8a"
     },
     {
+      "path": "evidence/revision28/manual/plantilla-pendiente-r28.3.json",
+      "bytes": 2302,
+      "sha256": "86e13ad06f20e94c7669719a19ac2fd6f5cc0b16080bf22ad9a61e88213af7c2"
+    },
+    {
+      "path": "evidence/revision28/published-feed/app-version.json",
+      "bytes": 426,
+      "sha256": "3e53937a12a100b5e68a573e85c5a0bf1bf9b7033bb993d5a878d1a7d680bd62"
+    },
+    {
+      "path": "evidence/revision28/published-feed/receipt.json",
+      "bytes": 1869,
+      "sha256": "83df22489f6c0d6e7490933ecdcc2838e116f20601a51d04aa9afaa799c2fd91"
+    },
+    {
       "path": "evidence/revision28/release-status.json",
-      "bytes": 1534,
-      "sha256": "7cbb46405b9ad725a630ae6a925b24d89ac254b52f2d79ec792a331a9158139b"
+      "bytes": 3569,
+      "sha256": "7073739a75ef21c015c335f4a8bd0b69696a170d70558c585224b076c8fb892f"
+    },
+    {
+      "path": "evidence/revision28/remaining/formats-matrix.json",
+      "bytes": 23109,
+      "sha256": "6ad12c451a0379f8aca5078eb8518bc22e52da3c700c19c4bce7f49a6b959fd1"
+    },
+    {
+      "path": "evidence/revision28/remaining/formats-matrix.md",
+      "bytes": 9578,
+      "sha256": "abe162aa845f07d185edd1cf7a71658ef85fd2458e49f79b31642faa1dc76d80"
+    },
+    {
+      "path": "evidence/revision28/remaining/snapshot-identity-plan.md",
+      "bytes": 5278,
+      "sha256": "febb4303989c53d2c9cad741f5f9fb8f0d236ed7ed36e10a0b4f25c1ca730e9c"
+    },
+    {
+      "path": "evidence/revision28/remote-ci/bound-remote-acceptance.json",
+      "bytes": 13176,
+      "sha256": "a85584b78fc947da89aab6904b04e6ed35ed4245f9354013ebbe4ca19683b49c"
+    },
+    {
+      "path": "evidence/revision28/remote-ci/compatibility-diagnostic.json",
+      "bytes": 3856,
+      "sha256": "310488523b7bbfbd1bd2c87cccb28fa02f38d45061cd2f085c2b9556eaba4498"
+    },
+    {
+      "path": "evidence/revision28/remote-ci/frozen-source-review.json",
+      "bytes": 2651,
+      "sha256": "42eef707ce688962d6bdf38dacc0faee21bba1a4725dc9b3ab0ebb46056ba559"
+    },
+    {
+      "path": "evidence/revision28/remote-ci/native-gates-review.json",
+      "bytes": 3163,
+      "sha256": "d8e6e0b24794fd121dfa9de34f9cb33aff2532c3c789fe705bf65fb57d6e60a0"
     },
     {
       "path": "evidence/revision28/source-proof.json",
@@ -459,5 +525,17 @@
       "bytes": 47711,
       "sha256": "6bd1c2865e2a26c58ab7d833b9aedd31db03b453fb4db472da7121bddc77a15d"
     }
-  ]
+  ],
+  "remoteGroups": 119,
+  "newlyClosedCriteria": [],
+  "criteriaRemainPending": [
+    "C29",
+    "C30",
+    "C31"
+  ],
+  "fullRawRemoteReportDownloaded": false,
+  "upstreamRawReportHashRecomputed": false,
+  "feedBytesVerifiedSeparately": true,
+  "knownPreexistingIdentityIssueRemains": false,
+  "snapshotIdentityNoGeneralListCollisionFixed": true
 }

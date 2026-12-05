@@ -1,0 +1,565 @@
+{
+  "schema": "ygo-r28-remaining-format-matrix/v1",
+  "scope": "READ_ONLY_LOCAL_REPOSITORY_AND_R27_REPORT_NO_NETWORK_NOT_LIVE_RUNTIME_STATE",
+  "generatedAtUtc": "2026-12-05T21:29:13.650Z",
+  "repositoryHeadAtReview": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
+  "formats": [
+    {
+      "format": "tcg",
+      "label": "TCG Advanced",
+      "limits": "40–60 / 15 / 15; sin Skill",
+      "provider": "Sí: LFLists 0TCG.lflist.conf, fuente técnica secundaria.",
+      "baseline": "Tabla incorporada 19/10/2026: 156 prohibidas, 93 limitadas y 7 semilimitadas. Captura oficial cotejada el 04/12/2026; incorpora Perfectron Hydradrive Dragon a máximo 1 por nombre. No demuestra actualidad universal ni passcode oficial.",
+      "pool": "Flags técnicos regionales del catálogo; falta inventario regional oficial fechado.",
+      "specific": "Máximos por identidad/alias; límites compartidos entre zonas.",
+      "r28": "Sin lista general se rechaza; booleanos y fechas contradictorias no aprueban.",
+      "sourceKind": "DATED_OFFICIAL_DOCUMENT_RETAINED_TABLE_MATCH_NOT_CURRENT_PROOF",
+      "baselineDate": "2026-10-19",
+      "policy": {
+        "mainMin": 40,
+        "mainMax": 60,
+        "extraMax": 15,
+        "sideMax": 15,
+        "skills": 0,
+        "restrictionMode": "PER_IDENTITY",
+        "pool": "TCG"
+      },
+      "automaticProvider": true,
+      "officialCurrentListProven": false,
+      "officialAvailabilityVerified": false
+    },
+    {
+      "format": "tcgTraditional",
+      "label": "TCG Traditional",
+      "limits": "40–60 / 15 / 15; sin Skill",
+      "provider": "Sin proveedor propio; derivación declarada de TCG o contexto importado.",
+      "baseline": "El perfil base declara 19/10/2026. Esa etiqueta y la derivación no autentican una lista Traditional vigente ni la actualizan con cada refresh TCG.",
+      "pool": "Flags técnicos TCG; falta pool regional oficial fechado.",
+      "specific": "Prohibidas de Advanced pasan a máximo 1 en el modelo; falta contexto aplicable.",
+      "r28": "Mismos rechazos de booleanos/fechas y noGeneralList.",
+      "sourceKind": "DERIVED_OR_USER_DECLARED_RESTRICTIONS",
+      "baselineDate": "2026-10-19",
+      "policy": {
+        "mainMin": 40,
+        "mainMax": 60,
+        "extraMax": 15,
+        "sideMax": 15,
+        "skills": 0,
+        "restrictionMode": "PER_IDENTITY",
+        "pool": "TCG",
+        "forbiddenMaximum": 1
+      },
+      "automaticProvider": false,
+      "officialCurrentListProven": false,
+      "officialAvailabilityVerified": false
+    },
+    {
+      "format": "ocg",
+      "label": "OCG Japón",
+      "limits": "40–60 / 15 / 15; sin Skill",
+      "provider": "Sí: LFLists OCG.lflist.conf, técnica secundaria.",
+      "baseline": "Patch incorporado declara 01/10/2026 y 202 filas; enlace oficial registrado. No se aporta aquí documento OCG autenticado equivalente al TCG.",
+      "pool": "Flags técnicos OCG; falta pool regional oficial fechado.",
+      "specific": "No extrapolar esta política a OCG Asian-English o China.",
+      "r28": "Mismos rechazos; conserva precisión mensual del proveedor.",
+      "sourceKind": "EMBEDDED_DECLARED_DATE_AND_REFERENCE_URL",
+      "baselineDate": "2026-10-01",
+      "policy": {
+        "mainMin": 40,
+        "mainMax": 60,
+        "extraMax": 15,
+        "sideMax": 15,
+        "skills": 0,
+        "restrictionMode": "PER_IDENTITY",
+        "pool": "OCG"
+      },
+      "automaticProvider": true,
+      "officialCurrentListProven": false,
+      "officialAvailabilityVerified": false
+    },
+    {
+      "format": "master",
+      "label": "Master Duel",
+      "limits": "40–60 / 15 / 0; sin Skill",
+      "provider": "Sin proveedor revisado; lista digital declarada/importada.",
+      "baseline": "Perfil legado: 03/09/2026 y enlace Master Duel Meta. No autentica bytes, completitud ni versión del cliente.",
+      "pool": "Exige pool digital versionado; importador local disponible, inventario oficial automático pendiente.",
+      "specific": "Regulación y disponibilidad de esa versión digital; no heredar Side físico.",
+      "r28": "No admite ausencia genérica de lista como aprobación.",
+      "sourceKind": "LEGACY_REFERENCE_ONLY_UNAUTHENTICATED",
+      "baselineDate": "2026-09-03",
+      "policy": {
+        "mainMin": 40,
+        "mainMax": 60,
+        "extraMax": 15,
+        "sideMax": 0,
+        "skills": 0,
+        "restrictionMode": "PER_IDENTITY",
+        "pool": "DIGITAL_VERSIONED"
+      },
+      "automaticProvider": false,
+      "officialCurrentListProven": false,
+      "officialAvailabilityVerified": false
+    },
+    {
+      "format": "duelLinksSpeed",
+      "label": "Duel Links Speed",
+      "limits": "20–30 / Extra por contexto / 0; 1 Skill",
+      "provider": "Sin proveedor revisado; presupuestos Limit 1/2/3 modelados.",
+      "baseline": "Perfil legado: 27/07/2026 y enlace Duel Links Meta; versión y contenido aplicables pendientes.",
+      "pool": "Exige pool digital fechado; importador disponible, fuente completa pendiente.",
+      "specific": "Desbloqueos/Skill fijan Extra, con tope técnico 15; efecto de construcción de Skill necesita contexto.",
+      "r28": "NoGeneralList no evita regulación ni requisitos digitales.",
+      "sourceKind": "LEGACY_REFERENCE_ONLY_UNAUTHENTICATED",
+      "baselineDate": "2026-07-27",
+      "policy": {
+        "mainMin": 20,
+        "mainMax": 30,
+        "extraMax": null,
+        "extraSafetyMax": 15,
+        "sideMax": 0,
+        "skills": 1,
+        "restrictionMode": "SHARED_LIMIT_GROUPS",
+        "pool": "DIGITAL_VERSIONED",
+        "extraLimitRequiresContext": true,
+        "skillMayChangeConstruction": true
+      },
+      "automaticProvider": false,
+      "officialCurrentListProven": false,
+      "officialAvailabilityVerified": false
+    },
+    {
+      "format": "duelLinksRush",
+      "label": "Duel Links Rush",
+      "limits": "30–40 / Extra por contexto / 0; 1 Skill",
+      "provider": "Sin proveedor revisado; presupuestos compartidos modelados.",
+      "baseline": "Perfil legado: solo «2026», insuficiente para una lista fechada. Enlace comunitario no autentica edición.",
+      "pool": "Exige pool digital propio; falta inventario/versionado aplicable.",
+      "specific": "Extra, Skill y metadatos Legend declarados; evidencia Rush física no se transfiere automáticamente.",
+      "r28": "No permite noGeneralList ni convertir año suelto en fecha efectiva.",
+      "sourceKind": "LEGACY_YEAR_ONLY_REFERENCE_INCOMPLETE",
+      "baselineDate": null,
+      "policy": {
+        "mainMin": 30,
+        "mainMax": 40,
+        "extraMax": null,
+        "extraSafetyMax": 15,
+        "sideMax": 0,
+        "skills": 1,
+        "restrictionMode": "SHARED_LIMIT_GROUPS",
+        "pool": "DIGITAL_VERSIONED",
+        "extraLimitRequiresContext": true,
+        "skillMayChangeConstruction": true,
+        "legend": true
+      },
+      "automaticProvider": false,
+      "officialCurrentListProven": false,
+      "officialAvailabilityVerified": false
+    },
+    {
+      "format": "rush",
+      "label": "Rush Duel físico",
+      "limits": "40–60 / 15 / 15; sin Skill",
+      "provider": "Sin proveedor automático revisado.",
+      "baseline": "Patch declara 01/10/2026 y 36 filas. Enlace Konami registrado; vigencia y regla oficial fechada pendientes.",
+      "pool": "Flags Rush técnicos del catálogo; falta disponibilidad oficial fechada.",
+      "specific": "R27: 1.200 filas, 43 Legend; 1 monstruo Main+Extra, 1 Mágica y 1 Trampa en Main. Fuente técnica sin fecha efectiva autenticada; histórico pendiente.",
+      "r28": "Cierra elusión genérica de listas; no autentica Legend ni amplía sus IDs.",
+      "sourceKind": "EMBEDDED_DECLARED_DATE_PLUS_PINNED_SECONDARY_LEGEND_BYTES",
+      "baselineDate": "2026-10-01",
+      "policy": {
+        "mainMin": 40,
+        "mainMax": 60,
+        "extraMax": 15,
+        "sideMax": 15,
+        "skills": 0,
+        "restrictionMode": "PER_IDENTITY",
+        "pool": "RUSH",
+        "legend": true
+      },
+      "automaticProvider": false,
+      "officialCurrentListProven": false,
+      "officialAvailabilityVerified": false
+    },
+    {
+      "format": "speedDuel",
+      "label": "Speed Duel físico",
+      "limits": "20–30 / 6 / 6 incl. Skills; 1 Skill activa",
+      "provider": "Sin proveedor revisado; declaración incorporada sin lista general y listas de evento importables.",
+      "baseline": "Sin día inventado: sentinelas NO_GENERAL_FNL/EVENT_SPECIFIC_ONLY. PDF de addendum registrado como referencia, sin bytes autenticados aportados aquí.",
+      "pool": "Impresión Speed admitida debe declararse/verificarse; falta inventario oficial completo y fechado.",
+      "specific": "Evento con formato, ID, versión, fecha, fuente HTTPS válida, jurisdicción y requiresBanlist booleano; puede reducir Side.",
+      "r28": "Plantilla/importación/diagnóstico; evento incompleto no limpia pendientes; lista requerida sigue faltando si solo hay noGeneralList.",
+      "sourceKind": "DECLARED_NO_GENERAL_LIST_AND_UNAUTHENTICATED_REFERENCE",
+      "baselineDate": null,
+      "policy": {
+        "mainMin": 20,
+        "mainMax": 30,
+        "extraMax": 6,
+        "sideMax": 6,
+        "skills": 1,
+        "restrictionMode": "SHARED_LIMIT_GROUPS",
+        "pool": "SPEED_PRINT_AND_EVENT",
+        "sideSkills": true,
+        "eventContext": true
+      },
+      "automaticProvider": false,
+      "officialCurrentListProven": false,
+      "officialAvailabilityVerified": false,
+      "referenceUrl": "https://www.yugioh-card.com/en/speedduel/"
+    },
+    {
+      "format": "goat",
+      "label": "GOAT",
+      "limits": "40–60 / Fusion sin límite / 15; sin Skill",
+      "provider": "Sí: LFLists GOAT.lflist.conf, whitelist técnica.",
+      "baseline": "Contexto por defecto 01/04/2005; proveedor solo acredita mes 2005-04. No demuestra el día 1: sigue pendiente dentro de ese mes.",
+      "pool": "Exige pool histórico fechado; whitelist de restricciones no se transforma por sí sola en pool autenticado.",
+      "specific": "Extra solo Fusión; transporte limitado a 1.000 copias, distinto de límite de formato.",
+      "r28": "Conserva precisión mensual y no mezcla días antiguos al refrescar.",
+      "sourceKind": "HISTORICAL_TECHNICAL_MONTH_WITH_UNVERIFIED_EFFECTIVE_DAY",
+      "baselineDate": "2005-04-01",
+      "policy": {
+        "mainMin": 40,
+        "mainMax": 60,
+        "extraMax": null,
+        "extraUnlimited": true,
+        "sideMax": 15,
+        "skills": 0,
+        "restrictionMode": "PER_IDENTITY",
+        "pool": "HISTORICAL_VERSIONED",
+        "defaultHistoricalDate": "2005-04-01",
+        "fusionOnly": true
+      },
+      "automaticProvider": true,
+      "officialCurrentListProven": false,
+      "officialAvailabilityVerified": false,
+      "referenceUrl": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/time-wizard/"
+    },
+    {
+      "format": "timeWizard",
+      "label": "Time Wizard",
+      "limits": "40–60 / Extra histórico / 15; sin Skill",
+      "provider": "Sin proveedor revisado; regulación por periodo/evento importada.",
+      "baseline": "VARIABLE no es fecha válida. Requiere fecha histórica y lista de esa época; enlace oficial es solo referencia.",
+      "pool": "Exige inventario histórico fechado y fuente aplicable.",
+      "specific": "Extra histórico explícito, con tope técnico 1.000; no inferir reglas universales de un evento.",
+      "r28": "Contradicciones y falta de fecha continúan pendientes; sin lista general no sirve como sustituto.",
+      "sourceKind": "EVENT_AND_HISTORICAL_CONTEXT_REQUIRED",
+      "baselineDate": null,
+      "policy": {
+        "mainMin": 40,
+        "mainMax": 60,
+        "extraMax": null,
+        "sideMax": 15,
+        "skills": 0,
+        "restrictionMode": "PER_IDENTITY",
+        "pool": "HISTORICAL_VERSIONED",
+        "historicalRulesRequireContext": true
+      },
+      "automaticProvider": false,
+      "officialCurrentListProven": false,
+      "officialAvailabilityVerified": false,
+      "referenceUrl": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/time-wizard/"
+    }
+  ],
+  "reviewedAutomaticProviderCount": 3,
+  "constructionPolicyCount": 10,
+  "networkRequests": 0,
+  "sourceInputs": [
+    {
+      "path": "src/app/formats.js",
+      "bytes": 57055,
+      "sha256": "17ba7caa4455d636a87230ff73f65daeacb1940638fceebc45be4da8a1556fc8"
+    },
+    {
+      "path": "src/app/banlist-updater.js",
+      "bytes": 12873,
+      "sha256": "438160fc5ea57be65ed7d8aa49f5ae785126572a21b1b4b60b7c3383fbd6fd2e"
+    },
+    {
+      "path": "src/app/format-pools.js",
+      "bytes": 18460,
+      "sha256": "2aa1bdae242f7322b5347b5906cb38ec77d1237c09429ae167bfe272d3b10e09"
+    },
+    {
+      "path": "src/app/format-editor.js",
+      "bytes": 34773,
+      "sha256": "680b0b29a43732c9cfb1798468fc257e2f87b16fdc25342a21f3a6c2aaaf9c3a"
+    },
+    {
+      "path": "src/app/rush-legend-evidence.js",
+      "bytes": 12284,
+      "sha256": "4bf421b2c88e7362bc1f67e9b4e691efb640aa5b88f8ca87fbcf2063a6ca9bce"
+    },
+    {
+      "path": "src/app/catalog.js",
+      "bytes": 45861,
+      "sha256": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6"
+    },
+    {
+      "path": "src/scripts/script-02.js",
+      "bytes": 149940,
+      "sha256": "8fbedc93128281e0c46be76b3364a4068775e71195c240658e554892f6aa01cc"
+    },
+    {
+      "path": "src/modules/085-ygo-alpha-1216-canonical-release.js",
+      "bytes": 805472,
+      "sha256": "3687d1a10fe99cbd91b506ce3ef4dd8ebe5be7dec8f266da08e351c36fcfb6d2"
+    },
+    {
+      "path": "src/data/official-context-verification.json",
+      "bytes": 1718,
+      "sha256": "80990b555e570f3858a2e641646e66066032b5ac32967c54a50127cacbb43607"
+    },
+    {
+      "path": "src/data/review/format-source-register-r23.json",
+      "bytes": 6718,
+      "sha256": "f427984541adeeddc758c08b129e348515da927ed4aa9725248bc917e2693ff9"
+    },
+    {
+      "path": "src/data/review/revision27/format-sources/source-receipts.json",
+      "bytes": 1214,
+      "sha256": "552201dba0e5060274465f4889c6348ac53a79869361db5e0a67860e52aaf50b"
+    },
+    {
+      "path": "docs/REVISION_DATOS_R27.md",
+      "bytes": 5669,
+      "sha256": "a86909b89c4d34312d34cffb178c07a1e2a36d4cd518d153b6b647cfd4a929b2"
+    },
+    {
+      "path": "docs/ANALISIS_GLOBAL_REVISION27.md",
+      "bytes": 13515,
+      "sha256": "c6eb49c737fb883351ed26c7bf9cc468a350a5a048849e61e03dda61ba01db8a"
+    },
+    {
+      "path": "docs/REVISION_FORMATOS_R28.md",
+      "bytes": 5327,
+      "sha256": "c1aad196231dbcb816fb7ec5597f5edb685cf03dadcd69a352ad4f86cb192fb7"
+    }
+  ],
+  "localDocumentProof": {
+    "tcg": {
+      "documentPath": "src/data/official/tcg-2026-10-19.html",
+      "documentSha256": "cb8a1fb61d0088e701ed50634d7fc8bb44f64bffda2d34699e1b14178528d886",
+      "localBytesRehashed": true,
+      "effectiveDate": "2026-10-19",
+      "reviewedAt": "2026-12-04T19:10:29.229890+00:00",
+      "asOfDate": "2026-12-04",
+      "restrictedNamesCompared": 256,
+      "restrictionCounts": {
+        "0": 156,
+        "1": 93,
+        "2": 7,
+        "3": 0
+      },
+      "transportAuthenticatedAtReviewReportedByRetainedVerification": true,
+      "tableEquivalentReportedByRetainedVerification": true,
+      "currentListProven": false,
+      "officialPasscodesVerified": false,
+      "officialPoolVerified": false,
+      "officialRulingsVerified": false,
+      "competitiveCertified": false
+    },
+    "rushTechnicalSources": [
+      {
+        "path": "src/data/review/revision27/format-sources/data-manager.h",
+        "bytes": 7632,
+        "sha256": "72faca060ca701729afa5d3bccf71f65fbdf1fc8538016f259b351c9dd20cdb1",
+        "localBytesRehashed": true,
+        "authority": "PINNED_SECONDARY_TECHNICAL_SOURCE_NOT_DATED_OFFICIAL_RULE"
+      },
+      {
+        "path": "src/data/review/revision27/format-sources/deck-manager.cpp",
+        "bytes": 20293,
+        "sha256": "80034e77b93ece12eeb59ae638abe39108e367c3162206c0fe81f2b64e0a308c",
+        "localBytesRehashed": true,
+        "authority": "PINNED_SECONDARY_TECHNICAL_SOURCE_NOT_DATED_OFFICIAL_RULE"
+      },
+      {
+        "path": "src/data/review/revision27/format-sources/proc_rush.lua",
+        "bytes": 18369,
+        "sha256": "d2117b8745f9154f93bc45f59b620982081d428eaa5e430bc90f945fcf4a5e64",
+        "localBytesRehashed": true,
+        "authority": "PINNED_SECONDARY_TECHNICAL_SOURCE_NOT_DATED_OFFICIAL_RULE"
+      }
+    ],
+    "historicalTcgReview": {
+      "indexPath": "src/data/official/history/tcg-2026-10-19-reviewed-2026-10-26/index.json",
+      "localBytesRehashed": true,
+      "originalReviewDate": "2026-10-26",
+      "restrictedNamesCompared": 255,
+      "role": "PRESERVED_PRE_CORRECTION_BYTES_NOT_CURRENT_CONTEXT"
+    }
+  },
+  "criteriaClosed": [],
+  "criteriaStillPending": [
+    "C29",
+    "C30",
+    "C31"
+  ],
+  "globalProgressRecalculated": false,
+  "wholeGameCoveragePercent": null,
+  "revision": "2026.12-stable.28.3",
+  "originalMatrixSourceCommit": "9e8aee327a0bc9bc1fc71bd7168d802bb6aab6ec",
+  "sourceBindingStatus": "COMMITTED_SOURCE_INPUT_HASHES_VERIFIED",
+  "sourceChangesSinceOriginalMatrix": [
+    {
+      "path": "src/app/formats.js",
+      "previousSha256": "dc745e7410f0a377f8c901933b624e853adba9ec16b91dc5191ffec3321a5f45",
+      "sha256": "17ba7caa4455d636a87230ff73f65daeacb1940638fceebc45be4da8a1556fc8"
+    },
+    {
+      "path": "src/app/banlist-updater.js",
+      "previousSha256": "507b5fa91267501019642fe1c51ac6a08a961492315a8500e6bf934989706407",
+      "sha256": "438160fc5ea57be65ed7d8aa49f5ae785126572a21b1b4b60b7c3383fbd6fd2e"
+    },
+    {
+      "path": "src/app/catalog.js",
+      "previousSha256": "c0ca1948daf61f947357682723a10247ee6cf8138b1f5ff971e2895d547f9059",
+      "sha256": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6"
+    },
+    {
+      "path": "src/scripts/script-02.js",
+      "previousSha256": "c78d1016235bef983af5d2ef632103c345cadee0a16742a5cadc0d2f89bf4932",
+      "sha256": "8fbedc93128281e0c46be76b3364a4068775e71195c240658e554892f6aa01cc"
+    },
+    {
+      "path": "src/modules/085-ygo-alpha-1216-canonical-release.js",
+      "previousSha256": "627048b961071adfd173025d7503655bd3357f64d7bd922af7ae3091dc0f4664",
+      "sha256": "3687d1a10fe99cbd91b506ce3ef4dd8ebe5be7dec8f266da08e351c36fcfb6d2"
+    },
+    {
+      "path": "src/data/official-context-verification.json",
+      "previousSha256": "b532b8343346205c8dbb8cf4998d7bb47e4cc54004176cad15d7ef8db9ded7db",
+      "sha256": "80990b555e570f3858a2e641646e66066032b5ac32967c54a50127cacbb43607"
+    },
+    {
+      "path": "src/data/review/format-source-register-r23.json",
+      "previousSha256": "05743e13dce58d46e53498bbbed787191550bfe0bad3732beebccaca8ab63d09",
+      "sha256": "f427984541adeeddc758c08b129e348515da927ed4aa9725248bc917e2693ff9"
+    },
+    {
+      "path": "docs/REVISION_FORMATOS_R28.md",
+      "previousSha256": "818c120ce976d810eed2fe0d244b12d4e74fb08aaebfb520ea10fd4134c42c73",
+      "sha256": "c1aad196231dbcb816fb7ec5597f5edb685cf03dadcd69a352ad4f86cb192fb7"
+    }
+  ],
+  "localRevalidation": {
+    "pass": true,
+    "policyBytesComparedToOriginal": true,
+    "policiesCompared": 10,
+    "automaticProvidersCompared": 3,
+    "capabilities": {
+      "schema": "ygo-banlist-update-capabilities/v1",
+      "providerId": "ProjectIgnis/LFLists",
+      "repository": "ProjectIgnis/LFLists",
+      "branch": "master",
+      "formats": {
+        "tcg": {
+          "file": "0TCG.lflist.conf",
+          "label": "TCG"
+        },
+        "ocg": {
+          "file": "OCG.lflist.conf",
+          "label": "OCG"
+        },
+        "goat": {
+          "file": "GOAT.lflist.conf",
+          "label": "GOAT",
+          "historical": true,
+          "whitelist": true
+        }
+      },
+      "transport": "COMMIT_API_IMMUTABLE_RAW_OR_DOUBLE_READ_RAW_BRANCH",
+      "officiallyCertified": false,
+      "currentListProven": false,
+      "unsupportedFormats": [
+        "tcgTraditional",
+        "master",
+        "duelLinksSpeed",
+        "duelLinksRush",
+        "rush",
+        "speedDuel",
+        "timeWizard"
+      ],
+      "limitations": [
+        "Known technical files only.",
+        "No digital availability, Skills, Legend or event-pool certification."
+      ]
+    },
+    "currentSourcesLoadedIntoVm": true,
+    "documentBytesRehashed": true,
+    "officialSourceRequests": 0,
+    "retainedReferencesDoNotProveCurrentAvailability": true,
+    "snapshotIdentityBugFixed": true,
+    "snapshotIdentityUnitGroups": 18,
+    "ordinaryIdentityComparisons": 960,
+    "nativeSnapshotChecks": 3,
+    "nativeBrowserTotalChecks": 18,
+    "nativeHtmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
+    "nativeBuildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+    "constructionPoliciesUnchanged": true,
+    "runtimeReferencesUpdatedSeparately": true,
+    "previousTcgSourceBytesPreserved": true,
+    "identityFixSourceHashesVerifiedAgainstCurrentNodeRegression": true,
+    "currentTcgNamesCompared": 256,
+    "updateCancellationContractsRetainedWithoutFormatExpansion": true
+  },
+  "progress": {
+    "operationalCriteriaAccepted": 29,
+    "operationalCriteriaTotal": 32,
+    "acceptedCriteriaPercent": 90.625,
+    "globalEstimateApproximatePercent": 85,
+    "globalEstimateRangePercent": [
+      80,
+      90
+    ],
+    "globalEstimateIsEngineeringJudgment": true,
+    "unchangedByThisRevalidation": true,
+    "causalFamilies": 6,
+    "registeredCardIds": 56,
+    "explicitActionAssociations": 123,
+    "examples": 32,
+    "catalogueRecords": 21986,
+    "unconfirmedLegacyCardIdentities": 98,
+    "competitiveScoring": "PROVISIONAL_BY_USER_CHOICE",
+    "universalEffectsCoveragePercent": null
+  },
+  "additionalReviewInputs": [
+    {
+      "path": "src/data/review/revision28/official-tcg-comparison-2026-12-04.json",
+      "bytes": 1567,
+      "sha256": "f46c7d4a01627753779aa805c2cc429db598af4c432f8cdc15ef2918e52016ce"
+    },
+    {
+      "path": "src/data/official/tcg-2026-10-19-receipt.json",
+      "bytes": 643,
+      "sha256": "98e288bce5639b857b54c555d3c934720eabcc6ae00701de8467463ad8f81461"
+    },
+    {
+      "path": "docs/REVISION_DATOS_R28_2.md",
+      "bytes": 2769,
+      "sha256": "3b7311cf032e06affee0eb45d2b9cb36d45366c6bb3850a7c6bed2cccc57425c"
+    }
+  ],
+  "runtimeReferences": {
+    "standard": "https://www.yugioh-card.com/en/rulebook/",
+    "speed": "https://www.yugioh-card.com/en/speedduel/",
+    "digital": "https://www.konami.com/yugioh/duel_links/en/",
+    "historical": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/time-wizard/",
+    "rush": "https://www.konami.com/yugioh/rushduel/howto/"
+  },
+  "referenceChanges": [
+    {
+      "key": "speed",
+      "previous": "https://www.yugioh-card.com/en/play/speed-duel/",
+      "current": "https://www.yugioh-card.com/en/speedduel/"
+    },
+    {
+      "key": "historical",
+      "previous": "https://www.yugioh-card.com/en/play/organizedplay/time-wizard/",
+      "current": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/time-wizard/"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "ygo-manual-device-accessibility/v1",
+  "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+  "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
+  "testedAt": null,
+  "testerAlias": "",
+  "environment": {
+    "deviceKind": null,
+    "deviceModel": "",
+    "os": "",
+    "osVersion": "",
+    "browser": "",
+    "browserVersion": "",
+    "physicalDeviceConfirmed": false,
+    "emulationUsed": false,
+    "assistiveTechnology": {
+      "name": "NONE",
+      "version": null,
+      "actualUse": false
+    }
+  },
+  "performedByReporter": false,
+  "flows": [
+    {
+      "id": "open-import",
+      "tasks": [
+        "Abrir el HTML descargado e importar JSON o YDK.",
+        "Revisar Main, Extra y Side, nombres de controles y mensajes del selector de archivos."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    },
+    {
+      "id": "play-save-resume",
+      "tasks": [
+        "Cargar un ejemplo físico, ejecutar sus pasos, comprobar objetivo y replay.",
+        "Deshacer, exportar y reanudar; rechazar un informe inválido conservando la partida.",
+        "Buscar actualizaciones, cancelar una descarga y comprobar el mensaje, la baraja y los datos activos.",
+        "Exportar y recuperar una copia; distinguir la cancelación de una restauración de cambios ya guardados."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    },
+    {
+      "id": "keyboard-assistive",
+      "tasks": [
+        "Recorrer controles sin ratón; comprobar saltos, foco, selección y diálogos.",
+        "Si se usa un lector, registrar anuncios reales; probar contraste, movimiento y ampliación.",
+        "Comprobar el foco al iniciar, cancelar y reintentar una descarga; registrar los anuncios reales del lector."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    }
+  ],
+  "limitations": [
+    "Plantilla sin ejecución. No acredita ningún dispositivo físico ni tecnología de asistencia.",
+    "La identidad indica el HTML esperado. Contrasta el archivo realmente abierto antes de registrar resultados.",
+    "No marques una prueba como aprobada hasta ejecutarla; conserva NOT_RUN o BLOCKED cuando corresponda."
+  ]
+}

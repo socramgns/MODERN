@@ -196,20 +196,17 @@
       "status": "VERIFICADO_R25"
     }
   ],
-  "revision": "2026.12-stable.27",
-  "buildId": "32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12",
-  "htmlSha256": "5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5",
-  "acceptedCandidateCommit": "d85d235fd2dd1aa40ba7eb80607492d32311efeb",
+  "revision": "2026.12-stable.28.3",
+  "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+  "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
+  "acceptedCandidateCommit": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
   "verifiedCriteria": 29,
   "totalCriteria": 32,
   "pendingCriteria": 3,
   "unweightedClosedRatio": 0.90625,
   "wholeGameCoveragePercent": null,
   "remainingEffortPercent": null,
-  "newlyVerifiedCriteria": [
-    "C27",
-    "C28"
-  ],
+  "newlyVerifiedCriteria": [],
   "reviewedC21Scope": {
     "procedure": "REVIEWED_NORMALS_WITHOUT_PENDULUM_PLUS_HAYABUSA_CYBER_TWIN_FAITH",
     "flipEffectCardId": 31560081,
@@ -307,5 +304,28 @@
     "measuredEffortOrTime": false,
     "universalGameCoveragePercent": null,
     "independentOfAcceptanceCriterionRatio": true
+  },
+  "reviewedR28Scope": {
+    "extendsPreviouslyAcceptedCriteria": [
+      "C04",
+      "C05"
+    ],
+    "newlyClosedCriteria": [],
+    "datedEventContext": "DECLARED_METADATA_NOT_OFFICIAL_SOURCE_AUTHENTICATION",
+    "strictNoGeneralListScope": "SPEED_DUEL_EVENT_CONTEXT_ONLY",
+    "invalidDayDoesNotBecomeMonth": true,
+    "legacySessionsRecoverAsPending": true,
+    "snapshotIdentityNoGeneralListCollisionFixed": true,
+    "catalogueAndEffectsExpanded": false,
+    "datedTcgRestrictionReviewUpdated": true,
+    "datedTcgRestrictedNames": 256,
+    "officialPasscodesAdded": 0,
+    "currentListProven": false,
+    "brokenReferenceLinksCorrected": [
+      "speedDuel",
+      "timeWizard"
+    ],
+    "updateCancellationFixed": true,
+    "durableMutationCancellationBoundary": "BEFORE_COMMIT_INVOCATION"
   }
 }

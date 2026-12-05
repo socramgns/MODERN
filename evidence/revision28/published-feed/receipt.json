@@ -1,0 +1,39 @@
+{
+  "schema": "ygo-application-feed-verification/v1",
+  "pass": true,
+  "checkedAt": "2026-12-05T22:12:31.116527+00:00",
+  "repository": "socramgns/MODERN",
+  "feedBranch": "actualizaciones/analizador-yugioh",
+  "feedCommit": "eaf45d183ef4f55a20889f8e1115ae19eb982e46",
+  "sourceCommit": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
+  "sourceBranch": "entrega/analizador-yugioh-estable28",
+  "revision": "2026.12-stable.28.3",
+  "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+  "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
+  "bytes": 9328672,
+  "tlsValidationDisabled": false,
+  "exactCommittedBytes": true,
+  "manifest": {
+    "url": "https://raw.githubusercontent.com/socramgns/MODERN/eaf45d183ef4f55a20889f8e1115ae19eb982e46/app-version.json",
+    "resolvedUrl": "https://raw.githubusercontent.com/socramgns/MODERN/eaf45d183ef4f55a20889f8e1115ae19eb982e46/app-version.json",
+    "httpStatus": 200,
+    "bytes": 426,
+    "sha256": "3e53937a12a100b5e68a573e85c5a0bf1bf9b7033bb993d5a878d1a7d680bd62",
+    "contentEncoding": "identity",
+    "path": "/workspace/r28-validation/release/published-feed/app-version.json"
+  },
+  "html": {
+    "url": "https://raw.githubusercontent.com/socramgns/MODERN/eaf45d183ef4f55a20889f8e1115ae19eb982e46/Analizador_YuGiOh.html",
+    "resolvedUrl": "https://raw.githubusercontent.com/socramgns/MODERN/eaf45d183ef4f55a20889f8e1115ae19eb982e46/Analizador_YuGiOh.html",
+    "httpStatus": 200,
+    "bytes": 9328672,
+    "sha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
+    "contentEncoding": "identity",
+    "path": "/workspace/r28-validation/release/published-feed/Analizador_YuGiOh.html"
+  },
+  "checks": [
+    "EXACT_IMMUTABLE_FEED_MANIFEST_SOURCE_BINDING",
+    "MANIFEST_EXACT_SERIALIZATION",
+    "HTML_MATCHES_SOURCE_AND_LOCAL_DIST"
+  ]
+}

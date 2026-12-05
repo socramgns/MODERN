@@ -1,0 +1,10 @@
+{
+  "schema": "ygo-application-release/v1",
+  "revision": "2026.12-stable.28.3",
+  "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+  "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
+  "bytes": 9328672,
+  "htmlPath": "Analizador_YuGiOh.html",
+  "sourceCommit": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
+  "sourceBranch": "entrega/analizador-yugioh-estable28"
+}

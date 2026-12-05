@@ -1,0 +1,17 @@
+# Evidencia de la entrega R27
+
+[Recibo de aceptación](release-acceptance.json) · [Índice R27](revision27/index.json) · [Criterios originales y estado actual](project-criteria.json).
+
+La aceptación corresponde a `d85d235fd2dd1aa40ba7eb80607492d32311efeb`, build `32bf641f5ecfc91f1fcbec6d1be6e31f1cf849f6bc2c90f1978d3d6acafd4c12` y HTML SHA-256 `5824aebacec17c8f4cc3fa3d64cf165d5f37564af3435e83047227a5cb0893e5`. [CI remoto](https://github.com/socramgns/MODERN/actions/runs/47178813318): **115/115 grupos** observados en el resumen compacto vinculado al commit y ejecución. Verificación, arranque de los tres motores, compatibilidad estricta y publicación terminaron correctamente. El informe remoto completo y sus filas individuales no se descargaron; su SHA-256 anunciado no se presenta como recomputado.
+
+El [recibo del feed](revision27/published-feed/receipt.json) verifica por separado manifiesto, commit de fuente, build, tamaño y bytes descargados por HTTPS con TLS habilitado. La [GUI final](revision27/local/delivery-gui.json) pasó **36/36** y el [contexto](revision27/local/context-offline-gui.json) **20/20** sobre el HTML exacto. Dos pestañas con IndexedDB nativo comprobaron que una importación obsoleta no elimina identidades añadidas por otra. Los transportes controlados no acreditan fuentes oficiales, tecnologías de asistencia ni dispositivos físicos.
+
+Las auditorías de datos, alcance y recuperación verifican fuentes históricas y contratos concretos. Las unidades y los informes de fuente conservan su propio ámbito y hashes; no sustituyen el CI completo. La revisión documental cierra C27 y C28: 98 identidades y 32 propuestas revisadas sin migraciones, y 51 casos estadísticos contrastados con 48 registros/144 campos aplicados y tres exclusiones. Se conservan cero identidades oficiales resueltas, cero decisiones humanas y tres estadísticas desconocidas. **C29–C31 siguen pendientes** y la puntuación es provisional por elección del usuario.
+
+El [primer CI R27 fallido](revision27/history/failed-ci-47018775955.json) conserva 112/115 y los tres grupos fallidos. Sus [correcciones focales](revision27/local/ci-audit-catalogue-fix.json) y la [conservación de las aserciones de contexto](revision27/local/context-checks-preserved.json) no reescriben ese resultado. El [intento local previo al guard](revision27/history/pre-guard-focused-source.json) conserva 63/64 sobre un build anterior; no se presenta como 64/64 de la entrega actual.
+
+El [segundo CI fallido](revision27/history/failed-ci-47054595411.json) conserva 114/115 y el fallo de la prueba integral. La [prueba integral corregida](revision27/local/e2e-offline.json) pasó 18/18 sobre el HTML final, incluidas las descargas YDK, JSON, PNG y PDF. Conserva las 14 comprobaciones originales y sus presupuestos; añade estado offline nativo e invariancia del HTML. El diagnóstico anterior reprodujo un timeout al descargar el PNG durante consultas externas, sin demostrar la causa exacta del fallo remoto. Los registros fallidos se conservan; el producto mantiene la actualización automática.
+
+R26 conserva [sus documentos originales](history/revision26-accepted/archive-manifest.json), [su aceptación](history/revision26-accepted/evidence/release-acceptance.json) y [sus informes](revision26/). Sus 108 grupos pertenecen a sus propios bytes. R25.2 y revisiones anteriores mantienen sus archivos históricos.
+
+[Análisis global y método](../docs/ANALISIS_GLOBAL_REVISION27.md).

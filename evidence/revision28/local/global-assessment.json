@@ -1,0 +1,109 @@
+{
+  "schema": "ygo-r28-global-maturity-delta/v1",
+  "generatedAtUtc": "2026-12-05T22:14:20.684115+00:00",
+  "releaseState": "ACCEPTED_R28_3",
+  "sourceCommit": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
+  "revision": "2026.12-stable.28.3",
+  "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+  "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
+  "htmlBytes": 9328672,
+  "currentCi": {
+    "run": "47571282375",
+    "url": "https://github.com/socramgns/MODERN/actions/runs/47571282375",
+    "groups": 119,
+    "pass": true
+  },
+  "globalMaturity": {
+    "estimatePercent": 85,
+    "indicativeRangePercent": [
+      80,
+      90
+    ],
+    "exactMeasurement": false,
+    "effortOrTimeMeasurement": false,
+    "changedByR28": false
+  },
+  "operationalChecklist": {
+    "verified": 29,
+    "total": 32,
+    "ratio": 0.90625,
+    "pending": [
+      "C29",
+      "C30",
+      "C31"
+    ],
+    "newlyClosedByR28": []
+  },
+  "facts": {
+    "catalogueBaseRecords": 21986,
+    "legacyIdentitiesUnconfirmed": 98,
+    "historicalCardsCompleted": 48,
+    "historicalFieldsCompleted": 144,
+    "unknownStatisticsRecords": 3,
+    "archetypeFamilies": 6,
+    "registeredSpecificCardIds": 56,
+    "specificActionAssociations": 123,
+    "examples": 32,
+    "formatPolicies": 10,
+    "automaticRestrictionProviders": [
+      "tcg",
+      "ocg",
+      "goat"
+    ],
+    "datedTcgRestrictionNames": 256,
+    "datedTcgRestrictionCounts": {
+      "forbidden": 156,
+      "limited": 93,
+      "semiLimited": 7
+    },
+    "datedTcgReviewAsOfDate": "2026-12-04",
+    "newOfficialPasscodesConfirmed": 0
+  },
+  "competitiveScore": "STRUCTURAL_PROVISIONAL_BY_USER_REQUEST",
+  "competitiveImporterRequiredAndPresent": true,
+  "externalCompetitiveCalibrationIsAnAcceptanceBlocker": false,
+  "remainingUncertainties": [
+    "COMPLETE_DATED_FORMAT_SOURCES_POOLS_AND_RULES",
+    "REAL_ASSISTIVE_TECHNOLOGY_FULL_FLOW",
+    "PHYSICAL_DEVICE_EVIDENCE"
+  ],
+  "universalGameCoveragePercent": null,
+  "remainingEffortPercent": null,
+  "completionDateEstimate": null,
+  "fullRawRemoteReportDownloaded": false,
+  "upstreamRawReportHashRecomputed": false,
+  "feedBytesVerifiedSeparately": true,
+  "feedCommit": "eaf45d183ef4f55a20889f8e1115ae19eb982e46",
+  "optionalProgramDownloadTest": {
+    "requiredForRelease": false,
+    "provided": true,
+    "accepted": true,
+    "status": "VERIFIED_OPTIONAL_SUPPLEMENT",
+    "localReportSha256": "d9d03e45f3958a448fbffad70095a76c7578b9e256be29358c9febb8022b4f08",
+    "sourceCommit": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
+    "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
+    "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe"
+  },
+  "reproducibleBuildOriginalSourceCommit": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
+  "matrixReviewOriginalSourceCommit": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
+  "applicationBuildIncludesIdentityRepair": true,
+  "previousPreviewBuildEvidenceRetainedAsHistory": true,
+  "datedTcgRestrictionReviewUpdated": true,
+  "currentListProven": false,
+  "updateCancellationFixed": true,
+  "localCancellationSupplement": {
+    "requiredForRelease": false,
+    "sourceReceiptProvided": true,
+    "controlledBrowserReportProvided": true,
+    "sourceReceiptVerified": true,
+    "controlledBrowserVerified": true,
+    "liveGitHubCorsVerified": false,
+    "physicalDevicesVerified": false,
+    "status": "VERIFIED_LOCAL_SOURCE_AND_CONTROLLED_BROWSER_SUPPLEMENTS",
+    "sourceReceiptSha256": "9a1518a7998ad9c1b0e779f64c8665f3faa27766fb6c83db7a714736087d9a1b",
+    "sourceFilesVerified": 12,
+    "controlledBrowserReportSha256": "0429f21f9e2fe1553433c5d71790d8537b4f9dc1d736667150f555c23c9c0b77",
+    "controlledBrowserChecks": 28
+  },
+  "scope": "R28_RELEASE_DELTA_AND_RETAINED_R27_GLOBAL_ESTIMATE_NOT_A_NEW_EXHAUSTIVE_CARD_EFFECT_AUDIT"
+}
