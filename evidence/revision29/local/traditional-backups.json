@@ -1,0 +1,94 @@
+{
+  "schema": "ygo-traditional-backups-r29-tests/v1",
+  "pass": true,
+  "groups": 20,
+  "scope": "ACTUAL_COORDINATOR_CATALOGUE_FORMATS_STORE_SYNTHETIC_RESTRICTIONS_SHARED_SERIALIZED_NODE_INDEXEDDB_DOUBLE_NOT_BROWSER",
+  "sourceSha256": {
+    "update-store": "16901fe2995086328541ced408f838a15a324dd6e50667454cba558408e83d0e",
+    "formats": "cdc389541f9b81c45a434ccae67b68e2f74f937e1d9201b6e35f5f2446b406ce",
+    "updates": "20e7d9ea5d3563dac630f20b979fcece2ba64228239402f8eeac07d37f5d7d27",
+    "catalog": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6"
+  },
+  "tests": [
+    {
+      "name": "A legacy TCG-only backup atomically imports catalogue, settings and the complete derived pair before format events",
+      "pass": true
+    },
+    {
+      "name": "First backup install retains complete embedded parent and child history for coordinated rollback and reload",
+      "pass": true
+    },
+    {
+      "name": "An explicitly imported standalone Traditional declaration remains independent during a later TCG-only import",
+      "pass": true
+    },
+    {
+      "name": "A resigned marked child without its parent is rejected by pure validation and import before any write",
+      "pass": true
+    },
+    {
+      "name": "Individually valid and resigned snapshots from different parent generations cannot form a pair",
+      "pass": true
+    },
+    {
+      "name": "A matching derivation marker cannot hide resigned row, source, date or version transformations",
+      "pass": true
+    },
+    {
+      "name": "An unresigned backup-body mutation is rejected without changing either format or any durable channel",
+      "pass": true
+    },
+    {
+      "name": "A valid complete pair imports and exports while resetting both inherited freshness receipts across reload",
+      "pass": true
+    },
+    {
+      "name": "Replaying an imported pair through rollback cannot turn its untrusted checkedAt into a successful recheck",
+      "pass": true
+    },
+    {
+      "name": "An ambiguous corrupt child prevents a parent-only backup from overwriting any prior slot",
+      "pass": true
+    },
+    {
+      "name": "A fully validated incoming pair repairs corrupt current slots while retaining verified history under revision CAS",
+      "pass": true
+    },
+    {
+      "name": "First-import publication failure restores absent durable currents and the original live embedded pair",
+      "pass": true
+    },
+    {
+      "name": "Failed publication preserves an intentionally unpersisted standalone Traditional and its exact volatile context",
+      "pass": true
+    },
+    {
+      "name": "Failed publication restores the exact verified Z history, A current and prior metadata across reload",
+      "pass": true
+    },
+    {
+      "name": "Failure at any later batch put leaves catalogue, parent, child, settings and live snapshots unchanged",
+      "pass": true
+    },
+    {
+      "name": "An already stale tab cannot import over another tab pair or settings and reloads the preserved current pair",
+      "pass": true
+    },
+    {
+      "name": "A competing tab after preparation triggers fixed revision CAS without partial writes or compensation over newer state",
+      "pass": true
+    },
+    {
+      "name": "A newer durable pair wins over compensation and captured volatile fallback after publication failure",
+      "pass": true
+    },
+    {
+      "name": "Repairing a corrupt child still rejects a competing fully valid pair written after its revision capture",
+      "pass": true
+    },
+    {
+      "name": "Coordinator cancellation requests preserve the existing atomic backup completion behavior",
+      "pass": true
+    }
+  ]
+}

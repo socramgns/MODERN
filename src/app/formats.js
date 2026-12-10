@@ -39,6 +39,12 @@ function group(rule){const explicit=rule?.sharedGroup??rule?.limitGroup;if(Numbe
 function ruleMaximum(rule){if(/^(forbidden|prohibida)$/i.test(String(rule?.status)))return 0;if(group(rule))return group(rule);if(rule?.max!==null&&rule?.max!==''&&Number.isInteger(Number(rule?.max))&&Number(rule.max)>=0&&Number(rule.max)<=3)return Number(rule.max);return({limited:1,'semi-limited':2,legal:3})[String(rule?.status||'').toLowerCase()]??null;}
 function normalizeSnapshot(input,format){
  const source=Array.isArray(input)?{data:input}:input||{},rows=arr(source.data??source.rows??source.regulation),issues=[],out=[];
+ let derivation=null;
+ if(own(source,'derivation')){
+  const value=source.derivation;
+  if(format!=='tcgTraditional'||!value||typeof value!=='object'||Array.isArray(value)||value.schema!=='ygo-format-derivation/v1'||value.format!=='tcg'||value.rule!=='FORBIDDEN_TO_LIMITED'||typeof value.identity!=='string'||!value.identity.length||value.identity.length>20000000||Object.keys(value).some(key=>!['schema','format','rule','identity'].includes(key)))issues.push('RESTRICTION_DERIVATION_INVALID');
+  else derivation={schema:value.schema,format:value.format,rule:value.rule,identity:value.identity};
+ }
  if(!Array.isArray(source.data??source.rows??source.regulation))issues.push('RESTRICTION_ROWS_REQUIRED');
  for(const field of ['complete','noGeneralList'])if(own(source,field)&&typeof source[field]!=='boolean')issues.push('RESTRICTION_BOOLEAN_REQUIRED:'+field);
  const noGeneralList=source.noGeneralList===true&&policies[format]?.eventContext===true;
@@ -77,23 +83,37 @@ function normalizeSnapshot(input,format){
  }
  if(!rows.length&&source.complete!==true&&!noGeneralList)issues.push('EMPTY_LIST_NOT_DECLARED_COMPLETE');
  if(source.format&&keyOf(source.format)!==format)issues.push('RESTRICTION_FORMAT_MISMATCH');
- return{format,version:version||(noGeneralList?'NO_GENERAL_LIST':null),effectiveDate:effective,effectiveMonth:effectiveMonth||effective?.slice(0,7)||null,datePrecision:effective?'DAY':effectiveMonth?'MONTH':null,mode:source.mode||'BLACKLIST',checkedAt:timestampValue(source.checkedAt),providerVersion:String(source.providerVersion||''),sourceCommit:/^[a-f0-9]{40}$/.test(String(source.sourceCommit||''))?source.sourceCommit:null,contentSha256:/^[a-f0-9]{64}$/.test(String(source.contentSha256||''))?source.contentSha256:null,retrievalMode:String(source.retrievalMode||''),providerId:String(source.providerId||''),source:String(source.source||source.authoritySource||source.url||''),data:out,noGeneralList,complete:source.complete!==false&&issues.length===0,issues};
+ return{format,version:version||(noGeneralList?'NO_GENERAL_LIST':null),effectiveDate:effective,effectiveMonth:effectiveMonth||effective?.slice(0,7)||null,datePrecision:effective?'DAY':effectiveMonth?'MONTH':null,mode:source.mode||'BLACKLIST',checkedAt:timestampValue(source.checkedAt),providerVersion:String(source.providerVersion||''),sourceCommit:/^[a-f0-9]{40}$/.test(String(source.sourceCommit||''))?source.sourceCommit:null,contentSha256:/^[a-f0-9]{64}$/.test(String(source.contentSha256||''))?source.contentSha256:null,retrievalMode:String(source.retrievalMode||''),providerId:String(source.providerId||''),source:String(source.source||source.authoritySource||source.url||''),data:out,noGeneralList,...(derivation?{derivation}:{}),complete:source.complete!==false&&issues.length===0,issues};
 }
 function snapshotIdentity(snapshot,format){
  const key=keyOf(format||snapshot?.format),normalized=normalizeSnapshot(snapshot,key);
  const rows=normalized.data.map(r=>[r.id,normalize(r.name),r.max,r.sharedGroup]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
  // A canonical serialization avoids treating a short, mutable hash as proof.
- return JSON.stringify({format:key,version:normalized.version,date:normalized.effectiveDate,month:normalized.effectiveMonth,precision:normalized.datePrecision,mode:normalized.mode,source:normalized.source,rows,...(key==='speedDuel'&&normalized.noGeneralList===true?{noGeneralList:true}:{})});
+ return JSON.stringify({format:key,version:normalized.version,date:normalized.effectiveDate,month:normalized.effectiveMonth,precision:normalized.datePrecision,mode:normalized.mode,source:normalized.source,rows,...(key==='speedDuel'&&normalized.noGeneralList===true?{noGeneralList:true}:{}),...(normalized.derivation?{derivation:normalized.derivation}:{})});
 }
-const snapshots=new Map(),refreshes=new Map(),providers=new Map(),updateMeta=new Map(),generations=new Map(),mutations=new Map();
+const snapshots=new Map(),refreshes=new Map(),providers=new Map(),updateMeta=new Map(),generations=new Map(),mutations=new Map(),liveStates=new WeakMap();
 const DEFAULT_TTL_MS=24*60*60*1000;
 const timestamp=x=>{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}T/.test(x))return null;const n=Date.parse(x);return Number.isFinite(n)?new Date(n).toISOString():null};
 function changed(key){generations.set(key,(generations.get(key)||0)+1);}
 function emit(key,reason){try{if(typeof W.dispatchEvent==='function'&&typeof W.CustomEvent==='function')W.dispatchEvent(new W.CustomEvent('ygo-format-snapshot-updated',{detail:{format:key,reason,snapshot:getSnapshot(key)}}))}catch(_){}}
 function getSnapshot(format){seedSnapshots();const value=snapshots.get(keyOf(format));return value?clone(value):null;}
 
-function seedSnapshots(){for(const [key,profile] of Object.entries(W.BANLIST_PROFILES||{})){const format=keyOf(key);if(!format||snapshots.has(format)||!Array.isArray(profile?.data))continue;const value=normalizeSnapshot({...profile,format},format);if(value.complete)snapshots.set(format,{...value,identity:snapshotIdentity(value,format)})}}
-function recordSnapshot(format,input){const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};if(mutations.has(key))return{pass:false,status:'SNAPSHOT_UPDATE_IN_PROGRESS',previousPreserved:true};const candidate=normalizeSnapshot(input,key);if(!candidate.complete)return{pass:false,status:'INVALID_SNAPSHOT',issues:candidate.issues,previousPreserved:true};const value={...candidate,identity:snapshotIdentity(candidate,key)};snapshots.set(key,value);changed(key);return{pass:true,status:'SNAPSHOT_STORED',snapshot:clone(value),officialSourceCertified:false};}
+function derivedTraditional(parent){const value=normalizeSnapshot({...parent,format:'tcgTraditional',derivation:{schema:'ygo-format-derivation/v1',format:'tcg',rule:'FORBIDDEN_TO_LIMITED',identity:snapshotIdentity(parent,'tcg')}},'tcgTraditional');return{...value,identity:snapshotIdentity(value,'tcgTraditional')};}
+function matchesParent(child,parent){return!!parent?.complete&&child?.identity===derivedTraditional(parent).identity;}
+function validateTraditionalDerivation(child,parent){const p=validateSnapshot('tcg',parent,{requireIdentity:true}),c=validateSnapshot('tcgTraditional',child,{requireIdentity:true});const pass=p.pass&&c.pass&&!!c.snapshot.derivation&&matchesParent(c.snapshot,p.snapshot);return{pass,status:pass?'VALID_TRADITIONAL_DERIVATION':'DERIVATION_PARENT_MISMATCH',issues:pass?[]:['DERIVATION_PARENT_MISMATCH']};}
+function seedSnapshots(){
+ for(const [key,profile] of Object.entries(W.BANLIST_PROFILES||{})){const format=keyOf(key);if(!format||snapshots.has(format)||!Array.isArray(profile?.data))continue;const value=normalizeSnapshot({...profile,format},format);if(value.complete)snapshots.set(format,{...value,identity:snapshotIdentity(value,format)});}
+ const parent=snapshots.get('tcg'),child=snapshots.get('tcgTraditional');
+ if(parent&&!child)snapshots.set('tcgTraditional',derivedTraditional(parent));
+ else if(parent&&child&&!child.derivation&&!updateMeta.has('tcgTraditional')){
+  // The embedded default is the transformed embedded TCG. A separately dated
+  // or sourced declaration is intentional historical context, never rebound.
+  const expected=derivedTraditional(parent),ordinary={...expected};delete ordinary.derivation;
+  if(child.identity===snapshotIdentity(ordinary,'tcgTraditional'))snapshots.set('tcgTraditional',expected);
+ }
+}
+const mutationKey=key=>key==='tcg'||key==='tcgTraditional'?'tcg-dependency':key;
+function recordSnapshot(format,input){const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};if(mutations.has(mutationKey(key)))return{pass:false,status:'SNAPSHOT_UPDATE_IN_PROGRESS',previousPreserved:true};seedSnapshots();const candidate=normalizeSnapshot(input,key);if(!candidate.complete)return{pass:false,status:'INVALID_SNAPSHOT',issues:candidate.issues,previousPreserved:true};const value={...candidate,identity:snapshotIdentity(candidate,key)};if(value.derivation&&!matchesParent(value,snapshots.get('tcg')))return{pass:false,status:'DERIVATION_PARENT_MISMATCH',previousPreserved:true};snapshots.set(key,value);changed(key);if(key==='tcg'&&(!snapshots.get('tcgTraditional')||snapshots.get('tcgTraditional').derivation)){snapshots.set('tcgTraditional',derivedTraditional(value));changed('tcgTraditional');}if(key==='tcgTraditional')updateMeta.set(key,{lastStatus:'DECLARED',snapshotIdentity:value.identity});return{pass:true,status:'SNAPSHOT_STORED',snapshot:clone(value),officialSourceCertified:false};}
 function selectedSnapshot(key,context){
  if(own(context,'snapshot'))return normalizeSnapshot(context.snapshot,key);
  seedSnapshots();const retained=snapshots.get(key);if(retained)return clone(retained);
@@ -334,18 +354,63 @@ function freshness(format,options={}){
  const key=keyOf(format),context=options.context||{},now=options.now===undefined?Date.now():Number(new Date(options.now)),validNow=Number.isFinite(now),today=validNow?new Date(now).toISOString().slice(0,10):null;
  const snapshot=key?(own(context,'snapshot')?normalizeSnapshot(context.snapshot,key):getSnapshot(key)):null,meta=updateMeta.get(key)||{};
  const fixedDate=date(context.historicalDate||context.date||policies[key]?.defaultHistoricalDate),historical=options.historical!==false&&!!fixedDate;
- const checkedAt=timestamp(meta.snapshotIdentity===snapshot?.identity?meta.checkedAt:null),checked=checkedAt?Date.parse(checkedAt):NaN,ttlMs=Number.isFinite(options.ttlMs)&&options.ttlMs>=0?options.ttlMs:DEFAULT_TTL_MS;
+ const parent=snapshot?.derivation&&snapshots.get('tcg'),parentMeta=parent&&matchesParent({...snapshot,identity:snapshotIdentity(snapshot,key)},parent)?updateMeta.get('tcg'):null;
+ const checkedMeta=parentMeta||meta,checkedIdentity=parentMeta?parent.identity:snapshot?.identity;
+ const checkedAt=timestamp(checkedMeta.snapshotIdentity===checkedIdentity?checkedMeta.checkedAt:null),checked=checkedAt?Date.parse(checkedAt):NaN,ttlMs=Number.isFinite(options.ttlMs)&&options.ttlMs>=0?options.ttlMs:DEFAULT_TTL_MS;
  const checkedFresh=validNow&&Number.isFinite(checked)&&checked<=now&&now-checked<ttlMs,usable=!!snapshot?.complete&&!timingIssues(snapshot,fixedDate||today||'',historical).length;
  const online=options.online!==undefined?options.online:W.navigator?.onLine!==false,stale=!historical&&!checkedFresh;
  let status=!snapshot?.complete?'PENDING_NO_VALID_SNAPSHOT':!usable?'PENDING_EFFECTIVE_DATE':historical?'HISTORICAL_FIXED_SNAPSHOT':stale?'CACHED_STALE':'CHECKED_TECHNICAL_SNAPSHOT';
  if(!online&&!historical)status=snapshot?.complete?(stale?'OFFLINE_CACHED_STALE':'OFFLINE_CACHED_RECENT_CHECK'):'OFFLINE_NO_SNAPSHOT';
- else if(meta.lastStatus==='FAILED'&&!historical)status=snapshot?.complete?'CHECK_FAILED_USING_LAST_GOOD':'CHECK_FAILED_NO_SNAPSHOT';
- return{format:key,status,usable,stale,offline:!online,checkedAt,lastAttemptAt:meta.lastAttemptAt||null,lastFailure:meta.lastFailure||null,providerId:meta.providerId||snapshot?.providerId||null,providerAvailable:providers.has(key),version:snapshot?.version||null,providerVersion:snapshot?.providerVersion||null,effectiveDate:snapshot?.effectiveDate||null,effectiveMonth:snapshot?.effectiveMonth||null,datePrecision:snapshot?.datePrecision||null,historical,selectedDate:fixedDate,asOfDate:today,ttlMs,ageMs:validNow&&Number.isFinite(checked)?Math.max(0,now-checked):null,clockValid:validNow&&(!checkedAt||checked<=now),currentListProven:false,officiallyCertified:false};
+ else if(checkedMeta.lastStatus==='FAILED'&&!historical)status=snapshot?.complete?'CHECK_FAILED_USING_LAST_GOOD':'CHECK_FAILED_NO_SNAPSHOT';
+ return{format:key,status,usable,stale,offline:!online,checkedAt,lastAttemptAt:checkedMeta.lastAttemptAt||null,lastFailure:checkedMeta.lastFailure||null,providerId:checkedMeta.providerId||snapshot?.providerId||null,providerAvailable:providers.has(parentMeta?'tcg':key),version:snapshot?.version||null,providerVersion:snapshot?.providerVersion||null,effectiveDate:snapshot?.effectiveDate||null,effectiveMonth:snapshot?.effectiveMonth||null,datePrecision:snapshot?.datePrecision||null,historical,selectedDate:fixedDate,asOfDate:today,ttlMs,ageMs:validNow&&Number.isFinite(checked)?Math.max(0,now-checked):null,clockValid:validNow&&(!checkedAt||checked<=now),currentListProven:false,officiallyCertified:false,...(parentMeta?{derivedFrom:'tcg',parentIdentity:parent.identity}:{})};
 }
 function registerProvider(format,provider){const key=keyOf(format);if(!key||typeof provider!=='function')throw Error('INVALID_SNAPSHOT_PROVIDER');providers.set(key,provider);return{pass:true,format:key};}
-function publish(key,value){snapshots.set(key,clone(value));changed(key);const profile=W.BANLIST_PROFILES?.[key];if(profile){profile.data=clone(value.data);for(const field of ['effectiveDate','effectiveMonth','datePrecision','mode','source','version','checkedAt','providerVersion','providerId','sourceCommit','contentSha256','retrievalMode','noGeneralList'])profile[field]=value[field];profile.date=value.effectiveDate;profile.officialEffective=value.effectiveDate;}emit(key,'snapshot-installed');}
-async function metadata(key,patch){const previous=updateMeta.get(key)||{},next={...previous,...patch};try{if(W.YGOUpdateStore){await W.YGOUpdateStore.ready;await W.YGOUpdateStore.setMeta('formats:'+key,next);}}catch(error){next.metadataPersistenceError=String(error?.message||error)}updateMeta.set(key,next);return next;}
-function serialized(key,task){const previous=mutations.get(key)||Promise.resolve(),job=previous.catch(()=>{}).then(task);mutations.set(key,job);return job.finally(()=>{if(mutations.get(key)===job)mutations.delete(key)});}
+function publishMany(entries){
+ // Populate every dependent snapshot/profile before notifying synchronous
+ // listeners. No event may observe the new parent with the old derived child.
+ for(const {key,value,meta,deleteMeta,profileState} of entries){
+  if(value)snapshots.set(key,clone(value));else snapshots.delete(key);changed(key);if(deleteMeta)updateMeta.delete(key);else if(meta)updateMeta.set(key,clone(meta));
+  if(profileState){if(W.BANLIST_PROFILES){if(profileState.present){const profile=W.BANLIST_PROFILES[key],value=profileState.value;if(profile&&value&&typeof profile==='object'&&typeof value==='object'&&!Array.isArray(profile)&&!Array.isArray(value)){for(const field of Object.keys(profile))delete profile[field];Object.assign(profile,clone(value));}else W.BANLIST_PROFILES[key]=clone(value);}else delete W.BANLIST_PROFILES[key];}}
+  else{const profile=W.BANLIST_PROFILES?.[key];if(profile&&value){profile.data=clone(value.data);for(const field of ['effectiveDate','effectiveMonth','datePrecision','mode','source','version','checkedAt','providerVersion','providerId','sourceCommit','contentSha256','retrievalMode','noGeneralList'])profile[field]=value[field];if(value.derivation)profile.derivation=clone(value.derivation);else delete profile.derivation;profile.date=value.effectiveDate;profile.officialEffective=value.effectiveDate;}}
+ }
+ for(const {key,notify} of entries)if(notify!==false)emit(key,'snapshot-installed');
+}
+function captureLiveState(){
+ seedSnapshots();const state=new Map();for(const key of Object.keys(policies))state.set(key,{key,value:clone(snapshots.get(key)||null),meta:updateMeta.has(key)?clone(updateMeta.get(key)):null,deleteMeta:!updateMeta.has(key),profileState:own(W.BANLIST_PROFILES,key)?{present:true,value:clone(W.BANLIST_PROFILES[key])}:{present:false}});
+ const token=Object.freeze({schema:'ygo-format-live-state/v1'});liveStates.set(token,state);return token;
+}
+async function metadata(key,patch,expectedGeneration){return serialized(key,async()=>{if(expectedGeneration!==undefined&&(generations.get(key)||0)!==expectedGeneration)return updateMeta.get(key)||{};const previous=updateMeta.get(key)||{},next={...previous,...patch};try{if(W.YGOUpdateStore){await W.YGOUpdateStore.ready;const saved=await W.YGOUpdateStore.load('formats:'+key);assertLiveContext(key,saved);await W.YGOUpdateStore.setMeta('formats:'+key,next,{expectedRevision:saved.revision||0});}}catch(error){next.metadataPersistenceError=String(error?.message||error);if(String(error?.message||error)==='UPDATE_STORAGE_STALE_CONTEXT')return next;}updateMeta.set(key,next);return next;});}
+function serialized(key,task){key=mutationKey(key);const previous=mutations.get(key)||Promise.resolve(),job=previous.catch(()=>{}).then(task);mutations.set(key,job);return job.finally(()=>{if(mutations.get(key)===job)mutations.delete(key)});}
+function checkedSaved(key,saved){if(saved.current===null){if(saved.issues?.some(issue=>issue.slot==='current'))throw Error('INVALID_DURABLE_SNAPSHOT:'+key);return null;}const validation=validateSnapshot(key,saved.current,{requireIdentity:true,allowLegacyNoGeneralListIdentity:true});if(!validation.pass)throw Error('INVALID_DURABLE_SNAPSHOT:'+key);return validation.snapshot;}
+function assertLiveContext(key,saved){const current=checkedSaved(key,saved),live=snapshots.get(key);if(current&&current.identity!==live?.identity)throw Error('UPDATE_STORAGE_STALE_CONTEXT');return current;}
+async function loadDependency(store){
+ // load() authenticates each complete slot. Recheck revisions so a batch from
+ // another tab between the two reads cannot be mistaken for one generation.
+ for(let attempt=0;attempt<4;attempt++){
+  const [parent,child]=await Promise.all([store.load('formats:tcg'),store.load('formats:tcgTraditional')]);
+  const [againParent,againChild]=await Promise.all([store.load('formats:tcg'),store.load('formats:tcgTraditional')]);
+  if((parent.revision||0)===(againParent.revision||0)&&(child.revision||0)===(againChild.revision||0))return{'formats:tcg':parent,'formats:tcgTraditional':child};
+ }
+ throw Error('UPDATE_STORAGE_STALE_CONTEXT');
+}
+async function prepareSnapshotBatch(input){
+ const entries=input.map(entry=>clone(entry)),saved={},byChannel=new Map(entries.map(entry=>[entry.channel,entry])),parentEntry=byChannel.get('formats:tcg'),childEntry=byChannel.get('formats:tcgTraditional');
+ if(!parentEntry&&!childEntry)return{entries,saved};
+ seedSnapshots();const store=W.YGOUpdateStore;if(!store)throw Error('DURABLE_UPDATE_STORE_UNAVAILABLE');await store.ready;Object.assign(saved,await loadDependency(store));
+ let parent;if(parentEntry){const checked=validateSnapshot('tcg',parentEntry.payload,{requireIdentity:true});if(!checked.pass)throw Error('INVALID_SNAPSHOT');parent=checked.snapshot;}
+ if(childEntry){const checked=validateSnapshot('tcgTraditional',childEntry.payload,{requireIdentity:true});if(!checked.pass)throw Error('INVALID_SNAPSHOT');if(checked.snapshot.derivation){if(!parentEntry)throw Error('DERIVATION_PARENT_REQUIRED');if(!matchesParent(checked.snapshot,parent))throw Error('DERIVATION_PARENT_MISMATCH');}}
+ // A complete validated replacement can recover its corrupt current slot.
+ // Valid durable state from another tab still requires the same live context.
+ for(const entry of [parentEntry,childEntry].filter(Boolean)){const key=entry.channel.slice(8),record=saved[entry.channel];let current;try{current=checkedSaved(key,record);}catch(_){continue;}if(current&&current.identity!==snapshots.get(key)?.identity)throw Error('UPDATE_STORAGE_STALE_CONTEXT');}
+ const retainedChild=!childEntry?(assertLiveContext('tcgTraditional',saved['formats:tcgTraditional'])||snapshots.get('tcgTraditional')):null;
+ if(parentEntry&&!childEntry&&(!retainedChild||retainedChild.derivation)){
+  const value=derivedTraditional(parent);entries.push({channel:'formats:tcgTraditional',payload:value,metadata:{...(parentEntry.metadata||{}),snapshotIdentity:value.identity},initialPrevious:retainedChild||undefined});
+ }
+ // Explicit Traditional declarations carry their own date/source. Importing
+ // one deliberately detaches it from the live default; do not infer a binding.
+ for(const entry of entries)if(entry.channel==='formats:tcg'||entry.channel==='formats:tcgTraditional')entry.initialPrevious=snapshots.get(entry.channel.slice(8))||undefined;
+ return{entries,saved};
+}
 function validateSnapshot(format,input,options={}){
  const key=keyOf(format),issues=[];if(!key)return{pass:false,status:'UNKNOWN_FORMAT',issues:['UNKNOWN_FORMAT']};
  const snapshot=normalizeSnapshot(input,key),now=options.now===undefined?Date.now():Number(new Date(options.now)),today=Number.isFinite(now)?new Date(now).toISOString().slice(0,10):null;
@@ -364,58 +429,127 @@ function validateSnapshot(format,input,options={}){
  }
  return{pass:snapshot.complete&&issues.length===0,status:issues.length?'INVALID_SNAPSHOT':'VALID_SNAPSHOT',issues:[...new Set(issues)],snapshot:{...snapshot,...(legacyIdentityRebound?{checkedAt:null}:{}),identity},identity,legacyIdentityRebound,...(legacyIdentityRebound?{legacyIdentity:input.identity}:{}),officiallyCertified:false,currentListProven:false};
 }
+function nextMetadata(key,value,input,options={}){
+ const checkedAt=timestamp(input.checkedAt),meta={...(updateMeta.get(key)||{}),checkedAt:options.managed?checkedAt:null,lastAttemptAt:options.managed?checkedAt:null,lastStatus:options.managed?'SUCCESS':'DECLARED',lastFailure:null,providerId:value.providerId||null,snapshotIdentity:value.identity};
+ if(meta.legacyIdentityRebound===true){meta.legacyIdentityRebound=false;meta.legacySnapshotIdentity=null;}return meta;
+}
+const expectedFor=(entries,saved)=>Object.fromEntries(entries.map(entry=>[entry.channel,saved[entry.channel]?.revision||0]));
+async function persistEntries(store,entries,saved){
+ if(entries.length>1){if(typeof store.commitBatch!=='function')throw Error('ATOMIC_FORMAT_STORE_REQUIRED');return store.commitBatch(entries,{expectedRevisions:expectedFor(entries,saved)});}
+ const entry=entries[0];return store.commit(entry.channel,entry.payload,entry.metadata,{expectedRevision:saved[entry.channel]?.revision||0,initialPrevious:entry.initialPrevious});
+}
 async function installSnapshot(format,input,options={}){
  const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};
  return serialized(key,async()=>{
-  seedSnapshots();const previous=getSnapshot(key),generation=generations.get(key)||0,candidate=normalizeSnapshot(input,key),now=options.now===undefined?Date.now():Number(new Date(options.now)),today=Number.isFinite(now)?new Date(now).toISOString().slice(0,10):null;
+  seedSnapshots();const previous=getSnapshot(key),generation=generations.get(key)||0;
   const cancelled=()=>({pass:false,status:'SNAPSHOT_REFRESH_CANCELLED',error:'REQUEST_ABORTED',snapshot:previous,previousPreserved:true});
   if(options.signal?.aborted)return cancelled();
-  // A fresh installation is not a hash-verified legacy recovery route.
   const validation=validateSnapshot(key,input,{...options,allowLegacyNoGeneralListIdentity:false});if(!validation.pass)return{pass:false,status:'INVALID_SNAPSHOT',issues:validation.issues,previousPreserved:true};
-  if(!today||timingIssues(candidate,today).includes('SNAPSHOT_NOT_YET_EFFECTIVE'))return{pass:false,status:'SNAPSHOT_NOT_YET_EFFECTIVE',previousPreserved:true};
   if(options.expectedGeneration!==undefined&&options.expectedGeneration!==generation)return{pass:false,status:'SNAPSHOT_CHANGED_DURING_REFRESH',previousPreserved:true};
-  const checkedAt=timestamp(input.checkedAt);if(checkedAt&&Date.parse(checkedAt)>now)return{pass:false,status:'INVALID_CHECKED_AT',previousPreserved:true};
-  const value={...candidate,identity:snapshotIdentity(candidate,key)},meta={...(updateMeta.get(key)||{}),checkedAt:options.managed?checkedAt:null,lastAttemptAt:options.managed?checkedAt:null,lastStatus:options.managed?'SUCCESS':'DECLARED',lastFailure:null,providerId:candidate.providerId||null,snapshotIdentity:value.identity};
-  if(meta.legacyIdentityRebound===true){meta.legacyIdentityRebound=false;meta.legacySnapshotIdentity=null;}
+  let value=validation.snapshot;const meta=nextMetadata(key,value,input,options),unchanged=previous?.identity===value.identity||options.managed&&previous?.contentSha256&&previous.contentSha256===value.contentSha256&&snapshotIdentity({...previous,version:value.version,source:value.source},key)===value.identity;
+  if(unchanged){value=previous;meta.snapshotIdentity=value.identity;meta.lastProviderVersion=validation.snapshot.providerVersion;}
+  const family=key==='tcg'||key==='tcgTraditional',saved={},entries=[],publication=[];
   try{
-   const store=W.YGOUpdateStore;if(options.persist!==false){if(!store)throw Error('DURABLE_UPDATE_STORE_UNAVAILABLE');await store.ready;
-    if(options.signal?.aborted)return cancelled();
-    const unchanged=previous?.identity===value.identity||options.managed&&previous?.contentSha256&&previous.contentSha256===value.contentSha256&&snapshotIdentity({...previous,version:value.version,source:value.source},key)===value.identity;
-    // Calling a durable mutation is the cancellation boundary. Its transaction
-    // may already commit before its Promise settles; publish that result rather
-    // than claiming cancellation restored the old durable/current state.
-    if(unchanged){meta.snapshotIdentity=previous.identity;meta.lastProviderVersion=value.providerVersion;await store.setMeta('formats:'+key,meta);updateMeta.set(key,meta);return{pass:true,status:'SNAPSHOT_UNCHANGED',snapshot:previous,durable:true,previousPreserved:true,officialSourceCertified:false,...(options.signal?.aborted?{cancellationRequestedAfterCommit:true}:{})};}
-    await store.commit('formats:'+key,value,meta,{initialPrevious:previous});}
-   if(options.persist===false&&options.signal?.aborted)return cancelled();
-   publish(key,value);updateMeta.set(key,meta);return{pass:true,status:'SNAPSHOT_INSTALLED',snapshot:clone(value),durable:options.persist!==false,previousPreserved:false,previous:previous?{version:previous.version,identity:previous.identity}:null,officialSourceCertified:false,...(options.signal?.aborted?{cancellationRequestedAfterCommit:true}:{})};
+   const store=W.YGOUpdateStore;if(options.persist!==false){if(!store)throw Error('DURABLE_UPDATE_STORE_UNAVAILABLE');await store.ready;if(options.signal?.aborted)return cancelled();
+    if(family)Object.assign(saved,await loadDependency(store));else saved['formats:'+key]=await store.load('formats:'+key);
+    for(const channel of Object.keys(saved))assertLiveContext(channel.slice(8),saved[channel]);
+   }
+   const add=(entryKey,payload,metadata,preservePrevious=false)=>{const channel='formats:'+entryKey;entries.push({channel,payload,metadata,initialPrevious:snapshots.get(entryKey)||undefined,...(preservePrevious?{preservePrevious:true}:{})});publication.push({key:entryKey,value:payload,meta:metadata});};
+   if(key==='tcgTraditional'&&value.derivation){
+    const parent=snapshots.get('tcg');if(!matchesParent(value,parent))return{pass:false,status:'DERIVATION_PARENT_MISMATCH',previousPreserved:true};
+    add('tcg',parent,updateMeta.get('tcg')||{snapshotIdentity:parent.identity},true);
+   }
+   add(key,value,meta,!!unchanged);
+   if(key==='tcg'&&(!snapshots.get('tcgTraditional')||snapshots.get('tcgTraditional').derivation)){
+    const child=derivedTraditional(value),childMeta={...meta,snapshotIdentity:child.identity};add('tcgTraditional',child,childMeta,snapshots.get('tcgTraditional')?.identity===child.identity);
+   }
+   if(options.signal?.aborted)return cancelled();
+   const metadataOnly=unchanged&&(key==='tcg'||entries.length===1)&&entries.every(entry=>saved[entry.channel]?.current?.identity===entry.payload.identity);
+   if(options.persist!==false){
+    // Invocation is the cancellation boundary: the transaction may commit
+    // before its Promise settles. Always publish its successful result.
+    if(metadataOnly){await store.setMeta('formats:'+key,meta,{expectedRevision:saved['formats:'+key].revision||0});updateMeta.set(key,clone(meta));return{pass:true,status:'SNAPSHOT_UNCHANGED',snapshot:clone(value),durable:true,previousPreserved:true,relatedFormats:entries.map(entry=>entry.channel.slice(8)),officialSourceCertified:false,...(options.signal?.aborted?{cancellationRequestedAfterCommit:true}:{})};}
+    await persistEntries(store,entries,saved);
+   }
+   publishMany(publication);return{pass:true,status:unchanged?'SNAPSHOT_UNCHANGED':'SNAPSHOT_INSTALLED',snapshot:clone(value),durable:options.persist!==false,previousPreserved:!!unchanged,previous:previous?{version:previous.version,identity:previous.identity}:null,relatedFormats:publication.map(entry=>entry.key),officialSourceCertified:false,...(options.signal?.aborted?{cancellationRequestedAfterCommit:true}:{})};
   }catch(error){return{pass:false,status:'SNAPSHOT_PERSISTENCE_FAILED',error:String(error?.message||error),snapshot:previous,previousPreserved:true};}
  });
 }
-async function restore(){
- const store=W.YGOUpdateStore;if(!store)return{pass:true,status:'NO_UPDATE_STORE',restored:[],issues:[]};await store.ready;
- const restored=[],issues=[],legacyIdentityRebounds=[];
- for(const key of Object.keys(policies)){try{
-  // load() authenticates the complete payload of each returned durable slot.
-  const saved=await store.load('formats:'+key),meta=clone(saved.meta||{});if(saved.issues?.length)issues.push({format:key,issues:saved.issues});
-  if(saved.current){const validation=validateSnapshot(key,saved.current,{requireIdentity:true,allowLegacyNoGeneralListIdentity:true});if(!validation.pass)throw Error(validation.issues.join(', '));
-   if(validation.legacyIdentityRebound){Object.assign(meta,{checkedAt:null,lastAttemptAt:null,lastStatus:'LEGACY_IDENTITY_REBOUND_RECHECK_REQUIRED',snapshotIdentity:validation.identity,legacyIdentityRebound:true,legacySnapshotIdentity:validation.legacyIdentity});legacyIdentityRebounds.push({format:key,scope:'HASH_VERIFIED_DURABLE_CURRENT_SLOT',legacyIdentity:validation.legacyIdentity,identity:validation.identity});}
-   updateMeta.set(key,meta);publish(key,validation.snapshot);restored.push(key);
-  }else updateMeta.set(key,meta);
- }catch(error){issues.push({format:key,error:String(error?.message||error)});}}
- return{pass:issues.length===0,status:issues.length?'RESTORED_WITH_PENDING_ISSUES':'RESTORED',restored,issues,...(legacyIdentityRebounds.length?{legacyIdentityRebounds}: {})};
+async function followTraditional(options={}){
+ // installSnapshot rechecks the captured parent and generation in the family
+ // queue, so a queued request cannot follow a replaced parent generation.
+ seedSnapshots();const parent=getSnapshot('tcg');if(!parent)return{pass:false,status:'DERIVATION_PARENT_REQUIRED',previousPreserved:true};
+ return installSnapshot('tcgTraditional',derivedTraditional(parent),{...options,expectedGeneration:generations.get('tcgTraditional')||0});
 }
-async function rollbackSnapshot(format){
+function restoredValue(key,saved,legacyIdentityRebounds){
+ if(saved.current===null)return null;
+ const validation=validateSnapshot(key,saved.current,{requireIdentity:true,allowLegacyNoGeneralListIdentity:true});if(!validation.pass)throw Error(validation.issues.join(', '));
+ const meta=clone(saved.meta||{});
+ if(validation.legacyIdentityRebound){Object.assign(meta,{checkedAt:null,lastAttemptAt:null,lastStatus:'LEGACY_IDENTITY_REBOUND_RECHECK_REQUIRED',snapshotIdentity:validation.identity,legacyIdentityRebound:true,legacySnapshotIdentity:validation.legacyIdentity});legacyIdentityRebounds.push({format:key,scope:'HASH_VERIFIED_DURABLE_CURRENT_SLOT',legacyIdentity:validation.legacyIdentity,identity:validation.identity});}
+ return{key,value:validation.snapshot,meta};
+}
+async function restore(options={}){
+ const store=W.YGOUpdateStore;if(!store)return{pass:true,status:'NO_UPDATE_STORE',restored:[],issues:[]};await store.ready;seedSnapshots();
+ const fallback=own(options,'fallbackState')?liveStates.get(options.fallbackState):null;
+ if(own(options,'fallbackState')&&!fallback)return{pass:false,status:'RESTORE_FALLBACK_INVALID',restored:[],issues:[{error:'INVALID_LIVE_STATE_TOKEN'}]};
+ // Only an authenticated clean absence permits the captured volatile state.
+ // A later valid durable current always wins; corruption remains an issue.
+ const absentFallback=(key,saved)=>{if(!fallback||saved.current!==null||saved.issues?.some(issue=>issue.slot==='current'))return null;const entry=clone(fallback.get(key));entry.notify=!!entry.value||snapshots.has(key)||own(W.BANLIST_PROFILES,key);return entry;};
+ const restored=[],issues=[],legacyIdentityRebounds=[],derivationRepairs=[];
+ await serialized('tcg',async()=>{try{
+  const saved=await loadDependency(store),parentSaved=saved['formats:tcg'],childSaved=saved['formats:tcgTraditional'];
+  for(const key of ['tcg','tcgTraditional'])if(saved['formats:'+key].issues?.length)issues.push({format:key,issues:saved['formats:'+key].issues});
+  const parent=restoredValue('tcg',parentSaved,legacyIdentityRebounds)||absentFallback('tcg',parentSaved),parentValue=parent?parent.value:snapshots.get('tcg');
+  if(!parent&&parentSaved.issues?.some(issue=>issue.slot==='current'))throw Error('INVALID_DURABLE_SNAPSHOT:tcg');
+  if(childSaved.current===null&&childSaved.issues?.some(issue=>issue.slot==='current'))throw Error('INVALID_DURABLE_SNAPSHOT:tcgTraditional');
+  let child;
+  try{child=restoredValue('tcgTraditional',childSaved,legacyIdentityRebounds)||absentFallback('tcgTraditional',childSaved);}catch(error){if(!childSaved.current?.derivation)throw error;}
+  const selectedChild=child?child.value:snapshots.get('tcgTraditional');
+  const shouldDerive=parentValue&&((childSaved.current?.derivation&&(!child||!matchesParent(child.value,parentValue)))||(childSaved.current===null&&!childSaved.issues?.some(issue=>issue.slot==='current')&&(!selectedChild||selectedChild.derivation)&&(!child||!matchesParent(child.value,parentValue))));
+  if(shouldDerive){
+   const value=derivedTraditional(parentValue);child={key:'tcgTraditional',value,meta:{...(parent?.meta||updateMeta.get('tcg')||{}),snapshotIdentity:value.identity}};
+   if(childSaved.current!==null){
+    // Repair only an explicitly marked durable child, under the same parent
+    // revision guard. Unmarked historical declarations are never rebound.
+    const entries=[{channel:'formats:tcg',payload:parentValue,metadata:parent?.meta||{},preservePrevious:true},{channel:'formats:tcgTraditional',payload:value,metadata:child.meta,preservePrevious:true}];
+    await store.commitBatch(entries,{expectedRevisions:expectedFor(entries,saved)});derivationRepairs.push('tcgTraditional');
+   }
+  }
+  if(child?.value?.derivation&&!matchesParent(child.value,parentValue))throw Error('DERIVATION_PARENT_MISMATCH');
+  const publication=[parent,child].filter(Boolean);for(const key of ['tcg','tcgTraditional'])if(!publication.some(entry=>entry.key===key))updateMeta.set(key,clone(saved['formats:'+key].meta||{}));
+  publishMany(publication);restored.push(...publication.map(entry=>entry.key));
+ }catch(error){issues.push({format:'tcg',relatedFormats:['tcg','tcgTraditional'],error:String(error?.message||error)});}});
+ for(const key of Object.keys(policies).filter(key=>key!=='tcg'&&key!=='tcgTraditional')){try{
+  const saved=await store.load('formats:'+key);if(saved.issues?.length)issues.push({format:key,issues:saved.issues});const entry=restoredValue(key,saved,legacyIdentityRebounds)||absentFallback(key,saved);
+  if(entry){publishMany([entry]);restored.push(key);}else updateMeta.set(key,clone(saved.meta||{}));
+ }catch(error){issues.push({format:key,error:String(error?.message||error)});}}
+ return{pass:issues.length===0,status:issues.length?'RESTORED_WITH_PENDING_ISSUES':'RESTORED',restored,issues,...(legacyIdentityRebounds.length?{legacyIdentityRebounds}:{}),...(derivationRepairs.length?{derivationRepairs}:{})};
+}
+async function rollbackSnapshot(format,options={}){
  const key=keyOf(format);if(!key)return{pass:false,status:'UNKNOWN_FORMAT'};
  return serialized(key,async()=>{try{
-  const store=W.YGOUpdateStore;if(!store)throw Error('DURABLE_UPDATE_STORE_UNAVAILABLE');
-  const saved=await store.load('formats:'+key),validation=validateSnapshot(key,saved.previous,{requireIdentity:true,allowLegacyNoGeneralListIdentity:true});
-  if(!validation.pass)throw Error('NO_VALID_PREVIOUS_SNAPSHOT');
-  await store.rollback('formats:'+key,{expectedRevision:saved.revision});
-  const meta={...(saved.meta||{}),checkedAt:validation.snapshot.checkedAt,snapshotIdentity:validation.identity,lastStatus:'ROLLED_BACK'};
+  const store=W.YGOUpdateStore;if(!store)throw Error('DURABLE_UPDATE_STORE_UNAVAILABLE');await store.ready;seedSnapshots();
+  const family=key==='tcg'||key==='tcgTraditional',saved=family?await loadDependency(store):{['formats:'+key]:await store.load('formats:'+key)};
+  for(const channel of Object.keys(saved))assertLiveContext(channel.slice(8),saved[channel]);
+  const old=saved['formats:'+key],validation=validateSnapshot(key,old.previous,{requireIdentity:true,allowLegacyNoGeneralListIdentity:true});if(!old.previous||!validation.pass)throw Error('NO_VALID_PREVIOUS_SNAPSHOT');
+  // Selecting history is not a provider check. Payload timestamps alone must
+  // not revive freshness, including after replaying an imported snapshot.
+  const value=validation.snapshot,meta={...(old.meta||{}),checkedAt:null,lastAttemptAt:null,lastFailure:null,snapshotIdentity:value.identity,lastStatus:'ROLLED_BACK_RECHECK_REQUIRED'},entries=[],publication=[];
   if(validation.legacyIdentityRebound)Object.assign(meta,{checkedAt:null,lastAttemptAt:null,lastStatus:'LEGACY_IDENTITY_REBOUND_RECHECK_REQUIRED',legacyIdentityRebound:true,legacySnapshotIdentity:validation.legacyIdentity});
   else if(meta.legacyIdentityRebound===true){meta.legacyIdentityRebound=false;meta.legacySnapshotIdentity=null;}
-  updateMeta.set(key,meta);publish(key,validation.snapshot);
-  return{pass:true,status:'SNAPSHOT_ROLLED_BACK',snapshot:getSnapshot(key),...(validation.legacyIdentityRebound?{legacyIdentityRebounds:[{format:key,scope:'HASH_VERIFIED_DURABLE_PREVIOUS_SLOT',legacyIdentity:validation.legacyIdentity,identity:validation.identity}]}:{})};
+  const add=(entryKey,payload,metadata,preservePrevious=false)=>{entries.push({channel:'formats:'+entryKey,payload,metadata,...(preservePrevious?{preservePrevious:true}:{})});publication.push({key:entryKey,value:payload,meta:metadata});};
+  if(key==='tcgTraditional'&&value.derivation){const parent=snapshots.get('tcg');if(!matchesParent(value,parent))throw Error('DERIVATION_PARENT_MISMATCH');add('tcg',parent,updateMeta.get('tcg')||{},true);}
+  add(key,value,meta);
+  if(key==='tcg'&&(!snapshots.get('tcgTraditional')||snapshots.get('tcgTraditional').derivation)){
+   // The authenticated previous parent is the rollback authority. A child
+   // from a different history cannot supply a different parent generation.
+   const child=derivedTraditional(value);add('tcgTraditional',child,{...meta,snapshotIdentity:child.identity});
+  }
+  if(options.signal?.aborted)return{pass:false,status:'SNAPSHOT_REFRESH_CANCELLED',previousPreserved:true};
+  if(family)await persistEntries(store,entries,saved);
+  else await store.rollback('formats:'+key,{expectedRevision:old.revision||0,metadata:meta});
+  publishMany(publication);
+  return{pass:true,status:'SNAPSHOT_ROLLED_BACK',snapshot:getSnapshot(key),relatedFormats:publication.map(entry=>entry.key),...(options.signal?.aborted?{cancellationRequestedAfterCommit:true}:{}),...(validation.legacyIdentityRebound?{legacyIdentityRebounds:[{format:key,scope:'HASH_VERIFIED_DURABLE_PREVIOUS_SLOT',legacyIdentity:validation.legacyIdentity,identity:validation.identity}]}:{})};
  }catch(error){return{pass:false,status:'SNAPSHOT_ROLLBACK_FAILED',error:String(error?.message||error),previousPreserved:true};}});
 }
 async function refreshSnapshot(format,loader,options={}){
@@ -429,7 +563,7 @@ async function refreshSnapshot(format,loader,options={}){
  if(options.signal?.aborted)return{pass:false,status:'SNAPSHOT_REFRESH_CANCELLED',error:'REQUEST_ABORTED',previousPreserved:true,snapshot:getSnapshot(key)};
  seedSnapshots();const previous=getSnapshot(key),generation=generations.get(key)||0,profile=W.BANLIST_PROFILES?.[key],rawProfile=profile?clone(profile):null,rawData=profile?.data;
  const job=(async()=>{const attempted=new Date(options.now===undefined?Date.now():Number(new Date(options.now))).toISOString();try{
-  if(!loader&&(options.online===false||W.navigator?.onLine===false)){await metadata(key,{lastAttemptAt:attempted,lastStatus:'OFFLINE'});return{pass:false,status:'OFFLINE_USING_LAST_GOOD',previousPreserved:!!previous,snapshot:previous};}
+  if(!loader&&(options.online===false||W.navigator?.onLine===false)){await metadata(key,{lastAttemptAt:attempted,lastStatus:'OFFLINE'},generation);return{pass:false,status:'OFFLINE_USING_LAST_GOOD',previousPreserved:!!previous,snapshot:previous};}
   const staged=clone(profile||{format:key});delete staged.data;
   const load=loader||providers.get(key);if(typeof load!=='function')throw Error('MANAGED_SNAPSHOT_PROVIDER_UNAVAILABLE');
   const loaded=await load(staged,options);if(options.signal?.aborted)throw Error('REQUEST_ABORTED');if(loaded?.pass===false)throw Error(loaded.error||loaded.status||'PROVIDER_FAILED');
@@ -463,7 +597,7 @@ async function refreshSnapshot(format,loader,options={}){
    }
   }
   const cancelled=options.signal?.aborted===true;
-  if((generations.get(key)||0)===generation)await metadata(key,{lastAttemptAt:attempted,lastStatus:cancelled?'CANCELLED':'FAILED',lastFailure:cancelled?null:String(error?.message||error)});
+  if((generations.get(key)||0)===generation)await metadata(key,{lastAttemptAt:attempted,lastStatus:cancelled?'CANCELLED':'FAILED',lastFailure:cancelled?null:String(error?.message||error)},generation);
   return{pass:false,status:cancelled?'SNAPSHOT_REFRESH_CANCELLED':previous?'REFRESH_FAILED_USING_PREVIOUS_SNAPSHOT':'REFRESH_FAILED_NO_USABLE_SNAPSHOT',error:String(error?.message||error),previousPreserved:!!previous,snapshot:retained};
  }finally{refreshes.delete(key)}})();refreshes.set(key,job);return job;
 }
@@ -475,6 +609,6 @@ function installSnapshotGuard(){
  guard.__ygoFormatsGuard=true;W.fetchBanData=guard;return true;
 }
 const ready=Promise.resolve(W.__YGO_ENGINE_READY).then(async()=>{seedSnapshots();const result=await restore();installSnapshotGuard();if(typeof W.dispatchEvent==='function'&&typeof W.CustomEvent==='function')W.dispatchEvent(new W.CustomEvent('ygo-formats-ready'));return result;});
-W.YGOFormats=Object.freeze({version:'construction-formats-v2',ready,policies,references,keyOf,normalizeDate:date,normalizeSnapshot,validateSnapshot,validateDeck,snapshotIdentity,recordSnapshot,refreshSnapshot,installSnapshot,rollbackSnapshot,restore,registerProvider,freshness,refreshStaleSnapshots,availability,normalizePoolSnapshot,eventEvidence,contextEvidence,restrictionEvidence,availabilityEvidence,installSnapshotGuard,getSnapshot,defaultTtlMs:DEFAULT_TTL_MS});
+W.YGOFormats=Object.freeze({version:'construction-formats-v2',ready,policies,references,keyOf,normalizeDate:date,normalizeSnapshot,validateSnapshot,validateTraditionalDerivation,prepareSnapshotBatch,followTraditional,validateDeck,snapshotIdentity,recordSnapshot,refreshSnapshot,installSnapshot,rollbackSnapshot,restore,captureLiveState,registerProvider,freshness,refreshStaleSnapshots,availability,normalizePoolSnapshot,eventEvidence,contextEvidence,restrictionEvidence,availabilityEvidence,installSnapshotGuard,getSnapshot,defaultTtlMs:DEFAULT_TTL_MS});
 ready.catch(()=>{});
 })();

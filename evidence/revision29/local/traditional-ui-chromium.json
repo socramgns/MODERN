@@ -1,0 +1,1982 @@
+{
+  "schema": "ygo-traditional-ui-r29/v1",
+  "buildId": "ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2",
+  "htmlSha256": "4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d",
+  "htmlBytes": 9351893,
+  "artifactMode": "DELIVERED_BYTES",
+  "scope": "SYNTHETIC_FORMATS_REAL_NATIVE_INDEXEDDB_TWO_TABS_KEYBOARD_OPT_IN",
+  "transport": "LOCAL_HTTP_BOOT_THEN_NATIVE_OFFLINE_FOREIGN_ROUTES_BLOCKED",
+  "pass": true,
+  "complete": true,
+  "executedEngines": [
+    "chromium"
+  ],
+  "pendingEngines": [],
+  "browsers": [
+    {
+      "engine": "chromium",
+      "engineVersion": "154.0.8037.57",
+      "checks": [
+        {
+          "name": "delivered_bytes_boot_then_native_disconnection",
+          "pass": true
+        },
+        {
+          "name": "traditional_panel_hidden_in_tcg",
+          "pass": true
+        },
+        {
+          "name": "default_derived_traditional_already_linked_and_explained",
+          "pass": true
+        },
+        {
+          "name": "panel_has_group_live_status_and_disabled_explanation",
+          "pass": true
+        },
+        {
+          "name": "explicit_standalone_enables_opt_in_without_auto_follow",
+          "pass": true
+        },
+        {
+          "name": "ui_import_preserves_explicit_snapshot_pool_date_and_all_zones",
+          "pass": true
+        },
+        {
+          "name": "context_and_deck_saved_before_stale_tab_test",
+          "pass": true
+        },
+        {
+          "name": "real_second_tab_installs_new_parent_without_rebinding_standalone",
+          "pass": true
+        },
+        {
+          "name": "stale_tab_follow_failure_preserves_newer_durable_state_and_exact_deck",
+          "pass": true
+        },
+        {
+          "name": "reload_uses_new_parent_but_retains_standalone_and_declared_deck_context",
+          "pass": true
+        },
+        {
+          "name": "keyboard_opt_in_publishes_coherent_pair_before_each_event",
+          "pass": true
+        },
+        {
+          "name": "follow_does_not_replace_explicit_deck_snapshot_pool_dates_or_cards",
+          "pass": true
+        },
+        {
+          "name": "follow_preserves_parent_history_and_retains_standalone_child_for_rollback",
+          "pass": true
+        },
+        {
+          "name": "busy_control_disabled_with_reason_then_linked_control_disabled",
+          "pass": true
+        },
+        {
+          "name": "visible_success_explains_preserved_declared_context",
+          "pass": true
+        },
+        {
+          "name": "native_reload_retains_linked_durable_pair_and_exact_declared_deck",
+          "pass": true
+        },
+        {
+          "name": "traditional_panel_reflows_at_320_css_pixels",
+          "pass": true
+        },
+        {
+          "name": "no_uncaught_page_errors",
+          "pass": true
+        }
+      ],
+      "details": {
+        "panel_has_group_live_status_and_disabled_explanation": {
+          "role": "group",
+          "label": "Actualización de TCG Traditional",
+          "live": "polite",
+          "describedBy": "ygoFormatTraditionalHelp ygoA11yReason-ygoFormatTraditionalFollow",
+          "descriptions": [
+            "La vinculación ya está activa. Las futuras actualizaciones TCG conservarán su relación con Traditional.",
+            "La vinculación ya está activa. Las futuras actualizaciones TCG conservarán su relación con Traditional."
+          ]
+        },
+        "explicit_standalone_enables_opt_in_without_auto_follow": {
+          "pass": true,
+          "status": "SNAPSHOT_INSTALLED",
+          "snapshot": {
+            "format": "tcgTraditional",
+            "version": "SYNTHETIC-R29-standalone",
+            "effectiveDate": "2026-01-01",
+            "effectiveMonth": "2026-01",
+            "datePrecision": "DAY",
+            "mode": "BLACKLIST",
+            "checkedAt": null,
+            "providerVersion": "",
+            "sourceCommit": null,
+            "contentSha256": null,
+            "retrievalMode": "",
+            "providerId": "",
+            "source": "https://example.org/synthetic-r29-standalone",
+            "data": [
+              {
+                "id": 21044178,
+                "name": "Abyss Dweller",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 28143384,
+                "name": "Aerial Eater",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 62320425,
+                "name": "Agido the Ancient Sentinel",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 87746184,
+                "name": "Albion the Branded Dragon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 13332685,
+                "name": "Ame no Habakiri no Mitsurugi",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 69072185,
+                "name": "Amorphage Goliath",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 32687071,
+                "name": "Amorphage Sloth",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 58921041,
+                "name": "Anti-Spell Fragrance",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Apollousa, Bow of the Goddess",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 43262273,
+                "name": "Appointer of the Red Lotus",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 59509952,
+                "name": "Archlord Kristya",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 6728559,
+                "name": "Archnemeses Protos",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 80237445,
+                "name": "Artifact Mjollnir",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 20292186,
+                "name": "Artifact Scythe",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 46396218,
+                "name": "Azamina Ilia Silvia",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 440556,
+                "name": "Bahamut Shark",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 84815190,
+                "name": "Baronne de Fleur",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 19740112,
+                "name": "Barrier Statue of the Drought",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 47961808,
+                "name": "Barrier Statue of the Inferno",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 73356503,
+                "name": "Barrier Statue of the Stormwinds",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 10963799,
+                "name": "Barrier Statue of the Torrent",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 27552504,
+                "name": "Beatrice, Lady of the Eternal",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 34408491,
+                "name": "Beelze of the Diabolic Dragons",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 9929398,
+                "name": "Blackwing - Gofu the Vague Shadow",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 94689206,
+                "name": "Block Dragon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 27548199,
+                "name": "Borreload Savage Dragon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 1041278,
+                "name": "Branded Expulsion",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 69243953,
+                "name": "Butterfly Dagger - Elma",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Called by the Grave",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 57953380,
+                "name": "Card of Safe Return",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 3040496,
+                "name": "Chaos Ruler, the Chaotic Magical Dragon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 27519978,
+                "name": "Charmer Quartet in Bloom",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 60682203,
+                "name": "Cold Wave",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 17375316,
+                "name": "Confiscation",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 50277355,
+                "name": "Cross-Sheep",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 65681983,
+                "name": "Crossout Designator",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 50954680,
+                "name": "Crystal Wing Synchro Dragon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 50588353,
+                "name": "Crystron Halqifibrax",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 31603289,
+                "name": "Cupsy★Yummy Way",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 98095162,
+                "name": "Curious, the Lightsworn Dominion",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 3685372,
+                "name": "CXyz Gimmick Puppet Fanatix Machinix",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 69015963,
+                "name": "Cyber-Stein",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 79559912,
+                "name": "D/D/D Wave High King Caesar",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 15341821,
+                "name": "Dandylion",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 44763025,
+                "name": "Delinquent Duo",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 23557835,
+                "name": "Dimension Fusion",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 91800273,
+                "name": "Dimension Shifter",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 83326048,
+                "name": "Dimensional Barrier",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 8903700,
+                "name": "Djinn Releaser of Rituals",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 51858306,
+                "name": "Eclipse Wyvern",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 59581480,
+                "name": "Elfnote Tinia",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 38273745,
+                "name": "Evilswarm Ouroboros",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 33158448,
+                "name": "F.A. Dawn Dragster",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 78706415,
+                "name": "Fiber Jar",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 93369354,
+                "name": "Fishborg Blaster",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 42009836,
+                "name": "Fossil Dyna Pachycephalo",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 42703248,
+                "name": "Giant Trunade",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 55204071,
+                "name": "Gimmick Puppet Nightmare",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 53334471,
+                "name": "Gozen Match",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 79571449,
+                "name": "Graceful Charity",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 75732622,
+                "name": "Grinder Golem",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 59537380,
+                "name": "Guardragon Agarpain",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 86148577,
+                "name": "Guardragon Elpy",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 87639778,
+                "name": "Harpie's Feather Storm",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 19613556,
+                "name": "Heavy Storm",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 24094258,
+                "name": "Heavymetalfoes Electrumite",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 79606837,
+                "name": "Herald of the Arc Light",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 62242678,
+                "name": "Hot Red Dragon Archfiend King Calamity",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 61740673,
+                "name": "Imperial Order",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 59934749,
+                "name": "Isolde, Two Tales of the Noble Knights",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 41855169,
+                "name": "Jowgen the Spiritualist",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 47960073,
+                "name": "K9-04 Noroi",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 35059553,
+                "name": "Kaiser Colosseum",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 48626373,
+                "name": "Kashtira Arise-Heart",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 25926710,
+                "name": "Kelbek the Ancient Vanguard",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 17209452,
+                "name": "Kewl Tune Rotary",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 11398059,
+                "name": "King of the Feral Imps",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 39064822,
+                "name": "Knightmare Goblin",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 65330383,
+                "name": "Knightmare Gryphon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 3679218,
+                "name": "Knightmare Mermaid",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 28566710,
+                "name": "Last Turn",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 85602018,
+                "name": "Last Will",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 34086406,
+                "name": "Lavalval Chain",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 57421866,
+                "name": "Level Eater",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 30342076,
+                "name": "Link Decoder",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 85243784,
+                "name": "Linkross",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 34206604,
+                "name": "Magical Scientist",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 97631303,
+                "name": "Magicians' Souls",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 95454996,
+                "name": "Maliss <Q> White Binder",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 34906152,
+                "name": "Mass Driver",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 23434538,
+                "name": "Maxx \"C\"",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 44097050,
+                "name": "Mecha Phantom Beast Auroradon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 71818935,
+                "name": "Moon of the Closed Heaven",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 76375976,
+                "name": "Mystic Mine",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 33198837,
+                "name": "Naturia Beast",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 61049315,
+                "name": "Naturia Rosewhip",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 54719828,
+                "name": "Number 16: Shock Master",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Number 41: Bagooska the Terribly Tired Tapir",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 10389142,
+                "name": "Number 42: Galaxy Tomahawk",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 66011101,
+                "name": "Number 60: Dugares the Timeless",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 35772782,
+                "name": "Number 67: Pair-a-Dice Smasher",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 63504681,
+                "name": "Number 86: Heroic Champion - Rhongomyniad",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 95474755,
+                "name": "Number 89: Diablosis the Mind Hacker",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 58820923,
+                "name": "Number 95: Galaxy-Eyes Dark Matter Dragon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 52653092,
+                "name": "Number S0: Utopic ZEXAL",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 89023486,
+                "name": "Original Sinful Spoils - Snake-Eye",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 34945480,
+                "name": "Outer Entity Azathot",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 74191942,
+                "name": "Painful Choice",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 90884403,
+                "name": "Phantasmal Lord Ultimitl Bishbaalkin",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 23099524,
+                "name": "Pharaonic Advent",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 23558733,
+                "name": "Phoenixian Cluster Amaryllis",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 55144522,
+                "name": "Pot of Greed",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 25725326,
+                "name": "Prank-Kids Meow-Meow-Mu",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 70369116,
+                "name": "Predaplant Verte Anaconda",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 58036229,
+                "name": "Protectcode Talker",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 74586817,
+                "name": "PSY-Framelord Omega",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 23002292,
+                "name": "Red Reboot",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 37818794,
+                "name": "Red-Eyes Dark Dragoon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 34989413,
+                "name": "Reprodocus",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 27174286,
+                "name": "Return from the Different Dimension",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 90846359,
+                "name": "Rivalry of Warlords",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 1357146,
+                "name": "Ronintoadin",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 93016201,
+                "name": "Royal Oppression",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 74997493,
+                "name": "Saryuja Skull Dread",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 68462976,
+                "name": "Secret Village of the Spellcasters",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 57585212,
+                "name": "Self-Destruct Button",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 72330894,
+                "name": "Simorgh, Bird of Sovereignty",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 3280747,
+                "name": "Sixth Sense",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 63789924,
+                "name": "Smoke Grenade of the Thief",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 54447022,
+                "name": "Soul Charge",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 84636823,
+                "name": "Spell Canceller",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 59859086,
+                "name": "Splash Mage",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 27381364,
+                "name": "Spright Elf",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 91258852,
+                "name": "SPYRAL Master Plan",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 23516703,
+                "name": "Summon Limit",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 33918636,
+                "name": "Superheavy Samurai Scarecrow",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 43387895,
+                "name": "Supreme King Dragon Starving Venom",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 92731385,
+                "name": "Tearlaments Kitkallos",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 63101919,
+                "name": "Tempest Magician",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 42829885,
+                "name": "The Forceful Sentry",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 88071625,
+                "name": "The Tyrant Neptune",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 24207889,
+                "name": "There Can Be Only One",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 22593417,
+                "name": "Topologic Gumblar Dragon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 64697231,
+                "name": "Trap Dustshoot",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 25311006,
+                "name": "Triple Tactics Talent",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 52687916,
+                "name": "Trishula, Dragon of the Ice Barrier",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 88581108,
+                "name": "True King of All Calamities",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Ultimate Offering",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 83152482,
+                "name": "Union Carrier",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 5851097,
+                "name": "Vanity's Emptiness",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 70636044,
+                "name": "Varudras, the Final Bringer of the End Times",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 44910027,
+                "name": "Victory Dragon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 16923472,
+                "name": "Wind-Up Hunter",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 52352005,
+                "name": "XX-Saber Gottoms",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 7594154,
+                "name": "Zenna's Deceiving Doll Maidens",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 85115440,
+                "name": "Zoodiac Broadbull",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 80181649,
+                "name": "A Case for K9",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 76794549,
+                "name": "Astrograph Sorcerer",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Bonfire",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 44362883,
+                "name": "Branded Fusion",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 29948294,
+                "name": "Branded in High Spirits",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 36637374,
+                "name": "Branded Opening",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 7394770,
+                "name": "Brilliant Fusion",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "BYSTIAL DRUISWURM",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 33854624,
+                "name": "Bystial Magnamhut",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 72892473,
+                "name": "Card Destruction",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 59750328,
+                "name": "Card of Demise",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 91623717,
+                "name": "Chain Strike",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 99266988,
+                "name": "Chaos Space",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 67616300,
+                "name": "Chicken Game",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 31425736,
+                "name": "Cupsy☆Yummy",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 581014,
+                "name": "Daigusto Emeral",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 15854426,
+                "name": "Divine Wind of Mist Valley",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 7375867,
+                "name": "Dracotail Mululu",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Droll & Lock Bird",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Exodia the Forbidden One",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 34022970,
+                "name": "Ext Ryzeal",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 55623480,
+                "name": "Fairy Tail - Snow",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 46640168,
+                "name": "Fiendsmith's Lacrima",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 95308449,
+                "name": "Final Countdown",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Foolish Burial",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 27970830,
+                "name": "Gateway of the Six",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 39512984,
+                "name": "Gem-Knight Master Diamond",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 75500286,
+                "name": "Gold Sarcophagus",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 97462632,
+                "name": "Griffoh",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Harpie's Feather Duster",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 66957584,
+                "name": "Infernity Launcher",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 1845204,
+                "name": "Instant Fusion",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 93946239,
+                "name": "Into the Void",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 28642461,
+                "name": "K9-66a Jokul",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 63542003,
+                "name": "Keldo the Sacred Protector",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 6153210,
+                "name": "Ketu Dracotail",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 7902349,
+                "name": "Left Arm of the Forbidden One",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 44519536,
+                "name": "Left Leg of the Forbidden One",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 41999284,
+                "name": "Linkuriboh",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 32723153,
+                "name": "Magical Explosion",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 71650854,
+                "name": "Magical Mid-Breaker Field",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 32061192,
+                "name": "Maliss <P> Dormouse",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 69272449,
+                "name": "Maliss <P> White Rabbit",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 36521307,
+                "name": "Mathmech Circular",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 38572779,
+                "name": "Miscellaneousaurus",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 43040603,
+                "name": "Monster Gate",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Monster Reborn",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 99937011,
+                "name": "Mudora the Sword Oracle",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 3734202,
+                "name": "Naturia Sacred Tree",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 75433814,
+                "name": "Number 40: Gimmick Puppet of Strings",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 69170557,
+                "name": "Number C40: Gimmick Puppet of Dark Strings",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 72537897,
+                "name": "Obedience Schooled",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 33782437,
+                "name": "One Day of Peace",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "One for One",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Perfectron Hydradrive Dragon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 80453041,
+                "name": "Phantom of Yubel",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 84211599,
+                "name": "Pot of Prosperity",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 25661743,
+                "name": "Prohibited Power Patron Portal - Terminus",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 38814750,
+                "name": "PSY-Framegear Gamma",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 67115133,
+                "name": "Radiant Typhoon Chant",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 32548318,
+                "name": "Rahu Dracotail",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 58577036,
+                "name": "Reasoning",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Reinforcement of the Army",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 70903634,
+                "name": "Right Arm of the Forbidden One",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 8124921,
+                "name": "Right Leg of the Forbidden One",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 34909328,
+                "name": "Ryzeal Detonator",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 66730191,
+                "name": "Sangen Kaimen",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 30336082,
+                "name": "Sangen Summoning",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 24940422,
+                "name": "Sekka's Light",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 73468603,
+                "name": "Set Rotation",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 82732705,
+                "name": "Skill Drain",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 52340444,
+                "name": "Sky Striker Mecha - Hornet Drones",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 71344451,
+                "name": "Slash Draw",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 41420027,
+                "name": "Solemn Judgment",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 73539069,
+                "name": "Striker Dragon",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 20663556,
+                "name": "Substitoad",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 61665245,
+                "name": "Summon Sorceress",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Sunavalon Dryas",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Sunvine Healer",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 56910167,
+                "name": "Superdreadnought Rail Cannon Gustav Max",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 99243014,
+                "name": "Synchro Overtake",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 90953320,
+                "name": "T.G. Hyper Librarian",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 37961969,
+                "name": "Tearlaments Havnis",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 74078255,
+                "name": "Tearlaments Merrli",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 572850,
+                "name": "Tearlaments Scheiren",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 91810826,
+                "name": "Tenpai Dragon Chundra",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 73628505,
+                "name": "Terraforming",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 11110587,
+                "name": "That Grass Looks Greener",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 91500017,
+                "name": "Toon Bookmark",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 89997728,
+                "name": "Toon Table of Contents",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 93156774,
+                "name": "Vanquish Soul Hollie Sue",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Yummy★Snatchy",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 78872731,
+                "name": "Zoodiac Ratpier",
+                "max": 1,
+                "status": "Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 33760966,
+                "name": "Dracotail Arthalion",
+                "max": 2,
+                "status": "Semi-Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 75003700,
+                "name": "Dracotail Lukias",
+                "max": 2,
+                "status": "Semi-Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 8633261,
+                "name": "Ice Ryzeal",
+                "max": 2,
+                "status": "Semi-Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Maliss in Underground",
+                "max": 2,
+                "status": "Semi-Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 21347668,
+                "name": "Purrely Sleepy Memory",
+                "max": 2,
+                "status": "Semi-Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": null,
+                "name": "Sky Striker Mobilize - Engage!",
+                "max": 2,
+                "status": "Semi-Limited",
+                "sharedGroup": null
+              },
+              {
+                "id": 35844557,
+                "name": "Sword Ryzeal",
+                "max": 2,
+                "status": "Semi-Limited",
+                "sharedGroup": null
+              }
+            ],
+            "noGeneralList": false,
+            "complete": true,
+            "issues": [],
+            "identity": "{\"format\":\"tcgTraditional\",\"version\":\"SYNTHETIC-R29-standalone\",\"date\":\"2026-01-01\",\"month\":\"2026-01\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://example.org/synthetic-r29-standalone\",\"rows\":[[10389142,\"number42galaxytomahawk\",1,null],[1041278,\"brandedexpulsion\",1,null],[10963799,\"barrierstatueofthetorrent\",1,null],[11110587,\"thatgrasslooksgreener\",1,null],[11398059,\"kingoftheferalimps\",1,null],[13332685,\"amenohabakirinomitsurugi\",1,null],[1357146,\"ronintoadin\",1,null],[15341821,\"dandylion\",1,null],[15854426,\"divinewindofmistvalley\",1,null],[16923472,\"winduphunter\",1,null],[17209452,\"kewltunerotary\",1,null],[17375316,\"confiscation\",1,null],[1845204,\"instantfusion\",1,null],[19613556,\"heavystorm\",1,null],[19740112,\"barrierstatueofthedrought\",1,null],[20292186,\"artifactscythe\",1,null],[20663556,\"substitoad\",1,null],[21044178,\"abyssdweller\",1,null],[21347668,\"purrelysleepymemory\",2,null],[22593417,\"topologicgumblardragon\",1,null],[23002292,\"redreboot\",1,null],[23099524,\"pharaonicadvent\",1,null],[23434538,\"maxxc\",1,null],[23516703,\"summonlimit\",1,null],[23557835,\"dimensionfusion\",1,null],[23558733,\"phoenixianclusteramaryllis\",1,null],[24094258,\"heavymetalfoeselectrumite\",1,null],[24207889,\"therecanbeonlyone\",1,null],[24940422,\"sekkaslight\",1,null],[25311006,\"tripletacticstalent\",1,null],[25661743,\"prohibitedpowerpatronportalterminus\",1,null],[25725326,\"prankkidsmeowmeowmu\",1,null],[25926710,\"kelbektheancientvanguard\",1,null],[27174286,\"returnfromthedifferentdimension\",1,null],[27381364,\"sprightelf\",1,null],[27519978,\"charmerquartetinbloom\",1,null],[27548199,\"borreloadsavagedragon\",1,null],[27552504,\"beatriceladyoftheeternal\",1,null],[27970830,\"gatewayofthesix\",1,null],[28143384,\"aerialeater\",1,null],[28566710,\"lastturn\",1,null],[28642461,\"k966ajokul\",1,null],[29948294,\"brandedinhighspirits\",1,null],[30336082,\"sangensummoning\",1,null],[30342076,\"linkdecoder\",1,null],[3040496,\"chaosrulerthechaoticmagicaldragon\",1,null],[31425736,\"cupsyyummy\",1,null],[31603289,\"cupsyyummyway\",1,null],[32061192,\"malisspdormouse\",1,null],[32548318,\"rahudracotail\",1,null],[32687071,\"amorphagesloth\",1,null],[32723153,\"magicalexplosion\",1,null],[3280747,\"sixthsense\",1,null],[33158448,\"fadawndragster\",1,null],[33198837,\"naturiabeast\",1,null],[33760966,\"dracotailarthalion\",2,null],[33782437,\"onedayofpeace\",1,null],[33854624,\"bystialmagnamhut\",1,null],[33918636,\"superheavysamuraiscarecrow\",1,null],[34022970,\"extryzeal\",1,null],[34086406,\"lavalvalchain\",1,null],[34206604,\"magicalscientist\",1,null],[34408491,\"beelzeofthediabolicdragons\",1,null],[34906152,\"massdriver\",1,null],[34909328,\"ryzealdetonator\",1,null],[34945480,\"outerentityazathot\",1,null],[34989413,\"reprodocus\",1,null],[35059553,\"kaisercolosseum\",1,null],[35772782,\"number67pairadicesmasher\",1,null],[35844557,\"swordryzeal\",2,null],[36521307,\"mathmechcircular\",1,null],[36637374,\"brandedopening\",1,null],[3679218,\"knightmaremermaid\",1,null],[3685372,\"cxyzgimmickpuppetfanatixmachinix\",1,null],[3734202,\"naturiasacredtree\",1,null],[37818794,\"redeyesdarkdragoon\",1,null],[37961969,\"tearlamentshavnis\",1,null],[38273745,\"evilswarmouroboros\",1,null],[38572779,\"miscellaneousaurus\",1,null],[38814750,\"psyframegeargamma\",1,null],[39064822,\"knightmaregoblin\",1,null],[39512984,\"gemknightmasterdiamond\",1,null],[41420027,\"solemnjudgment\",1,null],[41855169,\"jowgenthespiritualist\",1,null],[41999284,\"linkuriboh\",1,null],[42009836,\"fossildynapachycephalo\",1,null],[42703248,\"gianttrunade\",1,null],[42829885,\"theforcefulsentry\",1,null],[43040603,\"monstergate\",1,null],[43262273,\"appointeroftheredlotus\",1,null],[43387895,\"supremekingdragonstarvingvenom\",1,null],[440556,\"bahamutshark\",1,null],[44097050,\"mechaphantombeastauroradon\",1,null],[44362883,\"brandedfusion\",1,null],[44519536,\"leftlegoftheforbiddenone\",1,null],[44763025,\"delinquentduo\",1,null],[44910027,\"victorydragon\",1,null],[46396218,\"azaminailiasilvia\",1,null],[46640168,\"fiendsmithslacrima\",1,null],[47960073,\"k904noroi\",1,null],[47961808,\"barrierstatueoftheinferno\",1,null],[48626373,\"kashtiraariseheart\",1,null],[50277355,\"crosssheep\",1,null],[50588353,\"crystronhalqifibrax\",1,null],[50954680,\"crystalwingsynchrodragon\",1,null],[51858306,\"eclipsewyvern\",1,null],[52340444,\"skystrikermechahornetdrones\",1,null],[52352005,\"xxsabergottoms\",1,null],[52653092,\"numbers0utopiczexal\",1,null],[52687916,\"trishuladragonoftheicebarrier\",1,null],[53334471,\"gozenmatch\",1,null],[54447022,\"soulcharge\",1,null],[54719828,\"number16shockmaster\",1,null],[55144522,\"potofgreed\",1,null],[55204071,\"gimmickpuppetnightmare\",1,null],[55623480,\"fairytailsnow\",1,null],[56910167,\"superdreadnoughtrailcannongustavmax\",1,null],[572850,\"tearlamentsscheiren\",1,null],[57421866,\"leveleater\",1,null],[57585212,\"selfdestructbutton\",1,null],[57953380,\"cardofsafereturn\",1,null],[58036229,\"protectcodetalker\",1,null],[581014,\"daigustoemeral\",1,null],[5851097,\"vanitysemptiness\",1,null],[58577036,\"reasoning\",1,null],[58820923,\"number95galaxyeyesdarkmatterdragon\",1,null],[58921041,\"antispellfragrance\",1,null],[59509952,\"archlordkristya\",1,null],[59537380,\"guardragonagarpain\",1,null],[59581480,\"elfnotetinia\",1,null],[59750328,\"cardofdemise\",1,null],[59859086,\"splashmage\",1,null],[59934749,\"isoldetwotalesofthenobleknights\",1,null],[60682203,\"coldwave\",1,null],[61049315,\"naturiarosewhip\",1,null],[6153210,\"ketudracotail\",1,null],[61665245,\"summonsorceress\",1,null],[61740673,\"imperialorder\",1,null],[62242678,\"hotreddragonarchfiendkingcalamity\",1,null],[62320425,\"agidotheancientsentinel\",1,null],[63101919,\"tempestmagician\",1,null],[63504681,\"number86heroicchampionrhongomyniad\",1,null],[63542003,\"keldothesacredprotector\",1,null],[63789924,\"smokegrenadeofthethief\",1,null],[64697231,\"trapdustshoot\",1,null],[65330383,\"knightmaregryphon\",1,null],[65681983,\"crossoutdesignator\",1,null],[66011101,\"number60dugaresthetimeless\",1,null],[66730191,\"sangenkaimen\",1,null],[66957584,\"infernitylauncher\",1,null],[67115133,\"radianttyphoonchant\",1,null],[6728559,\"archnemesesprotos\",1,null],[67616300,\"chickengame\",1,null],[68462976,\"secretvillageofthespellcasters\",1,null],[69015963,\"cyberstein\",1,null],[69072185,\"amorphagegoliath\",1,null],[69170557,\"numberc40gimmickpuppetofdarkstrings\",1,null],[69243953,\"butterflydaggerelma\",1,null],[69272449,\"malisspwhiterabbit\",1,null],[70369116,\"predaplantverteanaconda\",1,null],[70636044,\"varudrasthefinalbringeroftheendtimes\",1,null],[70903634,\"rightarmoftheforbiddenone\",1,null],[71344451,\"slashdraw\",1,null],[71650854,\"magicalmidbreakerfield\",1,null],[71818935,\"moonoftheclosedheaven\",1,null],[72330894,\"simorghbirdofsovereignty\",1,null],[72537897,\"obedienceschooled\",1,null],[72892473,\"carddestruction\",1,null],[73356503,\"barrierstatueofthestormwinds\",1,null],[73468603,\"setrotation\",1,null],[73539069,\"strikerdragon\",1,null],[73628505,\"terraforming\",1,null],[7375867,\"dracotailmululu\",1,null],[7394770,\"brilliantfusion\",1,null],[74078255,\"tearlamentsmerrli\",1,null],[74191942,\"painfulchoice\",1,null],[74586817,\"psyframelordomega\",1,null],[74997493,\"saryujaskulldread\",1,null],[75003700,\"dracotaillukias\",2,null],[75433814,\"number40gimmickpuppetofstrings\",1,null],[75500286,\"goldsarcophagus\",1,null],[75732622,\"grindergolem\",1,null],[7594154,\"zennasdeceivingdollmaidens\",1,null],[76375976,\"mysticmine\",1,null],[76794549,\"astrographsorcerer\",1,null],[78706415,\"fiberjar\",1,null],[78872731,\"zoodiacratpier\",1,null],[7902349,\"leftarmoftheforbiddenone\",1,null],[79559912,\"dddwavehighkingcaesar\",1,null],[79571449,\"gracefulcharity\",1,null],[79606837,\"heraldofthearclight\",1,null],[80181649,\"acasefork9\",1,null],[80237445,\"artifactmjollnir\",1,null],[80453041,\"phantomofyubel\",1,null],[8124921,\"rightlegoftheforbiddenone\",1,null],[82732705,\"skilldrain\",1,null],[83152482,\"unioncarrier\",1,null],[83326048,\"dimensionalbarrier\",1,null],[84211599,\"potofprosperity\",1,null],[84636823,\"spellcanceller\",1,null],[84815190,\"baronnedefleur\",1,null],[85115440,\"zoodiacbroadbull\",1,null],[85243784,\"linkross\",1,null],[85602018,\"lastwill\",1,null],[86148577,\"guardragonelpy\",1,null],[8633261,\"iceryzeal\",2,null],[87639778,\"harpiesfeatherstorm\",1,null],[87746184,\"albionthebrandeddragon\",1,null],[88071625,\"thetyrantneptune\",1,null],[88581108,\"truekingofallcalamities\",1,null],[89023486,\"originalsinfulspoilssnakeeye\",1,null],[8903700,\"djinnreleaserofrituals\",1,null],[89997728,\"toontableofcontents\",1,null],[90846359,\"rivalryofwarlords\",1,null],[90884403,\"phantasmallordultimitlbishbaalkin\",1,null],[90953320,\"tghyperlibrarian\",1,null],[91258852,\"spyralmasterplan\",1,null],[91500017,\"toonbookmark\",1,null],[91623717,\"chainstrike\",1,null],[91800273,\"dimensionshifter\",1,null],[91810826,\"tenpaidragonchundra\",1,null],[92731385,\"tearlamentskitkallos\",1,null],[93016201,\"royaloppression\",1,null],[93156774,\"vanquishsoulholliesue\",1,null],[93369354,\"fishborgblaster\",1,null],[93946239,\"intothevoid\",1,null],[94689206,\"blockdragon\",1,null],[95308449,\"finalcountdown\",1,null],[95454996,\"malissqwhitebinder\",1,null],[95474755,\"number89diablosisthemindhacker\",1,null],[97462632,\"griffoh\",1,null],[97631303,\"magicianssouls\",1,null],[98095162,\"curiousthelightsworndominion\",1,null],[99243014,\"synchroovertake\",1,null],[99266988,\"chaosspace\",1,null],[9929398,\"blackwinggofuthevagueshadow\",1,null],[99937011,\"mudoratheswordoracle\",1,null],[null,\"apollousabowofthegoddess\",1,null],[null,\"bonfire\",1,null],[null,\"bystialdruiswurm\",1,null],[null,\"calledbythegrave\",1,null],[null,\"drolllockbird\",1,null],[null,\"exodiatheforbiddenone\",1,null],[null,\"foolishburial\",1,null],[null,\"harpiesfeatherduster\",1,null],[null,\"malissinunderground\",2,null],[null,\"monsterreborn\",1,null],[null,\"number41bagooskatheterriblytiredtapir\",1,null],[null,\"oneforone\",1,null],[null,\"perfectronhydradrivedragon\",1,null],[null,\"reinforcementofthearmy\",1,null],[null,\"skystrikermobilizeengage\",2,null],[null,\"sunavalondryas\",1,null],[null,\"sunvinehealer\",1,null],[null,\"ultimateoffering\",1,null],[null,\"yummysnatchy\",1,null]]}"
+          },
+          "durable": true,
+          "previousPreserved": false,
+          "previous": {
+            "version": "2026-10-19",
+            "identity": "{\"format\":\"tcgTraditional\",\"version\":\"2026-10-19\",\"date\":\"2026-10-19\",\"month\":\"2026-10\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en\",\"rows\":[[10389142,\"number42galaxytomahawk\",1,null],[1041278,\"brandedexpulsion\",1,null],[10963799,\"barrierstatueofthetorrent\",1,null],[11110587,\"thatgrasslooksgreener\",1,null],[11398059,\"kingoftheferalimps\",1,null],[13332685,\"amenohabakirinomitsurugi\",1,null],[1357146,\"ronintoadin\",1,null],[15341821,\"dandylion\",1,null],[15854426,\"divinewindofmistvalley\",1,null],[16923472,\"winduphunter\",1,null],[17209452,\"kewltunerotary\",1,null],[17375316,\"confiscation\",1,null],[1845204,\"instantfusion\",1,null],[19613556,\"heavystorm\",1,null],[19740112,\"barrierstatueofthedrought\",1,null],[20292186,\"artifactscythe\",1,null],[20663556,\"substitoad\",1,null],[21044178,\"abyssdweller\",1,null],[21347668,\"purrelysleepymemory\",2,null],[22593417,\"topologicgumblardragon\",1,null],[23002292,\"redreboot\",1,null],[23099524,\"pharaonicadvent\",1,null],[23434538,\"maxxc\",1,null],[23516703,\"summonlimit\",1,null],[23557835,\"dimensionfusion\",1,null],[23558733,\"phoenixianclusteramaryllis\",1,null],[24094258,\"heavymetalfoeselectrumite\",1,null],[24207889,\"therecanbeonlyone\",1,null],[24940422,\"sekkaslight\",1,null],[25311006,\"tripletacticstalent\",1,null],[25661743,\"prohibitedpowerpatronportalterminus\",1,null],[25725326,\"prankkidsmeowmeowmu\",1,null],[25926710,\"kelbektheancientvanguard\",1,null],[27174286,\"returnfromthedifferentdimension\",1,null],[27381364,\"sprightelf\",1,null],[27519978,\"charmerquartetinbloom\",1,null],[27548199,\"borreloadsavagedragon\",1,null],[27552504,\"beatriceladyoftheeternal\",1,null],[27970830,\"gatewayofthesix\",1,null],[28143384,\"aerialeater\",1,null],[28566710,\"lastturn\",1,null],[28642461,\"k966ajokul\",1,null],[29948294,\"brandedinhighspirits\",1,null],[30336082,\"sangensummoning\",1,null],[30342076,\"linkdecoder\",1,null],[3040496,\"chaosrulerthechaoticmagicaldragon\",1,null],[31425736,\"cupsyyummy\",1,null],[31603289,\"cupsyyummyway\",1,null],[32061192,\"malisspdormouse\",1,null],[32548318,\"rahudracotail\",1,null],[32687071,\"amorphagesloth\",1,null],[32723153,\"magicalexplosion\",1,null],[3280747,\"sixthsense\",1,null],[33158448,\"fadawndragster\",1,null],[33198837,\"naturiabeast\",1,null],[33760966,\"dracotailarthalion\",2,null],[33782437,\"onedayofpeace\",1,null],[33854624,\"bystialmagnamhut\",1,null],[33918636,\"superheavysamuraiscarecrow\",1,null],[34022970,\"extryzeal\",1,null],[34086406,\"lavalvalchain\",1,null],[34206604,\"magicalscientist\",1,null],[34408491,\"beelzeofthediabolicdragons\",1,null],[34906152,\"massdriver\",1,null],[34909328,\"ryzealdetonator\",1,null],[34945480,\"outerentityazathot\",1,null],[34989413,\"reprodocus\",1,null],[35059553,\"kaisercolosseum\",1,null],[35772782,\"number67pairadicesmasher\",1,null],[35844557,\"swordryzeal\",2,null],[36521307,\"mathmechcircular\",1,null],[36637374,\"brandedopening\",1,null],[3679218,\"knightmaremermaid\",1,null],[3685372,\"cxyzgimmickpuppetfanatixmachinix\",1,null],[3734202,\"naturiasacredtree\",1,null],[37818794,\"redeyesdarkdragoon\",1,null],[37961969,\"tearlamentshavnis\",1,null],[38273745,\"evilswarmouroboros\",1,null],[38572779,\"miscellaneousaurus\",1,null],[38814750,\"psyframegeargamma\",1,null],[39064822,\"knightmaregoblin\",1,null],[39512984,\"gemknightmasterdiamond\",1,null],[41420027,\"solemnjudgment\",1,null],[41855169,\"jowgenthespiritualist\",1,null],[41999284,\"linkuriboh\",1,null],[42009836,\"fossildynapachycephalo\",1,null],[42703248,\"gianttrunade\",1,null],[42829885,\"theforcefulsentry\",1,null],[43040603,\"monstergate\",1,null],[43262273,\"appointeroftheredlotus\",1,null],[43387895,\"supremekingdragonstarvingvenom\",1,null],[440556,\"bahamutshark\",1,null],[44097050,\"mechaphantombeastauroradon\",1,null],[44362883,\"brandedfusion\",1,null],[44519536,\"leftlegoftheforbiddenone\",1,null],[44763025,\"delinquentduo\",1,null],[44910027,\"victorydragon\",1,null],[46396218,\"azaminailiasilvia\",1,null],[46640168,\"fiendsmithslacrima\",1,null],[47960073,\"k904noroi\",1,null],[47961808,\"barrierstatueoftheinferno\",1,null],[48626373,\"kashtiraariseheart\",1,null],[50277355,\"crosssheep\",1,null],[50588353,\"crystronhalqifibrax\",1,null],[50954680,\"crystalwingsynchrodragon\",1,null],[51858306,\"eclipsewyvern\",1,null],[52340444,\"skystrikermechahornetdrones\",1,null],[52352005,\"xxsabergottoms\",1,null],[52653092,\"numbers0utopiczexal\",1,null],[52687916,\"trishuladragonoftheicebarrier\",1,null],[53334471,\"gozenmatch\",1,null],[54447022,\"soulcharge\",1,null],[54719828,\"number16shockmaster\",1,null],[55144522,\"potofgreed\",1,null],[55204071,\"gimmickpuppetnightmare\",1,null],[55623480,\"fairytailsnow\",1,null],[56910167,\"superdreadnoughtrailcannongustavmax\",1,null],[572850,\"tearlamentsscheiren\",1,null],[57421866,\"leveleater\",1,null],[57585212,\"selfdestructbutton\",1,null],[57953380,\"cardofsafereturn\",1,null],[58036229,\"protectcodetalker\",1,null],[581014,\"daigustoemeral\",1,null],[5851097,\"vanitysemptiness\",1,null],[58577036,\"reasoning\",1,null],[58820923,\"number95galaxyeyesdarkmatterdragon\",1,null],[58921041,\"antispellfragrance\",1,null],[59509952,\"archlordkristya\",1,null],[59537380,\"guardragonagarpain\",1,null],[59581480,\"elfnotetinia\",1,null],[59750328,\"cardofdemise\",1,null],[59859086,\"splashmage\",1,null],[59934749,\"isoldetwotalesofthenobleknights\",1,null],[60682203,\"coldwave\",1,null],[61049315,\"naturiarosewhip\",1,null],[6153210,\"ketudracotail\",1,null],[61665245,\"summonsorceress\",1,null],[61740673,\"imperialorder\",1,null],[62242678,\"hotreddragonarchfiendkingcalamity\",1,null],[62320425,\"agidotheancientsentinel\",1,null],[63101919,\"tempestmagician\",1,null],[63504681,\"number86heroicchampionrhongomyniad\",1,null],[63542003,\"keldothesacredprotector\",1,null],[63789924,\"smokegrenadeofthethief\",1,null],[64697231,\"trapdustshoot\",1,null],[65330383,\"knightmaregryphon\",1,null],[65681983,\"crossoutdesignator\",1,null],[66011101,\"number60dugaresthetimeless\",1,null],[66730191,\"sangenkaimen\",1,null],[66957584,\"infernitylauncher\",1,null],[67115133,\"radianttyphoonchant\",1,null],[6728559,\"archnemesesprotos\",1,null],[67616300,\"chickengame\",1,null],[68462976,\"secretvillageofthespellcasters\",1,null],[69015963,\"cyberstein\",1,null],[69072185,\"amorphagegoliath\",1,null],[69170557,\"numberc40gimmickpuppetofdarkstrings\",1,null],[69243953,\"butterflydaggerelma\",1,null],[69272449,\"malisspwhiterabbit\",1,null],[70369116,\"predaplantverteanaconda\",1,null],[70636044,\"varudrasthefinalbringeroftheendtimes\",1,null],[70903634,\"rightarmoftheforbiddenone\",1,null],[71344451,\"slashdraw\",1,null],[71650854,\"magicalmidbreakerfield\",1,null],[71818935,\"moonoftheclosedheaven\",1,null],[72330894,\"simorghbirdofsovereignty\",1,null],[72537897,\"obedienceschooled\",1,null],[72892473,\"carddestruction\",1,null],[73356503,\"barrierstatueofthestormwinds\",1,null],[73468603,\"setrotation\",1,null],[73539069,\"strikerdragon\",1,null],[73628505,\"terraforming\",1,null],[7375867,\"dracotailmululu\",1,null],[7394770,\"brilliantfusion\",1,null],[74078255,\"tearlamentsmerrli\",1,null],[74191942,\"painfulchoice\",1,null],[74586817,\"psyframelordomega\",1,null],[74997493,\"saryujaskulldread\",1,null],[75003700,\"dracotaillukias\",2,null],[75433814,\"number40gimmickpuppetofstrings\",1,null],[75500286,\"goldsarcophagus\",1,null],[75732622,\"grindergolem\",1,null],[7594154,\"zennasdeceivingdollmaidens\",1,null],[76375976,\"mysticmine\",1,null],[76794549,\"astrographsorcerer\",1,null],[78706415,\"fiberjar\",1,null],[78872731,\"zoodiacratpier\",1,null],[7902349,\"leftarmoftheforbiddenone\",1,null],[79559912,\"dddwavehighkingcaesar\",1,null],[79571449,\"gracefulcharity\",1,null],[79606837,\"heraldofthearclight\",1,null],[80181649,\"acasefork9\",1,null],[80237445,\"artifactmjollnir\",1,null],[80453041,\"phantomofyubel\",1,null],[8124921,\"rightlegoftheforbiddenone\",1,null],[82732705,\"skilldrain\",1,null],[83152482,\"unioncarrier\",1,null],[83326048,\"dimensionalbarrier\",1,null],[84211599,\"potofprosperity\",1,null],[84636823,\"spellcanceller\",1,null],[84815190,\"baronnedefleur\",1,null],[85115440,\"zoodiacbroadbull\",1,null],[85243784,\"linkross\",1,null],[85602018,\"lastwill\",1,null],[86148577,\"guardragonelpy\",1,null],[8633261,\"iceryzeal\",2,null],[87639778,\"harpiesfeatherstorm\",1,null],[87746184,\"albionthebrandeddragon\",1,null],[88071625,\"thetyrantneptune\",1,null],[88581108,\"truekingofallcalamities\",1,null],[89023486,\"originalsinfulspoilssnakeeye\",1,null],[8903700,\"djinnreleaserofrituals\",1,null],[89997728,\"toontableofcontents\",1,null],[90846359,\"rivalryofwarlords\",1,null],[90884403,\"phantasmallordultimitlbishbaalkin\",1,null],[90953320,\"tghyperlibrarian\",1,null],[91258852,\"spyralmasterplan\",1,null],[91500017,\"toonbookmark\",1,null],[91623717,\"chainstrike\",1,null],[91800273,\"dimensionshifter\",1,null],[91810826,\"tenpaidragonchundra\",1,null],[92731385,\"tearlamentskitkallos\",1,null],[93016201,\"royaloppression\",1,null],[93156774,\"vanquishsoulholliesue\",1,null],[93369354,\"fishborgblaster\",1,null],[93946239,\"intothevoid\",1,null],[94689206,\"blockdragon\",1,null],[95308449,\"finalcountdown\",1,null],[95454996,\"malissqwhitebinder\",1,null],[95474755,\"number89diablosisthemindhacker\",1,null],[97462632,\"griffoh\",1,null],[97631303,\"magicianssouls\",1,null],[98095162,\"curiousthelightsworndominion\",1,null],[99243014,\"synchroovertake\",1,null],[99266988,\"chaosspace\",1,null],[9929398,\"blackwinggofuthevagueshadow\",1,null],[99937011,\"mudoratheswordoracle\",1,null],[null,\"apollousabowofthegoddess\",1,null],[null,\"bonfire\",1,null],[null,\"bystialdruiswurm\",1,null],[null,\"calledbythegrave\",1,null],[null,\"drolllockbird\",1,null],[null,\"exodiatheforbiddenone\",1,null],[null,\"foolishburial\",1,null],[null,\"harpiesfeatherduster\",1,null],[null,\"malissinunderground\",2,null],[null,\"monsterreborn\",1,null],[null,\"number41bagooskatheterriblytiredtapir\",1,null],[null,\"oneforone\",1,null],[null,\"perfectronhydradrivedragon\",1,null],[null,\"reinforcementofthearmy\",1,null],[null,\"skystrikermobilizeengage\",2,null],[null,\"sunavalondryas\",1,null],[null,\"sunvinehealer\",1,null],[null,\"ultimateoffering\",1,null],[null,\"yummysnatchy\",1,null]],\"derivation\":{\"schema\":\"ygo-format-derivation/v1\",\"format\":\"tcg\",\"rule\":\"FORBIDDEN_TO_LIMITED\",\"identity\":\"{\\\"format\\\":\\\"tcg\\\",\\\"version\\\":\\\"2026-10-19\\\",\\\"date\\\":\\\"2026-10-19\\\",\\\"month\\\":\\\"2026-10\\\",\\\"precision\\\":\\\"DAY\\\",\\\"mode\\\":\\\"BLACKLIST\\\",\\\"source\\\":\\\"https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en\\\",\\\"rows\\\":[[10389142,\\\"number42galaxytomahawk\\\",0,null],[1041278,\\\"brandedexpulsion\\\",0,null],[10963799,\\\"barrierstatueofthetorrent\\\",0,null],[11110587,\\\"thatgrasslooksgreener\\\",1,null],[11398059,\\\"kingoftheferalimps\\\",0,null],[13332685,\\\"amenohabakirinomitsurugi\\\",0,null],[1357146,\\\"ronintoadin\\\",0,null],[15341821,\\\"dandylion\\\",0,null],[15854426,\\\"divinewindofmistvalley\\\",1,null],[16923472,\\\"winduphunter\\\",0,null],[17209452,\\\"kewltunerotary\\\",0,null],[17375316,\\\"confiscation\\\",0,null],[1845204,\\\"instantfusion\\\",1,null],[19613556,\\\"heavystorm\\\",0,null],[19740112,\\\"barrierstatueofthedrought\\\",0,null],[20292186,\\\"artifactscythe\\\",0,null],[20663556,\\\"substitoad\\\",1,null],[21044178,\\\"abyssdweller\\\",0,null],[21347668,\\\"purrelysleepymemory\\\",2,null],[22593417,\\\"topologicgumblardragon\\\",0,null],[23002292,\\\"redreboot\\\",0,null],[23099524,\\\"pharaonicadvent\\\",0,null],[23434538,\\\"maxxc\\\",0,null],[23516703,\\\"summonlimit\\\",0,null],[23557835,\\\"dimensionfusion\\\",0,null],[23558733,\\\"phoenixianclusteramaryllis\\\",0,null],[24094258,\\\"heavymetalfoeselectrumite\\\",0,null],[24207889,\\\"therecanbeonlyone\\\",0,null],[24940422,\\\"sekkaslight\\\",1,null],[25311006,\\\"tripletacticstalent\\\",0,null],[25661743,\\\"prohibitedpowerpatronportalterminus\\\",1,null],[25725326,\\\"prankkidsmeowmeowmu\\\",0,null],[25926710,\\\"kelbektheancientvanguard\\\",0,null],[27174286,\\\"returnfromthedifferentdimension\\\",0,null],[27381364,\\\"sprightelf\\\",0,null],[27519978,\\\"charmerquartetinbloom\\\",0,null],[27548199,\\\"borreloadsavagedragon\\\",0,null],[27552504,\\\"beatriceladyoftheeternal\\\",0,null],[27970830,\\\"gatewayofthesix\\\",1,null],[28143384,\\\"aerialeater\\\",0,null],[28566710,\\\"lastturn\\\",0,null],[28642461,\\\"k966ajokul\\\",1,null],[29948294,\\\"brandedinhighspirits\\\",1,null],[30336082,\\\"sangensummoning\\\",1,null],[30342076,\\\"linkdecoder\\\",0,null],[3040496,\\\"chaosrulerthechaoticmagicaldragon\\\",0,null],[31425736,\\\"cupsyyummy\\\",1,null],[31603289,\\\"cupsyyummyway\\\",0,null],[32061192,\\\"malisspdormouse\\\",1,null],[32548318,\\\"rahudracotail\\\",1,null],[32687071,\\\"amorphagesloth\\\",0,null],[32723153,\\\"magicalexplosion\\\",1,null],[3280747,\\\"sixthsense\\\",0,null],[33158448,\\\"fadawndragster\\\",0,null],[33198837,\\\"naturiabeast\\\",0,null],[33760966,\\\"dracotailarthalion\\\",2,null],[33782437,\\\"onedayofpeace\\\",1,null],[33854624,\\\"bystialmagnamhut\\\",1,null],[33918636,\\\"superheavysamuraiscarecrow\\\",0,null],[34022970,\\\"extryzeal\\\",1,null],[34086406,\\\"lavalvalchain\\\",0,null],[34206604,\\\"magicalscientist\\\",0,null],[34408491,\\\"beelzeofthediabolicdragons\\\",0,null],[34906152,\\\"massdriver\\\",0,null],[34909328,\\\"ryzealdetonator\\\",1,null],[34945480,\\\"outerentityazathot\\\",0,null],[34989413,\\\"reprodocus\\\",0,null],[35059553,\\\"kaisercolosseum\\\",0,null],[35772782,\\\"number67pairadicesmasher\\\",0,null],[35844557,\\\"swordryzeal\\\",2,null],[36521307,\\\"mathmechcircular\\\",1,null],[36637374,\\\"brandedopening\\\",1,null],[3679218,\\\"knightmaremermaid\\\",0,null],[3685372,\\\"cxyzgimmickpuppetfanatixmachinix\\\",0,null],[3734202,\\\"naturiasacredtree\\\",1,null],[37818794,\\\"redeyesdarkdragoon\\\",0,null],[37961969,\\\"tearlamentshavnis\\\",1,null],[38273745,\\\"evilswarmouroboros\\\",0,null],[38572779,\\\"miscellaneousaurus\\\",1,null],[38814750,\\\"psyframegeargamma\\\",1,null],[39064822,\\\"knightmaregoblin\\\",0,null],[39512984,\\\"gemknightmasterdiamond\\\",1,null],[41420027,\\\"solemnjudgment\\\",1,null],[41855169,\\\"jowgenthespiritualist\\\",0,null],[41999284,\\\"linkuriboh\\\",1,null],[42009836,\\\"fossildynapachycephalo\\\",0,null],[42703248,\\\"gianttrunade\\\",0,null],[42829885,\\\"theforcefulsentry\\\",0,null],[43040603,\\\"monstergate\\\",1,null],[43262273,\\\"appointeroftheredlotus\\\",0,null],[43387895,\\\"supremekingdragonstarvingvenom\\\",0,null],[440556,\\\"bahamutshark\\\",0,null],[44097050,\\\"mechaphantombeastauroradon\\\",0,null],[44362883,\\\"brandedfusion\\\",1,null],[44519536,\\\"leftlegoftheforbiddenone\\\",1,null],[44763025,\\\"delinquentduo\\\",0,null],[44910027,\\\"victorydragon\\\",0,null],[46396218,\\\"azaminailiasilvia\\\",0,null],[46640168,\\\"fiendsmithslacrima\\\",1,null],[47960073,\\\"k904noroi\\\",0,null],[47961808,\\\"barrierstatueoftheinferno\\\",0,null],[48626373,\\\"kashtiraariseheart\\\",0,null],[50277355,\\\"crosssheep\\\",0,null],[50588353,\\\"crystronhalqifibrax\\\",0,null],[50954680,\\\"crystalwingsynchrodragon\\\",0,null],[51858306,\\\"eclipsewyvern\\\",0,null],[52340444,\\\"skystrikermechahornetdrones\\\",1,null],[52352005,\\\"xxsabergottoms\\\",0,null],[52653092,\\\"numbers0utopiczexal\\\",0,null],[52687916,\\\"trishuladragonoftheicebarrier\\\",0,null],[53334471,\\\"gozenmatch\\\",0,null],[54447022,\\\"soulcharge\\\",0,null],[54719828,\\\"number16shockmaster\\\",0,null],[55144522,\\\"potofgreed\\\",0,null],[55204071,\\\"gimmickpuppetnightmare\\\",0,null],[55623480,\\\"fairytailsnow\\\",1,null],[56910167,\\\"superdreadnoughtrailcannongustavmax\\\",1,null],[572850,\\\"tearlamentsscheiren\\\",1,null],[57421866,\\\"leveleater\\\",0,null],[57585212,\\\"selfdestructbutton\\\",0,null],[57953380,\\\"cardofsafereturn\\\",0,null],[58036229,\\\"protectcodetalker\\\",0,null],[581014,\\\"daigustoemeral\\\",1,null],[5851097,\\\"vanitysemptiness\\\",0,null],[58577036,\\\"reasoning\\\",1,null],[58820923,\\\"number95galaxyeyesdarkmatterdragon\\\",0,null],[58921041,\\\"antispellfragrance\\\",0,null],[59509952,\\\"archlordkristya\\\",0,null],[59537380,\\\"guardragonagarpain\\\",0,null],[59581480,\\\"elfnotetinia\\\",0,null],[59750328,\\\"cardofdemise\\\",1,null],[59859086,\\\"splashmage\\\",0,null],[59934749,\\\"isoldetwotalesofthenobleknights\\\",0,null],[60682203,\\\"coldwave\\\",0,null],[61049315,\\\"naturiarosewhip\\\",0,null],[6153210,\\\"ketudracotail\\\",1,null],[61665245,\\\"summonsorceress\\\",1,null],[61740673,\\\"imperialorder\\\",0,null],[62242678,\\\"hotreddragonarchfiendkingcalamity\\\",0,null],[62320425,\\\"agidotheancientsentinel\\\",0,null],[63101919,\\\"tempestmagician\\\",0,null],[63504681,\\\"number86heroicchampionrhongomyniad\\\",0,null],[63542003,\\\"keldothesacredprotector\\\",1,null],[63789924,\\\"smokegrenadeofthethief\\\",0,null],[64697231,\\\"trapdustshoot\\\",0,null],[65330383,\\\"knightmaregryphon\\\",0,null],[65681983,\\\"crossoutdesignator\\\",0,null],[66011101,\\\"number60dugaresthetimeless\\\",0,null],[66730191,\\\"sangenkaimen\\\",1,null],[66957584,\\\"infernitylauncher\\\",1,null],[67115133,\\\"radianttyphoonchant\\\",1,null],[6728559,\\\"archnemesesprotos\\\",0,null],[67616300,\\\"chickengame\\\",1,null],[68462976,\\\"secretvillageofthespellcasters\\\",0,null],[69015963,\\\"cyberstein\\\",0,null],[69072185,\\\"amorphagegoliath\\\",0,null],[69170557,\\\"numberc40gimmickpuppetofdarkstrings\\\",1,null],[69243953,\\\"butterflydaggerelma\\\",0,null],[69272449,\\\"malisspwhiterabbit\\\",1,null],[70369116,\\\"predaplantverteanaconda\\\",0,null],[70636044,\\\"varudrasthefinalbringeroftheendtimes\\\",0,null],[70903634,\\\"rightarmoftheforbiddenone\\\",1,null],[71344451,\\\"slashdraw\\\",1,null],[71650854,\\\"magicalmidbreakerfield\\\",1,null],[71818935,\\\"moonoftheclosedheaven\\\",0,null],[72330894,\\\"simorghbirdofsovereignty\\\",0,null],[72537897,\\\"obedienceschooled\\\",1,null],[72892473,\\\"carddestruction\\\",1,null],[73356503,\\\"barrierstatueofthestormwinds\\\",0,null],[73468603,\\\"setrotation\\\",1,null],[73539069,\\\"strikerdragon\\\",1,null],[73628505,\\\"terraforming\\\",1,null],[7375867,\\\"dracotailmululu\\\",1,null],[7394770,\\\"brilliantfusion\\\",1,null],[74078255,\\\"tearlamentsmerrli\\\",1,null],[74191942,\\\"painfulchoice\\\",0,null],[74586817,\\\"psyframelordomega\\\",0,null],[74997493,\\\"saryujaskulldread\\\",0,null],[75003700,\\\"dracotaillukias\\\",2,null],[75433814,\\\"number40gimmickpuppetofstrings\\\",1,null],[75500286,\\\"goldsarcophagus\\\",1,null],[75732622,\\\"grindergolem\\\",0,null],[7594154,\\\"zennasdeceivingdollmaidens\\\",0,null],[76375976,\\\"mysticmine\\\",0,null],[76794549,\\\"astrographsorcerer\\\",1,null],[78706415,\\\"fiberjar\\\",0,null],[78872731,\\\"zoodiacratpier\\\",1,null],[7902349,\\\"leftarmoftheforbiddenone\\\",1,null],[79559912,\\\"dddwavehighkingcaesar\\\",0,null],[79571449,\\\"gracefulcharity\\\",0,null],[79606837,\\\"heraldofthearclight\\\",0,null],[80181649,\\\"acasefork9\\\",1,null],[80237445,\\\"artifactmjollnir\\\",0,null],[80453041,\\\"phantomofyubel\\\",1,null],[8124921,\\\"rightlegoftheforbiddenone\\\",1,null],[82732705,\\\"skilldrain\\\",1,null],[83152482,\\\"unioncarrier\\\",0,null],[83326048,\\\"dimensionalbarrier\\\",0,null],[84211599,\\\"potofprosperity\\\",1,null],[84636823,\\\"spellcanceller\\\",0,null],[84815190,\\\"baronnedefleur\\\",0,null],[85115440,\\\"zoodiacbroadbull\\\",0,null],[85243784,\\\"linkross\\\",0,null],[85602018,\\\"lastwill\\\",0,null],[86148577,\\\"guardragonelpy\\\",0,null],[8633261,\\\"iceryzeal\\\",2,null],[87639778,\\\"harpiesfeatherstorm\\\",0,null],[87746184,\\\"albionthebrandeddragon\\\",0,null],[88071625,\\\"thetyrantneptune\\\",0,null],[88581108,\\\"truekingofallcalamities\\\",0,null],[89023486,\\\"originalsinfulspoilssnakeeye\\\",0,null],[8903700,\\\"djinnreleaserofrituals\\\",0,null],[89997728,\\\"toontableofcontents\\\",1,null],[90846359,\\\"rivalryofwarlords\\\",0,null],[90884403,\\\"phantasmallordultimitlbishbaalkin\\\",0,null],[90953320,\\\"tghyperlibrarian\\\",1,null],[91258852,\\\"spyralmasterplan\\\",0,null],[91500017,\\\"toonbookmark\\\",1,null],[91623717,\\\"chainstrike\\\",1,null],[91800273,\\\"dimensionshifter\\\",0,null],[91810826,\\\"tenpaidragonchundra\\\",1,null],[92731385,\\\"tearlamentskitkallos\\\",0,null],[93016201,\\\"royaloppression\\\",0,null],[93156774,\\\"vanquishsoulholliesue\\\",1,null],[93369354,\\\"fishborgblaster\\\",0,null],[93946239,\\\"intothevoid\\\",1,null],[94689206,\\\"blockdragon\\\",0,null],[95308449,\\\"finalcountdown\\\",1,null],[95454996,\\\"malissqwhitebinder\\\",0,null],[95474755,\\\"number89diablosisthemindhacker\\\",0,null],[97462632,\\\"griffoh\\\",1,null],[97631303,\\\"magicianssouls\\\",0,null],[98095162,\\\"curiousthelightsworndominion\\\",0,null],[99243014,\\\"synchroovertake\\\",1,null],[99266988,\\\"chaosspace\\\",1,null],[9929398,\\\"blackwinggofuthevagueshadow\\\",0,null],[99937011,\\\"mudoratheswordoracle\\\",1,null],[null,\\\"apollousabowofthegoddess\\\",0,null],[null,\\\"bonfire\\\",1,null],[null,\\\"bystialdruiswurm\\\",1,null],[null,\\\"calledbythegrave\\\",0,null],[null,\\\"drolllockbird\\\",1,null],[null,\\\"exodiatheforbiddenone\\\",1,null],[null,\\\"foolishburial\\\",1,null],[null,\\\"harpiesfeatherduster\\\",1,null],[null,\\\"malissinunderground\\\",2,null],[null,\\\"monsterreborn\\\",1,null],[null,\\\"number41bagooskatheterriblytiredtapir\\\",0,null],[null,\\\"oneforone\\\",1,null],[null,\\\"perfectronhydradrivedragon\\\",1,null],[null,\\\"reinforcementofthearmy\\\",1,null],[null,\\\"skystrikermobilizeengage\\\",2,null],[null,\\\"sunavalondryas\\\",1,null],[null,\\\"sunvinehealer\\\",1,null],[null,\\\"ultimateoffering\\\",0,null],[null,\\\"yummysnatchy\\\",1,null]]}\"}}"
+          },
+          "relatedFormats": [
+            "tcgTraditional"
+          ],
+          "officialSourceCertified": false
+        },
+        "stale_tab_follow_failure_preserves_newer_durable_state_and_exact_deck": "No completado: Otra pestaña cambió las listas. Guarda la baraja y recarga la página antes de volver a vincularlas.",
+        "keyboard_opt_in_publishes_coherent_pair_before_each_event": [
+          {
+            "format": "tcg",
+            "live": true,
+            "durable": true
+          },
+          {
+            "format": "tcgTraditional",
+            "live": true,
+            "durable": true
+          }
+        ],
+        "busy_control_disabled_with_reason_then_linked_control_disabled": [
+          {
+            "disabled": true,
+            "help": "Espera a que termine la operación actual."
+          },
+          {
+            "disabled": true,
+            "help": "Espera a que termine la operación actual."
+          },
+          {
+            "disabled": true,
+            "help": "La vinculación ya está activa. Las futuras actualizaciones TCG conservarán su relación con Traditional."
+          },
+          {
+            "disabled": true,
+            "help": "La vinculación ya está activa. Las futuras actualizaciones TCG conservarán su relación con Traditional."
+          }
+        ],
+        "traditional_panel_reflows_at_320_css_pixels": {
+          "client": 248,
+          "scroll": 248,
+          "right": 268,
+          "viewport": 320
+        },
+        "no_uncaught_page_errors": []
+      },
+      "status": "VERIFIED",
+      "pass": true,
+      "externalRequestsBlocked": 78
+    }
+  ],
+  "limitations": [
+    "No official pool, regulation or current-list authentication.",
+    "No application or browser APIs replaced; snapshots are explicit synthetic declarations.",
+    "HTTP boot and selected-file reading finish before native disconnection; no file-origin/offline-Blob acceptance.",
+    "Keyboard automation and ARIA assertions do not prove real assistive-technology or physical-device use."
+  ],
+  "elapsedSeconds": 71.31
+}

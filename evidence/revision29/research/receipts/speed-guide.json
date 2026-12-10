@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-r29-retained-source-receipt/v1",
+  "id": "speed-guide",
+  "phase": "source-research",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "requestedUrl": "https://img.yugioh-card.com/ygo_cms/ygo/all/uploads/Speed_Duel_Guide_EN.pdf",
+  "sourceUrl": "https://img.yugioh-card.com/ygo_cms/ygo/all/uploads/Speed_Duel_Guide_EN.pdf",
+  "attemptedAt": "2026-12-06T04:26:55.626967+00:00",
+  "retrievedAt": null,
+  "httpStatus": null,
+  "transport": "NORMAL_HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "transportAuthenticatedInThisProcess": false,
+  "responseDate": null,
+  "lastModified": null,
+  "documentPath": null,
+  "failureKind": "PROXY_TUNNEL_403",
+  "error": "URLError",
+  "failureBodyRetained": false
+}

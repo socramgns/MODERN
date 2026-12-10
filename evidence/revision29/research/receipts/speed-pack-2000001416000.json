@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-r29-retained-source-receipt/v1",
+  "id": "speed-pack-2000001416000",
+  "phase": "source-research",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "requestedUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001416000&rp=99999&request_locale=en",
+  "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001416000&rp=99999&request_locale=en",
+  "attemptedAt": "2026-12-06T04:28:04.418799+00:00",
+  "retrievedAt": "2026-12-06T04:28:06.694367+00:00",
+  "httpStatus": 200,
+  "transport": "NORMAL_HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "transportAuthenticatedInThisProcess": true,
+  "responseDate": "Sun, 06 Dec 2026 04:28:05 GMT",
+  "lastModified": null,
+  "documentPath": "sources/speed-pack-2000001416000.html",
+  "contentType": "text/html",
+  "bytes": 666445,
+  "sha256": "edf0411e0043ec5fbdb19054a64a515da4f591a1d66770ac20ff294aab6afcb2"
+}

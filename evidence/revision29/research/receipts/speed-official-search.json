@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-r29-retained-source-receipt/v1",
+  "id": "speed-official-search",
+  "phase": "source-research",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "requestedUrl": "https://www.yugioh-card.com/en/?s=Speed+Duel+Limited",
+  "sourceUrl": "https://www.yugioh-card.com/en/?s=Speed+Duel+Limited",
+  "attemptedAt": "2026-12-06T04:27:34.512912+00:00",
+  "retrievedAt": "2026-12-06T04:27:34.860748+00:00",
+  "httpStatus": 200,
+  "transport": "NORMAL_HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "transportAuthenticatedInThisProcess": true,
+  "responseDate": "Sun, 06 Dec 2026 04:27:34 GMT",
+  "lastModified": "Thu, 03 Dec 2026 20:20:55 GMT",
+  "documentPath": "sources/speed-official-search.html",
+  "contentType": "text/html",
+  "bytes": 38416,
+  "sha256": "e9b3a7d684574938bad8739fec6a90289db5d29c1e46a3e4a65a1e412a652664"
+}

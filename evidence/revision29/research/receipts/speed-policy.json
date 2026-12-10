@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-r29-retained-source-receipt/v1",
+  "id": "speed-policy",
+  "phase": "source-research",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "requestedUrl": "https://www.yugioh-card.com/en/downloads/penalty_guide/Speed_Duel_Addendum-Official_KDE-US_YGO_TCG_Policy.pdf",
+  "sourceUrl": "https://www.yugioh-card.com/en/downloads/penalty_guide/Speed_Duel_Addendum-Official_KDE-US_YGO_TCG_Policy.pdf",
+  "attemptedAt": "2026-12-06T04:26:55.626716+00:00",
+  "retrievedAt": null,
+  "httpStatus": null,
+  "transport": "NORMAL_HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "transportAuthenticatedInThisProcess": false,
+  "responseDate": null,
+  "lastModified": null,
+  "documentPath": null,
+  "failureKind": "PROXY_TUNNEL_403",
+  "error": "URLError",
+  "failureBodyRetained": false
+}

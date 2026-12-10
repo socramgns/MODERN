@@ -1,0 +1,27 @@
+{
+  "schema": "ygo-r29-retained-source-receipt/v1",
+  "id": "historical-2005-03-01-unavailable",
+  "phase": "historical",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "requestedUrl": null,
+  "requestedUrlNote": "The initial requested URL was not retained in the saved headers; it is not reconstructed.",
+  "observedRedirectUrl": "https://img.yugioh-card.com/en/downloads/alt_format/2005-03-01.pdf",
+  "responseDateUtc": "2026-12-06T04:26:32+00:00",
+  "initialResponseDatesUtc": [
+    "2026-12-06T04:26:22+00:00",
+    "2026-12-06T04:26:23+00:00"
+  ],
+  "redirectStatus": 302,
+  "finalStatus": 403,
+  "httpStatus": 403,
+  "failureKind": "REDIRECT_FOLLOWED_BY_403",
+  "documentPath": null,
+  "documentRecovered": false,
+  "failureBodyRetained": false,
+  "savedBodyBytes": 0,
+  "limitation": "Empty saved body and response headers do not establish PDF contents, restriction entries or an effective list."
+}

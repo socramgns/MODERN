@@ -1,0 +1,433 @@
+{
+  "scope": "SOURCE_NODE_REGRESSION_NOT_HTML_BROWSER_ACCEPTANCE",
+  "pass": true,
+  "groups": 71,
+  "tests": [
+    {
+      "name": "update_store_r29",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.37
+    },
+    {
+      "name": "traditional_updates_r29",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.85
+    },
+    {
+      "name": "traditional_backups_r29",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.72
+    },
+    {
+      "name": "snapshot_identity_r28",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.37
+    },
+    {
+      "name": "format_snapshot_r28",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.15
+    },
+    {
+      "name": "format_event_r28",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.11
+    },
+    {
+      "name": "backup_stale_tabs",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 9.28
+    },
+    {
+      "name": "historical_statistics_runtime",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 45.42
+    },
+    {
+      "name": "legacy_identity_decisions",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 75.76
+    },
+    {
+      "name": "rush_legend",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 2.62
+    },
+    {
+      "name": "historical_statistics_refresh",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 65.63
+    },
+    {
+      "name": "format_pools",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.32
+    },
+    {
+      "name": "legacy_mapping_evidence",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 41.53
+    },
+    {
+      "name": "catalog_runtime_updates",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 1.82
+    },
+    {
+      "name": "catalog_update_transport",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 7.36
+    },
+    {
+      "name": "banlist_updates",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.25
+    },
+    {
+      "name": "application_updates",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.2
+    },
+    {
+      "name": "update_context_coherence",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 14.77
+    },
+    {
+      "name": "runtime_rule_context",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 5.71
+    },
+    {
+      "name": "updates_manager",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.13
+    },
+    {
+      "name": "priority_fusions",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 13.17
+    },
+    {
+      "name": "priority_responses_expanded",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 13.85
+    },
+    {
+      "name": "card_profiles_expanded",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 7.31
+    },
+    {
+      "name": "metalfoes_effects",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 9.95
+    },
+    {
+      "name": "data_formats_r24",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 7.31
+    },
+    {
+      "name": "priority_extension_contracts",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 8.88
+    },
+    {
+      "name": "priority_chain",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 7.18
+    },
+    {
+      "name": "trigger_order",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 3.62
+    },
+    {
+      "name": "damage_step",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 8.86
+    },
+    {
+      "name": "xyz_summon",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 3.8
+    },
+    {
+      "name": "pendulum_summon",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 15.69
+    },
+    {
+      "name": "draw_sequences",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 179.05
+    },
+    {
+      "name": "data_review_r23",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 3.01
+    },
+    {
+      "name": "registered_response_chains",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 3.31
+    },
+    {
+      "name": "response_windows",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 2.93
+    },
+    {
+      "name": "new_card_effects",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 2.74
+    },
+    {
+      "name": "search_horizons",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 1.47
+    },
+    {
+      "name": "draw_uncertainty",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 1.41
+    },
+    {
+      "name": "draw_continuation",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 28.03
+    },
+    {
+      "name": "data_quality",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 2.49
+    },
+    {
+      "name": "deck_identity_review",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 8.28
+    },
+    {
+      "name": "monster_reborn",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 5.84
+    },
+    {
+      "name": "stardust_synchro",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 5.1
+    },
+    {
+      "name": "azure_eyes",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 8.93
+    },
+    {
+      "name": "spirit_revival",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 8.72
+    },
+    {
+      "name": "wolf_revival",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 19.87
+    },
+    {
+      "name": "albaz_fusion",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 10.82
+    },
+    {
+      "name": "multiple_attacks",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 7.04
+    },
+    {
+      "name": "flip_effects",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 4.46
+    },
+    {
+      "name": "duel_phases",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 2.39
+    },
+    {
+      "name": "physical_responses",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 3.33
+    },
+    {
+      "name": "expanded_archetypes",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 33.07
+    },
+    {
+      "name": "blue_eyes_duel",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 2.49
+    },
+    {
+      "name": "blue_eyes_protection_and_gy",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 4.0
+    },
+    {
+      "name": "mechaba_spell_activations",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 2.17
+    },
+    {
+      "name": "mechaba_monster_zones",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 6.19
+    },
+    {
+      "name": "mechaba_quick_hand",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 4.51
+    },
+    {
+      "name": "field_spell_activations",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 3.87
+    },
+    {
+      "name": "normal_trap_activations",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 4.53
+    },
+    {
+      "name": "compulsory_evacuation",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 4.53
+    },
+    {
+      "name": "typed_field_goals",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 2.43
+    },
+    {
+      "name": "goal_progress",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 2.02
+    },
+    {
+      "name": "card_action_coverage",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.93
+    },
+    {
+      "name": "builtin_scenarios",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 3.85
+    },
+    {
+      "name": "recommendations",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 5.11
+    },
+    {
+      "name": "formats",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.1
+    },
+    {
+      "name": "provenance",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.19
+    },
+    {
+      "name": "strategy",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.37
+    },
+    {
+      "name": "causal_core",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 1.7
+    },
+    {
+      "name": "archetype_rules",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 14.94
+    },
+    {
+      "name": "probability_and_calibration",
+      "pass": true,
+      "exitCode": 0,
+      "seconds": 0.08
+    }
+  ]
+}

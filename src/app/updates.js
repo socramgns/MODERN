@@ -76,15 +76,24 @@ async function validateBackup(input){await ready;try{
   if(r.legacyIdentityRebound){Object.assign(metadata,{legacyIdentityRebound:true,legacySnapshotIdentity:r.legacyIdentity});legacyIdentityRebounds.push({format:row.format,scope:'HASH_VERIFIED_BACKUP_BODY',legacyIdentity:r.legacyIdentity,identity:r.identity});}
   formats.push({format:row.format,snapshot:r.snapshot,metadata});
  }
+ const linked=formats.find(row=>row.format==='tcgTraditional'&&row.snapshot.derivation);
+ if(linked){
+  const parent=formats.find(row=>row.format==='tcg');if(!parent)throw Error('DERIVATION_PARENT_REQUIRED');
+  const relation=W.YGOFormats.validateTraditionalDerivation?.(linked.snapshot,parent.snapshot);
+  if(!relation?.pass)throw Error('DERIVATION_PARENT_MISMATCH');
+ }
  return{pass:true,status:'BACKUP_VALIDATED',backup:{...value,catalogue,formats},originalPreserved:true,...(legacyIdentityRebounds.length?{legacyIdentityRebounds}:{})};
  }catch(error){return{pass:false,status:'BACKUP_REJECTED',error:code(error),previousPreserved:true}}
 }
 async function importBackup(input){await ready;const activeCatalogueHash=dataHash(),checked=await validateBackup(input);if(!checked.pass)return checked;if(S.busy||busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};
- return publish(async()=>{const backup=checked.backup,entries=[{channel:'catalogue',payload:backup.catalogue,metadata:{lastStatus:'BACKUP_IMPORTED'}},...backup.formats.map(row=>({channel:'formats:'+row.format,payload:row.snapshot,metadata:row.metadata})),{channel:'settings',payload:backup.settings}];
-  const previous=[],expectedRevisions={};let committed=false,writtenRevisions=null,catalogueSaved=null;
-  const restoreCurrent=async()=>{const c=await W.YGODataCatalog.restoreRuntimeSnapshot(),f=await W.YGOFormats.restore(),saved=await W.YGOUpdateStore.load('settings');S.settings=typeof saved.current?.automatic==='boolean'?{automatic:saved.current.automatic}:{automatic:policy.automatic===true};return c.pass===true&&f.pass===true;};
+ return publish(async()=>{const backup=checked.backup;let entries=[{channel:'catalogue',payload:backup.catalogue,metadata:{lastStatus:'BACKUP_IMPORTED'}},...backup.formats.map(row=>({channel:'formats:'+row.format,payload:row.snapshot,metadata:row.metadata})),{channel:'settings',payload:backup.settings}];
+  const previous=[],expectedRevisions={};let committed=false,writtenRevisions=null,catalogueSaved=null,priorFormatState=null;
+  const restoreCurrent=async(options={})=>{const c=await W.YGODataCatalog.restoreRuntimeSnapshot(),f=await W.YGOFormats.restore(options),saved=await W.YGOUpdateStore.load('settings');S.settings=typeof saved.current?.automatic==='boolean'?{automatic:saved.current.automatic}:{automatic:policy.automatic===true};return c.pass===true&&f.pass===true;};
   try{
-   for(const entry of entries){const saved=await W.YGOUpdateStore.load(entry.channel);if(entry.channel==='catalogue')catalogueSaved=saved;previous.push({channel:entry.channel,payload:saved.current,metadata:saved.meta});expectedRevisions[entry.channel]=saved.revision;}
+   priorFormatState=W.YGOFormats.captureLiveState?.()||null;
+   const prepared=W.YGOFormats.prepareSnapshotBatch?await W.YGOFormats.prepareSnapshotBatch(entries):null;
+   if(prepared)entries=prepared.entries;
+   for(const entry of entries){const saved=prepared?.saved?.[entry.channel]||await W.YGOUpdateStore.load(entry.channel);if(entry.channel==='catalogue')catalogueSaved=saved;previous.push({channel:entry.channel,payload:saved.current,metadata:saved.meta,initialPrevious:saved.previous,restorePrevious:true,replaceMetadata:true});expectedRevisions[entry.channel]=saved.revision;}
    // Guard both an already stale tab and a catalogue installed while the
    // backup was being validated. CAS below protects changes after these reads.
    if(activeCatalogueHash!==dataHash()||persistedCatalogueHash(catalogueSaved)!==activeCatalogueHash)throw Error('UPDATE_STORAGE_STALE_CONTEXT');
@@ -94,7 +103,7 @@ async function importBackup(input){await ready;const activeCatalogueHash=dataHas
    let previousPreserved=!committed,recoveryConflict=code(error)==='UPDATE_STORAGE_STALE_CONTEXT',recoveredCurrent=false,recoveryError=null;
    try{
     if(committed){
-     try{if(!writtenRevisions)throw Error('BACKUP_COMMIT_REVISION_UNAVAILABLE');await W.YGOUpdateStore.commitBatch(previous,{expectedRevisions:writtenRevisions});previousPreserved=await restoreCurrent();}
+     try{if(!writtenRevisions)throw Error('BACKUP_COMMIT_REVISION_UNAVAILABLE');await W.YGOUpdateStore.commitBatch(previous,{expectedRevisions:writtenRevisions});previousPreserved=await restoreCurrent(priorFormatState?{fallbackState:priorFormatState}:{});}
      catch(failure){recoveryError=code(failure);if(recoveryError==='UPDATE_STORAGE_STALE_CONTEXT')recoveryConflict=true;recoveredCurrent=await restoreCurrent();}
     }else if(recoveryConflict)recoveredCurrent=await restoreCurrent();
    }catch(failure){recoveryError=code(failure);}
@@ -139,6 +148,8 @@ function errorLabel(value){return({
  BACKUP_SIZE_LIMIT:'La copia supera el tamaño permitido. Se conservan los datos activos.',
  INVALID_BACKUP_SCHEMA:'El archivo no es una copia de actualizaciones admitida. Se conservan los datos activos.',
  INVALID_BACKUP_CONTENT:'La copia contiene datos no admitidos. Se conservan los datos activos.',
+ DERIVATION_PARENT_REQUIRED:'La copia de Traditional vinculada necesita incluir también su lista TCG. Importa una copia completa.',
+ DERIVATION_PARENT_MISMATCH:'Las listas TCG y Traditional de la copia no corresponden a la misma versión. Se conservan los datos activos.',
  BACKUP_EMBEDDED_BASE_MISMATCH:'La copia requiere otra base de catálogo. Se conservan los datos activos.',
  INVALID_RUNTIME_CATALOGUE:'El catálogo de la copia no supera la validación. Se conservan los datos activos.',
  UPDATE_ROLLBACK_UNAVAILABLE:'No hay una copia anterior disponible para restaurar.',

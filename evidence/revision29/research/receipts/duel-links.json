@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-r29-retained-source-receipt/v1",
+  "id": "duel-links",
+  "phase": "source-research",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "requestedUrl": "https://www.konami.com/yugioh/duel_links/en/",
+  "sourceUrl": "https://www.konami.com/yugioh/duel_links/en/",
+  "attemptedAt": "2026-12-06T04:26:55.642593+00:00",
+  "retrievedAt": null,
+  "httpStatus": null,
+  "transport": "NORMAL_HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "transportAuthenticatedInThisProcess": false,
+  "responseDate": null,
+  "lastModified": null,
+  "documentPath": null,
+  "failureKind": "PROXY_TUNNEL_403",
+  "error": "URLError",
+  "failureBodyRetained": false
+}

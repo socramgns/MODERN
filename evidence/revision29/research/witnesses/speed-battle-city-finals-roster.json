@@ -1,0 +1,1014 @@
+{
+  "schema": "ygo-r29-bounded-product-roster-witness/v1",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "sourceDocument": "sources/speed-pack-2000001416000.html",
+  "sourceBytes": 666445,
+  "sourceSha256": "edf0411e0043ec5fbdb19054a64a515da4f591a1d66770ac20ff294aab6afcb2",
+  "scope": "Unique entries rendered in one retained English Neuron product roster; not a complete legal format pool.",
+  "productPid": "2000001416000",
+  "cardCount": 198,
+  "pageDeclaredCardCount": 198,
+  "identityNamespace": "KONAMI_NEURON_CID",
+  "passcodeMapProvided": false,
+  "cards": [
+    {
+      "cid": "4999",
+      "name": "Slifer the Sky Dragon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4999&iid=1"
+    },
+    {
+      "cid": "5558",
+      "name": "King's Knight",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5558&iid=1"
+    },
+    {
+      "cid": "5503",
+      "name": "Queen's Knight",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5503&iid=1"
+    },
+    {
+      "cid": "5559",
+      "name": "Jack's Knight",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5559&iid=1"
+    },
+    {
+      "cid": "16478",
+      "name": "Joker's Knight",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=16478&iid=1"
+    },
+    {
+      "cid": "16479",
+      "name": "Imperial Bower",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=16479&iid=1"
+    },
+    {
+      "cid": "16477",
+      "name": "Arcana Triumph Joker",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=16477&iid=1"
+    },
+    {
+      "cid": "4764",
+      "name": "Big Shield Gardna",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4764&iid=1"
+    },
+    {
+      "cid": "5244",
+      "name": "Obnoxious Celtic Guard",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5244&iid=1"
+    },
+    {
+      "cid": "5655",
+      "name": "Breaker the Magical Warrior",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5655&iid=1"
+    },
+    {
+      "cid": "16806",
+      "name": "Magikuriboh",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=16806&iid=1"
+    },
+    {
+      "cid": "4041",
+      "name": "Dark Magician",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4041&iid=6"
+    },
+    {
+      "cid": "4766",
+      "name": "Dark Magician Girl",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4766&iid=3"
+    },
+    {
+      "cid": "4354",
+      "name": "Swords of Revealing Light",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4354&iid=1"
+    },
+    {
+      "cid": "16482",
+      "name": "Thunderspeed Summon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=16482&iid=1"
+    },
+    {
+      "cid": "5290",
+      "name": "Spell Shattering Arrow",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5290&iid=1"
+    },
+    {
+      "cid": "16483",
+      "name": "Joker's Wild",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=16483&iid=1"
+    },
+    {
+      "cid": "16484",
+      "name": "Court of Cards",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=16484&iid=1"
+    },
+    {
+      "cid": "12184",
+      "name": "Quaking Mirror Force",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=12184&iid=1"
+    },
+    {
+      "cid": "4988",
+      "name": "Dust Tornado",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4988&iid=1"
+    },
+    {
+      "cid": "4998",
+      "name": "Obelisk the Tormentor",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4998&iid=1"
+    },
+    {
+      "cid": "4007",
+      "name": "Blue-Eyes White Dragon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4007&iid=2"
+    },
+    {
+      "cid": "13640",
+      "name": "The King of D.",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=13640&iid=1"
+    },
+    {
+      "cid": "5359",
+      "name": "Des Feral Imp",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5359&iid=1"
+    },
+    {
+      "cid": "5238",
+      "name": "Ancient Lamp",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5238&iid=1"
+    },
+    {
+      "cid": "4385",
+      "name": "La Jinn the Mystical Genie of the Lamp",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4385&iid=2"
+    },
+    {
+      "cid": "5504",
+      "name": "X-Head Cannon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5504&iid=1"
+    },
+    {
+      "cid": "5552",
+      "name": "Y-Dragon Head",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5552&iid=1"
+    },
+    {
+      "cid": "5555",
+      "name": "Z-Metal Tank",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5555&iid=1"
+    },
+    {
+      "cid": "5505",
+      "name": "Enemy Controller",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5505&iid=1"
+    },
+    {
+      "cid": "5355",
+      "name": "Shrink",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5355&iid=1"
+    },
+    {
+      "cid": "12586",
+      "name": "Union Hangar",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=12586&iid=1"
+    },
+    {
+      "cid": "4810",
+      "name": "The Flute of Summoning Dragon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4810&iid=1"
+    },
+    {
+      "cid": "13642",
+      "name": "Dragon Revival Rhapsody",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=13642&iid=1"
+    },
+    {
+      "cid": "7248",
+      "name": "Trade-In",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=7248&iid=1"
+    },
+    {
+      "cid": "12588",
+      "name": "Union Scramble",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=12588&iid=1"
+    },
+    {
+      "cid": "4675",
+      "name": "Shadow Spell",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4675&iid=1"
+    },
+    {
+      "cid": "13643",
+      "name": "Loop of Destruction",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=13643&iid=1"
+    },
+    {
+      "cid": "9792",
+      "name": "Champion's Vigilance",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=9792&iid=1"
+    },
+    {
+      "cid": "5556",
+      "name": "XYZ-Dragon Cannon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5556&iid=1"
+    },
+    {
+      "cid": "5553",
+      "name": "XY-Dragon Cannon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5553&iid=1"
+    },
+    {
+      "cid": "5625",
+      "name": "XZ-Tank Cannon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5625&iid=1"
+    },
+    {
+      "cid": "5451",
+      "name": "Gilford the Lightning",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5451&iid=2"
+    },
+    {
+      "cid": "4788",
+      "name": "Total Defense Shogun",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4788&iid=1"
+    },
+    {
+      "cid": "4758",
+      "name": "Jinzo",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4758&iid=1"
+    },
+    {
+      "cid": "9653",
+      "name": "Absolute Crusader",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=9653&iid=1"
+    },
+    {
+      "cid": "10864",
+      "name": "Blue Flame Swordsman",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=10864&iid=1"
+    },
+    {
+      "cid": "10398",
+      "name": "Valkyrian Knight",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=10398&iid=1"
+    },
+    {
+      "cid": "4608",
+      "name": "Penguin Soldier",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4608&iid=1"
+    },
+    {
+      "cid": "4262",
+      "name": "D.D. Warrior",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4262&iid=1"
+    },
+    {
+      "cid": "4647",
+      "name": "Invader of the Throne",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4647&iid=1"
+    },
+    {
+      "cid": "5017",
+      "name": "Command Knight",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5017&iid=1"
+    },
+    {
+      "cid": "5059",
+      "name": "Gearfried the Iron Knight",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5059&iid=1"
+    },
+    {
+      "cid": "17231",
+      "name": "Sol and Luna",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=17231&iid=1"
+    },
+    {
+      "cid": "4835",
+      "name": "Fissure",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4835&iid=1"
+    },
+    {
+      "cid": "5328",
+      "name": "Reinforcement of the Army",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5328&iid=1"
+    },
+    {
+      "cid": "5212",
+      "name": "United We Stand",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5212&iid=1"
+    },
+    {
+      "cid": "5388",
+      "name": "Fusion Sword Murasame Blade",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5388&iid=1"
+    },
+    {
+      "cid": "12240",
+      "name": "Trap Hole of Spikes",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=12240&iid=1"
+    },
+    {
+      "cid": "5113",
+      "name": "Fairy Box",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5113&iid=1"
+    },
+    {
+      "cid": "12475",
+      "name": "Floodgate Trap Hole",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=12475&iid=1"
+    },
+    {
+      "cid": "4657",
+      "name": "Kunai with Chain",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4657&iid=1"
+    },
+    {
+      "cid": "5396",
+      "name": "Blast with Chain",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5396&iid=1"
+    },
+    {
+      "cid": "5000",
+      "name": "The Winged Dragon of Ra",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5000&iid=1"
+    },
+    {
+      "cid": "12234",
+      "name": "The Winged Dragon of Ra - Immortal Phoenix",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=12234&iid=1"
+    },
+    {
+      "cid": "11927",
+      "name": "The Winged Dragon of Ra - Sphere Mode",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=11927&iid=1"
+    },
+    {
+      "cid": "12236",
+      "name": "Holding Arms",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=12236&iid=1"
+    },
+    {
+      "cid": "5285",
+      "name": "Makyura the Destructor",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5285&iid=1"
+    },
+    {
+      "cid": "5485",
+      "name": "Lord Poison",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5485&iid=1"
+    },
+    {
+      "cid": "5564",
+      "name": "Lekunga",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5564&iid=1"
+    },
+    {
+      "cid": "5695",
+      "name": "Granadora",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5695&iid=1"
+    },
+    {
+      "cid": "5496",
+      "name": "Lava Golem",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5496&iid=1"
+    },
+    {
+      "cid": "5063",
+      "name": "Revival Jam",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5063&iid=1"
+    },
+    {
+      "cid": "15330",
+      "name": "Reactor Slime",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=15330&iid=1"
+    },
+    {
+      "cid": "5499",
+      "name": "Dark Jeroid",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5499&iid=1"
+    },
+    {
+      "cid": "5484",
+      "name": "Newdoria",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5484&iid=1"
+    },
+    {
+      "cid": "4842",
+      "name": "Monster Reborn",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4842&iid=1"
+    },
+    {
+      "cid": "15335",
+      "name": "Millennium Revelation",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=15335&iid=1"
+    },
+    {
+      "cid": "6231",
+      "name": "Owner's Seal",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6231&iid=1"
+    },
+    {
+      "cid": "4838",
+      "name": "Remove Trap",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4838&iid=1"
+    },
+    {
+      "cid": "5493",
+      "name": "Malevolent Catastrophe",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5493&iid=1"
+    },
+    {
+      "cid": "5490",
+      "name": "Hidden Soldiers",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5490&iid=1"
+    },
+    {
+      "cid": "5799",
+      "name": "Sakuretsu Armor",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5799&iid=1"
+    },
+    {
+      "cid": "5298",
+      "name": "Nightmare Wheel",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5298&iid=1"
+    },
+    {
+      "cid": "5686",
+      "name": "Metal Reflect Slime",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5686&iid=1"
+    },
+    {
+      "cid": "5222",
+      "name": "Dark Necrofear",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5222&iid=1"
+    },
+    {
+      "cid": "5301",
+      "name": "Dark Ruler Ha Des",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5301&iid=1"
+    },
+    {
+      "cid": "5922",
+      "name": "Invader of Darkness",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5922&iid=1"
+    },
+    {
+      "cid": "6001",
+      "name": "Doomcaliber Knight",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6001&iid=1"
+    },
+    {
+      "cid": "6879",
+      "name": "Snipe Hunter",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6879&iid=1"
+    },
+    {
+      "cid": "4054",
+      "name": "Sangan",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4054&iid=1"
+    },
+    {
+      "cid": "11664",
+      "name": "Fiendish Rhino Warrior",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=11664&iid=1"
+    },
+    {
+      "cid": "5305",
+      "name": "Winged Minion",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5305&iid=1"
+    },
+    {
+      "cid": "5035",
+      "name": "Jowls of Dark Demise",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5035&iid=1"
+    },
+    {
+      "cid": "11711",
+      "name": "Doomdog Octhros",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=11711&iid=1"
+    },
+    {
+      "cid": "6976",
+      "name": "Fusion Devourer",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6976&iid=1"
+    },
+    {
+      "cid": "6042",
+      "name": "Night Assailant",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6042&iid=1"
+    },
+    {
+      "cid": "5224",
+      "name": "Destiny Board",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5224&iid=1"
+    },
+    {
+      "cid": "5271",
+      "name": "Spirit Message \"I\"",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5271&iid=1"
+    },
+    {
+      "cid": "5272",
+      "name": "Spirit Message \"N\"",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5272&iid=1"
+    },
+    {
+      "cid": "5273",
+      "name": "Spirit Message \"A\"",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5273&iid=1"
+    },
+    {
+      "cid": "5274",
+      "name": "Spirit Message \"L\"",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5274&iid=1"
+    },
+    {
+      "cid": "14584",
+      "name": "Dark Spirit's Mastery",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=14584&iid=1"
+    },
+    {
+      "cid": "5246",
+      "name": "Spiritualism",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5246&iid=1"
+    },
+    {
+      "cid": "4966",
+      "name": "Premature Burial",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4966&iid=1"
+    },
+    {
+      "cid": "5236",
+      "name": "Foolish Burial",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5236&iid=1"
+    },
+    {
+      "cid": "5214",
+      "name": "Offerings to the Doomed",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5214&iid=1"
+    },
+    {
+      "cid": "14585",
+      "name": "Sentence of Doom",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=14585&iid=1"
+    },
+    {
+      "cid": "5935",
+      "name": "Zoma the Spirit",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5935&iid=1"
+    },
+    {
+      "cid": "17604",
+      "name": "Mudora the Sword Oracle",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=17604&iid=1"
+    },
+    {
+      "cid": "14834",
+      "name": "Cataclysmic Crusted Calcifida",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=14834&iid=1"
+    },
+    {
+      "cid": "5366",
+      "name": "Agido",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5366&iid=1"
+    },
+    {
+      "cid": "5361",
+      "name": "Kelbek",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5361&iid=1"
+    },
+    {
+      "cid": "5356",
+      "name": "Mudora",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5356&iid=1"
+    },
+    {
+      "cid": "5351",
+      "name": "Keldo",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5351&iid=1"
+    },
+    {
+      "cid": "5363",
+      "name": "Zolga",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5363&iid=1"
+    },
+    {
+      "cid": "5023",
+      "name": "Airknight Parshath",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5023&iid=1"
+    },
+    {
+      "cid": "7106",
+      "name": "Gravekeeper's Commandant",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=7106&iid=1"
+    },
+    {
+      "cid": "5509",
+      "name": "Gravekeeper's Spy",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5509&iid=1"
+    },
+    {
+      "cid": "8639",
+      "name": "Gravekeeper's Descendant",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=8639&iid=1"
+    },
+    {
+      "cid": "9282",
+      "name": "Gravekeeper's Recruiter",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=9282&iid=1"
+    },
+    {
+      "cid": "10920",
+      "name": "Gravekeeper's Oracle",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=10920&iid=1"
+    },
+    {
+      "cid": "5533",
+      "name": "Necrovalley",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5533&iid=1"
+    },
+    {
+      "cid": "5352",
+      "name": "Dragged Down into the Grave",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5352&iid=1"
+    },
+    {
+      "cid": "11426",
+      "name": "Bashing Shield",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=11426&iid=1"
+    },
+    {
+      "cid": "5360",
+      "name": "Exchange of the Spirit",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5360&iid=1"
+    },
+    {
+      "cid": "17607",
+      "name": "Gravekeeper's Trap",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=17607&iid=1"
+    },
+    {
+      "cid": "11588",
+      "name": "Wall of Disruption",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=11588&iid=1"
+    },
+    {
+      "cid": "5548",
+      "name": "Rite of Spirit",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5548&iid=1"
+    },
+    {
+      "cid": "5365",
+      "name": "Blast Held by a Tribute",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5365&iid=1"
+    },
+    {
+      "cid": "5242",
+      "name": "Mystical Beast of Serket",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5242&iid=1"
+    },
+    {
+      "cid": "5422",
+      "name": "Guardian Sphinx",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5422&iid=1"
+    },
+    {
+      "cid": "6073",
+      "name": "The End of Anubis",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6073&iid=1"
+    },
+    {
+      "cid": "5511",
+      "name": "Gravekeeper's Guard",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5511&iid=1"
+    },
+    {
+      "cid": "19830",
+      "name": "Swarm of Centipedes",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=19830&iid=1"
+    },
+    {
+      "cid": "5418",
+      "name": "Swarm of Scarabs",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5418&iid=1"
+    },
+    {
+      "cid": "5419",
+      "name": "Swarm of Locusts",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5419&iid=1"
+    },
+    {
+      "cid": "5427",
+      "name": "Des Lacooda",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5427&iid=1"
+    },
+    {
+      "cid": "5433",
+      "name": "Mirage of Nightmare",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5433&iid=1"
+    },
+    {
+      "cid": "5315",
+      "name": "Double Snare",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5315&iid=1"
+    },
+    {
+      "cid": "4909",
+      "name": "Mystical Space Typhoon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4909&iid=1"
+    },
+    {
+      "cid": "5432",
+      "name": "Book of Moon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5432&iid=1"
+    },
+    {
+      "cid": "5234",
+      "name": "Embodiment of Apophis",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5234&iid=1"
+    },
+    {
+      "cid": "9370",
+      "name": "Tiki Curse",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=9370&iid=1"
+    },
+    {
+      "cid": "9371",
+      "name": "Tiki Soul",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=9371&iid=1"
+    },
+    {
+      "cid": "5439",
+      "name": "Ordeal of a Traveler",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5439&iid=1"
+    },
+    {
+      "cid": "4886",
+      "name": "Waboku",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4886&iid=1"
+    },
+    {
+      "cid": "5232",
+      "name": "Judgment of Anubis",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5232&iid=1"
+    },
+    {
+      "cid": "6067",
+      "name": "Curse of Anubis",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6067&iid=1"
+    },
+    {
+      "cid": "16622",
+      "name": "Harpie's Pet Dragon - Fearsome Fire Blast",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=16622&iid=1"
+    },
+    {
+      "cid": "10563",
+      "name": "Harpie Dancer",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=10563&iid=1"
+    },
+    {
+      "cid": "7111",
+      "name": "Harpie Queen",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=7111&iid=1"
+    },
+    {
+      "cid": "10516",
+      "name": "Harpie Channeler",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=10516&iid=1"
+    },
+    {
+      "cid": "6186",
+      "name": "Harpie Lady 1",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6186&iid=1"
+    },
+    {
+      "cid": "6187",
+      "name": "Harpie Lady 2",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6187&iid=1"
+    },
+    {
+      "cid": "5239",
+      "name": "Cyber Harpie Lady",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5239&iid=1"
+    },
+    {
+      "cid": "4069",
+      "name": "Harpie Lady Sisters",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4069&iid=1"
+    },
+    {
+      "cid": "13172",
+      "name": "Amazoness Princess",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=13172&iid=1"
+    },
+    {
+      "cid": "5291",
+      "name": "Amazoness Chain Master",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5291&iid=1"
+    },
+    {
+      "cid": "5284",
+      "name": "Amazoness Swords Woman",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5284&iid=1"
+    },
+    {
+      "cid": "8963",
+      "name": "Amazoness Queen",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=8963&iid=1"
+    },
+    {
+      "cid": "10546",
+      "name": "Hysteric Sign",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=10546&iid=1"
+    },
+    {
+      "cid": "4324",
+      "name": "Elegant Egotist",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4324&iid=1"
+    },
+    {
+      "cid": "6207",
+      "name": "Harpies' Hunting Ground",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6207&iid=1"
+    },
+    {
+      "cid": "13174",
+      "name": "Amazoness Call",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=13174&iid=1"
+    },
+    {
+      "cid": "8985",
+      "name": "Amazoness Fighting Spirit",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=8985&iid=1"
+    },
+    {
+      "cid": "6722",
+      "name": "Hysteric Party",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6722&iid=1"
+    },
+    {
+      "cid": "13175",
+      "name": "Amazoness Onslaught",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=13175&iid=1"
+    },
+    {
+      "cid": "4993",
+      "name": "Mirror Wall",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4993&iid=1"
+    },
+    {
+      "cid": "5001",
+      "name": "Windstorm of Etaqua",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5001&iid=1"
+    },
+    {
+      "cid": "5697",
+      "name": "Shinato, King of a Higher Plane",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5697&iid=1"
+    },
+    {
+      "cid": "5721",
+      "name": "Shinato's Ark",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5721&iid=1"
+    },
+    {
+      "cid": "5380",
+      "name": "Hino-Kagu-Tsuchi",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5380&iid=1"
+    },
+    {
+      "cid": "5379",
+      "name": "Otohime",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5379&iid=1"
+    },
+    {
+      "cid": "5381",
+      "name": "Asura Priest",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5381&iid=1"
+    },
+    {
+      "cid": "7680",
+      "name": "Sword of Kusanagi",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=7680&iid=1"
+    },
+    {
+      "cid": "5869",
+      "name": "Magician's Valkyria",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5869&iid=1"
+    },
+    {
+      "cid": "4580",
+      "name": "Witch of the Black Forest",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4580&iid=1"
+    },
+    {
+      "cid": "5199",
+      "name": "Fire Sorcerer",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5199&iid=1"
+    },
+    {
+      "cid": "4924",
+      "name": "Shining Angel",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4924&iid=1"
+    },
+    {
+      "cid": "7099",
+      "name": "Angel O1",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=7099&iid=1"
+    },
+    {
+      "cid": "11127",
+      "name": "Guiding Light",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=11127&iid=1"
+    },
+    {
+      "cid": "5803",
+      "name": "Nightmare Penguin",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5803&iid=1"
+    },
+    {
+      "cid": "5031",
+      "name": "Injection Fairy Lily",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5031&iid=1"
+    },
+    {
+      "cid": "4930",
+      "name": "Mystic Tomato",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4930&iid=1"
+    },
+    {
+      "cid": "5526",
+      "name": "Spirit Reaper",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5526&iid=1"
+    },
+    {
+      "cid": "17622",
+      "name": "Thunder Ball",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=17622&iid=1"
+    },
+    {
+      "cid": "13800",
+      "name": "Orgoth the Relentless",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=13800&iid=1"
+    },
+    {
+      "cid": "4927",
+      "name": "Flying Kamakiri #1",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4927&iid=1"
+    },
+    {
+      "cid": "7567",
+      "name": "Prime Material Dragon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=7567&iid=1"
+    },
+    {
+      "cid": "6114",
+      "name": "Mobius the Frost Monarch",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6114&iid=1"
+    },
+    {
+      "cid": "5660",
+      "name": "Tribe-Infecting Virus",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=5660&iid=1"
+    },
+    {
+      "cid": "6044",
+      "name": "King of the Swamp",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=6044&iid=1"
+    },
+    {
+      "cid": "7508",
+      "name": "The Melody of Awakening Dragon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=7508&iid=1"
+    },
+    {
+      "cid": "10437",
+      "name": "Breakthrough Skill",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=10437&iid=1"
+    },
+    {
+      "cid": "4088",
+      "name": "Red-Eyes Black Dragon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4088&iid=3"
+    },
+    {
+      "cid": "4386",
+      "name": "Blue-Eyes Ultimate Dragon",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=4386&iid=1"
+    },
+    {
+      "cid": "9455",
+      "name": "Maxx \"C\"",
+      "detailPath": "/yugiohdb/card_search.action?ope=2&cid=9455&iid=1"
+    }
+  ],
+  "limitations": [
+    "No CID/passcode equivalence is inferred from names.",
+    "No Skill completeness, current restriction status or regional legality is certified.",
+    "Product date is not necessarily the first release date of each card."
+  ]
+}

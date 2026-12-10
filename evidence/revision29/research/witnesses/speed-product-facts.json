@@ -1,0 +1,26 @@
+{
+  "schema": "ygo-r29-speed-product-statements/v1",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "sourceDocument": "sources/speed-latest-product.html",
+  "sourceBytes": 45902,
+  "sourceSha256": "d51d8d9414e680a9741424b328a760835e484a8327c21a4acac2dc63fdcfae21",
+  "physicalBoxCounts": {
+    "commonCardCopies": 200,
+    "skillCardCopies": 20
+  },
+  "rosterUniqueCidCount": 198,
+  "countsEquivalent": false,
+  "retainedStatements": [
+    "200 Common Cards",
+    "20 Skill Cards",
+    "To use a card in Speed Duel, it must have the Speed Duel Symbol on the card.",
+    "Cards without the Symbol are not legal for use in Speed Duel, but Speed Duel cards can be used in the Yu-Gi-Oh! TCG. Skill Cards may only be used in Speed Duel.",
+    "Note: This product will be released in North and Latin America"
+  ],
+  "scope": "Statements about the retained product page, not a complete format policy or Skill inventory.",
+  "limitation": "Physical copy counts, Skill copies and unique TCG CIDs are different units."
+}

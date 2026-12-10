@@ -1,0 +1,194 @@
+{
+  "schema": "ygo-r29-bounded-speed-product-witness/v1",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "sourceDocument": "sources/neuron-card-list.html",
+  "sourceBytes": 705645,
+  "sourceSha256": "a997745f23e80a1473b540aec00152b94acd6b3a6d93c24eaf8852cdedaace6a",
+  "scope": "All SPEED DUEL category rows within the retained English card_list_3 release-date view (category packc20). This is bounded to those captured bytes.",
+  "locale": "en",
+  "productCount": 25,
+  "rosterBodiesRetained": 1,
+  "otherObservedProductRostersAbsent": 24,
+  "products": [
+    {
+      "date": "2024-12-13",
+      "name": "SPEED DUEL: BATTLE CITY FINALS",
+      "category": "【SPEED DUEL】 2024",
+      "pid": "2000001416000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001416000&rp=99999"
+    },
+    {
+      "date": "2024-04-03",
+      "name": "SPEED DUEL TOURNAMENT PACK 7",
+      "category": "【SPEED DUEL】 2024",
+      "pid": "2000001337000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001337000&rp=99999"
+    },
+    {
+      "date": "2024-03-29",
+      "name": "SPEED DUEL GX: MIDTERM DESTRUCTION",
+      "category": "【SPEED DUEL】 2024",
+      "pid": "2000001338000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001338000&rp=99999"
+    },
+    {
+      "date": "2023-09-06",
+      "name": "SPEED DUEL TOURNAMENT PACK 6",
+      "category": "【SPEED DUEL】 2023",
+      "pid": "2000001280000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001280000&rp=99999"
+    },
+    {
+      "date": "2023-08-25",
+      "name": "SPEED DUEL: STREETS OF BATTLE CITY",
+      "category": "【SPEED DUEL】 2023",
+      "pid": "2000001261000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001261000&rp=99999"
+    },
+    {
+      "date": "2023-03-31",
+      "name": "SPEED DUEL GX: DUELISTS OF SHADOWS",
+      "category": "【SPEED DUEL】 2023",
+      "pid": "2000001221000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001221000&rp=99999"
+    },
+    {
+      "date": "2023-03-08",
+      "name": "SPEED DUEL TOURNAMENT PACK 5",
+      "category": "【SPEED DUEL】 2023",
+      "pid": "2000001236000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001236000&rp=99999"
+    },
+    {
+      "date": "2022-10-10",
+      "name": "SPEED DUEL GX: MIDTERM PARADOX",
+      "category": "【SPEED DUEL】 2022",
+      "pid": "2000001169000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001169000&rp=99999"
+    },
+    {
+      "date": "2022-09-16",
+      "name": "SPEED DUEL TOURNAMENT PACK 4",
+      "category": "【SPEED DUEL】 2022",
+      "pid": "2000001205000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001205000&rp=99999"
+    },
+    {
+      "date": "2022-03-18",
+      "name": "SPEED DUEL GX: DUEL ACADEMY BOX",
+      "category": "【SPEED DUEL】 2022",
+      "pid": "2000001150000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001150000&rp=99999"
+    },
+    {
+      "date": "2022-03-10",
+      "name": "SPEED DUEL TOURNAMENT PACK 3",
+      "category": "【SPEED DUEL】 2022",
+      "pid": "2000001158000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001158000&rp=99999"
+    },
+    {
+      "date": "2020-11-26",
+      "name": "Speed Duel: Battle City Box",
+      "category": "【SPEED DUEL】 2020",
+      "pid": "1202002002",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=1202002002&rp=99999"
+    },
+    {
+      "date": "2020-05-15",
+      "name": "SPEED DUEL STARTER DECKS: MATCH OF THE MILLENNIUM",
+      "category": "【SPEED DUEL】 2020",
+      "pid": "1202002000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=1202002000&rp=99999"
+    },
+    {
+      "date": "2020-05-15",
+      "name": "SPEED DUEL STARTER DECKS: TWISTED NIGHTMARES",
+      "category": "【SPEED DUEL】 2020",
+      "pid": "1202002001",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=1202002001&rp=99999"
+    },
+    {
+      "date": "2019-12-06",
+      "name": "SPEED DUEL: TRIALS OF THE KINGDOM",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "1202001007",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=1202001007&rp=99999"
+    },
+    {
+      "date": "2019-11-30",
+      "name": "SPEED DUEL: TRIALS OF THE KINGDOM Sneak Peak",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "1202001006",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=1202001006&rp=99999"
+    },
+    {
+      "date": "2019-10-11",
+      "name": "SPEED DUEL TOURNAMENT PACK 02",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "1202001005",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=1202001005&rp=99999"
+    },
+    {
+      "date": "2019-08-02",
+      "name": "Event Pack Speed Duel",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "1202001002",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=1202001002&rp=99999"
+    },
+    {
+      "date": "2019-08-02",
+      "name": "SPEED DUEL: SCARS OF BATTLE",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "1202001003",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=1202001003&rp=99999"
+    },
+    {
+      "date": "2019-08-02",
+      "name": "SPEED DUEL STARTER DECKS: ULTIMATE PREDATORS",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "1202001004",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=1202001004&rp=99999"
+    },
+    {
+      "date": "2019-05-31",
+      "name": "SPEED DUEL: ATTACK FROM THE DEEP",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "1202001001",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=1202001001&rp=99999"
+    },
+    {
+      "date": "2019-04-18",
+      "name": "SPEED DUEL TOURNAMENT PACK 01",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "2000000923000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=2000000923000&rp=99999"
+    },
+    {
+      "date": "2019-03-29",
+      "name": "SPEED DUEL: ARENA OF LOST SOULS",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "11118003",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=11118003&rp=99999"
+    },
+    {
+      "date": "2019-01-25",
+      "name": "SPEED DUEL STARTER DECK: DESTINY MASTERS",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "13317000",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=13317000&rp=99999"
+    },
+    {
+      "date": "2019-01-25",
+      "name": "SPEED DUEL STARTER DECK: DUELISTS OF TOMORROW",
+      "category": "【SPEED DUEL】 2019",
+      "pid": "13317001",
+      "sourcePath": "/yugiohdb/card_search.action?ope=1&sess=1&pid=13317001&rp=99999"
+    }
+  ],
+  "limitation": "Neither the category index nor one roster proves global completeness, current restrictions, regional legality or Skill coverage."
+}

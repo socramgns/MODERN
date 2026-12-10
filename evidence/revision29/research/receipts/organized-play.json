@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-r29-retained-source-receipt/v1",
+  "id": "organized-play",
+  "phase": "source-research",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "requestedUrl": "https://www.yugioh-card.com/en/events/organizedplay/",
+  "sourceUrl": "https://www.yugioh-card.com/en/events/organizedplay/",
+  "attemptedAt": "2026-12-06T04:26:55.651158+00:00",
+  "retrievedAt": "2026-12-06T04:26:55.964669+00:00",
+  "httpStatus": 200,
+  "transport": "NORMAL_HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "transportAuthenticatedInThisProcess": true,
+  "responseDate": "Sun, 06 Dec 2026 04:26:55 GMT",
+  "lastModified": "Thu, 03 Dec 2026 20:20:55 GMT",
+  "documentPath": "sources/organized-play.html",
+  "contentType": "text/html",
+  "bytes": 30628,
+  "sha256": "bd0caae4e59ae9607f9c086d253ad731f752ded3c2967eb3dd4dba4ae1c1d98a"
+}

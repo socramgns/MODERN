@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-r29-retained-source-receipt/v1",
+  "id": "speed-products",
+  "phase": "source-research",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "requestedUrl": "https://www.yugioh-card.com/en/products/speed-duel/",
+  "sourceUrl": "https://www.yugioh-card.com/en/products/speed-duel/",
+  "attemptedAt": "2026-12-06T04:26:55.626176+00:00",
+  "retrievedAt": "2026-12-06T04:26:55.779536+00:00",
+  "httpStatus": 200,
+  "transport": "NORMAL_HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "transportAuthenticatedInThisProcess": true,
+  "responseDate": "Sun, 06 Dec 2026 04:26:55 GMT",
+  "lastModified": "Thu, 03 Dec 2026 20:20:55 GMT",
+  "documentPath": "sources/speed-products.html",
+  "contentType": "text/html",
+  "bytes": 49471,
+  "sha256": "f0ff91873db581667fc65069ad0ce52b3d5676bcd1a9af3a8d29e8aa28495aba"
+}

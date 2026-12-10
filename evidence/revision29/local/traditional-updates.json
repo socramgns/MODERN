@@ -1,0 +1,157 @@
+{
+  "schema": "ygo-traditional-update-r29-tests/v1",
+  "pass": true,
+  "groups": 37,
+  "identityComparisons": 960,
+  "tests": [
+    {
+      "name": "Embedded default binds to the full TCG identity and changes Forbidden to Limited only",
+      "pass": true
+    },
+    {
+      "name": "Derivation metadata rejects wrong schema, parent, rule, identity type and extra fields",
+      "pass": true
+    },
+    {
+      "name": "Paired install persists and stages both snapshots, raw profiles and metadata before either event",
+      "pass": true
+    },
+    {
+      "name": "A second-write transaction failure preserves both complete durable slots and raw references",
+      "pass": true
+    },
+    {
+      "name": "Failed TCG refresh preserves the pair and exposes parent failure through derived freshness",
+      "pass": true
+    },
+    {
+      "name": "First durable pair retains both embedded snapshots and rolls back together across reload",
+      "pass": true
+    },
+    {
+      "name": "Paired rollback failure preserves both channels and post-commit cancellation publishes the committed pair",
+      "pass": true
+    },
+    {
+      "name": "Rollback and replay require a fresh provider check instead of trusting historical payload timestamps",
+      "pass": true
+    },
+    {
+      "name": "Ordinary format rollback swaps raw envelopes once and persists freshness reset across reload",
+      "pass": true
+    },
+    {
+      "name": "Rollback derives only from verified parent history and never invents a missing parent previous",
+      "pass": true
+    },
+    {
+      "name": "Unchanged managed checks advance parent metadata with CAS and keep both histories and child revision",
+      "pass": true
+    },
+    {
+      "name": "Mismatched marked contextual child cannot inherit the active TCG freshness",
+      "pass": true
+    },
+    {
+      "name": "Explicit unmarked Traditional stays standalone even when its rows and date initially match TCG",
+      "pass": true
+    },
+    {
+      "name": "Following active TCG preserves parent rollback history and retains standalone child as its own previous",
+      "pass": true
+    },
+    {
+      "name": "Standalone Traditional rollback refuses marked history bound to another TCG generation",
+      "pass": true
+    },
+    {
+      "name": "Traditional rollback may rejoin marked history only when it matches the active parent and preserves parent history",
+      "pass": true
+    },
+    {
+      "name": "Restoring a valid marked child for an old parent rederives under a guarded pair transaction",
+      "pass": true
+    },
+    {
+      "name": "Restore rejects ambiguous corrupt durable child before publishing a new parent or mixed event",
+      "pass": true
+    },
+    {
+      "name": "Restore rejects a corrupt parent without publishing its valid derived child",
+      "pass": true
+    },
+    {
+      "name": "Backup preparation expands parent-only imports and rejects missing or mismatched marked parent",
+      "pass": true
+    },
+    {
+      "name": "Backup preparation retains incoming standalone Traditional and detached retained context",
+      "pass": true
+    },
+    {
+      "name": "Complete validated backup replacement can recover corrupt family slots while parent-only replacement rejects ambiguous child",
+      "pass": true
+    },
+    {
+      "name": "Family serialization queues an explicit child declaration behind a pending TCG commit",
+      "pass": true
+    },
+    {
+      "name": "A stale tab rejects another tab durable family without overwriting it",
+      "pass": true
+    },
+    {
+      "name": "Fixed batch revisions reject a race after authenticated dependency reads",
+      "pass": true
+    },
+    {
+      "name": "Unchanged metadata refresh uses a fixed parent CAS and cannot erase another tab metadata",
+      "pass": true
+    },
+    {
+      "name": "An older failed refresh queued behind a successful install cannot relabel its new metadata",
+      "pass": true
+    },
+    {
+      "name": "An unchanged marked Traditional refresh still checks the parent revision atomically",
+      "pass": true
+    },
+    {
+      "name": "Cancellation before durable invocation keeps both histories and emits nothing",
+      "pass": true
+    },
+    {
+      "name": "Cancellation after durable invocation publishes both committed members and reports the boundary",
+      "pass": true
+    },
+    {
+      "name": "Clean compensated absence restores captured embedded snapshots, raw profiles and freshness without durable writes",
+      "pass": true
+    },
+    {
+      "name": "Compensation restores an intentional unpersisted standalone Traditional and its exact metadata",
+      "pass": true
+    },
+    {
+      "name": "Captured empty live state removes imported values after clean compensated absence",
+      "pass": true
+    },
+    {
+      "name": "Valid durable changes win over captured fallback and a missing derived child follows the winning parent",
+      "pass": true
+    },
+    {
+      "name": "Captured fallback neither masks corrupt current nor accepts fabricated or foreign state tokens",
+      "pass": true
+    },
+    {
+      "name": "Authenticated false, zero and empty-string currents fail closed and never activate captured fallback",
+      "pass": true
+    },
+    {
+      "name": "All 960 ordinary snapshot identities match the ac5f170 baseline serialization",
+      "pass": true
+    }
+  ],
+  "scope": "SYNTHETIC_DECLARATIONS_REAL_FORMATS_AND_STORE_SERIALIZED_NODE_INDEXEDDB_DOUBLE_NOT_BROWSER_OR_OFFICIAL_RULES"
+}

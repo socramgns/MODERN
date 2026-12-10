@@ -1,0 +1,85 @@
+{
+  "schema": "ygo-r29-research-attempt-summary/v1",
+  "captureDate": "2026-12-06",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "scope": "Only the 13 source-research receipt attempts; historical captures and redirect attempts are accounted separately.",
+  "counts": {
+    "attempts": 13,
+    "http200": 6,
+    "proxyTunnel403": 6,
+    "http404": 1
+  },
+  "attempts": [
+    {
+      "id": "duel-links",
+      "httpStatus": null,
+      "failureKind": "PROXY_TUNNEL_403"
+    },
+    {
+      "id": "master-duel",
+      "httpStatus": null,
+      "failureKind": "PROXY_TUNNEL_403"
+    },
+    {
+      "id": "neuron-card-list",
+      "httpStatus": 200,
+      "failureKind": null
+    },
+    {
+      "id": "organized-play",
+      "httpStatus": 200,
+      "failureKind": null
+    },
+    {
+      "id": "rush-howto",
+      "httpStatus": null,
+      "failureKind": "PROXY_TUNNEL_403"
+    },
+    {
+      "id": "speed-basics",
+      "httpStatus": 404,
+      "failureKind": "HTTP_404"
+    },
+    {
+      "id": "speed-guide",
+      "httpStatus": null,
+      "failureKind": "PROXY_TUNNEL_403"
+    },
+    {
+      "id": "speed-latest-product",
+      "httpStatus": 200,
+      "failureKind": null
+    },
+    {
+      "id": "speed-official-search",
+      "httpStatus": 200,
+      "failureKind": null
+    },
+    {
+      "id": "speed-pack-2000001416000",
+      "httpStatus": 200,
+      "failureKind": null
+    },
+    {
+      "id": "speed-policy-1-2",
+      "httpStatus": null,
+      "failureKind": "PROXY_TUNNEL_403"
+    },
+    {
+      "id": "speed-policy",
+      "httpStatus": null,
+      "failureKind": "PROXY_TUNNEL_403"
+    },
+    {
+      "id": "speed-products",
+      "httpStatus": 200,
+      "failureKind": null
+    }
+  ],
+  "retainedHtmlBodiesTotal": 8,
+  "historicalReceiptsSeparate": 3,
+  "limitation": "An HTTP 200 homepage or product index does not establish a current format restriction list."
+}

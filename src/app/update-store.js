@@ -69,20 +69,25 @@ async function mutate(channel,make){
  throw error('UPDATE_STORAGE_CONCURRENT_WRITE');
 }
 async function commit(channel,payload,meta={},options={}){
- const saved=await envelope(payload),patch=metadata(meta),initial=options.initialPrevious===undefined?null:await envelope(options.initialPrevious);
- return mutate(channel,(record,verified)=>{if(options.expectedRevision!==undefined&&options.expectedRevision!==verified.revision)throw error('UPDATE_STORAGE_STALE_CONTEXT');return({...record,revision:verified.revision+1,current:saved,
+ const value=clone(payload),patch=metadata(meta),initialValue=clone(options.initialPrevious),expectedRevision=options.expectedRevision;
+ const [saved,initial]=await Promise.all([envelope(value),initialValue===undefined?null:envelope(initialValue)]);
+ return mutate(channel,(record,verified)=>{if(expectedRevision!==undefined&&expectedRevision!==verified.revision)throw error('UPDATE_STORAGE_STALE_CONTEXT');return({...record,revision:verified.revision+1,current:saved,
   previous:verified.current!==null?record.current:initial&&!verified.issues.some(issue=>issue.slot==='current')?initial:verified.previous!==null?record.previous:initial,
   meta:{...record.meta,...patch}});});
 }
 async function rollback(channel,options={}){
+ const expectedRevision=options.expectedRevision,patch=options.metadata===undefined?{}:metadata(options.metadata);
  return mutate(channel,(record,verified)=>{
-  if(options.expectedRevision!==undefined&&options.expectedRevision!==verified.revision)throw error('UPDATE_STORAGE_STALE_CONTEXT');
+  if(expectedRevision!==undefined&&expectedRevision!==verified.revision)throw error('UPDATE_STORAGE_STALE_CONTEXT');
   if(verified.previous===null)throw error('UPDATE_ROLLBACK_UNAVAILABLE');
   return{...record,revision:verified.revision+1,current:record.previous,previous:verified.current!==null?record.current:null,
-   meta:{...record.meta,rolledBackAt:new Date().toISOString()}};
+   meta:{...record.meta,...patch,rolledBackAt:new Date().toISOString()}};
  });
 }
-async function setMeta(channel,meta){const patch=metadata(meta);return mutate(channel,(record,verified)=>({...record,revision:verified.revision+1,meta:{...record.meta,...patch}}));}
+async function setMeta(channel,meta,options={}){
+ const patch=metadata(meta),expectedRevision=options.expectedRevision;
+ return mutate(channel,(record,verified)=>{if(expectedRevision!==undefined&&expectedRevision!==verified.revision)throw error('UPDATE_STORAGE_STALE_CONTEXT');return({...record,revision:verified.revision+1,meta:{...record.meta,...patch}});});
+}
 async function commitBatch(entries,options={}){
  if(!Array.isArray(entries)||!entries.length||entries.length>32)throw error('INVALID_UPDATE_BATCH');
  const keys=entries.map(entry=>channelKey(entry?.channel));if(new Set(keys).size!==keys.length)throw error('DUPLICATE_UPDATE_CHANNEL');
@@ -98,7 +103,19 @@ async function commitBatch(entries,options={}){
      !keys.every(key=>{const descriptor=Object.getOwnPropertyDescriptor(supplied,key);return descriptor&&'value' in descriptor&&Number.isSafeInteger(descriptor.value)&&descriptor.value>=0;}))throw error('INVALID_UPDATE_EXPECTED_REVISIONS');
   expected=Object.fromEntries(keys.map(key=>[key,supplied[key]]));
  }
- const prepared=await Promise.all(entries.map(async entry=>({channel:entry.channel,saved:await envelope(entry.payload),meta:metadata(entry.metadata||{})})));
+ // Snapshot every entry before hashing any of them: the caller may mutate
+ // later entries, options or metadata while the first digest is pending.
+ const captured=entries.map((entry,index)=>{
+  const preservePrevious=entry.preservePrevious,restorePrevious=entry.restorePrevious,replaceMetadata=entry.replaceMetadata;
+  if(preservePrevious!==undefined&&typeof preservePrevious!=='boolean')throw error('INVALID_UPDATE_PRESERVE_PREVIOUS');
+  if(restorePrevious!==undefined&&typeof restorePrevious!=='boolean')throw error('INVALID_UPDATE_RESTORE_PREVIOUS');
+  if(replaceMetadata!==undefined&&typeof replaceMetadata!=='boolean')throw error('INVALID_UPDATE_REPLACE_METADATA');
+  if(restorePrevious===true&&preservePrevious===true)throw error('CONFLICTING_UPDATE_HISTORY_OPTIONS');
+  const initialValue=clone(entry.initialPrevious);
+  if(restorePrevious===true&&initialValue===undefined)throw error('INVALID_UPDATE_RESTORE_PREVIOUS_HISTORY');
+  return{channel:keys[index],payload:clone(entry.payload),meta:metadata(entry.metadata||{}),initialValue,preservePrevious:preservePrevious===true,restorePrevious:restorePrevious===true,replaceMetadata:replaceMetadata===true};
+ });
+ const prepared=await Promise.all(captured.map(async entry=>({...entry,saved:await envelope(entry.payload),initial:entry.initialValue===undefined||entry.restorePrevious&&entry.initialValue===null?null:await envelope(entry.initialValue)})));
  for(let attempt=0;attempt<8;attempt++){
   const records=await Promise.all(keys.map(key=>transaction(key,'readonly'))),verified=await Promise.all(records.map(unpack)),db=await requireDB();
   const result=await new Promise((resolve,reject)=>{
@@ -113,7 +130,14 @@ async function commitBatch(entries,options={}){
       fail(error('UPDATE_STORAGE_STALE_CONTEXT'));try{tx.abort();}catch(_){}return;
      }
      if(current.some((record,i)=>(Number(record.revision)||0)!==verified[i].revision)){retry=true;return;}
-     current.forEach((record,i)=>{next[i]={...record,revision:verified[i].revision+1,current:prepared[i].saved,previous:verified[i].current!==null?record.current:verified[i].previous!==null?record.previous:null,meta:{...record.meta,...prepared[i].meta}};object.put(next[i]);});
+     current.forEach((record,i)=>{
+      const item=prepared[i],history=verified[i];
+      // Compensation may restore the exact authenticated prior history. Its
+      // explicit null means no slot; default commits retain their old rotation.
+      const previous=item.restorePrevious?item.initial:item.preservePrevious?(history.previous!==null?record.previous:item.initial):
+       history.current!==null?record.current:item.initial&&!history.issues.some(issue=>issue.slot==='current')?item.initial:history.previous!==null?record.previous:item.initial;
+      next[i]={...record,revision:history.revision+1,current:item.saved,previous,meta:item.replaceMetadata?item.meta:{...record.meta,...item.meta}};object.put(next[i]);
+     });
     };});
     tx.oncomplete=()=>{if(!failed){lastError=null;resolve(retry?null:next);}};
     tx.onerror=()=>fail(error('UPDATE_TRANSACTION_FAILED',tx.error?.message));

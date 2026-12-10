@@ -5,6 +5,7 @@ tests/fixtures/revision25/*.lflist.conf -text -eol whitespace=-blank-at-eol
 src/data/review/revision26/* -text -eol whitespace=-blank-at-eol,-blank-at-eof
 src/data/official/*.html -text
 src/data/official/history/**/*.html -text
+evidence/revision29/research/**/*.html -text -eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
 *.cdb binary
 *.png binary
 *.pdf binary

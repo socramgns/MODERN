@@ -8,10 +8,13 @@ const plain=value=>JSON.parse(JSON.stringify(value));
 const fixture=(change={})=>({format:'tcg',version:'SYNTHETIC_R28',effectiveDate:'2026-10-19',source:'https://example.org/synthetic-r28',complete:true,data:[{id:1,max:0}],...change});
 const deck=()=>({main:Array.from({length:40},(_,i)=>({id:i+1,qty:1,name:'Card '+(i+1),typeBits:17,ot:3,source:'cards.cdb'})),extra:[],side:[]});
 function store(){
- const channels=new Map();return{channels,ready:Promise.resolve({available:true,durable:true}),commits:0,
-  async load(key){return structuredClone(channels.get(key)||{current:null,previous:null,meta:{},issues:[]});},
-  async commit(key,payload,meta,options={}){const old=await this.load(key);channels.set(key,{current:structuredClone(payload),previous:old.current||options.initialPrevious||null,meta:structuredClone(meta),issues:[]});this.commits++;return{pass:true,durable:true};},
-  async setMeta(key,meta){const old=await this.load(key);channels.set(key,{...old,meta:{...old.meta,...structuredClone(meta)}});return{pass:true,durable:true};}
+ const channels=new Map(),empty=()=>({current:null,previous:null,meta:{},revision:0,issues:[]});
+ return{ready:Promise.resolve({available:true,durable:true}),fail:false,commits:0,channels,
+  async load(key){return structuredClone(channels.get(key)||empty());},
+  async commit(key,payload,meta,options={}){if(this.fail)throw Error('SYNTHETIC_QUOTA_ERROR');const old=await this.load(key);if(options.expectedRevision!==undefined&&options.expectedRevision!==old.revision)throw Error('UPDATE_STORAGE_STALE_CONTEXT');channels.set(key,{current:structuredClone(payload),previous:old.current||options.initialPrevious||old.previous||null,meta:{...old.meta,...structuredClone(meta)},revision:old.revision+1,issues:[]});this.commits++;return{pass:true,durable:true};},
+  async commitBatch(entries,options={}){if(this.fail)throw Error('SYNTHETIC_TRANSACTION_ERROR');const prepared=entries.map(entry=>{const old=structuredClone(channels.get(entry.channel)||empty());if(options.expectedRevisions&&options.expectedRevisions[entry.channel]!==old.revision)throw Error('UPDATE_STORAGE_STALE_CONTEXT');return{channel:entry.channel,current:structuredClone(entry.payload),previous:entry.preservePrevious?old.previous||entry.initialPrevious||null:old.current||entry.initialPrevious||old.previous||null,meta:{...old.meta,...structuredClone(entry.metadata||{})},revision:old.revision+1,issues:[]};});for(const row of prepared){const{channel,...saved}=row;channels.set(channel,saved);}this.commits++;return{pass:true,durable:true,channels:structuredClone(prepared)};},
+  async setMeta(key,meta,options={}){if(this.fail)throw Error('SYNTHETIC_METADATA_ERROR');const old=await this.load(key);if(options.expectedRevision!==undefined&&options.expectedRevision!==old.revision)throw Error('UPDATE_STORAGE_STALE_CONTEXT');channels.set(key,{...old,meta:{...old.meta,...structuredClone(meta)},revision:old.revision+1});return{pass:true,durable:true};},
+  async rollback(key,options={}){if(this.fail)throw Error('SYNTHETIC_TRANSACTION_ERROR');const old=await this.load(key);if(options.expectedRevision!==undefined&&options.expectedRevision!==old.revision)throw Error('UPDATE_STORAGE_STALE_CONTEXT');if(!old.previous)throw Error('NO_PREVIOUS');channels.set(key,{...old,current:old.previous,previous:old.current,revision:old.revision+1});return{pass:true,durable:true};}
  };
 }
 async function environment(options={}){
