@@ -196,10 +196,10 @@
       "status": "VERIFICADO_R25"
     }
   ],
-  "revision": "2026.12-stable.28.3",
-  "buildId": "68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879",
-  "htmlSha256": "31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe",
-  "acceptedCandidateCommit": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
+  "revision": "2026.12-stable.29",
+  "buildId": "ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2",
+  "htmlSha256": "4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d",
+  "acceptedCandidateCommit": "6b95cf8bf4374cc0b25eeaee2e35912678b6a92b",
   "verifiedCriteria": 29,
   "totalCriteria": 32,
   "pendingCriteria": 3,
@@ -327,5 +327,19 @@
     ],
     "updateCancellationFixed": true,
     "durableMutationCancellationBoundary": "BEFORE_COMMIT_INVOCATION"
+  },
+  "reviewedR29Scope": {
+    "extendsPreviouslyAcceptedCriteria": [
+      "C04",
+      "C05"
+    ],
+    "newlyClosedCriteria": [],
+    "tcgTraditionalAtomicDependency": true,
+    "standaloneTraditionalPreserved": true,
+    "explicitDeckContextPreserved": true,
+    "exactBackupCompensation": true,
+    "catalogueAndEffectsExpanded": false,
+    "researchProvidesCompleteOfficialPool": false,
+    "manualTechnologyOrDeviceEvidenceAdded": false
   }
 }

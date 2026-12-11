@@ -1,0 +1,61 @@
+{
+  "schema": "ygo-manual-device-accessibility/v1",
+  "buildId": "ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2",
+  "htmlSha256": "4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d",
+  "testedAt": null,
+  "testerAlias": "",
+  "environment": {
+    "deviceKind": null,
+    "deviceModel": "",
+    "os": "",
+    "osVersion": "",
+    "browser": "",
+    "browserVersion": "",
+    "physicalDeviceConfirmed": false,
+    "emulationUsed": false,
+    "assistiveTechnology": {
+      "name": "NONE",
+      "version": null,
+      "actualUse": false
+    }
+  },
+  "performedByReporter": false,
+  "flows": [
+    {
+      "id": "open-import",
+      "tasks": [
+        "Abrir el HTML descargado e importar JSON o YDK.",
+        "Revisar Main, Extra y Side, nombres de controles y mensajes del selector de archivos."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    },
+    {
+      "id": "play-save-resume",
+      "tasks": [
+        "Cargar un ejemplo físico, ejecutar sus pasos, comprobar objetivo y replay.",
+        "Deshacer, exportar y reanudar; rechazar un informe inválido conservando la partida."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    },
+    {
+      "id": "keyboard-assistive",
+      "tasks": [
+        "Recorrer controles sin ratón; comprobar saltos, foco, selección y diálogos.",
+        "Si se usa un lector, registrar anuncios reales; probar contraste, movimiento y ampliación.",
+        "Operar la vinculación de Traditional con el lector y verificar anuncios, descripciones y conservación del contexto declarado."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    }
+  ],
+  "limitations": [
+    "Plantilla preparada para los bytes identificados; ninguna tarea manual se ha ejecutado. No acredita tecnología de asistencia ni dispositivo físico.",
+    "Recalcular build y SHA-256 antes de ejecutar. Completar versiones, fecha y observaciones solamente después de uso real.",
+    "La ruta HTTP no acredita apertura local file://; una máquina remota virtual no acredita un dispositivo físico."
+  ]
+}

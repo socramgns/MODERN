@@ -1,0 +1,61 @@
+{
+  "schema": "ygo-r29-guard-observe-counterproof/v1",
+  "pass": true,
+  "sourceCommit": "6b95cf8bf4374cc0b25eeaee2e35912678b6a92b",
+  "runId": "48694056891",
+  "buildId": "ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2",
+  "htmlSha256": "4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d",
+  "monitorSha256": "d03d0516adcedbc4403734ae48f9f0f8a6743f10154f375ab82526fc25ada63f",
+  "checks": [
+    {
+      "name": "exact_metadata_control_accepted",
+      "pass": true
+    },
+    {
+      "name": "workflow_mismatch_rejected_before_receipt_writes",
+      "pass": true,
+      "observed": "AssertionError:Unexpected verification workflow"
+    },
+    {
+      "name": "source_mismatch_rejected_before_receipt_writes",
+      "pass": true,
+      "observed": "AssertionError:Source mismatch in run metadata"
+    },
+    {
+      "name": "branch_mismatch_rejected_before_receipt_writes",
+      "pass": true,
+      "observed": "AssertionError:Unexpected verification branch"
+    },
+    {
+      "name": "repository_mismatch_rejected_before_receipt_writes",
+      "pass": true,
+      "observed": "AssertionError:"
+    },
+    {
+      "name": "event_mismatch_rejected_before_receipt_writes",
+      "pass": true,
+      "observed": "AssertionError:Unexpected verification trigger"
+    },
+    {
+      "name": "id_mismatch_rejected_before_receipt_writes",
+      "pass": true,
+      "observed": "AssertionError:"
+    },
+    {
+      "name": "url_mismatch_rejected_before_receipt_writes",
+      "pass": true,
+      "observed": "AssertionError:"
+    },
+    {
+      "name": "removing_path_guard_reopens_wrong_workflow_counterexample",
+      "pass": true,
+      "inMemorySourceMutationOnly": true
+    }
+  ],
+  "scope": "IN_MEMORY_MONITOR_METADATA_STUBS_AND_RECEIPT_WRITES_NOT_REAL_GITHUB_OBSERVATION_OR_APP_TEST",
+  "reexecutedForCurrentBinding": true,
+  "previousRunEvidenceRetagged": false,
+  "realGitInvoked": false,
+  "networkInvoked": false,
+  "guardFilesChanged": false
+}

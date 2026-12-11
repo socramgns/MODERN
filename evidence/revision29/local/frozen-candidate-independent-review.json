@@ -1,0 +1,108 @@
+{
+  "schema": "ygo-r29-frozen-candidate-independent-review/v1",
+  "pass": true,
+  "scope": "READ_ONLY_STATIC_TEST_CONTRACT_AND_FILESYSTEM_HASH_REVIEW_NOT_TEST_EXECUTION_OR_RELEASE_ACCEPTANCE",
+  "sourceCommit": "6b95cf8bf4374cc0b25eeaee2e35912678b6a92b",
+  "buildId": "ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2",
+  "htmlSha256": "4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d",
+  "sourceInventoryHashMatches": true,
+  "sourceFilesHashChecked": 47,
+  "blockers": [],
+  "findings": [],
+  "changedPreviouslyInventoriedFiles": [
+    "tests/release25_browser.py"
+  ],
+  "addedInventoryFiles": [
+    "evidence/revision29/local/release25-browser-r29-results.json"
+  ],
+  "productionSourceFingerprintUnchangedFromPriorCandidate": true,
+  "productionHtmlBytesUnchangedFromPriorCandidate": true,
+  "priorProductionReview": {
+    "sourceCommit": "648c4f8f16042c6a964e91938221f8aeb66f0fa5",
+    "path": "/workspace/r29-validation/release/history/failed-48640959364/release/frozen-candidate-independent-review.json",
+    "sha256": "c8498af005162f99553c2ca3dc8e08577709f6230ad40543930860fe3d92dd5f",
+    "staticContractsRemainApplicableBecauseProductionFingerprintAndHtmlAreExact": true
+  },
+  "reviewedContracts": [
+    {
+      "contract": "TCG and marked Traditional use one mutation queue and fixed-revision batch persistence; all live snapshots, raw profiles and metadata are staged before either event.",
+      "references": [
+        "src/app/formats.js:115",
+        "src/app/formats.js:368",
+        "src/app/formats.js:386",
+        "src/app/formats.js:441"
+      ]
+    },
+    {
+      "contract": "The marked child identity binds the full canonical parent identity and exact transformed rows, source, version, mode and date; independent unmarked Traditional declarations remain detached.",
+      "references": [
+        "src/app/formats.js:88",
+        "src/app/formats.js:101",
+        "src/app/formats.js:396"
+      ]
+    },
+    {
+      "contract": "Restore distinguishes only null as clean absence; corrupt or authenticated falsy invalid currents cannot activate captured fallback. Valid durable currents take priority, and family publication is staged.",
+      "references": [
+        "src/app/formats.js:378",
+        "src/app/formats.js:384",
+        "src/app/formats.js:491"
+      ]
+    },
+    {
+      "contract": "Backup compensation restores authenticated prior current, previous and metadata using captured fixed-CAS entries; volatile fallback is passed only after compensation succeeds. Later writers route to durable recovery without fallback.",
+      "references": [
+        "src/app/update-store.js:91",
+        "src/app/updates.js:88",
+        "src/app/updates.js:106"
+      ]
+    },
+    {
+      "contract": "Ordinary rollback keeps the raw envelope swap and one revision increment while merging cleared freshness metadata atomically; family rollback derives the child only from validated parent history.",
+      "references": [
+        "src/app/update-store.js:78",
+        "src/app/formats.js:528"
+      ]
+    },
+    {
+      "contract": "Traditional selector maps to its policy; the follow action changes stored lists without writing per-deck snapshot, pool, date or cards. Busy handling and disabled explanations are present.",
+      "references": [
+        "src/template.html:810",
+        "src/scripts/script-00.js:56",
+        "src/app/format-editor.js:50"
+      ]
+    }
+  ],
+  "testDeltaReview": {
+    "path": "tests/release25_browser.py",
+    "staleThreeFormatCountReplacedByExactFourFormatSet": true,
+    "duplicateFormatRowsRejectedByCountAndSetCombination": true,
+    "derivedTraditionalValidatedAgainstExportedParent": true,
+    "derivationParentIdentityExplicitlyCompared": true,
+    "nativeIndexedDbTraditionalChannelRequired": true,
+    "threeIndependentProviderTransportFixturesRetained": true,
+    "laterOfflineCatalogueRecoveryAndForgeryChecksRetained": true,
+    "noProductionFixRequiredByThisDelta": true
+  },
+  "existingCorrectedFlowReceipt": {
+    "path": "evidence/revision29/local/release25-browser-r29-results.json",
+    "sha256": "51193044047088470fee8d68c338e694f3833abe8eb00a5c0a3afe22fa3743ea",
+    "pass": true,
+    "checks": 28,
+    "reexecutedByThisReviewer": false
+  },
+  "testsExecutedByThisReview": false,
+  "buildExecutedByThisReview": false,
+  "gitOperationsByThisReview": false,
+  "networkRequestsByThisReview": false,
+  "releaseAcceptedByThisReview": false,
+  "newCriteriaClosed": [],
+  "limitations": [
+    "Filesystem hashes and static contracts reviewed; candidate source/run agree with the parent-supplied exact binding. No Git or network calls performed.",
+    "Corrected 28-check result was inspected, not executed by this reviewer.",
+    "New complete bound CI and publication acceptance remain required.",
+    "C29 source completeness and real C30/C31 operator evidence remain pending."
+  ],
+  "runId": "48694056891",
+  "expectedBindingSha256": "58ad71a8deed7400bf2b9de1ca1fc7f058eb504f814bcbcaafe692dc02795abe"
+}

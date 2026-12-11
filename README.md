@@ -1,15 +1,13 @@
-# Analizador Yu-Gi-Oh · revisión 28.3
+# Analizador de barajas Yu-Gi-Oh
 
-Aplicación en un solo HTML para importar, editar y analizar barajas; incluye actualización de catálogo, restricciones y programa, laboratorio de jugadas y exportación.
+Entrega **2026.12-stable.29**: [HTML único](https://github.com/socramgns/MODERN/raw/6b95cf8bf4374cc0b25eeaee2e35912678b6a92b/Analizador_YuGiOh.html?download=1). Fuente `6b95cf8bf4374cc0b25eeaee2e35912678b6a92b`; build `ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2`; SHA-256 `4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d`; 9,351,893 bytes.
 
-**R28.3 verificada:** [descargar Analizador_YuGiOh.html](https://github.com/socramgns/MODERN/raw/ac5f1700848d7ee9d5a6f077d85737bdf54c8b45/Analizador_YuGiOh.html?download=1) · [CI completo](https://github.com/socramgns/MODERN/actions/runs/47571282375), **119/119 grupos**. Build `68a54b8e81ff9e951183159f37bcfb817f4c186896e68f528901fff2bc2f3879`; SHA-256 `31930d873ac0860040149b897840a080a93d23b93446393b7de60a1b05bd3dbe`; **9.328.672 bytes**, **145 archivos JavaScript** y **32 ejemplos**. Los bytes publicados en el feed se descargaron y comprobaron por separado.
+Traditional puede seguir la lista TCG activa mediante una vinculación explícita. Actualización, historial, rollback y recuperación del par son coherentes; una declaración Traditional independiente se conserva hasta elegir vincularla. La vinculación conserva cartas, zonas y el contexto declarado de la baraja.
 
-R28.3 valida declaraciones sin lista general, booleanos, fechas y contexto de eventos Speed Duel. Corrige también la identidad y persistencia de `noGeneralList`, con recuperación compatible de cachés y copias antiguas cuya integridad se ha verificado. [Uso y alcance](docs/REVISION_FORMATOS_R28.md).
+La entrega supera **123/123 grupos** del [CI vinculado](https://github.com/socramgns/MODERN/actions/runs/48694056891), diagnóstico con Chromium/Firefox/WebKit y apertura local, dos reconstrucciones aisladas y descarga real verificada R28.3→R29. Los 71 grupos Node y la prueba Chromium local son suplementos; no representan equipos físicos ni uso real de lector de pantalla. El informe remoto completo no se descargó.
 
-El actualizador respeta «Cancelar» durante las consultas, descargas y validación. Conserva una propuesta anterior si se cancela la nueva antes de guardarse y evita ofrecer un HTML recibido después de cancelar. Los cambios que ya comenzaron a guardarse se completan y se informan como tales. [Cancelación y límites](docs/REVISION_ACTUALIZADOR_R28_3.md).
+El avance aceptado sigue en **29/32 criterios (90,625% sin ponderar)**. **≈85% (80–90%)** es una estimación orientativa, sin medición de horas ni cobertura universal. Siguen abiertos C29 (fuentes, inventarios y reglas por formato), C30 (flujo con tecnología de asistencia real) y C31 (equipos físicos). La investigación retenida no es un pool completo. La puntuación competitiva continúa provisional por decisión del usuario.
 
-La tabla TCG incorpora la restricción omitida de **Perfectron Hydradrive Dragon a una copia**: 156 nombres prohibidos, 93 limitados y 7 semilimitados, contrastados con la publicación fechada el 19 de octubre en la revisión del 4 de diciembre de 2026. Las capturas anteriores se conservan y las identidades ambiguas permanecen pendientes. [Contraste y límites](docs/REVISION_DATOS_R28_2.md).
+El catálogo contiene 21.986 registros; el motor causal admite perfiles registrados TCG y no acredita cualquier efecto de cualquier baraja. Los datos pueden actualizarse con el HTML abierto, red y almacenamiento disponible. Las versiones del programa se guardan y abren como otro HTML verificado; descargar cartas no implementa automáticamente sus efectos.
 
-La puntuación competitiva se mantiene **estructural y provisional por elección del usuario**. El importador está preparado para incorporar resultados reales sin presentar una calibración no realizada.
-
-Se mantienen **29/32 criterios operativos (90,625%)**. La estimación global permanece en **aproximadamente 85%, rango orientativo 80–90%**; son medidas distintas. Faltan fuentes y reglas completas por formato, evaluación con tecnologías de asistencia y dispositivos físicos. [Análisis global](docs/ANALISIS_GLOBAL_REVISION28.md) · [Pendientes](docs/ANALISIS_PENDIENTES_REVISION28.md) · [Evidencia](evidence/README.md).
+[Estado](docs/ESTADO_PROYECTO.md) · [Desarrollo](docs/DESARROLLO.md) · [Evidencias](evidence/README.md)

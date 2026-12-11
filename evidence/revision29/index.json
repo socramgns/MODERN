@@ -1,0 +1,291 @@
+{
+  "schema": "ygo-r29-evidence-index/v1",
+  "revision": "2026.12-stable.29",
+  "candidateCommit": "6b95cf8bf4374cc0b25eeaee2e35912678b6a92b",
+  "buildId": "ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2",
+  "htmlSha256": "4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d",
+  "records": [
+    {
+      "path": "evidence/revision29/local/build-manifest.json",
+      "bytes": 9775,
+      "sha256": "33c717894096e9f2c673ae670512112d09801d8327c33d34ade5a0e69080976b"
+    },
+    {
+      "path": "evidence/revision29/local/frozen-candidate-independent-review.json",
+      "bytes": 5013,
+      "sha256": "e9f4d511a8f696c0a0eb1ae011c1a622dc3d3026dac5384a50ef9e383eba20f8"
+    },
+    {
+      "path": "evidence/revision29/local/live-program-download.json",
+      "bytes": 9637,
+      "sha256": "58dd2af1c14383c7050ba031dbe7e35062a96e3512c1075d9cefa189d30e01f0"
+    },
+    {
+      "path": "evidence/revision29/local/node-regressions.json",
+      "bytes": 8045,
+      "sha256": "e8aff70202106d6436a228e1ee2643549ffb0f43f3856d3d2c8f34e424b1d6c1"
+    },
+    {
+      "path": "evidence/revision29/local/r29-guard-independent-review.json",
+      "bytes": 5317,
+      "sha256": "741fc9c3f1b76bc34cf73bf086f8793ab4ac34f9cc6e9d0b8551bc0306087b53"
+    },
+    {
+      "path": "evidence/revision29/local/r29-guard-observe-counterproof.json",
+      "bytes": 1982,
+      "sha256": "6b0b6b1b6819b586b5248bf52b4428b924c579a6f7520cf26877215d9efcb770"
+    },
+    {
+      "path": "evidence/revision29/local/release25-browser-r29-results.json",
+      "bytes": 1362119,
+      "sha256": "51193044047088470fee8d68c338e694f3833abe8eb00a5c0a3afe22fa3743ea"
+    },
+    {
+      "path": "evidence/revision29/local/reproducible-build.json",
+      "bytes": 991,
+      "sha256": "d1f7af82910d21a4e53c185a4a77edc4060ad9b68e9fc56fb8f03b843f2f5934"
+    },
+    {
+      "path": "evidence/revision29/local/traditional-backups.json",
+      "bytes": 3655,
+      "sha256": "aa002a46fe953846e4ef62898f210ee34aaeef643679f1fa72cf468ede2c8394"
+    },
+    {
+      "path": "evidence/revision29/local/traditional-ui-chromium.json",
+      "bytes": 93203,
+      "sha256": "81799d30fcdaff1964364f208d873e91312aa6dcd6a9822411a69a8937fc8daa"
+    },
+    {
+      "path": "evidence/revision29/local/traditional-updates.json",
+      "bytes": 5490,
+      "sha256": "761bc459cb3f3032d3ecd7957a572703f4b29e66c9fcc0a39167164ba2a3eefb"
+    },
+    {
+      "path": "evidence/revision29/manual/C30-C31-NOT_RUN.json",
+      "bytes": 2173,
+      "sha256": "2a903cd36b8c36b879515b08d4031037de875e0f5d8481f194aca3c352d5fdee"
+    },
+    {
+      "path": "evidence/revision29/manual/C30-C31-protocolo-operador.md",
+      "bytes": 7871,
+      "sha256": "eb6f7e35280dc293e4acac2c2deb0a1b8e4822f28092c33444ba966f359756e0"
+    },
+    {
+      "path": "evidence/revision29/manual/registro-anuncios-NOT_RUN.csv",
+      "bytes": 1572,
+      "sha256": "284a8918d9ac1b81574aaf0efb0dbe9e97c74f44c53a152b07b930986f71bb5f"
+    },
+    {
+      "path": "evidence/revision29/published-feed/app-version.json",
+      "bytes": 424,
+      "sha256": "7950e7770a7d9736ff50277b6cb09cb68de034eea3fa187979f3fd37aeb211ed"
+    },
+    {
+      "path": "evidence/revision29/published-feed/receipt.json",
+      "bytes": 1867,
+      "sha256": "219fe57d0d5ef64f3f741152cd4b8d3d4f0124f449c708324eb3cc27ba08ba35"
+    },
+    {
+      "path": "evidence/revision29/release-status.json",
+      "bytes": 818,
+      "sha256": "ec8f4ff18d7ef4bb49058b75eeae950daff4e4f0cd6420932a60987bf6bea744"
+    },
+    {
+      "path": "evidence/revision29/remote-ci/bound-remote-acceptance.json",
+      "bytes": 14494,
+      "sha256": "a477177881808f183312c651847fc851b4e97a0b96dab71da5fd9b3f5387aa10"
+    },
+    {
+      "path": "evidence/revision29/remote-ci/compatibility-diagnostic.json",
+      "bytes": 4401,
+      "sha256": "88efa6ce761382b985bf54d8af90275c2d44ffdaae409ff3a26ee1d393a43001"
+    },
+    {
+      "path": "evidence/revision29/remote-ci/frozen-source-review.json",
+      "bytes": 3335,
+      "sha256": "931bb6fbe7e9d88fd9a4ca69d3c07ac41266ae72a9e19b53de9cc22895c50b62"
+    },
+    {
+      "path": "evidence/revision29/remote-ci/native-gates-review.json",
+      "bytes": 3163,
+      "sha256": "3c83b2e58f1890616ff9bb58af2da141adc7fd044b7bb7fb5e3f2a3c779bceab"
+    },
+    {
+      "path": "evidence/revision29/research/README.md",
+      "bytes": 1897,
+      "sha256": "dd5a3c8dc72c7d1446c3d56e93c5237332bbf88f005ccb7be73d5e30aafa085e"
+    },
+    {
+      "path": "evidence/revision29/research/manifest.json",
+      "bytes": 5928,
+      "sha256": "036b398a581a5182ed22ce1f8cf3d0d28b59f9f95a6aa38d875b7a9ba689a470"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/duel-links.json",
+      "bytes": 755,
+      "sha256": "2d39c0d8a60fe202eda60c1788f1c387f9f063be0793d591228dab7d32b92f61"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/historical-2005-03-01-unavailable.json",
+      "bytes": 1006,
+      "sha256": "89fbdc141f2295c90509bc1dde8653608c464164f026f9e6d844ce5f1c66ca77"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/historical-dark-beginning-2.json",
+      "bytes": 1207,
+      "sha256": "1e2afe713ebca5537adcb1512c770b7e0c323751d8e1759f1f68f424e3bea52f"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/historical-official-pack-index.json",
+      "bytes": 1160,
+      "sha256": "1eb42684bde1f2a237a3a18fe49a461e402fd52b72716b71310accbe0d0c1139"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/master-duel.json",
+      "bytes": 762,
+      "sha256": "3942f54d98e620c7546c6d904f4f06accbe253d5bb5cca7cf7a8018c3c27c612"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/neuron-card-list.json",
+      "bytes": 940,
+      "sha256": "dd0521708b54192b2e8582e456b9876bcb97d8d84e6ed6e81ce89d1204d01e1b"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/organized-play.json",
+      "bytes": 918,
+      "sha256": "cab7e0677c56ed0799e37f9b1ce26d28412bd0dba270a2531f169ea993df3d57"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/rush-howto.json",
+      "bytes": 757,
+      "sha256": "7a0f8194f0f8d9ba7f61862324b5e85a344ea8ee3d1123bdb134addab821c287"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-basics.json",
+      "bytes": 966,
+      "sha256": "ae7dcf8bd71626acd28bf0a7335dc6930016941a651d52d295109da5e80b3a0b"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-guide.json",
+      "bytes": 818,
+      "sha256": "1f3a0443136e62be3d9e39a1b10898c6cc4444f9e63a4fc38f825e05a737bd47"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-latest-product.json",
+      "bytes": 922,
+      "sha256": "bed4a516eab1db87d0b15b82651e00409b59bf09dd430bbf9cf49944a81a1900"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-official-search.json",
+      "bytes": 932,
+      "sha256": "71d25639a4998cf1c304700e5301da4287bad75ec888a941b8decd6f4428663d"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-pack-2000001416000.json",
+      "bytes": 1040,
+      "sha256": "dc780c02bb57951336901acc20315a9fc603d283767c46eb84d82bf23b98b5c3"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-policy-1-2.json",
+      "bytes": 851,
+      "sha256": "3cbda5d39f307c80007b700d45e4a892421777d2b7d5b31d66c7ba5f250cfaed"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-policy.json",
+      "bytes": 887,
+      "sha256": "5ff8428320431e1817380ad9435db1fe4ab4fb9c6d24690baeef621735f50a5d"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-products.json",
+      "bytes": 916,
+      "sha256": "42d6cbeef07e36134a0f8923774fdb7f490747ac8ca58d3c5e5684b2bb6f0927"
+    },
+    {
+      "path": "evidence/revision29/research/sources/historical-dark-beginning-2.html",
+      "bytes": 789489,
+      "sha256": "019cf629ef22882eb9efbee4783b5415de6268705093afa68f2b28f4ab460a7d"
+    },
+    {
+      "path": "evidence/revision29/research/sources/historical-official-pack-index.html",
+      "bytes": 705645,
+      "sha256": "559a961092691bcc6e83caaa022c5ec1c868d7556bb9785b1a59a17ae74be54e"
+    },
+    {
+      "path": "evidence/revision29/research/sources/neuron-card-list.html",
+      "bytes": 705645,
+      "sha256": "a997745f23e80a1473b540aec00152b94acd6b3a6d93c24eaf8852cdedaace6a"
+    },
+    {
+      "path": "evidence/revision29/research/sources/organized-play.html",
+      "bytes": 30628,
+      "sha256": "bd0caae4e59ae9607f9c086d253ad731f752ded3c2967eb3dd4dba4ae1c1d98a"
+    },
+    {
+      "path": "evidence/revision29/research/sources/speed-latest-product.html",
+      "bytes": 45902,
+      "sha256": "d51d8d9414e680a9741424b328a760835e484a8327c21a4acac2dc63fdcfae21"
+    },
+    {
+      "path": "evidence/revision29/research/sources/speed-official-search.html",
+      "bytes": 38416,
+      "sha256": "e9b3a7d684574938bad8739fec6a90289db5d29c1e46a3e4a65a1e412a652664"
+    },
+    {
+      "path": "evidence/revision29/research/sources/speed-pack-2000001416000.html",
+      "bytes": 666445,
+      "sha256": "edf0411e0043ec5fbdb19054a64a515da4f591a1d66770ac20ff294aab6afcb2"
+    },
+    {
+      "path": "evidence/revision29/research/sources/speed-products.html",
+      "bytes": 49471,
+      "sha256": "f0ff91873db581667fc65069ad0ce52b3d5676bcd1a9af3a8d29e8aa28495aba"
+    },
+    {
+      "path": "evidence/revision29/research/verify_research.py",
+      "bytes": 8826,
+      "sha256": "a3df70c251a69d53de76bc7ba5e1082880b592ce1eca5a3d904b10694dd8b0e8"
+    },
+    {
+      "path": "evidence/revision29/research/witnesses/dark-beginning-2-roster.json",
+      "bytes": 35921,
+      "sha256": "c18e3a766d6f95038ee67041070335ba31eb2bf23d2b036a3ef68c113b0b5f1e"
+    },
+    {
+      "path": "evidence/revision29/research/witnesses/historical-products.json",
+      "bytes": 238892,
+      "sha256": "0537f3b9f8e6f95eeba4646987eda0c70738d4b6060ee55471b4593d0486557d"
+    },
+    {
+      "path": "evidence/revision29/research/witnesses/source-status.json",
+      "bytes": 1952,
+      "sha256": "eb076c7d24facc8b63cb6e638bdc5f79977f4681959a64c0855e6adb0ec9ab8c"
+    },
+    {
+      "path": "evidence/revision29/research/witnesses/speed-battle-city-finals-roster.json",
+      "bytes": 28894,
+      "sha256": "4a564a3bf1e150bd2d372fa990d08666d23dd321ee511d3ba5a29cddc2c10df0"
+    },
+    {
+      "path": "evidence/revision29/research/witnesses/speed-product-facts.json",
+      "bytes": 1112,
+      "sha256": "abc89b4dc897d94ba035297b28e589044915a02036483eb1c2882f23d7612c65"
+    },
+    {
+      "path": "evidence/revision29/research/witnesses/speed-products.json",
+      "bytes": 7124,
+      "sha256": "a830b424f46ebb6c225f980cb7cc1144b3d671e053f468f504c382b9229679db"
+    },
+    {
+      "path": "evidence/revision29/source-proof.json",
+      "bytes": 5906,
+      "sha256": "92d6bf0f24baabdcc3c9844b0142b899320010fe443f30c949fd6b52833a2145"
+    }
+  ],
+  "remoteGroups": 123,
+  "newlyClosedCriteria": [],
+  "criteriaRemainPending": [
+    "C29",
+    "C30",
+    "C31"
+  ]
+}

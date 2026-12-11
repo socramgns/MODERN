@@ -1,0 +1,53 @@
+{
+  "schema": "ygo-accepted-release-document-archive/v1",
+  "revision": "2026.12-stable.28.3",
+  "sourceCommit": "ac5f1700848d7ee9d5a6f077d85737bdf54c8b45",
+  "documentationCommit": "4c171ae303bfee174b787cecc13dd257a9cf0a4f",
+  "filesArchived": 7,
+  "bytesReadFromCommittedGitObjects": true,
+  "scope": "SEVEN_COMMON_DOCUMENTS_EXACT_GIT_BYTES_R28_EVIDENCE_REMAINS_IN_PLACE",
+  "files": [
+    {
+      "path": "evidence/history/revision28-accepted/README.md",
+      "originalPath": "README.md",
+      "sha256": "c086c9d770ea47f81c5b86237597a154ace3e2e65ac98b003f5e0b78586b77c7",
+      "bytes": 2475
+    },
+    {
+      "path": "evidence/history/revision28-accepted/docs/ESTADO_PROYECTO.md",
+      "originalPath": "docs/ESTADO_PROYECTO.md",
+      "sha256": "493688b5f88517b902c5550ea8dffa1eb5d20312d7aa5abd8bac8e08be88f206",
+      "bytes": 5323
+    },
+    {
+      "path": "evidence/history/revision28-accepted/docs/DESARROLLO.md",
+      "originalPath": "docs/DESARROLLO.md",
+      "sha256": "78bc3bf37883ee852674f0e275a92f27f24db914ec997f40a340221c171f4c70",
+      "bytes": 6358
+    },
+    {
+      "path": "evidence/history/revision28-accepted/evidence/README.md",
+      "originalPath": "evidence/README.md",
+      "sha256": "ba9cdcdd2227f17c2f0369560cd9d8b18372e866b20178e742724c3e2a091d5e",
+      "bytes": 5142
+    },
+    {
+      "path": "evidence/history/revision28-accepted/evidence/release-acceptance.json",
+      "originalPath": "evidence/release-acceptance.json",
+      "sha256": "d79a313d2e763c4f284831bfe07f1c6b4ac0f075c405476395f2ad365b30ef82",
+      "bytes": 4236
+    },
+    {
+      "path": "evidence/history/revision28-accepted/evidence/remote-acceptance.json",
+      "originalPath": "evidence/remote-acceptance.json",
+      "sha256": "3633d91473f5c2050591e2c2e24e9d9883de4178c0ea2653f6bbb6f06a1ce778",
+      "bytes": 13294
+    },
+    {
+      "path": "evidence/history/revision28-accepted/evidence/project-criteria.json",
+      "originalPath": "evidence/project-criteria.json",
+      "sha256": "00a66ea205ef6e149ba55ace56183f383b763e51379fc5e8a6000ae669a2e101",
+      "bytes": 12394
+    }
+  ]
+}

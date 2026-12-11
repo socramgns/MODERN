@@ -1,0 +1,91 @@
+{
+  "schema": "ygo-r29-guard-independent-review/v1",
+  "pass": true,
+  "status": "STATIC_RE_REVIEW_COMPLETE_NO_OPEN_BLOCKERS",
+  "reviewedAtUtc": "2026-12-11T01:59:32.363171+00:00",
+  "sourceCommit": "6b95cf8bf4374cc0b25eeaee2e35912678b6a92b",
+  "runId": "48694056891",
+  "revision": "2026.12-stable.29",
+  "buildId": "ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2",
+  "htmlSha256": "4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d",
+  "requiredGroups": 123,
+  "reviewedFiles": {
+    "release/bindings.py": "9472c4ba363e01f48349ffa726ab1bdf0c75e4f9215b63e0b4ffbcff3aaecff3",
+    "release/source_tools.py": "e65c8528b7e9ce54289b6c8ef520c601a319a93b93e4ed1d50e874a341e44481",
+    "release/prepare-candidate.py": "ab14be733df13cb3d750cf1a885e08fadd6c55788ce336d3e45709cb17c357cd",
+    "release/bind-candidate.py": "2a2145b0053f43561bceb03d5bc5fb57f46df9faee54c918bb92785bcf8f2740",
+    "release/verify-published-feed.py": "a9209ed554b6b471dd2477480bcf27ee7860fc9c8afab131e700a09de9bbb947",
+    "release/verify-live-program-download.py": "f1d7ad3895115133c2ad42b2aaec7235c9b3274380dba3753abbe900cd331d58",
+    "release/finalize-docs.py": "2dccca233ad959e904b22b034fa7f3648f0541a34c9368112aa18393b7191df5",
+    "release/backup-project.py": "379a73607c9a82abd9ae3425ed41f3f035e3aa612481809fdbf5edc06691e8cd",
+    "ci/freeze-source.py": "80ebdf6efe61be36e47072935db4543a862bb74002bfc9195ed6669d66799491",
+    "ci/monitor-ci.py": "d03d0516adcedbc4403734ae48f9f0f8a6743f10154f375ab82526fc25ada63f",
+    "ci/verify-ci-gates.py": "1259bdb9559453aad7475ebf821875afc831424e60364f27a2d09676789d8fde"
+  },
+  "syntaxFilesParsed": 11,
+  "sourceInventoryFilesHashChecked": 47,
+  "sourceInventoryHashMatches": true,
+  "sourceProofHashMatchesBinding": true,
+  "blockers": [],
+  "historicalReview": {
+    "path": "/workspace/r29-validation/release/history/failed-48640959364/release/r29-guard-independent-review.json",
+    "sha256": "29578dcfc168cd5202266846dff36ce37628457bd8c62d81bfd6b2dbd1da05e0",
+    "sourceCommit": "648c4f8f16042c6a964e91938221f8aeb66f0fa5",
+    "runId": "48640959364",
+    "factsRemainHistorical": true
+  },
+  "currentRetryReview": {
+    "newReviewNotRetaggedHistoricalEvidence": true,
+    "unchangedHelperCount": 9,
+    "changedHelpersReviewed": [
+      "release/source_tools.py",
+      "release/finalize-docs.py"
+    ],
+    "artifactBytesIdenticalToPreviousReview": true,
+    "localR25ReportSha256": "51193044047088470fee8d68c338e694f3833abe8eb00a5c0a3afe22fa3743ea",
+    "localR25ChecksReviewed": 28,
+    "localR25ChecksUniqueAndAllPass": true,
+    "localR25ServedBytesMatch": true,
+    "exactFourFormatSetAndFullTraditionalParentRelationReviewed": true,
+    "fourthDurableFormatChannelRequirementReviewed": true,
+    "localR25TestsExecutedByReviewer": false,
+    "additionalReadOnlyReviewerFoundBlockers": false
+  },
+  "preservedResolvedControls": [
+    "Exact workflow/run/repository/branch/event/head/URL authentication before monitor receipt writes.",
+    "Raw source-research excluded from backup; sanitized committed research remains.",
+    "Immutable source proof, prior117command argument/order preservation and current123group requirement.",
+    "Three real engine startup checks, seven native offline controls and actual Git-workspace gate evidence required.",
+    "Independent HTTPS feed and real R28.3-to-R29 download retain exact source/build/byte bindings and stated transport limitations.",
+    "Finalizer defaults to external preview, requires an exact reviewed plan hash, archives seven prior common documents from Git4c171ae and compensates owned writes without overwriting concurrent changes.",
+    "Finalizer retains29/32 criteria, provisional score and three manualNOT_RUN flows; it cannot promote research to a complete official pool.",
+    "Backup refuses existingR29output, preservesR28, and its actual execution must verify hashes, Git bundle restore/fsck and recovered tree."
+  ],
+  "counterproof": {
+    "path": "/workspace/r29-validation/release/r29-guard-observe-counterproof.json",
+    "sha256": "6b0b6b1b6819b586b5248bf52b4428b924c579a6f7520cf26877215d9efcb770",
+    "checks": 9,
+    "pass": true,
+    "reexecutedForCurrentBinding": true,
+    "scope": "IN_MEMORY_MONITOR_METADATA_STUBS_AND_RECEIPT_WRITES_NOT_REAL_GITHUB_OBSERVATION_OR_APP_TEST"
+  },
+  "limitations": [
+    "Static guard re-review plus freshly executed in-memory monitor metadata counterproof; no real Git, GitHub/network, CI, app/browser test or build was executed by this reviewer.",
+    "The R25 report was read and checked against its new47-file binding; the reviewer did not rerun its28browser checks.",
+    "No finalizer apply, feed publication, backup creation or bundle recovery was performed by this review. Those require their actual bound receipts.",
+    "Passing this review does not accept R29 or close C29/C30/C31, certify official pools or prove real assistive-technology/physical-device use."
+  ],
+  "releaseAcceptedByReview": false,
+  "realGitInvokedByReviewer": false,
+  "networkInvokedByReviewer": false,
+  "applicationSourceChangedByReviewer": false,
+  "guardSourceChangedByReviewer": false,
+  "finalizerAppliedByReviewer": false,
+  "backupCreatedByReviewer": false,
+  "newlyClosedCriteria": [],
+  "pendingCriteria": [
+    "C29",
+    "C30",
+    "C31"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-r29-release-status/v1",
+  "status": "ACCEPTED_BOUND_CI_AND_PUBLISHED_FEED",
+  "remoteAccepted": true,
+  "revision": "2026.12-stable.29",
+  "sourceCommit": "6b95cf8bf4374cc0b25eeaee2e35912678b6a92b",
+  "buildId": "ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2",
+  "htmlSha256": "4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d",
+  "bytes": 9351893,
+  "remoteRunUrl": "https://github.com/socramgns/MODERN/actions/runs/48694056891",
+  "validatedRemoteGroups": 123,
+  "feedCommit": "e9ee0bc16050211321753fd4b1667f02d628f4a6",
+  "feedBytesVerified": true,
+  "diagnosticRun": "48694133585",
+  "allThreeEnginesAndFileBootVerified": true,
+  "fullRawRemoteReportDownloaded": false,
+  "newlyClosedCriteria": [],
+  "pendingCriteria": [
+    "C29",
+    "C30",
+    "C31"
+  ]
+}
