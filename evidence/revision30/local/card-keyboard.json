@@ -1,0 +1,210 @@
+{
+  "schema": "ygo-card-keyboard-r30/v1",
+  "pass": true,
+  "buildId": "1de3672353e3256c2f5c1834e087554d035362079eefb23f32047c16a74dd178",
+  "htmlSha256": "053ed8b8e6df027a93acbdec32dffe5cd622d0f6e6e9a701d88d2891854014a2",
+  "checks": [
+    {
+      "name": "real_http_document_matches_delivered_hash_and_build",
+      "pass": true
+    },
+    {
+      "name": "catalogue_details_and_add_buttons_have_distinct_card_names",
+      "pass": true
+    },
+    {
+      "name": "catalogue_details_open_with_enter_without_changing_deck",
+      "pass": true
+    },
+    {
+      "name": "catalogue_space_activates_once_without_page_scroll",
+      "pass": true
+    },
+    {
+      "name": "visual_deck_card_exposes_named_keyboard_control",
+      "pass": true
+    },
+    {
+      "name": "visual_deck_enter_opens_details_without_mutating_deck",
+      "pass": true
+    },
+    {
+      "name": "visual_deck_space_activates_once_without_page_scroll",
+      "pass": true
+    },
+    {
+      "name": "held_space_does_not_repeat_custom_card_activation",
+      "pass": true
+    },
+    {
+      "name": "database_search_input_filters_without_javascript_errors",
+      "pass": true
+    },
+    {
+      "name": "database_space_uses_existing_click_once_without_scroll",
+      "pass": true
+    },
+    {
+      "name": "native_catalogue_add_enter_adds_exactly_one_copy_after_rerender",
+      "pass": true
+    },
+    {
+      "name": "catalogue_add_restores_focus_to_the_same_named_control",
+      "pass": true
+    },
+    {
+      "name": "repeated_enter_adds_one_more_copy_and_retains_focus",
+      "pass": true
+    },
+    {
+      "name": "catalogue_completion_keeps_focus_deliberately_moved_elsewhere",
+      "pass": true
+    },
+    {
+      "name": "keyboard_flow_has_no_javascript_page_errors",
+      "pass": true
+    },
+    {
+      "name": "delivered_artifact_unchanged_by_keyboard_checks",
+      "pass": true
+    }
+  ],
+  "engine": "chromium",
+  "engineVersion": "154.0.8037.57",
+  "artifactMode": "NATIVE_HTTP_DELIVERED_BYTES",
+  "sourceInjection": false,
+  "clickObservationOnly": true,
+  "externalRequestsBlocked": [
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg",
+    "https://images.ygoprodeck.com/images/cards/43096270.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://images.ygoprodeck.com/images/cards/70924884.jpg",
+    "https://images.ygoprodeck.com/images/cards/64428736.jpg",
+    "https://images.ygoprodeck.com/images/cards/40155554.jpg",
+    "https://images.ygoprodeck.com/images/cards/89386122.jpg",
+    "https://images.ygoprodeck.com/images/cards/99785935.jpg",
+    "https://images.ygoprodeck.com/images/cards/17968114.jpg",
+    "https://images.ygoprodeck.com/images/cards/67371383.jpg",
+    "https://images.ygoprodeck.com/images/cards/42431843.jpg",
+    "https://images.ygoprodeck.com/images/cards/93221206.jpg",
+    "https://images.ygoprodeck.com/images/cards/301262144.jpg",
+    "https://images.ygoprodeck.com/images/cards/301131072.jpg",
+    "https://images.ygoprodeck.com/images/cards/34541863.jpg",
+    "https://images.ygoprodeck.com/images/cards/64163367.jpg",
+    "https://images.ygoprodeck.com/images/cards/91231901.jpg",
+    "https://images.ygoprodeck.com/images/cards/73262676.jpg",
+    "https://images.ygoprodeck.com/images/cards/98319530.jpg",
+    "https://images.ygoprodeck.com/images/cards/37478723.jpg",
+    "https://images.ygoprodeck.com/images/cards/64867422.jpg",
+    "https://images.ygoprodeck.com/images/cards/90861137.jpg",
+    "https://images.ygoprodeck.com/images/cards/11738490.jpg",
+    "https://images.ygoprodeck.com/images/cards/511009399.jpg",
+    "https://images.ygoprodeck.com/images/cards/160001050.jpg",
+    "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/master/archetype_setcode_constants.lua",
+    "https://images.ygoprodeck.com/images/cards/86120751.jpg",
+    "https://images.ygoprodeck.com/images/cards/86120752.jpg",
+    "https://images.ygoprodeck.com/images/cards/97973962.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg",
+    "https://images.ygoprodeck.com/images/cards/43096270.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://images.ygoprodeck.com/images/cards/70924884.jpg",
+    "https://images.ygoprodeck.com/images/cards/64428736.jpg",
+    "https://images.ygoprodeck.com/images/cards/40155554.jpg",
+    "https://images.ygoprodeck.com/images/cards/89386122.jpg",
+    "https://images.ygoprodeck.com/images/cards/99785935.jpg",
+    "https://images.ygoprodeck.com/images/cards/17968114.jpg",
+    "https://images.ygoprodeck.com/images/cards/67371383.jpg",
+    "https://images.ygoprodeck.com/images/cards/42431843.jpg",
+    "https://images.ygoprodeck.com/images/cards/93221206.jpg",
+    "https://images.ygoprodeck.com/images/cards/86120751.jpg",
+    "https://images.ygoprodeck.com/images/cards/86120752.jpg",
+    "https://images.ygoprodeck.com/images/cards/97973962.jpg",
+    "https://images.ygoprodeck.com/images/cards/86120751.jpg",
+    "https://images.ygoprodeck.com/images/cards/86120751.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/65172015.jpg",
+    "https://images.ygoprodeck.com/images/cards/1561110.jpg",
+    "https://images.ygoprodeck.com/images/cards/43230671.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg",
+    "https://images.ygoprodeck.com/images/cards/43096270.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://images.ygoprodeck.com/images/cards/70924884.jpg",
+    "https://images.ygoprodeck.com/images/cards/64428736.jpg",
+    "https://images.ygoprodeck.com/images/cards/40155554.jpg",
+    "https://images.ygoprodeck.com/images/cards/89386122.jpg",
+    "https://images.ygoprodeck.com/images/cards/99785935.jpg",
+    "https://images.ygoprodeck.com/images/cards/17968114.jpg",
+    "https://images.ygoprodeck.com/images/cards/67371383.jpg",
+    "https://images.ygoprodeck.com/images/cards/42431843.jpg",
+    "https://images.ygoprodeck.com/images/cards/93221206.jpg",
+    "https://images.ygoprodeck.com/images/cards/93437091.jpg",
+    "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=86120751",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg",
+    "https://images.ygoprodeck.com/images/cards/43096270.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://images.ygoprodeck.com/images/cards/70924884.jpg",
+    "https://images.ygoprodeck.com/images/cards/64428736.jpg",
+    "https://images.ygoprodeck.com/images/cards/40155554.jpg",
+    "https://images.ygoprodeck.com/images/cards/89386122.jpg",
+    "https://images.ygoprodeck.com/images/cards/99785935.jpg",
+    "https://images.ygoprodeck.com/images/cards/17968114.jpg",
+    "https://images.ygoprodeck.com/images/cards/67371383.jpg",
+    "https://images.ygoprodeck.com/images/cards/42431843.jpg",
+    "https://images.ygoprodeck.com/images/cards/93221206.jpg",
+    "https://images.ygoprodeck.com/images/cards/86120751.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg",
+    "https://images.ygoprodeck.com/images/cards/43096270.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://images.ygoprodeck.com/images/cards/70924884.jpg",
+    "https://images.ygoprodeck.com/images/cards/64428736.jpg",
+    "https://images.ygoprodeck.com/images/cards/40155554.jpg",
+    "https://images.ygoprodeck.com/images/cards/89386122.jpg",
+    "https://images.ygoprodeck.com/images/cards/99785935.jpg",
+    "https://images.ygoprodeck.com/images/cards/17968114.jpg",
+    "https://images.ygoprodeck.com/images/cards/67371383.jpg",
+    "https://images.ygoprodeck.com/images/cards/42431843.jpg",
+    "https://images.ygoprodeck.com/images/cards/93221206.jpg",
+    "https://images.ygoprodeck.com/images/cards/86120751.jpg",
+    "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=86120751",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg",
+    "https://images.ygoprodeck.com/images/cards/43096270.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://images.ygoprodeck.com/images/cards/70924884.jpg",
+    "https://images.ygoprodeck.com/images/cards/64428736.jpg",
+    "https://images.ygoprodeck.com/images/cards/40155554.jpg",
+    "https://images.ygoprodeck.com/images/cards/89386122.jpg",
+    "https://images.ygoprodeck.com/images/cards/99785935.jpg",
+    "https://images.ygoprodeck.com/images/cards/17968114.jpg",
+    "https://images.ygoprodeck.com/images/cards/67371383.jpg",
+    "https://images.ygoprodeck.com/images/cards/42431843.jpg",
+    "https://images.ygoprodeck.com/images/cards/93221206.jpg",
+    "https://images.ygoprodeck.com/images/cards/86120751.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg",
+    "https://images.ygoprodeck.com/images/cards/43096270.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://db.ygoprodeck.com/api/v7/cardinfo.php?id=86120751"
+  ],
+  "pageErrors": [],
+  "assistiveTechnologyTested": false,
+  "physicalDevicesTested": false,
+  "scope": "AUTOMATED_DESKTOP_KEYBOARD_CATALOGUE_AND_VISUAL_DECK_CONTROLS",
+  "limitations": [
+    "No real screen reader or physical device was used; C30/C31 remain pending."
+  ]
+}

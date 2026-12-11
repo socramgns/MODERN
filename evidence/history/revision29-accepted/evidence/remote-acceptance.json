@@ -1,0 +1,383 @@
+{
+  "schema": "ygo-r29-bound-remote-ci/v1",
+  "observedAt": "2026-12-11T03:04:13.869793+00:00",
+  "pass": true,
+  "preNativeGateChecksPassed": true,
+  "sourceCommit": "6b95cf8bf4374cc0b25eeaee2e35912678b6a92b",
+  "run": "48694056891",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/48694056891",
+  "buildId": "ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2",
+  "htmlSha256": "4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d",
+  "expectedGroups": 123,
+  "checks": {
+    "exact_frozen_verification_workflow_observed": true,
+    "expected_repository_branch_and_trigger_observed": true,
+    "run_completed": true,
+    "run_success": true,
+    "verify_job_success": true,
+    "publisher_job_success": true,
+    "verify_check_success": true,
+    "exactly_one_bound_compact_annotation": true,
+    "compact_schema": true,
+    "compact_pass": true,
+    "source_commit_matches": true,
+    "source_run_matches": true,
+    "build_matches": true,
+    "html_sha_matches": true,
+    "groups_match": true,
+    "expected_groups_match": true,
+    "all_groups_pass": true,
+    "build_binding_matches": true,
+    "raw_report_hash_announced": true,
+    "source_proof_matches_committed_bytes": true,
+    "source_proof_has_required_groups": true,
+    "source_proof_identity_and_inventory_match_binding": true,
+    "exact_bound_frozen_source_review_passed": true,
+    "committed_source_hash:.gitattributes": true,
+    "committed_source_hash:.github/workflows/diagnose-compatibility.yml": true,
+    "committed_source_hash:.github/workflows/verify-html.yml": true,
+    "committed_source_hash:evidence/revision29/local/build-manifest.json": true,
+    "committed_source_hash:evidence/revision29/local/release25-browser-r29-results.json": true,
+    "committed_source_hash:evidence/revision29/research/manifest.json": true,
+    "committed_source_hash:evidence/revision29/research/verify_research.py": true,
+    "committed_source_hash:manifest.json": true,
+    "committed_source_hash:src/app/app-updater.js": true,
+    "committed_source_hash:src/app/banlist-updater.js": true,
+    "committed_source_hash:src/app/catalog-updater.js": true,
+    "committed_source_hash:src/app/catalog.js": true,
+    "committed_source_hash:src/app/format-editor.js": true,
+    "committed_source_hash:src/app/formats.js": true,
+    "committed_source_hash:src/app/ui-state.js": true,
+    "committed_source_hash:src/app/update-store.js": true,
+    "committed_source_hash:src/app/updates.js": true,
+    "committed_source_hash:src/data/official-context-verification.json": true,
+    "committed_source_hash:src/data/official/tcg-2026-10-19-receipt.json": true,
+    "committed_source_hash:src/data/official/tcg-2026-10-19.html": true,
+    "committed_source_hash:src/data/review/format-source-register-r23.json": true,
+    "committed_source_hash:src/data/review/revision28/official-tcg-comparison-2026-12-04.json": true,
+    "committed_source_hash:src/modules/085-ygo-alpha-1216-canonical-release.js": true,
+    "committed_source_hash:src/scripts/script-00.js": true,
+    "committed_source_hash:src/scripts/script-02.js": true,
+    "committed_source_hash:src/template.html": true,
+    "committed_source_hash:tests/app_updates.cjs": true,
+    "committed_source_hash:tests/banlist_updates.cjs": true,
+    "committed_source_hash:tests/browser_offline.py": true,
+    "committed_source_hash:tests/catalog_runtime_updates.cjs": true,
+    "committed_source_hash:tests/catalog_updater.cjs": true,
+    "committed_source_hash:tests/compatibility_browser.py": true,
+    "committed_source_hash:tests/compatibility_diagnostic.py": true,
+    "committed_source_hash:tests/format_context_r28_browser.py": true,
+    "committed_source_hash:tests/format_event_r28.cjs": true,
+    "committed_source_hash:tests/format_snapshot_r28.cjs": true,
+    "committed_source_hash:tests/official_context_build.py": true,
+    "committed_source_hash:tests/publish_update_feed.py": true,
+    "committed_source_hash:tests/release25_browser.py": true,
+    "committed_source_hash:tests/run_all.py": true,
+    "committed_source_hash:tests/snapshot_identity_r28.cjs": true,
+    "committed_source_hash:tests/traditional_backups_r29.cjs": true,
+    "committed_source_hash:tests/traditional_ui_r29.py": true,
+    "committed_source_hash:tests/traditional_updates_r29.cjs": true,
+    "committed_source_hash:tests/update_store_r29.cjs": true,
+    "committed_source_hash:tests/updates_manager.cjs": true,
+    "committed_source_hash:tools/publish_update_feed.py": true,
+    "committed_runner_hash_matches": true,
+    "gate:exactly_three_real_engine_startup_annotations": true,
+    "gate:exactly_one_native_offline_control": true,
+    "gate:exactly_one_git_runtime_control": true,
+    "gate:all_seven_native_offline_http_controls_pass": true,
+    "gate:native_git_workspace_control_pass": true,
+    "gate:strict_cross_browser_command_retained_in_successful_reviewed_workflow": true,
+    "native_gate_subprocess_succeeded": true,
+    "all_native_gate_flags_verified": true
+  },
+  "compactCiResult": {
+    "schema": "ygo-ci-result-summary/v1",
+    "pass": true,
+    "buildId": "ab28d210fb9d890e34fc36260e226033f7da6e6001b61e1e44b20770b356d7b2",
+    "htmlSha256": "4642499043215b7d6d73976de0dbaebe1946e73777e1bac448ccc6bfb65a912d",
+    "groups": 123,
+    "expectedGroups": 123,
+    "failed": [],
+    "buildBindingMatches": true,
+    "rawReportSha256": "166f451b0812b1169c36e4914bcc7efda5c34de55521791a379aa1f06bb49077",
+    "sourceCommit": "6b95cf8bf4374cc0b25eeaee2e35912678b6a92b",
+    "sourceRun": "48694056891"
+  },
+  "nativeRunStatus": {
+    "status": "completed",
+    "conclusion": "success",
+    "headSha": "6b95cf8bf4374cc0b25eeaee2e35912678b6a92b",
+    "url": "https://github.com/socramgns/MODERN/actions/runs/48694056891",
+    "createdAt": "2026-12-11T01:55:32Z",
+    "updatedAt": "2026-12-11T03:04:07Z",
+    "workflowPath": ".github/workflows/verify-html.yml",
+    "workflowId": 397854820,
+    "headBranch": "entrega/analizador-yugioh-estable29",
+    "event": "push",
+    "repository": "socramgns/MODERN"
+  },
+  "jobs": [
+    {
+      "id": 149676534030,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T01:55:36Z",
+          "completed_at": "2026-12-11T01:55:37Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T01:55:38Z",
+          "completed_at": "2026-12-11T01:56:02Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T01:56:02Z",
+          "completed_at": "2026-12-11T01:56:06Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T01:56:06Z",
+          "completed_at": "2026-12-11T01:56:07Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T01:56:07Z",
+          "completed_at": "2026-12-11T01:56:07Z"
+        },
+        {
+          "name": "Instalar dependencias Python de comprobación",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T01:56:07Z",
+          "completed_at": "2026-12-11T01:56:10Z"
+        },
+        {
+          "name": "Verificar dependencias del sistema para los tres motores",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T01:56:10Z",
+          "completed_at": "2026-12-11T01:56:14Z"
+        },
+        {
+          "name": "Preparar Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T01:56:14Z",
+          "completed_at": "2026-12-11T01:56:14Z"
+        },
+        {
+          "name": "Preparar Firefox",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T01:56:14Z",
+          "completed_at": "2026-12-11T01:56:15Z"
+        },
+        {
+          "name": "Preparar WebKit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T01:56:15Z",
+          "completed_at": "2026-12-11T01:56:15Z"
+        },
+        {
+          "name": "Registrar la ruta de Chromium para las pruebas existentes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T01:56:15Z",
+          "completed_at": "2026-12-11T01:56:17Z"
+        },
+        {
+          "name": "Recuperar la fuente técnica fijada y comprobar idempotencia",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-11T01:56:17Z",
+          "completed_at": "2026-12-11T01:56:21Z"
+        },
+        {
+          "name": "Compilar y comparar el HTML publicado",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-11T01:56:21Z",
+          "completed_at": "2026-12-11T01:56:25Z"
+        },
+        {
+          "name": "Ejecutar pruebas del entregable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-11T01:56:25Z",
+          "completed_at": "2026-12-11T03:01:01Z"
+        },
+        {
+          "name": "Exigir comprobación entre motores",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-11T03:01:01Z",
+          "completed_at": "2026-12-11T03:03:45Z"
+        },
+        {
+          "name": "Publicar el resultado vinculado de CI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-11T03:03:45Z",
+          "completed_at": "2026-12-11T03:03:45Z"
+        },
+        {
+          "name": "Guardar los informes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-11T03:03:45Z",
+          "completed_at": "2026-12-11T03:03:47Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-11T03:03:47Z",
+          "completed_at": "2026-12-11T03:03:48Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-11T03:03:48Z",
+          "completed_at": "2026-12-11T03:03:48Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-11T03:03:48Z",
+          "completed_at": "2026-12-11T03:03:48Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-11T03:03:48Z",
+          "completed_at": "2026-12-11T03:03:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-11T03:03:49Z",
+          "completed_at": "2026-12-11T03:03:49Z"
+        }
+      ]
+    },
+    {
+      "id": 149706876058,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T03:03:54Z",
+          "completed_at": "2026-12-11T03:03:55Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T03:03:55Z",
+          "completed_at": "2026-12-11T03:03:58Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T03:03:58Z",
+          "completed_at": "2026-12-11T03:03:59Z"
+        },
+        {
+          "name": "Publicar el HTML verificado en el canal dedicado",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T03:03:59Z",
+          "completed_at": "2026-12-11T03:04:04Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T03:04:04Z",
+          "completed_at": "2026-12-11T03:04:05Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T03:04:05Z",
+          "completed_at": "2026-12-11T03:04:05Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T03:04:05Z",
+          "completed_at": "2026-12-11T03:04:05Z"
+        }
+      ]
+    }
+  ],
+  "fullRawRemoteReportDownloaded": false,
+  "upstreamRawReportHashRecomputed": false,
+  "feedPublicationBytesVerified": false,
+  "limitations": [
+    "Bound compact annotation and reviewed runner/workflow; complete raw report not downloaded.",
+    "Successful publisher job is not an independent verification of the published feed bytes."
+  ],
+  "nativeGateReviewPassed": true,
+  "runtimeGateEvidence": "/workspace/r29-validation/ci/native-gates-review.json",
+  "nativeEngineStartupsVerified": true,
+  "nativeOfflineHttpControlVerified": true,
+  "nativeGitWorkspaceVerified": true,
+  "feedPublicationBytesVerifiedSeparately": true,
+  "separateFeedEvidence": "revision29/published-feed/receipt.json"
+}

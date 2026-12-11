@@ -23,13 +23,56 @@ function readLibrary(){const raw=localStorage.getItem(LIBRARY_KEY);if(!raw)retur
 function library(){return clone(readLibrary().map(x=>({id:x.id,name:x.deck.name,format:x.deck.fmt,savedAt:x.savedAt})));}
 function saveNamed(name){const value=exportDeck();if(name!==undefined)value.name=String(name).trim();if(!value.name)throw Error('Escribe un nombre para guardar la baraja.');const all=readLibrary(),prior=all.findIndex(x=>x.deck.name.trim().toLowerCase()===value.name.trim().toLowerCase()&&W.YGOFormats.keyOf(x.deck.fmt)===W.YGOFormats.keyOf(value.fmt)),entry={id:prior>=0?all[prior].id:(W.crypto?.randomUUID?.()||'format-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)),savedAt:new Date().toISOString(),deck:value};if(prior>=0)all[prior]=entry;else all.push(entry);if(all.length>100)throw Error('La biblioteca admite hasta 100 barajas. Exporta una copia antes de ampliarla.');const serialized=JSON.stringify(all);if(serialized.length>2*1024*1024)throw Error('La biblioteca supera 2 MB; exporta la baraja en JSON.');const previous=localStorage.getItem(LIBRARY_KEY);try{localStorage.setItem(LIBRARY_KEY,serialized);if(localStorage.getItem(LIBRARY_KEY)!==serialized)throw Error('No se confirmó la escritura.');}catch(error){if(previous!==null)try{localStorage.setItem(LIBRARY_KEY,previous)}catch(_){}throw error;}paintLibrary();message('Baraja guardada con zonas y contexto de '+value.fmt+'.');return{id:entry.id,saved:true,replaced:prior>=0};}
 async function loadNamed(id){const entry=readLibrary().find(x=>x.id===id);if(!entry)throw Error('Baraja guardada no encontrada.');return importDeck(entry.deck);}
-async function setEntry(zone,id,quantity){if(!ZONES.includes(zone))throw Error('Zona desconocida.');const passcode=Number(id),qty=Number(quantity);if(!Number.isSafeInteger(passcode)||passcode<=0||!Number.isSafeInteger(qty)||qty<0||qty>60)throw Error('Passcode o cantidad inválidos.');const card=W.YGODataCatalog.rulesCard(passcode);if(!card)throw Error('El passcode no está en el catálogo.');const skill=!!(Number(card.typeBits)&0x8000000);if(zone==='skills'&&!skill)throw Error('Esta identidad no es una Skill.');if(zone!=='skills'&&skill)throw Error('Las Skills se añaden a su zona independiente.');const value=compact(),cards=value.deckState[zone].filter(c=>Number(c.id)!==passcode);if(qty)cards.push({id:passcode,qty});value.deckState[zone]=cards;return importDeck(value);}
+async function setEntry(zone,id,quantity){
+ if(!ZONES.includes(zone))throw Error('Zona desconocida.');
+ const passcode=Number(id),qty=Number(quantity);if(!Number.isSafeInteger(passcode)||passcode<=0||!Number.isSafeInteger(qty)||qty<0||qty>60)throw Error('Passcode o cantidad inválidos.');
+ const card=W.YGODataCatalog.rulesCard(passcode);if(!card)throw Error('El passcode no está en el catálogo.');
+ const skill=!!(Number(card.typeBits)&0x8000000),policy=W.YGOFormats.policies[key()];
+ if(zone==='skills'&&!skill)throw Error('Esta identidad no es una Skill.');
+ if(qty>0&&zone!=='skills'&&skill&&!(zone==='side'&&policy?.sideSkills))throw Error('Las Skills sólo se añaden a su zona independiente o al Side de un formato que las admita.');
+ const value=compact(),cards=value.deckState[zone],index=cards.findIndex(c=>Number(c.id)===passcode);
+ // Editing a quantity keeps this identity's declared print, Legend, dates and
+ // construction evidence. It also keeps the row's place in the chosen zone.
+ if(!qty)value.deckState[zone]=cards.filter(c=>Number(c.id)!==passcode);
+ else if(index>=0){cards[index]={...cards[index],qty};value.deckState[zone]=cards.filter((row,n)=>n===index||Number(row.id)!==passcode);}
+ else cards.push({id:passcode,qty});
+ return importDeck(value);
+}
 const addSkill=id=>setEntry('skills',id,1);
 function paintLibrary(){const select=$('ygoFormatLibrary');if(!select)return;const selected=select.value;select.replaceChildren();const blank=node('option','Selecciona una baraja guardada');blank.value='';select.append(blank);try{for(const x of library()){const option=node('option',`${x.name} · ${x.format}`);option.value=x.id;select.append(option)}select.value=selected;}catch(error){message(error.message);}}
+function paintQuantityRows(value,zone){
+ const body=$('ygoFormatRows'),active=D.activeElement,oldInputs=[...body.querySelectorAll('input[data-passcode]')],focused=oldInputs.includes(active)?{id:active.dataset.passcode,index:oldInputs.indexOf(active)}:null;
+ const oldRows=new Map([...body.children].map(row=>[row.dataset.quantityKey,row])),desired=[],occurrences=new Map();
+ for(const c of value.deckState[zone]){
+  const passcode=String(c.id),occurrence=occurrences.get(passcode)||0;occurrences.set(passcode,occurrence+1);
+  const identity=zone+':'+passcode+':'+occurrence;let tr=oldRows.get(identity);
+  if(!tr){
+   tr=node('tr');tr.dataset.quantityKey=identity;
+   const label=node('td'),id=node('td'),cell=node('td'),input=node('input');
+   input.type='number';input.min='0';input.max='60';input.dataset.passcode=passcode;
+   input.addEventListener('change',()=>safe(async()=>{
+    const attempted=input.value;
+    try{await setEntry(zone,c.id,Number(attempted));}
+    catch(error){const current=compact().deckState[zone].find(row=>Number(row.id)===Number(c.id));if(current&&input.isConnected&&input.value===attempted)input.value=String(current.qty);throw error;}
+   })());cell.append(input);tr.append(label,id,cell);
+  }
+  const card=W.YGODataCatalog.lookup(c.id),label=card?.name||passcode,input=tr.querySelector('input');
+  if(tr.children[0].textContent!==label)tr.children[0].textContent=label;
+  if(tr.children[1].textContent!==passcode)tr.children[1].textContent=passcode;
+  if(D.activeElement!==input||input.dataset.quantity!==String(c.qty))input.value=String(c.qty);
+  input.dataset.quantity=String(c.qty);input.setAttribute('aria-label','Cantidad de '+label);desired.push(tr);
+ }
+ // Leave unchanged rows connected, so a refresh cannot blur and commit a
+ // draft quantity. Only structural changes move or remove a row.
+ for(let i=0;i<desired.length;i++)if(body.children[i]!==desired[i])body.insertBefore(desired[i],body.children[i]||null);
+ const retained=new Set(desired);for(const tr of [...body.children])if(!retained.has(tr))tr.remove();
+ if(focused&&D.activeElement===D.body){const inputs=[...body.querySelectorAll('input[data-passcode]')],target=inputs.find(input=>input.dataset.passcode===focused.id)||inputs[Math.min(focused.index,inputs.length-1)]||$('ygoFormatZone');target?.focus({preventScroll:true});}
+}
 function paint(){if(!mounted)return;const value=compact(),policy=W.YGOFormats.policies[key()],audit=W.YGOUIState.last?.formatsAudit,limits=W.YGOUIState.sessionCapacity(value),counts=W.YGOUIState.last?.counts||{};for(const [id,z,label] of [['mainCount','main','Main'],['extraCount','extra','Extra'],['sideCount','side','Side']])if($(id))$(id).textContent=`${counts[z]||0}/${z==='main'?policy.mainMin+'–'+policy.mainMax:z==='extra'&&policy.extraUnlimited?'sin límite de formato':limits[z]}`;
  $('ygoFormatEditorSummary').textContent=`${value.fmt} · Main ${counts.main||0} · Extra ${counts.extra||0} · Side ${counts.side||0} · Skills ${counts.skills||0}. ${audit?.errors?.length||0} incidencias; ${audit?.pending?.length||0} datos o reglas pendientes.`;
  $('ygoFormatEditorLimits').textContent=policy.extraUnlimited?'El Fusion Deck GOAT no tiene límite de formato; este editor aplica un tope técnico de 1000 copias para transportar y recuperar la baraja.':'La recuperación respeta los límites declarados del formato. Skills y condiciones especiales necesitan contexto verificable.';
- const zone=$('ygoFormatZone').value,body=$('ygoFormatRows');body.replaceChildren();for(const c of value.deckState[zone]){const tr=node('tr'),card=W.YGODataCatalog.lookup(c.id),label=node('td',card?.name||String(c.id)),id=node('td',c.id),q=node('td'),input=node('input');input.type='number';input.min='0';input.max='60';input.value=String(c.qty);input.setAttribute('aria-label','Cantidad de '+(card?.name||c.id));input.addEventListener('change',()=>safe(()=>setEntry(zone,c.id,Number(input.value)))());q.append(input);tr.append(label,id,q);body.append(tr);}const skillLabel=$('ygoFormatSkillContext');skillLabel.textContent=policy.skills?`Este formato admite ${policy.skills} Skill activa fuera del Main. Su efecto de construcción y la disponibilidad de cartas requieren contexto; seleccionar una Skill no los certifica.`:'Este formato no admite una Skill activa.';
+ paintQuantityRows(value,$('ygoFormatZone').value);
+ const skillLabel=$('ygoFormatSkillContext');skillLabel.textContent=(policy.skills?`Este formato admite ${policy.skills} Skill activa fuera del Main. Su efecto de construcción y la disponibilidad de cartas requieren contexto; seleccionar una Skill no los certifica.`:'Este formato no admite una Skill activa.')+(policy.sideSkills?' También puedes editar Skills en el Side; sus copias cuentan dentro del límite de Side.':'');
  $('ygoFormatSkill').disabled=!policy.skills;$('ygoFormatAddSkill').disabled=!policy.skills;
 }
 function contextJSON(value,depth=0){if(depth>30)throw Error('El contexto supera la profundidad admitida.');if(value===null||typeof value==='boolean'||typeof value==='string')return value;if(typeof value==='number'){if(!Number.isFinite(value))throw Error('El contexto contiene un número no finito.');return value;}if(Array.isArray(value)){if(value.length>100000||Object.keys(value).length!==value.length)throw Error('Lista de contexto inválida.');return value.map(x=>contextJSON(x,depth+1));}if(!value||typeof value!=='object'||Object.prototype.toString.call(value)!=='[object Object]')throw Error('El contexto sólo admite datos JSON.');const result={};for(const name of Object.keys(value)){if(['__proto__','prototype','constructor'].includes(name))throw Error('Clave reservada en el contexto.');const property=Object.getOwnPropertyDescriptor(value,name);if(property.get||property.set)throw Error('El contexto no admite propiedades ejecutables.');result[name]=contextJSON(property.value,depth+1);}return result;}

@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "priorCommands": 121,
+  "allPriorArgumentsAndOrderPreserved": true,
+  "newCommands": [
+    "side_skills_editor_r30",
+    "card_keyboard_r30"
+  ],
+  "totalCommands": 123,
+  "expectedGroups": 125
+}

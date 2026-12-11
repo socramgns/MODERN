@@ -56,7 +56,29 @@ function syncSelections(){
  for(const[index,button]of [...D.querySelectorAll('.lab-tabs .lab-tab')].entries()){
   const target=['lab-db','lab-ban'][index];if(target&&D.getElementById(target))setAttribute(button,'aria-controls',target);}
 }
-function sync(){scheduled=false;syncSelections();syncModals();syncRegions();syncDisabledReasons();}
+const cardControlSelector='#catalog .card-info[role="button"],#deckList .visual-card-wrap[role="button"],#dbResults .db-card[role="button"],#comboDeckCards .combo-card[role="button"]';
+function syncCardControls(){
+ for(const item of D.querySelectorAll('#catalog .catalog-draggable')){
+  const name=item.querySelector('.card-name')?.textContent.trim()||'la carta',details=item.querySelector('.card-info'),add=item.querySelector('.ygo-catalog-add');
+  if(details){setAttribute(details,'role','button');setAttribute(details,'tabindex','0');setAttribute(details,'aria-label','Ver detalles de '+name);setAttribute(details,'aria-controls','selectedCardDetail');}
+  setAttribute(add,'aria-label','Añadir '+name+' a la zona activa');
+ }
+ for(const item of D.querySelectorAll('#deckList .visual-card-wrap')){
+  const id=Number(item.dataset.ygoCardId),name=item.querySelector('img')?.alt?.trim()||W.YGODataCatalog?.lookup?.(id)?.name||(id?'la carta '+id:'la carta');
+  setAttribute(item,'role','button');setAttribute(item,'tabindex','0');setAttribute(item,'aria-label','Ver detalles de '+name);setAttribute(item,'aria-controls','selectedCardDetail');
+ }
+}
+function retainCatalogueAddFocus(event){
+ const button=event.target.closest?.('#catalog .ygo-catalog-add');
+ if(!button||D.activeElement!==button)return;
+ const name=button.closest('.catalog-draggable')?.querySelector('.card-name')?.textContent;
+ Promise.resolve().then(()=>{
+  if(button.isConnected||D.activeElement!==D.body||!name)return;
+  const row=[...D.querySelectorAll('#catalog .catalog-draggable')].find(item=>item.querySelector('.card-name')?.textContent===name);
+  row?.querySelector('.ygo-catalog-add')?.focus({preventScroll:true});
+ });
+}
+function sync(){scheduled=false;syncSelections();syncCardControls();syncModals();syncRegions();syncDisabledReasons();}
 function schedule(){if(!scheduled){scheduled=true;W.requestAnimationFrame(sync);}}
 function syncRegions(){for(const id of regions){const element=D.getElementById(id);if(element)setAttribute(element,'data-ygo-accessible-region','true');}}
 function registerRegion(id){if(typeof id!=='string'||!/^[-\w:]{1,100}$/.test(id))throw Error('ACCESSIBILITY_REGION_ID_REQUIRED');regions.add(id);schedule();return id;}
@@ -122,6 +144,13 @@ function presentationStyle(){const style=D.createElement('style');style.id='ygoA
  }
  `;D.head.append(style);}
 function keydown(event){
+ // Legacy cards use click listeners or inline key handlers. Handle activation
+ // once in capture, including Space's default scrolling and held-key repeats.
+ // Native catalogue add buttons keep their own native keyboard activation.
+ const card=event.target.closest?.(cardControlSelector);
+ if(!activeModal&&card===event.target&&(event.key==='Enter'||event.key===' ')){
+  event.preventDefault();event.stopPropagation();if(!event.repeat)card.click();return;
+ }
  if(!activeModal)return;
  if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeModal();return;}
  if(event.key!=='Tab')return;
@@ -134,6 +163,7 @@ function keydown(event){
 function install(){
  if(installed)return;installed=true;
  D.addEventListener('keydown',keydown,true);
+ D.addEventListener('click',retainCatalogueAddFocus,true);
  D.addEventListener('focusin',event=>{if(activeModal&&!activeModal.contains(event.target))firstFocus(activeModal);
   else if(!activeModal&&!event.target.closest?.(MODALS))lastOutsideFocus=event.target;},true);
  D.addEventListener('click',event=>{

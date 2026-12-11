@@ -1,0 +1,114 @@
+{
+  "schema": "ygo-r30-side-skills-editor-validation/v1",
+  "pass": true,
+  "buildId": "1de3672353e3256c2f5c1834e087554d035362079eefb23f32047c16a74dd178",
+  "htmlSha256": "053ed8b8e6df027a93acbdec32dffe5cd622d0f6e6e9a701d88d2891854014a2",
+  "artifactMode": "DELIVERED_BYTES",
+  "checks": [
+    {
+      "name": "bound_delivered_build_and_catalogue",
+      "pass": true
+    },
+    {
+      "name": "visible_editor_adds_speed_side_skill",
+      "pass": true
+    },
+    {
+      "name": "side_skill_keeps_main_active_skill_and_context",
+      "pass": true
+    },
+    {
+      "name": "existing_policy_counts_side_skill_without_card_deck_error",
+      "pass": true
+    },
+    {
+      "name": "active_skill_and_side_skill_are_independent",
+      "pass": true
+    },
+    {
+      "name": "side_quantity_preserves_order_evidence_other_zones_and_context",
+      "pass": true
+    },
+    {
+      "name": "quantity_repaint_retains_same_card_focus",
+      "pass": true
+    },
+    {
+      "name": "deleting_first_row_moves_focus_to_next_card",
+      "pass": true
+    },
+    {
+      "name": "deleting_last_row_moves_focus_to_previous_card",
+      "pass": true
+    },
+    {
+      "name": "deleting_only_row_moves_focus_to_zone_selector",
+      "pass": true
+    },
+    {
+      "name": "side_deletions_keep_active_skill_and_context",
+      "pass": true
+    },
+    {
+      "name": "async_update_does_not_steal_focus_moved_elsewhere",
+      "pass": true
+    },
+    {
+      "name": "uncommitted_quantity_draft_and_focus_survive_unrelated_refresh",
+      "pass": true
+    },
+    {
+      "name": "capacity_failure_preserves_deck_and_repairs_displayed_quantity",
+      "pass": true
+    },
+    {
+      "name": "capacity_failure_keeps_quantity_focus",
+      "pass": true
+    },
+    {
+      "name": "ordinary_quantity_edit_preserves_all_identity_evidence_and_position",
+      "pass": true
+    },
+    {
+      "name": "json_download_preserves_side_skills_and_declared_evidence",
+      "pass": true
+    },
+    {
+      "name": "session_saves_side_and_active_skills",
+      "pass": true
+    },
+    {
+      "name": "session_reload_keeps_side_skills_active_skill_evidence_and_context",
+      "pass": true
+    },
+    {
+      "name": "speed_skill_main_and_extra_rejections_do_not_mutate",
+      "pass": true
+    },
+    {
+      "name": "tcg_side_skill_rejection_preserves_entire_deck",
+      "pass": true
+    },
+    {
+      "name": "tcg_invalid_imported_side_skill_can_be_removed_safely",
+      "pass": true
+    },
+    {
+      "name": "duelLinksSpeed_side_skill_rejection_preserves_entire_deck",
+      "pass": true
+    },
+    {
+      "name": "no_unhandled_page_errors",
+      "pass": true
+    }
+  ],
+  "pageErrors": [],
+  "sourceInjection": false,
+  "controlledReadyPromiseScheduling": true,
+  "assistiveTechnologyTested": false,
+  "physicalDevicesTested": false,
+  "limitations": [
+    "Synthetic declared event and print evidence; no official availability or new format certification.",
+    "Automated keyboard focus and native browser checks; no actual screen-reader operator or physical-device assessment."
+  ]
+}

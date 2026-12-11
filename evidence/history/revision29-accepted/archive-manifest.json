@@ -1,0 +1,51 @@
+{
+  "schema": "ygo-accepted-documents-archive/v1",
+  "sourceDocumentationCommit": "77f01b3b87cdd531380cad3941b0d33a42e0089e",
+  "acceptedSourceCommit": "6b95cf8bf4374cc0b25eeaee2e35912678b6a92b",
+  "revision": "2026.12-stable.29",
+  "files": [
+    {
+      "sourcePath": "README.md",
+      "archivePath": "evidence/history/revision29-accepted/README.md",
+      "sha256": "5479154eaac6380118bdda8b9c5706f1b926a48ef2d650888059b57cd92fed97",
+      "bytes": 2059
+    },
+    {
+      "sourcePath": "docs/DESARROLLO.md",
+      "archivePath": "evidence/history/revision29-accepted/docs/DESARROLLO.md",
+      "sha256": "ec9a2d0f614db6410350535ca8728c5b2a144991c71357f90a13f523689ae4a3",
+      "bytes": 2455
+    },
+    {
+      "sourcePath": "docs/ESTADO_PROYECTO.md",
+      "archivePath": "evidence/history/revision29-accepted/docs/ESTADO_PROYECTO.md",
+      "sha256": "180e5cf27e35da09040425f17c77417b51756dfb41dc57422df3b8a6986f2f41",
+      "bytes": 2140
+    },
+    {
+      "sourcePath": "evidence/README.md",
+      "archivePath": "evidence/history/revision29-accepted/evidence/README.md",
+      "sha256": "bcd8f4884bc8f018d45a0d9260f546bc39bf02c183b3041174461710504646e4",
+      "bytes": 2253
+    },
+    {
+      "sourcePath": "evidence/project-criteria.json",
+      "archivePath": "evidence/history/revision29-accepted/evidence/project-criteria.json",
+      "sha256": "b464e3d9d39e032dd0d47ba10dfb4a5e5cd5ffa95950bbfd988a7760e580962e",
+      "bytes": 12838
+    },
+    {
+      "sourcePath": "evidence/release-acceptance.json",
+      "archivePath": "evidence/history/revision29-accepted/evidence/release-acceptance.json",
+      "sha256": "1e00c657206a108c9763054faadd5ea0f63b57dc1673255eb04c5ded792c4896",
+      "bytes": 1956
+    },
+    {
+      "sourcePath": "evidence/remote-acceptance.json",
+      "archivePath": "evidence/history/revision29-accepted/evidence/remote-acceptance.json",
+      "sha256": "c2842fe16741931eb410019c6ab351ccbc740c684b2608f71bbdf67740071a51",
+      "bytes": 14612
+    }
+  ],
+  "pass": true
+}
