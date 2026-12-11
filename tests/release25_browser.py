@@ -415,17 +415,23 @@ def run(url=None, evidence_dir=None, fixtures_dir=None, catalog_dir=None):
             backup_path = evidence_dir / 'release25-updates-export.json'
             backup_path.write_bytes(encoded(backup) + b'\n')
             exports.append(str(backup_path))
+            exported_formats = {row['format']: row['snapshot'] for row in backup['formats']}
+            derived = page.evaluate('''formats=>YGOFormats.validateTraditionalDerivation(
+                formats.tcgTraditional,formats.tcg)''', exported_formats)
             check('gui_exports_catalogue_lists_and_settings_with_integrity',
                   backup['schema'] == 'ygo-analyzer-update-backup/v1' and backup['catalogue']['sourceCommit'] == CATALOGUE_COMMIT
-                  and len(backup['formats']) == 3 and backup['settings'] == {'automatic': False}
+                  and len(backup['formats']) == 4 and set(exported_formats) == {'tcg', 'tcgTraditional', 'ocg', 'goat'}
+                  and derived['pass'] is True
+                  and exported_formats['tcgTraditional']['derivation']['identity'] == exported_formats['tcg']['identity']
+                  and backup['settings'] == {'automatic': False}
                   and backup['officialSourceCertified'] is False)
             latest = read(page)
             latest_deck = identities(latest['deck'])
             latest_hash = latest['catalogue']['cardsSha256']
             persisted = native_storage_digest(page)
-            check('real_indexeddb_contains_catalogue_three_formats_application_and_settings',
+            check('real_indexeddb_contains_catalogue_four_formats_application_and_settings',
                   persisted['durable'] is True and persisted['database'] == 'YGO_RUNTIME_UPDATES_V1'
-                  and {'catalogue', 'formats:tcg', 'formats:ocg', 'formats:goat', 'application', 'settings'}.issubset(persisted['channels']))
+                  and {'catalogue', 'formats:tcg', 'formats:tcgTraditional', 'formats:ocg', 'formats:goat', 'application', 'settings'}.issubset(persisted['channels']))
 
             page.close()
             # A fresh Page has no application globals; only the origin's native storage survives.
