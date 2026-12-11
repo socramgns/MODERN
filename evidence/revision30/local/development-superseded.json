@@ -1,0 +1,15 @@
+{
+  "schema": "ygo-r30-development-attempt-status/v1",
+  "pass": false,
+  "acceptedAsFinalValidation": false,
+  "originalBuildId": "2a7f086e814e70549dde0c8342a660b43d1df76e87dd7fb890a3fe3ba25abf3d",
+  "artifactHashAtEnd": "053ed8b8e6df027a93acbdec32dffe5cd622d0f6e6e9a701d88d2891854014a2",
+  "originalGroups": 81,
+  "nodeGroupsPassed": 71,
+  "failedGroups": [
+    "side_skills_editor_r30",
+    "traditional_ui_r29",
+    "artifact_unchanged"
+  ],
+  "reason": "Development source/HTML changed while this exploratory subset was running; it is retained as failed and superseded. Final acceptance uses the separate frozen commit and CI125, plus final exact-byte focused reports."
+}

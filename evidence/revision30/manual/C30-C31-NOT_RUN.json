@@ -1,0 +1,64 @@
+{
+  "schema": "ygo-manual-device-accessibility/v1",
+  "buildId": "1de3672353e3256c2f5c1834e087554d035362079eefb23f32047c16a74dd178",
+  "htmlSha256": "053ed8b8e6df027a93acbdec32dffe5cd622d0f6e6e9a701d88d2891854014a2",
+  "testedAt": null,
+  "testerAlias": "",
+  "environment": {
+    "deviceKind": null,
+    "deviceModel": "",
+    "os": "",
+    "osVersion": "",
+    "browser": "",
+    "browserVersion": "",
+    "physicalDeviceConfirmed": false,
+    "emulationUsed": false,
+    "assistiveTechnology": {
+      "name": "NONE",
+      "version": null,
+      "actualUse": false
+    }
+  },
+  "performedByReporter": false,
+  "flows": [
+    {
+      "id": "open-import",
+      "tasks": [
+        "Abrir el HTML descargado e importar JSON o YDK.",
+        "Revisar Main, Extra y Side, nombres de controles y mensajes del selector de archivos.",
+        "Editar una Skill del Side de Speed Duel sin cambiar la Skill activa, otras cartas ni el contexto declarado."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    },
+    {
+      "id": "play-save-resume",
+      "tasks": [
+        "Cargar un ejemplo físico, ejecutar sus pasos, comprobar objetivo y replay.",
+        "Deshacer, exportar y reanudar; rechazar un informe inválido conservando la partida."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    },
+    {
+      "id": "keyboard-assistive",
+      "tasks": [
+        "Recorrer controles sin ratón; comprobar saltos, foco, selección y diálogos.",
+        "Si se usa un lector, registrar anuncios reales; probar contraste, movimiento y ampliación.",
+        "Operar la vinculación de Traditional con el lector y verificar anuncios, descripciones y conservación del contexto declarado.",
+        "Escribir una cantidad sin confirmarla y comprobar que un refresco no pierde ni confirma el borrador; revisar rechazo y recuperación del valor inválido.",
+        "Abrir detalles y añadir cartas mediante Enter/Espacio, escuchar sus nombres y comprobar foco y ausencia de desplazamiento involuntario."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    }
+  ],
+  "limitations": [
+    "Plantilla preparada para los bytes identificados; ninguna tarea manual se ha ejecutado. No acredita tecnología de asistencia ni dispositivo físico.",
+    "Recalcular build y SHA-256 antes de ejecutar. Completar versiones, fecha y observaciones solamente después de uso real.",
+    "La ruta HTTP no acredita apertura local file://; una máquina remota virtual no acredita un dispositivo físico."
+  ]
+}

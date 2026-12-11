@@ -1,0 +1,101 @@
+{
+  "schema": "ygo-release-evidence-index/v1",
+  "revision": "2026.12-stable.30",
+  "sourceCommit": "650eb538f0143ef8cab420693d02f045ba3e9db3",
+  "buildId": "1de3672353e3256c2f5c1834e087554d035362079eefb23f32047c16a74dd178",
+  "htmlSha256": "053ed8b8e6df027a93acbdec32dffe5cd622d0f6e6e9a701d88d2891854014a2",
+  "files": [
+    {
+      "path": "evidence/revision30/local/build-manifest.json",
+      "bytes": 9775,
+      "sha256": "98fb926382a15df9a84450b7029a2f4a255abd459aa5b79224ead281cfd46d27"
+    },
+    {
+      "path": "evidence/revision30/local/card-keyboard.json",
+      "bytes": 10225,
+      "sha256": "f1c2316baae577991c780b651da3259b49b40f5dda0320507b35649b944dfc73"
+    },
+    {
+      "path": "evidence/revision30/local/development-superseded.json",
+      "bytes": 677,
+      "sha256": "45904968cf6f2d84d196a8d947b4738c0d84832ce132c803b7407d5dfb75037c"
+    },
+    {
+      "path": "evidence/revision30/local/frozen-source-review.json",
+      "bytes": 4317,
+      "sha256": "22d596e04034ad21ed17061483414741617f2aa683eb220aae0eab16278ff5bd"
+    },
+    {
+      "path": "evidence/revision30/local/live-program-download.json",
+      "bytes": 9677,
+      "sha256": "45818909550dd3c1733fd4eae1b0faf728801f1bde8f29ecd4ea2ee9dbc5e0c3"
+    },
+    {
+      "path": "evidence/revision30/local/live-technical-data.json",
+      "bytes": 1262782,
+      "sha256": "d1f8b475dd20341be8323a16c4acb49e1089b4f445cb4c8150e54c2cfd4d4f6c"
+    },
+    {
+      "path": "evidence/revision30/local/reproducible-build.json",
+      "bytes": 412,
+      "sha256": "44487ccb864d6936a52c5a9b228e3f71beb2d3306762ae4c6e6d9ebfaea0cbd3"
+    },
+    {
+      "path": "evidence/revision30/local/runner-preservation.json",
+      "bytes": 216,
+      "sha256": "82c1936d0f8ff058bd9add6d00c13d172843429b8ecf9241245c37c0481b926e"
+    },
+    {
+      "path": "evidence/revision30/local/side-skills-editor.json",
+      "bytes": 3075,
+      "sha256": "e936676bf3e78f443a2e1cf5cf2be4200ee153c6fe028e5abf221700678c2b1c"
+    },
+    {
+      "path": "evidence/revision30/manual/C30-C31-NOT_RUN.json",
+      "bytes": 2605,
+      "sha256": "b58a074986e4c4b825a6b520a42a82669664460b6da2f38b741bfe88d53ad2dd"
+    },
+    {
+      "path": "evidence/revision30/manual/C30-C31-protocolo-operador.md",
+      "bytes": 8039,
+      "sha256": "b23b945ae678871f3ac248c007b1d3d24b86fd6b418e773413c97541842cee05"
+    },
+    {
+      "path": "evidence/revision30/manual/registro-anuncios-NOT_RUN.csv",
+      "bytes": 2539,
+      "sha256": "90d435b165996b7b2b1b3efbaf219dce84dfaf383802b7b1b7943393dc18e691"
+    },
+    {
+      "path": "evidence/revision30/published-feed/app-version.json",
+      "bytes": 424,
+      "sha256": "fe570b0f9d0df63983afda97c4f9306ea9c22b3961f1b5abfdf38b6ec27a0290"
+    },
+    {
+      "path": "evidence/revision30/published-feed/receipt.json",
+      "bytes": 1867,
+      "sha256": "667c131bca5870870c04720315cd5f27b3e96062b627a91eb6f6593c0ff2ebc0"
+    },
+    {
+      "path": "evidence/revision30/release-status.json",
+      "bytes": 2210,
+      "sha256": "a8a238d9fefe6ceb7d8058e9adc20e790c9350d8dc1acb9d8a2cd2d5b12768f1"
+    },
+    {
+      "path": "evidence/revision30/remote-ci/acceptance.json",
+      "bytes": 2191,
+      "sha256": "ed28c42d7184da43ce7706630fe50dfed039c6ea06ea1bef4c0be127d277ff20"
+    },
+    {
+      "path": "evidence/revision30/remote-ci/compatibility-diagnostic.json",
+      "bytes": 3789,
+      "sha256": "5cfbaffd4b3b4471b9c478adc9cf7c5670d126b84bd1878e2b17360d9d31d299"
+    },
+    {
+      "path": "evidence/revision30/source-proof.json",
+      "bytes": 7045,
+      "sha256": "7f890940af429a0d7da43b7c108a84a9e6f15aefcb370f76552738360be7bf8c"
+    }
+  ],
+  "manualActualUsePerformed": false,
+  "criteriaClosed": []
+}
