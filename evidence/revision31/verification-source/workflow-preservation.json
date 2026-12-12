@@ -1,0 +1,15 @@
+{
+  "schema": "ygo-r31-workflow-preservation/v1",
+  "pass": true,
+  "baseSourceCommit": "650eb538f0143ef8cab420693d02f045ba3e9db3",
+  "onlyMainWorkflowChange": {
+    "step": "Ejecutar pruebas del entregable",
+    "timeoutMinutesBefore": 70,
+    "timeoutMinutesAfter": 85
+  },
+  "diagnosticWorkflowUnchanged": true,
+  "jobTimeoutMinutes": 100,
+  "perSuiteArgumentsBudgetsAndAssertionsUnchanged": true,
+  "nativeStartupOfflineAndCompatibilityGatesRetained": true,
+  "reason": "R30 complete test step consumed about67minutes of70; three new groups and new search branches need execution margin. No failed assertion is suppressed."
+}

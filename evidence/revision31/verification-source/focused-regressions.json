@@ -1,0 +1,47 @@
+{
+  "schema": "ygo-r31-focused-regressions/v1",
+  "pass": true,
+  "scope": "FOCUSED_SOURCE_TESTS_NOT_FULL_CI_ACCEPTANCE",
+  "groups": [
+    {
+      "name": "combo_engine",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 1.86,
+      "cases": 35,
+      "logSha256": "24dc5bd20f6383e10c1b5480083a0499a3b3b33842582c90cf6507ab9b322acc"
+    },
+    {
+      "name": "trigger_order",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 3.21,
+      "cases": 10,
+      "logSha256": "38b6b297248f79c2e5ced81c7f0b40957a8a8f3c3b50b89a154e0b42c98b3066"
+    },
+    {
+      "name": "priority_responses_expanded",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 8.77,
+      "cases": 43,
+      "logSha256": "9cedbb600b638a5429321eeebf41f74545fe0a592c8873f2ed1f9a10e1f20c21"
+    },
+    {
+      "name": "card_profiles_expanded",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 4.19,
+      "cases": 26,
+      "logSha256": "3e8fc15a3230c6dacfffeaaab29e18cbd00fbe2e1c0e61a18c6f23dcc8f50900"
+    },
+    {
+      "name": "coverage",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 0.72,
+      "cases": 19,
+      "logSha256": "b6d1a0ce9049dc04db9962e32d900cb1abc41a31c5d4f90fe8a169bc59080184"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "ygo-r31-stored-reference-review/v1",
+  "pass": true,
+  "references": [
+    {
+      "cardId": 69248256,
+      "role": "CHIXIAO_ON_SYNCHRO_DESTINATIONS",
+      "path": "evidence/flip-references/c69248256.lua",
+      "sha256": "161b95d57726944024f297f5a118afec62f88fdc76d49f907d39c369bf983eda",
+      "bytes": 3368,
+      "receiptPath": "evidence/flip-references/c69248256.lua.receipt.json",
+      "receiptSha256": "68a8df364bc018bcfb73933e7cac5366c64e2a7ffa93c2f66de81de1293c644b",
+      "storedBytesMatchReceipt": true,
+      "sourceRole": "SECONDARY_TECHNICAL_IMPLEMENTATION_REFERENCE",
+      "executedInAnalyzer": false,
+      "originAuthenticatedInThisReview": false,
+      "officialTcgRulingCertified": false
+    },
+    {
+      "cardId": 14558127,
+      "role": "ASH_POSSIBLE_ADD_ELIGIBILITY",
+      "path": "evidence/revision24/references/c14558127.lua",
+      "sha256": "ef52822941d9e63d6b3ed0d7bea58dc8ab440be983a88aa353c36e3e294313ac",
+      "bytes": 1758,
+      "receiptPath": "evidence/revision24/references/c14558127.receipt.json",
+      "receiptSha256": "b2f715b3652054972d1dc37757ff2aa1d5c3c0ccabd73f0601e118dd03c4df7b",
+      "storedBytesMatchReceipt": true,
+      "sourceRole": "SECONDARY_TECHNICAL_IMPLEMENTATION_REFERENCE",
+      "executedInAnalyzer": false,
+      "originAuthenticatedInThisReview": false,
+      "officialTcgRulingCertified": false
+    },
+    {
+      "cardId": 96633955,
+      "role": "EXISTING_CHENGYING_REMOVE_OBSERVATION",
+      "path": "evidence/revision24/references/c96633955.lua",
+      "sha256": "ce7fdc56c5f537f6488a36af144279417fcd0d7f4a23e7379a5f89b7055cb841",
+      "bytes": 3492,
+      "receiptPath": "evidence/revision24/references/c96633955.receipt.json",
+      "receiptSha256": "e838cb4b249d916f2fd998c505e6cd0abc31e3b2d65d26bb02fccff55224306d",
+      "storedBytesMatchReceipt": true,
+      "sourceRole": "SECONDARY_TECHNICAL_IMPLEMENTATION_REFERENCE",
+      "executedInAnalyzer": false,
+      "originAuthenticatedInThisReview": false,
+      "officialTcgRulingCertified": false
+    }
+  ],
+  "catalogueSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+  "printedChixiaoRow": [
+    69248256,
+    "Swordsoul Grandmaster - Chixiao",
+    "1 Tuner + 1+ non-Tuner Wyrm monsters\r\nIf this card is Synchro Summoned: You can add to your hand or banish 1 \"Swordsoul\" card from your Deck. (Quick Effect): You can banish 1 \"Swordsoul\" card or 1 Wyrm monster from your hand or GY, then target 1 other Effect Monster on the field; negate its effects until the end of this turn. You can only use 1 \"Swordsoul Grandmaster - Chixiao\" effect per turn, and only once that turn.",
+    8225,
+    16,
+    1792623881000,
+    "cards.cdb",
+    8388608,
+    2800,
+    1000,
+    8,
+    "365",
+    3,
+    0,
+    131712
+  ],
+  "printedRowIsTechnicalCatalogSnapshot": true,
+  "reviewedPrinciples": [
+    "One named effect use per turn shared between on-Synchro effect and negate.",
+    "On-Synchro effect may add to hand or banish face-up by effect from Deck.",
+    "Chixiao selection is not a target; explicit priority selects current physical card and destination at resolution.",
+    "Ash remains eligible because the effect includes possible adding from Deck.",
+    "Existing Chengying registered trigger observes this banish; R31 adds no duplicate Chengying implementation."
+  ],
+  "implementedNewBanishTargetIds": [
+    20001443,
+    93490856
+  ],
+  "deferredNewBanishTargets": {
+    "unregisteredOptionalBanishTriggers": [
+      56465981,
+      14821890
+    ],
+    "otherCards": [
+      56495147
+    ]
+  },
+  "allBanishTargetsOrTriggersImplemented": false,
+  "officialRulesCertified": false,
+  "currentSourceOriginAuthenticated": false,
+  "notes": [
+    "Saved HTTPS URLs and receipts do not authenticate origin during a later local review.",
+    "Lua files are archived secondary references, not code executed by the analyzer.",
+    "The two-card new banish subset does not imply generic card text execution or complete Swordsoul coverage."
+  ]
+}

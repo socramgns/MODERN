@@ -1,0 +1,428 @@
+{
+  "schema": "ygo-chixiao-banish-r31/v1",
+  "pass": true,
+  "total": 23,
+  "tests": [
+    {
+      "name": "Printed Chixiao reference has two destinations sharing one use, with only two reviewed new banish identities",
+      "pass": true
+    },
+    {
+      "name": "Atomic old hand payload remains first and unchanged; new branch selects the same physical UID",
+      "pass": true
+    },
+    {
+      "name": "Atomic banish is face-up by effect, preserves UID/owner/inventory, shuffles and opens no Droll window",
+      "pass": true
+    },
+    {
+      "name": "Atomic banishes a second physical Mo Ye while its Synchro-material copy remains in GY",
+      "pass": true
+    },
+    {
+      "name": "Explicit priority banishes a second physical Mo Ye while its Synchro-material copy remains in GY",
+      "pass": true
+    },
+    {
+      "name": "Spells with unregistered banish triggers retain hand choices but are excluded from the new banish subset",
+      "pass": true
+    },
+    {
+      "name": "Atomic forged booleans, early unrelated fields and absent UIDs fail without mutation",
+      "pass": true
+    },
+    {
+      "name": "Banish use cannot also become Chixiao negation; fresh replay rejects changed destination or final zone",
+      "pass": true
+    },
+    {
+      "name": "Joint packet draws Mo Ye before banishing Chixiao selection and Droll sees the actual draw only",
+      "pass": true
+    },
+    {
+      "name": "Ash at joint CL3 negates Mo Ye draw, leaves Chixiao banish, and opens no false Droll window",
+      "pass": true
+    },
+    {
+      "name": "The joint packet never silently banishes a physical card already drawn by Mo Ye",
+      "pass": true
+    },
+    {
+      "name": "Physical Droll before the real Chixiao summon blocks only hand and Mo Ye joint draw, not banish",
+      "pass": true
+    },
+    {
+      "name": "Explicit SEGOC activation fixes no card or destination; resolution preserves old hand choice first",
+      "pass": true
+    },
+    {
+      "name": "Priority rejects early card/destination choices and forged resolution fields without mutating its real history",
+      "pass": true
+    },
+    {
+      "name": "Priority banish spends the shared negation budget despite an available Wyrm GY cost and another Effect Monster",
+      "pass": true
+    },
+    {
+      "name": "Explicit Ash remains eligible to negate the optional-destination effect without refunding its shared use",
+      "pass": true
+    },
+    {
+      "name": "Mechaba activation negation preserves its physical hand cost and Chixiao name use without selecting a destination",
+      "pass": true
+    },
+    {
+      "name": "An opposing declared Chixiao pays its own physical cost and spends its independent player budget against the real on-Synchro link",
+      "pass": true
+    },
+    {
+      "name": "A QA Droll boundary introduced before priority resolution leaves only banish; no fake replay is claimed",
+      "pass": true
+    },
+    {
+      "name": "A resolved higher Compulsory cannot hide banish while its physical trap awaits chain cleanup",
+      "pass": true
+    },
+    {
+      "name": "Removing Chixiao with Compulsory does not cancel its already activated effect",
+      "pass": true
+    },
+    {
+      "name": "Banish resolution activates the existing Chengying observation after chain settlement, not a fake search",
+      "pass": true
+    },
+    {
+      "name": "Bounded search reaches the real banished UID and every returned new route replays from its source",
+      "pass": true
+    }
+  ],
+  "witnesses": [
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "DECLINE_OPTIONAL_TRIGGER",
+        "CHIXIAO_SEARCH"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "DECLINE_OPTIONAL_TRIGGER",
+        "CHIXIAO_SEARCH"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "DECLINE_OPTIONAL_TRIGGER",
+        "CHIXIAO_SEARCH"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "DECLINE_OPTIONAL_TRIGGER",
+        "CHIXIAO_SEARCH"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "DECLINE_OPTIONAL_TRIGGER",
+        "DECLINE_OPTIONAL_TRIGGER",
+        "CHIXIAO_NEGATE"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "CHIXIAO_CL1_MOYE_CL2"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "CHIXIAO_CL1_MOYE_CL2"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "ALEISTER_SEARCH",
+        "DROLL_LOCK",
+        "ACTIVATE_MONSTER_REBORN",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "DECLINE_OPTIONAL_TRIGGER",
+        "CHIXIAO_SEARCH"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_DECLINE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "types": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_DECLINE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    }
+  ],
+  "scope": {
+    "banishTargetIds": [
+      20001443,
+      93490856
+    ],
+    "handActionsPreserved": true,
+    "choiceAtResolutionInPriority": true,
+    "officialRulesCertified": false,
+    "unregisteredBanishTriggersImplemented": false,
+    "qaLocksAndDeckReorderExcludedFromWitnesses": true
+  }
+}

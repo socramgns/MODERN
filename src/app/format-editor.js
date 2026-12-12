@@ -28,7 +28,7 @@ async function setEntry(zone,id,quantity){
  const passcode=Number(id),qty=Number(quantity);if(!Number.isSafeInteger(passcode)||passcode<=0||!Number.isSafeInteger(qty)||qty<0||qty>60)throw Error('Passcode o cantidad inválidos.');
  const card=W.YGODataCatalog.rulesCard(passcode);if(!card)throw Error('El passcode no está en el catálogo.');
  const skill=!!(Number(card.typeBits)&0x8000000),policy=W.YGOFormats.policies[key()];
- if(zone==='skills'&&!skill)throw Error('Esta identidad no es una Skill.');
+ if(qty>0&&zone==='skills'&&!skill)throw Error('Esta identidad no es una Skill.');
  if(qty>0&&zone!=='skills'&&skill&&!(zone==='side'&&policy?.sideSkills))throw Error('Las Skills sólo se añaden a su zona independiente o al Side de un formato que las admita.');
  const value=compact(),cards=value.deckState[zone],index=cards.findIndex(c=>Number(c.id)===passcode);
  // Editing a quantity keeps this identity's declared print, Legend, dates and

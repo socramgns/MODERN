@@ -1,8 +1,8 @@
 {
   "schema": "ygo-application-release/v1",
-  "revision": "2026.12-stable.30",
-  "buildId": "1de3672353e3256c2f5c1834e087554d035362079eefb23f32047c16a74dd178",
-  "htmlSha256": "053ed8b8e6df027a93acbdec32dffe5cd622d0f6e6e9a701d88d2891854014a2",
-  "bytes": 9356675,
+  "revision": "2026.12-stable.31",
+  "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+  "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+  "bytes": 9361544,
   "htmlPath": "Analizador_YuGiOh.html"
 }

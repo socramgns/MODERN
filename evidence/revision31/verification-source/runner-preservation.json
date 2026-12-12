@@ -1,0 +1,15 @@
+{
+  "schema": "ygo-r31-runner-preservation/v1",
+  "pass": true,
+  "priorSourceCommit": "650eb538f0143ef8cab420693d02f045ba3e9db3",
+  "priorCommands": 123,
+  "allPriorArgumentsAndOrderPreserved": true,
+  "newCommands": [
+    "chixiao_banish_r31",
+    "editor_recovery_r31",
+    "chixiao_r31_in_browser"
+  ],
+  "totalCommands": 126,
+  "expectedGroups": 128,
+  "method": "Python AST comparison of all existing command tuple arguments in unchanged relative order."
+}
