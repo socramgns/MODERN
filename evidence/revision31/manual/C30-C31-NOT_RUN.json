@@ -1,0 +1,69 @@
+{
+  "schema": "ygo-manual-device-accessibility/v1",
+  "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+  "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+  "testedAt": null,
+  "testerAlias": "",
+  "environment": {
+    "deviceKind": null,
+    "deviceModel": "",
+    "os": "",
+    "osVersion": "",
+    "browser": "",
+    "browserVersion": "",
+    "physicalDeviceConfirmed": false,
+    "emulationUsed": false,
+    "assistiveTechnology": {
+      "name": "NONE",
+      "version": null,
+      "actualUse": false
+    }
+  },
+  "performedByReporter": false,
+  "flows": [
+    {
+      "id": "open-import",
+      "tasks": [
+        "Abrir el HTML descargado e importar JSON o YDK.",
+        "Revisar Main, Extra y Side, nombres de controles y mensajes del selector de archivos.",
+        "Editar una Skill del Side de Speed Duel sin cambiar la Skill activa, otras cartas ni el contexto declarado.",
+        "Importar una carta no Skill en la zona Skills y eliminarla con cantidad cero; comprobar mensaje, foco y conservación de otras zonas."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    },
+    {
+      "id": "play-save-resume",
+      "tasks": [
+        "Cargar un ejemplo físico, ejecutar sus pasos, comprobar objetivo y replay.",
+        "Deshacer, exportar y reanudar; rechazar un informe inválido conservando la partida.",
+        "Tras la Sincronía de Chixiao, distinguir añadir a mano y desterrar boca arriba; elegir Mo Ye o Longyuan, deshacer y reanudar el replay."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    },
+    {
+      "id": "keyboard-assistive",
+      "tasks": [
+        "Recorrer controles sin ratón; comprobar saltos, foco, selección y diálogos.",
+        "Si se usa un lector, registrar anuncios reales; probar contraste, movimiento y ampliación.",
+        "Operar la vinculación de Traditional con el lector y verificar anuncios, descripciones y conservación del contexto declarado.",
+        "Escribir una cantidad sin confirmarla y comprobar que un refresco no pierde ni confirma el borrador; revisar rechazo y recuperación del valor inválido.",
+        "Abrir detalles y añadir cartas mediante Enter/Espacio, escuchar sus nombres y comprobar foco y ausencia de desplazamiento involuntario."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    }
+  ],
+  "limitations": [
+    "Plantilla preparada para los bytes identificados; ninguna tarea manual se ha ejecutado. No acredita tecnología de asistencia ni dispositivo físico.",
+    "Recalcular build y SHA-256 antes de ejecutar. Completar versiones, fecha y observaciones solamente después de uso real.",
+    "La ruta HTTP no acredita apertura local file://; una máquina remota virtual no acredita un dispositivo físico."
+  ],
+  "overviewTaskCount": 12,
+  "taskRegister": "registro-anuncios-NOT_RUN.csv",
+  "registeredTaskCount": 23
+}

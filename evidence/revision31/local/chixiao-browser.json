@@ -1,0 +1,141 @@
+{
+  "schema": "ygo-chixiao-r31-browser/v1",
+  "pass": true,
+  "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+  "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+  "htmlBytes": 9361544,
+  "checks": [
+    {
+      "name": "native_http_boots_exact_manifest_bound_delivered_bytes",
+      "pass": true
+    },
+    {
+      "name": "automatic_live_updates_are_disabled_through_the_real_api",
+      "pass": true
+    },
+    {
+      "name": "joint_chain_selector_distinguishes_hand_and_face_up_banish",
+      "pass": true
+    },
+    {
+      "name": "single_trigger_selector_distinguishes_hand_and_face_up_banish",
+      "pass": true
+    },
+    {
+      "name": "real_synchro_decline_then_banish_preserves_uid_and_opens_no_false_droll_window",
+      "pass": true
+    },
+    {
+      "name": "banish_consumes_shared_chixiao_budget_and_invalidates_known_deck_order",
+      "pass": true
+    },
+    {
+      "name": "visible_export_contains_reexecuted_banish_trace",
+      "pass": true
+    },
+    {
+      "name": "undo_restores_same_deck_copy_trigger_and_unused_budget",
+      "pass": true
+    },
+    {
+      "name": "old_hand_branch_still_moves_the_same_uid_and_opens_real_droll_window",
+      "pass": true
+    },
+    {
+      "name": "visible_reexecution_reconstructs_identical_banish_state_and_trace",
+      "pass": true
+    },
+    {
+      "name": "visible_reimport_reexecutes_same_physical_banish_trace",
+      "pass": true
+    },
+    {
+      "name": "tampered_mode_is_rejected_without_replacing_lab",
+      "pass": true
+    },
+    {
+      "name": "segoc_activation_defers_mode_and_card_until_resolution",
+      "pass": true
+    },
+    {
+      "name": "segoc_resolution_selector_names_card_and_distinct_destinations",
+      "pass": true
+    },
+    {
+      "name": "segoc_resolution_physically_banishes_the_selected_copy_and_replays",
+      "pass": true
+    },
+    {
+      "name": "competitive_score_remains_provisional_and_uncertified",
+      "pass": true
+    },
+    {
+      "name": "no_uncaught_page_errors",
+      "pass": true
+    }
+  ],
+  "details": {
+    "joint_chain_selector_distinguishes_hand_and_face_up_banish": [
+      "Cadena: Chixiao CL1 (añadir a la mano) y robo de Mo Ye CL2 · Swordsoul Grandmaster - Chixiao → Swordsoul Strategist Longyuan",
+      "Cadena: Chixiao CL1 (desterrar boca arriba) y robo de Mo Ye CL2 · Swordsoul Grandmaster - Chixiao → Swordsoul Strategist Longyuan"
+    ],
+    "single_trigger_selector_distinguishes_hand_and_face_up_banish": [
+      "Chixiao: añadir del Deck a la mano · Swordsoul Grandmaster - Chixiao → Swordsoul Strategist Longyuan",
+      "Chixiao: desterrar boca arriba desde el Deck · Swordsoul Grandmaster - Chixiao → Swordsoul Strategist Longyuan"
+    ],
+    "real_synchro_decline_then_banish_preserves_uid_and_opens_no_false_droll_window": {
+      "targetUid": "P0:main:93490856:2",
+      "sourceUid": "P0:extra:69248256:1"
+    },
+    "segoc_activation_defers_mode_and_card_until_resolution": "Chixiao: activar para añadir o desterrar al resolver · Swordsoul Grandmaster - Chixiao · jugador 1",
+    "segoc_resolution_selector_names_card_and_distinct_destinations": [
+      "Resolver Chixiao: añadir del Deck a la mano · Swordsoul Strategist Longyuan · jugador 1",
+      "Resolver Chixiao: desterrar boca arriba desde el Deck · Swordsoul Strategist Longyuan · jugador 1"
+    ],
+    "no_uncaught_page_errors": []
+  },
+  "transport": "NATIVE_HTTP_FOREIGN_ROUTES_BLOCKED",
+  "scope": "DECLARED_OPENINGS_VISIBLE_PHYSICAL_ACTIONS_NO_API_REPLACEMENT",
+  "limitations": [
+    "The decks, hands, initial turn and known remaining order are explicit declarations.",
+    "Only reviewed Mo Ye/Longyuan face-up banishment is witnessed; no general card-text engine or competitive certification."
+  ],
+  "browser": {
+    "engine": "chromium",
+    "version": "154.0.8037.57"
+  },
+  "foreignRequestsBlocked": 30,
+  "foreignRequests": [
+    "https://images.ygoprodeck.com/images/cards/20001443.jpg",
+    "https://images.ygoprodeck.com/images/cards/93490856.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://images.ygoprodeck.com/images/cards/70924884.jpg",
+    "https://images.ygoprodeck.com/images/cards/64428736.jpg",
+    "https://images.ygoprodeck.com/images/cards/99785935.jpg",
+    "https://images.ygoprodeck.com/images/cards/17968114.jpg",
+    "https://images.ygoprodeck.com/images/cards/42431843.jpg",
+    "https://images.ygoprodeck.com/images/cards/43230671.jpg",
+    "https://images.ygoprodeck.com/images/cards/89904598.jpg",
+    "https://images.ygoprodeck.com/images/cards/85639257.jpg",
+    "https://images.ygoprodeck.com/images/cards/75889523.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg",
+    "https://images.ygoprodeck.com/images/cards/20001443.jpg",
+    "https://images.ygoprodeck.com/images/cards/93490856.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://images.ygoprodeck.com/images/cards/70924884.jpg",
+    "https://images.ygoprodeck.com/images/cards/64428736.jpg",
+    "https://images.ygoprodeck.com/images/cards/99785935.jpg",
+    "https://images.ygoprodeck.com/images/cards/17968114.jpg",
+    "https://images.ygoprodeck.com/images/cards/42431843.jpg",
+    "https://images.ygoprodeck.com/images/cards/43230671.jpg",
+    "https://images.ygoprodeck.com/images/cards/89904598.jpg",
+    "https://images.ygoprodeck.com/images/cards/85639257.jpg",
+    "https://images.ygoprodeck.com/images/cards/75889523.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg"
+  ],
+  "elapsedSeconds": 76.12
+}

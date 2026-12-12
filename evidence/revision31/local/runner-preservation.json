@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "priorCommands": 123,
+  "allPriorArgumentsAndOrderPreserved": true,
+  "newCommands": [
+    "chixiao_banish_r31",
+    "editor_recovery_r31",
+    "chixiao_r31_in_browser"
+  ],
+  "totalCommands": 126,
+  "expectedGroups": 128,
+  "priorFullStepBudgetMinutes": 70,
+  "newFullStepBudgetMinutes": 85,
+  "perTestBudgetsAndAssertionsUnchanged": true
+}

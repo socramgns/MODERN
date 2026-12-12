@@ -1,0 +1,161 @@
+{
+  "schema": "ygo-release-evidence-index/v1",
+  "revision": "2026.12-stable.31",
+  "sourceCommit": "f1fb5553ec107223edbaa4b2cfe45d864e5b15a9",
+  "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+  "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+  "files": [
+    {
+      "path": "evidence/revision31/development/attempt1-ci-rejected.json",
+      "bytes": 2227,
+      "sha256": "9523d3ca292eaf6084b7c04fd3ee22a390ad3e8466c892922a592fb884e127a0"
+    },
+    {
+      "path": "evidence/revision31/development/automatic-update-diagnostic-summary.json",
+      "bytes": 7765,
+      "sha256": "336a98e2433357439206edbb56ca5bd7a354108cd0e6ece7871b9266090f1fbe"
+    },
+    {
+      "path": "evidence/revision31/local/causal-browser.json",
+      "bytes": 175087,
+      "sha256": "0e390944d34b2d45bc588af91ded730dae29d00377245f5a051240a9a1619116"
+    },
+    {
+      "path": "evidence/revision31/local/chixiao-banish.json",
+      "bytes": 11073,
+      "sha256": "9e485294dc4a0b284f4a8ce873dadddd236ed3e5891c024d63326c24fb8393cb"
+    },
+    {
+      "path": "evidence/revision31/local/chixiao-browser.json",
+      "bytes": 5864,
+      "sha256": "7ee76cd05710283b7aa66fc35b30aab9dcc16daad0e7b68b9158a2c3b90d58de"
+    },
+    {
+      "path": "evidence/revision31/local/editor-recovery.json",
+      "bytes": 3495,
+      "sha256": "8cb9a7c273688bcba41cfc4414e1acfac5508d41564238e53ccec1dd8b234a35"
+    },
+    {
+      "path": "evidence/revision31/local/frozen-source-review.json",
+      "bytes": 6670,
+      "sha256": "0eb1e83327f8cbf8f971f3f4e47c8f0539a8b89b2ebf8860a0994cd8fbde0ccc"
+    },
+    {
+      "path": "evidence/revision31/local/live-program-download.json",
+      "bytes": 9677,
+      "sha256": "59ef9d6d5c91b054fef4e08aa3a26f64a1d2b2dd672f07eda7762760481a4266"
+    },
+    {
+      "path": "evidence/revision31/local/live-technical-data.json",
+      "bytes": 1259713,
+      "sha256": "22c3c035b790ceedd8a2d9c09b471a40881975a8a39ba03937f58eb6d71386cf"
+    },
+    {
+      "path": "evidence/revision31/local/reproducible-build.json",
+      "bytes": 412,
+      "sha256": "82ed07d03f68288d348364ab349a847558643b0b35cd99c6270267f475644925"
+    },
+    {
+      "path": "evidence/revision31/local/runner-preservation.json",
+      "bytes": 362,
+      "sha256": "5d9d96786615228166c71a43a512a597bdafb8fb75da1ec4aa6f67724e657a70"
+    },
+    {
+      "path": "evidence/revision31/manual/C30-C31-NOT_RUN.json",
+      "bytes": 3006,
+      "sha256": "f5183bbfbec8fad37f6159feea970ae74c04dbc68eace59efc4608402cb84d40"
+    },
+    {
+      "path": "evidence/revision31/manual/C30-C31-protocolo-operador.md",
+      "bytes": 9129,
+      "sha256": "8a92744bc4c0389fc663a06dc7e446cfe386a2063ad63590b334404d6de080c6"
+    },
+    {
+      "path": "evidence/revision31/manual/registro-anuncios-NOT_RUN.csv",
+      "bytes": 2669,
+      "sha256": "348d3fafb6b2cd243cc13614bea033d09ebf410da2fa661d0151f53f287290c7"
+    },
+    {
+      "path": "evidence/revision31/published-feed/app-version.json",
+      "bytes": 424,
+      "sha256": "fcdaf80c81c2188714c57a6c33e773cdb1af70afdd6739df972db80478288811"
+    },
+    {
+      "path": "evidence/revision31/published-feed/receipt.json",
+      "bytes": 1867,
+      "sha256": "e0752b47e7f4b742c07fb9057d0eef800de2ea69e49fba8f68d691251cbd5b1e"
+    },
+    {
+      "path": "evidence/revision31/release-status.json",
+      "bytes": 2796,
+      "sha256": "80af1b473769c66ee2842ce2a234536504e391d1e9f57f2b83e669548e93ad7b"
+    },
+    {
+      "path": "evidence/revision31/remote-ci/acceptance.json",
+      "bytes": 2191,
+      "sha256": "b2a7efaf8e7bfe26b26d8bcd0e57fd49d3c862c87164a3b2c02efcfb9acdcac2"
+    },
+    {
+      "path": "evidence/revision31/remote-ci/compatibility-diagnostic.json",
+      "bytes": 3789,
+      "sha256": "4d8dafb452a8117a39f3e4020f085606fc02aed030e92367b22500c99315f5cd"
+    },
+    {
+      "path": "evidence/revision31/verification-source/build-manifest.json",
+      "bytes": 9775,
+      "sha256": "9df5379ccc009f3b1e71ed6621dd75fee8992b2aec5db57c98a4d9a17b74857a"
+    },
+    {
+      "path": "evidence/revision31/verification-source/candidate-source-proof.json",
+      "bytes": 11321,
+      "sha256": "be890187ab1e247cf4cf5fe8f9d9d064813e3eedd692115c0d2753347328f6f0"
+    },
+    {
+      "path": "evidence/revision31/verification-source/causal-browser.json",
+      "bytes": 175087,
+      "sha256": "0e390944d34b2d45bc588af91ded730dae29d00377245f5a051240a9a1619116"
+    },
+    {
+      "path": "evidence/revision31/verification-source/causal-isolation-preservation.json",
+      "bytes": 1298,
+      "sha256": "f85884c1796ef518b9eddcc6f701116d86e2b37281295651a98d30dda4763945"
+    },
+    {
+      "path": "evidence/revision31/verification-source/chixiao-banish.json",
+      "bytes": 11073,
+      "sha256": "9e485294dc4a0b284f4a8ce873dadddd236ed3e5891c024d63326c24fb8393cb"
+    },
+    {
+      "path": "evidence/revision31/verification-source/chixiao-browser.json",
+      "bytes": 5864,
+      "sha256": "7ee76cd05710283b7aa66fc35b30aab9dcc16daad0e7b68b9158a2c3b90d58de"
+    },
+    {
+      "path": "evidence/revision31/verification-source/editor-recovery.json",
+      "bytes": 3495,
+      "sha256": "8cb9a7c273688bcba41cfc4414e1acfac5508d41564238e53ccec1dd8b234a35"
+    },
+    {
+      "path": "evidence/revision31/verification-source/focused-regressions.json",
+      "bytes": 1233,
+      "sha256": "bdd54edadd0f06afb72c6c1a78bd21de2fc7d834c826eb509b7f4b9c68384913"
+    },
+    {
+      "path": "evidence/revision31/verification-source/reference-review.json",
+      "bytes": 4022,
+      "sha256": "c583727516cad2fc71294ee25321ccbe0b91b97121c97a60f70e757ba6406103"
+    },
+    {
+      "path": "evidence/revision31/verification-source/runner-preservation.json",
+      "bytes": 463,
+      "sha256": "c3d764814ae10c2c0c2cb536c7091d371c639ea3aa465bbebc44795c46253bec"
+    },
+    {
+      "path": "evidence/revision31/verification-source/workflow-preservation.json",
+      "bytes": 630,
+      "sha256": "cee50634b6d6f45ae5c58b524b0a343bb56d0142a877d64700ef9e85acbf4f29"
+    }
+  ],
+  "manualActualUsePerformed": false,
+  "criteriaClosed": []
+}
