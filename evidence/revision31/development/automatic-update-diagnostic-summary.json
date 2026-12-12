@@ -1,0 +1,236 @@
+{
+  "schema": "ygo-r31-automatic-update-interference-diagnostic-summary/v1",
+  "scope": "DIAGNOSTIC_NOT_CI_ACCEPTANCE",
+  "sourceCommit": "08ff16c0e63d46fd26d1fe6a6c829bba92a668a6",
+  "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+  "nativeHttpArtifactBound": true,
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "remoteRequestsIntercepted": false,
+  "rawScriptPass": true,
+  "scriptStartedAtSeconds": 28.381,
+  "scriptFinishedAtSeconds": 41.873,
+  "samples": [
+    {
+      "at": 28.381,
+      "ready": false,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 29.402,
+      "ready": false,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 30.808,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 32.782,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 33.907,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 34.971,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 36.006,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 37.03,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 38.06,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 39.525,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 40.831,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 41.882,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 42.896,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 43.909,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 44.944,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 45.954,
+      "ready": true,
+      "automatic": true,
+      "busy": true,
+      "publishing": false,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 48.245,
+      "ready": true,
+      "automatic": true,
+      "busy": true,
+      "publishing": true,
+      "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "sourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+      "workbenchBusy": false
+    },
+    {
+      "at": 49.568,
+      "ready": true,
+      "automatic": true,
+      "busy": true,
+      "publishing": false,
+      "catalogue": "2711962f32b101272513e18be461eade8eb47c30bd5177f5a145280fae8fdcac",
+      "sourceCommit": "7395fe7d69d548331dedeb6e09b2213f9b82a4a8",
+      "workbenchBusy": false
+    },
+    {
+      "at": 50.586,
+      "ready": true,
+      "automatic": true,
+      "busy": true,
+      "publishing": true,
+      "catalogue": "2711962f32b101272513e18be461eade8eb47c30bd5177f5a145280fae8fdcac",
+      "sourceCommit": "7395fe7d69d548331dedeb6e09b2213f9b82a4a8",
+      "workbenchBusy": false
+    },
+    {
+      "at": 51.594,
+      "ready": true,
+      "automatic": true,
+      "busy": true,
+      "publishing": true,
+      "catalogue": "2711962f32b101272513e18be461eade8eb47c30bd5177f5a145280fae8fdcac",
+      "sourceCommit": "7395fe7d69d548331dedeb6e09b2213f9b82a4a8",
+      "workbenchBusy": false
+    },
+    {
+      "at": 52.611,
+      "ready": true,
+      "automatic": true,
+      "busy": false,
+      "publishing": false,
+      "catalogue": "2711962f32b101272513e18be461eade8eb47c30bd5177f5a145280fae8fdcac",
+      "sourceCommit": "7395fe7d69d548331dedeb6e09b2213f9b82a4a8",
+      "workbenchBusy": false
+    }
+  ],
+  "realAutomaticCheckObserved": true,
+  "catalogueChangedInSameNativePage": true,
+  "remoteFailureCauseProven": false,
+  "pageErrors": [],
+  "artifactUnchanged": true,
+  "rawLocalDiagnosticSha256": "117bfca1b1bd2edab940a0517ecc66d0ebf4ccc258e063769c3332249e978a05",
+  "failedRemoteArtifactUnavailable": true,
+  "artifactDownloadDeniedHost": "productionresultssa32.blob.core.windows.net",
+  "deniedHostRetried": false,
+  "interpretation": "A real automatic update changed the data context of the same page. This proves the prior harness was not isolated, but does not establish which remote assertion failed. The revised test pins automatic updates via the public configuration API and retains all previous assertions and budgets.",
+  "rawScriptFailedChecks": []
+}

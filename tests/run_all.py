@@ -31,6 +31,19 @@ def main():
     result=subprocess.CompletedProcess(command,124,value(error.stdout),value(error.stderr)+f'\nSuite exceeded its {budget}-second execution budget.')
    log=ROOT/'tests'/f'{name}.log';log.write_text(result.stdout+'\n'+result.stderr)
    rows.append({'name':name,'pass':result.returncode==0,'elapsedMs':round((time.time()-t)*1000),'log':str(log.relative_to(ROOT))})
+   if result.returncode and name=='causal_browser':
+    # Expose bounded, non-sensitive failure facts through the normal CI
+    # annotation API when an artifact download is unavailable. No raw log,
+    # remote URL, page-error text or assertion result is rewritten.
+    diagnostic={'schema':'ygo-causal-browser-failure/v1','buildId':build['buildId'],'htmlSha256':build['htmlSha256'],'returncode':result.returncode,'reportAvailable':False}
+    report_path=ROOT/'tests/archetypes-browser-results.json'
+    try:
+     causal=json.loads(report_path.read_text())
+     if causal.get('buildId')==build['buildId'] and causal.get('htmlSha256')==build['htmlSha256']:
+      diagnostic.update(reportAvailable=True,failedChecks=[str(row.get('name','UNNAMED_CHECK'))[:160] for row in causal.get('checks',[]) if row.get('pass') is not True][:24],pageErrorCount=len(causal.get('pageErrors',[])),artifactMode=causal.get('artifactMode'))
+    except (OSError,ValueError,TypeError,AttributeError):pass
+    message=json.dumps(diagnostic,ensure_ascii=False,separators=(',',':')).replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+    print('::warning title=YGO_CAUSAL_BROWSER_FAILURE::'+message,flush=True)
    print(name,'PASS' if result.returncode==0 else 'FAIL',result.stdout[-2500:] if result.returncode else '',flush=True)
    if result.returncode:print(result.stderr[-4000:],flush=True)
  finally:server.shutdown();server.server_close()

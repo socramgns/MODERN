@@ -1,0 +1,5476 @@
+{
+  "schema": "ygo-archetype-browser-validation/v1",
+  "engine": "tcg-causal-archetypes-v2",
+  "capabilities": {
+    "version": "tcg-causal-archetypes-v2",
+    "chixiaoOnSynchro": {
+      "handChoice": "EXISTING_REVIEWED_SEARCH_SCOPE",
+      "banishTargetIds": [
+        20001443,
+        93490856
+      ],
+      "banishFaceUp": true,
+      "banishChoicesAt": "RESOLUTION_IN_EXPLICIT_PRIORITY_ATOMIC_WITNESS_IN_LEGACY",
+      "sharedUseKey": "CHIXIAO_EFFECT",
+      "unregisteredBanishTriggersImplemented": false
+    },
+    "sunlightWolf": {
+      "cardId": 87871125,
+      "geometry": "FIXED_LEFT_EMZ_PER_CONTROLLER",
+      "emz5": [
+        {
+          "controller": "SELF",
+          "zoneIndex": 1
+        },
+        {
+          "controller": "OPPONENT",
+          "zoneIndex": 3
+        }
+      ],
+      "main1": [
+        {
+          "controller": "SELF",
+          "zoneIndex": 5
+        }
+      ],
+      "main3": [
+        {
+          "controller": "OPPONENT",
+          "zoneIndex": 5
+        }
+      ],
+      "main0": [],
+      "main2": [],
+      "main4": [],
+      "arrowsSurviveEffectNegation": true,
+      "arrivalObserver": "ACTUAL_REGISTERED_BEFORE_AFTER_NORMAL_OR_SPECIAL_BOTH_PLAYERS",
+      "initialSetupCreatesTrigger": false,
+      "normalSetCreatesTrigger": false,
+      "damageStepTriggers": false,
+      "nonTargeting": true,
+      "selectionAt": "RESOLUTION",
+      "selectionEnumeration": "ADMITTED_GY_CHOICES_PRESENT_AT_ACTIVATION_REVALIDATED_AT_RESOLUTION",
+      "newGyChoicesCreatedByResponseCostsExpanded": false,
+      "legacySelectionAlias": "targetUid",
+      "fireProfile": "ANY_TECHNICALLY_MATCHED_PRINTED_FIRE_MONSTER",
+      "spellTrapProfile": "TECHNICALLY_MATCHED_SALAMANGREAT_SETCODE_0X119_SPELL_TRAP",
+      "nameLockOnlyAfterAddedToHand": true,
+      "nameLockScope": "NORMAL_SUMMON_NORMAL_SET_ALL_REGISTERED_SPECIAL_BEFORE_COSTS",
+      "budgetScope": "CARD_NAME_PER_PLAYER_PER_TURN",
+      "spellTrapRecoveryRequires": "CURRENT_GENUINE_LINK_USING_SUNLIGHT_WOLF_IN_OWN_MAIN_PHASE",
+      "simultaneousPackets": "EXCLUDE_MANDATORY_AZURE_AND_BOTH_PLAYER_TRIGGER_PACKETS",
+      "samePlayerDifferentOptionalTriggers": "EXPLICIT_DECLINE_UNTIL_ONLY_ONE_OPTIONAL_KIND_REMAINS",
+      "generalSEGOC": false
+    },
+    "wolfSummonNameRestrictions": {
+      "checkedBeforeCostsAndMaterials": true,
+      "normalSummonAndSetHandlers": [
+        "NORMAL_SUMMON",
+        "TENYI_NORMAL_SUMMON",
+        "SALAMANGREAT_NORMAL_SUMMON",
+        "BRANDED_NORMAL_SUMMON_ALBAZ",
+        "BLUE_EYES_NORMAL_SUMMON_SAGE",
+        "MAUSOLEUM_ADDITIONAL_NORMAL_SUMMON",
+        "DUEL_NORMAL_SUMMON_OR_SET"
+      ],
+      "registeredSpecialSummonHandlers": [
+        "LINK_ARTEMIS",
+        "INVOCATION_MECHABA",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "LONGYUAN_SPECIAL",
+        "SYNCHRO_CHENGYING",
+        "BRANDED_FUSION_LUBELLION",
+        "LUBELLION_FUSION_MIRRORJADE",
+        "ALBAZ_FUSION",
+        "LINK_SPIRIT_WITH_EYES_OF_BLUE",
+        "SPIRIT_TRIBUTE_BLUE_EYES",
+        "SYNCHRO_BLUE_EYES_SPIRIT_DRAGON",
+        "TENYI_HAND_SPECIAL",
+        "TENYI_LINK_MONK",
+        "TENYI_ASHUNA_DECK",
+        "TENYI_LINK_SHAMAN",
+        "TENYI_SHAMAN_REVIVE",
+        "TENYI_LINK_BERSERKER",
+        "SALAMANGREAT_LINK_BALELYNX",
+        "SALAMANGREAT_SPINNY_REVIVE",
+        "SALAMANGREAT_LINK_WOLF",
+        "SALAMANGREAT_REINCARNATE_WOLF",
+        "SALAMANGREAT_GAZELLE_HAND",
+        "TENYI_SHTHANA_REVIVE",
+        "SPIRIT_DRAGON_TRIBUTE_SYNCHRO",
+        "AZURE_EYES_STANDBY_REVIVE",
+        "DUEL_ANCIENTS_END_SUMMON",
+        "SYNCHRO_STARDUST_SPARK_DRAGON",
+        "SYNCHRO_AZURE_EYES_SILVER_DRAGON",
+        "ACTIVATE_MONSTER_REBORN"
+      ],
+      "nameIdentity": "PRINTED_ALIAS_FAMILY_PER_PLAYER",
+      "expires": "END_PHASE"
+    },
+    "spiritContinuousRestriction": {
+      "cardId": 42097666,
+      "scope": "CURRENT_CONTROLLER_FACEUP_NONNEGATED",
+      "summonRace": 8192,
+      "checkedBeforeCostsAndMaterials": true,
+      "registeredSpecialSummonTargets": [
+        {
+          "type": "LINK_ARTEMIS",
+          "target": "sourceUid"
+        },
+        {
+          "type": "INVOCATION_MECHABA",
+          "target": "fusionUid"
+        },
+        {
+          "type": "MOYE_TOKEN",
+          "target": "TOKEN"
+        },
+        {
+          "type": "SYNCHRO_CHIXIAO",
+          "target": "sourceUid"
+        },
+        {
+          "type": "LONGYUAN_SPECIAL",
+          "target": "sourceUid",
+          "optionalTokenCardId": 20001444
+        },
+        {
+          "type": "SYNCHRO_CHENGYING",
+          "target": "sourceUid"
+        },
+        {
+          "type": "BRANDED_FUSION_LUBELLION",
+          "target": "fusionUid"
+        },
+        {
+          "type": "LUBELLION_FUSION_MIRRORJADE",
+          "target": "fusionUid"
+        },
+        {
+          "type": "ALBAZ_FUSION",
+          "target": "fusionUid"
+        },
+        {
+          "type": "LINK_SPIRIT_WITH_EYES_OF_BLUE",
+          "target": "sourceUid"
+        },
+        {
+          "type": "SPIRIT_TRIBUTE_BLUE_EYES",
+          "target": "summonUid"
+        },
+        {
+          "type": "SYNCHRO_BLUE_EYES_SPIRIT_DRAGON",
+          "target": "sourceUid"
+        },
+        {
+          "type": "TENYI_HAND_SPECIAL",
+          "target": "sourceUid"
+        },
+        {
+          "type": "TENYI_LINK_MONK",
+          "target": "sourceUid"
+        },
+        {
+          "type": "TENYI_ASHUNA_DECK",
+          "target": "selectionUid"
+        },
+        {
+          "type": "TENYI_LINK_SHAMAN",
+          "target": "sourceUid"
+        },
+        {
+          "type": "TENYI_SHAMAN_REVIVE",
+          "target": "targetUid"
+        },
+        {
+          "type": "TENYI_LINK_BERSERKER",
+          "target": "sourceUid"
+        },
+        {
+          "type": "SALAMANGREAT_LINK_BALELYNX",
+          "target": "sourceUid"
+        },
+        {
+          "type": "SALAMANGREAT_SPINNY_REVIVE",
+          "target": "sourceUid"
+        },
+        {
+          "type": "SALAMANGREAT_LINK_WOLF",
+          "target": "sourceUid"
+        },
+        {
+          "type": "SALAMANGREAT_REINCARNATE_WOLF",
+          "target": "sourceUid"
+        },
+        {
+          "type": "SALAMANGREAT_GAZELLE_HAND",
+          "target": "sourceUid"
+        },
+        {
+          "type": "TENYI_SHTHANA_REVIVE",
+          "target": "targetUid"
+        },
+        {
+          "type": "SPIRIT_DRAGON_TRIBUTE_SYNCHRO",
+          "target": "summonUid"
+        },
+        {
+          "type": "AZURE_EYES_STANDBY_REVIVE",
+          "target": "targetUid"
+        },
+        {
+          "type": "DUEL_ANCIENTS_END_SUMMON",
+          "target": "summonUid"
+        },
+        {
+          "type": "SYNCHRO_STARDUST_SPARK_DRAGON",
+          "target": "sourceUid"
+        },
+        {
+          "type": "SYNCHRO_AZURE_EYES_SILVER_DRAGON",
+          "target": "sourceUid"
+        },
+        {
+          "type": "ACTIVATE_MONSTER_REBORN",
+          "target": "targetUid"
+        }
+      ],
+      "generalSummonRestrictionEngine": false
+    },
+    "formats": [
+      "TCG"
+    ],
+    "handlers": [
+      "DECLINE_OPTIONAL_TRIGGER",
+      "NORMAL_SUMMON",
+      "ALEISTER_SEARCH",
+      "LINK_ARTEMIS",
+      "INVOCATION_MECHABA",
+      "INVOCATION_RECYCLE",
+      "MOYE_TOKEN",
+      "SYNCHRO_CHIXIAO",
+      "MOYE_DRAW",
+      "CHIXIAO_SEARCH",
+      "CHIXIAO_CL1_MOYE_CL2",
+      "LONGYUAN_SPECIAL",
+      "SYNCHRO_CHENGYING",
+      "LONGYUAN_BURN",
+      "DUEL_ATTACK",
+      "DUEL_NORMAL_SUMMON_OR_SET",
+      "DUEL_CHANGE_POSITION",
+      "DUEL_SET_SPELL_TRAP",
+      "DUEL_ANCIENTS_END_SUMMON",
+      "DUEL_DECLINE_END_OPTIONAL",
+      "DUEL_RESOLVE_MIRRORJADE_END_DESTRUCTION",
+      "DUEL_RESOLVE_BORROWED_SYNCHRO_END",
+      "DUEL_END_DISCARD_TO_SIX",
+      "DUEL_ADVANCE_PHASE",
+      "DUEL_DRAW_FOR_TURN",
+      "DUEL_NEXT_TURN",
+      "ACTIVATE_INFINITE_IMPERMANENCE",
+      "ACTIVATE_COMPULSORY_EVACUATION_DEVICE",
+      "DD_CROW_BANISH",
+      "CHIXIAO_NEGATE",
+      "MIRRORJADE_BANISH",
+      "DROLL_LOCK",
+      "ANCIENTS_RECOVER_BLUE_EYES",
+      "DUEL_FLIP_SUMMON",
+      "DUEL_FLIP_FAITH_RECOVER",
+      "BRANDED_NORMAL_SUMMON_ALBAZ",
+      "BRANDED_FUSION_LUBELLION",
+      "LUBELLION_FUSION_MIRRORJADE",
+      "BLUE_EYES_NORMAL_SUMMON_SAGE",
+      "SAGE_SEARCH_LIGHT_TUNER",
+      "LINK_SPIRIT_WITH_EYES_OF_BLUE",
+      "SPIRIT_SEARCH_MAUSOLEUM",
+      "ACTIVATE_MAUSOLEUM_OF_WHITE",
+      "MAUSOLEUM_ADDITIONAL_NORMAL_SUMMON",
+      "MAUSOLEUM_SEND_NORMAL_MONSTER",
+      "SPIRIT_TRIBUTE_BLUE_EYES",
+      "SYNCHRO_BLUE_EYES_SPIRIT_DRAGON",
+      "TENYI_NORMAL_SUMMON",
+      "TENYI_HAND_SPECIAL",
+      "TENYI_LINK_MONK",
+      "TENYI_ASHUNA_DECK",
+      "TENYI_LINK_SHAMAN",
+      "TENYI_SHAMAN_REVIVE",
+      "TENYI_LINK_BERSERKER",
+      "TENYI_ADHARA_RECOVER",
+      "TENYI_VISHUDA_BOUNCE",
+      "TENYI_VESSEL",
+      "SALAMANGREAT_NORMAL_SUMMON",
+      "SALAMANGREAT_GAZELLE_SEND",
+      "SALAMANGREAT_SPINNY_DISCARD",
+      "SALAMANGREAT_LINK_BALELYNX",
+      "SALAMANGREAT_BALELYNX_SEARCH",
+      "SALAMANGREAT_SPINNY_REVIVE",
+      "SALAMANGREAT_LINK_WOLF",
+      "SALAMANGREAT_ACTIVATE_SANCTUARY",
+      "SALAMANGREAT_REINCARNATE_WOLF",
+      "SALAMANGREAT_ROAR_SET_FROM_GY",
+      "SALAMANGREAT_WOLF_RECOVER_ST",
+      "SALAMANGREAT_WOLF_RECOVER_FIRE",
+      "SALAMANGREAT_GAZELLE_HAND",
+      "TENYI_SHTHANA_REVIVE",
+      "SPIRIT_DRAGON_TRIBUTE_SYNCHRO",
+      "AZURE_EYES_PROTECTION",
+      "AZURE_EYES_STANDBY_REVIVE",
+      "STARDUST_SPARK_PROTECTION",
+      "ACTIVATE_MONSTER_REBORN",
+      "ALBAZ_FUSION",
+      "SYNCHRO_STARDUST_SPARK_DRAGON",
+      "SYNCHRO_AZURE_EYES_SILVER_DRAGON",
+      "PRIORITY_ACTIVATE",
+      "PRIORITY_PASS",
+      "PRIORITY_RESOLVE",
+      "DUEL_DECLARE_ATTACK",
+      "DUEL_ATTACK_REPLAY",
+      "DUEL_ADVANCE_DAMAGE_STEP",
+      "DUEL_XYZ_SUMMON",
+      "XYZ_CORN_SEND",
+      "DUEL_ACTIVATE_PENDULUM_SCALE",
+      "DUEL_PENDULUM_SUMMON",
+      "METALFOES_SCALE_SET",
+      "TRIGGER_ORDER_ACTIVATE",
+      "TRIGGER_ORDER_DECLINE",
+      "DUEL_EXPANDED_NORMAL_SUMMON",
+      "SYNCHRO_TG_HYPER_LIBRARIAN"
+    ],
+    "archetypes": [
+      "Invoked",
+      "Swordsoul (Mo Ye/Chixiao/Longyuan/Chengying)",
+      "Branded",
+      "Blue-Eyes",
+      "Tenyi",
+      "Salamangreat"
+    ],
+    "opponentPolicies": [
+      "PASS",
+      "ASH_EXPLICIT",
+      "RESPONSES_EXPLICIT"
+    ],
+    "duelPhases": {
+      "version": "tcg-duel-phases-v2",
+      "phases": [
+        "DRAW",
+        "STANDBY",
+        "MAIN 1",
+        "BATTLE",
+        "MAIN 2",
+        "END"
+      ],
+      "modeRequired": "context.duelMode === true",
+      "normalMonsters": "Level 1–12 without Pendulum, reviewed Hayabusa Knight and Magician of Faith when the Flip module is present; physical Tributes; Main1/Main2 actors",
+      "combat": "Direct, ATK/ATK, ATK/DEF; face-down Normal, Hayabusa Knight and Cyber Twin reveal without FLIP triggers; registered Faith FLIP after damage calculation before battle departure; one attack normally, two for the active reviewed continuous profiles; no first-turn Battle Phase",
+      "multipleAttackProfiles": [
+        {
+          "cardId": 21015833,
+          "limit": 2,
+          "rule": "REVIEWED_CONTINUOUS_SECOND_ATTACK",
+          "requiresFaceUp": true,
+          "suppressedByEffectNegation": true,
+          "startsChain": false
+        },
+        {
+          "cardId": 74157028,
+          "limit": 2,
+          "rule": "REVIEWED_CONTINUOUS_SECOND_ATTACK",
+          "requiresFaceUp": true,
+          "suppressedByEffectNegation": true,
+          "startsChain": false
+        }
+      ],
+      "attackBudgetLedger": "duel.attackDeclarations[physicalUid] = {turn,count}; cleared on leaving the Monster Zone or at turn change; attacked remains the manual-position restriction",
+      "reviewedMainNormalSummonIds": [
+        21015833,
+        31560081
+      ],
+      "flip": {
+        "version": "registered-flip-v1",
+        "cardId": 31560081,
+        "reviewedMainNormalSummonIds": [
+          31560081
+        ],
+        "procedure": "OWN_MAIN_PHASE_FACE_DOWN_DEFENSE_TO_FACE_UP_ATTACK",
+        "proceduralNonFlipEffectIds": [
+          21015833,
+          74157028
+        ],
+        "normalMonsters": "TECHNICALLY_MATCHED_KNOWN_STATS_WITHOUT_PENDULUM",
+        "normalSummonBudgetConsumedByFlip": false,
+        "initialSetupCreatesTrigger": false,
+        "normalSetCreatesTrigger": false,
+        "mandatory": true,
+        "cost": 0,
+        "perTurnLimit": null,
+        "activationZone": "monster",
+        "targeted": true,
+        "reviewedSpellTargetIds": [
+          74063034,
+          83764718,
+          44362883
+        ],
+        "noTarget": "MANDATORY_ACTIVATION_WITH_NULL_TARGET_ONLY_WHEN_NO_LEGAL_SPELL_EXISTS_IN_FULL_OWN_GY",
+        "unknownOnlyTargets": "EXCLUDE_AFFECTED_PROCEDURE_NOT_A_FALSE_ZERO_TARGET_BRANCH",
+        "battleWindow": "AFTER_DAMAGE_CALCULATION_BEFORE_BATTLE_GY",
+        "battlePrevention": "DECIDED_AND_CONSUMED_BEFORE_FLIP_RESPONSES",
+        "damageStepResponseTypes": [
+          "MECHABA",
+          "ROAR"
+        ],
+        "generalSEGOC": false,
+        "generalDamageStep": false,
+        "officialTcgRulingCertified": false,
+        "certified": false
+      },
+      "endPhase": "White Stone of Ancients to BEWD, declared delayed Mirrorjade destruction and borrowed Synchro destruction, hand limit, turn cleanup",
+      "draw": "Actual next physical card only when order is known; no invented draws",
+      "limitations": [
+        "Unknown continuous/battle/end-phase effects block the affected transitions.",
+        "Damage Step response chains outside registered policies are not inferred.",
+        "Only the two named continuous second-attack profiles are admitted; effects granting attacks per target or additional Battle Phases are not inferred.",
+        "Hayabusa Knight has a registered Normal Summon/Set; Cyber Twin Dragon uses a declared physical starting field and does not acquire a witnessed Fusion history or a new Reborn route.",
+        "A declared starting field is an assumption, not a verified prior summon history.",
+        "Unknown post-shuffle draw order stops the turn draw; a turn budget is not a game result."
+      ],
+      "registeredProfiles": 60,
+      "destructionReplacementProviders": [
+        "SALAMANGREAT_BALELYNX",
+        "CHENGYING_EFFECT_DESTRUCTION_REPLACEMENT"
+      ],
+      "destructionReplacements": [
+        "SALAMANGREAT_BALELYNX",
+        "CHENGYING_EFFECT_DESTRUCTION_REPLACEMENT"
+      ],
+      "certified": false
+    },
+    "flip": {
+      "version": "registered-flip-v1",
+      "cardId": 31560081,
+      "reviewedMainNormalSummonIds": [
+        31560081
+      ],
+      "procedure": "OWN_MAIN_PHASE_FACE_DOWN_DEFENSE_TO_FACE_UP_ATTACK",
+      "proceduralNonFlipEffectIds": [
+        21015833,
+        74157028
+      ],
+      "normalMonsters": "TECHNICALLY_MATCHED_KNOWN_STATS_WITHOUT_PENDULUM",
+      "normalSummonBudgetConsumedByFlip": false,
+      "initialSetupCreatesTrigger": false,
+      "normalSetCreatesTrigger": false,
+      "mandatory": true,
+      "cost": 0,
+      "perTurnLimit": null,
+      "activationZone": "monster",
+      "targeted": true,
+      "reviewedSpellTargetIds": [
+        74063034,
+        83764718,
+        44362883
+      ],
+      "noTarget": "MANDATORY_ACTIVATION_WITH_NULL_TARGET_ONLY_WHEN_NO_LEGAL_SPELL_EXISTS_IN_FULL_OWN_GY",
+      "unknownOnlyTargets": "EXCLUDE_AFFECTED_PROCEDURE_NOT_A_FALSE_ZERO_TARGET_BRANCH",
+      "battleWindow": "AFTER_DAMAGE_CALCULATION_BEFORE_BATTLE_GY",
+      "battlePrevention": "DECIDED_AND_CONSUMED_BEFORE_FLIP_RESPONSES",
+      "damageStepResponseTypes": [
+        "MECHABA",
+        "ROAR"
+      ],
+      "generalSEGOC": false,
+      "generalDamageStep": false,
+      "officialTcgRulingCertified": false,
+      "certified": false
+    },
+    "responseProviders": [
+      "SPIRIT",
+      "VEILER",
+      "IMPERM",
+      "CHIXIAO",
+      "MECHABA",
+      "ROAR"
+    ],
+    "registeredResponseChains": {
+      "scope": "ALTERNATING_REGISTERED_IMMEDIATE_RESPONSE_PACKETS",
+      "maximumCounterResponses": 3,
+      "packetProviders": [
+        "MECHABA",
+        "ROAR"
+      ],
+      "counterProviders": [
+        "ROAR"
+      ],
+      "generalPriorityVerified": false
+    },
+    "priority": {
+      "version": "explicit-priority-v1",
+      "optIn": "context.priorityMode === true",
+      "actions": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "effects": [
+        {
+          "id": "STARDUST_SPARK_PROTECTION",
+          "label": "STARDUST_SPARK_PROTECTION",
+          "cardId": 83994433,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 2,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "EFFECT_VEILER",
+          "label": "EFFECT_VEILER",
+          "cardId": 97268402,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 2,
+          "activationZones": [
+            "hand"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "DD_CROW_BANISH",
+          "label": "DD_CROW_BANISH",
+          "cardId": 24508238,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 2,
+          "activationZones": [
+            "hand"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "MECHABA_NEGATE",
+          "label": "MECHABA_NEGATE",
+          "cardId": 75286621,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 2,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "SPIRIT_GY_NEGATE",
+          "label": "SPIRIT_GY_NEGATE",
+          "cardId": 59822133,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 2,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "SALAMANGREAT_ROAR",
+          "label": "SALAMANGREAT_ROAR",
+          "cardId": 51339637,
+          "kind": "TRAP_CARD_ACTIVATION",
+          "spellSpeed": 3,
+          "activationZones": [
+            "spelltrap"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "INFINITE_IMPERMANENCE",
+          "label": "INFINITE_IMPERMANENCE",
+          "cardId": 10045474,
+          "kind": "TRAP_CARD_ACTIVATION",
+          "spellSpeed": 2,
+          "activationZones": [
+            "hand",
+            "spelltrap"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "CHIXIAO_NEGATE",
+          "label": "CHIXIAO_NEGATE",
+          "cardId": 69248256,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 2,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "ACTIVATE_MONSTER_REBORN",
+          "label": "ACTIVATE_MONSTER_REBORN",
+          "cardId": 83764718,
+          "kind": "SPELL_CARD_ACTIVATION",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "ACTIVATE_COMPULSORY_EVACUATION_DEVICE",
+          "label": "ACTIVATE_COMPULSORY_EVACUATION_DEVICE",
+          "cardId": 94192409,
+          "kind": "TRAP_CARD_ACTIVATION",
+          "spellSpeed": 2,
+          "activationZones": [
+            "spelltrap"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "RUSH_RECKLESSLY",
+          "label": "RUSH_RECKLESSLY",
+          "cardId": 70046172,
+          "kind": "SPELL_CARD_ACTIVATION",
+          "spellSpeed": 2,
+          "activationZones": [
+            "hand",
+            "spelltrap"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "INVOCATION_MECHABA",
+          "label": "INVOCATION_MECHABA",
+          "cardId": 74063034,
+          "kind": "SPELL_CARD_ACTIVATION",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand",
+            "spelltrap"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "BRANDED_FUSION_LUBELLION",
+          "label": "BRANDED_FUSION_LUBELLION",
+          "cardId": 44362883,
+          "kind": "SPELL_CARD_ACTIVATION",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand",
+            "spelltrap"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "INVOCATION_RECYCLE",
+          "label": "INVOCATION_RECYCLE",
+          "cardId": 74063034,
+          "kind": "SPELL_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "gy"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "TRIGGER_MOYE_DRAW",
+          "label": "TRIGGER_MOYE_DRAW",
+          "cardId": 20001443,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "gy"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "TRIGGER_CHIXIAO_SEARCH",
+          "label": "TRIGGER_CHIXIAO_SEARCH",
+          "cardId": 69248256,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "TRIGGER_ALEISTER_SEARCH",
+          "label": "TRIGGER_ALEISTER_SEARCH",
+          "cardId": 86120751,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "TRIGGER_MOYE_TOKEN",
+          "label": "TRIGGER_MOYE_TOKEN",
+          "cardId": 20001443,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "TRIGGER_LONGYUAN_BURN",
+          "label": "TRIGGER_LONGYUAN_BURN",
+          "cardId": 93490856,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "gy"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "TRIGGER_FAITH_RECOVER",
+          "label": "TRIGGER_FAITH_RECOVER",
+          "cardId": 31560081,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "TRIGGER_TG_HYPER_LIBRARIAN_DRAW",
+          "label": "TRIGGER_TG_HYPER_LIBRARIAN_DRAW",
+          "cardId": 90953320,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "TRIGGER_TENYI_SHTHANA_REVIVE",
+          "label": "TRIGGER_TENYI_SHTHANA_REVIVE",
+          "cardId": 24557335,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand",
+            "gy"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "XYZ_CORN_SEND",
+          "label": "XYZ_CORN_SEND",
+          "cardId": 51735257,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "DUEL_ACTIVATE_PENDULUM_SCALE",
+          "label": "DUEL_ACTIVATE_PENDULUM_SCALE",
+          "cardId": null,
+          "kind": "SPELL_CARD_ACTIVATION",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "METALFOES_SCALE_SET",
+          "label": "METALFOES_SCALE_SET",
+          "cardId": null,
+          "kind": "SPELL_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "spelltrap"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "PRIORITY_LUBELLION_FUSION_MIRRORJADE",
+          "label": "PRIORITY_LUBELLION_FUSION_MIRRORJADE",
+          "cardId": 70534340,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "ASH_BLOSSOM",
+          "label": "ASH_BLOSSOM",
+          "cardId": 14558127,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 2,
+          "activationZones": [
+            "hand"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "TENYI_HAND_SPECIAL",
+          "label": "TENYI_HAND_SPECIAL",
+          "cardId": null,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "TENYI_ASHUNA_DECK",
+          "label": "TENYI_ASHUNA_DECK",
+          "cardId": 87052196,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand",
+            "gy"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "TENYI_ADHARA_RECOVER",
+          "label": "TENYI_ADHARA_RECOVER",
+          "cardId": 98159737,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand",
+            "gy"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "TENYI_VISHUDA_BOUNCE",
+          "label": "TENYI_VISHUDA_BOUNCE",
+          "cardId": 23431858,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand",
+            "gy"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "TENYI_SHAMAN_REVIVE",
+          "label": "TENYI_SHAMAN_REVIVE",
+          "cardId": 78917791,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "TENYI_VESSEL",
+          "label": "TENYI_VESSEL",
+          "cardId": 65124425,
+          "kind": "SPELL_CARD_ACTIVATION",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "SALAMANGREAT_GAZELLE_SEND",
+          "label": "SALAMANGREAT_GAZELLE_SEND",
+          "cardId": 26889158,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "SALAMANGREAT_BALELYNX_SEARCH",
+          "label": "SALAMANGREAT_BALELYNX_SEARCH",
+          "cardId": 14812471,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "SALAMANGREAT_GAZELLE_HAND",
+          "label": "SALAMANGREAT_GAZELLE_HAND",
+          "cardId": 26889158,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "SALAMANGREAT_SPINNY_DISCARD",
+          "label": "SALAMANGREAT_SPINNY_DISCARD",
+          "cardId": 52277807,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "SALAMANGREAT_SPINNY_REVIVE",
+          "label": "SALAMANGREAT_SPINNY_REVIVE",
+          "cardId": 52277807,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "gy"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "SALAMANGREAT_ACTIVATE_SANCTUARY",
+          "label": "SALAMANGREAT_ACTIVATE_SANCTUARY",
+          "cardId": 1295111,
+          "kind": "SPELL_CARD_ACTIVATION",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "SALAMANGREAT_WOLF_RECOVER_ST",
+          "label": "SALAMANGREAT_WOLF_RECOVER_ST",
+          "cardId": 87871125,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "SALAMANGREAT_WOLF_RECOVER_FIRE",
+          "label": "SALAMANGREAT_WOLF_RECOVER_FIRE",
+          "cardId": 87871125,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "SALAMANGREAT_ROAR_SET_FROM_GY",
+          "label": "SALAMANGREAT_ROAR_SET_FROM_GY",
+          "cardId": 51339637,
+          "kind": "TRAP_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "gy"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "TRIGGER_CHENGYING_BANISH",
+          "label": "TRIGGER_CHENGYING_BANISH",
+          "cardId": 96633955,
+          "kind": "MONSTER_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "monster"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "METALFOES_FUSION",
+          "label": "METALFOES_FUSION",
+          "cardId": 73594093,
+          "kind": "SPELL_CARD_ACTIVATION",
+          "spellSpeed": 1,
+          "activationZones": [
+            "hand",
+            "spelltrap"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "METALFOES_FUSION_GY_DRAW",
+          "label": "METALFOES_FUSION_GY_DRAW",
+          "cardId": 73594093,
+          "kind": "SPELL_EFFECT",
+          "spellSpeed": 1,
+          "activationZones": [
+            "gy"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "METALFOES_COUNTER",
+          "label": "METALFOES_COUNTER",
+          "cardId": 33327029,
+          "kind": "TRAP_CARD_ACTIVATION",
+          "spellSpeed": 2,
+          "activationZones": [
+            "spelltrap"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "METALFOES_COUNTER_GY_RECOVER",
+          "label": "METALFOES_COUNTER_GY_RECOVER",
+          "cardId": 33327029,
+          "kind": "TRAP_EFFECT",
+          "spellSpeed": 2,
+          "activationZones": [
+            "gy"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "METALFOES_COMBINATION_ACTIVATE",
+          "label": "METALFOES_COMBINATION_ACTIVATE",
+          "cardId": 69711728,
+          "kind": "TRAP_CARD_ACTIVATION",
+          "spellSpeed": 2,
+          "activationZones": [
+            "spelltrap"
+          ],
+          "triggerOnly": false
+        },
+        {
+          "id": "TRIGGER_METALFOES_COMBINATION_REVIVE",
+          "label": "TRIGGER_METALFOES_COMBINATION_REVIVE",
+          "cardId": 69711728,
+          "kind": "TRAP_EFFECT",
+          "spellSpeed": 2,
+          "activationZones": [
+            "spelltrap"
+          ],
+          "triggerOnly": true
+        },
+        {
+          "id": "TRIGGER_METALFOES_COMBINATION_SEARCH",
+          "label": "TRIGGER_METALFOES_COMBINATION_SEARCH",
+          "cardId": 69711728,
+          "kind": "TRAP_EFFECT",
+          "spellSpeed": 2,
+          "activationZones": [
+            "gy"
+          ],
+          "triggerOnly": true
+        }
+      ],
+      "resolution": "ONE_LINK_AT_A_TIME_LIFO_WITHOUT_RESPONSE_WINDOWS_BETWEEN_LINKS",
+      "passRule": "TWO_CONSECUTIVE_PASSES",
+      "phaseEndRequiresDoublePass": true,
+      "physicalCostsAtActivation": true,
+      "targetsFixedAtActivation": true,
+      "registeredAdaptersOnly": true,
+      "generalCardRulesComplete": false,
+      "maximumRecordLinks": 128,
+      "recordLimitIsComputationalGuard": true,
+      "certified": false
+    },
+    "normalSpellActivations": [
+      {
+        "type": "INVOCATION_MECHABA",
+        "cardId": 74063034,
+        "restriction": "NONE",
+        "activationZone": "spelltrap"
+      },
+      {
+        "type": "BRANDED_FUSION_LUBELLION",
+        "cardId": 44362883,
+        "restriction": "ACTIVATION",
+        "activationZone": "spelltrap"
+      },
+      {
+        "type": "TENYI_VESSEL",
+        "cardId": 65124425,
+        "restriction": "ACTIVATION",
+        "activationZone": "spelltrap"
+      },
+      {
+        "type": "ACTIVATE_MONSTER_REBORN",
+        "cardId": 83764718,
+        "restriction": "NONE",
+        "activationZone": "spelltrap"
+      }
+    ],
+    "fieldSpellActivations": [
+      {
+        "type": "ACTIVATE_MAUSOLEUM_OF_WHITE",
+        "cardId": 24382602,
+        "restriction": "NONE",
+        "activationZone": "spelltrap",
+        "fieldSpell": true,
+        "column": null
+      },
+      {
+        "type": "SALAMANGREAT_ACTIVATE_SANCTUARY",
+        "cardId": 1295111,
+        "restriction": "NONE",
+        "activationZone": "spelltrap",
+        "fieldSpell": true,
+        "column": null
+      }
+    ],
+    "normalTrapActivations": [
+      {
+        "type": "ACTIVATE_INFINITE_IMPERMANENCE",
+        "cardId": 10045474,
+        "restriction": "NONE",
+        "packet": "SINGLE",
+        "activationZones": [
+          "hand",
+          "spelltrap"
+        ],
+        "activationZone": "spelltrap",
+        "spellSpeed": 2
+      },
+      {
+        "type": "ACTIVATE_COMPULSORY_EVACUATION_DEVICE",
+        "cardId": 94192409,
+        "restriction": "NONE",
+        "packet": "SINGLE",
+        "activationZones": [
+          "spelltrap"
+        ],
+        "activationZone": "spelltrap",
+        "spellSpeed": 2
+      }
+    ],
+    "graveyardActivationHandlers": [
+      {
+        "type": "INVOCATION_RECYCLE",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      },
+      {
+        "type": "MOYE_DRAW",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      },
+      {
+        "type": "LONGYUAN_BURN",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      },
+      {
+        "type": "DUEL_ANCIENTS_END_SUMMON",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      },
+      {
+        "type": "ANCIENTS_RECOVER_BLUE_EYES",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      },
+      {
+        "type": "TENYI_ASHUNA_DECK",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      },
+      {
+        "type": "TENYI_ADHARA_RECOVER",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      },
+      {
+        "type": "TENYI_VISHUDA_BOUNCE",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      },
+      {
+        "type": "SALAMANGREAT_SPINNY_REVIVE",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      },
+      {
+        "type": "SALAMANGREAT_ROAR_SET_FROM_GY",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      },
+      {
+        "type": "TENYI_SHTHANA_REVIVE",
+        "restriction": "USE",
+        "packet": "SINGLE"
+      }
+    ],
+    "supportedCards": {
+      "ALEISTER": 86120751,
+      "ARTEMIS": 34755994,
+      "INVOCATION": 74063034,
+      "MECHABA": 75286621,
+      "ASH": 14558127,
+      "MOYE": 20001443,
+      "TOKEN": 20001444,
+      "CHIXIAO": 69248256,
+      "LONGYUAN": 93490856,
+      "CHENGYING": 96633955,
+      "SAGE": 8240199,
+      "SPIRIT": 42097666,
+      "MAUSOLEUM": 24382602,
+      "ANCIENTS": 71039903,
+      "BEWD": 89631139,
+      "SPIRIT_DRAGON": 59822133,
+      "VEILER": 97268402,
+      "BF": 44362883,
+      "ALBAZ": 68468459,
+      "LUBELLION": 70534340,
+      "MIRRORJADE": 44146295,
+      "ASHUNA": 87052196,
+      "ADHARA": 98159737,
+      "VISHUDA": 23431858,
+      "SHTHANA": 24557335,
+      "MONK": 32519092,
+      "SHAMAN": 78917791,
+      "BERSERKER": 5402805,
+      "VESSEL": 65124425,
+      "GAZELLE": 26889158,
+      "SPINNY": 52277807,
+      "BALELYNX": 14812471,
+      "SANCTUARY": 1295111,
+      "WOLF": 87871125,
+      "ROAR": 51339637,
+      "RAGE": 14934922
+    },
+    "simultaneousTriggers": {
+      "legacyPacketMode": "CHIXIAO_CL1_MOYE_CL2_WITH_KNOWN_DRAW_ORDER_OR_EXPLICIT_OPTIONAL_DECLINE",
+      "explicitMode": {
+        "version": "registered-segoc-v1",
+        "optIn": "context.priorityMode && context.triggerOrderMode",
+        "groups": [
+          "TURN_PLAYER_MANDATORY",
+          "OPPONENT_MANDATORY",
+          "TURN_PLAYER_OPTIONAL",
+          "OPPONENT_OPTIONAL"
+        ],
+        "orderWithinGroup": "PLAYER_CHOICE",
+        "optionalDecline": true,
+        "mandatoryDecline": false,
+        "profiles": [
+          {
+            "kind": "MOYE_DRAW",
+            "effectId": "TRIGGER_MOYE_DRAW",
+            "cardId": 20001443,
+            "mandatory": false,
+            "activationZones": [
+              "gy"
+            ]
+          },
+          {
+            "kind": "CHIXIAO_SEARCH",
+            "effectId": "TRIGGER_CHIXIAO_SEARCH",
+            "cardId": 69248256,
+            "mandatory": false,
+            "activationZones": [
+              "monster"
+            ]
+          },
+          {
+            "kind": "ALEISTER_SEARCH",
+            "effectId": "TRIGGER_ALEISTER_SEARCH",
+            "cardId": 86120751,
+            "mandatory": false,
+            "activationZones": [
+              "monster"
+            ]
+          },
+          {
+            "kind": "MOYE_TOKEN",
+            "effectId": "TRIGGER_MOYE_TOKEN",
+            "cardId": 20001443,
+            "mandatory": false,
+            "activationZones": [
+              "monster"
+            ]
+          },
+          {
+            "kind": "LONGYUAN_BURN",
+            "effectId": "TRIGGER_LONGYUAN_BURN",
+            "cardId": 93490856,
+            "mandatory": false,
+            "activationZones": [
+              "gy"
+            ]
+          },
+          {
+            "kind": "DUEL_FLIP_FAITH_RECOVER",
+            "effectId": "TRIGGER_FAITH_RECOVER",
+            "cardId": 31560081,
+            "mandatory": true,
+            "activationZones": [
+              "monster"
+            ]
+          },
+          {
+            "kind": "TG_HYPER_LIBRARIAN_DRAW",
+            "effectId": "TRIGGER_TG_HYPER_LIBRARIAN_DRAW",
+            "cardId": 90953320,
+            "mandatory": true,
+            "activationZones": [
+              "monster"
+            ]
+          },
+          {
+            "kind": "TENYI_SHTHANA_REVIVE",
+            "effectId": "TRIGGER_TENYI_SHTHANA_REVIVE",
+            "cardId": 24557335,
+            "mandatory": false,
+            "activationZones": [
+              "hand",
+              "gy"
+            ]
+          },
+          {
+            "kind": "LUBELLION_FUSION",
+            "effectId": "PRIORITY_LUBELLION_FUSION_MIRRORJADE",
+            "cardId": 70534340,
+            "mandatory": false,
+            "activationZones": [
+              "monster"
+            ]
+          },
+          {
+            "kind": "SALAMANGREAT_GAZELLE_SEND",
+            "effectId": "SALAMANGREAT_GAZELLE_SEND",
+            "cardId": 26889158,
+            "mandatory": false,
+            "activationZones": [
+              "monster"
+            ]
+          },
+          {
+            "kind": "SALAMANGREAT_BALELYNX_SEARCH",
+            "effectId": "SALAMANGREAT_BALELYNX_SEARCH",
+            "cardId": 14812471,
+            "mandatory": false,
+            "activationZones": [
+              "monster"
+            ]
+          },
+          {
+            "kind": "SALAMANGREAT_GAZELLE_HAND",
+            "effectId": "SALAMANGREAT_GAZELLE_HAND",
+            "cardId": 26889158,
+            "mandatory": false,
+            "activationZones": [
+              "hand"
+            ]
+          },
+          {
+            "kind": "SALAMANGREAT_WOLF_FIRE",
+            "effectId": "SALAMANGREAT_WOLF_RECOVER_FIRE",
+            "cardId": 87871125,
+            "mandatory": false,
+            "activationZones": [
+              "monster"
+            ]
+          },
+          {
+            "kind": "SALAMANGREAT_ROAR_SET",
+            "effectId": "SALAMANGREAT_ROAR_SET_FROM_GY",
+            "cardId": 51339637,
+            "mandatory": false,
+            "activationZones": [
+              "gy"
+            ]
+          },
+          {
+            "kind": "CHENGYING_BANISH",
+            "effectId": "TRIGGER_CHENGYING_BANISH",
+            "cardId": 96633955,
+            "mandatory": false,
+            "activationZones": [
+              "monster"
+            ]
+          },
+          {
+            "kind": "TRIGGER_METALFOES_COMBINATION_REVIVE",
+            "effectId": "TRIGGER_METALFOES_COMBINATION_REVIVE",
+            "cardId": 69711728,
+            "mandatory": false,
+            "activationZones": [
+              "spelltrap"
+            ]
+          },
+          {
+            "kind": "TRIGGER_METALFOES_COMBINATION_SEARCH",
+            "effectId": "TRIGGER_METALFOES_COMBINATION_SEARCH",
+            "cardId": 69711728,
+            "mandatory": false,
+            "activationZones": [
+              "gy"
+            ]
+          }
+        ],
+        "costsAndTargets": "AT_EACH_ACTIVATION",
+        "resolution": "PRIORITY_CHAIN_LIFO",
+        "unknownDrawOrder": "RESOLUTION_REMAINS_PENDING",
+        "generalCardRulesComplete": false,
+        "certified": false
+      }
+    },
+    "drawOrder": {
+      "observedState": "EXPLICIT_INITIAL_ORDER_ONLY; UNKNOWN_AFTER_SHUFFLE",
+      "hypotheticalSequences": {
+        "version": "draw-sequences-v1",
+        "schema": "ygo-draw-sequences-analysis/v1",
+        "drawEvents": [
+          1,
+          3
+        ],
+        "drawPlayers": [
+          0,
+          1
+        ],
+        "chronological": true,
+        "futureDrawLookahead": false,
+        "checkpoint": "FIRST_SETTLED_STATE_AFTER_N_UNKNOWN_TURN_DRAWS",
+        "decisionModel": "OWN_MAX_OPPONENT_MIN",
+        "informationModel": "DECLARED_FULL_STATE_AFTER_EACH_EVENT",
+        "hypothetical": true,
+        "observedDraw": false,
+        "ordinaryUnknownDrawEnabled": false,
+        "conditionalReplayOnly": true,
+        "competitiveScore": null,
+        "winRate": null,
+        "certified": false,
+        "globalOptimalityProven": false,
+        "defaults": {
+          "draws": 2,
+          "maxDepth": 48,
+          "maxNodes": 1200,
+          "maxActionsPerNode": 20,
+          "maxChanceBranches": 60,
+          "maxMs": 6000
+        },
+        "maximumReportBytes": 8388608
+      }
+    },
+    "certified": false,
+    "globalOptimalityProven": false
+  },
+  "pass": true,
+  "checks": [
+    {
+      "name": "invoked_legal_construction",
+      "pass": true
+    },
+    {
+      "name": "invoked_canonical_opening",
+      "pass": true
+    },
+    {
+      "name": "invoked_search_preserves_input",
+      "pass": true
+    },
+    {
+      "name": "invoked_goal_reached",
+      "pass": true
+    },
+    {
+      "name": "invoked_fresh_replays",
+      "pass": true
+    },
+    {
+      "name": "invoked_tampered_final_rejected",
+      "pass": true
+    },
+    {
+      "name": "invoked_changed_deck_rejected",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_legal_construction",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_canonical_opening",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_search_preserves_input",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_goal_reached",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_fresh_replays",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_tampered_final_rejected",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_changed_deck_rejected",
+      "pass": true
+    },
+    {
+      "name": "branded_legal_construction",
+      "pass": true
+    },
+    {
+      "name": "branded_canonical_opening",
+      "pass": true
+    },
+    {
+      "name": "branded_search_preserves_input",
+      "pass": true
+    },
+    {
+      "name": "branded_goal_reached",
+      "pass": true
+    },
+    {
+      "name": "branded_fresh_replays",
+      "pass": true
+    },
+    {
+      "name": "branded_tampered_final_rejected",
+      "pass": true
+    },
+    {
+      "name": "branded_changed_deck_rejected",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_legal_construction",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_canonical_opening",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_search_preserves_input",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_goal_reached",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_fresh_replays",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_tampered_final_rejected",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_changed_deck_rejected",
+      "pass": true
+    },
+    {
+      "name": "copy_limit_rejects_four",
+      "pass": true
+    },
+    {
+      "name": "opening_cannot_invent_copies",
+      "pass": true
+    },
+    {
+      "name": "search_cancellable",
+      "pass": true
+    },
+    {
+      "name": "search_rejects_stale_deck",
+      "pass": true
+    },
+    {
+      "name": "fusion_requires_distinct_physical_materials",
+      "pass": true
+    },
+    {
+      "name": "ash_first_eligible_has_no_optimistic_pass_branch",
+      "pass": true
+    },
+    {
+      "name": "ash_uses_declared_physical_card_and_negates_search",
+      "pass": true
+    },
+    {
+      "name": "ash_once_per_turn_consumed",
+      "pass": true
+    },
+    {
+      "name": "ash_cannot_answer_invocation_material_fusion",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_token_created_and_ceases_on_material_use",
+      "pass": true
+    },
+    {
+      "name": "chixiao_search_does_not_also_credit_same_turn_negate",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_longyuan_burn_is_1200_and_cost_is_paid",
+      "pass": true
+    },
+    {
+      "name": "ash_cannot_negate_token_summon",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_joint_chain_ash_negates_draw_not_chixiao",
+      "pass": true
+    },
+    {
+      "name": "lubellion_pays_real_discard",
+      "pass": true
+    },
+    {
+      "name": "lubellion_returns_to_extra_not_main",
+      "pass": true
+    },
+    {
+      "name": "branded_ash_consumes_activation_and_lock_without_materials",
+      "pass": true
+    },
+    {
+      "name": "lubellion_fusion_is_not_ashable",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_uses_search_field_extra_normal_and_synchro",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_tribute_pays_source_and_releases_live_dragon_lock",
+      "pass": true
+    },
+    {
+      "name": "mausoleum_sends_as_effect_and_applies_temporary_stats",
+      "pass": true
+    },
+    {
+      "name": "ancients_end_phase_not_fabricated_in_main_phase",
+      "pass": true
+    },
+    {
+      "name": "delivered_build_identity_matches_artifact",
+      "pass": true
+    },
+    {
+      "name": "automatic_updates_disabled_for_pinned_causal_regression",
+      "pass": true
+    },
+    {
+      "name": "workbench_controls_present",
+      "pass": true
+    },
+    {
+      "name": "invoked_scenario_file_imports_full_deck_and_hand",
+      "pass": true
+    },
+    {
+      "name": "invoked_workbench_goal_replay_and_render",
+      "pass": true
+    },
+    {
+      "name": "invoked_strategy_has_no_competitive_claim",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_scenario_file_imports_full_deck_and_hand",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_workbench_goal_replay_and_render",
+      "pass": true
+    },
+    {
+      "name": "swordsoul_strategy_has_no_competitive_claim",
+      "pass": true
+    },
+    {
+      "name": "branded_scenario_file_imports_full_deck_and_hand",
+      "pass": true
+    },
+    {
+      "name": "branded_workbench_goal_replay_and_render",
+      "pass": true
+    },
+    {
+      "name": "branded_strategy_has_no_competitive_claim",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_scenario_file_imports_full_deck_and_hand",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_workbench_goal_replay_and_render",
+      "pass": true
+    },
+    {
+      "name": "blueeyes_strategy_has_no_competitive_claim",
+      "pass": true
+    },
+    {
+      "name": "workbench_rejects_five_aleisters_transactionally",
+      "pass": true
+    },
+    {
+      "name": "workbench_first_ash_prevents_unsupported_invoked_goal",
+      "pass": true
+    },
+    {
+      "name": "workbench_sampling_preserves_unknown_results",
+      "pass": true
+    },
+    {
+      "name": "workbench_trace_download_contains_replay_and_scope",
+      "pass": true
+    },
+    {
+      "name": "workbench_clears_stale_traces_after_deck_change",
+      "pass": true
+    },
+    {
+      "name": "workbench_cancel_does_not_publish_partial_lines",
+      "pass": true
+    },
+    {
+      "name": "pinned_catalogue_and_tcg_snapshot_preserved",
+      "pass": true
+    },
+    {
+      "name": "no_page_errors",
+      "pass": true
+    }
+  ],
+  "details": {
+    "invoked_legal_construction": {
+      "errors": [],
+      "counts": {
+        "main": 40,
+        "extra": 2,
+        "side": 0
+      }
+    },
+    "invoked_goal_reached": {
+      "status": "SUPPORTED_ARCHETYPE_LINES",
+      "candidateCount": 1,
+      "expanded": 20,
+      "truncated": false,
+      "lines": [
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:86120751:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:86120751:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:86120751:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "ALEISTER_SEARCH",
+              "sourceUid": "P0:main:86120751:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "ALEISTER_SEARCH",
+                  "sourceUid": "P0:main:86120751:1"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "SEARCH",
+                  "uid": "P0:main:74063034:1",
+                  "sourceUid": "P0:main:86120751:1",
+                  "from": "deck",
+                  "to": "hand"
+                }
+              ]
+            },
+            {
+              "type": "LINK_ARTEMIS",
+              "sourceUid": "P0:extra:34755994:1",
+              "materialUids": [
+                "P0:main:86120751:1"
+              ],
+              "paid": [
+                {
+                  "kind": "LINK_MATERIAL",
+                  "uid": "P0:main:86120751:1",
+                  "to": "gy"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LINK_ARTEMIS",
+                  "sourceUid": "P0:extra:34755994:1"
+                },
+                {
+                  "type": "LINK_SUMMON",
+                  "uid": "P0:extra:34755994:1",
+                  "materials": [
+                    "P0:main:86120751:1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "INVOCATION_MECHABA",
+              "sourceUid": "P0:main:74063034:1",
+              "materialUids": [
+                "P0:main:86120751:1",
+                "P0:extra:34755994:1"
+              ],
+              "paid": [
+                {
+                  "kind": "FUSION_MATERIAL",
+                  "uid": "P0:main:86120751:1",
+                  "from": "gy",
+                  "to": "banished"
+                },
+                {
+                  "kind": "FUSION_MATERIAL",
+                  "uid": "P0:extra:34755994:1",
+                  "from": "monster",
+                  "to": "banished"
+                }
+              ],
+              "events": [
+                {
+                  "type": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "kind": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "sourceUid": "P0:main:74063034:1",
+                  "cardId": 74063034,
+                  "player": 0,
+                  "originZone": "hand",
+                  "activationZone": "spelltrap",
+                  "column": 0
+                },
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "INVOCATION_MECHABA",
+                  "sourceUid": "P0:main:74063034:1"
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:75286621:1",
+                  "materials": [
+                    "P0:main:86120751:1",
+                    "P0:extra:34755994:1"
+                  ],
+                  "spellUid": "P0:main:74063034:1"
+                },
+                {
+                  "type": "NORMAL_SPELL_RESOLUTION_CLEANUP",
+                  "uid": "P0:main:74063034:1",
+                  "player": 0,
+                  "from": "spelltrap",
+                  "to": "gy"
+                }
+              ]
+            },
+            {
+              "type": "INVOCATION_RECYCLE",
+              "sourceUid": "P0:main:74063034:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "INVOCATION_RECYCLE",
+                  "sourceUid": "P0:main:74063034:1"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "RECOVER",
+                  "uid": "P0:main:86120751:1",
+                  "from": "banished",
+                  "to": "hand",
+                  "sourceUid": "P0:main:74063034:1"
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 75286621,
+              "name": "Invoked Mechaba",
+              "uid": "P0:extra:75286621:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 23771716,
+              "name": "7 Colored Fish"
+            },
+            {
+              "id": 47372349,
+              "name": "Acrobat Monkey"
+            },
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            },
+            {
+              "id": 86120751,
+              "name": "Aleister the Invoker"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 5,
+            "deckFingerprint": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [
+                {
+                  "uid": "P0:extra:75286621:1",
+                  "kind": "ACTIVATION_NEGATE_AND_BANISH",
+                  "effectId": "MECHABA_NEGATE",
+                  "available": true,
+                  "requirementsMet": true,
+                  "sourceZone": "monster",
+                  "window": "CONDITIONAL_OPPONENT_ACTIVATION",
+                  "capacityOnly": true,
+                  "conditions": [
+                    "Requires a registered future opponent activation and a matching admitted physical hand cost; capacity is not an executed response."
+                  ],
+                  "maximumUses": 1,
+                  "sharedBudgetKey": "MECHABA_NEGATE:P0:extra:75286621:1",
+                  "availableTypes": [
+                    "MONSTER"
+                  ],
+                  "modeledCardTypes": [
+                    "MONSTER",
+                    "SPELL",
+                    "TRAP"
+                  ],
+                  "costWitnesses": {
+                    "MONSTER": [
+                      "P0:main:23771716:1",
+                      "P0:main:47372349:1",
+                      "P0:main:97127906:1",
+                      "P0:main:70924884:1",
+                      "P0:main:86120751:1"
+                    ],
+                    "SPELL": [],
+                    "TRAP": []
+                  },
+                  "condition": "Registered field/hand/GY monster-effect packet or an admitted Normal/Field Spell or one of the two registered Normal Trap card activations; not an already executed interruption."
+                }
+              ],
+              "extensionEvidence": [
+                {
+                  "interruptions": []
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "kind": "LINK_MATERIAL",
+                  "uid": "P0:main:86120751:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL",
+                  "uid": "P0:main:86120751:1",
+                  "from": "gy",
+                  "to": "banished"
+                },
+                {
+                  "kind": "FUSION_MATERIAL",
+                  "uid": "P0:extra:34755994:1",
+                  "from": "monster",
+                  "to": "banished"
+                }
+              ],
+              "locks": [],
+              "recovery": [
+                {
+                  "uid": "P0:main:86120751:1",
+                  "kind": "RETURNED_OR_AVAILABLE_ALEISTER",
+                  "sourceZone": "hand"
+                }
+              ]
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        }
+      ]
+    },
+    "invoked_tampered_final_rejected": {
+      "status": "FINAL_STATE_MISMATCH"
+    },
+    "swordsoul_legal_construction": {
+      "errors": [],
+      "counts": {
+        "main": 40,
+        "extra": 2,
+        "side": 0
+      }
+    },
+    "swordsoul_goal_reached": {
+      "status": "SUPPORTED_ARCHETYPE_LINES",
+      "candidateCount": 5,
+      "expanded": 201,
+      "truncated": false,
+      "lines": [
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:20001443:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "MOYE_TOKEN",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "REVEAL",
+                  "uid": "P0:main:93490856:1",
+                  "consumed": false
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "MOYE_TOKEN",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "TOKEN_SUMMON",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "sourceUid": "P0:main:20001443:1",
+                  "revealedUid": "P0:main:93490856:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_CHIXIAO",
+              "sourceUid": "P0:extra:69248256:1",
+              "materialUids": [
+                "P0:main:20001443:1",
+                "TOKEN:P0:main:20001443:1:1"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:20001443:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_CHIXIAO",
+                  "sourceUid": "P0:extra:69248256:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:69248256:1",
+                  "materials": [
+                    "P0:main:20001443:1",
+                    "TOKEN:P0:main:20001443:1:1"
+                  ]
+                },
+                {
+                  "type": "SIMULTANEOUS_OPTIONAL_TRIGGERS",
+                  "policy": "Supports explicit CL1 Chixiao / CL2 Mo Ye with known draw order, or explicitly declining an optional trigger. Arbitrary SEGOC and unknown post-shuffle order are outside this engine."
+                }
+              ]
+            },
+            {
+              "type": "DECLINE_OPTIONAL_TRIGGER",
+              "sourceUid": "P0:extra:69248256:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "DECLINE_OPTIONAL_TRIGGER",
+                  "sourceUid": "P0:extra:69248256:1"
+                },
+                {
+                  "type": "DECLINE_OPTIONAL_TRIGGER",
+                  "kind": "CHIXIAO_SEARCH",
+                  "uid": "P0:extra:69248256:1"
+                }
+              ]
+            },
+            {
+              "type": "MOYE_DRAW",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "MOYE_DRAW",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "DRAW",
+                  "player": 0,
+                  "uid": "P0:main:20001443:2"
+                },
+                {
+                  "type": "MOYE_DRAW",
+                  "uid": "P0:main:20001443:2",
+                  "sourceUid": "P0:main:20001443:1"
+                }
+              ]
+            },
+            {
+              "type": "LONGYUAN_SPECIAL",
+              "sourceUid": "P0:main:93490856:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:20001443:2",
+                  "from": "hand",
+                  "to": "gy"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LONGYUAN_SPECIAL",
+                  "sourceUid": "P0:main:93490856:1"
+                },
+                {
+                  "type": "SPECIAL_SUMMON",
+                  "uid": "P0:main:93490856:1",
+                  "from": "hand"
+                },
+                {
+                  "type": "TOKEN_SUMMON",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "sourceUid": "P0:main:93490856:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_CHENGYING",
+              "sourceUid": "P0:extra:96633955:1",
+              "materialUids": [
+                "P0:main:93490856:1",
+                "TOKEN:P0:main:93490856:1:2"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:93490856:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_CHENGYING",
+                  "sourceUid": "P0:extra:96633955:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:96633955:1",
+                  "materials": [
+                    "P0:main:93490856:1",
+                    "TOKEN:P0:main:93490856:1:2"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "LONGYUAN_BURN",
+              "sourceUid": "P0:main:93490856:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LONGYUAN_BURN",
+                  "sourceUid": "P0:main:93490856:1"
+                },
+                {
+                  "type": "EFFECT_DAMAGE",
+                  "sourceUid": "P0:main:93490856:1",
+                  "player": 1,
+                  "amount": 1200,
+                  "beforeLP": 8000,
+                  "afterLP": 6800
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 69248256,
+              "name": "Swordsoul Grandmaster - Chixiao",
+              "uid": "P0:extra:69248256:1"
+            },
+            {
+              "id": 96633955,
+              "name": "Swordsoul Supreme Sovereign - Chengying",
+              "uid": "P0:extra:96633955:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 47372349,
+              "name": "Acrobat Monkey"
+            },
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 8,
+            "deckFingerprint": "{\"extra\":[[69248256,1],[96633955,1]],\"main\":[[17968114,3],[20001443,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[56465981,2],[64428736,3],[70924884,3],[85639257,2],[89904598,3],[93490856,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [
+                {
+                  "uid": "P0:extra:69248256:1",
+                  "kind": "EFFECT_NEGATE",
+                  "effectId": "CHIXIAO_NEGATE",
+                  "available": true,
+                  "requirementsMet": true,
+                  "sourceZone": "monster",
+                  "window": "CONDITIONAL_OPPONENT_ACTIVATION",
+                  "capacityOnly": true,
+                  "conditions": [
+                    "Requires a registered future opponent activation and a matching admitted physical hand cost; capacity is not an executed response."
+                  ],
+                  "maximumUses": 1,
+                  "sharedBudgetKey": "CHIXIAO_EFFECT",
+                  "costWitnesses": [
+                    "P0:main:20001443:1",
+                    "P0:main:20001443:2",
+                    "P0:main:93490856:1"
+                  ],
+                  "condition": "Requires another Effect Monster as target; Swordsoul search and negate cannot both be used in the same turn."
+                }
+              ],
+              "extensionEvidence": [
+                {
+                  "interruptions": []
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "kind": "REVEAL",
+                  "uid": "P0:main:93490856:1",
+                  "consumed": false
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:20001443:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "to": "CEASES_TO_EXIST"
+                },
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:20001443:2",
+                  "from": "hand",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:93490856:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "locks": [
+                {
+                  "kind": "SYNCHRO_ONLY",
+                  "sourceUid": "TOKEN:P0:main:20001443:1:1",
+                  "active": false,
+                  "appliesToPlayer": 0,
+                  "until": "WHILE_SOURCE_FACE_UP",
+                  "description": "Solo Synchro desde el Extra mientras controlas este Token."
+                },
+                {
+                  "kind": "SYNCHRO_ONLY",
+                  "sourceUid": "TOKEN:P0:main:93490856:1:2",
+                  "active": false,
+                  "appliesToPlayer": 0,
+                  "until": "WHILE_SOURCE_FACE_UP",
+                  "description": "Solo Synchro desde el Extra mientras controlas este Token."
+                }
+              ],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        },
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:20001443:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "MOYE_TOKEN",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "REVEAL",
+                  "uid": "P0:main:93490856:1",
+                  "consumed": false
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "MOYE_TOKEN",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "TOKEN_SUMMON",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "sourceUid": "P0:main:20001443:1",
+                  "revealedUid": "P0:main:93490856:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_CHIXIAO",
+              "sourceUid": "P0:extra:69248256:1",
+              "materialUids": [
+                "P0:main:20001443:1",
+                "TOKEN:P0:main:20001443:1:1"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:20001443:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_CHIXIAO",
+                  "sourceUid": "P0:extra:69248256:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:69248256:1",
+                  "materials": [
+                    "P0:main:20001443:1",
+                    "TOKEN:P0:main:20001443:1:1"
+                  ]
+                },
+                {
+                  "type": "SIMULTANEOUS_OPTIONAL_TRIGGERS",
+                  "policy": "Supports explicit CL1 Chixiao / CL2 Mo Ye with known draw order, or explicitly declining an optional trigger. Arbitrary SEGOC and unknown post-shuffle order are outside this engine."
+                }
+              ]
+            },
+            {
+              "type": "CHIXIAO_CL1_MOYE_CL2",
+              "sourceUid": "P0:extra:69248256:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "TRIGGER_CHAIN_CREATED",
+                  "links": [
+                    {
+                      "chainLink": 1,
+                      "effect": "CHIXIAO_SEARCH",
+                      "sourceUid": "P0:extra:69248256:1"
+                    },
+                    {
+                      "chainLink": 2,
+                      "effect": "MOYE_DRAW",
+                      "sourceUid": "P0:main:20001443:1"
+                    }
+                  ],
+                  "selectedOrder": "CHIXIAO_CL1_MOYE_CL2"
+                },
+                {
+                  "type": "DRAW",
+                  "player": 0,
+                  "uid": "P0:main:20001443:2"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "RESOLVE_CHAIN_LINK",
+                  "chainLink": 2,
+                  "effect": "MOYE_DRAW",
+                  "drawnUid": "P0:main:20001443:2"
+                },
+                {
+                  "type": "RESOLVE_CHAIN_LINK",
+                  "chainLink": 1,
+                  "effect": "CHIXIAO_SEARCH",
+                  "banishedUid": "P0:main:20001443:3"
+                },
+                {
+                  "type": "CHIXIAO_BANISH_FROM_DECK",
+                  "uid": "P0:main:20001443:3",
+                  "sourceUid": "P0:extra:69248256:1",
+                  "from": "deck",
+                  "to": "banished",
+                  "faceUp": true,
+                  "byEffect": true,
+                  "targeting": false
+                }
+              ]
+            },
+            {
+              "type": "LONGYUAN_SPECIAL",
+              "sourceUid": "P0:main:93490856:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:20001443:2",
+                  "from": "hand",
+                  "to": "gy"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LONGYUAN_SPECIAL",
+                  "sourceUid": "P0:main:93490856:1"
+                },
+                {
+                  "type": "SPECIAL_SUMMON",
+                  "uid": "P0:main:93490856:1",
+                  "from": "hand"
+                },
+                {
+                  "type": "TOKEN_SUMMON",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "sourceUid": "P0:main:93490856:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_CHENGYING",
+              "sourceUid": "P0:extra:96633955:1",
+              "materialUids": [
+                "P0:main:93490856:1",
+                "TOKEN:P0:main:93490856:1:2"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:93490856:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_CHENGYING",
+                  "sourceUid": "P0:extra:96633955:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:96633955:1",
+                  "materials": [
+                    "P0:main:93490856:1",
+                    "TOKEN:P0:main:93490856:1:2"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "LONGYUAN_BURN",
+              "sourceUid": "P0:main:93490856:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LONGYUAN_BURN",
+                  "sourceUid": "P0:main:93490856:1"
+                },
+                {
+                  "type": "EFFECT_DAMAGE",
+                  "sourceUid": "P0:main:93490856:1",
+                  "player": 1,
+                  "amount": 1200,
+                  "beforeLP": 8000,
+                  "afterLP": 6800
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 69248256,
+              "name": "Swordsoul Grandmaster - Chixiao",
+              "uid": "P0:extra:69248256:1"
+            },
+            {
+              "id": 96633955,
+              "name": "Swordsoul Supreme Sovereign - Chengying",
+              "uid": "P0:extra:96633955:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 47372349,
+              "name": "Acrobat Monkey"
+            },
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 7,
+            "deckFingerprint": "{\"extra\":[[69248256,1],[96633955,1]],\"main\":[[17968114,3],[20001443,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[56465981,2],[64428736,3],[70924884,3],[85639257,2],[89904598,3],[93490856,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [],
+              "extensionEvidence": [
+                {
+                  "interruptions": []
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "kind": "REVEAL",
+                  "uid": "P0:main:93490856:1",
+                  "consumed": false
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:20001443:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "to": "CEASES_TO_EXIST"
+                },
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:20001443:2",
+                  "from": "hand",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:93490856:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "locks": [
+                {
+                  "kind": "SYNCHRO_ONLY",
+                  "sourceUid": "TOKEN:P0:main:20001443:1:1",
+                  "active": false,
+                  "appliesToPlayer": 0,
+                  "until": "WHILE_SOURCE_FACE_UP",
+                  "description": "Solo Synchro desde el Extra mientras controlas este Token."
+                },
+                {
+                  "kind": "SYNCHRO_ONLY",
+                  "sourceUid": "TOKEN:P0:main:93490856:1:2",
+                  "active": false,
+                  "appliesToPlayer": 0,
+                  "until": "WHILE_SOURCE_FACE_UP",
+                  "description": "Solo Synchro desde el Extra mientras controlas este Token."
+                }
+              ],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        },
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:20001443:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "MOYE_TOKEN",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "REVEAL",
+                  "uid": "P0:main:93490856:1",
+                  "consumed": false
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "MOYE_TOKEN",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "TOKEN_SUMMON",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "sourceUid": "P0:main:20001443:1",
+                  "revealedUid": "P0:main:93490856:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_CHIXIAO",
+              "sourceUid": "P0:extra:69248256:1",
+              "materialUids": [
+                "P0:main:20001443:1",
+                "TOKEN:P0:main:20001443:1:1"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:20001443:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_CHIXIAO",
+                  "sourceUid": "P0:extra:69248256:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:69248256:1",
+                  "materials": [
+                    "P0:main:20001443:1",
+                    "TOKEN:P0:main:20001443:1:1"
+                  ]
+                },
+                {
+                  "type": "SIMULTANEOUS_OPTIONAL_TRIGGERS",
+                  "policy": "Supports explicit CL1 Chixiao / CL2 Mo Ye with known draw order, or explicitly declining an optional trigger. Arbitrary SEGOC and unknown post-shuffle order are outside this engine."
+                }
+              ]
+            },
+            {
+              "type": "CHIXIAO_CL1_MOYE_CL2",
+              "sourceUid": "P0:extra:69248256:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "TRIGGER_CHAIN_CREATED",
+                  "links": [
+                    {
+                      "chainLink": 1,
+                      "effect": "CHIXIAO_SEARCH",
+                      "sourceUid": "P0:extra:69248256:1"
+                    },
+                    {
+                      "chainLink": 2,
+                      "effect": "MOYE_DRAW",
+                      "sourceUid": "P0:main:20001443:1"
+                    }
+                  ],
+                  "selectedOrder": "CHIXIAO_CL1_MOYE_CL2"
+                },
+                {
+                  "type": "DRAW",
+                  "player": 0,
+                  "uid": "P0:main:20001443:2"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "RESOLVE_CHAIN_LINK",
+                  "chainLink": 2,
+                  "effect": "MOYE_DRAW",
+                  "drawnUid": "P0:main:20001443:2"
+                },
+                {
+                  "type": "RESOLVE_CHAIN_LINK",
+                  "chainLink": 1,
+                  "effect": "CHIXIAO_SEARCH",
+                  "banishedUid": "P0:main:93490856:2"
+                },
+                {
+                  "type": "CHIXIAO_BANISH_FROM_DECK",
+                  "uid": "P0:main:93490856:2",
+                  "sourceUid": "P0:extra:69248256:1",
+                  "from": "deck",
+                  "to": "banished",
+                  "faceUp": true,
+                  "byEffect": true,
+                  "targeting": false
+                }
+              ]
+            },
+            {
+              "type": "LONGYUAN_SPECIAL",
+              "sourceUid": "P0:main:93490856:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:20001443:2",
+                  "from": "hand",
+                  "to": "gy"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LONGYUAN_SPECIAL",
+                  "sourceUid": "P0:main:93490856:1"
+                },
+                {
+                  "type": "SPECIAL_SUMMON",
+                  "uid": "P0:main:93490856:1",
+                  "from": "hand"
+                },
+                {
+                  "type": "TOKEN_SUMMON",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "sourceUid": "P0:main:93490856:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_CHENGYING",
+              "sourceUid": "P0:extra:96633955:1",
+              "materialUids": [
+                "P0:main:93490856:1",
+                "TOKEN:P0:main:93490856:1:2"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:93490856:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_CHENGYING",
+                  "sourceUid": "P0:extra:96633955:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:96633955:1",
+                  "materials": [
+                    "P0:main:93490856:1",
+                    "TOKEN:P0:main:93490856:1:2"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "LONGYUAN_BURN",
+              "sourceUid": "P0:main:93490856:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LONGYUAN_BURN",
+                  "sourceUid": "P0:main:93490856:1"
+                },
+                {
+                  "type": "EFFECT_DAMAGE",
+                  "sourceUid": "P0:main:93490856:1",
+                  "player": 1,
+                  "amount": 1200,
+                  "beforeLP": 8000,
+                  "afterLP": 6800
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 69248256,
+              "name": "Swordsoul Grandmaster - Chixiao",
+              "uid": "P0:extra:69248256:1"
+            },
+            {
+              "id": 96633955,
+              "name": "Swordsoul Supreme Sovereign - Chengying",
+              "uid": "P0:extra:96633955:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 47372349,
+              "name": "Acrobat Monkey"
+            },
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 7,
+            "deckFingerprint": "{\"extra\":[[69248256,1],[96633955,1]],\"main\":[[17968114,3],[20001443,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[56465981,2],[64428736,3],[70924884,3],[85639257,2],[89904598,3],[93490856,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [],
+              "extensionEvidence": [
+                {
+                  "interruptions": []
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "kind": "REVEAL",
+                  "uid": "P0:main:93490856:1",
+                  "consumed": false
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:20001443:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "to": "CEASES_TO_EXIST"
+                },
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:20001443:2",
+                  "from": "hand",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:93490856:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "locks": [
+                {
+                  "kind": "SYNCHRO_ONLY",
+                  "sourceUid": "TOKEN:P0:main:20001443:1:1",
+                  "active": false,
+                  "appliesToPlayer": 0,
+                  "until": "WHILE_SOURCE_FACE_UP",
+                  "description": "Solo Synchro desde el Extra mientras controlas este Token."
+                },
+                {
+                  "kind": "SYNCHRO_ONLY",
+                  "sourceUid": "TOKEN:P0:main:93490856:1:2",
+                  "active": false,
+                  "appliesToPlayer": 0,
+                  "until": "WHILE_SOURCE_FACE_UP",
+                  "description": "Solo Synchro desde el Extra mientras controlas este Token."
+                }
+              ],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        },
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:20001443:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "MOYE_TOKEN",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "REVEAL",
+                  "uid": "P0:main:93490856:1",
+                  "consumed": false
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "MOYE_TOKEN",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "TOKEN_SUMMON",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "sourceUid": "P0:main:20001443:1",
+                  "revealedUid": "P0:main:93490856:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_CHIXIAO",
+              "sourceUid": "P0:extra:69248256:1",
+              "materialUids": [
+                "P0:main:20001443:1",
+                "TOKEN:P0:main:20001443:1:1"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:20001443:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_CHIXIAO",
+                  "sourceUid": "P0:extra:69248256:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:69248256:1",
+                  "materials": [
+                    "P0:main:20001443:1",
+                    "TOKEN:P0:main:20001443:1:1"
+                  ]
+                },
+                {
+                  "type": "SIMULTANEOUS_OPTIONAL_TRIGGERS",
+                  "policy": "Supports explicit CL1 Chixiao / CL2 Mo Ye with known draw order, or explicitly declining an optional trigger. Arbitrary SEGOC and unknown post-shuffle order are outside this engine."
+                }
+              ]
+            },
+            {
+              "type": "CHIXIAO_CL1_MOYE_CL2",
+              "sourceUid": "P0:extra:69248256:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "TRIGGER_CHAIN_CREATED",
+                  "links": [
+                    {
+                      "chainLink": 1,
+                      "effect": "CHIXIAO_SEARCH",
+                      "sourceUid": "P0:extra:69248256:1"
+                    },
+                    {
+                      "chainLink": 2,
+                      "effect": "MOYE_DRAW",
+                      "sourceUid": "P0:main:20001443:1"
+                    }
+                  ],
+                  "selectedOrder": "CHIXIAO_CL1_MOYE_CL2"
+                },
+                {
+                  "type": "DRAW",
+                  "player": 0,
+                  "uid": "P0:main:20001443:2"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "RESOLVE_CHAIN_LINK",
+                  "chainLink": 2,
+                  "effect": "MOYE_DRAW",
+                  "drawnUid": "P0:main:20001443:2"
+                },
+                {
+                  "type": "RESOLVE_CHAIN_LINK",
+                  "chainLink": 1,
+                  "effect": "CHIXIAO_SEARCH",
+                  "addedUid": "P0:main:20001443:3"
+                },
+                {
+                  "type": "SEARCH",
+                  "uid": "P0:main:20001443:3",
+                  "sourceUid": "P0:extra:69248256:1",
+                  "from": "deck",
+                  "to": "hand"
+                }
+              ]
+            },
+            {
+              "type": "LONGYUAN_SPECIAL",
+              "sourceUid": "P0:main:93490856:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:20001443:2",
+                  "from": "hand",
+                  "to": "gy"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LONGYUAN_SPECIAL",
+                  "sourceUid": "P0:main:93490856:1"
+                },
+                {
+                  "type": "SPECIAL_SUMMON",
+                  "uid": "P0:main:93490856:1",
+                  "from": "hand"
+                },
+                {
+                  "type": "TOKEN_SUMMON",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "sourceUid": "P0:main:93490856:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_CHENGYING",
+              "sourceUid": "P0:extra:96633955:1",
+              "materialUids": [
+                "P0:main:93490856:1",
+                "TOKEN:P0:main:93490856:1:2"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:93490856:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_CHENGYING",
+                  "sourceUid": "P0:extra:96633955:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:96633955:1",
+                  "materials": [
+                    "P0:main:93490856:1",
+                    "TOKEN:P0:main:93490856:1:2"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "LONGYUAN_BURN",
+              "sourceUid": "P0:main:93490856:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LONGYUAN_BURN",
+                  "sourceUid": "P0:main:93490856:1"
+                },
+                {
+                  "type": "EFFECT_DAMAGE",
+                  "sourceUid": "P0:main:93490856:1",
+                  "player": 1,
+                  "amount": 1200,
+                  "beforeLP": 8000,
+                  "afterLP": 6800
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 69248256,
+              "name": "Swordsoul Grandmaster - Chixiao",
+              "uid": "P0:extra:69248256:1"
+            },
+            {
+              "id": 96633955,
+              "name": "Swordsoul Supreme Sovereign - Chengying",
+              "uid": "P0:extra:96633955:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 47372349,
+              "name": "Acrobat Monkey"
+            },
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            },
+            {
+              "id": 20001443,
+              "name": "Swordsoul of Mo Ye"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 7,
+            "deckFingerprint": "{\"extra\":[[69248256,1],[96633955,1]],\"main\":[[17968114,3],[20001443,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[56465981,2],[64428736,3],[70924884,3],[85639257,2],[89904598,3],[93490856,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [],
+              "extensionEvidence": [
+                {
+                  "interruptions": []
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "kind": "REVEAL",
+                  "uid": "P0:main:93490856:1",
+                  "consumed": false
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:20001443:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "to": "CEASES_TO_EXIST"
+                },
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:20001443:2",
+                  "from": "hand",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:93490856:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "locks": [
+                {
+                  "kind": "SYNCHRO_ONLY",
+                  "sourceUid": "TOKEN:P0:main:20001443:1:1",
+                  "active": false,
+                  "appliesToPlayer": 0,
+                  "until": "WHILE_SOURCE_FACE_UP",
+                  "description": "Solo Synchro desde el Extra mientras controlas este Token."
+                },
+                {
+                  "kind": "SYNCHRO_ONLY",
+                  "sourceUid": "TOKEN:P0:main:93490856:1:2",
+                  "active": false,
+                  "appliesToPlayer": 0,
+                  "until": "WHILE_SOURCE_FACE_UP",
+                  "description": "Solo Synchro desde el Extra mientras controlas este Token."
+                }
+              ],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        },
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:20001443:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "MOYE_TOKEN",
+              "sourceUid": "P0:main:20001443:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "REVEAL",
+                  "uid": "P0:main:93490856:1",
+                  "consumed": false
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "MOYE_TOKEN",
+                  "sourceUid": "P0:main:20001443:1"
+                },
+                {
+                  "type": "TOKEN_SUMMON",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "sourceUid": "P0:main:20001443:1",
+                  "revealedUid": "P0:main:93490856:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_CHIXIAO",
+              "sourceUid": "P0:extra:69248256:1",
+              "materialUids": [
+                "P0:main:20001443:1",
+                "TOKEN:P0:main:20001443:1:1"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:20001443:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_CHIXIAO",
+                  "sourceUid": "P0:extra:69248256:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:69248256:1",
+                  "materials": [
+                    "P0:main:20001443:1",
+                    "TOKEN:P0:main:20001443:1:1"
+                  ]
+                },
+                {
+                  "type": "SIMULTANEOUS_OPTIONAL_TRIGGERS",
+                  "policy": "Supports explicit CL1 Chixiao / CL2 Mo Ye with known draw order, or explicitly declining an optional trigger. Arbitrary SEGOC and unknown post-shuffle order are outside this engine."
+                }
+              ]
+            },
+            {
+              "type": "CHIXIAO_CL1_MOYE_CL2",
+              "sourceUid": "P0:extra:69248256:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "TRIGGER_CHAIN_CREATED",
+                  "links": [
+                    {
+                      "chainLink": 1,
+                      "effect": "CHIXIAO_SEARCH",
+                      "sourceUid": "P0:extra:69248256:1"
+                    },
+                    {
+                      "chainLink": 2,
+                      "effect": "MOYE_DRAW",
+                      "sourceUid": "P0:main:20001443:1"
+                    }
+                  ],
+                  "selectedOrder": "CHIXIAO_CL1_MOYE_CL2"
+                },
+                {
+                  "type": "DRAW",
+                  "player": 0,
+                  "uid": "P0:main:20001443:2"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "RESOLVE_CHAIN_LINK",
+                  "chainLink": 2,
+                  "effect": "MOYE_DRAW",
+                  "drawnUid": "P0:main:20001443:2"
+                },
+                {
+                  "type": "RESOLVE_CHAIN_LINK",
+                  "chainLink": 1,
+                  "effect": "CHIXIAO_SEARCH",
+                  "addedUid": "P0:main:93490856:2"
+                },
+                {
+                  "type": "SEARCH",
+                  "uid": "P0:main:93490856:2",
+                  "sourceUid": "P0:extra:69248256:1",
+                  "from": "deck",
+                  "to": "hand"
+                }
+              ]
+            },
+            {
+              "type": "LONGYUAN_SPECIAL",
+              "sourceUid": "P0:main:93490856:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:20001443:2",
+                  "from": "hand",
+                  "to": "gy"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LONGYUAN_SPECIAL",
+                  "sourceUid": "P0:main:93490856:1"
+                },
+                {
+                  "type": "SPECIAL_SUMMON",
+                  "uid": "P0:main:93490856:1",
+                  "from": "hand"
+                },
+                {
+                  "type": "TOKEN_SUMMON",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "sourceUid": "P0:main:93490856:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_CHENGYING",
+              "sourceUid": "P0:extra:96633955:1",
+              "materialUids": [
+                "P0:main:93490856:1",
+                "TOKEN:P0:main:93490856:1:2"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:93490856:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_CHENGYING",
+                  "sourceUid": "P0:extra:96633955:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:96633955:1",
+                  "materials": [
+                    "P0:main:93490856:1",
+                    "TOKEN:P0:main:93490856:1:2"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "LONGYUAN_BURN",
+              "sourceUid": "P0:main:93490856:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LONGYUAN_BURN",
+                  "sourceUid": "P0:main:93490856:1"
+                },
+                {
+                  "type": "EFFECT_DAMAGE",
+                  "sourceUid": "P0:main:93490856:1",
+                  "player": 1,
+                  "amount": 1200,
+                  "beforeLP": 8000,
+                  "afterLP": 6800
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 69248256,
+              "name": "Swordsoul Grandmaster - Chixiao",
+              "uid": "P0:extra:69248256:1"
+            },
+            {
+              "id": 96633955,
+              "name": "Swordsoul Supreme Sovereign - Chengying",
+              "uid": "P0:extra:96633955:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 47372349,
+              "name": "Acrobat Monkey"
+            },
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            },
+            {
+              "id": 93490856,
+              "name": "Swordsoul Strategist Longyuan"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 7,
+            "deckFingerprint": "{\"extra\":[[69248256,1],[96633955,1]],\"main\":[[17968114,3],[20001443,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[56465981,2],[64428736,3],[70924884,3],[85639257,2],[89904598,3],[93490856,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [],
+              "extensionEvidence": [
+                {
+                  "interruptions": []
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "kind": "REVEAL",
+                  "uid": "P0:main:93490856:1",
+                  "consumed": false
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:20001443:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:20001443:1:1",
+                  "to": "CEASES_TO_EXIST"
+                },
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:20001443:2",
+                  "from": "hand",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:93490856:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "TOKEN:P0:main:93490856:1:2",
+                  "to": "CEASES_TO_EXIST"
+                }
+              ],
+              "locks": [
+                {
+                  "kind": "SYNCHRO_ONLY",
+                  "sourceUid": "TOKEN:P0:main:20001443:1:1",
+                  "active": false,
+                  "appliesToPlayer": 0,
+                  "until": "WHILE_SOURCE_FACE_UP",
+                  "description": "Solo Synchro desde el Extra mientras controlas este Token."
+                },
+                {
+                  "kind": "SYNCHRO_ONLY",
+                  "sourceUid": "TOKEN:P0:main:93490856:1:2",
+                  "active": false,
+                  "appliesToPlayer": 0,
+                  "until": "WHILE_SOURCE_FACE_UP",
+                  "description": "Solo Synchro desde el Extra mientras controlas este Token."
+                }
+              ],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        }
+      ]
+    },
+    "swordsoul_tampered_final_rejected": {
+      "status": "FINAL_STATE_MISMATCH"
+    },
+    "branded_legal_construction": {
+      "errors": [],
+      "counts": {
+        "main": 40,
+        "extra": 2,
+        "side": 0
+      }
+    },
+    "branded_goal_reached": {
+      "status": "SUPPORTED_ARCHETYPE_LINES",
+      "candidateCount": 5,
+      "expanded": 887,
+      "truncated": false,
+      "lines": [
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:97127906:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:97127906:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:97127906:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "BRANDED_FUSION_LUBELLION",
+              "sourceUid": "P0:main:44362883:1",
+              "materialUids": [
+                "P0:main:68468459:1",
+                "P0:main:68468459:2"
+              ],
+              "paid": [
+                {
+                  "uid": "P0:main:68468459:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "uid": "P0:main:68468459:2",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                }
+              ],
+              "events": [
+                {
+                  "type": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "kind": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "sourceUid": "P0:main:44362883:1",
+                  "cardId": 44362883,
+                  "player": 0,
+                  "originZone": "hand",
+                  "activationZone": "spelltrap",
+                  "column": 0
+                },
+                {
+                  "type": "SPELL_ACTIVATION",
+                  "uid": "P0:main:44362883:1",
+                  "effect": "BRANDED_FUSION",
+                  "activationCountConsumed": true,
+                  "wholeTurnFusionOnly": true
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:70534340:1",
+                  "materials": [
+                    "P0:main:68468459:1",
+                    "P0:main:68468459:2"
+                  ],
+                  "spellUid": "P0:main:44362883:1"
+                },
+                {
+                  "type": "NORMAL_SPELL_RESOLUTION_CLEANUP",
+                  "uid": "P0:main:44362883:1",
+                  "player": 0,
+                  "from": "spelltrap",
+                  "to": "gy"
+                }
+              ]
+            },
+            {
+              "type": "LUBELLION_FUSION_MIRRORJADE",
+              "sourceUid": "P0:extra:70534340:1",
+              "materialUids": [
+                "P0:main:68468459:1",
+                "P0:extra:70534340:1"
+              ],
+              "paid": [
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:23771716:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:main:68468459:1",
+                  "to": "deck"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:extra:70534340:1",
+                  "to": "extra"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_TRIGGER_EFFECT",
+                  "effect": "LUBELLION_FUSION",
+                  "uid": "P0:extra:70534340:1",
+                  "costUid": "P0:main:23771716:1"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:44146295:1",
+                  "materials": [
+                    "P0:main:68468459:1",
+                    "P0:extra:70534340:1"
+                  ],
+                  "effect": "LUBELLION_FUSION"
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper",
+              "uid": "P0:main:97127906:1"
+            },
+            {
+              "id": 44146295,
+              "name": "Mirrorjade the Iceblade Dragon",
+              "uid": "P0:extra:44146295:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 47372349,
+              "name": "Acrobat Monkey"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 3,
+            "deckFingerprint": "{\"extra\":[[44146295,1],[70534340,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[44362883,1],[46986414,2],[47372349,3],[64428736,3],[68468459,3],[70924884,3],[75889523,1],[85639257,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [
+                {
+                  "uid": "P0:extra:44146295:1",
+                  "player": 0,
+                  "kind": "NON_TARGET_BANISH",
+                  "effectId": "MIRRORJADE_BANISH",
+                  "available": true,
+                  "requirementsMet": true,
+                  "sourceZone": "monster",
+                  "window": "OPEN_MAIN_PHASE_QUICK_EFFECT",
+                  "capacityOnly": true,
+                  "maximumUses": 1,
+                  "sharedBudgetKey": "MIRRORJADE_BANISH:P0:extra:44146295:1",
+                  "costWitnesses": [
+                    "P0:extra:70534340:1"
+                  ],
+                  "conditions": [
+                    "Requires a monster at resolution and an admitted Extra Deck Fusion cost."
+                  ]
+                }
+              ],
+              "extensionEvidence": [
+                {
+                  "interruptions": [
+                    {
+                      "uid": "P0:extra:44146295:1",
+                      "player": 0,
+                      "kind": "NON_TARGET_BANISH",
+                      "effectId": "MIRRORJADE_BANISH",
+                      "available": true,
+                      "requirementsMet": true,
+                      "sourceZone": "monster",
+                      "window": "OPEN_MAIN_PHASE_QUICK_EFFECT",
+                      "capacityOnly": true,
+                      "maximumUses": 1,
+                      "sharedBudgetKey": "MIRRORJADE_BANISH:P0:extra:44146295:1",
+                      "costWitnesses": [
+                        "P0:extra:70534340:1"
+                      ],
+                      "conditions": [
+                        "Requires a monster at resolution and an admitted Extra Deck Fusion cost."
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "uid": "P0:main:68468459:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "uid": "P0:main:68468459:2",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:23771716:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:main:68468459:1",
+                  "to": "deck"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:extra:70534340:1",
+                  "to": "extra"
+                }
+              ],
+              "locks": [
+                {
+                  "kind": "FUSION_ONLY",
+                  "sourceUid": "P0:main:44362883:1",
+                  "wholeTurn": true,
+                  "active": true,
+                  "appliesToPlayer": 0,
+                  "until": "END_OF_THIS_TURN",
+                  "description": "Solo Invocaciones de Fusión desde el Extra durante el plazo del efecto."
+                },
+                {
+                  "kind": "FUSION_ONLY",
+                  "sourceUid": "P0:extra:70534340:1",
+                  "wholeTurn": true,
+                  "active": true,
+                  "appliesToPlayer": 0,
+                  "until": "END_OF_THIS_TURN",
+                  "description": "Solo Invocaciones de Fusión desde el Extra durante el plazo del efecto."
+                }
+              ],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        },
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:97127906:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:97127906:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:97127906:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "BRANDED_FUSION_LUBELLION",
+              "sourceUid": "P0:main:44362883:1",
+              "materialUids": [
+                "P0:main:68468459:1",
+                "P0:main:68468459:2"
+              ],
+              "paid": [
+                {
+                  "uid": "P0:main:68468459:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "uid": "P0:main:68468459:2",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                }
+              ],
+              "events": [
+                {
+                  "type": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "kind": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "sourceUid": "P0:main:44362883:1",
+                  "cardId": 44362883,
+                  "player": 0,
+                  "originZone": "hand",
+                  "activationZone": "spelltrap",
+                  "column": 0
+                },
+                {
+                  "type": "SPELL_ACTIVATION",
+                  "uid": "P0:main:44362883:1",
+                  "effect": "BRANDED_FUSION",
+                  "activationCountConsumed": true,
+                  "wholeTurnFusionOnly": true
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:70534340:1",
+                  "materials": [
+                    "P0:main:68468459:1",
+                    "P0:main:68468459:2"
+                  ],
+                  "spellUid": "P0:main:44362883:1"
+                },
+                {
+                  "type": "NORMAL_SPELL_RESOLUTION_CLEANUP",
+                  "uid": "P0:main:44362883:1",
+                  "player": 0,
+                  "from": "spelltrap",
+                  "to": "gy"
+                }
+              ]
+            },
+            {
+              "type": "LUBELLION_FUSION_MIRRORJADE",
+              "sourceUid": "P0:extra:70534340:1",
+              "materialUids": [
+                "P0:main:68468459:1",
+                "P0:extra:70534340:1"
+              ],
+              "paid": [
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:47372349:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:main:68468459:1",
+                  "to": "deck"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:extra:70534340:1",
+                  "to": "extra"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_TRIGGER_EFFECT",
+                  "effect": "LUBELLION_FUSION",
+                  "uid": "P0:extra:70534340:1",
+                  "costUid": "P0:main:47372349:1"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:44146295:1",
+                  "materials": [
+                    "P0:main:68468459:1",
+                    "P0:extra:70534340:1"
+                  ],
+                  "effect": "LUBELLION_FUSION"
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper",
+              "uid": "P0:main:97127906:1"
+            },
+            {
+              "id": 44146295,
+              "name": "Mirrorjade the Iceblade Dragon",
+              "uid": "P0:extra:44146295:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 23771716,
+              "name": "7 Colored Fish"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 3,
+            "deckFingerprint": "{\"extra\":[[44146295,1],[70534340,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[44362883,1],[46986414,2],[47372349,3],[64428736,3],[68468459,3],[70924884,3],[75889523,1],[85639257,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [
+                {
+                  "uid": "P0:extra:44146295:1",
+                  "player": 0,
+                  "kind": "NON_TARGET_BANISH",
+                  "effectId": "MIRRORJADE_BANISH",
+                  "available": true,
+                  "requirementsMet": true,
+                  "sourceZone": "monster",
+                  "window": "OPEN_MAIN_PHASE_QUICK_EFFECT",
+                  "capacityOnly": true,
+                  "maximumUses": 1,
+                  "sharedBudgetKey": "MIRRORJADE_BANISH:P0:extra:44146295:1",
+                  "costWitnesses": [
+                    "P0:extra:70534340:1"
+                  ],
+                  "conditions": [
+                    "Requires a monster at resolution and an admitted Extra Deck Fusion cost."
+                  ]
+                }
+              ],
+              "extensionEvidence": [
+                {
+                  "interruptions": [
+                    {
+                      "uid": "P0:extra:44146295:1",
+                      "player": 0,
+                      "kind": "NON_TARGET_BANISH",
+                      "effectId": "MIRRORJADE_BANISH",
+                      "available": true,
+                      "requirementsMet": true,
+                      "sourceZone": "monster",
+                      "window": "OPEN_MAIN_PHASE_QUICK_EFFECT",
+                      "capacityOnly": true,
+                      "maximumUses": 1,
+                      "sharedBudgetKey": "MIRRORJADE_BANISH:P0:extra:44146295:1",
+                      "costWitnesses": [
+                        "P0:extra:70534340:1"
+                      ],
+                      "conditions": [
+                        "Requires a monster at resolution and an admitted Extra Deck Fusion cost."
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "uid": "P0:main:68468459:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "uid": "P0:main:68468459:2",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:47372349:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:main:68468459:1",
+                  "to": "deck"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:extra:70534340:1",
+                  "to": "extra"
+                }
+              ],
+              "locks": [
+                {
+                  "kind": "FUSION_ONLY",
+                  "sourceUid": "P0:main:44362883:1",
+                  "wholeTurn": true,
+                  "active": true,
+                  "appliesToPlayer": 0,
+                  "until": "END_OF_THIS_TURN",
+                  "description": "Solo Invocaciones de Fusión desde el Extra durante el plazo del efecto."
+                },
+                {
+                  "kind": "FUSION_ONLY",
+                  "sourceUid": "P0:extra:70534340:1",
+                  "wholeTurn": true,
+                  "active": true,
+                  "appliesToPlayer": 0,
+                  "until": "END_OF_THIS_TURN",
+                  "description": "Solo Invocaciones de Fusión desde el Extra durante el plazo del efecto."
+                }
+              ],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        },
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:97127906:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:97127906:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:97127906:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "BRANDED_FUSION_LUBELLION",
+              "sourceUid": "P0:main:44362883:1",
+              "materialUids": [
+                "P0:main:68468459:1",
+                "P0:main:68468459:2"
+              ],
+              "paid": [
+                {
+                  "uid": "P0:main:68468459:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "uid": "P0:main:68468459:2",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                }
+              ],
+              "events": [
+                {
+                  "type": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "kind": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "sourceUid": "P0:main:44362883:1",
+                  "cardId": 44362883,
+                  "player": 0,
+                  "originZone": "hand",
+                  "activationZone": "spelltrap",
+                  "column": 0
+                },
+                {
+                  "type": "SPELL_ACTIVATION",
+                  "uid": "P0:main:44362883:1",
+                  "effect": "BRANDED_FUSION",
+                  "activationCountConsumed": true,
+                  "wholeTurnFusionOnly": true
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:70534340:1",
+                  "materials": [
+                    "P0:main:68468459:1",
+                    "P0:main:68468459:2"
+                  ],
+                  "spellUid": "P0:main:44362883:1"
+                },
+                {
+                  "type": "NORMAL_SPELL_RESOLUTION_CLEANUP",
+                  "uid": "P0:main:44362883:1",
+                  "player": 0,
+                  "from": "spelltrap",
+                  "to": "gy"
+                }
+              ]
+            },
+            {
+              "type": "LUBELLION_FUSION_MIRRORJADE",
+              "sourceUid": "P0:extra:70534340:1",
+              "materialUids": [
+                "P0:main:68468459:1",
+                "P0:extra:70534340:1"
+              ],
+              "paid": [
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:70924884:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:main:68468459:1",
+                  "to": "deck"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:extra:70534340:1",
+                  "to": "extra"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_TRIGGER_EFFECT",
+                  "effect": "LUBELLION_FUSION",
+                  "uid": "P0:extra:70534340:1",
+                  "costUid": "P0:main:70924884:1"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:44146295:1",
+                  "materials": [
+                    "P0:main:68468459:1",
+                    "P0:extra:70534340:1"
+                  ],
+                  "effect": "LUBELLION_FUSION"
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper",
+              "uid": "P0:main:97127906:1"
+            },
+            {
+              "id": 44146295,
+              "name": "Mirrorjade the Iceblade Dragon",
+              "uid": "P0:extra:44146295:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 23771716,
+              "name": "7 Colored Fish"
+            },
+            {
+              "id": 47372349,
+              "name": "Acrobat Monkey"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 3,
+            "deckFingerprint": "{\"extra\":[[44146295,1],[70534340,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[44362883,1],[46986414,2],[47372349,3],[64428736,3],[68468459,3],[70924884,3],[75889523,1],[85639257,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [
+                {
+                  "uid": "P0:extra:44146295:1",
+                  "player": 0,
+                  "kind": "NON_TARGET_BANISH",
+                  "effectId": "MIRRORJADE_BANISH",
+                  "available": true,
+                  "requirementsMet": true,
+                  "sourceZone": "monster",
+                  "window": "OPEN_MAIN_PHASE_QUICK_EFFECT",
+                  "capacityOnly": true,
+                  "maximumUses": 1,
+                  "sharedBudgetKey": "MIRRORJADE_BANISH:P0:extra:44146295:1",
+                  "costWitnesses": [
+                    "P0:extra:70534340:1"
+                  ],
+                  "conditions": [
+                    "Requires a monster at resolution and an admitted Extra Deck Fusion cost."
+                  ]
+                }
+              ],
+              "extensionEvidence": [
+                {
+                  "interruptions": [
+                    {
+                      "uid": "P0:extra:44146295:1",
+                      "player": 0,
+                      "kind": "NON_TARGET_BANISH",
+                      "effectId": "MIRRORJADE_BANISH",
+                      "available": true,
+                      "requirementsMet": true,
+                      "sourceZone": "monster",
+                      "window": "OPEN_MAIN_PHASE_QUICK_EFFECT",
+                      "capacityOnly": true,
+                      "maximumUses": 1,
+                      "sharedBudgetKey": "MIRRORJADE_BANISH:P0:extra:44146295:1",
+                      "costWitnesses": [
+                        "P0:extra:70534340:1"
+                      ],
+                      "conditions": [
+                        "Requires a monster at resolution and an admitted Extra Deck Fusion cost."
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "uid": "P0:main:68468459:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "uid": "P0:main:68468459:2",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:70924884:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:main:68468459:1",
+                  "to": "deck"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:extra:70534340:1",
+                  "to": "extra"
+                }
+              ],
+              "locks": [
+                {
+                  "kind": "FUSION_ONLY",
+                  "sourceUid": "P0:main:44362883:1",
+                  "wholeTurn": true,
+                  "active": true,
+                  "appliesToPlayer": 0,
+                  "until": "END_OF_THIS_TURN",
+                  "description": "Solo Invocaciones de Fusión desde el Extra durante el plazo del efecto."
+                },
+                {
+                  "kind": "FUSION_ONLY",
+                  "sourceUid": "P0:extra:70534340:1",
+                  "wholeTurn": true,
+                  "active": true,
+                  "appliesToPlayer": 0,
+                  "until": "END_OF_THIS_TURN",
+                  "description": "Solo Invocaciones de Fusión desde el Extra durante el plazo del efecto."
+                }
+              ],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        },
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:97127906:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:97127906:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:97127906:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "BRANDED_FUSION_LUBELLION",
+              "sourceUid": "P0:main:44362883:1",
+              "materialUids": [
+                "P0:main:68468459:1",
+                "P0:main:46986414:1"
+              ],
+              "paid": [
+                {
+                  "uid": "P0:main:68468459:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "uid": "P0:main:46986414:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                }
+              ],
+              "events": [
+                {
+                  "type": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "kind": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "sourceUid": "P0:main:44362883:1",
+                  "cardId": 44362883,
+                  "player": 0,
+                  "originZone": "hand",
+                  "activationZone": "spelltrap",
+                  "column": 0
+                },
+                {
+                  "type": "SPELL_ACTIVATION",
+                  "uid": "P0:main:44362883:1",
+                  "effect": "BRANDED_FUSION",
+                  "activationCountConsumed": true,
+                  "wholeTurnFusionOnly": true
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:70534340:1",
+                  "materials": [
+                    "P0:main:68468459:1",
+                    "P0:main:46986414:1"
+                  ],
+                  "spellUid": "P0:main:44362883:1"
+                },
+                {
+                  "type": "NORMAL_SPELL_RESOLUTION_CLEANUP",
+                  "uid": "P0:main:44362883:1",
+                  "player": 0,
+                  "from": "spelltrap",
+                  "to": "gy"
+                }
+              ]
+            },
+            {
+              "type": "LUBELLION_FUSION_MIRRORJADE",
+              "sourceUid": "P0:extra:70534340:1",
+              "materialUids": [
+                "P0:main:68468459:1",
+                "P0:extra:70534340:1"
+              ],
+              "paid": [
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:23771716:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:main:68468459:1",
+                  "to": "deck"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:extra:70534340:1",
+                  "to": "extra"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_TRIGGER_EFFECT",
+                  "effect": "LUBELLION_FUSION",
+                  "uid": "P0:extra:70534340:1",
+                  "costUid": "P0:main:23771716:1"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:44146295:1",
+                  "materials": [
+                    "P0:main:68468459:1",
+                    "P0:extra:70534340:1"
+                  ],
+                  "effect": "LUBELLION_FUSION"
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper",
+              "uid": "P0:main:97127906:1"
+            },
+            {
+              "id": 44146295,
+              "name": "Mirrorjade the Iceblade Dragon",
+              "uid": "P0:extra:44146295:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 47372349,
+              "name": "Acrobat Monkey"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 3,
+            "deckFingerprint": "{\"extra\":[[44146295,1],[70534340,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[44362883,1],[46986414,2],[47372349,3],[64428736,3],[68468459,3],[70924884,3],[75889523,1],[85639257,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [
+                {
+                  "uid": "P0:extra:44146295:1",
+                  "player": 0,
+                  "kind": "NON_TARGET_BANISH",
+                  "effectId": "MIRRORJADE_BANISH",
+                  "available": true,
+                  "requirementsMet": true,
+                  "sourceZone": "monster",
+                  "window": "OPEN_MAIN_PHASE_QUICK_EFFECT",
+                  "capacityOnly": true,
+                  "maximumUses": 1,
+                  "sharedBudgetKey": "MIRRORJADE_BANISH:P0:extra:44146295:1",
+                  "costWitnesses": [
+                    "P0:extra:70534340:1"
+                  ],
+                  "conditions": [
+                    "Requires a monster at resolution and an admitted Extra Deck Fusion cost."
+                  ]
+                }
+              ],
+              "extensionEvidence": [
+                {
+                  "interruptions": [
+                    {
+                      "uid": "P0:extra:44146295:1",
+                      "player": 0,
+                      "kind": "NON_TARGET_BANISH",
+                      "effectId": "MIRRORJADE_BANISH",
+                      "available": true,
+                      "requirementsMet": true,
+                      "sourceZone": "monster",
+                      "window": "OPEN_MAIN_PHASE_QUICK_EFFECT",
+                      "capacityOnly": true,
+                      "maximumUses": 1,
+                      "sharedBudgetKey": "MIRRORJADE_BANISH:P0:extra:44146295:1",
+                      "costWitnesses": [
+                        "P0:extra:70534340:1"
+                      ],
+                      "conditions": [
+                        "Requires a monster at resolution and an admitted Extra Deck Fusion cost."
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "uid": "P0:main:68468459:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "uid": "P0:main:46986414:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:23771716:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:main:68468459:1",
+                  "to": "deck"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:extra:70534340:1",
+                  "to": "extra"
+                }
+              ],
+              "locks": [
+                {
+                  "kind": "FUSION_ONLY",
+                  "sourceUid": "P0:main:44362883:1",
+                  "wholeTurn": true,
+                  "active": true,
+                  "appliesToPlayer": 0,
+                  "until": "END_OF_THIS_TURN",
+                  "description": "Solo Invocaciones de Fusión desde el Extra durante el plazo del efecto."
+                },
+                {
+                  "kind": "FUSION_ONLY",
+                  "sourceUid": "P0:extra:70534340:1",
+                  "wholeTurn": true,
+                  "active": true,
+                  "appliesToPlayer": 0,
+                  "until": "END_OF_THIS_TURN",
+                  "description": "Solo Invocaciones de Fusión desde el Extra durante el plazo del efecto."
+                }
+              ],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        },
+        {
+          "actions": [
+            {
+              "type": "NORMAL_SUMMON",
+              "sourceUid": "P0:main:97127906:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "NORMAL_SUMMON",
+                  "sourceUid": "P0:main:97127906:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:97127906:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "BRANDED_FUSION_LUBELLION",
+              "sourceUid": "P0:main:44362883:1",
+              "materialUids": [
+                "P0:main:68468459:1",
+                "P0:main:46986414:1"
+              ],
+              "paid": [
+                {
+                  "uid": "P0:main:68468459:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "uid": "P0:main:46986414:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                }
+              ],
+              "events": [
+                {
+                  "type": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "kind": "NORMAL_SPELL_CARD_ACTIVATION",
+                  "sourceUid": "P0:main:44362883:1",
+                  "cardId": 44362883,
+                  "player": 0,
+                  "originZone": "hand",
+                  "activationZone": "spelltrap",
+                  "column": 0
+                },
+                {
+                  "type": "SPELL_ACTIVATION",
+                  "uid": "P0:main:44362883:1",
+                  "effect": "BRANDED_FUSION",
+                  "activationCountConsumed": true,
+                  "wholeTurnFusionOnly": true
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:70534340:1",
+                  "materials": [
+                    "P0:main:68468459:1",
+                    "P0:main:46986414:1"
+                  ],
+                  "spellUid": "P0:main:44362883:1"
+                },
+                {
+                  "type": "NORMAL_SPELL_RESOLUTION_CLEANUP",
+                  "uid": "P0:main:44362883:1",
+                  "player": 0,
+                  "from": "spelltrap",
+                  "to": "gy"
+                }
+              ]
+            },
+            {
+              "type": "LUBELLION_FUSION_MIRRORJADE",
+              "sourceUid": "P0:extra:70534340:1",
+              "materialUids": [
+                "P0:main:68468459:1",
+                "P0:extra:70534340:1"
+              ],
+              "paid": [
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:47372349:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:main:68468459:1",
+                  "to": "deck"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:extra:70534340:1",
+                  "to": "extra"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_TRIGGER_EFFECT",
+                  "effect": "LUBELLION_FUSION",
+                  "uid": "P0:extra:70534340:1",
+                  "costUid": "P0:main:47372349:1"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "FUSION_SUMMON",
+                  "uid": "P0:extra:44146295:1",
+                  "materials": [
+                    "P0:main:68468459:1",
+                    "P0:extra:70534340:1"
+                  ],
+                  "effect": "LUBELLION_FUSION"
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper",
+              "uid": "P0:main:97127906:1"
+            },
+            {
+              "id": 44146295,
+              "name": "Mirrorjade the Iceblade Dragon",
+              "uid": "P0:extra:44146295:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 23771716,
+              "name": "7 Colored Fish"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 3,
+            "deckFingerprint": "{\"extra\":[[44146295,1],[70534340,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[44362883,1],[46986414,2],[47372349,3],[64428736,3],[68468459,3],[70924884,3],[75889523,1],[85639257,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [
+                {
+                  "uid": "P0:extra:44146295:1",
+                  "player": 0,
+                  "kind": "NON_TARGET_BANISH",
+                  "effectId": "MIRRORJADE_BANISH",
+                  "available": true,
+                  "requirementsMet": true,
+                  "sourceZone": "monster",
+                  "window": "OPEN_MAIN_PHASE_QUICK_EFFECT",
+                  "capacityOnly": true,
+                  "maximumUses": 1,
+                  "sharedBudgetKey": "MIRRORJADE_BANISH:P0:extra:44146295:1",
+                  "costWitnesses": [
+                    "P0:extra:70534340:1"
+                  ],
+                  "conditions": [
+                    "Requires a monster at resolution and an admitted Extra Deck Fusion cost."
+                  ]
+                }
+              ],
+              "extensionEvidence": [
+                {
+                  "interruptions": [
+                    {
+                      "uid": "P0:extra:44146295:1",
+                      "player": 0,
+                      "kind": "NON_TARGET_BANISH",
+                      "effectId": "MIRRORJADE_BANISH",
+                      "available": true,
+                      "requirementsMet": true,
+                      "sourceZone": "monster",
+                      "window": "OPEN_MAIN_PHASE_QUICK_EFFECT",
+                      "capacityOnly": true,
+                      "maximumUses": 1,
+                      "sharedBudgetKey": "MIRRORJADE_BANISH:P0:extra:44146295:1",
+                      "costWitnesses": [
+                        "P0:extra:70534340:1"
+                      ],
+                      "conditions": [
+                        "Requires a monster at resolution and an admitted Extra Deck Fusion cost."
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "uid": "P0:main:68468459:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "uid": "P0:main:46986414:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "kind": "FUSION_MATERIAL"
+                },
+                {
+                  "kind": "DISCARD",
+                  "uid": "P0:main:47372349:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:main:68468459:1",
+                  "to": "deck"
+                },
+                {
+                  "kind": "FUSION_MATERIAL_RETURN",
+                  "uid": "P0:extra:70534340:1",
+                  "to": "extra"
+                }
+              ],
+              "locks": [
+                {
+                  "kind": "FUSION_ONLY",
+                  "sourceUid": "P0:main:44362883:1",
+                  "wholeTurn": true,
+                  "active": true,
+                  "appliesToPlayer": 0,
+                  "until": "END_OF_THIS_TURN",
+                  "description": "Solo Invocaciones de Fusión desde el Extra durante el plazo del efecto."
+                },
+                {
+                  "kind": "FUSION_ONLY",
+                  "sourceUid": "P0:extra:70534340:1",
+                  "wholeTurn": true,
+                  "active": true,
+                  "appliesToPlayer": 0,
+                  "until": "END_OF_THIS_TURN",
+                  "description": "Solo Invocaciones de Fusión desde el Extra durante el plazo del efecto."
+                }
+              ],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        }
+      ]
+    },
+    "branded_tampered_final_rejected": {
+      "status": "FINAL_STATE_MISMATCH"
+    },
+    "blueeyes_legal_construction": {
+      "errors": [],
+      "counts": {
+        "main": 40,
+        "extra": 2,
+        "side": 0
+      }
+    },
+    "blueeyes_goal_reached": {
+      "status": "SUPPORTED_ARCHETYPE_LINES",
+      "candidateCount": 1,
+      "expanded": 294,
+      "truncated": false,
+      "lines": [
+        {
+          "actions": [
+            {
+              "type": "BLUE_EYES_NORMAL_SUMMON_SAGE",
+              "sourceUid": "P0:main:8240199:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "BLUE_EYES_NORMAL_SUMMON_SAGE",
+                  "sourceUid": "P0:main:8240199:1"
+                },
+                {
+                  "type": "NORMAL_SUMMON",
+                  "uid": "P0:main:8240199:1",
+                  "player": 0
+                }
+              ]
+            },
+            {
+              "type": "SAGE_SEARCH_LIGHT_TUNER",
+              "sourceUid": "P0:main:8240199:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SAGE_SEARCH_LIGHT_TUNER",
+                  "sourceUid": "P0:main:8240199:1"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "SEARCH",
+                  "sourceUid": "P0:main:8240199:1",
+                  "uid": "P0:main:71039903:1",
+                  "from": "deck",
+                  "to": "hand",
+                  "restriction": "LEVEL_1_LIGHT_TUNER_EXCEPT_SAGE"
+                }
+              ]
+            },
+            {
+              "type": "LINK_SPIRIT_WITH_EYES_OF_BLUE",
+              "sourceUid": "P0:extra:42097666:1",
+              "materialUids": [
+                "P0:main:8240199:1"
+              ],
+              "paid": [
+                {
+                  "kind": "LINK_MATERIAL",
+                  "uid": "P0:main:8240199:1",
+                  "to": "gy"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "LINK_SPIRIT_WITH_EYES_OF_BLUE",
+                  "sourceUid": "P0:extra:42097666:1"
+                },
+                {
+                  "type": "LINK_SUMMON",
+                  "uid": "P0:extra:42097666:1",
+                  "materials": [
+                    "P0:main:8240199:1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SPIRIT_SEARCH_MAUSOLEUM",
+              "sourceUid": "P0:extra:42097666:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SPIRIT_SEARCH_MAUSOLEUM",
+                  "sourceUid": "P0:extra:42097666:1"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "SEARCH",
+                  "uid": "P0:main:24382602:1",
+                  "sourceUid": "P0:extra:42097666:1",
+                  "from": "deck",
+                  "to": "hand",
+                  "mode": "ADD_TO_HAND"
+                }
+              ]
+            },
+            {
+              "type": "ACTIVATE_MAUSOLEUM_OF_WHITE",
+              "sourceUid": "P0:main:24382602:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "FIELD_SPELL_CARD_ACTIVATION",
+                  "kind": "FIELD_SPELL_CARD_ACTIVATION",
+                  "sourceUid": "P0:main:24382602:1",
+                  "cardId": 24382602,
+                  "player": 0,
+                  "originZone": "hand",
+                  "activationZone": "spelltrap",
+                  "fieldSpell": true,
+                  "column": null,
+                  "replaced": []
+                },
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "ACTIVATE_MAUSOLEUM_OF_WHITE",
+                  "sourceUid": "P0:main:24382602:1"
+                },
+                {
+                  "type": "FIELD_SPELL_ACTIVATION",
+                  "uid": "P0:main:24382602:1"
+                }
+              ]
+            },
+            {
+              "type": "MAUSOLEUM_ADDITIONAL_NORMAL_SUMMON",
+              "sourceUid": "P0:main:24382602:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "MAUSOLEUM_ADDITIONAL_NORMAL_SUMMON",
+                  "sourceUid": "P0:main:24382602:1"
+                },
+                {
+                  "type": "ADDITIONAL_NORMAL_SUMMON",
+                  "uid": "P0:main:71039903:1",
+                  "sourceUid": "P0:main:24382602:1",
+                  "restriction": "ONE_LEVEL_1_LIGHT_TUNER_ADDITIONAL_NORMAL_PER_TURN"
+                }
+              ]
+            },
+            {
+              "type": "MAUSOLEUM_SEND_NORMAL_MONSTER",
+              "sourceUid": "P0:main:24382602:1",
+              "materialUids": null,
+              "paid": [],
+              "events": [
+                {
+                  "type": "TARGET",
+                  "sourceUid": "P0:main:24382602:1",
+                  "uid": "P0:extra:42097666:1",
+                  "zone": "monster"
+                },
+                {
+                  "type": "SHUFFLE",
+                  "player": 0,
+                  "orderKnown": false
+                },
+                {
+                  "type": "SEND_TO_GY_BY_EFFECT",
+                  "uid": "P0:main:89631139:1",
+                  "from": "deck",
+                  "to": "gy",
+                  "sourceUid": "P0:main:24382602:1"
+                },
+                {
+                  "type": "TEMPORARY_ATK_DEF_GAIN",
+                  "uid": "P0:extra:42097666:1",
+                  "amount": 800,
+                  "untilTurn": 1
+                }
+              ]
+            },
+            {
+              "type": "SPIRIT_TRIBUTE_BLUE_EYES",
+              "sourceUid": "P0:extra:42097666:1",
+              "materialUids": null,
+              "paid": [
+                {
+                  "kind": "TRIBUTE",
+                  "uid": "P0:extra:42097666:1",
+                  "to": "gy"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_IGNITION_EFFECT",
+                  "uid": "P0:extra:42097666:1",
+                  "costUid": "P0:extra:42097666:1"
+                },
+                {
+                  "type": "SPECIAL_SUMMON_FROM_HAND_OR_GY",
+                  "uid": "P0:main:89631139:1",
+                  "sourceUid": "P0:extra:42097666:1"
+                }
+              ]
+            },
+            {
+              "type": "SYNCHRO_BLUE_EYES_SPIRIT_DRAGON",
+              "sourceUid": "P0:extra:59822133:1",
+              "materialUids": [
+                "P0:main:71039903:1",
+                "P0:main:89631139:1"
+              ],
+              "paid": [
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:71039903:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:89631139:1",
+                  "to": "gy"
+                }
+              ],
+              "events": [
+                {
+                  "type": "ACTIVATE_ACTION",
+                  "actionType": "SYNCHRO_BLUE_EYES_SPIRIT_DRAGON",
+                  "sourceUid": "P0:extra:59822133:1"
+                },
+                {
+                  "type": "SYNCHRO_SUMMON",
+                  "uid": "P0:extra:59822133:1",
+                  "materials": [
+                    "P0:main:71039903:1",
+                    "P0:main:89631139:1"
+                  ]
+                },
+                {
+                  "type": "MAIN_PHASE_STOP",
+                  "note": "White Stone of Ancients End Phase effect is not resolved in this Main Phase analysis."
+                }
+              ]
+            }
+          ],
+          "field": [
+            {
+              "id": 59822133,
+              "name": "Blue-Eyes Spirit Dragon",
+              "uid": "P0:extra:59822133:1"
+            }
+          ],
+          "hand": [
+            {
+              "id": 23771716,
+              "name": "7 Colored Fish"
+            },
+            {
+              "id": 47372349,
+              "name": "Acrobat Monkey"
+            },
+            {
+              "id": 97127906,
+              "name": "Alien Shocktrooper"
+            },
+            {
+              "id": 70924884,
+              "name": "Alinsection"
+            }
+          ],
+          "replay": {
+            "pass": true,
+            "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+            "steps": 9,
+            "deckFingerprint": "{\"extra\":[[42097666,1],[59822133,1]],\"main\":[[8240199,3],[17968114,3],[23771716,3],[24382602,1],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[71039903,2],[85639257,1],[89631139,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+            "witnesses": {
+              "interruptions": [
+                {
+                  "uid": "P0:extra:59822133:1",
+                  "player": 0,
+                  "kind": "GY_ACTIVATION_NEGATE",
+                  "effectId": "SPIRIT_GY_NEGATE",
+                  "available": true,
+                  "requirementsMet": true,
+                  "sourceZone": "monster",
+                  "window": "REGISTERED_SINGLE_GY_EFFECT_ACTIVATION",
+                  "capacityOnly": true,
+                  "maximumUses": 1,
+                  "sharedBudgetKey": "SPIRIT_GY_NEGATE:P0:extra:59822133:1",
+                  "conditions": [
+                    "Requires a registered single effect activated in the Graveyard before its costs are paid.",
+                    "Negates the activation without targeting or destroying its source."
+                  ]
+                }
+              ],
+              "extensionEvidence": [
+                {
+                  "interruptions": [
+                    {
+                      "uid": "P0:extra:59822133:1",
+                      "player": 0,
+                      "kind": "GY_ACTIVATION_NEGATE",
+                      "effectId": "SPIRIT_GY_NEGATE",
+                      "available": true,
+                      "requirementsMet": true,
+                      "sourceZone": "monster",
+                      "window": "REGISTERED_SINGLE_GY_EFFECT_ACTIVATION",
+                      "capacityOnly": true,
+                      "maximumUses": 1,
+                      "sharedBudgetKey": "SPIRIT_GY_NEGATE:P0:extra:59822133:1",
+                      "conditions": [
+                        "Requires a registered single effect activated in the Graveyard before its costs are paid.",
+                        "Negates the activation without targeting or destroying its source."
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "interruptionCoverageComplete": false,
+              "recoveryCoverageComplete": false,
+              "lockCoverageComplete": true,
+              "payments": [
+                {
+                  "kind": "LINK_MATERIAL",
+                  "uid": "P0:main:8240199:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "TRIBUTE",
+                  "uid": "P0:extra:42097666:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:71039903:1",
+                  "to": "gy"
+                },
+                {
+                  "kind": "SYNCHRO_MATERIAL",
+                  "uid": "P0:main:89631139:1",
+                  "to": "gy"
+                }
+              ],
+              "locks": [],
+              "recovery": []
+            },
+            "scope": "tcg-causal-archetypes-v2",
+            "certified": false,
+            "globalOptimalityProven": false
+          }
+        }
+      ]
+    },
+    "blueeyes_tampered_final_rejected": {
+      "status": "FINAL_STATE_MISMATCH"
+    },
+    "ash_uses_declared_physical_card_and_negates_search": {
+      "status": "EFFECT_NEGATED_BY_EXPLICIT_ASH",
+      "paid": [
+        {
+          "kind": "DISCARD",
+          "uid": "P1:main:14558127:1",
+          "to": "gy",
+          "player": 1
+        }
+      ]
+    },
+    "invoked_workbench_goal_replay_and_render": {
+      "status": "SUPPORTED_ARCHETYPE_LINES",
+      "candidateCount": 1,
+      "rendered": 1
+    },
+    "swordsoul_workbench_goal_replay_and_render": {
+      "status": "SUPPORTED_ARCHETYPE_LINES",
+      "candidateCount": 5,
+      "rendered": 5
+    },
+    "branded_workbench_goal_replay_and_render": {
+      "status": "SUPPORTED_ARCHETYPE_LINES",
+      "candidateCount": 5,
+      "rendered": 5
+    },
+    "blueeyes_workbench_goal_replay_and_render": {
+      "status": "SUPPORTED_ARCHETYPE_LINES",
+      "candidateCount": 1,
+      "rendered": 1
+    },
+    "workbench_rejects_five_aleisters_transactionally": "No completado: OPENING_NOT_FROM_IMPORTED_DECK",
+    "workbench_first_ash_prevents_unsupported_invoked_goal": {
+      "status": "NO_SUPPORTED_COMPLETE_LINES",
+      "candidateCount": 0
+    },
+    "workbench_sampling_preserves_unknown_results": {
+      "status": "COMPLETE_WITH_UNKNOWN_OUTCOMES",
+      "successes": 0,
+      "failures": 0,
+      "unknown": 4
+    },
+    "workbench_cancel_does_not_publish_partial_lines": {
+      "status": "CANCELLED_OR_STALE"
+    },
+    "pinned_catalogue_and_tcg_snapshot_preserved": {
+      "catalogueHashBefore": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "catalogueHashAfter": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "tcgDateBefore": "19/10/2026",
+      "tcgDateAfter": "19/10/2026",
+      "tcgDataSha256Before": "56aae0c2c02a90bcfa2e08b8a0c5a6739eb54f17140ac9caf38702c121252713",
+      "tcgDataSha256After": "56aae0c2c02a90bcfa2e08b8a0c5a6739eb54f17140ac9caf38702c121252713"
+    }
+  },
+  "limitations": [
+    "Fixtures are diagnostic, not competitive labels.",
+    "Opponent policy and supported actions are declared, not universal Yu-Gi-Oh coverage.",
+    "A bounded search proves returned replays, not global optimality."
+  ],
+  "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+  "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+  "executedAt": "2026-12-12T14:16:43Z",
+  "dataPolicy": "PINNED_EMBEDDED_DATA_AUTOMATIC_UPDATES_DISABLED",
+  "pageErrors": [],
+  "artifactMode": "DELIVERED_BYTES",
+  "elapsedSeconds": 63.28
+}

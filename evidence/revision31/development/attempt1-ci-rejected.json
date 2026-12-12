@@ -1,0 +1,68 @@
+{
+  "schema": "ygo-r31-bound-remote-ci/v1",
+  "pass": false,
+  "sourceCommit": "08ff16c0e63d46fd26d1fe6a6c829bba92a668a6",
+  "sourceBranch": "entrega/analizador-yugioh-estable31",
+  "run": "48917918398",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/48917918398",
+  "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+  "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+  "expectedGroups": 128,
+  "observedAt": "2026-12-12T14:06:38.491247+00:00",
+  "checks": {
+    "immutable_run_repository_branch_workflow_source": true,
+    "run_success": false,
+    "verify_job_success": false,
+    "verify_check_success": false,
+    "publisher_job_success": false,
+    "one_compact_summary": true,
+    "compact_schema_and_pass": false,
+    "summary_source_and_run": true,
+    "summary_build_and_html": true,
+    "all_expected_groups_pass": false,
+    "raw_report_digest_announced": true,
+    "three_real_browser_startups": true,
+    "seven_native_offline_controls": true,
+    "native_git_control": true
+  },
+  "compactCiResult": {
+    "schema": "ygo-ci-result-summary/v1",
+    "pass": false,
+    "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+    "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+    "groups": 128,
+    "expectedGroups": 128,
+    "failed": [
+      "causal_browser"
+    ],
+    "buildBindingMatches": true,
+    "rawReportSha256": "b3e58abd4128544f07073e5d784db4812f46cdd0fbea796cc507aa6f722f7a17",
+    "sourceCommit": "08ff16c0e63d46fd26d1fe6a6c829bba92a668a6",
+    "sourceRun": "48917918398"
+  },
+  "engineStartups": [
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "title": "R25 runtime check",
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "title": "R25 runtime check",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "title": "R25 runtime check",
+      "pass": true
+    }
+  ],
+  "fullRawRemoteReportDownloaded": false,
+  "rawReportDigestRecomputed": false,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "publishedFeedBytesVerified": false
+}

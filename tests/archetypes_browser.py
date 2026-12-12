@@ -112,6 +112,17 @@ SCRIPT = r'''async ({fixtures,opponent}) => {
  return{schema:'ygo-archetype-browser-validation/v1',engine:E.version,capabilities:E.capabilities(),pass:checks.every(c=>c.pass),checks,details,limitations:['Fixtures are diagnostic, not competitive labels.','Opponent policy and supported actions are declared, not universal Yu-Gi-Oh coverage.','A bounded search proves returned replays, not global optimality.']};
 }'''
 
+PINNED_DATA = r'''() => ({
+ automatic:YGOUpdates.status().automatic,
+ updating:YGOUpdates.status().busy||YGOUpdates.status().publishing,
+ catalogueHash:YGOUpdates.status().catalogue.cardsSha256,
+ tcgDate:BANLIST_PROFILES.tcg.date,
+ // The legacy list renderer enriches its rows with visual names, IDs and
+ // images. Pin the complete managed rule snapshot, including its source,
+ // version and all restrictions, rather than that mutable display cache.
+ tcgData:JSON.stringify(YGOFormats.getSnapshot('tcg'))
+})'''
+
 def run(url, source_inject=False):
     fixtures=[json.loads((ROOT/'examples'/f'Arquetipo_{name}.json').read_text()) for name in FIXTURES]
     opponent=json.loads((ROOT/'examples/Escenario_Ash_TCG.json').read_text())
@@ -121,6 +132,16 @@ def run(url, source_inject=False):
         page=browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url,wait_until='domcontentloaded')
         page.evaluate('async()=>{await window.__YGO_ENGINE_READY;await window.YGODataCatalog.ready;}')
+        pinned=None;configured=None
+        if not source_inject:
+            # These cases exercise the shipped, dated catalogue and examples.
+            # Wait for the real coordinator before freezing its automatic
+            # setting: otherwise its delayed live check can change their data
+            # while raw E.search calls are outside the workbench's busy guard.
+            # Real update transport/persistence has separate regression groups.
+            page.wait_for_function('window.YGOUpdates?.ready',timeout=30000)
+            configured=page.evaluate('async()=>{await YGOUpdates.ready;const result=await YGOUpdates.configure({automatic:false});await YGOFormats.ready;await YGOUIState.ready;await YGOComboWorkbench.ready;return result;}')
+            pinned=page.evaluate(PINNED_DATA)
         if source_inject:
             if not page.evaluate('()=>!!window.YGOComboEngine'):
                 page.add_script_tag(path=str(ROOT/'src/app/combo-engine.js'))
@@ -134,6 +155,7 @@ def run(url, source_inject=False):
         result['executedAt']=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
         result['checks'].append({'name':'delivered_build_identity_matches_artifact','pass':delivered.get('buildId')==build['buildId'] and result['htmlSha256']==build['htmlSha256']})
         if not source_inject:
+            result['checks'].append({'name':'automatic_updates_disabled_for_pinned_causal_regression','pass':configured.get('pass') is True and pinned['automatic'] is False and pinned['updating'] is False and pinned['catalogueHash']==build['catalogSha256']})
             page.wait_for_function('window.YGOComboWorkbench && document.getElementById("ygoCausalStart")',timeout=30000)
             page.evaluate('async()=>await YGOComboWorkbench.ready')
             def check(name,passed,detail=None):
@@ -195,6 +217,9 @@ def run(url, source_inject=False):
             page.locator('#ygoCausalStop').click()
             cancelled=page.evaluate('async()=>await window.__causalCancellation')
             check('workbench_cancel_does_not_publish_partial_lines',cancelled.get('status')=='CANCELLED_OR_STALE' and page.evaluate('()=>YGOComboWorkbench.report().search===null'),{'status':cancelled.get('status')})
+            frozen=page.evaluate(PINNED_DATA)
+            check('pinned_catalogue_and_tcg_snapshot_preserved',frozen['automatic'] is False and all(frozen[key]==pinned[key] for key in ['catalogueHash','tcgDate','tcgData']),{'catalogueHashBefore':pinned['catalogueHash'],'catalogueHashAfter':frozen['catalogueHash'],'tcgDateBefore':pinned['tcgDate'],'tcgDateAfter':frozen['tcgDate'],'tcgDataSha256Before':hashlib.sha256(pinned['tcgData'].encode()).hexdigest(),'tcgDataSha256After':hashlib.sha256(frozen['tcgData'].encode()).hexdigest()})
+            result['dataPolicy']='PINNED_EMBEDDED_DATA_AUTOMATIC_UPDATES_DISABLED'
         result['pageErrors']=errors
         result['checks'].append({'name':'no_page_errors','pass':not errors})
         result['pass']=all(row['pass'] for row in result['checks'])

@@ -1,0 +1,32 @@
+{
+  "schema": "ygo-r31-causal-regression-isolation/v1",
+  "pass": true,
+  "priorCandidateCommit": "08ff16c0e63d46fd26d1fe6a6c829bba92a668a6",
+  "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+  "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+  "priorChecks": 71,
+  "currentChecks": 73,
+  "allPriorCheckNamesRetained": true,
+  "rawJavaScriptAssertionsUnchanged": true,
+  "rawJavaScriptSha256": "01cc34a54a5e22de4d8b72cc0d1ddcf7826362db91cac2fe501513db63fdf4b4",
+  "newChecks": [
+    "automatic_updates_disabled_for_pinned_causal_regression",
+    "pinned_catalogue_and_tcg_snapshot_preserved"
+  ],
+  "dataPolicy": "PINNED_EMBEDDED_DATA_AUTOMATIC_UPDATES_DISABLED",
+  "artifactMode": "DELIVERED_BYTES",
+  "runtimeAndHtmlUnchanged": true,
+  "automaticUpdatesConfiguredThroughPublicApi": true,
+  "managedWholeTcgSnapshotCompared": true,
+  "visualHydrationNotMistakenForRestrictionRefresh": true,
+  "searchBudgetsUnchanged": true,
+  "ciFailureAnnotation": {
+    "onlyOnFailedCausalGroup": true,
+    "boundedCheckNamesOnly": true,
+    "pageErrorCountOnly": true,
+    "rawLogsOrErrorTextPublished": false,
+    "outcomesOrExitStatusChanged": false
+  },
+  "remoteFirstFailureExactAssertionKnown": false,
+  "previousCiRetainedAsFailed": true
+}
