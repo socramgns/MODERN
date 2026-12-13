@@ -1,0 +1,208 @@
+{
+  "schema": "ygo-r32-example-menu-expectation-extension/v1",
+  "pass": true,
+  "priorIds": [
+    "spark",
+    "spirit",
+    "invoked",
+    "swordsoul",
+    "branded",
+    "tenyi",
+    "salamangreat",
+    "roar",
+    "crow",
+    "droll",
+    "field",
+    "trap",
+    "evacuation",
+    "shuffle",
+    "reborn",
+    "synchro",
+    "azure",
+    "spirit-reborn",
+    "wolf-reborn",
+    "albaz",
+    "hayabusa",
+    "faith-flip",
+    "priority-chain",
+    "simultaneous-triggers",
+    "xyz-corn",
+    "pendulum-metalfoes",
+    "damage-step",
+    "draw-sequences",
+    "branded-priority",
+    "tenyi-priority",
+    "salamangreat-priority",
+    "metalfoes-priority"
+  ],
+  "currentIds": [
+    "spark",
+    "spirit",
+    "invoked",
+    "swordsoul",
+    "branded",
+    "tenyi",
+    "salamangreat",
+    "roar",
+    "crow",
+    "droll",
+    "field",
+    "trap",
+    "evacuation",
+    "shuffle",
+    "reborn",
+    "synchro",
+    "azure",
+    "spirit-reborn",
+    "wolf-reborn",
+    "albaz",
+    "hayabusa",
+    "faith-flip",
+    "priority-chain",
+    "simultaneous-triggers",
+    "xyz-corn",
+    "pendulum-metalfoes",
+    "damage-step",
+    "draw-sequences",
+    "branded-priority",
+    "tenyi-priority",
+    "salamangreat-priority",
+    "metalfoes-priority",
+    "blackout-banish"
+  ],
+  "onlyExactExpectedListLiteralsChanged": true,
+  "files": [
+    {
+      "path": "tests/expanded_examples_browser.py",
+      "priorSha256": "a5d8b36da408a6e835a88462d1522997ad80613be9612761a75c5a7e08803764",
+      "currentSha256": "30d72a5e1e1281a942bd90ece5033a78e2ba5293dc40e2166cbbf3d61967eb0e",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release12_browser.py",
+      "priorSha256": "f2a4a5f654a286417159379eb21947ac37ea45a6e00d66e968ddb6f7446230ef",
+      "currentSha256": "9c01c60578d7e1423824e189dcebac6d19df6a2869ecaf8039dfb85a138e206d",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release13_browser.py",
+      "priorSha256": "653d6c92768ff6c937e3771aa2534d08c97b5d3cd1e2ef14ae06cf1c48037651",
+      "currentSha256": "8f35ac3d1dc6c4f9f1b1d47e10718f1ba31ea64acb58bb727d52841987d96342",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release14_browser.py",
+      "priorSha256": "e956957a3177aee8dcafd1a2b2d4c83f710386c0b1a437458500af817605d44e",
+      "currentSha256": "eb8ec298d5e9c24ee4ec73fe4651b025ff7c2ca05a32ac68ddca3351a5acad48",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release15_browser.py",
+      "priorSha256": "53cf9861a2af4f9c7179724dbb99d0246f8417e19e72e57a4a7ee133c07649cf",
+      "currentSha256": "271e73072028957430eaf58e453a62eda81ba40b566978a640a0ae1e83c3edd1",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release16_browser.py",
+      "priorSha256": "11741c0bae26f344b97f38e7d621a8dd842fbbe80da8d4d37713f3ccc47fb785",
+      "currentSha256": "4b97f10a9f806d7f3953d3ff86d02896513b2b7ae9e3142e2170da6a248bc791",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release17_browser.py",
+      "priorSha256": "30cefdeb23b8820fa995e0d3c2591d142fc6f5178ad7c861a197e21b2cb0777a",
+      "currentSha256": "2da884a7e1d533189e6d00923cc983bbf0f535788d9ef16416ff9230d4b259ee",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release18_browser.py",
+      "priorSha256": "90df0a6374a4b44e0e72447928b22f4e21fb023114ddef9cdf325065c186b592",
+      "currentSha256": "718775adf846a18b2d2a365679a1388503ae797b8dc8a69326c7a6042c618b6f",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release19_browser.py",
+      "priorSha256": "30a3fd7312288ca20cc702f372b70a97652bb99605a3488365ae98d70dc13212",
+      "currentSha256": "4d11460a0f558ecbda1d65a0f7a64e789cdf8e35df9fd48faa7039efc4645cea",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release20_browser.py",
+      "priorSha256": "1cce40139695d814b75da53d91fba5a412f3a71f995ac075df2d78c585ccdc0b",
+      "currentSha256": "cd420a0e424c49688ade85f59eb43c3f4e8309e48ce71a8ad7ae12b4a6174f14",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release21_browser.py",
+      "priorSha256": "50a27824d8a5d6a49c4f44dc7057b218a99fa7632c44203a33c869a20c950c50",
+      "currentSha256": "0373f2d41f650b977566a32112e554700869341ae12a5f1c348611bbdc22c27f",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release22_browser.py",
+      "priorSha256": "5e2ad043897359e108702920ba8f7da5b38c26d6be49ce8e6744f4fccf3af179",
+      "currentSha256": "d65959d6237f178a493bf034e9f0d8ff6fe54f267e1225d2ec2db5bc242c5019",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release8_browser.py",
+      "priorSha256": "8aa4ba1d8ef5f2c4da2c59ad20f40e10aaf44eb33ddc38fb35df061e976fa672",
+      "currentSha256": "0f48431af39eb972073331e46907ab2a30065cf6f169dbe1a8bb76f3e77e92a6",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    },
+    {
+      "path": "tests/release9_browser.py",
+      "priorSha256": "7182dc8ce0d6a59b6a189869fc76af668cbc5e444f56f207888490698f26bf35",
+      "currentSha256": "b1b9b3de3f2c0555df26015dd80b71a55702a891d00743109c8cae91ef63b486",
+      "exactPrior32IdsRetainedInOrder": true,
+      "newId": "blackout-banish",
+      "changedExpectedListLiterals": 1
+    }
+  ],
+  "derivedListChecksExtended": [
+    {
+      "path": "tests/release23_browser.py",
+      "priorSha256": "657a1eef01ba8cf6fa7a27b56b59129cd10f980b92554277dfa04d6c5490aeb9",
+      "currentSha256": "345fddad8294bc7cd4f476ac0f9dae0d5ccbff1cc6173dec59e1c269adad0e54",
+      "priorFirst28AndR24FourIdsRetained": true,
+      "newSuffixExactly": [
+        "blackout-banish"
+      ]
+    },
+    {
+      "path": "tests/release24_browser.py",
+      "priorSha256": "69259fa80d22426662b5eb0461b479f0c8eace57b4d115e9ca21b709cc7c7292",
+      "currentSha256": "596e48053011e8be0f3140e9e61a07b9dbcee52ec6f272dfdfc0fc37837bb36d",
+      "priorOldIdsAndNewIdsRetained": true,
+      "newSuffixExactly": [
+        "blackout-banish"
+      ]
+    }
+  ]
+}

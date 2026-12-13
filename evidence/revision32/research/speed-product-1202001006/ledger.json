@@ -1,0 +1,159 @@
+{
+  "schema": "ygo-bounded-speed-product-ledger/v1",
+  "scope": "BOUNDED_PRODUCT_DOCUMENTATION_NOT_LEGAL_POOL",
+  "productPid": "1202001006",
+  "productName": "SPEED DUEL: TRIALS OF THE KINGDOM Sneak Peak",
+  "productReleaseDate": "2019-11-30",
+  "releaseDateWitness": {
+    "element": "p#previewed",
+    "originalText": "( Release Date : 11/30/2019 )",
+    "sourceLines": [
+      723,
+      726
+    ]
+  },
+  "locale": "en",
+  "region": null,
+  "regionNotInferredFromLocale": true,
+  "completeCapturedProductRoster": true,
+  "completeSpeedPool": false,
+  "officialPasscodesVerified": false,
+  "officiallyCertifiedPool": false,
+  "currentListProven": false,
+  "printingEvidenceComplete": false,
+  "runtimePoolInstalled": false,
+  "criteriaClosed": [],
+  "sourceOriginAuthenticatedInThisReview": false,
+  "source": {
+    "path": "sources/1202001006.html",
+    "receiptPath": "retained/1202001006.receipt.json",
+    "witnessPath": "retained/1202001006.witness.json",
+    "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=1202001006&rp=99999&request_locale=en",
+    "retrievedAt": "2026-12-10T20:36:23.371408+00:00",
+    "bytes": 84499,
+    "sha256": "c5f3276fdb244ce1f5468947cd0c086346caef34b99fae2936a35a5d0e1a6b5b",
+    "receiptIsUnmodifiedHistoricalCapture": true,
+    "receiptAuthenticationMeaning": "Reported by the original capture on 2026-12-10; not repeated or newly authenticated by this package."
+  },
+  "repositoryBindings": [
+    {
+      "path": "src/data/cards.json",
+      "sha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f"
+    },
+    {
+      "path": "src/data/catalog-manifest.json",
+      "sha256": "882c29b841e4ce1672a279daaa828daaf2a07d69bc1645fc76dd2530f0bddc90"
+    }
+  ],
+  "technicalCatalogueSourceCommit": "ae5dedb957c2c48ab86554fee08a0fca73d8b1cf",
+  "technicalCandidateMeaning": "Unique exact primary-name and Monster/Spell/Trap match in the fixed technical catalogue. It does not authenticate the printed passcode or Speed printing.",
+  "cards": [
+    {
+      "officialCid": "4038",
+      "officialName": "Two-Headed King Rex",
+      "rosterCategory": "MONSTER",
+      "officialDetailPath": "/yugiohdb/card_search.action?ope=2&cid=4038&iid=1",
+      "candidateTechnicalPasscodes": [
+        94119974
+      ],
+      "candidateTechnicalFamilyIds": [
+        94119974
+      ],
+      "candidateMethod": "EXACT_PRIMARY_TECHNICAL_NAME_AND_CATEGORY",
+      "selectedPasscode": null,
+      "officialPasscodeVerified": false,
+      "printingCode": null,
+      "printingRegion": null,
+      "speedLogoWitness": null,
+      "reviewState": "AUTHORITATIVE_IDENTITY_AND_PRINTING_WITNESS_PENDING"
+    },
+    {
+      "officialCid": "5559",
+      "officialName": "Jack's Knight",
+      "rosterCategory": "MONSTER",
+      "officialDetailPath": "/yugiohdb/card_search.action?ope=2&cid=5559&iid=1",
+      "candidateTechnicalPasscodes": [
+        90876561
+      ],
+      "candidateTechnicalFamilyIds": [
+        90876561
+      ],
+      "candidateMethod": "EXACT_PRIMARY_TECHNICAL_NAME_AND_CATEGORY",
+      "selectedPasscode": null,
+      "officialPasscodeVerified": false,
+      "printingCode": null,
+      "printingRegion": null,
+      "speedLogoWitness": null,
+      "reviewState": "AUTHORITATIVE_IDENTITY_AND_PRINTING_WITNESS_PENDING"
+    },
+    {
+      "officialCid": "11964",
+      "officialName": "Sphere Kuriboh",
+      "rosterCategory": "MONSTER",
+      "officialDetailPath": "/yugiohdb/card_search.action?ope=2&cid=11964&iid=1",
+      "candidateTechnicalPasscodes": [
+        33245030
+      ],
+      "candidateTechnicalFamilyIds": [
+        33245030
+      ],
+      "candidateMethod": "EXACT_PRIMARY_TECHNICAL_NAME_AND_CATEGORY",
+      "selectedPasscode": null,
+      "officialPasscodeVerified": false,
+      "printingCode": null,
+      "printingRegion": null,
+      "speedLogoWitness": null,
+      "reviewState": "AUTHORITATIVE_IDENTITY_AND_PRINTING_WITNESS_PENDING"
+    },
+    {
+      "officialCid": "5009",
+      "officialName": "Riryoku",
+      "rosterCategory": "SPELL",
+      "officialDetailPath": "/yugiohdb/card_search.action?ope=2&cid=5009&iid=1",
+      "candidateTechnicalPasscodes": [
+        34016756
+      ],
+      "candidateTechnicalFamilyIds": [
+        34016756
+      ],
+      "candidateMethod": "EXACT_PRIMARY_TECHNICAL_NAME_AND_CATEGORY",
+      "selectedPasscode": null,
+      "officialPasscodeVerified": false,
+      "printingCode": null,
+      "printingRegion": null,
+      "speedLogoWitness": null,
+      "reviewState": "AUTHORITATIVE_IDENTITY_AND_PRINTING_WITNESS_PENDING"
+    },
+    {
+      "officialCid": "4849",
+      "officialName": "Reinforcements",
+      "rosterCategory": "TRAP",
+      "officialDetailPath": "/yugiohdb/card_search.action?ope=2&cid=4849&iid=1",
+      "candidateTechnicalPasscodes": [
+        17814387
+      ],
+      "candidateTechnicalFamilyIds": [
+        17814387
+      ],
+      "candidateMethod": "EXACT_PRIMARY_TECHNICAL_NAME_AND_CATEGORY",
+      "selectedPasscode": null,
+      "officialPasscodeVerified": false,
+      "printingCode": null,
+      "printingRegion": null,
+      "speedLogoWitness": null,
+      "reviewState": "AUTHORITATIVE_IDENTITY_AND_PRINTING_WITNESS_PENDING"
+    }
+  ],
+  "limitations": [
+    "A dated product roster proves membership of these CIDs in the captured product list, not the complete legal Speed Duel card pool.",
+    "The retained roster supplies no CID-to-passcode mapping. Unique exact-name technical candidates do not authenticate printed passcodes.",
+    "Release date is not an effective date of every regional/event pool. English locale does not establish jurisdiction.",
+    "No individual printing code, inspected Speed Duel logo or regional print witness is present.",
+    "The package contains no Skill identities for this product; that is not proof of all-format Skill completeness."
+  ],
+  "nextSourceWork": [
+    "Obtain authoritative CID-to-printed-passcode evidence for these five cards.",
+    "Record printing/set number, Speed logo and jurisdiction/date witnesses for selected prints.",
+    "Keep all ambiguous or source-incomplete identities pending; do not install this product list as the complete Speed Duel pool."
+  ]
+}

@@ -1,0 +1,688 @@
+{
+  "schema": "ygo-blackout-banish-r32/v1",
+  "pass": true,
+  "total": 33,
+  "tests": [
+    {
+      "name": "Printed Blackout has two independent once-per-turn effects and the banished activation is a Trap effect",
+      "pass": true
+    },
+    {
+      "name": "Real atomic Synchro and Chixiao banishment create one physical optional Blackout Token without false Droll",
+      "pass": true
+    },
+    {
+      "name": "Explicit Chixiao chooses Blackout only at resolution, then starts a separate optional banished Trap effect",
+      "pass": true
+    },
+    {
+      "name": "The existing hand branch keeps its exact payload and never fires Blackout merely for being searched",
+      "pass": true
+    },
+    {
+      "name": "Atomic decline consumes the opportunity without spending Blackout name use or generating a Token",
+      "pass": true
+    },
+    {
+      "name": "Explicit decline consumes the opportunity without spending Blackout name use or generating a Token",
+      "pass": true
+    },
+    {
+      "name": "An initially declared banished Blackout creates no observed activation or fabricated banishment history",
+      "pass": true
+    },
+    {
+      "name": "Repeated enumeration cannot duplicate a witnessed banishment opportunity",
+      "pass": true
+    },
+    {
+      "name": "Forged Blackout activation source, player and target fields fail without mutation",
+      "pass": true
+    },
+    {
+      "name": "Fresh replay rejects a changed banishment destination, Token ledger and generated Token UID",
+      "pass": true
+    },
+    {
+      "name": "Forged Token resolution destinations, positions and extra target fields cannot alter a real activated chain",
+      "pass": true
+    },
+    {
+      "name": "QA: leaving and returning before activation does not reuse an old banished-stay observation",
+      "pass": true
+    },
+    {
+      "name": "QA: a legitimately activated Blackout effect still resolves after its source leaves banishment",
+      "pass": true
+    },
+    {
+      "name": "A second physical Blackout banished later by Crow cannot reuse the consumed name effect",
+      "pass": true
+    },
+    {
+      "name": "Two Blackouts banished in one real chain offer both physical sources but only one Token use for their player",
+      "pass": true
+    },
+    {
+      "name": "Both players pay real Blackout costs in a negated Chixiao chain and spend independent Token budgets",
+      "pass": true
+    },
+    {
+      "name": "A genuine P1 Token restricts only P1 and leaves P0 Link Summoning available",
+      "pass": true
+    },
+    {
+      "name": "Player-scoped Token locks also govern the legacy Spirit Link procedure without leaking from P1 to P0",
+      "pass": true
+    },
+    {
+      "name": "Token presence blocks own non-Synchro Extra summon, and real Compulsory departure releases that lock",
+      "pass": true
+    },
+    {
+      "name": "Real banishment with all five main zones occupied creates no illegal Token activation",
+      "pass": true
+    },
+    {
+      "name": "Spirit Link continuous Dragon restriction blocks the real banished Wyrm Token opportunity",
+      "pass": true
+    },
+    {
+      "name": "Removing Spirit Link before chain settlement permits the deferred Blackout Token with no turn-long invented lock",
+      "pass": true
+    },
+    {
+      "name": "Negating the Chixiao monster activation cannot refund its Blackout banish cost or erase the later Trap trigger",
+      "pass": true
+    },
+    {
+      "name": "Blackout and Chengying form a real simultaneous optional group with TRIGGER_BLACKOUT_TOKEN placed first",
+      "pass": true
+    },
+    {
+      "name": "Blackout and Chengying form a real simultaneous optional group with TRIGGER_CHENGYING_BANISH placed first",
+      "pass": true
+    },
+    {
+      "name": "The banished Trap effect is not a monster or a Trap Card activation for the existing negation adapters",
+      "pass": true
+    },
+    {
+      "name": "QA: filling the final zone after activation prevents resolution summon while retaining name use",
+      "pass": true
+    },
+    {
+      "name": "QA: a current player-specific Wolf name restriction blocks only that player’s Token",
+      "pass": true
+    },
+    {
+      "name": "QA: facedown banishment and Damage Step boundaries are excluded without inventing a printed Damage Step prohibition",
+      "pass": true
+    },
+    {
+      "name": "Priority without trigger ordering rejects Blackout costs before payment while another reviewed Wyrm cost still executes",
+      "pass": true
+    },
+    {
+      "name": "Priority without trigger ordering rejects a Blackout Crow target before paying Crow while another real target remains usable",
+      "pass": true
+    },
+    {
+      "name": "QA: an incompatible Token profile rejects new Blackout banishments before payment while reviewed costs and targets still execute",
+      "pass": true
+    },
+    {
+      "name": "Bounded search finds a real Blackout Token route and replays each returned history from the original opening",
+      "pass": true
+    }
+  ],
+  "witnesses": [
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "DECLINE_OPTIONAL_TRIGGER",
+        "CHIXIAO_SEARCH",
+        "BLACKOUT_TOKEN"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "DECLINE_OPTIONAL_TRIGGER",
+        "CHIXIAO_SEARCH"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "DECLINE_OPTIONAL_TRIGGER",
+        "CHIXIAO_SEARCH",
+        "DECLINE_OPTIONAL_TRIGGER"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_DECLINE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "LINK_ARTEMIS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "LINK_SPIRIT_WITH_EYES_OF_BLUE"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "LINK_ARTEMIS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "CHIXIAO_CL1_MOYE_CL2",
+        "BLACKOUT_TOKEN"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH"
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "CHIXIAO_CL1_MOYE_CL2",
+        "BLACKOUT_TOKEN"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH"
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "CHIXIAO_CL1_MOYE_CL2",
+        "BLACKOUT_TOKEN"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH"
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "CHIXIAO_CL1_MOYE_CL2",
+        "BLACKOUT_TOKEN"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH"
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "MOYE_TOKEN",
+        "SYNCHRO_CHIXIAO",
+        "CHIXIAO_CL1_MOYE_CL2",
+        "BLACKOUT_TOKEN"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH"
+    }
+  ],
+  "scope": {
+    "cardId": 14821890,
+    "implementedEffect": "FACE_UP_BANISHED_OPTIONAL_TOKEN_ONLY",
+    "normalTrapDestructionImplemented": false,
+    "trapEffectNotCardActivation": true,
+    "nameUseIndependentPerEffectAndPlayer": true,
+    "officialRulesCertified": false,
+    "damageStepCompositionSupported": false,
+    "qaProbesExcludedFromWitnesses": true,
+    "testOnlyTokenProfileOverrideExcludedFromWitnesses": true,
+    "syntheticInitialPlacementsDeclared": true
+  }
+}

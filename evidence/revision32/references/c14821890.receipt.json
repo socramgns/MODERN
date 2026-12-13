@@ -1,0 +1,28 @@
+{
+  "schema": "ygo-technical-reference-retrieval/v1",
+  "retrievedAt": "2026-12-12T02:23:35.250168+00:00",
+  "sourceRepository": "https://github.com/ProjectIgnis/CardScripts",
+  "sourceCommit": "2f6736420cbe5cbf2472d129b5ec2304e4b5e4df",
+  "commitEndpoint": {
+    "url": "https://api.github.com/repos/ProjectIgnis/CardScripts/commits/master",
+    "resolvedUrl": "https://api.github.com/repos/ProjectIgnis/CardScripts/commits/master",
+    "httpStatus": 200,
+    "bytes": 6133,
+    "sha256": "01348a9ef29941420e050bc031acb29db8668c40fb9f45d5a1473af531d966b9",
+    "contentType": "application/json; charset=utf-8",
+    "tlsValidationDisabled": false
+  },
+  "script": {
+    "url": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/2f6736420cbe5cbf2472d129b5ec2304e4b5e4df/official/c14821890.lua",
+    "resolvedUrl": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/2f6736420cbe5cbf2472d129b5ec2304e4b5e4df/official/c14821890.lua",
+    "httpStatus": 200,
+    "bytes": 2908,
+    "sha256": "7e626c2336f5c2ed201c898758395db72cd6b106bdada1d0fe2ab5533fcbd830",
+    "contentType": "text/plain; charset=utf-8",
+    "tlsValidationDisabled": false
+  },
+  "transportAuthenticatedInThisRetrieval": true,
+  "secondaryTechnicalSource": true,
+  "officialRulingCertified": false,
+  "storedReceiptAuthenticatesOriginInLaterRuns": false
+}

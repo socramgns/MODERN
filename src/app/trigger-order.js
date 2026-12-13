@@ -42,10 +42,10 @@ function resolveSearch(s,l,ctx,pred,label){
 }
 register({kind:'MOYE_DRAW',ashCategories:['deck-to-hand'],effectId:'TRIGGER_MOYE_DRAW',cardId:20001443,mandatory:false,activationZones:['gy'],provenance:(s,t)=>materialEvent(s,t.sourceUid),enumerate(s,t){return source(s,t)?.zone==='gy'&&!H.isUsed(s,key('MOYE_DRAW',t.player))&&!locked(s,t.player)&&rows(s,t.player,'deck').length?[{}]:[];}},
  {prepare(s,a){H.markUsed(s,key('MOYE_DRAW',a.player));return{packet:{},paid:[],events:[]};},canResolve:(s,l)=>canDraw(s,l.player),resolve:(s,l)=>drawEffect(s,l.player,'MOYE_DRAW',l.sourceUid)});
-// The new banish route reviews Mo Ye and Longyuan only. Sword spells with
-// unregistered banish triggers (Emergence/Blackout) remain outside this subset.
+// Additional banish identities require their own installed, reviewed trigger
+// observer. Emergence and Taia remain outside this bounded subset.
 function chixiaoBanishFieldCovered(s){const view=copy(s);for(const z of view.zones)for(const x of arr(z.spelltrap))if(x.priorityActivationPending)x.faceUp=false;return D.fieldCoverage(view).pass;}
-const chixiaoCanBanish=(s,x)=>[20001443,93490856].includes(id(x))&&!x.token&&!x.cannotBeBanished&&!x.banishImmune&&chixiaoBanishFieldCovered(s);
+const chixiaoCanBanish=(s,x)=>([20001443,93490856].includes(id(x))||W.YGOSwordsoulBanish?.canObserveBanish?.(s,x)===true)&&!x.token&&!x.cannotBeBanished&&!x.banishImmune&&chixiaoBanishFieldCovered(s);
 function chixiaoChoices(s,p){return rows(s,p,'deck').filter(swordsoul).flatMap(x=>[...(!locked(s,p)?[{selectionUid:x.uid}]:[]),...(chixiaoCanBanish(s,x)?[{selectionUid:x.uid,banish:true}]:[])]);}
 register({kind:'CHIXIAO_SEARCH',ashCategories:['deck-to-hand'],effectId:'TRIGGER_CHIXIAO_SEARCH',cardId:69248256,mandatory:false,activationZones:['monster'],provenance:(s,t)=>s.events.some(e=>e.type==='SYNCHRO_SUMMON'&&e.uid===t.sourceUid),enumerate(s,t){return fieldSource(s,t)&&!H.isUsed(s,key('CHIXIAO_EFFECT',t.player))&&chixiaoChoices(s,t.player).length?[{}]:[];}},
  {prepare(s,a){H.markUsed(s,key('CHIXIAO_EFFECT',a.player));return{packet:{},paid:[],events:[]};},enumerateResolution(s,l){const choices=chixiaoChoices(s,l.player);return choices.length?choices:[{}];},resolve(s,l,ctx){

@@ -16,11 +16,9 @@ const inMonster=(st,uid)=>{const hit=H.locate(st,uid);return hit?.player===0&&hi
 const knownGY=new Set([I.SAGE,I.ANCIENTS,I.ALBAZ,I.BF,I.MAUSOLEUM,I.ALEISTER,I.INVOCATION,I.VEILER]);
 const safeDiscard=x=>normal(x)||knownGY.has(id(x));
 const safeLinkMaterial=x=>normal(x)||[I.SAGE,I.ANCIENTS,I.VEILER,I.ALBAZ,I.ALEISTER].includes(id(x));
-function isExtraAllowed(st,kind,target){return H.spiritSpecialAllowed(st,0,target)&&st.locks.every(lock=>{
- if(lock.kind==='FUSION_ONLY')return kind==='FUSION';
- if(lock.kind==='SYNCHRO_ONLY'&&H.locate(st,lock.sourceUid)?.zone==='monster')return kind==='SYNCHRO';
- return true;
-});}
+// The legacy recipes act for P0. Use the common preflight so a Token summoned
+// by P1 does not restrict P0, while P0's live Token and Fusion locks still do.
+function isExtraAllowed(st,kind,target){return H.extraAllowed(st,kind,target);}
 function sent(st,uid,zone,extra={}){const x=H.move(st,uid,zone,extra);if(zone==='gy')x.sentToGyTurn=st.turn;return x;}
 function pending(st,kind){return st.pendingTriggers.filter(t=>t.kind===kind);}
 function register(def){E.registerHandler(def);}

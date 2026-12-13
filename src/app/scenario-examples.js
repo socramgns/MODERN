@@ -346,8 +346,21 @@ const metalfoesPriority=base('metalfoes-priority','Metalfoes Fusion: receta fís
  'Exporta y reanuda esta línea resuelta. El ejemplo cubre esta receta finita y no acredita todos los efectos Metalfoes.',
  'El efecto de Metalfoes Fusion en el Cementerio baraja antes de robar. Si lo activas, su resolución queda pendiente al requerir un robo desconocido: no se inventa una carta observada ni se presenta una hipótesis como jugada real.'
 ]);
+const blackoutDeck=deck([[20001443,1],[93490856,1],[14821890,1]],[[69248256,1]]),blackoutOpening=[20001443,93490856,NORMALS[0],NORMALS[0],NORMALS[0]];
+const blackoutBanish=base('blackout-banish','Blackout: Ficha tras el destierro de Chixiao','Invoca Chixiao desde una mano física y destierra Blackout para resolver su efecto opcional de Ficha en otra cadena.',physical(blackoutDeck,blackoutOpening),blue(),{turn:2,activePlayer:0,phase:'MAIN 1',placements:[]},{requiredFieldIds:[69248256,20001444]},[
+ 'El campo empieza vacío. La mano, el turno y el orden restante del Deck son supuestos declarados; las Invocaciones siguientes se ejecutan con copias físicas.',
+ 'Invoca normalmente a Mo Ye y activa su efecto opcional revelando Longyuan. Longyuan permanece en tu mano: revelar no es descartar.',
+ 'Cede con ambos jugadores y resuelve Mo Ye para crear su Ficha. Cierra la ventana posterior cediendo de nuevo con ambos jugadores.',
+ 'Invoca Chixiao por Sincronía usando Mo Ye y su Ficha. Declina el robo opcional de Mo Ye y activa el efecto de Chixiao; Blackout sigue en el Deck mientras se esperan respuestas.',
+ 'Cede con ambos jugadores. Al resolver Chixiao, elige Blackout y el destino desterrar boca arriba. Es un destierro por efecto, sin coste de destierro ni selección de objetivo al activar.',
+ 'Terminada esa cadena, activa el efecto opcional de Blackout desde el destierro. Es el efecto de una Trampa desterrada; no es una nueva activación de Carta de Trampa desde el campo.',
+ 'Cede con ambos jugadores y, al resolver Blackout, elige una zona principal libre y la posición de Ataque o Defensa para la Ficha Swordsoul. Cierra la ventana posterior cediendo de nuevo con ambos jugadores.',
+ 'Mientras esa Ficha permanezca en una Zona de Monstruos, el jugador que la Invocó sólo puede Invocar monstruos de Sincronía desde el Extra. El uso por nombre de este efecto de Blackout ya está consumido.',
+ 'Deshaz, exporta y reanuda la línea para comprobar las copias y el replay. Este ejemplo cubre sólo el efecto de Ficha al desterrar Blackout; su activación normal que destruye cartas no está implementada.'
+]);
+Object.assign(blackoutBanish.context,{priorityMode:true,triggerOrderMode:true,manualBothPlayers:true});
 for(const example of [brandedPriority,tenyiPriority,salamangreatPriority,metalfoesPriority])Object.assign(example.context,{priorityMode:true,triggerOrderMode:true,manualBothPlayers:true});
-const templates=new Map([spark,spirit,invoked,swordsoul,branded,tenyi,salamangreat,roar,crow,droll,field,trap,evacuation,shuffle,reborn,synchro,azure,spiritReborn,wolfReborn,albaz,hayabusa,faithFlip,priorityChain,simultaneous,xyzCorn,pendulumMetalfoes,damageStep,drawSequences,brandedPriority,tenyiPriority,salamangreatPriority,metalfoesPriority].map(value=>[value.id,value]));
+const templates=new Map([spark,spirit,invoked,swordsoul,branded,tenyi,salamangreat,roar,crow,droll,field,trap,evacuation,shuffle,reborn,synchro,azure,spiritReborn,wolfReborn,albaz,hayabusa,faithFlip,priorityChain,simultaneous,xyzCorn,pendulumMetalfoes,damageStep,drawSequences,brandedPriority,tenyiPriority,salamangreatPriority,metalfoesPriority,blackoutBanish].map(value=>[value.id,value]));
 const describe=value=>({id:value.id,name:value.name,description:value.description,scope:value.scope,steps:clone(value.tutorial.steps),replacesDeck:true,initialHistoryCertified:false,competitiveRecommendation:false});
 function list(){return[...templates.values()].map(describe);}
 function get(id){if(typeof id!=='string'||!templates.has(id))throw Error('SCENARIO_EXAMPLE_UNKNOWN');return clone(templates.get(id));}
@@ -372,5 +385,5 @@ async function load(id){available();const spec=get(id);if(loading)throw Error('S
  await A.initialize({goal:spec.goal});unchanged(binding);
  return{pass:true,status:'SCENARIO_EXAMPLE_LOADED',id,name:spec.name,message:'Ejemplo cargado. El campo inicial es un supuesto declarado; selecciona y ejecuta cada acción en el laboratorio.',steps:clone(spec.tutorial.steps),report:clone(A.report())};
  }finally{loading=false;}}
-W.YGOScenarioExamples=Object.freeze({version:'self-contained-physical-examples-v9',list,get,load,get isBusy(){return loading;}});
+W.YGOScenarioExamples=Object.freeze({version:'self-contained-physical-examples-v10',list,get,load,get isBusy(){return loading;}});
 })();

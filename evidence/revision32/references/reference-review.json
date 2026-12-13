@@ -1,0 +1,129 @@
+{
+  "schema": "ygo-blackout-banish-reference-review/v1",
+  "reviewedAt": "2026-12-12T02:25:33.059360+00:00",
+  "technicalCardId": 14821890,
+  "cardName": "Swordsoul Blackout",
+  "scope": "BANISHED_FACEUP_OPTIONAL_TOKEN_TRIGGER_ONLY",
+  "secondaryTechnicalSource": true,
+  "officialTcgRulingCertified": false,
+  "officialPasscodeCertified": false,
+  "officialAvailabilityCertified": false,
+  "competitiveCertified": false,
+  "universalCertified": false,
+  "references": [
+    {
+      "path": "evidence/revision32/references/c14821890.lua",
+      "bytes": 2908,
+      "sha256": "7e626c2336f5c2ed201c898758395db72cd6b106bdada1d0fe2ab5533fcbd830",
+      "sourceRepository": "https://github.com/ProjectIgnis/CardScripts",
+      "sourceCommit": "2f6736420cbe5cbf2472d129b5ec2304e4b5e4df",
+      "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/CardScripts/2f6736420cbe5cbf2472d129b5ec2304e4b5e4df/official/c14821890.lua",
+      "receiptPath": "evidence/revision32/references/c14821890.receipt.json",
+      "transportAuthenticatedInThisRetrieval": true,
+      "sourceRole": "SECONDARY_TECHNICAL_CARD_IMPLEMENTATION"
+    },
+    {
+      "path": "evidence/revision23/references/r23-priority-references/core/effect.cpp",
+      "bytes": 31958,
+      "sha256": "5d76eeafd10260bc2d25a2297a635dd14d166ba418e22188806b33ceca82fe03",
+      "sourceRepository": "https://github.com/edo9300/ygopro-core",
+      "sourceCommit": "c2e0b697e031d3560c077c9cd2cc76474969dedf",
+      "receiptPath": "evidence/revision23/references/r23-priority-references/core-receipt.json",
+      "transportAuthenticatedInThisRetrieval": false,
+      "storedBytesRechecked": true,
+      "sourceRole": "STORED_SECONDARY_TECHNICAL_SPEED_AND_ACTIVATION_IMPLEMENTATION"
+    },
+    {
+      "path": "src/data/cards.json",
+      "sha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "rowPath": "evidence/revision32/references/blackout-printed-catalogue-row.json",
+      "storedBytesRechecked": true,
+      "sourceRole": "TECHNICAL_PRINTED_TEXT_NOT_OFFICIAL_RULING_OR_ID_CERTIFICATION"
+    }
+  ],
+  "reviewedClaims": [
+    {
+      "id": "optional-delayed-banish-trigger",
+      "technicalWitness": [
+        "e2:SetType(EFFECT_TYPE_SINGLE+EFFECT_TYPE_TRIGGER_O)",
+        "e2:SetCode(EVENT_REMOVE)",
+        "e2:SetProperty(EFFECT_FLAG_DELAY)"
+      ],
+      "interpretation": "Optional card effect after a witnessed banish event, deferred into the next eligible trigger chain, including banishment as cost or by effect. A card merely declared initially banished is not a witnessed trigger."
+    },
+    {
+      "id": "separate-once-per-turn-effects",
+      "technicalWitness": [
+        "e1:SetCountLimit(1,id)",
+        "e2:SetCountLimit(1,{id,1})"
+      ],
+      "printedWitness": "You can only use each effect of \"Swordsoul Blackout\" once per turn.",
+      "interpretation": "The Token trigger has its own per-name/player use limit. It must not consume or share the normal Trap activation effect budget."
+    },
+    {
+      "id": "token-specification-and-summon-checks",
+      "technicalWitness": [
+        "Duel.GetLocationCount(tp,LOCATION_MZONE)>0",
+        "Duel.IsPlayerCanSpecialSummonMonster(tp,TOKEN_SWORDSOUL,SET_SWORDSOUL,TYPES_TOKEN+TYPE_TUNER,0,0,4,RACE_WYRM,ATTRIBUTE_WATER)",
+        "if s.tktg(e,tp,eg,ep,ev,re,r,rp,0) then"
+      ],
+      "interpretation": "Both activation and resolution require available Main Monster Zone and legal Special Summon. The Token is Level4 WATER Wyrm/Tuner 0ATK/0DEF, summoned to tp."
+    },
+    {
+      "id": "token-bound-extra-deck-restriction",
+      "technicalWitness": [
+        "e1:SetRange(LOCATION_MZONE)",
+        "e1:SetAbsoluteRange(tp,1,0)",
+        "return c:IsLocation(LOCATION_EXTRA) and not c:IsType(TYPE_SYNCHRO)",
+        "e1:SetReset(RESET_EVENT|RESETS_STANDARD)"
+      ],
+      "printedWitness": "While that Token is in the Monster Zone, the player who Summoned it cannot Special Summon monsters from the Extra Deck, except Synchro Monsters.",
+      "interpretation": "Restriction is bound to that physical Token and its summoning player; it is not a whole-turn lock. Existing Token disappearance/inventory must be reused."
+    },
+    {
+      "id": "spell-speed-one-trigger",
+      "technicalWitness": [
+        "int32_t effect::get_speed()",
+        "if(type & (EFFECT_TYPE_TRIGGER_O | EFFECT_TYPE_TRIGGER_F | EFFECT_TYPE_IGNITION))",
+        "return 1;"
+      ],
+      "coreLines": [
+        694,
+        716
+      ],
+      "interpretation": "The archived technical core assigns Spell Speed1 to TRIGGER_O, including this Trap effect. This is distinct from activating a Normal Trap Card, which the core assigns Spell Speed2."
+    },
+    {
+      "id": "face-up-banished-activation",
+      "technicalWitness": [
+        "if(!neglect_faceup && (phandler->current.location & (LOCATION_ONFIELD | LOCATION_REMOVED)))",
+        "if(!phandler->is_position(POS_FACEUP) && !is_flag(EFFECT_FLAG_SET_AVAILABLE))",
+        "return FALSE;"
+      ],
+      "coreLines": [
+        237,
+        249
+      ],
+      "interpretation": "The archived core requires a face-up removed source unless SET_AVAILABLE applies; Blackout does not set that property. Face-down banishment does not expose its Token trigger."
+    },
+    {
+      "id": "damage-step-source-limit",
+      "technicalWitness": [
+        "if(!(type & (EFFECT_TYPE_FLIP | EFFECT_TYPE_TRIGGER_F)) && !((type & EFFECT_TYPE_TRIGGER_O) && (type & EFFECT_TYPE_SINGLE)))"
+      ],
+      "coreLines": [
+        246,
+        253
+      ],
+      "interpretation": "SINGLE+TRIGGER_O is exempted from the generic DamageStep/Calculation flag guard in the archived core. Absence of DAMAGE_STEP property does not establish a card-rule prohibition. If this application excludes those chains, document an implementation scope restriction rather than claim Blackout is forbidden there."
+    }
+  ],
+  "normalTrapDestructionEffectImplementedByThisReview": false,
+  "limitations": [
+    "Lua/core are community technical implementations, not official TCG rulings; names, passcodes, availability and interactions are not universally certified.",
+    "The new Lua was fetched through inherited proxy/CA with HTTPS verification; the older core bytes were only rechecked from their stored receipt and hash.",
+    "A saved receipt does not authenticate origin again in a later build.",
+    "Activation use, negation, physical provenance, independent players, source movement, chain order, DamageStep composition and Token restrictions need their own causal tests.",
+    "The normal Trap effect targeting one own Wyrm and two opposing cards remains outside this narrow implementation."
+  ]
+}

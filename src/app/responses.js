@@ -16,7 +16,7 @@ const knownSafe=new Set([14558127,97268402,94145021,24508238,86120751,74063034,3
 // Root Impermanence may suppress these reviewed continuous attack effects.
 // This does not admit their costs, departures or other response packets.
 const impermReviewedTargets=new Set([...knownSafe,21015833,74157028]);
-const safeZoneDeparture=x=>!x.token&&(isNormal(x)||knownSafe.has(id(x)));
+const safeZoneDeparture=x=>!x.token&&(isNormal(x)||knownSafe.has(id(x))||W.YGOSwordsoulBanish?.departureSafe?.(x)===true);
 const swordOrWyrm=x=>/swordsoul/i.test(String(c(x).name))||Number(c(x).race)===0x800000;
 const usedKey=(name,p)=>p===0?name:name+':'+p;
 const responseTypes=st=>arr(st.context?.responseTypes).map(x=>String(x).toUpperCase());

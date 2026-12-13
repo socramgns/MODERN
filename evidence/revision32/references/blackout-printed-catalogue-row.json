@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-technical-catalogue-row-reference/v1",
+  "scope": "TECHNICAL_CATALOGUE_ROW_NOT_OFFICIAL_ID_OR_RULING_CERTIFICATION",
+  "sourceFile": "src/data/cards.json",
+  "sourceSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+  "row": [
+    14821890,
+    "Swordsoul Blackout",
+    "Target 1 Wyrm monster you control and 2 cards your opponent controls; destroy them. If this card is banished: You can Special Summon 1 \"Swordsoul Token\" (Wyrm/Tuner/WATER/Level 4/ATK 0/DEF 0). While that Token is in the Monster Zone, the player who Summoned it cannot Special Summon monsters from the Extra Deck, except Synchro Monsters. You can only use each effect of \"Swordsoul Blackout\" once per turn.",
+    4,
+    0,
+    1792623881000,
+    "cards.cdb",
+    0,
+    0,
+    0,
+    0,
+    "365",
+    3,
+    0,
+    38797313
+  ]
+}

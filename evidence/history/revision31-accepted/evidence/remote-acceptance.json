@@ -1,0 +1,66 @@
+{
+  "schema": "ygo-r31-bound-remote-ci/v1",
+  "pass": true,
+  "sourceCommit": "f1fb5553ec107223edbaa4b2cfe45d864e5b15a9",
+  "sourceBranch": "entrega/analizador-yugioh-estable31",
+  "run": "48984609586",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/48984609586",
+  "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+  "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+  "expectedGroups": 128,
+  "observedAt": "2026-12-12T21:40:31.349767+00:00",
+  "checks": {
+    "immutable_run_repository_branch_workflow_source": true,
+    "run_success": true,
+    "verify_job_success": true,
+    "verify_check_success": true,
+    "publisher_job_success": true,
+    "one_compact_summary": true,
+    "compact_schema_and_pass": true,
+    "summary_source_and_run": true,
+    "summary_build_and_html": true,
+    "all_expected_groups_pass": true,
+    "raw_report_digest_announced": true,
+    "three_real_browser_startups": true,
+    "seven_native_offline_controls": true,
+    "native_git_control": true
+  },
+  "compactCiResult": {
+    "schema": "ygo-ci-result-summary/v1",
+    "pass": true,
+    "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+    "htmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+    "groups": 128,
+    "expectedGroups": 128,
+    "failed": [],
+    "buildBindingMatches": true,
+    "rawReportSha256": "0d3c8ebac94ffabacfa8b300ac318e605c3a10fb467215456aa35e6ec5130317",
+    "sourceCommit": "f1fb5553ec107223edbaa4b2cfe45d864e5b15a9",
+    "sourceRun": "48984609586"
+  },
+  "engineStartups": [
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "title": "R25 runtime check",
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "title": "R25 runtime check",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "title": "R25 runtime check",
+      "pass": true
+    }
+  ],
+  "fullRawRemoteReportDownloaded": false,
+  "rawReportDigestRecomputed": false,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "publishedFeedBytesVerified": false
+}
