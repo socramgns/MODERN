@@ -1,0 +1,11 @@
+{
+  "schema": "ygo-r33-reproducible-build/v1",
+  "pass": true,
+  "sourceCommit": "dff8b25252b15af4f9ef18aa83c700e856353e88",
+  "buildId": "ee9bba8b4fed1bf0eb788f2250d0683b7be018645a1ffba8e33922e32704a1b5",
+  "htmlSha256": "e6424e57c80d5bbc707ccfd73d44ad444017b88451a39f4ea42a41bbbf52f553",
+  "bytes": 9391285,
+  "isolatedCommittedTree": true,
+  "gitMetadataPresent": false,
+  "exactManifestAndHtmlMatch": true
+}

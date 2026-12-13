@@ -1,0 +1,88 @@
+{
+  "schema": "ygo-droll-r33-browser/v1",
+  "pass": true,
+  "buildId": "ee9bba8b4fed1bf0eb788f2250d0683b7be018645a1ffba8e33922e32704a1b5",
+  "htmlSha256": "e6424e57c80d5bbc707ccfd73d44ad444017b88451a39f4ea42a41bbbf52f553",
+  "checks": [
+    {
+      "name": "native_http_exact_html_and_droll_module",
+      "pass": true
+    },
+    {
+      "name": "embedded_droll_example_loads_without_autoplay",
+      "pass": true
+    },
+    {
+      "name": "no_droll_before_source_chain_addition",
+      "pass": true
+    },
+    {
+      "name": "no_droll_during_source_chain_resolution",
+      "pass": true
+    },
+    {
+      "name": "real_search_adds_same_physical_card_before_droll",
+      "pass": true
+    },
+    {
+      "name": "one_real_priority_pass_preserves_post_chain_opportunity",
+      "pass": true
+    },
+    {
+      "name": "visible_activation_explains_real_hand_to_gy_cost",
+      "pass": true
+    },
+    {
+      "name": "physical_cost_paid_at_hand_origin_activation",
+      "pass": true
+    },
+    {
+      "name": "lock_not_applied_before_effect_resolves",
+      "pass": true
+    },
+    {
+      "name": "sealed_following_chain_consumes_old_opportunity",
+      "pass": true
+    },
+    {
+      "name": "visible_resolution_applies_both_player_rest_turn_lock",
+      "pass": true
+    },
+    {
+      "name": "earlier_search_card_and_paid_droll_copy_preserved",
+      "pass": true
+    },
+    {
+      "name": "settled_droll_trace_replays_without_competitive_claim",
+      "pass": true
+    },
+    {
+      "name": "visible_export_contains_paid_hand_origin_trace",
+      "pass": true
+    },
+    {
+      "name": "undo_restores_same_hand_copy_and_legal_window",
+      "pass": true
+    },
+    {
+      "name": "visible_reimport_reexecutes_identical_physical_trace",
+      "pass": true
+    },
+    {
+      "name": "forged_player_is_rejected_without_replacing_lab",
+      "pass": true
+    },
+    {
+      "name": "no_page_errors_and_exact_artifact_unchanged",
+      "pass": true
+    }
+  ],
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "transport": "NATIVE_HTTP_FOREIGN_REQUESTS_BLOCKED",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "competitiveCertified": false,
+  "pageErrors": [],
+  "elapsedSeconds": 60.71
+}

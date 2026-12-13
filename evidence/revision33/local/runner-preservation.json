@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "priorCommands": 128,
+  "totalCommands": 130,
+  "expectedGroups": 132,
+  "allPriorArgumentsAndOrderPreserved": true,
+  "newCommands": [
+    "droll_priority_r33",
+    "droll_r33_in_browser"
+  ],
+  "perTestBudgetsUnchanged": true,
+  "priorAssertionsPreserved": true,
+  "expectedExampleListExtended": {
+    "previous": 33,
+    "current": 34,
+    "allPriorIdsRetained": true
+  },
+  "priorFullStepBudgetMinutes": 85,
+  "newFullStepBudgetMinutes": 85,
+  "mainWorkflowUnchangedFromR32": true
+}

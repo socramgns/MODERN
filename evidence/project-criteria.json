@@ -196,10 +196,10 @@
       "status": "VERIFICADO_R25"
     }
   ],
-  "revision": "2026.12-stable.32",
-  "buildId": "fcf7f792d6a3bbdcb70e7c39c0200eee7caf19b518079fcef13ee8bf90d3d134",
-  "htmlSha256": "17d12c1cb2c4f6a706f77cd8a832e5f227d57c6898264f19217234e9cbcf3c09",
-  "acceptedCandidateCommit": "892914674a2338fa3647c3ad6796c47bb782c8ae",
+  "revision": "2026.12-stable.33",
+  "buildId": "ee9bba8b4fed1bf0eb788f2250d0683b7be018645a1ffba8e33922e32704a1b5",
+  "htmlSha256": "e6424e57c80d5bbc707ccfd73d44ad444017b88451a39f4ea42a41bbbf52f553",
+  "acceptedCandidateCommit": "dff8b25252b15af4f9ef18aa83c700e856353e88",
   "verifiedCriteria": 29,
   "totalCriteria": 32,
   "pendingCriteria": 3,
@@ -307,7 +307,8 @@
     "unchangedHistoricalEstimateFromRevision": "2026.12-stable.29",
     "remeasuredInRevision30": false,
     "remeasuredInRevision31": false,
-    "remeasuredInRevision32": false
+    "remeasuredInRevision32": false,
+    "remeasuredInRevision33": false
   },
   "reviewedR28Scope": {
     "extendsPreviouslyAcceptedCriteria": [
@@ -385,6 +386,35 @@
     "registeredIds": 57,
     "cardActionAssociations": 125,
     "includedExamples": 33,
+    "catalogueExpanded": false,
+    "researchClosesC29": false,
+    "actualAssistiveOrPhysicalEvidenceAdded": false
+  },
+  "reviewedR33Scope": {
+    "newlyClosedCriteria": [],
+    "cardId": 94145021,
+    "effectId": "DROLL_LOCK",
+    "priorityKind": "MONSTER_EFFECT",
+    "spellSpeed": 2,
+    "activationOrigin": "hand",
+    "physicalSendToGyCostAtActivation": true,
+    "hardOncePerTurnInvented": false,
+    "onlyRegisteredExplicitChainMainDeckToOpponentHandAdditionsObserved": true,
+    "wholePriorChainRequired": true,
+    "drawPhaseExcluded": true,
+    "damageStepExcluded": true,
+    "onePassPreservesWindow": true,
+    "segocAndFollowingChainBuildingPreserveWindow": true,
+    "sealOrEmptyDoublePassConsumesWindow": true,
+    "mechabaCannotBanishAlreadyPaidGyCostFromHandOrigin": true,
+    "spiritGyNegationEligible": false,
+    "ashEligible": false,
+    "moYeTriggerProvenanceFix": "NORMAL_OR_REGISTERED_MONSTER_REBORN_FROM_GY_ONLY_NOT_FLIP",
+    "aleisterNormalAndFlipBehaviorPreserved": true,
+    "registeredIds": 57,
+    "cardActionAssociations": 125,
+    "priorityAdapters": 52,
+    "includedExamples": 34,
     "catalogueExpanded": false,
     "researchClosesC29": false,
     "actualAssistiveOrPhysicalEvidenceAdded": false
