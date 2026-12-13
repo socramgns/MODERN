@@ -227,7 +227,7 @@ def run(url=None, evidence_dir=None):
         ids = page.locator('#ygoExampleSelect').evaluate('(el)=>[...el.options].map(x=>x.value)')
         check('thirty_two_visible_examples_preserve_all_twenty_eight_previous_identifiers',
               ids[:28] == LEGACY_IDS + ['priority-chain', 'simultaneous-triggers', 'xyz-corn',
-                  'pendulum-metalfoes', 'damage-step', 'draw-sequences'] and ids[28:32] == R24_IDS and ids[32:] == ['blackout-banish'], ids)
+                  'pendulum-metalfoes', 'damage-step', 'draw-sequences'] and ids[28:32] == R24_IDS and ids[32:33] == ['blackout-banish'] and ids[33:] == ['droll-priority'], ids)
         check('registered_extended_rule_modules_and_manual_review_api_are_present', page.evaluate('''()=>
           !!(window.YGOPriorityChain&&window.YGOTriggerOrder&&window.YGODamageStep&&window.YGOXyzSummon
             &&window.YGOPendulumSummon&&window.YGODrawSequences

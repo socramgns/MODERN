@@ -2,7 +2,7 @@
   "version": "Alpha 1263",
   "format": "ygo-deferred-bundle-v22",
   "canonicalId": "ygo-alpha-1263-canonical-release",
-  "revision": "2026.12-stable.32",
+  "revision": "2026.12-stable.33",
   "scripts": [
     0,
     1,
@@ -479,6 +479,7 @@
     "src/app/priority-responses-expanded.js",
     "src/app/card-profiles-expanded.js",
     "src/app/swordsoul-banish.js",
+    "src/app/droll-priority.js",
     "src/app/metalfoes-effects.js",
     "src/app/strategy.js",
     "src/app/recommendations.js",

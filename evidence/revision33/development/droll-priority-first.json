@@ -1,0 +1,415 @@
+{
+  "schema": "ygo-droll-priority-r33/v1",
+  "pass": false,
+  "total": 18,
+  "tests": [
+    {
+      "name": "Droll priority is a hand-origin Monster Quick Effect without Ash categories or an invented initial opportunity",
+      "pass": true
+    },
+    {
+      "name": "A real Aleister search opens Droll only after the old chain completes and the first priority pass preserves it",
+      "pass": true
+    },
+    {
+      "name": "Forged source, player, window and target fields cannot spend a physical Droll or change the valid search state",
+      "pass": true
+    },
+    {
+      "name": "Two genuine passes decline the post-search opportunity rather than carrying it into a later phase",
+      "pass": true
+    },
+    {
+      "name": "Mechaba negates the hand activation while both real discard costs remain in GY and no Droll lock is applied",
+      "pass": true
+    },
+    {
+      "name": "Spirit and Ash cannot reinterpret a hand-cost Droll as a GY activation or a Deck-add effect",
+      "pass": true
+    },
+    {
+      "name": "A real Flip recovery from GY never creates a Main Deck addition opportunity",
+      "pass": true
+    },
+    {
+      "name": "A real Compulsory return to hand and an Extra Deck return are not Main Deck searches",
+      "pass": true
+    },
+    {
+      "name": "Draw Phase cards do not grant an opportunity later in Standby",
+      "pass": true
+    },
+    {
+      "name": "Chixiao face-up banishment after declining Mo Ye creates no false Droll window",
+      "pass": true
+    },
+    {
+      "name": "The old Chixiao hand route creates a real post-chain Droll opportunity",
+      "pass": true
+    },
+    {
+      "name": "A Mo Ye draw in CL2 waits through Chixiao CL1 banishment before Droll can activate",
+      "pass": true
+    },
+    {
+      "name": "New Blackout SEGOC is ordered before Droll joins the following chain, and the Token can still resolve",
+      "pass": true
+    },
+    {
+      "name": "The addition condition survives a following-chain cost that banishes the newly drawn card",
+      "pass": true
+    },
+    {
+      "name": "Two physical Droll copies can pay costs in the same chain before either lock resolves",
+      "pass": false,
+      "error": "Error: OPPONENT_DECK_CONSTRUCTION_REJECTED:[{\"copies\":2,\"maximum\":1,\"name\":\"DROLL & LOCK BIRD\",\"reason\":\"BANLIST_MAXIMUM\"}]\n    at Object.createState (combo-engine.js:106:212)\n    at Object.make (/workspace/MODERN-r33/tests/trigger_order.cjs:12:630)\n    at make (/workspace/MODERN-r33/tests/droll_priority_r33.cjs:31:12)\n    at /workspace/MODERN-r33/tests/droll_priority_r33.cjs:122:18\n    at test (/workspace/MODERN-r33/tests/droll_priority_r33.cjs:24:40)\n    at /workspace/MODERN-r33/tests/droll_priority_r33.cjs:121:8"
+    },
+    {
+      "name": "The lock prevents genuine effect draws for both players while allowing a real Reborn and Token summon",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: {\"pass\":false,\"status\":\"TRANSITION_INVALID\",\"issues\":[\"TRIGGER_PROFILE_OR_PROVENANCE_UNREVIEWED\"]}\n\nfalse !== true\n\n    at step (/workspace/MODERN-r33/tests/trigger_order.cjs:15:238)\n    at sealAndResolve (/workspace/MODERN-r33/tests/droll_priority_r33.cjs:45:119)\n    at /workspace/MODERN-r33/tests/droll_priority_r33.cjs:126:79\n    at test (/workspace/MODERN-r33/tests/droll_priority_r33.cjs:24:40)\n    at /workspace/MODERN-r33/tests/droll_priority_r33.cjs:124:8"
+    },
+    {
+      "name": "The rest-of-turn lock expires through a real End Phase and next-turn transition",
+      "pass": true
+    },
+    {
+      "name": "Fresh replay rejects a changed Droll cost, its activation origin and the resulting lock scope",
+      "pass": true
+    }
+  ],
+  "witnesses": [
+    {
+      "actionTypes": [
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "DUEL_FLIP_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "DUEL_DRAW_FOR_TURN",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_DECLINE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_ACTIVATE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_ACTIVATE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "SYNCHRO_CHIXIAO",
+        "TRIGGER_ORDER_ACTIVATE",
+        "TRIGGER_ORDER_DECLINE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_NEXT_TURN"
+      ],
+      "replayPass": true
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true
+    }
+  ],
+  "scope": {
+    "effectId": "DROLL_LOCK",
+    "priorityHandActivation": true,
+    "physicalCostAtActivation": true,
+    "wholePriorChainRequired": true,
+    "normalDrawPhaseExcluded": true,
+    "noInventedHardOncePerTurn": true,
+    "registeredTcgProfilesOnly": true,
+    "initialPlacementsDeclared": true,
+    "qaProbesExcludedFromWitnesses": true,
+    "officialRulesCertified": false,
+    "competitiveCertified": false
+  }
+}

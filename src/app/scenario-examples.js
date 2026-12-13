@@ -360,7 +360,17 @@ const blackoutBanish=base('blackout-banish','Blackout: Ficha tras el destierro d
 ]);
 Object.assign(blackoutBanish.context,{priorityMode:true,triggerOrderMode:true,manualBothPlayers:true});
 for(const example of [brandedPriority,tenyiPriority,salamangreatPriority,metalfoesPriority])Object.assign(example.context,{priorityMode:true,triggerOrderMode:true,manualBothPlayers:true});
-const templates=new Map([spark,spirit,invoked,swordsoul,branded,tenyi,salamangreat,roar,crow,droll,field,trap,evacuation,shuffle,reborn,synchro,azure,spiritReborn,wolfReborn,albaz,hayabusa,faithFlip,priorityChain,simultaneous,xyzCorn,pendulumMetalfoes,damageStep,drawSequences,brandedPriority,tenyiPriority,salamangreatPriority,metalfoesPriority,blackoutBanish].map(value=>[value.id,value]));
+const drollPriority=base('droll-priority','Droll: bloqueo después de terminar la cadena','Resuelve la búsqueda de Aleister y activa Droll desde la mano rival en la ventana posterior, conservando su coste físico y el origen de activación.',physical(drollOwnDeck,drollOwnOpening),physical(drollRivalDeck,drollRivalOpening),{turn:2,activePlayer:0,phase:'MAIN 1',placements:[]},{requiredFieldIds:[86120751],requiredHandIds:[74063034]},[
+ 'Las manos y el turno son supuestos declarados. El campo empieza vacío; el ejemplo no ejecuta jugadas automáticamente ni recomienda una lista competitiva.',
+ 'Invoca normalmente a Aleister y activa su disparo de búsqueda. Droll no puede responder todavía: la carta del Main Deck aún no se ha añadido a la mano.',
+ 'Cede con ambos jugadores y resuelve la búsqueda de Aleister para añadir Invocation. Espera a que termine toda esa cadena; Droll no se activa entre resoluciones.',
+ 'En la ventana posterior, el jugador 1 cede una vez para que el jugador 2 pueda responder. Elige Droll del jugador 2: enviarlo de su mano al Cementerio se paga al activar.',
+ 'Cede con ambos jugadores y resuelve el efecto de Droll. Su lugar de activación sigue siendo la mano aunque el coste ya esté en el Cementerio.',
+ 'Cede con ambos jugadores para cerrar la ventana posterior. El bloqueo impide añadir cartas de ambos Main Decks a las manos durante el resto del turno; Invocation ya añadida permanece en la mano.',
+ 'Comprueba los costes, el bloqueo y la copia de Droll en el Cementerio. Deshaz, exporta y reanuda para verificar el replay. La recuperación desde el Cementerio o el destierro no es una adición desde el Main Deck.'
+]);
+Object.assign(drollPriority.context,{priorityMode:true,triggerOrderMode:true,manualBothPlayers:true});
+const templates=new Map([spark,spirit,invoked,swordsoul,branded,tenyi,salamangreat,roar,crow,droll,field,trap,evacuation,shuffle,reborn,synchro,azure,spiritReborn,wolfReborn,albaz,hayabusa,faithFlip,priorityChain,simultaneous,xyzCorn,pendulumMetalfoes,damageStep,drawSequences,brandedPriority,tenyiPriority,salamangreatPriority,metalfoesPriority,blackoutBanish,drollPriority].map(value=>[value.id,value]));
 const describe=value=>({id:value.id,name:value.name,description:value.description,scope:value.scope,steps:clone(value.tutorial.steps),replacesDeck:true,initialHistoryCertified:false,competitiveRecommendation:false});
 function list(){return[...templates.values()].map(describe);}
 function get(id){if(typeof id!=='string'||!templates.has(id))throw Error('SCENARIO_EXAMPLE_UNKNOWN');return clone(templates.get(id));}
@@ -385,5 +395,5 @@ async function load(id){available();const spec=get(id);if(loading)throw Error('S
  await A.initialize({goal:spec.goal});unchanged(binding);
  return{pass:true,status:'SCENARIO_EXAMPLE_LOADED',id,name:spec.name,message:'Ejemplo cargado. El campo inicial es un supuesto declarado; selecciona y ejecuta cada acción en el laboratorio.',steps:clone(spec.tutorial.steps),report:clone(A.report())};
  }finally{loading=false;}}
-W.YGOScenarioExamples=Object.freeze({version:'self-contained-physical-examples-v10',list,get,load,get isBusy(){return loading;}});
+W.YGOScenarioExamples=Object.freeze({version:'self-contained-physical-examples-v11',list,get,load,get isBusy(){return loading;}});
 })();

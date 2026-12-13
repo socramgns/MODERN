@@ -1,0 +1,87 @@
+{
+  "schema": "ygo-r33-independent-source-review/v1",
+  "status": "FROZEN_RUNTIME_AND_FOCUSED_TEST_REVIEW_PASS_NOT_RELEASE_ACCEPTANCE",
+  "reviewerWritesOnly": "/workspace/r33-validation",
+  "repoMutationByReviewer": false,
+  "testsExecutedByReviewer": false,
+  "networkUsed": false,
+  "sourceFiles": [
+    {
+      "path": "src/app/droll-priority.js",
+      "sha256": "c01729047c138fcdcd357a20f945f5ef11fedcfb619b0b5ee6b06cb8f5e55fdc",
+      "bytes": 9510
+    },
+    {
+      "path": "src/app/trigger-order.js",
+      "sha256": "c92a50ae64ab47eeeb2290470a69e7fec7cd8a1698d4bc39f1ddc1ab4f9b7e9c",
+      "bytes": 26794
+    },
+    {
+      "path": "tests/droll_priority_r33.cjs",
+      "sha256": "565245b8aeed8f1f1ecb9ee50e71489b8510432e6a24cd77476a5b46d8b5fb82",
+      "bytes": 30994
+    }
+  ],
+  "findings": {
+    "blockingRuntimeDefectFound": false,
+    "drollObservation": "physical Main Deck to hand only while a registered priority link resolves; linked non-negated resolution and completed source chain required",
+    "oldWindowExpiry": "next bound chain seal or empty double pass; one pass, SEGOC and further chain activations preserve it",
+    "costAndOrigin": "physical hand to GY at activation; activation origin captured before cost; neither HOPT nor refund inserted",
+    "lock": "both players until end of current turn",
+    "moyeBridge": "normal current-turn arrival or registered Monster Reborn GY targetStay plus one zoneStay into current face-up monster stay; controller check explicit or derived when omitted",
+    "aleisterSharedPredicate": "unchanged Normal/Tribute/Flip predicate, not broadened to Special",
+    "fakeHistory": "declared starting fields remain assumptions; fresh replay recreates initial provenance and each executed transition",
+    "fixture": "one physical Droll per player; current pinned limit preserved"
+  },
+  "pending": [
+    "root full HTML/build, browser, CI and release evidence acceptance; reviewer did not execute build or tests"
+  ],
+  "scopeLimits": [
+    "non-chain additions not implemented in this adapter",
+    "Draw Phase and Damage Step additions excluded",
+    "technical secondary stored card script; no official TCG certification",
+    "no claim of universal Mo Ye Special Summon coverage",
+    "no competitive calibration certification",
+    "no global project completion percentage inferred",
+    "Aleister Normal/Flip predicate unchanged is a source non-regression statement; current flip-effects procedure does not admit Aleister or Mo Ye as new actual Flip routes"
+  ],
+  "runtimeFreezeEvidence": "local/runtime-freeze-engine.json",
+  "existingTriggerOrderResult": {
+    "pass": true,
+    "cases": 10,
+    "executedBy": "r33_resume_engine",
+    "source": "local/runtime-resume-review.json"
+  },
+  "focusedResult": {
+    "path": "local/droll-priority.json",
+    "sha256": "84fe123313c51d826d385bbdb50b7eb58561a9a82287606bac720e23ee16ed13",
+    "pass": true,
+    "cases": 27,
+    "freshReplayWitnesses": 29,
+    "allReplayPass": true,
+    "qaCases": 4,
+    "executedBy": "r33_resume_tests",
+    "independentlyReadByReviewer": true
+  },
+  "testSource": "565245b8aeed8f1f1ecb9ee50e71489b8510432e6a24cd77476a5b46d8b5fb82",
+  "sourceBinding": {
+    "path": "local/droll-priority-source-binding.json",
+    "pass": true,
+    "actualLoadedSourceOnly": true,
+    "allBoundFilesMatchCurrent": true,
+    "runtimeHashesUnchangedAtRunBoundaries": true,
+    "testHashesUnchangedAtRunBoundaries": true,
+    "continuousRuntimeStabilityIndependentlyProven": false,
+    "htmlBuildBinding": null
+  },
+  "reviewedTestChanges": [
+    "real unrelated Compulsory chain consumes opportunity on seal",
+    "single physical Droll revived by real Reborn, returned to its owner by Compulsory, and activated again after a new Vessel Deck addition",
+    "both players real Librarian draws and physical Droll SEND_GY costs",
+    "real Reborn of Aleister does not gain a Special Summon search trigger",
+    "Mo Ye Normal/Reborn enqueue controls succeed while declared field, Flip or broken target-stay ledger is rejected; cloned QA excluded from witnesses",
+    "tampering changes actual link activationOrigin in recorded snapshot",
+    "same following chain fresh Deck addition causal witness explicitly not claimed"
+  ],
+  "freezeAdvice": "Keep runtime/test files frozen at final binding hashes. Any implementation change requires affected focused verification and a new source binding. Source and focused test review have no remaining blockers within the declared scope."
+}

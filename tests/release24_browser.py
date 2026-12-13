@@ -157,7 +157,7 @@ def run(url=None, evidence_dir=None):
               and hashlib.sha256(response.body()).hexdigest() == digest
               and page.evaluate('()=>navigator.onLine===false&&YGO_BUILD_MANIFEST.buildId') == build['buildId'])
         ids = page.locator('#ygoExampleSelect').evaluate('(el)=>[...el.options].map(x=>x.value)')
-        check('thirty_two_visible_examples_preserve_the_existing_twenty_eight_in_order', ids == OLD_IDS + NEW_IDS + ['blackout-banish'], ids)
+        check('thirty_two_visible_examples_preserve_the_existing_twenty_eight_in_order', ids == OLD_IDS + NEW_IDS + ['blackout-banish', 'droll-priority'], ids)
         check('reviewed_r24_modules_are_delivered', page.evaluate('''()=>!!(
           window.YGOPriorityFusions&&window.YGOPriorityExpandedResponses&&window.YGOCardProfilesExpanded&&window.YGOMetalfoesEffects)'''))
 

@@ -33,6 +33,20 @@ function register(def,adapter){
 }
 const materialEvent=(s,uid)=>s.events.some(e=>e.type==='SYNCHRO_SUMMON'&&arr(e.materials).includes(uid));
 const summonEvent=(s,uid)=>s.events.some(e=>['NORMAL_SUMMON','TRIBUTE_SUMMON','FLIP_SUMMON'].includes(e.type)&&e.uid===uid);
+// Mo Ye triggers on Normal or Special Summon, whereas Aleister's shared
+// Normal/Flip predicate must not be broadened by this Reborn integration.
+function moyeSummonEvent(s,t){
+ const hit=H.locate(s,t.sourceUid),player=t.player===undefined?hit?.player:t.player;
+ if(![0,1].includes(player)||hit?.player!==player||hit.zone!=='monster'||hit.item.faceUp!==true||hit.item.summonTurn!==s.turn)return false;
+ if(['NORMAL','TRIBUTE'].includes(hit.item.summonType))return s.events.some(e=>['NORMAL_SUMMON','TRIBUTE_SUMMON'].includes(e.type)&&e.uid===t.sourceUid&&(e.player===undefined||e.player===player));
+ if(hit.item.summonType!=='SPECIAL'||hit.item.summonOriginZone!=='gy')return false;
+ return s.events.some(e=>e.type==='SPECIAL_SUMMON_FROM_GY'&&e.uid===t.sourceUid&&e.player===player&&e.from==='gy'&&e.summonType==='SPECIAL'&&e.zoneIndex===hit.item.zoneIndex&&s.events.some(activation=>{
+  if(activation.type!=='PRIORITY_LINK_ADDED'||activation.effectId!=='ACTIVATE_MONSTER_REBORN'||activation.player!==player||activation.sourceUid!==e.sourceUid||activation.packet?.choice?.targetUid!==t.sourceUid)return false;
+  const stay=activation.packet?.prepared?.targetStay;
+  return stay?.uid===t.sourceUid&&stay.zone==='gy'&&stay.player===e.fromPlayer&&(stay.zoneStay??0)+1===(hit.item.zoneStay??0)&&s.events.some(resolved=>resolved.type==='PRIORITY_LINK_RESOLVED'&&resolved.linkId===activation.linkId&&resolved.effectId==='ACTIVATE_MONSTER_REBORN'&&resolved.activationNegated===false&&resolved.effectNegated===false);
+ }));
+}
+
 const selection=(s,p,pred)=>rows(s,p,'deck').filter(pred).map(x=>({selectionUid:x.uid}));
 function resolveSearch(s,l,ctx,pred,label){
  if(locked(s,l.player))return{events:[{type:'TRIGGER_SEARCH_PREVENTED',sourceUid:l.sourceUid,player:l.player,reason:'NO_DECK_TO_HAND'}]};
@@ -55,7 +69,7 @@ register({kind:'CHIXIAO_SEARCH',ashCategories:['deck-to-hand'],effectId:'TRIGGER
  }});
 register({kind:'ALEISTER_SEARCH',ashCategories:['deck-to-hand'],effectId:'TRIGGER_ALEISTER_SEARCH',cardId:86120751,mandatory:false,activationZones:['monster'],provenance:(s,t)=>summonEvent(s,t.sourceUid),enumerate(s,t){return fieldSource(s,t)&&!locked(s,t.player)&&selection(s,t.player,x=>id(x)===74063034).length?[{}]:[];}},
  {prepare(){return{packet:{},paid:[],events:[]};},enumerateResolution(s,l){const choices=locked(s,l.player)?[]:selection(s,l.player,x=>id(x)===74063034);return choices.length?choices:[{}];},resolve:(s,l,ctx)=>resolveSearch(s,l,ctx,x=>id(x)===74063034,'ALEISTER_SEARCH')});
-register({kind:'MOYE_TOKEN',effectId:'TRIGGER_MOYE_TOKEN',cardId:20001443,mandatory:false,activationZones:['monster'],provenance:(s,t)=>summonEvent(s,t.sourceUid),enumerate(s,t){if(!fieldSource(s,t)||!room(s,t.player)||H.isUsed(s,key('MOYE_TOKEN',t.player))||!H.spiritSpecialAllowed(s,t.player,H.lookup(20001444))||!H.wolfNameAllowed(s,t.player,H.lookup(20001444)))return[];return rows(s,t.player,'hand').filter(x=>swordsoul(x)||Number(C(x).race)===0x800000).map(x=>({revealUid:x.uid}));}},
+register({kind:'MOYE_TOKEN',effectId:'TRIGGER_MOYE_TOKEN',cardId:20001443,mandatory:false,activationZones:['monster'],provenance:moyeSummonEvent,enumerate(s,t){if(!fieldSource(s,t)||!room(s,t.player)||H.isUsed(s,key('MOYE_TOKEN',t.player))||!H.spiritSpecialAllowed(s,t.player,H.lookup(20001444))||!H.wolfNameAllowed(s,t.player,H.lookup(20001444)))return[];return rows(s,t.player,'hand').filter(x=>swordsoul(x)||Number(C(x).race)===0x800000).map(x=>({revealUid:x.uid}));}},
  {prepare(s,a){H.markUsed(s,key('MOYE_TOKEN',a.player));return{packet:{revealUid:a.revealUid},paid:[{kind:'REVEAL',uid:a.revealUid,player:a.player,consumed:false}],events:[{type:'REVEAL',uid:a.revealUid,player:a.player,sourceUid:a.sourceUid}]};},resolve(s,l){if(!room(s,l.player)||!H.spiritSpecialAllowed(s,l.player,H.lookup(20001444))||!H.wolfNameAllowed(s,l.player,H.lookup(20001444)))return{events:[{type:'TOKEN_SUMMON_NOT_POSSIBLE',sourceUid:l.sourceUid,player:l.player}]};const token=H.addToken(s,l.player,H.lookup(20001444),{sourceUid:l.sourceUid});s.locks.push({kind:'SYNCHRO_ONLY',sourceUid:token.uid,appliesToPlayer:l.player});return{events:[{type:'TOKEN_SUMMON',uid:token.uid,sourceUid:l.sourceUid,player:l.player,revealedUid:l.prepared.revealUid}]};}});
 register({kind:'LONGYUAN_BURN',effectId:'TRIGGER_LONGYUAN_BURN',cardId:93490856,mandatory:false,activationZones:['gy'],provenance:(s,t)=>materialEvent(s,t.sourceUid),enumerate(s,t){return source(s,t)?.zone==='gy'&&!H.isUsed(s,key('LONGYUAN_BURN',t.player))?[{}]:[];}},
  {prepare(s,a){H.markUsed(s,key('LONGYUAN_BURN',a.player));return{packet:{},paid:[],events:[]};},resolve(s,l){const p=1-l.player,before=s.lp[p];s.lp[p]=Math.max(0,before-1200);const events=[{type:'EFFECT_DAMAGE',sourceUid:l.sourceUid,player:p,amount:1200,lpLost:before-s.lp[p]}];if(s.lp[p]===0){s.duelEnded=true;s.winner=l.player;s.duelEndReason='LIFE_POINTS_ZERO';events.push({type:'DUEL_ENDED',winner:l.player,reason:s.duelEndReason});}return{events};}});

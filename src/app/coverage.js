@@ -42,7 +42,7 @@ const definitions=[
  {id:10045474,actions:[effect('ACTIVATE_INFINITE_IMPERMANENCE','Activar Infinite Impermanence'),response('IMPERM','Respuesta física de Infinite Impermanence')]},
  {id:94192409,actions:[effect('ACTIVATE_COMPULSORY_EVACUATION_DEVICE','Activación registrada de Compulsory Evacuation Device desde colocada')]},
  {id:24508238,actions:[effect('DD_CROW_BANISH','Destierro registrado de D.D. Crow')]},
- {id:94145021,actions:[effect('DROLL_LOCK','Ventana y bloqueo registrados de Droll')]},
+ {id:94145021,actions:[effect('DROLL_LOCK','Ventana y bloqueo registrados de Droll')],notes:['El paquete atómico conserva su alcance. El módulo opcional de prioridad observa adiciones físicas desde el Main Deck durante cadenas registradas y ofrece Droll después de cerrar la cadena, respetando el orden de disparos. En prioridad, el coste se envía desde la mano al Cementerio al activar, no hay uso por turno y se excluyen Draw Phase y Damage Step. Las adiciones fuera de cadenas explícitas aún no se incluyen en ese adaptador.']},
  {id:87052196,actions:[effect('TENYI_HAND_SPECIAL','Invocación desde mano de Ashuna'),effect('TENYI_ASHUNA_DECK','Invocación registrada desde Deck')]},
  {id:98159737,actions:[summon('TENYI_NORMAL_SUMMON','Invocación Normal de Adhara'),effect('TENYI_HAND_SPECIAL','Invocación desde mano de Adhara'),effect('TENYI_ADHARA_RECOVER','Recuperar Wyrm desterrado')]},
  {id:23431858,actions:[effect('TENYI_HAND_SPECIAL','Invocación desde mano de Vishuda'),effect('TENYI_VISHUDA_BOUNCE','Devolución de objetivo admitido')]},

@@ -1,0 +1,75 @@
+{
+  "schema": "ygo-r33-stored-technical-reference-review/v1",
+  "pass": true,
+  "sources": [
+    {
+      "path": "evidence/revision23/references/r23-priority-references/reviewed-script/official/c94145021.lua",
+      "sha256": "a27f1c2c552b4a8f1df756c06f35730ed85ed1ef5c91903276e296963a202b68",
+      "bytes": 2234,
+      "originAuthenticatedInThisRun": false,
+      "officialTcgRulingCertified": false
+    },
+    {
+      "path": "evidence/revision23/references/r23-priority-references/core/effect.cpp",
+      "sha256": "5d76eeafd10260bc2d25a2297a635dd14d166ba418e22188806b33ceca82fe03",
+      "bytes": 31958,
+      "originAuthenticatedInThisRun": false,
+      "officialTcgRulingCertified": false
+    },
+    {
+      "path": "evidence/revision23/references/r23-priority-references/core-receipt.json",
+      "sha256": "a262f411b35a6aeb2e08177fa4a50d7a21b1b2c2138cc57802aeb76ab00c2b28",
+      "bytes": 643,
+      "originAuthenticatedInThisRun": false,
+      "officialTcgRulingCertified": false
+    }
+  ],
+  "catalogueSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+  "printedTechnicalRows": [
+    [
+      94145021,
+      "Droll & Lock Bird",
+      "If a card(s) is added from the Main Deck to your opponent's hand, except during the Draw Phase (Quick Effect): You can send this card from your hand to the GY; for the rest of this turn, cards cannot be added from either player's Main Deck to the hand.",
+      33,
+      8,
+      1792623881000,
+      "cards.cdb",
+      2,
+      0,
+      0,
+      1,
+      "0",
+      3,
+      0,
+      0
+    ],
+    [
+      20001443,
+      "Swordsoul of Mo Ye",
+      "If this card is Normal or Special Summoned: You can reveal 1 \"Swordsoul\" card or 1 Wyrm monster in your hand; Special Summon 1 \"Swordsoul Token\" (Wyrm/Tuner/WATER/Level 4/ATK 0/DEF 0). While that Token is in the Monster Zone, the player who Summoned it cannot Special Summon monsters from the Extra Deck, except Synchro Monsters. If this card is sent to the GY as Synchro Material: You can draw 1 card. You can only use each effect of \"Swordsoul of Mo Ye\" once per turn.",
+      33,
+      2,
+      1792623881000,
+      "cards.cdb",
+      8388608,
+      1700,
+      1800,
+      4,
+      "365",
+      3,
+      0,
+      38797568
+    ]
+  ],
+  "scope": "REGISTERED_TCG_TRANSITIONS_SECONDARY_TECHNICAL_REFERENCE",
+  "principles": [
+    "Droll hand Quick Effect; physical SEND_GY cost at activation; no invented hard once per turn.",
+    "Main Deck addition during a registered explicit chain is observed physically; opportunity opens after whole chain.",
+    "Opportunity survives a pass, SEGOC and chain building; expires on next chain seal or empty double pass.",
+    "Draw Phase and Damage Step observations excluded; no unregistered non-chain observation support.",
+    "Mechaba can negate the hand activation but cannot banish the copy already sent to GY as cost; Spirit GY activation negation is not applicable.",
+    "Mo Ye accepts Normal or the registered real Reborn GY arrival; Flip excluded and Aleister provenance unchanged."
+  ],
+  "officialRulesCertified": false,
+  "currentSourceOriginAuthenticated": false
+}
