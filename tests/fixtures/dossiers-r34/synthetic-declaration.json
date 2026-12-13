@@ -1,0 +1,88 @@
+{
+  "format": "tcg",
+  "version": "SYNTHETIC_DOSSIER_A",
+  "title": "SYNTHETIC evidence transport ñ",
+  "asOfDate": "2026-01-02",
+  "notes": "Synthetic transport only. No official availability, identity or legality claim.",
+  "sources": [
+    {
+      "id": "sourceA",
+      "title": "SYNTHETIC user declared test source",
+      "url": "https://example.org/synthetic-dossier-no-fetch",
+      "retrievedAt": "2026-01-03T12:00:00Z",
+      "publishedDate": "2026-01-01",
+      "contentSha256": "39c1451cf22e327efffc991dc76867aeadc060862100c052a0506b1d06e0e795",
+      "contentText": "SYNTHETIC only\nCID 4038 → passcode 94119974 (declared test mapping)\nPrinting TEST-EN001\nRegion TEST-REGION\nPlatform TEST-PLATFORM\nReleased 2026-01-02"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "mappingA",
+      "sourceId": "sourceA",
+      "kind": "CID_PASSCODE",
+      "quote": "CID 4038 → passcode 94119974 (declared test mapping)",
+      "locator": "line 2 (synthetic)",
+      "lineStart": 2,
+      "lineEnd": 2
+    },
+    {
+      "id": "printingA",
+      "sourceId": "sourceA",
+      "kind": "PRINTING",
+      "quote": "Printing TEST-EN001",
+      "locator": "line 3 (synthetic)",
+      "lineStart": 3,
+      "lineEnd": 3
+    },
+    {
+      "id": "otherA",
+      "sourceId": "sourceA",
+      "kind": "OTHER",
+      "quote": "SYNTHETIC only",
+      "locator": "line 1 (synthetic)",
+      "lineStart": 1,
+      "lineEnd": 1
+    }
+  ],
+  "entries": [
+    {
+      "id": "entryA",
+      "officialCid": "4038",
+      "name": "SYNTHETIC identity A",
+      "candidatePasscodes": [
+        999,
+        94119974
+      ],
+      "selectedPasscode": null,
+      "printingCode": "TEST-EN001",
+      "region": null,
+      "platform": null,
+      "releaseDate": "2026-01-02",
+      "reviewState": "CANDIDATE_ONLY",
+      "selectionReason": null,
+      "witnessIds": [
+        "printingA",
+        "mappingA"
+      ]
+    },
+    {
+      "id": "entryB",
+      "officialCid": null,
+      "name": "SYNTHETIC unresolved identity B",
+      "candidatePasscodes": [
+        222,
+        111
+      ],
+      "selectedPasscode": null,
+      "printingCode": null,
+      "region": null,
+      "platform": null,
+      "releaseDate": null,
+      "reviewState": "UNREVIEWED",
+      "selectionReason": null,
+      "witnessIds": [
+        "otherA"
+      ]
+    }
+  ]
+}

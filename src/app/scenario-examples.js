@@ -356,7 +356,7 @@ const blackoutBanish=base('blackout-banish','Blackout: Ficha tras el destierro d
  'Terminada esa cadena, activa el efecto opcional de Blackout desde el destierro. Es el efecto de una Trampa desterrada; no es una nueva activación de Carta de Trampa desde el campo.',
  'Cede con ambos jugadores y, al resolver Blackout, elige una zona principal libre y la posición de Ataque o Defensa para la Ficha Swordsoul. Cierra la ventana posterior cediendo de nuevo con ambos jugadores.',
  'Mientras esa Ficha permanezca en una Zona de Monstruos, el jugador que la Invocó sólo puede Invocar monstruos de Sincronía desde el Extra. El uso por nombre de este efecto de Blackout ya está consumido.',
- 'Deshaz, exporta y reanuda la línea para comprobar las copias y el replay. Este ejemplo cubre sólo el efecto de Ficha al desterrar Blackout; su activación normal que destruye cartas no está implementada.'
+ 'Deshaz, exporta y reanuda la línea para comprobar las copias y el replay. Este ejemplo cubre el efecto de Ficha al desterrar Blackout; el ejemplo separado de Blackout normal explica su activación colocada y la destrucción de tres objetivos.'
 ]);
 Object.assign(blackoutBanish.context,{priorityMode:true,triggerOrderMode:true,manualBothPlayers:true});
 for(const example of [brandedPriority,tenyiPriority,salamangreatPriority,metalfoesPriority])Object.assign(example.context,{priorityMode:true,triggerOrderMode:true,manualBothPlayers:true});
@@ -370,7 +370,23 @@ const drollPriority=base('droll-priority','Droll: bloqueo después de terminar l
  'Comprueba los costes, el bloqueo y la copia de Droll en el Cementerio. Deshaz, exporta y reanuda para verificar el replay. La recuperación desde el Cementerio o el destierro no es una adición desde el Main Deck.'
 ]);
 Object.assign(drollPriority.context,{priorityMode:true,triggerOrderMode:true,manualBothPlayers:true});
-const templates=new Map([spark,spirit,invoked,swordsoul,branded,tenyi,salamangreat,roar,crow,droll,field,trap,evacuation,shuffle,reborn,synchro,azure,spiritReborn,wolfReborn,albaz,hayabusa,faithFlip,priorityChain,simultaneous,xyzCorn,pendulumMetalfoes,damageStep,drawSequences,brandedPriority,tenyiPriority,salamangreatPriority,metalfoesPriority,blackoutBanish,drollPriority].map(value=>[value.id,value]));
+const blackoutNormalDeck=deck([[14821890,1],[20001443,1]],[]),blackoutNormalRivalDeck=deck([[86120751,1],[89631139,1]],[]),blackoutNormalOpening=NORMALS.slice(0,5);
+const blackoutNormal=base('blackout-normal','Blackout normal: tres objetivos y destrucción','Activa Blackout colocada desde el turno anterior, elige un Wyrm propio y dos cartas rivales y comprueba su destrucción al resolver.',physical(blackoutNormalDeck,blackoutNormalOpening),physical(blackoutNormalRivalDeck,blackoutNormalOpening),{turn:2,activePlayer:0,phase:'MAIN 1',placements:[
+ {player:0,from:'deck',cardId:14821890,zone:'spelltrap',zoneIndex:0,faceUp:false,setTurn:1},
+ {player:0,from:'deck',cardId:20001443,zone:'monster',zoneIndex:0,faceUp:true,position:'ATTACK',summonTurn:1},
+ {player:1,from:'deck',cardId:86120751,zone:'monster',zoneIndex:0,faceUp:true,position:'ATTACK',summonTurn:1},
+ {player:1,from:'deck',cardId:89631139,zone:'monster',zoneIndex:1,faceUp:true,position:'ATTACK',summonTurn:1}
+]},{phase:'END'},[
+ 'El campo y la colocación de Blackout en el turno anterior son supuestos declarados. El ejemplo no acredita esas jugadas previas ni ejecuta ninguna acción automáticamente.',
+ 'Activa Blackout desde su Zona de Mágicas y Trampas. Elige como tres objetivos tu Mo Ye, que es Wyrm, y las dos cartas rivales Aleister y Blue-Eyes. Seleccionar el Wyrm no es sacrificarlo ni pagar un coste.',
+ 'Tras activar, Blackout queda boca arriba y los tres objetivos siguen en el campo mientras se esperan respuestas. Su uso por nombre y jugador ya se ha consumido.',
+ 'Cede prioridad con ambos jugadores y resuelve Blackout. Las tres copias se destruyen por el mismo efecto; el efecto no depende de que se destruyan necesariamente las tres. La Trampa se envía al Cementerio al terminar.',
+ 'Cierra la ventana posterior cediendo con ambos jugadores. Comprueba las cuatro copias en sus Cementerios, sin descarte de coste y sin activar el efecto de Ficha: Blackout no fue desterrada.',
+ 'Pasa a End Phase para cumplir el objetivo del panel. Ese objetivo sólo indica la fase; la destrucción de las copias concretas se comprueba en el estado y en la traza de Blackout.',
+ 'Deshaz para recuperar las mismas copias y vuelve a ejecutar. Exporta y reanuda la línea para comprobar su reproducción. Negación, protección y cartas que dejan el campo pueden cambiar el resultado; este ejemplo muestra la resolución sin respuesta.'
+]);
+Object.assign(blackoutNormal.context,{priorityMode:true,triggerOrderMode:true,manualBothPlayers:true});
+const templates=new Map([spark,spirit,invoked,swordsoul,branded,tenyi,salamangreat,roar,crow,droll,field,trap,evacuation,shuffle,reborn,synchro,azure,spiritReborn,wolfReborn,albaz,hayabusa,faithFlip,priorityChain,simultaneous,xyzCorn,pendulumMetalfoes,damageStep,drawSequences,brandedPriority,tenyiPriority,salamangreatPriority,metalfoesPriority,blackoutBanish,drollPriority,blackoutNormal].map(value=>[value.id,value]));
 const describe=value=>({id:value.id,name:value.name,description:value.description,scope:value.scope,steps:clone(value.tutorial.steps),replacesDeck:true,initialHistoryCertified:false,competitiveRecommendation:false});
 function list(){return[...templates.values()].map(describe);}
 function get(id){if(typeof id!=='string'||!templates.has(id))throw Error('SCENARIO_EXAMPLE_UNKNOWN');return clone(templates.get(id));}
@@ -395,5 +411,5 @@ async function load(id){available();const spec=get(id);if(loading)throw Error('S
  await A.initialize({goal:spec.goal});unchanged(binding);
  return{pass:true,status:'SCENARIO_EXAMPLE_LOADED',id,name:spec.name,message:'Ejemplo cargado. El campo inicial es un supuesto declarado; selecciona y ejecuta cada acción en el laboratorio.',steps:clone(spec.tutorial.steps),report:clone(A.report())};
  }finally{loading=false;}}
-W.YGOScenarioExamples=Object.freeze({version:'self-contained-physical-examples-v11',list,get,load,get isBusy(){return loading;}});
+W.YGOScenarioExamples=Object.freeze({version:'self-contained-physical-examples-v12',list,get,load,get isBusy(){return loading;}});
 })();

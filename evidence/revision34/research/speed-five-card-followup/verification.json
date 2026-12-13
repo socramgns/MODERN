@@ -1,0 +1,26 @@
+{
+  "schema": "ygo-five-cid-followup-verification/v1",
+  "pass": true,
+  "manifestSha256": "975a4677756a68b6a24bc93c4eb67aac46ebb38bd53c5868bc0601dd8994d228",
+  "manifestFilesVerified": 19,
+  "documentaryRowsReextracted": 5,
+  "negativeControls": [
+    {
+      "name": "changed_printing_code",
+      "pass": true
+    },
+    {
+      "name": "invented_passcode_selection",
+      "pass": true
+    },
+    {
+      "name": "invented_availability_certification",
+      "pass": true
+    }
+  ],
+  "officialPasscodesSelected": 0,
+  "criteriaClosed": [],
+  "runtimePoolInstalled": false,
+  "networkRequestsByVerifier": 0,
+  "notR33AcceptanceGate": true
+}

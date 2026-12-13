@@ -1,0 +1,252 @@
+{
+  "schema": "ygo-r34-release-helpers-readonly-review/v1",
+  "pass": true,
+  "reviewedAt": "2026-12-13T22:36:49.085622+00:00",
+  "mode": "STATIC_REVIEW_AND_READ_ONLY_REHASH_NO_HELPER_EXECUTION",
+  "scope": "PREPARED_HELPERS_NOT_R34_ACCEPTANCE",
+  "checks": {
+    "r34_root_base_branch_revision_consistent": true,
+    "baseline_r33_source_docs_build_html_size_exact": true,
+    "unbound_template_has_no_fabricated_candidate_run_or_counts": true,
+    "focused_suite_schema_counts_from_explicit_config": true,
+    "dossier_zero_causal_witnesses_enforced": true,
+    "blackout_effect_scope_and_real_replay_required": true,
+    "node_sources_and_commit_hash_checked_without_html_claim": true,
+    "browser_exact_build_hash_controls_flags_and_page_errors_required": true,
+    "seven_gates_same_source_build_html_before_mutation": true,
+    "ci136_prior130_command_arguments_order_and_workflows": true,
+    "ci_observer_metadata_annotations_only_no_artifact_download": true,
+    "diagnostic_three_engines14_and_native_file_boot_binding": true,
+    "published_feed_exact_manifest_serialization_and_html_bytes": true,
+    "native_r33_to_r34_download8_and_working_copy_preserved": true,
+    "r33_seven_documents_archived_and_recompared_exactly": true,
+    "manual27_csv16_overview_three_flows_not_run": true,
+    "criteria29_of32_c29_c30_c31_open_provisional_score": true,
+    "new_features_not_retagged_droll_results": true,
+    "blackout_trigger_order_faceup_wyrm_replacements_and_mirrorjade_limit_in_docs": true,
+    "research_original_capture_distinguished_from_new_offline_check": true,
+    "normal_push_exact_fetch_global_html_after_gates": true,
+    "new_backup_restore_fsck_tracked_hashes_and13_old_guards": true,
+    "canonical_detach_before_switch_and_resume_guards": true,
+    "eleven_helper_asts_valid_no_duplicate_literal_keys": true,
+    "only_expected_documentation_helper_amended_after_preparation": true,
+    "current_dossier_report_fields_compatible_with_dynamic_finalizer": true
+  },
+  "helperFiles": [
+    {
+      "path": "await-publication.py",
+      "bytes": 778,
+      "sha256": "439b35820eb073c303da1cfbbfde0c96d1bee6b5bb616cb0358c88ce330ddb29",
+      "preparationSha256": "439b35820eb073c303da1cfbbfde0c96d1bee6b5bb616cb0358c88ce330ddb29",
+      "matchesOriginalPreparation": true,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    },
+    {
+      "path": "backup-project.py",
+      "bytes": 8464,
+      "sha256": "4602fc43551fbd4398f0ff35571df2e50035be38cf620f71e67f103d5960ade7",
+      "preparationSha256": "4602fc43551fbd4398f0ff35571df2e50035be38cf620f71e67f103d5960ade7",
+      "matchesOriginalPreparation": true,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    },
+    {
+      "path": "finalize-docs.py",
+      "bytes": 28195,
+      "sha256": "1b8f810a31ea1342db9a59a825a90efabfc2bd26f3b13903ec7df179eb675c5b",
+      "preparationSha256": "9d667eb8f1e52d4ce19d7fd656c51a0d1fe761fb719904f45d768e85e0fdab0b",
+      "matchesOriginalPreparation": false,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    },
+    {
+      "path": "finish-accepted.py",
+      "bytes": 7591,
+      "sha256": "59f7251acd303cbb98c85c4f479ceed3d8e45c45ec1906bb1773a527ac42ec33",
+      "preparationSha256": "59f7251acd303cbb98c85c4f479ceed3d8e45c45ec1906bb1773a527ac42ec33",
+      "matchesOriginalPreparation": true,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    },
+    {
+      "path": "live-data.py",
+      "bytes": 7204,
+      "sha256": "ce77397243b7ac5b8633b72b7d942314e127e66830c4c2bfdf95f633378fc8df",
+      "preparationSha256": "ce77397243b7ac5b8633b72b7d942314e127e66830c4c2bfdf95f633378fc8df",
+      "matchesOriginalPreparation": true,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    },
+    {
+      "path": "observe-ci.py",
+      "bytes": 6826,
+      "sha256": "b8d741d4482707747912885558c215e76e89bddb129275771feb993dbfe53168",
+      "preparationSha256": "b8d741d4482707747912885558c215e76e89bddb129275771feb993dbfe53168",
+      "matchesOriginalPreparation": true,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    },
+    {
+      "path": "observe-diagnostic.py",
+      "bytes": 4213,
+      "sha256": "9918ddfce505e351eeae162d3f7b7ef73f04d2c312183d421be4cab78b125a0f",
+      "preparationSha256": "9918ddfce505e351eeae162d3f7b7ef73f04d2c312183d421be4cab78b125a0f",
+      "matchesOriginalPreparation": true,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    },
+    {
+      "path": "promote-canonical.py",
+      "bytes": 5634,
+      "sha256": "076b4277431fbaf663202dd473307ff414d87b47c19f51015d2cf84ca08548c7",
+      "preparationSha256": "076b4277431fbaf663202dd473307ff414d87b47c19f51015d2cf84ca08548c7",
+      "matchesOriginalPreparation": true,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    },
+    {
+      "path": "release/verify-live-program-download.py",
+      "bytes": 22312,
+      "sha256": "88b6623b63a0c901c4f581a1dc0e3e29f647fd5ac450fa07ee672f4e298f0c76",
+      "preparationSha256": "88b6623b63a0c901c4f581a1dc0e3e29f647fd5ac450fa07ee672f4e298f0c76",
+      "matchesOriginalPreparation": true,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    },
+    {
+      "path": "release/verify-published-feed.py",
+      "bytes": 5055,
+      "sha256": "85b359d1919179c7e59d5c6b61ae2908113f43f4910d12b99f745de2282e24c6",
+      "preparationSha256": "85b359d1919179c7e59d5c6b61ae2908113f43f4910d12b99f745de2282e24c6",
+      "matchesOriginalPreparation": true,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    },
+    {
+      "path": "verify-frozen.py",
+      "bytes": 5301,
+      "sha256": "76a738e4c0056d53c44d7171e2339f66527e4767dad056f09090958c32b1597b",
+      "preparationSha256": "76a738e4c0056d53c44d7171e2339f66527e4767dad056f09090958c32b1597b",
+      "matchesOriginalPreparation": true,
+      "syntaxValid": true,
+      "duplicateLiteralKeys": []
+    }
+  ],
+  "currentDossierReportContractInspected": "local/format-dossiers.json",
+  "currentDossierNodeCases": 28,
+  "currentDossierBindingBoundaryRead": [
+    {
+      "kind": "runtimeFiles",
+      "path": "src/app/update-store.js",
+      "reportBoundSha256": "e37355b319761cecc2e8167f964ceec2aef3066af334e2ca28f5ae08df4cb2d2",
+      "currentSha256": "e37355b319761cecc2e8167f964ceec2aef3066af334e2ca28f5ae08df4cb2d2",
+      "matchesAtClosingRead": true
+    },
+    {
+      "kind": "runtimeFiles",
+      "path": "src/app/formats.js",
+      "reportBoundSha256": "cdc389541f9b81c45a434ccae67b68e2f74f937e1d9201b6e35f5f2446b406ce",
+      "currentSha256": "cdc389541f9b81c45a434ccae67b68e2f74f937e1d9201b6e35f5f2446b406ce",
+      "matchesAtClosingRead": true
+    },
+    {
+      "kind": "runtimeFiles",
+      "path": "src/app/format-pools.js",
+      "reportBoundSha256": "2aa1bdae242f7322b5347b5906cb38ec77d1237c09429ae167bfe272d3b10e09",
+      "currentSha256": "2aa1bdae242f7322b5347b5906cb38ec77d1237c09429ae167bfe272d3b10e09",
+      "matchesAtClosingRead": true
+    },
+    {
+      "kind": "runtimeFiles",
+      "path": "src/app/format-dossiers.js",
+      "reportBoundSha256": "78a1050997ef12732a0f44be2e0c7197399b6cf99c09b704c8a6f2c17a1b3350",
+      "currentSha256": "dcbb9e00c9f03a6b8283b437e412815c60705ca049db9c679be8272fd8ac8c43",
+      "matchesAtClosingRead": false
+    },
+    {
+      "kind": "testSources",
+      "path": "tests/format_dossiers_r34.cjs",
+      "reportBoundSha256": "0ab506574cd1cef4b9058a193e3a41b9cb7d682b57db9eeec14dd7605891b93a",
+      "currentSha256": "0ab506574cd1cef4b9058a193e3a41b9cb7d682b57db9eeec14dd7605891b93a",
+      "matchesAtClosingRead": true
+    },
+    {
+      "kind": "testSources",
+      "path": "tests/fixtures/dossiers-r34/synthetic-declaration.json",
+      "reportBoundSha256": "f82e63117dc5aac570810da6be210b5ec9cd06becfd21408a9da0351a3232b47",
+      "currentSha256": "f82e63117dc5aac570810da6be210b5ec9cd06becfd21408a9da0351a3232b47",
+      "matchesAtClosingRead": true
+    },
+    {
+      "kind": "testSources",
+      "path": "tests/fixtures/dossiers-r34/retained-five-cid-unresolved.json",
+      "reportBoundSha256": "94d9eb04d687df6dae07898641f08bab4ce6979f508658c02314c8bdc5d51b9a",
+      "currentSha256": "94d9eb04d687df6dae07898641f08bab4ce6979f508658c02314c8bdc5d51b9a",
+      "matchesAtClosingRead": true
+    },
+    {
+      "kind": "testSources",
+      "path": "evidence/revision34/research/speed-five-card-followup/sources/4038.html",
+      "reportBoundSha256": "82c676e0ca50a1120b00e75269b82ebe1adb5a9e6562e9af120b075b5d9dab84",
+      "currentSha256": "82c676e0ca50a1120b00e75269b82ebe1adb5a9e6562e9af120b075b5d9dab84",
+      "matchesAtClosingRead": true
+    },
+    {
+      "kind": "testSources",
+      "path": "evidence/revision34/research/speed-five-card-followup/sources/5559.html",
+      "reportBoundSha256": "95a1eef420e7ae9baadc74d3128409212e81df48e7df8bb011dc92ea4ab868d7",
+      "currentSha256": "95a1eef420e7ae9baadc74d3128409212e81df48e7df8bb011dc92ea4ab868d7",
+      "matchesAtClosingRead": true
+    },
+    {
+      "kind": "testSources",
+      "path": "evidence/revision34/research/speed-five-card-followup/sources/11964.html",
+      "reportBoundSha256": "42c47435fbfb2848b9c5981f0566595adaf1a8d3248f61cb0f09b6f0369b1a63",
+      "currentSha256": "42c47435fbfb2848b9c5981f0566595adaf1a8d3248f61cb0f09b6f0369b1a63",
+      "matchesAtClosingRead": true
+    },
+    {
+      "kind": "testSources",
+      "path": "evidence/revision34/research/speed-five-card-followup/sources/5009.html",
+      "reportBoundSha256": "2d1b5455cc7b345070e84351d48b9876388dcb7c933df8b604ce0018d85a555d",
+      "currentSha256": "2d1b5455cc7b345070e84351d48b9876388dcb7c933df8b604ce0018d85a555d",
+      "matchesAtClosingRead": true
+    },
+    {
+      "kind": "testSources",
+      "path": "evidence/revision34/research/speed-five-card-followup/sources/4849.html",
+      "reportBoundSha256": "d6d90a39b1b8ff6cb7933fa57d605ce1e289cd0e7c24e34856e532ccc16ef34a",
+      "currentSha256": "d6d90a39b1b8ff6cb7933fa57d605ce1e289cd0e7c24e34856e532ccc16ef34a",
+      "matchesAtClosingRead": true
+    }
+  ],
+  "focusedReportsCurrentlyReadyForFreeze": false,
+  "blockingHelperFindings": [],
+  "intentionalAmendment": {
+    "path": "finalize-docs.py",
+    "reason": "Root clarified generated Blackout scope: triggerOrder, face-up Wyrm, during-resolution replacements, simultaneous remaining destruction and explicit Mirrorjade decline without implemented activation. Actual guards re-inspected; original preparation hash remains historical."
+  },
+  "observations": [
+    {
+      "severity": "REQUIRES_FRESH_NODE_REPORT_AFTER_LAST_SOURCE_EDIT",
+      "detail": "Source implementation continued during this audit. Canonical28 dossier report has compatible fields, but its engine digest was stale again at the final boundary read. The finalizer correctly rejects stale hashes; root must use a fresh matching report/binding after stabilizing the implementation.",
+      "stalePaths": [
+        "src/app/format-dossiers.js"
+      ]
+    }
+  ],
+  "backupSubreview": {
+    "reviewer": "backup_guard_review",
+    "scriptsExecuted": false,
+    "oldGuardPathsRehashed": 13,
+    "allThirteenExact": true,
+    "blockingFindings": []
+  },
+  "limits": [
+    "No helper, build, suite, Git mutation, network request, binding creation or acceptance gate executed by this audit.",
+    "Browser reports and frozen R34 commit did not yet exist during review; actual acceptance requires real later runs.",
+    "Boundary rehashes do not prove continuous-runtime stability or HTML validation.",
+    "No assistive-technology or physical-device operation performed."
+  ]
+}

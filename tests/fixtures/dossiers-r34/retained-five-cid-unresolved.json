@@ -1,0 +1,193 @@
+{
+  "format": "speedDuel",
+  "version": "RETAINED_FIVE_CID_SBTK_DETAILS_2026-12-13",
+  "title": "Retained five-CID product detail observations; no legal pool",
+  "asOfDate": "2026-12-13",
+  "notes": "Derived from retained publisher details for product 1202001006. Recorded digests have no source bodies in this fixture; numeric passcodes and legal jurisdiction remain unresolved. This fixture does not reauthenticate a publisher source.",
+  "sources": [
+    {
+      "id": "detail4038",
+      "title": "Two-Headed King Rex | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE)",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4038&iid=1&request_locale=en",
+      "retrievedAt": "2026-12-13T06:19:51.176874+00:00",
+      "publishedDate": null,
+      "contentSha256": "82c676e0ca50a1120b00e75269b82ebe1adb5a9e6562e9af120b075b5d9dab84",
+      "contentText": null
+    },
+    {
+      "id": "detail5559",
+      "title": "Jack's Knight | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE)",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5559&iid=1&request_locale=en",
+      "retrievedAt": "2026-12-13T17:12:08.370353+00:00",
+      "publishedDate": null,
+      "contentSha256": "95a1eef420e7ae9baadc74d3128409212e81df48e7df8bb011dc92ea4ab868d7",
+      "contentText": null
+    },
+    {
+      "id": "detail11964",
+      "title": "Sphere Kuriboh | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE)",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=11964&iid=1&request_locale=en",
+      "retrievedAt": "2026-12-13T17:12:08.827164+00:00",
+      "publishedDate": null,
+      "contentSha256": "42c47435fbfb2848b9c5981f0566595adaf1a8d3248f61cb0f09b6f0369b1a63",
+      "contentText": null
+    },
+    {
+      "id": "detail5009",
+      "title": "Riryoku | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE)",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5009&iid=1&request_locale=en",
+      "retrievedAt": "2026-12-13T17:12:09.157644+00:00",
+      "publishedDate": null,
+      "contentSha256": "2d1b5455cc7b345070e84351d48b9876388dcb7c933df8b604ce0018d85a555d",
+      "contentText": null
+    },
+    {
+      "id": "detail4849",
+      "title": "Reinforcements | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE)",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4849&iid=1&request_locale=en",
+      "retrievedAt": "2026-12-13T17:12:09.494700+00:00",
+      "publishedDate": null,
+      "contentSha256": "d6d90a39b1b8ff6cb7933fa57d605ce1e289cd0e7c24e34856e532ccc16ef34a",
+      "contentText": null
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "printing4038",
+      "sourceId": "detail4038",
+      "kind": "PRINTING",
+      "quote": "SBTK-ENSP1",
+      "locator": "retained HTML printing row; product 1202001006",
+      "lineStart": 1260,
+      "lineEnd": 1260
+    },
+    {
+      "id": "printing5559",
+      "sourceId": "detail5559",
+      "kind": "PRINTING",
+      "quote": "SBTK-ENSP2",
+      "locator": "retained HTML printing row; product 1202001006",
+      "lineStart": 1448,
+      "lineEnd": 1448
+    },
+    {
+      "id": "printing11964",
+      "sourceId": "detail11964",
+      "kind": "PRINTING",
+      "quote": "SBTK-ENSP3",
+      "locator": "retained HTML printing row; product 1202001006",
+      "lineStart": 1502,
+      "lineEnd": 1502
+    },
+    {
+      "id": "printing5009",
+      "sourceId": "detail5009",
+      "kind": "PRINTING",
+      "quote": "SBTK-ENSP4",
+      "locator": "retained HTML printing row; product 1202001006",
+      "lineStart": 1256,
+      "lineEnd": 1256
+    },
+    {
+      "id": "printing4849",
+      "sourceId": "detail4849",
+      "kind": "PRINTING",
+      "quote": "SBTK-ENSP5",
+      "locator": "retained HTML printing row; product 1202001006",
+      "lineStart": 1178,
+      "lineEnd": 1178
+    }
+  ],
+  "entries": [
+    {
+      "id": "card4038",
+      "officialCid": "4038",
+      "name": "Two-Headed King Rex",
+      "candidatePasscodes": [
+        94119974
+      ],
+      "selectedPasscode": null,
+      "printingCode": "SBTK-ENSP1",
+      "region": null,
+      "platform": null,
+      "releaseDate": "2019-11-30",
+      "reviewState": "CANDIDATE_ONLY",
+      "selectionReason": null,
+      "witnessIds": [
+        "printing4038"
+      ]
+    },
+    {
+      "id": "card5559",
+      "officialCid": "5559",
+      "name": "Jack's Knight",
+      "candidatePasscodes": [
+        90876561
+      ],
+      "selectedPasscode": null,
+      "printingCode": "SBTK-ENSP2",
+      "region": null,
+      "platform": null,
+      "releaseDate": "2019-11-30",
+      "reviewState": "CANDIDATE_ONLY",
+      "selectionReason": null,
+      "witnessIds": [
+        "printing5559"
+      ]
+    },
+    {
+      "id": "card11964",
+      "officialCid": "11964",
+      "name": "Sphere Kuriboh",
+      "candidatePasscodes": [
+        33245030
+      ],
+      "selectedPasscode": null,
+      "printingCode": "SBTK-ENSP3",
+      "region": null,
+      "platform": null,
+      "releaseDate": "2019-11-30",
+      "reviewState": "CANDIDATE_ONLY",
+      "selectionReason": null,
+      "witnessIds": [
+        "printing11964"
+      ]
+    },
+    {
+      "id": "card5009",
+      "officialCid": "5009",
+      "name": "Riryoku",
+      "candidatePasscodes": [
+        34016756
+      ],
+      "selectedPasscode": null,
+      "printingCode": "SBTK-ENSP4",
+      "region": null,
+      "platform": null,
+      "releaseDate": "2019-11-30",
+      "reviewState": "CANDIDATE_ONLY",
+      "selectionReason": null,
+      "witnessIds": [
+        "printing5009"
+      ]
+    },
+    {
+      "id": "card4849",
+      "officialCid": "4849",
+      "name": "Reinforcements",
+      "candidatePasscodes": [
+        17814387
+      ],
+      "selectedPasscode": null,
+      "printingCode": "SBTK-ENSP5",
+      "region": null,
+      "platform": null,
+      "releaseDate": "2019-11-30",
+      "reviewState": "CANDIDATE_ONLY",
+      "selectionReason": null,
+      "witnessIds": [
+        "printing4849"
+      ]
+    }
+  ]
+}

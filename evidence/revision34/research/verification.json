@@ -1,0 +1,36 @@
+{
+  "schema": "ygo-r34-bounded-research-reverification/v1",
+  "pass": true,
+  "verifiedAt": "2026-12-13T17:57:43.425011+00:00",
+  "scope": "RECHECK_RETAINED_FIVE_CID_DETAIL_DOCUMENTS_NOT_LEGAL_POOL",
+  "sourceCaptureRevision": "2026.12-stable.33",
+  "sourceCaptureRangeUtc": [
+    "2026-12-13T06:19:51.176874+00:00",
+    "2026-12-13T17:12:09.494700+00:00"
+  ],
+  "sourceOriginAuthenticatedInThisRevision": false,
+  "networkRequestsByReverification": 0,
+  "manifestPath": "evidence/revision34/research/speed-five-card-followup/manifest.json",
+  "manifestSha256": "975a4677756a68b6a24bc93c4eb67aac46ebb38bd53c5868bc0601dd8994d228",
+  "verificationSha256": "faa02964250863819c3f7ba7b7a46c47b06450f5aa83eadfd96064f3479e3922",
+  "filesBound": 19,
+  "rowsReextracted": 5,
+  "negativeControls": [
+    {
+      "name": "changed_printing_code",
+      "pass": true
+    },
+    {
+      "name": "invented_passcode_selection",
+      "pass": true
+    },
+    {
+      "name": "invented_availability_certification",
+      "pass": true
+    }
+  ],
+  "officialPasscodesSelected": 0,
+  "printingRegionVerified": false,
+  "runtimePoolInstalled": false,
+  "criteriaClosed": []
+}

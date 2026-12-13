@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-five-cid-preflight/v1",
+  "rootsInspected": [
+    "/workspace/r29-validation/source-research",
+    "/workspace/r29-validation/speed-rosters-followup",
+    "/workspace/r29-validation/speed-catalogue-crosswalk",
+    "/workspace/r29-validation/speed-skill-sources",
+    "/workspace/MODERN-r33/evidence/revision32/research/speed-product-1202001006"
+  ],
+  "cids": [
+    "11964",
+    "4038",
+    "4849",
+    "5009",
+    "5559"
+  ],
+  "priorMatchingDetailReceipts": [],
+  "priorResearchImagePaths": [],
+  "matchingDetailsFound": 0,
+  "imagesFound": 0,
+  "scope": "EXISTING_BOUNDED_RESEARCH_AND_ACCEPTED_R32_PACKAGE_NOT_WHOLE_DISK",
+  "newNetworkRequests": 0
+}

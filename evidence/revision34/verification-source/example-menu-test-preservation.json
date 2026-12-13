@@ -1,0 +1,112 @@
+{
+  "schema": "ygo-r34-example-menu-preservation/v1",
+  "pass": true,
+  "previousExamples": 34,
+  "currentExamples": 35,
+  "allPriorIdsRetained": true,
+  "changes": "Only append blackout-normal and preserve the first34 IDs/order; existing test name updated to35.",
+  "files": [
+    {
+      "path": "tests/expanded_examples_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release12_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release13_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release14_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release15_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release16_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release17_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release18_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release19_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release20_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release21_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release22_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release23_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release24_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release8_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/release9_browser.py",
+      "priorDrollIdOccurrences": 1,
+      "currentDrollIdOccurrences": 1,
+      "allPriorDrollReferencesRetained": true
+    },
+    {
+      "path": "tests/scenario_examples.cjs",
+      "priorDrollIdOccurrences": 2,
+      "currentDrollIdOccurrences": 2,
+      "allPriorDrollReferencesRetained": true
+    }
+  ]
+}
