@@ -1,0 +1,21 @@
+{
+  "pass": true,
+  "priorCommands": 126,
+  "totalCommands": 128,
+  "expectedGroups": 130,
+  "allPriorArgumentsAndOrderPreserved": true,
+  "newCommands": [
+    "blackout_banish_r32",
+    "blackout_r32_in_browser"
+  ],
+  "mainWorkflowUnchangedFromR31": true,
+  "perTestBudgetsUnchanged": true,
+  "priorAssertionsPreserved": true,
+  "expectedExampleListExtended": {
+    "previous": 32,
+    "current": 33,
+    "allPriorIdsRetained": true
+  },
+  "priorFullStepBudgetMinutes": 85,
+  "newFullStepBudgetMinutes": 85
+}

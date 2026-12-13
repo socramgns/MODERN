@@ -1,0 +1,246 @@
+{
+  "schema": "ygo-target-live-program-download/v1",
+  "pass": true,
+  "executedAtUtc": "2026-12-13T05:55:04.241971+00:00",
+  "checks": [
+    {
+      "name": "bound_ci_and_exact_published_target_receipt_required_before_browser",
+      "pass": true
+    },
+    {
+      "name": "accepted_baseline_starts_offline_with_automatic_checks_disabled_and_retained_deck",
+      "pass": true
+    },
+    {
+      "name": "real_program_only_check_discovers_exact_accepted_target_from_baseline",
+      "pass": true
+    },
+    {
+      "name": "native_user_click_downloads_exact_target_html_bytes",
+      "pass": true
+    },
+    {
+      "name": "application_itself_verifies_and_persists_download_binding",
+      "pass": true
+    },
+    {
+      "name": "download_does_not_install_target_or_change_deck_catalogue_or_restrictions",
+      "pass": true
+    },
+    {
+      "name": "real_http_reload_keeps_baseline_and_recovers_the_saved_deck",
+      "pass": true
+    },
+    {
+      "name": "manual_program_requests_are_real_and_isolated_without_javascript_errors",
+      "pass": true,
+      "detail": {
+        "unexpectedDataSourceRequests": [],
+        "pageErrors": [],
+        "successfulRemoteHtmlResponses": 1
+      }
+    }
+  ],
+  "sourceApplicationRevision": "2026.12-stable.31",
+  "sourceApplicationBuildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+  "sourceApplicationHtmlSha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65",
+  "sourceCommit": "892914674a2338fa3647c3ad6796c47bb782c8ae",
+  "buildId": "fcf7f792d6a3bbdcb70e7c39c0200eee7caf19b518079fcef13ee8bf90d3d134",
+  "htmlSha256": "17d12c1cb2c4f6a706f77cd8a832e5f227d57c6898264f19217234e9cbcf3c09",
+  "bytes": 9377373,
+  "previousBuildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+  "targetSourceCommit": "892914674a2338fa3647c3ad6796c47bb782c8ae",
+  "targetBuildId": "fcf7f792d6a3bbdcb70e7c39c0200eee7caf19b518079fcef13ee8bf90d3d134",
+  "targetHtmlSha256": "17d12c1cb2c4f6a706f77cd8a832e5f227d57c6898264f19217234e9cbcf3c09",
+  "targetBytes": 9377373,
+  "tlsValidationDisabled": false,
+  "credentialsInspected": false,
+  "applicationApisReplaced": false,
+  "remoteSourceRequestsIntercepted": false,
+  "initialDocumentDelivery": "EXACT_APPROVED_BASELINE_BYTES_FULFILLED_ON_PRIVATE_HTTP_ORIGIN_WHILE_NATIVE_OFFLINE",
+  "workingCopyAutomaticallyInstalled": false,
+  "scope": "LIVE_APPLICATION_FEED_AND_VERIFIED_HTML_DOWNLOAD_FROM_HTTP_ORIGIN",
+  "limitations": [
+    "Initial main document is fulfilled locally while natively offline; it is not claimed as a real server GET.",
+    "After initial startup there are no routes; application manifest and HTML requests use actual HTTPS transport.",
+    "This does not establish file-origin CORS, physical-device or assistive-technology acceptance.",
+    "Catalogue and restriction providers are deliberately excluded; this is not an all-updates success claim.",
+    "Downloaded TARGET is saved and checked, not executed or installed in the running BASELINE document."
+  ],
+  "feedReceipt": {
+    "path": "/workspace/r32-validation/release/published-feed/receipt.json",
+    "sha256": "697e4004ef8746e1542e36cac7b438e51485ae74bc1ee332d0a741848e4ceaa5",
+    "feedCommit": "595acb4cd3ed3edc4c8b7b491b9294b01061ff82",
+    "manifestSha256": "f155523feb8e66607c3e217c31ce3988518adb07c8b7e538a7bed7b3229877c4"
+  },
+  "ciAcceptance": {
+    "path": "/workspace/r32-validation/ci/acceptance.json",
+    "runUrl": "https://github.com/socramgns/MODERN/actions/runs/49048099989",
+    "groups": 130,
+    "boundPass": true
+  },
+  "engineVersion": "154.0.8037.57",
+  "activeRoutesDuringRemoteChecks": 0,
+  "applicationCheck": {
+    "pass": true,
+    "status": "UPDATE_AVAILABLE",
+    "available": true,
+    "schema": "ygo-application-candidate/v1",
+    "manifest": {
+      "schema": "ygo-application-release/v1",
+      "revision": "2026.12-stable.32",
+      "buildId": "fcf7f792d6a3bbdcb70e7c39c0200eee7caf19b518079fcef13ee8bf90d3d134",
+      "htmlSha256": "17d12c1cb2c4f6a706f77cd8a832e5f227d57c6898264f19217234e9cbcf3c09",
+      "bytes": 9377373,
+      "htmlPath": "Analizador_YuGiOh.html",
+      "sourceCommit": "892914674a2338fa3647c3ad6796c47bb782c8ae",
+      "sourceBranch": "entrega/analizador-yugioh-estable32"
+    },
+    "source": {
+      "repository": "socramgns/MODERN",
+      "feedBranch": "actualizaciones/analizador-yugioh",
+      "commit": "595acb4cd3ed3edc4c8b7b491b9294b01061ff82",
+      "immutable": true,
+      "manifestUrl": "https://raw.githubusercontent.com/socramgns/MODERN/595acb4cd3ed3edc4c8b7b491b9294b01061ff82/app-version.json",
+      "htmlUrl": "https://raw.githubusercontent.com/socramgns/MODERN/595acb4cd3ed3edc4c8b7b491b9294b01061ff82/Analizador_YuGiOh.html",
+      "manifestSha256": "f155523feb8e66607c3e217c31ce3988518adb07c8b7e538a7bed7b3229877c4",
+      "sourceCommit": "892914674a2338fa3647c3ad6796c47bb782c8ae",
+      "sourceBranch": "entrega/analizador-yugioh-estable32"
+    },
+    "checkedAt": "2026-12-13T05:55:18.846Z",
+    "current": {
+      "revision": "2026.12-stable.31",
+      "buildId": "660ce7fe77dca169889723e1c9a0ff646f6c0720c9fcaa4f206cceed60c49ffc",
+      "canonicalId": "ygo-alpha-1263-canonical-release"
+    },
+    "storage": {
+      "durable": true,
+      "status": "STORED"
+    },
+    "officialSourceCertified": false,
+    "autoInstalled": false,
+    "workingCopyPreserved": true
+  },
+  "coordinatorCheck": {
+    "pass": true,
+    "status": "CHECK_COMPLETE",
+    "at": "2026-12-13T05:55:18.852Z",
+    "results": [
+      {
+        "component": "application",
+        "pass": true,
+        "status": "UPDATE_AVAILABLE",
+        "error": null
+      }
+    ]
+  },
+  "download": {
+    "path": "/workspace/r32-validation/release/live-program-download/Analizador_YuGiOh_TARGET_descargado_desde_BASELINE.html",
+    "suggestedFilename": "Analizador_YuGiOh.html",
+    "bytes": 9377373,
+    "sha256": "17d12c1cb2c4f6a706f77cd8a832e5f227d57c6898264f19217234e9cbcf3c09",
+    "openedOrExecuted": false
+  },
+  "durableApplicationRecord": {
+    "manifest": {
+      "schema": "ygo-application-release/v1",
+      "revision": "2026.12-stable.32",
+      "buildId": "fcf7f792d6a3bbdcb70e7c39c0200eee7caf19b518079fcef13ee8bf90d3d134",
+      "htmlSha256": "17d12c1cb2c4f6a706f77cd8a832e5f227d57c6898264f19217234e9cbcf3c09",
+      "bytes": 9377373,
+      "htmlPath": "Analizador_YuGiOh.html",
+      "sourceCommit": "892914674a2338fa3647c3ad6796c47bb782c8ae",
+      "sourceBranch": "entrega/analizador-yugioh-estable32"
+    },
+    "lastDownload": {
+      "verifiedAt": "2026-12-13T05:55:20.032Z",
+      "revision": "2026.12-stable.32",
+      "buildId": "fcf7f792d6a3bbdcb70e7c39c0200eee7caf19b518079fcef13ee8bf90d3d134",
+      "htmlSha256": "17d12c1cb2c4f6a706f77cd8a832e5f227d57c6898264f19217234e9cbcf3c09",
+      "bytes": 9377373
+    },
+    "issues": [],
+    "automatic": false
+  },
+  "workingCopyPreserved": true,
+  "nativeSessionPreserved": true,
+  "elapsedSeconds": 26.78,
+  "network": {
+    "requests": [
+      {
+        "phase": "LIVE_PROGRAM_CHECK",
+        "method": "GET",
+        "resourceType": "fetch",
+        "url": "https://api.github.com/repos/socramgns/MODERN/git/ref/heads/actualizaciones/analizador-yugioh",
+        "queryRedacted": false,
+        "fragmentRedacted": false
+      },
+      {
+        "phase": "LIVE_PROGRAM_CHECK",
+        "method": "GET",
+        "resourceType": "fetch",
+        "url": "https://raw.githubusercontent.com/socramgns/MODERN/595acb4cd3ed3edc4c8b7b491b9294b01061ff82/app-version.json",
+        "queryRedacted": false,
+        "fragmentRedacted": false
+      },
+      {
+        "phase": "LIVE_PROGRAM_DOWNLOAD",
+        "method": "GET",
+        "resourceType": "fetch",
+        "url": "https://raw.githubusercontent.com/socramgns/MODERN/595acb4cd3ed3edc4c8b7b491b9294b01061ff82/app-version.json",
+        "queryRedacted": false,
+        "fragmentRedacted": false
+      },
+      {
+        "phase": "LIVE_PROGRAM_DOWNLOAD",
+        "method": "GET",
+        "resourceType": "fetch",
+        "url": "https://raw.githubusercontent.com/socramgns/MODERN/595acb4cd3ed3edc4c8b7b491b9294b01061ff82/Analizador_YuGiOh.html",
+        "queryRedacted": false,
+        "fragmentRedacted": false
+      }
+    ],
+    "responses": [
+      {
+        "phase": "LIVE_PROGRAM_CHECK",
+        "status": 200,
+        "resourceType": "fetch",
+        "url": "https://api.github.com/repos/socramgns/MODERN/git/ref/heads/actualizaciones/analizador-yugioh",
+        "queryRedacted": false,
+        "fragmentRedacted": false
+      },
+      {
+        "phase": "LIVE_PROGRAM_CHECK",
+        "status": 200,
+        "resourceType": "fetch",
+        "url": "https://raw.githubusercontent.com/socramgns/MODERN/595acb4cd3ed3edc4c8b7b491b9294b01061ff82/app-version.json",
+        "queryRedacted": false,
+        "fragmentRedacted": false
+      },
+      {
+        "phase": "LIVE_PROGRAM_DOWNLOAD",
+        "status": 200,
+        "resourceType": "fetch",
+        "url": "https://raw.githubusercontent.com/socramgns/MODERN/595acb4cd3ed3edc4c8b7b491b9294b01061ff82/app-version.json",
+        "queryRedacted": false,
+        "fragmentRedacted": false
+      },
+      {
+        "phase": "LIVE_PROGRAM_DOWNLOAD",
+        "status": 200,
+        "resourceType": "fetch",
+        "url": "https://raw.githubusercontent.com/socramgns/MODERN/595acb4cd3ed3edc4c8b7b491b9294b01061ff82/Analizador_YuGiOh.html",
+        "queryRedacted": false,
+        "fragmentRedacted": false
+      }
+    ],
+    "failures": [],
+    "realMainServerRequests": [
+      "/Analizador_YuGiOh_BASELINE.html",
+      "/favicon.ico"
+    ],
+    "noRemoteRequestMocking": true,
+    "allHttpResponsesWere200": true,
+    "pageErrors": []
+  }
+}
