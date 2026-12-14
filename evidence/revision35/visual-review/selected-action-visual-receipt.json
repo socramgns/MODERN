@@ -1,0 +1,59 @@
+{
+  "schema": "ygo-r35-selected-action-visual-capture/v1",
+  "capturePass": true,
+  "pass": true,
+  "buildId": "90c69597d320c28436434d8d8d58385c2eb28fd05cecc13b87dd80a95ef49961",
+  "htmlSha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
+  "bytes": 9455797,
+  "capturedAt": "2026-12-14T03:48:52.032208+00:00",
+  "viewport": {
+    "width": 320,
+    "height": 1000,
+    "virtualOnly": true
+  },
+  "selectedPair": [
+    "P1:main:86120751:1",
+    "P1:main:89631139:1"
+  ],
+  "details": {
+    "optionTexts": [
+      "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: 7 Colored Fish, Aleister the Invoker · Swordsoul Blackout · jugador 1",
+      "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: 7 Colored Fish, Blue-Eyes White Dragon · Swordsoul Blackout · jugador 1",
+      "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: Aleister the Invoker, Blue-Eyes White Dragon · Swordsoul Blackout · jugador 1"
+    ],
+    "selectedText": "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: Aleister the Invoker, Blue-Eyes White Dragon · Swordsoul Blackout · jugador 1",
+    "description": "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: Aleister the Invoker, Blue-Eyes White Dragon · Swordsoul Blackout · jugador 1",
+    "descriptionWidth": 255,
+    "descriptionScrollWidth": 255,
+    "descriptionHeight": 114,
+    "lineHeight": 19.5,
+    "documentWidth": 320,
+    "documentScrollWidth": 320,
+    "describedBy": "ygoDuelActionCount ygoDuelActionDescription"
+  },
+  "imagePath": "/workspace/r35-validation/visual-review/mobile-virtual-three-target-selected-action.png",
+  "imageSha256": "66f65bc2f4c03ff335ce223739e84708f97d76e0f4cd6fe795565040ccf32f02",
+  "engineVersion": "154.0.8037.57",
+  "pageErrors": [],
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "transport": "NATIVE_PRIVATE_HTTP_FOREIGN_REQUESTS_BLOCKED",
+  "fixtureIsPlayedHistory": false,
+  "causalActionsPlayed": false,
+  "inspectedWithViewImage": true,
+  "humanVisualInspectionPerformed": false,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "criteriaClosed": [],
+  "agentVisualInspectionPerformed": true,
+  "reviewKind": "AGENT_INSPECTION_OF_NATIVE_CHROMIUM_SCREENSHOT",
+  "findingsClosed": [
+    "R34-VISUAL-01"
+  ],
+  "visualObservations": [
+    "The complete selected action is visible as wrapped text below the cropped native selector.",
+    "The own Wyrm Swordsoul of Mo Ye and both opponent targets Aleister the Invoker and Blue-Eyes White Dragon are readable before execution.",
+    "The Execute button is visible below the complete action text; Undo remains disabled because no action was played.",
+    "No horizontal clipping or scrollbar hides the selected description at the virtual320px viewport."
+  ]
+}

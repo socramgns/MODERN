@@ -1,0 +1,3 @@
+{"pending": ["ci/acceptance.json", "diagnostic/acceptance.json", "live-technical-data.json", "release/published-feed/receipt.json", "release/live-program-download/receipt.json"]}
+{"pending": ["ci/acceptance.json", "diagnostic/acceptance.json", "release/published-feed/receipt.json", "release/live-program-download/receipt.json"]}
+{"pending": ["ci/acceptance.json", "release/published-feed/receipt.json", "release/live-program-download/receipt.json"]}

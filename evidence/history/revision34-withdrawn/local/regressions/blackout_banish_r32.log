@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "total": 33,
+  "witnesses": 30,
+  "failed": [],
+  "output": "/workspace/MODERN-r34/tests/blackout-banish-r32-results.json"
+}

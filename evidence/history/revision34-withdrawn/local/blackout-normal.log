@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "total": 29,
+  "witnesses": 24,
+  "failed": [],
+  "output": "/workspace/r34-validation/local/blackout-normal.json",
+  "bindingPath": "/workspace/r34-validation/local/blackout-normal-source-binding.json"
+}

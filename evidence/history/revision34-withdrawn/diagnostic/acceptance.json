@@ -1,0 +1,128 @@
+{
+  "schema": "ygo-r34-bound-compatibility-diagnostic/v1",
+  "pass": true,
+  "sourceCommit": "94e339c506aef57dcd348642f6b9c22b43b42779",
+  "runId": 49174285017,
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/49174285017",
+  "buildId": "d25214a1592b7e0d47f7a89933ca3660a5554d8e0ec422ee340bd04239a1afb1",
+  "htmlSha256": "bc3c0bb62c55c4793c6d7a2f0713fbf15c34bd958774d34cf55e528cc65d57f6",
+  "checks": {
+    "run_source_repository_workflow_branch_event": true,
+    "successful_run_job_and_check": true,
+    "one_diagnostic_annotation": true,
+    "source_build_html_and_run": true,
+    "diagnostic_flags_pass": true,
+    "all_three_engines": true,
+    "fourteen_checks_per_engine": true,
+    "all_three_native_file_boots": true
+  },
+  "diagnostic": {
+    "schema": "ygo-compatibility-diagnostic/v1",
+    "sourceCommit": "94e339c506aef57dcd348642f6b9c22b43b42779",
+    "sourceRun": "49174285017",
+    "run": "49174285017",
+    "buildId": "d25214a1592b7e0d47f7a89933ca3660a5554d8e0ec422ee340bd04239a1afb1",
+    "htmlSha256": "bc3c0bb62c55c4793c6d7a2f0713fbf15c34bd958774d34cf55e528cc65d57f6",
+    "pass": true,
+    "compatibilityPass": true,
+    "buildBindingMatches": true,
+    "identifiersValid": true,
+    "allThreeRuntimeChecksPassed": true,
+    "allThreeCompatibilityEnginesPassed": true,
+    "report": {
+      "status": "READ",
+      "bytes": 90800,
+      "sha256": "2c6e8b827fc0f8670c0b470eb0b12b4d71d2fab45924dae0f391d9ee139df565"
+    },
+    "runtimeReport": {
+      "status": "READ",
+      "bytes": 336,
+      "sha256": "efefc3423177c95e747caae72a8bf792b4e40afbc6b99bdb17702ebd49c05309"
+    },
+    "buildReport": {
+      "status": "READ",
+      "bytes": 9775,
+      "sha256": "d5111fa1b5b341a5667eab9098f410c8df6b79a61e845e3b2f91e63f97ad8094"
+    },
+    "executedEngines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "pendingEngines": [],
+    "browsers": [
+      {
+        "engine": "chromium",
+        "status": "PASSED",
+        "pass": true,
+        "tests": 14,
+        "passedTests": 14,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "fileNavigation": {
+          "status": "VERIFIED",
+          "verified": true,
+          "detail": "{\"ready\":true,\"catalog\":true}"
+        },
+        "pageErrors": []
+      },
+      {
+        "engine": "firefox",
+        "status": "PASSED",
+        "pass": true,
+        "tests": 14,
+        "passedTests": 14,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "fileNavigation": {
+          "status": "VERIFIED",
+          "verified": true,
+          "detail": "{\"ready\":true,\"catalog\":true}"
+        },
+        "pageErrors": []
+      },
+      {
+        "engine": "webkit",
+        "status": "PASSED",
+        "pass": true,
+        "tests": 14,
+        "passedTests": 14,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "fileNavigation": {
+          "status": "VERIFIED",
+          "verified": true,
+          "detail": "{\"ready\":true,\"catalog\":true}"
+        },
+        "pageErrors": []
+      }
+    ],
+    "runtimeChecks": [
+      {
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "title": "R25 runtime check",
+        "pass": true
+      },
+      {
+        "engine": "firefox",
+        "version": "153.0",
+        "title": "R25 runtime check",
+        "pass": true
+      },
+      {
+        "engine": "webkit",
+        "version": "26.5",
+        "title": "R25 runtime check",
+        "pass": true
+      }
+    ],
+    "diagnosticTruncated": false,
+    "browserRecordsOmitted": 0,
+    "runtimeRecordsOmitted": 0,
+    "scope": "EXISTING_STRICT_COMPATIBILITY_TEST_DIAGNOSTIC_NOT_COMPLETE_RELEASE_ACCEPTANCE"
+  },
+  "fullRawRemoteReportDownloaded": false,
+  "assistiveTechnologyTested": false,
+  "physicalDevicesTested": false
+}

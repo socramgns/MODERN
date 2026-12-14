@@ -1,0 +1,83 @@
+{
+  "schema": "ygo-format-dossier/v1",
+  "authority": "USER_DECLARED_EVIDENCE_DOSSIER",
+  "api": [
+    "ready",
+    "preview(input,{format?})",
+    "install(token)",
+    "get(format)",
+    "exportSnapshot(format)",
+    "status()",
+    "restore()",
+    "rollback(format,{expectedRevision?})",
+    "template(format)"
+  ],
+  "flags": {
+    "officiallyCertified": false,
+    "officialAvailabilityVerified": false,
+    "officialPasscodesVerified": false,
+    "currentListProven": false,
+    "competitiveCertified": false,
+    "completeLegalPool": false
+  },
+  "canonicalSnapshotFields": [
+    "format",
+    "version",
+    "title",
+    "asOfDate",
+    "notes",
+    "sources",
+    "witnesses",
+    "entries"
+  ],
+  "sourceFields": [
+    "id",
+    "title",
+    "url",
+    "retrievedAt",
+    "publishedDate",
+    "contentSha256",
+    "contentText"
+  ],
+  "witnessFields": [
+    "id",
+    "sourceId",
+    "kind",
+    "quote",
+    "locator",
+    "lineStart",
+    "lineEnd"
+  ],
+  "entryFields": [
+    "id",
+    "officialCid",
+    "name",
+    "candidatePasscodes",
+    "selectedPasscode",
+    "printingCode",
+    "region",
+    "platform",
+    "releaseDate",
+    "reviewState",
+    "selectionReason",
+    "witnessIds"
+  ],
+  "limits": {
+    "utf8Bytes": 4194304,
+    "jsonDepth": 24,
+    "sources": 100,
+    "witnesses": 1000,
+    "entries": 5000
+  },
+  "storage": "dossiers:<format>",
+  "domPrefix": "ygoFormatDossier",
+  "detailsId": "ygoFormatDossiers",
+  "validationNotes": [
+    "No eligibility/legal-pool activation. No fetch of imported references.",
+    "Content SHA covers fixed-key snapshot excluding transport hashes and authority flags.",
+    "Raw byte hash recomputed only from actual imported string UTF-8 bytes; object input is null.",
+    "Source retained content hash rechecked UTF-8; hash without content remains an unchecked declaration.",
+    "Sources can be retrieved after asOfDate; future release dates are preserved without deciding eligibility.",
+    "Explicit passcode selection requires nonnull CID, candidate membership, reason, CID_PASSCODE witness with retained text and validated quote."
+  ]
+}

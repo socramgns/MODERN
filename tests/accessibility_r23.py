@@ -106,7 +106,7 @@ def run(url=None, diagnostic_source=False):
         page.locator('#ygoDuelActionFilter').fill('')
         page.wait_for_function('()=>!document.getElementById("ygoDuelActions").disabled&&!document.getElementById("ygoDuelActions").getAttribute("aria-describedby")?.includes("ygoA11yReason")')
         check('enabled_control_drops_only_its_owned_disabled_reason',
-              page.locator('#ygoDuelActions').get_attribute('aria-describedby') == 'ygoDuelActionCount'
+              page.locator('#ygoDuelActions').get_attribute('aria-describedby') == 'ygoDuelActionCount ygoDuelActionDescription'
               and not page.locator('#ygoA11yReason-ygoDuelActions').is_visible())
 
         # Only opaque computed text paints are evaluated; unsupported paints

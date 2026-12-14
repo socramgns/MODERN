@@ -1,0 +1,29 @@
+PASS Legacy declarations remain usable without pretending that imported hashes are checked
+PASS Preview computes actual canonical and imported UTF-8 text digests without installing or activating
+PASS Tokens are opaque, detached, consumed once, and cannot be forged or modified through a summary
+PASS Installation persists a verified snapshot and emits a detached event after durable completion
+PASS Changed ID, source or hash under an old digest is rejected; unique ID order does not change identity
+PASS Exported envelopes round trip after a new service instance rechecks bytes and semantics
+PASS Malformed exact IDs, format, completeness, dates, source and version fail before any write
+PASS Future and historical contexts reject a pool after the selected date and preserve existing state
+PASS Unknown fields, reserved keys, executable properties, depth and byte excess cannot reach storage
+PASS Imported official, current and competitive certifications cannot be promoted at any depth
+PASS Concurrent previews use their captured revision and stale tokens never overwrite another writer
+PASS Two independent store/service instances cannot overwrite a newer durable revision
+PASS Failed and quota-aborted commits preserve live state, both durable slots and context
+PASS Unavailable IndexedDB or SHA-256 never claims successful ephemeral storage
+PASS Restore authenticates both slots and preserves format separation without activating a pool
+PASS Corrupt outer current is not promoted, but an intact previous remains explicitly recoverable
+PASS Invalid inner current cannot destroy the semantically good previous during a new install
+PASS A previous slot with valid outer digest but invalid inner hash, format or duplicate IDs is not rolled back
+PASS Rollback uses an explicit captured revision and preserves a newer valid state
+PASS Pool availability and copy restrictions remain independent and no certification is manufactured
+PASS Only canonical pool channel suffixes are admitted and pool commits cannot touch restriction slots
+PASS A competing writer during rollback verification is rejected by the fixed loaded revision
+PASS A publication failure after durable commit never claims that the durable previous state was preserved
+PASS Rollback reports a post-commit publication failure separately and restore selects the verified durable result
+PASS Content integrity ignores the clock while selected-context availability still enforces historical dates
+PASS More than 64 previews cannot evict integrity of current, previous or explicitly retained contexts across two formats
+PASS An embedded old selected context is verified after reopen without installing it over the newer slots
+PASS Context verification uses actual SHA and selected date without needing IndexedDB or promoting legacy declarations
+{"pass":true,"groups":28,"output":"/workspace/MODERN-r34/tests/format-pools-results.json"}

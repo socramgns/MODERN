@@ -1,0 +1,26 @@
+{
+  "schema": "ygo-r34-dossier-node-source-binding/v1",
+  "pass": true,
+  "reportSha256": "d5986a4e045de665861e86b77e2dc2d13a1430cd84bc603ac04ea7afe66ad46d",
+  "cases": 27,
+  "freshReplayWitnesses": 0,
+  "runtimeFiles": {
+    "src/app/update-store.js": "e37355b319761cecc2e8167f964ceec2aef3066af334e2ca28f5ae08df4cb2d2",
+    "src/app/formats.js": "cdc389541f9b81c45a434ccae67b68e2f74f937e1d9201b6e35f5f2446b406ce",
+    "src/app/format-pools.js": "2aa1bdae242f7322b5347b5906cb38ec77d1237c09429ae167bfe272d3b10e09",
+    "src/app/format-dossiers.js": "e68f34c37e51a3b09ca1b802d6de5d8ab49d45dc8ac46420e53823cda0e42ced"
+  },
+  "testSources": {
+    "tests/format_dossiers_r34.cjs": "0e03a4a6d5c20112d832a8184770e0abbe9a9f40d0325950ff09b7559aadbece",
+    "tests/fixtures/dossiers-r34/synthetic-declaration.json": "f82e63117dc5aac570810da6be210b5ec9cd06becfd21408a9da0351a3232b47",
+    "tests/fixtures/dossiers-r34/retained-five-cid-unresolved.json": "94d9eb04d687df6dae07898641f08bab4ce6979f508658c02314c8bdc5d51b9a",
+    "evidence/revision34/research/speed-five-card-followup/sources/4038.html": "82c676e0ca50a1120b00e75269b82ebe1adb5a9e6562e9af120b075b5d9dab84",
+    "evidence/revision34/research/speed-five-card-followup/sources/5559.html": "95a1eef420e7ae9baadc74d3128409212e81df48e7df8bb011dc92ea4ab868d7",
+    "evidence/revision34/research/speed-five-card-followup/sources/11964.html": "42c47435fbfb2848b9c5981f0566595adaf1a8d3248f61cb0f09b6f0369b1a63",
+    "evidence/revision34/research/speed-five-card-followup/sources/5009.html": "2d1b5455cc7b345070e84351d48b9876388dcb7c933df8b604ce0018d85a555d",
+    "evidence/revision34/research/speed-five-card-followup/sources/4849.html": "d6d90a39b1b8ff6cb7933fa57d605ce1e289cd0e7c24e34856e532ccc16ef34a"
+  },
+  "htmlBuildBinding": null,
+  "runtimeHashesUnchangedAtRunBoundaries": true,
+  "runtimeStableDuringRunIndependentlyProven": false
+}

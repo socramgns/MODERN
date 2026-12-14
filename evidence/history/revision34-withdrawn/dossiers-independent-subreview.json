@@ -1,0 +1,94 @@
+{
+  "schema": "ygo-r34-dossiers-independent-subreview/v1",
+  "pass": true,
+  "reviewMode": "READ_ONLY_SOURCE_INSPECTION_AND_NEW_ISOLATED_SYNTHETIC_NODE_PROBES",
+  "reviewedAtUtc": "2026-12-13T22:37:36.379328+00:00",
+  "sourceFilesAtReport": {
+    "src/app/format-dossiers.js": {
+      "sha256": "dcbb9e00c9f03a6b8283b437e412815c60705ca049db9c679be8272fd8ac8c43",
+      "bytes": 22913
+    },
+    "src/app/format-dossiers-ui.js": {
+      "sha256": "ac7d5177f4b1c55dfbcf62cc46bd4514c3e5ba04508415c072e4317edf623324",
+      "bytes": 15338
+    },
+    "src/app/update-store.js": {
+      "sha256": "e37355b319761cecc2e8167f964ceec2aef3066af334e2ca28f5ae08df4cb2d2",
+      "bytes": 12532
+    }
+  },
+  "checks": {
+    "pure_json_descriptor_copy_precedes_async_work": true,
+    "prototype_reserved_keys_getters_symbols_depth_nodes_and_size_guarded": true,
+    "strict_schema_and_format_channel_keys": true,
+    "official_current_competitive_and_complete_flags_forced_false": true,
+    "retained_source_text_must_match_its_sha256": true,
+    "witness_references_quotes_and_line_ranges_cross_checked_when_body_retained": true,
+    "candidate_and_selected_passcodes_remain_distinct": true,
+    "explicit_selection_requires_matching_numeric_tokens_but_remains_user_declaration": true,
+    "opaque_single_use_detached_preview_tokens": true,
+    "commit_and_rollback_capture_expected_durable_revision": true,
+    "corrupt_current_and_previous_checked_semantically": true,
+    "dossier_namespace_only_new_whitelist_condition": true,
+    "no_deck_pool_or_active_format_mutation_calls": true,
+    "no_source_fetch_or_imported_markup_execution": true,
+    "ui_renders_imported_values_with_textContent_and_checks_file_size_before_read": true,
+    "ui_preview_and_stored_views_distinct_and_controls_have_text_reasons": true,
+    "normalized_sealed_export_size_checked_before_preview_token": true,
+    "ui_exports_compact_dossier_json_to_match_import_size_cap": true
+  },
+  "findings": [
+    {
+      "id": "D34-P2-01",
+      "severity": "P2",
+      "status": "RESOLVED_WITH_NEW_ISOLATED_PROBE",
+      "path": "src/app/format-dossiers.js",
+      "line": 98,
+      "summary": "Eight-digit printed passcodes with leading zeros were rejected when selected numeric IDs were shorter than eight digits.",
+      "originalSourceSha256": "e68f34c37e51a3b09ca1b802d6de5d8ab49d45dc8ac46420e53823cda0e42ced",
+      "originalProbe": "dossier-review-probes/leading-zero-passcode.json",
+      "fixedProbe": "dossier-review-probes/leading-zero-passcode-fixed-final.json",
+      "fixedSourceSha256": "dcbb9e00c9f03a6b8283b437e412815c60705ca049db9c679be8272fd8ac8c43",
+      "fixedProbeChecks": 5,
+      "rootEditedSourceNotReviewer": true
+    },
+    {
+      "id": "D34-P2-02",
+      "severity": "P2",
+      "status": "RESOLVED_WITH_NEW_ISOLATED_PROBE",
+      "path": "src/app/format-dossiers.js",
+      "line": 122,
+      "summary": "Preview may report READY for an input within4MiB whose normalized private snapshot exceeds the same limit and therefore cannot be installed.",
+      "probe": "dossier-review-probes/normalization-size-boundary.json",
+      "sourceSha256": "78a1050997ef12732a0f44be2e0c7197399b6cf99c09b704c8a6f2c17a1b3350",
+      "inputBytes": 4194284,
+      "maxBytes": 4194304,
+      "normalizedSnapshotBytes": 4194707,
+      "observedPreviewStatus": "DOSSIER_PREVIEW_READY",
+      "observedInstallStatus": "DOSSIER_JSON_TOO_LARGE",
+      "durableWrites": 0,
+      "recommendation": "Apply the normalized snapshot read/size budget before returning a usable preview token, preserving failure before write and private token construction.",
+      "fixedProbe": "dossier-review-probes/normalization-size-boundary-fixed.json",
+      "fixedSourceSha256": "dcbb9e00c9f03a6b8283b437e412815c60705ca049db9c679be8272fd8ac8c43",
+      "fixedProbeChecks": 7,
+      "rootEditedSourceNotReviewer": true
+    }
+  ],
+  "repoSourceEditedByReviewer": false,
+  "existingTestsExecuted": false,
+  "htmlExecuted": false,
+  "causalReplayClaimed": false,
+  "networkRequests": 0,
+  "durableWritesByProbes": 0,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "criteriaClosed": [],
+  "limits": [
+    "Static UI review is not native browser acceptance.",
+    "Isolated Node probes stub only minimal format/storage APIs and do not validate actual IndexedDB durability.",
+    "Source changed from the original hash to a root fix during review; each isolated receipt records its captured source and endpoint stability.",
+    "Two demonstrated P2 findings were fixed by the root; fresh isolated receipts bind the final source hash. No native durable writes or HTML execution were performed by this review."
+  ],
+  "openFindings": [],
+  "isolatedMemoryStoreWritesByFixedProbe": 1
+}

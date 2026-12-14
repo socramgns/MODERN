@@ -1,0 +1,21 @@
+{
+  "schema": "ygo-r34-isolated-dossier-leading-zero-probe/v1",
+  "sourceSha256": "e68f34c37e51a3b09ca1b802d6de5d8ab49d45dc8ac46420e53823cda0e42ced",
+  "sourceUnchangedAtEnd": true,
+  "syntheticQA": true,
+  "htmlExecuted": false,
+  "sourceApisStubbedInIsolatedNode": true,
+  "existingTestsExecuted": false,
+  "networkRequests": 0,
+  "durableWrites": 0,
+  "padded": {
+    "pass": false,
+    "status": "DOSSIER_EXPLICIT_SELECTION_EVIDENCE_REQUIRED",
+    "error": "DOSSIER_EXPLICIT_SELECTION_EVIDENCE_REQUIRED: e"
+  },
+  "decimal": {
+    "pass": true,
+    "status": "DOSSIER_PREVIEW_READY"
+  },
+  "demonstratesNumericIdentityRepresentationRejected": true
+}

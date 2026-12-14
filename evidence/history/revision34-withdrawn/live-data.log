@@ -1,0 +1,3 @@
+{"liveDataAndDeckRecoverAfterReload": true}
+{"liveCheckSucceeded": true, "components": [["catalogue", "RUNTIME_CATALOGUE_INSTALLED", true], ["formats", null, true]], "deckPreserved": true, "pageErrors": []}
+{"pass": true, "report": "/workspace/r34-validation/live-technical-data.json"}

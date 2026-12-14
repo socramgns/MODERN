@@ -1,0 +1,33 @@
+{
+  "schema": "ygo-r34-isolated-dossier-normalization-size-fixed-probe/v1",
+  "pass": true,
+  "sourceSha256": "dcbb9e00c9f03a6b8283b437e412815c60705ca049db9c679be8272fd8ac8c43",
+  "sourceUnchangedAtEnd": true,
+  "syntheticQA": true,
+  "htmlExecuted": false,
+  "sourceApisStubbedInIsolatedNode": true,
+  "existingTestsExecuted": false,
+  "networkRequests": 0,
+  "nativeDurableWrites": 0,
+  "isolatedMemoryStoreWrites": 1,
+  "maxBytes": 4194304,
+  "overflowInputBytes": 4194284,
+  "overflow": {
+    "pass": false,
+    "status": "DOSSIER_JSON_TOO_LARGE",
+    "tokenEmitted": false,
+    "writesAfter": 0
+  },
+  "validInputBytes": 4192256,
+  "validCompactExportBytes": 4192988,
+  "checks": {
+    "overflowRejectedBeforeReady": true,
+    "overflowEmitsNoToken": true,
+    "overflowCausesNoWrite": true,
+    "smallerValidPreview": true,
+    "smallerValidInstall": true,
+    "compactExportWithinCap": true,
+    "ownCompactExportReimports": true
+  },
+  "resolvesOriginalProbe": "/workspace/r34-validation/dossier-review-probes/normalization-size-boundary.json"
+}

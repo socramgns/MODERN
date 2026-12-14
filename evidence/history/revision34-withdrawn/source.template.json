@@ -1,0 +1,53 @@
+{
+  "revision": "2026.12-stable.34",
+  "buildId": null,
+  "htmlSha256": null,
+  "bytes": null,
+  "sourceCommit": null,
+  "sourceBranch": "entrega/analizador-yugioh-estable34",
+  "runId": null,
+  "runUrl": null,
+  "expectedGroups": 136,
+  "requiredGroups": 136,
+  "bindingState": "PENDING_IMMUTABLE_CANDIDATE_AND_MAIN_RUN",
+  "exampleCount": 35,
+  "registryIdentityCount": 57,
+  "cardActionAssociations": null,
+  "priorityAdapterCount": null,
+  "researchVerificationPath": null,
+  "researchVerificationSha256": null,
+  "focusedSuites": {
+    "blackout": {
+      "nodeReportPath": "local/blackout-normal.json",
+      "nodeBindingPath": "local/blackout-normal-source-binding.json",
+      "browserReportPath": "local/blackout-browser.json",
+      "nodeSchema": null,
+      "browserSchema": null,
+      "nodeCases": null,
+      "replayWitnesses": null,
+      "browserChecks": null,
+      "requiredRuntimeFiles": [
+        "src/app/combo-engine.js",
+        "src/app/swordsoul-blackout.js",
+        "src/data/cards.json"
+      ],
+      "requiredTestFile": "tests/blackout_normal_r34.cjs"
+    },
+    "dossiers": {
+      "nodeReportPath": "local/format-dossiers.json",
+      "nodeBindingPath": "local/format-dossiers-source-binding.json",
+      "browserReportPath": "local/format-dossiers-browser.json",
+      "nodeSchema": null,
+      "browserSchema": null,
+      "nodeCases": null,
+      "replayWitnesses": 0,
+      "browserChecks": null,
+      "requiredRuntimeFiles": [
+        "src/app/update-store.js",
+        "src/app/formats.js",
+        "src/app/format-dossiers.js"
+      ],
+      "requiredTestFile": "tests/format_dossiers_r34.cjs"
+    }
+  }
+}

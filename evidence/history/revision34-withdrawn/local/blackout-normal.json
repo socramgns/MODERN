@@ -1,0 +1,466 @@
+{
+  "schema": "ygo-blackout-normal-r34/v1",
+  "pass": true,
+  "total": 29,
+  "tests": [
+    {
+      "name": "Blackout normal is a Speed2 field Trap activation with no printed cost and independent Token use budget",
+      "pass": true
+    },
+    {
+      "name": "A real activation fixes three physical targets and consumes use before destroying any target",
+      "pass": true
+    },
+    {
+      "name": "All three destruction events are emitted by one resolving link with no intervening chain window",
+      "pass": true
+    },
+    {
+      "name": "Controller 0 can activate its own previous-turn Set Blackout with its independent name budget",
+      "pass": true
+    },
+    {
+      "name": "Controller 1 can activate its own previous-turn Set Blackout with its independent name budget",
+      "pass": true
+    },
+    {
+      "name": "A previous-turn Set opposing Spell/Trap is a legal second opponent target and moves as destruction",
+      "pass": true
+    },
+    {
+      "name": "Missing Wyrm, face-down Wyrm or fewer than two opposing field cards cannot form an activation",
+      "pass": true
+    },
+    {
+      "name": "Hand activation, same-turn Set and already face-up sources are excluded without spending a use",
+      "pass": true
+    },
+    {
+      "name": "Forged source, controller, duplicate targets, wrong sides and extra cost fields are rejected atomically",
+      "pass": true
+    },
+    {
+      "name": "Mechaba really discards a Trap, negates Blackout activation and banishes that same field source",
+      "pass": true
+    },
+    {
+      "name": "Roar can negate the Trap activation without a discard and Blackout use remains spent",
+      "pass": true
+    },
+    {
+      "name": "Own Roar counters Mechaba while its paid Trap remains in GY and Blackout destroys surviving targets",
+      "pass": true
+    },
+    {
+      "name": "Ash and Spirit never receive a false search or Graveyard activation response to Blackout",
+      "pass": true
+    },
+    {
+      "name": "A chained Spark shield prevents only its protected target and is spent by this destruction event",
+      "pass": true
+    },
+    {
+      "name": "Compulsory can remove one target in a real higher link; the other two are still destroyed",
+      "pass": true
+    },
+    {
+      "name": "Balelynx replacement is an explicit opposing-player choice that protects both simultaneous Salamangreat victims",
+      "pass": true
+    },
+    {
+      "name": "Declining Balelynx is recorded and destroys both Salamangreat targets without consuming its GY copy",
+      "pass": true
+    },
+    {
+      "name": "Both players can replace their own Chengying destruction before one final simultaneous destruction action",
+      "pass": true
+    },
+    {
+      "name": "Mirrorjade proper Fusion departure is explicitly declined at resolution, never invented as an automatic new effect",
+      "pass": true
+    },
+    {
+      "name": "A declared starting Mirrorjade has no fabricated witnessed Fusion departure opportunity",
+      "pass": true
+    },
+    {
+      "name": "A name use prevents a second physical Blackout this turn without consuming its separate Token effect",
+      "pass": true
+    },
+    {
+      "name": "A genuinely banished negated Blackout can still use its separate Token effect in the next SEGOC chain",
+      "pass": true
+    },
+    {
+      "name": "Fresh replay rejects target, paid-cost, use-budget and final-zone tampering",
+      "pass": true
+    },
+    {
+      "name": "QA: changing controller or face-up status in the same field stay does not erase selected targets",
+      "pass": true
+    },
+    {
+      "name": "QA: target relation itself does not recheck an original race value; unsupported race-changing play is not invented",
+      "pass": true
+    },
+    {
+      "name": "QA: a target leaving and returning in a new field stay is not destroyed through the old target relation",
+      "pass": true
+    },
+    {
+      "name": "QA: unknown departure/attachment profiles, forbidden targeting and Damage Step fail before activation",
+      "pass": true
+    },
+    {
+      "name": "Priority-disabled legacy states do not silently acquire an atomic Blackout packet",
+      "pass": true
+    },
+    {
+      "name": "Bounded search returns a real Blackout destruction history and every result replays from the unchanged origin",
+      "pass": true
+    }
+  ],
+  "witnesses": [
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_DECLINE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_BLACKOUT_REPLACEMENT",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_BLACKOUT_REPLACEMENT",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_BLACKOUT_REPLACEMENT",
+        "PRIORITY_BLACKOUT_REPLACEMENT",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_DECLINE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_BLACKOUT_DECLINE_MIRRORJADE",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_BLACKOUT_REPLACEMENT",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_HISTORY"
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH"
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH"
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH"
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH"
+    },
+    {
+      "actionTypes": [
+        "NORMAL_SUMMON",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH"
+    }
+  ],
+  "scope": {
+    "effectId": "ACTIVATE_SWORDSOUL_BLACKOUT",
+    "priorityOnly": true,
+    "physicalTargetsAtActivation": true,
+    "printedCostNone": true,
+    "separatePerNamePlayerTurnBudget": true,
+    "initialPlacementsDeclared": true,
+    "qaProbesExcludedFromWitnesses": true,
+    "allReplacementChoicesExplicit": true,
+    "mirrorjadeEndEffectActivationImplemented": false,
+    "officialRulesCertified": false,
+    "competitiveCertified": false
+  }
+}

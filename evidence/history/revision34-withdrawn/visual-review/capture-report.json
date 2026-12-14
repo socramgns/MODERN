@@ -1,0 +1,141 @@
+{
+  "schema": "ygo-r34-new-ui-visual-captures/v1",
+  "sourceCommit": "94e339c506aef57dcd348642f6b9c22b43b42779",
+  "buildId": "d25214a1592b7e0d47f7a89933ca3660a5554d8e0ec422ee340bd04239a1afb1",
+  "htmlSha256": "bc3c0bb62c55c4793c6d7a2f0713fbf15c34bd958774d34cf55e528cc65d57f6",
+  "bytes": 9455110,
+  "transport": "NATIVE_PRIVATE_HTTP_FOREIGN_REQUESTS_BLOCKED",
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "existingSuitesRerun": false,
+  "visualInspectionPending": false,
+  "captures": [
+    {
+      "path": "/workspace/r34-validation/visual-review/desktop-blackout-example.png",
+      "sha256": "f37cc1d58e290969392300d2bff6d0714c883d472cf9b9ea31875c5929451c39",
+      "bytes": 69200
+    },
+    {
+      "path": "/workspace/r34-validation/visual-review/desktop-blackout-actions.png",
+      "sha256": "3007fed5a45032df6e775d17044adbb73f792b1ca6a6825d779f2d8a281efbaf",
+      "bytes": 551244
+    },
+    {
+      "path": "/workspace/r34-validation/visual-review/desktop-dossier-preview.png",
+      "sha256": "70777b32166223a39785af93526b124db30f74334d10cc30a73ee261d71d632e",
+      "bytes": 662330
+    },
+    {
+      "path": "/workspace/r34-validation/visual-review/desktop-dossier-controls.png",
+      "sha256": "e5b12c9e145691550f9caf7afb4e7156f0cb05e6d355e449f82d85ca3f9d1048",
+      "bytes": 718501
+    },
+    {
+      "path": "/workspace/r34-validation/visual-review/mobile-virtual-blackout-example.png",
+      "sha256": "afa7bba7e87bc5dd648225c97f22d222be06165a0fc9eab765ca7238b68819b6",
+      "bytes": 38139
+    },
+    {
+      "path": "/workspace/r34-validation/visual-review/mobile-virtual-blackout-actions.png",
+      "sha256": "59b35a3a0a0d7647e2bfaa4df2100fd10e33fc0c54e0795bd7976d10258b7515",
+      "bytes": 156625
+    },
+    {
+      "path": "/workspace/r34-validation/visual-review/mobile-virtual-dossier-preview.png",
+      "sha256": "508571c3335b477e1a25ed43bbd5c8fa4751cb4a406f141a54ae432235871b92",
+      "bytes": 597726
+    },
+    {
+      "path": "/workspace/r34-validation/visual-review/mobile-virtual-dossier-controls.png",
+      "sha256": "6e979e6f045a992cf054b3536e90683c5a25e9176c7175739c3ae63d057fe2cc",
+      "bytes": 193501
+    }
+  ],
+  "pageErrors": [],
+  "foreignRequestsBlocked": [
+    "https://images.ygoprodeck.com/images/cards/14821890.jpg",
+    "https://images.ygoprodeck.com/images/cards/20001443.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://images.ygoprodeck.com/images/cards/70924884.jpg",
+    "https://images.ygoprodeck.com/images/cards/64428736.jpg",
+    "https://images.ygoprodeck.com/images/cards/99785935.jpg",
+    "https://images.ygoprodeck.com/images/cards/17968114.jpg",
+    "https://images.ygoprodeck.com/images/cards/42431843.jpg",
+    "https://images.ygoprodeck.com/images/cards/43230671.jpg",
+    "https://images.ygoprodeck.com/images/cards/89904598.jpg",
+    "https://images.ygoprodeck.com/images/cards/85639257.jpg",
+    "https://images.ygoprodeck.com/images/cards/75889523.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg",
+    "https://images.ygoprodeck.com/images/cards/23771716.jpg",
+    "https://images.ygoprodeck.com/images/cards/47372349.jpg",
+    "https://images.ygoprodeck.com/images/cards/97127906.jpg",
+    "https://images.ygoprodeck.com/images/cards/70924884.jpg",
+    "https://images.ygoprodeck.com/images/cards/64428736.jpg",
+    "https://images.ygoprodeck.com/images/cards/99785935.jpg",
+    "https://images.ygoprodeck.com/images/cards/17968114.jpg",
+    "https://images.ygoprodeck.com/images/cards/42431843.jpg",
+    "https://images.ygoprodeck.com/images/cards/43230671.jpg",
+    "https://images.ygoprodeck.com/images/cards/89904598.jpg",
+    "https://images.ygoprodeck.com/images/cards/85639257.jpg",
+    "https://images.ygoprodeck.com/images/cards/75889523.jpg",
+    "https://images.ygoprodeck.com/images/cards/48202661.jpg"
+  ],
+  "pass": false,
+  "engineVersion": "154.0.8037.57",
+  "desktop": {
+    "viewportWidth": 1440,
+    "exampleInstructionCount": 7,
+    "dossierPreviewText": "Vista previa sin guardar\nTítulo\nRetained five-CID product detail observations; no legal pool\nFormato\nSpeed Duel\nVersión y fecha del dossier\nRETAINED_FIVE_CID_SBTK_DETAILS_2026-12-13 · 2026-12-13\nContenido\n5 fuentes · 5 fragmentos · 5 registros\nSelecciones explícitas declaradas\n0\nTextos retenidos comprobados\n0\nHuellas declaradas sin texto retenido\n5\nHuella del contenido\ndb3234f24ab2d9af973fc598cc50921dbae8a84025667ce83d6eef6a9caeb862\nHuella de los bytes UTF-8 importados\n94d9eb04d687df6dae07898641f08bab4ce6979f508658c02314c8bdc5d51b9a\n\nDerived from retained publisher details for product 1202001006. Recorded digests have no source bodies in this fixture; numeric passcodes and legal jurisdiction remain unresolved. This fixture does not reauthenticate a publisher source.\n\nFuentes declaradas\ndetail4038: Two-Headed King Rex | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE) · https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4038&iid=1&request_locale=en · captura 2026-12-13T06:19:51.176874+00:00 · sin texto retenido para comprobar\ndetail5559: Jack's Knight | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE) · https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5559&iid=1&request_locale=en · captura 2026-12-13T17:12:08.370353+00:00 · sin texto retenido para comprobar\ndetail11964: Sphere Kuriboh | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE) · https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=11964&iid=1&request_locale=en · captura 2026-12-13T17:12:08.827164+00:00 · sin texto retenido para comprobar\ndetail5009: Riryoku | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE) · https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5009&iid=1&request_locale=en · captura 2026-12-13T17:12:09.157644+00:00 · sin texto retenido para comprobar\ndetail4849: Reinforcements | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE) · https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4849&iid=1&request_locale=en · captura 2026-12-13T17:12:09.494700+00:00 · sin texto retenido para comprobar\nIdentidades, impresiones y decisiones\nTwo-Headed King Rex · CID 4038 · candidatos 94119974 · sin passcode seleccionado · impresión SBTK-ENSP1 · región desconocida · plataforma desconocida\nJack's Knight · CID 5559 · candidatos 90876561 · sin passcode seleccionado · impresión SBTK-ENSP2 · región desconocida · plataforma desconocida\nSphere Kuriboh · CID 11964 · candidatos 33245030 · sin passcode seleccionado · impresión SBTK-ENSP3 · región desconocida · plataforma desconocida\nRiryoku · CID 5009 · candidatos 34016756 · sin passcode seleccionado · impresión SBTK-ENSP4 · región desconocida · plataforma desconocida\nReinforcements · CID 4849 · candidatos 17814387 · sin passcode seleccionado · impresión SBTK-ENSP5 · región desconocida · plataforma desconocida\n\nLas huellas comprueban contenido retenido e integridad. No autentican el origen, la identidad de las cartas ni su disponibilidad legal. Guardar este dossier conserva la baraja, el contexto y los pools actuales.",
+    "dossierGeometry": {
+      "width": 370,
+      "scrollWidth": 370,
+      "clientWidth": 370,
+      "overflowX": "visible"
+    },
+    "actionSelectGeometry": {
+      "width": 680,
+      "scrollWidth": 678,
+      "clientWidth": 678,
+      "overflowX": "clip"
+    },
+    "bodyWidth": {
+      "innerWidth": 1440,
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "mobileIsVirtualViewportOnly": false
+  },
+  "mobile-virtual": {
+    "viewportWidth": 320,
+    "exampleInstructionCount": 7,
+    "dossierPreviewText": "Vista previa sin guardar\nTítulo\nRetained five-CID product detail observations; no legal pool\nFormato\nSpeed Duel\nVersión y fecha del dossier\nRETAINED_FIVE_CID_SBTK_DETAILS_2026-12-13 · 2026-12-13\nContenido\n5 fuentes · 5 fragmentos · 5 registros\nSelecciones explícitas declaradas\n0\nTextos retenidos comprobados\n0\nHuellas declaradas sin texto retenido\n5\nHuella del contenido\ndb3234f24ab2d9af973fc598cc50921dbae8a84025667ce83d6eef6a9caeb862\nHuella de los bytes UTF-8 importados\n94d9eb04d687df6dae07898641f08bab4ce6979f508658c02314c8bdc5d51b9a\n\nDerived from retained publisher details for product 1202001006. Recorded digests have no source bodies in this fixture; numeric passcodes and legal jurisdiction remain unresolved. This fixture does not reauthenticate a publisher source.\n\nFuentes declaradas\ndetail4038: Two-Headed King Rex | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE) · https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4038&iid=1&request_locale=en · captura 2026-12-13T06:19:51.176874+00:00 · sin texto retenido para comprobar\ndetail5559: Jack's Knight | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE) · https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5559&iid=1&request_locale=en · captura 2026-12-13T17:12:08.370353+00:00 · sin texto retenido para comprobar\ndetail11964: Sphere Kuriboh | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE) · https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=11964&iid=1&request_locale=en · captura 2026-12-13T17:12:08.827164+00:00 · sin texto retenido para comprobar\ndetail5009: Riryoku | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE) · https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=5009&iid=1&request_locale=en · captura 2026-12-13T17:12:09.157644+00:00 · sin texto retenido para comprobar\ndetail4849: Reinforcements | Card Details | Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE) · https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4849&iid=1&request_locale=en · captura 2026-12-13T17:12:09.494700+00:00 · sin texto retenido para comprobar\nIdentidades, impresiones y decisiones\nTwo-Headed King Rex · CID 4038 · candidatos 94119974 · sin passcode seleccionado · impresión SBTK-ENSP1 · región desconocida · plataforma desconocida\nJack's Knight · CID 5559 · candidatos 90876561 · sin passcode seleccionado · impresión SBTK-ENSP2 · región desconocida · plataforma desconocida\nSphere Kuriboh · CID 11964 · candidatos 33245030 · sin passcode seleccionado · impresión SBTK-ENSP3 · región desconocida · plataforma desconocida\nRiryoku · CID 5009 · candidatos 34016756 · sin passcode seleccionado · impresión SBTK-ENSP4 · región desconocida · plataforma desconocida\nReinforcements · CID 4849 · candidatos 17814387 · sin passcode seleccionado · impresión SBTK-ENSP5 · región desconocida · plataforma desconocida\n\nLas huellas comprueban contenido retenido e integridad. No autentican el origen, la identidad de las cartas ni su disponibilidad legal. Guardar este dossier conserva la baraja, el contexto y los pools actuales.",
+    "dossierGeometry": {
+      "width": 248,
+      "scrollWidth": 248,
+      "clientWidth": 248,
+      "overflowX": "visible"
+    },
+    "actionSelectGeometry": {
+      "width": 258,
+      "scrollWidth": 256,
+      "clientWidth": 256,
+      "overflowX": "clip"
+    },
+    "bodyWidth": {
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "scrollWidth": 320
+    },
+    "mobileIsVirtualViewportOnly": true
+  },
+  "capturePass": true,
+  "artifactUnchangedAtEnd": true,
+  "visualReviewPath": "/workspace/r34-validation/visual-review/visual-review.json",
+  "visualFindings": [
+    "R34-VISUAL-01"
+  ]
+}

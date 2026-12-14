@@ -1,0 +1,123 @@
+{
+  "schema": "ygo-r34-independent-feature-readonly-review/v1",
+  "pass": true,
+  "reviewedAt": "2026-12-13T22:38:06.026860+00:00",
+  "reviewKind": "STATIC_SOURCE_REVIEW_PLUS_ISOLATED_SYNTHETIC_DOSSIER_API_PROBES_NOT_RELEASE_ACCEPTANCE",
+  "sourceFiles": {
+    "src/app/swordsoul-blackout.js": {
+      "sha256": "fe282645435cf154d6265f8f453af2a8fb6a645ed9aa21d5ff74271053d59781",
+      "bytes": 20852
+    },
+    "src/app/swordsoul-banish.js": {
+      "sha256": "f8e69c3e54b49504c3714cc926d81905756db28e3454fb6f808864564dc76ccd",
+      "bytes": 10861
+    },
+    "src/app/coverage.js": {
+      "sha256": "75fafaa25f393b70320981b185a68c3ce51dbb7dbb8c1dd751150ab14b2ed4f6",
+      "bytes": 37548
+    },
+    "src/app/priority-chain.js": {
+      "sha256": "9d8edddb8efe2c78809a7916ee16119964083ff5db6d682cec282af9f495176a",
+      "bytes": 41329
+    },
+    "src/app/duel-phases.js": {
+      "sha256": "8c6b21c38a2c29b0a1e1d208692016ec4f475a06f44e63dba1f3db6316c0211f",
+      "bytes": 40065
+    },
+    "src/app/combo-engine.js": {
+      "sha256": "daf287129954ffd9319507f56c68228738165aa8197cf3d0fe71ae11a83fe9cd",
+      "bytes": 94847
+    },
+    "src/app/responses.js": {
+      "sha256": "2149bcec903f6018c1f1d9b1a102215e2504e443fe738fbbac68600f8314a0a4",
+      "bytes": 52243
+    },
+    "src/app/blue-eyes-duel.js": {
+      "sha256": "da9bba2aff9567bb77bd66a8424c7afd5e51bedbd4d0e95d639006e0a689e0e5",
+      "bytes": 13463
+    },
+    "src/app/format-dossiers.js": {
+      "sha256": "dcbb9e00c9f03a6b8283b437e412815c60705ca049db9c679be8272fd8ac8c43",
+      "bytes": 22913
+    },
+    "src/app/format-dossiers-ui.js": {
+      "sha256": "ac7d5177f4b1c55dfbcf62cc46bd4514c3e5ba04508415c072e4317edf623324",
+      "bytes": 15338
+    },
+    "src/app/update-store.js": {
+      "sha256": "e37355b319761cecc2e8167f964ceec2aef3066af334e2ca28f5ae08df4cb2d2",
+      "bytes": 12532
+    }
+  },
+  "unchangedAcceptedR33CoreFiles": {
+    "src/app/priority-chain.js": true,
+    "src/app/duel-phases.js": true,
+    "src/app/combo-engine.js": true,
+    "src/app/responses.js": true,
+    "src/app/blue-eyes-duel.js": true
+  },
+  "checks": {
+    "normal_trap_requires_priority_trigger_order_and_registered_source": true,
+    "exact_three_physical_targets_selected_at_activation": true,
+    "no_printed_activation_cost_and_use_budget_separate_from_token": true,
+    "continuous_target_stay_ignores_new_controller_race_face_and_column": true,
+    "unsupported_departures_and_data_fail_closed": true,
+    "replacement_choices_paid_inside_same_link_without_chain_response_window": true,
+    "both_players_replacement_actor_selection_and_one_final_destruction_batch": true,
+    "negated_links_skip_effect_resolution_with_cost_and_use_preserved": true,
+    "ledger_bound_to_activation_packet_events_and_name_use": true,
+    "mirrorjade_requires_explicit_decline_and_marks_missing_alternative_incomplete": true,
+    "legacy_atomic_adapters_and_five_core_files_preserved": true,
+    "dossier_pure_json_strict_schema_hash_and_quote_checks": true,
+    "dossier_selected_passcodes_remain_user_declared_not_authenticated": true,
+    "dossier_separate_channel_cas_rollback_and_no_active_pool_projection": true,
+    "dossier_source_text_rendered_as_text_without_fetch": true,
+    "leading_zero_passcode_defect_corrected_in_inspected_source": true,
+    "normalization_export_limit_defect_corrected_in_inspected_source": true,
+    "ui_own_export_uses_compact_json_and_template_may_remain_pretty": true
+  },
+  "findings": [
+    {
+      "id": "R34-REVIEW-01",
+      "severity": "P2",
+      "status": "RESOLVED_IN_CURRENT_SOURCE",
+      "file": "src/app/format-dossiers.js",
+      "problem": "Numeric selected passcodes did not accept ordinary eight-digit printed representations with leading zeros.",
+      "originalSourceSha256": "e68f34c37e51a3b09ca1b802d6de5d8ab49d45dc8ac46420e53823cda0e42ced",
+      "failedProbe": "dossier-review-probes/leading-zero-passcode.json",
+      "fixedProbe": "dossier-review-probes/leading-zero-passcode-fixed-final.json",
+      "fix": "Accept exact decimal token or exact eight-digit padded token; keep numeric boundaries and declared authority."
+    },
+    {
+      "id": "R34-REVIEW-02",
+      "severity": "P2",
+      "status": "RESOLVED_IN_CURRENT_SOURCE",
+      "file": "src/app/format-dossiers.js",
+      "problem": "A valid under-4MiB input could yield an oversized normalized snapshot, return preview-ready, and then inevitably fail installation.",
+      "originalSourceSha256": "78a1050997ef12732a0f44be2e0c7197399b6cf99c09b704c8a6f2c17a1b3350",
+      "failedProbe": "dossier-review-probes/normalization-size-boundary.json",
+      "fixedProbe": "dossier-review-probes/normalization-size-boundary-fixed.json",
+      "fix": "Validate full normalized export envelope before issuing preview token; UI exports own dossier as compact JSON."
+    }
+  ],
+  "blockingFindings": [],
+  "existingTestsExecuted": false,
+  "htmlExecuted": false,
+  "fullCiExecuted": false,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "criteriaClosed": [],
+  "limits": [
+    "Static Blackout review does not replace actual Node replay/browser/full CI gates.",
+    "Dossier isolated probes use minimal synthetic format/storage dependencies, not native durable storage or standalone HTML.",
+    "The resolution ledger is checked against state events and immutable priority packets; this is not cryptographic authentication of arbitrarily altered entire histories.",
+    "No general-game completeness, full Mirrorjade departure activation or official format availability was certified."
+  ],
+  "dossierSubreview": {
+    "path": "dossiers-independent-subreview.json",
+    "sha256": "8562fcd37d9f01e035e9f05a4bc79037092957127a5f1a71efd521cac20c57f9",
+    "pass": true,
+    "checks": 18,
+    "bothDefectsReprobedAgainstCurrentSource": true
+  }
+}

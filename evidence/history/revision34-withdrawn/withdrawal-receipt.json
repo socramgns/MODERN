@@ -1,0 +1,51 @@
+{
+  "schema": "ygo-r34-withdrawn-candidate-archive-receipt/v1",
+  "pass": true,
+  "scope": "ARCHIVE_INTEGRITY_AND_REJECTION_RECORD_NOT_DELIVERY_ACCEPTANCE",
+  "candidateAccepted": false,
+  "status": "REJECTED_FOR_DELIVERY_CONFIRMED_VISUAL_P2",
+  "sourceCommit": "94e339c506aef57dcd348642f6b9c22b43b42779",
+  "buildId": "d25214a1592b7e0d47f7a89933ca3660a5554d8e0ec422ee340bd04239a1afb1",
+  "htmlSha256": "bc3c0bb62c55c4793c6d7a2f0713fbf15c34bd958774d34cf55e528cc65d57f6",
+  "bytes": 9455110,
+  "archivedAt": "2026-12-14T03:44:03.438069+00:00",
+  "reasonId": "R34-VISUAL-01",
+  "reasonSeverity": "P2",
+  "ci": {
+    "runId": 49174211639,
+    "conclusion": "success",
+    "groups": 136,
+    "passed": true,
+    "fullRawRemoteReportDownloaded": false
+  },
+  "diagnosticRunId": 49174285017,
+  "diagnosticPassed": true,
+  "cancellation": {
+    "attempted": true,
+    "executed": false,
+    "automaticApprovalReviewFailure": true,
+    "reason": "USAGE_LIMIT_PREVENTED_REVIEW",
+    "unsafeActionDetermination": false
+  },
+  "githubPublisherJobPassed": true,
+  "separatePublishedBytesReceiptPresent": false,
+  "liveProgramDownloadReceiptPresent": false,
+  "documentationFinalized": false,
+  "deliveryReceiptPresent": false,
+  "sourceArtifactCount": 99,
+  "originalArtifactsRetained": true,
+  "sourceBytesUnchangedDuringCopy": true,
+  "readOnlyModeApplied": true,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "criteriaClosed": [],
+  "pendingCriteria": [
+    "C29",
+    "C30",
+    "C31"
+  ],
+  "competitiveScore": "STRUCTURAL_PROVISIONAL",
+  "networkRequestsByArchive": 0,
+  "helpersExecutedByArchive": false,
+  "backupCreatedByArchive": false
+}

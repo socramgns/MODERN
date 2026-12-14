@@ -1,0 +1,18 @@
+{
+  "schema": "ygo-r35-inherited-source-evidence/v1",
+  "pass": true,
+  "scope": "BYTE_EXACT_RETAINED_SOURCE_EVIDENCE_NOT_NEW_TEST_RUNS",
+  "acceptedBaseline": "2026.12-stable.33",
+  "withdrawnImplementationParent": "94e339c506aef57dcd348642f6b9c22b43b42779",
+  "retainedEvidenceFiles": [
+    "runner-preservation.json",
+    "example-menu-test-preservation.json",
+    "independent-feature-review.json",
+    "reference-scope-review.json",
+    "assistive-setup-feasibility.json"
+  ],
+  "uiCodeAndFreshHtmlChecksRequired": true,
+  "actualAssistiveTechnologyRun": false,
+  "physicalDevicesTested": false,
+  "criteriaClosed": []
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "ygo-r35-release-helpers-readonly-review/v1",
+  "pass": true,
+  "reviewedAt": "2026-12-14T03:52:50.204488+00:00",
+  "reviewMode": "STATIC_HELPER_INSPECTION_AND_CURRENT_LOCAL_RECEIPT_HASH_COMPATIBILITY",
+  "releaseScriptsExecuted": false,
+  "suitesExecutedByReviewer": false,
+  "repositoryMutatedByReviewer": false,
+  "backupsMutatedByReviewer": false,
+  "networkRequestsByReviewer": 0,
+  "sourceBindingPresentAtReview": false,
+  "preparationSha256": "a0bee83038a8cf9cd82992b67f7603e4136581dbba59b5b28f122d1f3d1ddfa7",
+  "helperFiles": [
+    {
+      "path": "observe-ci.py",
+      "bytes": 6826,
+      "sha256": "65758b3ccf846421906f9007164cf89623e921fca778ad275e76278a2f65787a",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "observe-diagnostic.py",
+      "bytes": 4213,
+      "sha256": "a3ce8b3d79ae93818532e7773bbfcb10c88ac50351d13600a4e57c75a93053fe",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "live-data.py",
+      "bytes": 7204,
+      "sha256": "da1b74a2981e7afa957b2780dd1460498ce8255680ab4a4d78ffd304d6aaeda7",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "await-publication.py",
+      "bytes": 778,
+      "sha256": "35011cb1c8bddbe6a2f3d799d75190b63d5110bb1a98ec354220849c747b89c1",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "verify-frozen.py",
+      "bytes": 5301,
+      "sha256": "d0a34ee7857b822ed11b7b38df241bd74534d5f646a2be116cd9367302ef1087",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "finalize-docs.py",
+      "bytes": 30012,
+      "sha256": "4b6ff5d5bdcafe8cc9919c4ccce5b215ef3c3cc671591bd14e3e81a13ecec1d9",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "finish-accepted.py",
+      "bytes": 7748,
+      "sha256": "8d04708c2a8842dcc644749f338a1954ef9087dc7bec63aa01ff6fbf1e02e694",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "backup-project.py",
+      "bytes": 8464,
+      "sha256": "6466b9378a34f54caa73be39ac9da0bc4d327b9945e5ff68eba10203a8a7f0a8",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "promote-canonical.py",
+      "bytes": 5634,
+      "sha256": "7bbe466df882517631c0fd92c6c98e329d32151c2a737b143e819a5f3b09ece5",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "release/verify-published-feed.py",
+      "bytes": 5055,
+      "sha256": "325c91f9811fdb4d80a9a25bdef1ac893a9488c3e421b6bac8d7fef8b98c679e",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "release/verify-live-program-download.py",
+      "bytes": 22312,
+      "sha256": "464508bf38d166df9e04f9fda8037ea1f2dc77da4e25273d5267c4e3c5719fea",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    }
+  ],
+  "checks": {
+    "eleven_helpers_hashes_match_final_preparation": true,
+    "all_helpers_parse_and_have_no_duplicate_literal_keys": true,
+    "template_revision_branch_and_root_namespace_r35": true,
+    "template_candidate_build_run_unbound": true,
+    "template_counts_examples35_registry57_associations126_priority53": true,
+    "retained_r34_test_filenames_and_schemas_match_actual_receipts": true,
+    "current_node_sources_exact_without_r35_html_or_fresh_run_claim": true,
+    "dossiers_zero_causal_replays_required_and_observed": true,
+    "blackout29_cases24_replays_and_dossiers29_cases_present": true,
+    "fresh_html_browser_reports27_and28_match_current_r35_bytes": true,
+    "seven_required_gates_same_source_build_html_before_mutation": true,
+    "finalizer_checks_loaded_node_hashes_against_worktree_and_commit": true,
+    "finalizer_requires_browser_exact_hash_and_no_page_errors": true,
+    "frozen_verifier_requires_one_revision35_proof_not_historical_r34": true,
+    "frozen_verifier_requires130_retained_commands134_current136_groups": true,
+    "accepted_r33_workflows_preserved_with85_step100_job": true,
+    "isolated_fresh_git_archive_build_and_exact_html_required": true,
+    "main_ci_requires_exact_push_repo_branch_source_run_build_native_controls_publish": true,
+    "diagnostic_requires14_checks_each_three_engines_native_file_same_source": true,
+    "observers_only_use_metadata_annotations_not_remote_raw_logs": true,
+    "live_data_native_transport_and_deck_reload_preservation_required": true,
+    "published_feed_requires_exact_immutable_manifest_and_committed_html": true,
+    "program_download_baseline_r33_to_r35_requires8_native_controls": true,
+    "normal_documentation_push_exact_branch_fetch_and_binding": true,
+    "global_html_only_replaces_accepted_r33_or_exact_r35_after_gates": true,
+    "atomic_readable_html_delivery_0644_and_alias_r35": true,
+    "old13_backup_files_rehashed_exact_r29_to_r33": true,
+    "new_backup35_only_bundle_restore_fsck_per_tracked_file_hashes": true,
+    "no_accepted_backup34_dependency": true,
+    "canonical_promotes_main33_to35_after_detaching_release_worktree": true,
+    "promotion_checks_four_html_files_index_clean_git_and_checkpoint": true,
+    "accepted_r33_seven_archived_documents_byte_exact": true,
+    "manual27_csv16_json_overview_three_flows_not_run": true,
+    "criteria29of32_c29_c30_c31_pending_provisional_score_no_new_global_percent": true,
+    "research_revision35_wrapper_hash_preserves_historical_capture_scope": true,
+    "r34_passed_ci_but_withdrawn_not_relabelled_accepted": true,
+    "selected_action_description_and_mirrorjade_partial_scope_documented": true,
+    "historical_estimate_remeasured_in_revision35_false": true,
+    "finalizer_restricts_evidence_and_docs_without_rebuilding_html": true
+  },
+  "checkCount": 39,
+  "sourceReceipts": {
+    "blackout-normal": {
+      "schema": "ygo-blackout-normal-r34/v1",
+      "cases": 29,
+      "replayWitnesses": 24,
+      "boundFiles": 26,
+      "reportSha256": "e050555614f7d4cfd465880b4f31008b885701640b69a8aa23e4a4eab6bf3c54",
+      "retainedSourcesStillExact": true,
+      "executedFreshByReviewer": false,
+      "htmlBuildBinding": null
+    },
+    "format-dossiers": {
+      "schema": "ygo-format-dossiers-r34/v1",
+      "cases": 29,
+      "replayWitnesses": 0,
+      "boundFiles": 12,
+      "reportSha256": "ac0ee459a26b375922ff49aea6e45c876c3f3bb8dd1d219080910d5f1214a1f6",
+      "retainedSourcesStillExact": true,
+      "executedFreshByReviewer": false,
+      "htmlBuildBinding": null
+    }
+  },
+  "browserReceipts": {
+    "blackout-browser.json": {
+      "schema": "ygo-blackout-r34-browser/v1",
+      "checks": 27,
+      "buildId": "90c69597d320c28436434d8d8d58385c2eb28fd05cecc13b87dd80a95ef49961",
+      "htmlSha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
+      "reportSha256": "09f360150ff7b7ba00c133d2f636ff331eb9a28756de46c9e2afdf3d9c69aff2",
+      "allReportedChecksPass": true
+    },
+    "format-dossiers-browser.json": {
+      "schema": "ygo-format-dossiers-r34-browser/v1",
+      "checks": 28,
+      "buildId": "90c69597d320c28436434d8d8d58385c2eb28fd05cecc13b87dd80a95ef49961",
+      "htmlSha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
+      "reportSha256": "c5614cc08cfc0864517130a7f621bc67a58f9e34bff9c4fadef32f95fdffdd48",
+      "allReportedChecksPass": true
+    }
+  },
+  "backupSubreview": {
+    "pass": true,
+    "protectedFilesVerified": 13,
+    "helperScriptsExecuted": false,
+    "blockingFindings": []
+  },
+  "blockingFindings": [],
+  "nonBlockingObservations": [
+    "Node receipts remain exact evidence of unchanged loaded sources; they are not retagged as fresh R35 executions or proof of HTML.",
+    "Test-definition schemas and filenames retain r34; fresh browser receipts bind R35 build and HTML bytes.",
+    "The source candidate and remote gates still need their actual immutable commit/run binding; this static review is not release acceptance.",
+    "R34 source94e339 passed CI136 and published the feed but remains withdrawn for delivery; accepted baseline and backups remain R33.",
+    "No actual screen-reader or physical-device evidence is created by these helpers."
+  ]
+}

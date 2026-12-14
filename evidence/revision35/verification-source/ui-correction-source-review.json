@@ -1,0 +1,26 @@
+{
+  "schema": "ygo-r35-ui-correction-source-review/v1",
+  "pass": true,
+  "sourceParent": "94e339c506aef57dcd348642f6b9c22b43b42779",
+  "closedFinding": "R34-VISUAL-01",
+  "uiSha256": "e851920a9bf5cb1c24f2c18ea9f35f985551505ece1fd27c2d7f4343fa4fe17b",
+  "oldBrowserChecksRetained": 21,
+  "newBrowserChecks": 27,
+  "allPriorCheckNamesAndOrderRetained": true,
+  "newActionDescriptionId": "ygoDuelActionDescription",
+  "rendering": "TEXT_CONTENT_MULTILINE",
+  "unchangedEngineFiles": [
+    "combo-engine.js",
+    "duel-phases.js",
+    "priority-chain.js",
+    "responses.js",
+    "blue-eyes-duel.js",
+    "swordsoul-blackout.js",
+    "format-dossiers.js",
+    "format-dossiers-ui.js",
+    "update-store.js"
+  ],
+  "htmlBoundFreshBrowserReportSha256": "09f360150ff7b7ba00c133d2f636ff331eb9a28756de46c9e2afdf3d9c69aff2",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false
+}

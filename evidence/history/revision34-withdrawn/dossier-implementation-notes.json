@@ -1,0 +1,72 @@
+{
+  "schema": "ygo-r34-dossier-implementation-notes/v1",
+  "implementationComplete": true,
+  "buildAndBrowserAcceptancePending": true,
+  "schemaVersion": "ygo-format-dossier/v1",
+  "authority": "USER_DECLARED_EVIDENCE_DOSSIER",
+  "changedFiles": [
+    {
+      "path": "src/app/format-dossiers.js",
+      "sha256": "e68f34c37e51a3b09ca1b802d6de5d8ab49d45dc8ac46420e53823cda0e42ced",
+      "bytes": 22561
+    },
+    {
+      "path": "src/app/format-dossiers-ui.js",
+      "sha256": "299045cb3129c8e08dd0b105f35d1db6ae15d2dac013233ade5953a9e7e1bbca",
+      "bytes": 15272
+    },
+    {
+      "path": "src/app/update-store.js",
+      "sha256": "e37355b319761cecc2e8167f964ceec2aef3066af334e2ca28f5ae08df4cb2d2",
+      "bytes": 12532
+    }
+  ],
+  "publicApi": [
+    "ready",
+    "preview",
+    "install",
+    "get",
+    "exportSnapshot",
+    "status",
+    "restore",
+    "rollback",
+    "template"
+  ],
+  "storageNamespace": "dossiers:<format>",
+  "storageWhitelistChange": "One extra OR condition allows dossiers:<the same ten POOL_FORMATS>; no shared pool/settings slot.",
+  "manifestOrder": [
+    "engine after format-pools.js",
+    "UI after format-editor.js"
+  ],
+  "timestampPrecision": "UTC Z or +00:00, optional 1..9 fractional digits, calendar/hour/minute/second validated; original text preserved. Other offsets intentionally not admitted by v1.",
+  "integrityScope": [
+    "Full dossier canonical fixed-key normalized payload hash excludes transport hashes, authority and false flags.",
+    "Actual imported string gets a separate SHA-256 over TextEncoder(inputString)/UTF-8; object input raw-byte hash is null.",
+    "Supplied retained source text must match its declared SHA-256 byte-for-byte; source hashes without retained text remain unchecked declarations.",
+    "Retained witness quotes and optional 1-based inclusive line ranges are checked against the retained source text.",
+    "Explicit selection requires candidate membership, nonnull CID, reason and a retained CID_PASSCODE witness mentioning exact CID/passcode numeric tokens. This is still a user declaration, not authentication."
+  ],
+  "contextPreservation": [
+    "Own format selector; no active deck-format selection.",
+    "No pool/current-context mutation or legal-pool projection.",
+    "No fetch of imported sources, no URL execution, source/entry content rendered via textContent."
+  ],
+  "securityBoundaries": [
+    "Pure JSON values, depth24/node100000/4MiB checks; getter/symbol/reserved-key/nonplain object rejection.",
+    "Strict fields and certification/authority rejection at any depth.",
+    "Opaque detached single-use preview tokens; CAS revision and storage integrity/semantic checks before writes.",
+    "Separate current/previous slots and explicit rollback; no ephemeral storage success fallback."
+  ],
+  "schemaLimits": {
+    "sources": 100,
+    "witnesses": 1000,
+    "entries": 5000,
+    "candidatePasscodesPerEntry": 1000,
+    "previewDisplayedSources": 20,
+    "previewDisplayedEntries": 40
+  },
+  "criteriaClosed": [],
+  "c29Closed": false,
+  "actualAssistiveOrPhysicalEvidenceAdded": false,
+  "competitiveScoreChanged": false
+}

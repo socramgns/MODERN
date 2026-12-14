@@ -1,0 +1,24 @@
+{
+  "schema": "ygo-r34-isolated-dossier-normalization-size-probe/v1",
+  "sourceSha256": "78a1050997ef12732a0f44be2e0c7197399b6cf99c09b704c8a6f2c17a1b3350",
+  "sourceUnchangedAtEnd": true,
+  "syntheticQA": true,
+  "htmlExecuted": false,
+  "sourceApisStubbedInIsolatedNode": true,
+  "existingTestsExecuted": false,
+  "networkRequests": 0,
+  "durableWrites": 0,
+  "inputBytes": 4194284,
+  "maxBytes": 4194304,
+  "preview": {
+    "pass": true,
+    "status": "DOSSIER_PREVIEW_READY",
+    "snapshotBytes": 4194707
+  },
+  "install": {
+    "pass": false,
+    "status": "DOSSIER_JSON_TOO_LARGE",
+    "error": "DOSSIER_JSON_TOO_LARGE"
+  },
+  "demonstratesReadyPreviewCannotInstallNormalizedSnapshot": true
+}

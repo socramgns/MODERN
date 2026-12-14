@@ -1,0 +1,184 @@
+{
+  "schema": "ygo-r34-blackout-reference-and-at-feasibility/v1",
+  "pass": true,
+  "passMeaning": "READ_ONLY_REFERENCE_AND_CAPABILITY_REVIEW_COMPLETED_NOT_PRODUCT_ACCEPTANCE",
+  "reviewedAtUtc": "2026-12-13T17:57:52.805886+00:00",
+  "worktree": "/workspace/MODERN-r34",
+  "acceptedBaselineDocumentationCommit": "6765c3411d0fad240c35b65083a07e95ea99de5f",
+  "candidateFrozen": false,
+  "sourceReadsMayPrecedeConcurrentR34Implementation": true,
+  "networkRequests": 0,
+  "retainedReferences": [
+    {
+      "path": "evidence/revision32/references/c14821890.lua",
+      "bytes": 2908,
+      "sha256": "7e626c2336f5c2ed201c898758395db72cd6b106bdada1d0fe2ab5533fcbd830",
+      "declaredSha256": "7e626c2336f5c2ed201c898758395db72cd6b106bdada1d0fe2ab5533fcbd830",
+      "matchesDeclaredSha256": true,
+      "originAuthenticatedInThisAudit": false,
+      "sourceRole": "SECONDARY_TECHNICAL_CARD_IMPLEMENTATION"
+    },
+    {
+      "path": "evidence/revision23/references/r23-priority-references/core/effect.cpp",
+      "bytes": 31958,
+      "sha256": "5d76eeafd10260bc2d25a2297a635dd14d166ba418e22188806b33ceca82fe03",
+      "declaredSha256": "5d76eeafd10260bc2d25a2297a635dd14d166ba418e22188806b33ceca82fe03",
+      "matchesDeclaredSha256": true,
+      "originAuthenticatedInThisAudit": false,
+      "sourceRole": "STORED_SECONDARY_TECHNICAL_SPEED_AND_ACTIVATION_IMPLEMENTATION"
+    },
+    {
+      "path": "src/data/cards.json",
+      "bytes": 8509365,
+      "sha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "declaredSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+      "matchesDeclaredSha256": true,
+      "originAuthenticatedInThisAudit": false,
+      "sourceRole": "TECHNICAL_PRINTED_TEXT_NOT_OFFICIAL_RULING_OR_ID_CERTIFICATION"
+    }
+  ],
+  "sourceReads": [
+    {
+      "path": "src/app/priority-chain.js",
+      "bytes": 41329,
+      "sha256AtAudit": "9d8edddb8efe2c78809a7916ee16119964083ff5db6d682cec282af9f495176a"
+    },
+    {
+      "path": "src/app/combo-engine.js",
+      "bytes": 94847,
+      "sha256AtAudit": "daf287129954ffd9319507f56c68228738165aa8197cf3d0fe71ae11a83fe9cd"
+    },
+    {
+      "path": "src/app/duel-phases.js",
+      "bytes": 40065,
+      "sha256AtAudit": "8c6b21c38a2c29b0a1e1d208692016ec4f475a06f44e63dba1f3db6316c0211f"
+    },
+    {
+      "path": "evidence/revision33/manual/C30-C31-protocolo-operador.md",
+      "bytes": 1189,
+      "sha256AtAudit": "bcb2d2826541d2272dcb0d8fa928f3b4b811f9e51b81848ba5e99b8948eff096"
+    }
+  ],
+  "reviewedConclusions": [
+    {
+      "id": "activation_target_group",
+      "reference": "evidence/revision32/references/c14821890.lua:30",
+      "conclusion": "Choose exactly three targetable on-field cards at activation: one face-up Wyrm monster controlled by the activating player and two cards controlled by the opponent. The own monster need not belong to the Swordsoul archetype. No face-up/type requirement is applied to opposing on-field cards by this filter.",
+      "notProven": "All game-wide targeting immunities or unsupported card-profile interactions."
+    },
+    {
+      "id": "activation_is_trap_card_speed_two",
+      "reference": "evidence/revision32/references/c14821890.lua:10",
+      "coreReference": "evidence/revision23/references/r23-priority-references/core/effect.cpp:694",
+      "conclusion": "The first effect is EFFECT_TYPE_ACTIVATE of a Normal Trap; archived get_speed assigns 2 to non-Counter Trap activation. This is a TRAP_CARD_ACTIVATION packet, distinct from the Spell Speed1 banished TRAP_EFFECT trigger."
+    },
+    {
+      "id": "no_printed_activation_cost",
+      "reference": "evidence/revision32/references/c14821890.lua:7",
+      "printedReference": "evidence/revision32/references/blackout-printed-catalogue-row.json",
+      "conclusion": "The retained script registers target and operation without an e1 cost function; the technical printed text has targeting before a semicolon, not a sacrifice/send/discard activation cost. Paying a later destruction-replacement cost must not be mislabeled as a Blackout activation cost."
+    },
+    {
+      "id": "two_independent_use_budgets",
+      "reference": "evidence/revision32/references/c14821890.lua:13",
+      "otherReference": "evidence/revision32/references/c14821890.lua:23",
+      "conclusion": "Destruction and banishment Token effects use separate name/player/turn budgets. The printed wording is use each effect once per turn; an activation-negated use remains consumed. This conclusion needs its own actual causal tests; this audit did not execute them."
+    },
+    {
+      "id": "resolution_target_relation",
+      "reference": "evidence/revision32/references/c14821890.lua:45",
+      "conclusion": "Resolution obtains the remaining related targets through Duel.GetTargetCards(e) and destroys the resulting group. It does not rerun the activation Wyrm/face-up/controller selection filter. A target leaving and returning is a new stay and must not be reacquired merely by the same UID. A controller/face-up/race change alone must not be confused with leaving the field.",
+      "implementationCaution": "P.helpers.sameStay compares controller, field index and zoneStay; H.move increments zoneStay for monster-to-monster control changes while preserving monsterStay. Direct reuse needs a narrower target-relation contract or explicit unsupported-scope boundary."
+    },
+    {
+      "id": "group_destruction",
+      "reference": "evidence/revision32/references/c14821890.lua:48",
+      "conclusion": "All surviving related targets are submitted in one Duel.Destroy group. Protection or one target leaving does not require the other targets to survive nor force an all-or-nothing result. Preserve simultaneous-destruction consequence collection and actual surviving target set."
+    },
+    {
+      "id": "replacement_composition_boundary",
+      "reference": "src/app/duel-phases.js:78",
+      "conclusion": "The baseline destruction transport allows a single registered destructionReplacement selection per event. Independent simultaneous replacement choices of both players must not be silently collapsed into one selection or sequential subset destructions. A reviewed multi-selection extension or an explicit pre-activation scope boundary is required. Spark and prior immunity are applied before replacement candidates in the baseline core."
+    },
+    {
+      "id": "mirrorjade_optional_consequence_boundary",
+      "reference": "src/app/duel-phases.js:67",
+      "conclusion": "The baseline optionalDepartureEvents explicitly emits OPTIONAL_EFFECT_DECLINED for an opposing Fusion-summoned Mirrorjade destroyed by the effect. This is a modeled declined branch; it is not proof of a new real simultaneous-trigger or Mirrorjade End Phase activation path. Do not claim the latter unless separately implemented and tested."
+    },
+    {
+      "id": "owner_destinations",
+      "reference": "src/app/combo-engine.js:54",
+      "conclusion": "H.move sends off-field destinations under item.ownerPlayer even when the current field controller differs. D.markSent passing a player option does not override that off-field owner rule. Initial stolen ownership can be tested with explicit physical declarations; unregistered mid-chain control edits are QA, not replay witnesses."
+    },
+    {
+      "id": "ordinary_set_trap_and_damage_scope",
+      "reference": "src/app/combo-engine.js:300",
+      "conclusion": "The existing atomic Normal Trap transport is closed to registered Impermanence/Compulsory cards and cannot simply be called for Blackout. A new priority-only adapter may use its own reviewed set-source rule (setTurn < current turn, retained physical column, face-down Normal Trap); no hand or same-turn-set exception is printed. The previous banished-trigger review is not a review of this new Normal Trap activation. Damage Step admission must follow the new adapter scope and remain distinct from the banished Trigger exemption discussed in R32."
+    }
+  ],
+  "officialTcgRulingsCertified": false,
+  "officialIdOrAvailabilityCertified": false,
+  "competitiveCertified": false,
+  "referenceOriginReauthenticated": false,
+  "causalTestsRunByThisAudit": false,
+  "buildOrCiRunByThisAudit": false,
+  "atFeasibility": {
+    "environmentId": "ccarenv_b64_Y2NhcmVudl9iYzE5ODE5NzJjNzQ4MTkxYTJmNDJlZDk1ZDU5NDllZQ",
+    "currentCloudStatusIndependentlyRead": true,
+    "observationsCurrent": true,
+    "observedPhase": "running",
+    "remoteDesktopEnabled": true,
+    "remoteDesktopState": "unknown",
+    "offeredDesktopControlToolFound": false,
+    "relatedOfferedToolNames": [
+      "mcp__codex_apps__cloud_environment_environment_status"
+    ],
+    "environmentFlagPresent": {
+      "DISPLAY": false,
+      "WAYLAND_DISPLAY": false,
+      "DBUS_SESSION_BUS_ADDRESS": false,
+      "AT_SPI_BUS_ADDRESS": false
+    },
+    "binaries": {
+      "orca": null,
+      "speech-dispatcher": null,
+      "spd-say": null,
+      "brltty": null,
+      "espeak": null,
+      "espeak-ng": null,
+      "festival": null,
+      "flite": null,
+      "xvfb-run": null,
+      "Xvfb": null,
+      "dbus-run-session": "/usr/bin/dbus-run-session",
+      "at-spi-bus-launcher": null,
+      "xdotool": null,
+      "chromium": "/usr/bin/chromium",
+      "firefox": null
+    },
+    "installedPathsExist": {
+      "/usr/local/bin/cloud-agent-browser-runtime": true,
+      "/opt/codex/marketplaces/openai-bundled/plugins/unified-computer-use/.codex-plugin/plugin.json": true,
+      "/usr/libexec/at-spi-bus-launcher": true
+    },
+    "interpretation": "The runtime/plugin installation and enabled capability do not establish a usable desktop-control channel or actual screen-reader operation in this chat. A DBus launcher and AT-SPI library are present, but no session/display/reader/speech service was observed. No screen reader or physical device was operated.",
+    "pluginActivationAttempted": false,
+    "packagesInstalled": false,
+    "desktopPolicyBypassAttempted": false,
+    "actualScreenReaderFlowPerformed": false,
+    "physicalDevicesTested": false,
+    "c30Status": "NOT_RUN_EXTERNAL_OPERATION_EVIDENCE_PENDING",
+    "c31Status": "NOT_RUN_PHYSICAL_DEVICE_EVIDENCE_PENDING",
+    "manualTemplateMustRemainNotRun": true,
+    "criteriaClosed": [],
+    "manualReference": "evidence/revision33/manual/C30-C31-protocolo-operador.md",
+    "manualInstruction": "Registrar anuncios literales, foco, resultado observado, evidencia y fallo abierto. Mantener NOT_RUN en todo lo no ejecutado."
+  },
+  "warningsSentTo": [
+    "/root",
+    "/root/r34_blackout_engine",
+    "/root/r34_blackout_tests"
+  ],
+  "repositoryFilesModified": [],
+  "acceptanceOrBackupFilesModified": []
+}

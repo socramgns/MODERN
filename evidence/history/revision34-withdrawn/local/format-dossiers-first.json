@@ -1,0 +1,126 @@
+{
+  "schema": "ygo-format-dossiers-r34/v1",
+  "pass": false,
+  "total": 26,
+  "tests": [
+    {
+      "name": "Preview hashes the exact imported UTF-8 text and never installs or changes deck, context or pool",
+      "pass": true
+    },
+    {
+      "name": "Installation persists a detached, integrity-bound dossier while candidates and unknowns stay unknown",
+      "pass": true
+    },
+    {
+      "name": "Opaque preview tokens capture detached contents, cannot be forged and are consumed once",
+      "pass": true
+    },
+    {
+      "name": "A declaration with a body keeps a checked hash but creates no official identity or legal pool",
+      "pass": true
+    },
+    {
+      "name": "Export round trips under a fresh service and tampering with contents or either content digest is rejected",
+      "pass": true
+    },
+    {
+      "name": "Canonical candidate and witness-reference order is stable, while dossier row order remains meaningful",
+      "pass": true
+    },
+    {
+      "name": "Explicit passcode choice requires a supplied hashed mapping witness and remains only user declared",
+      "pass": true
+    },
+    {
+      "name": "A selected passcode cannot be inferred from a name, sole candidate, absent CID, missing reason or unrelated witness",
+      "pass": true
+    },
+    {
+      "name": "Five retained publisher printing observations preserve candidate-only passcodes and unknown jurisdiction",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: DOSSIER_TIMESTAMP_INVALID: source.retrievedAt\n\nfalse !== true\n\n    at install (/workspace/MODERN-r34/tests/format_dossiers_r34.cjs:51:64)\n    at async /workspace/MODERN-r34/tests/format_dossiers_r34.cjs:95:77\n    at async test (/workspace/MODERN-r34/tests/format_dossiers_r34.cjs:55:42)\n    at async /workspace/MODERN-r34/tests/format_dossiers_r34.cjs:94:2"
+    },
+    {
+      "name": "A retained real publisher source body can be rehashed without promoting a passcode or jurisdiction",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: DOSSIER_TIMESTAMP_INVALID: source.retrievedAt\n\nfalse !== true\n\n    at /workspace/MODERN-r34/tests/format_dossiers_r34.cjs:99:241\n    at async test (/workspace/MODERN-r34/tests/format_dossiers_r34.cjs:55:42)\n    at async /workspace/MODERN-r34/tests/format_dossiers_r34.cjs:98:2"
+    },
+    {
+      "name": "A declared source digest without its body is preserved without invented verification or fetched content",
+      "pass": true
+    },
+    {
+      "name": "Supplied source bodies, witness quotes and declared line ranges must agree exactly",
+      "pass": true
+    },
+    {
+      "name": "Malformed dates and publication after capture are rejected, but historical or future observations are not availability decisions",
+      "pass": true
+    },
+    {
+      "name": "Duplicate IDs, invalid exact CIDs, candidate IDs and dangling witness references cannot reach storage",
+      "pass": true
+    },
+    {
+      "name": "Executable properties, reserved keys, unknown fields and excessive depth/size are rejected without execution",
+      "pass": true
+    },
+    {
+      "name": "Imported authority, official, current, completeness and competitive certification claims never become trusted",
+      "pass": true
+    },
+    {
+      "name": "Unknown envelope versions, cross-format options and malformed URLs are rejected before any install",
+      "pass": true
+    },
+    {
+      "name": "Concurrent captured previews and independent tabs cannot overwrite a newer durable revision",
+      "pass": true
+    },
+    {
+      "name": "Quota-aborted commit preserves live dossier, both durable slots and active deck/context/pools",
+      "pass": true
+    },
+    {
+      "name": "Fresh service restores format-separated durable dossiers and rollback only exchanges that dossier history",
+      "pass": true
+    },
+    {
+      "name": "A corrupt outer current is not promoted, while verified previous is explicitly recoverable",
+      "pass": true
+    },
+    {
+      "name": "A semantically corrupt current with a rebound outer digest cannot overwrite the good previous",
+      "pass": true
+    },
+    {
+      "name": "A semantically invalid previous remains unavailable even if the storage envelope hash is rebound",
+      "pass": true
+    },
+    {
+      "name": "Stale rollback precondition cannot replace the newer current and a fresh revision succeeds",
+      "pass": true
+    },
+    {
+      "name": "Missing durable storage or SHA capability cannot claim a successful temporary installation",
+      "pass": true
+    },
+    {
+      "name": "Dossier channel whitelist cannot touch restriction/pool channels or admit arbitrary channel suffixes",
+      "pass": true
+    }
+  ],
+  "witnesses": [],
+  "scope": {
+    "dossierTransportOnly": true,
+    "syntheticFixturesClearlySeparated": true,
+    "retainedFiveCidFixtureDoesNotReauthenticateSources": true,
+    "indexedDbDouble": true,
+    "nativeBrowserTest": false,
+    "htmlBuildBinding": null,
+    "officialRulesCertified": false,
+    "competitiveCertified": false,
+    "physicalDevicesTested": false,
+    "assistiveTechnologyTested": false
+  }
+}

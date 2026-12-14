@@ -1,0 +1,11 @@
+# Candidato R34 retirado: 94e339
+
+Este archivo conserva los bytes de evidencia del primer candidato R34. El CI principal 49174211639 terminó con éxito y aprobó 136/136 grupos para la fuente 94e339c506aef57dcd348642f6b9c22b43b42779, build d25214a1592b7e0d47f7a89933ca3660a5554d8e0ec422ee340bd04239a1afb1, HTML SHA-256 bc3c0bb62c55c4793c6d7a2f0713fbf15c34bd958774d34cf55e528cc65d57f6, 9.455.110 bytes. El diagnóstico 49174285017 también pasó sus controles vinculados.
+
+El candidato se rechazó para entrega por R34-VISUAL-01, un P2 demostrado: en una pantalla virtual de 320 px, tres combinaciones legales de objetivos de Blackout se muestran con el mismo prefijo recortado incluso al abrir el selector; falta una descripción completa de la acción seleccionada. Un CI aprobado no convierte este candidato en una entrega aceptada. No se finalizó la documentación de entrega ni se creó un recibo de entrega o un respaldo R34 mediante este archivo.
+
+Se intentó cancelar la ejecución, pero la acción no se ejecutó: la revisión automática de aprobación no pudo completarse por un límite de uso. Ese fallo de revisión no fue una determinación de que la acción fuera insegura. La ejecución conservada terminó SUCCESS; no se presenta como cancelada ni como una batería fallida. El trabajo publicador del CI también terminó con éxito, pero aquí no hay una comprobación separada de bytes del feed ni de descarga real que autorice una entrega.
+
+Los recibos Node, navegador, reconstrucción, datos, revisiones y capturas mantienen sus fechas, ámbitos y resultados originales, incluidos los intentos fallidos históricos. Las pruebas de navegador usan equipos virtuales: no acreditan lector de pantalla ni dispositivos físicos. C29/C30/C31 siguen abiertos y la puntuación competitiva permanece provisional.
+
+El manifiesto vincula cada archivo copiado y los metadatos de este archivo. Los hashes prueban integridad, no autenticidad retroactiva. Los originales permanecen en sus rutas para que el agente principal prepare otro candidato; este archivo no ejecuta helpers ni reemplaza aceptación, fuentes, HTML o respaldos. Los archivos se dejaron en modo de solo lectura; no se atribuye un atributo de inmutabilidad del sistema de archivos.

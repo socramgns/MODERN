@@ -1,0 +1,27 @@
+{
+  "schema": "ygo-r35-retained-source-checks/v1",
+  "pass": true,
+  "scope": "UNCHANGED_LOADED_NODE_SOURCES_NOT_R35_HTML_OR_NEW_EXECUTIONS",
+  "retainedFrom": "R34_candidate_preparation",
+  "suites": [
+    {
+      "suite": "blackout-normal",
+      "cases": 29,
+      "replayWitnesses": 24,
+      "allLoadedSourcesAndTestsStillByteExact": true,
+      "sourceReportRetainedByteExact": true,
+      "htmlBuildBinding": null,
+      "reportSha256": "e050555614f7d4cfd465880b4f31008b885701640b69a8aa23e4a4eab6bf3c54"
+    },
+    {
+      "suite": "format-dossiers",
+      "cases": 29,
+      "replayWitnesses": 0,
+      "allLoadedSourcesAndTestsStillByteExact": true,
+      "sourceReportRetainedByteExact": true,
+      "htmlBuildBinding": null,
+      "reportSha256": "ac0ee459a26b375922ff49aea6e45c876c3f3bb8dd1d219080910d5f1214a1f6"
+    }
+  ],
+  "notRetaggedAsFreshRuns": true
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "ygo-r34-native-select-visual-followup/v1",
+  "buildId": "d25214a1592b7e0d47f7a89933ca3660a5554d8e0ec422ee340bd04239a1afb1",
+  "htmlSha256": "bc3c0bb62c55c4793c6d7a2f0713fbf15c34bd958774d34cf55e528cc65d57f6",
+  "viewportWidth": 320,
+  "physicalDevice": false,
+  "existingSuitesRerun": false,
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "captures": [
+    "/workspace/r34-validation/visual-review/mobile-virtual-blackout-instructions.png",
+    "/workspace/r34-validation/visual-review/mobile-virtual-blackout-expanded-select.png"
+  ],
+  "instructionsText": "Blackout normal: tres objetivos y destrucción\nEl campo y la colocación de Blackout en el turno anterior son supuestos declarados. El ejemplo no acredita esas jugadas previas ni ejecuta ninguna acción automáticamente.\nActiva Blackout desde su Zona de Mágicas y Trampas. Elige como tres objetivos tu Mo Ye, que es Wyrm, y las dos cartas rivales Aleister y Blue-Eyes. Seleccionar el Wyrm no es sacrificarlo ni pagar un coste.\nTras activar, Blackout queda boca arriba y los tres objetivos siguen en el campo mientras se esperan respuestas. Su uso por nombre y jugador ya se ha consumido.\nCede prioridad con ambos jugadores y resuelve Blackout. Las tres copias se destruyen por el mismo efecto; el efecto no depende de que se destruyan necesariamente las tres. La Trampa se envía al Cementerio al terminar.\nCierra la ventana posterior cediendo con ambos jugadores. Comprueba las cuatro copias en sus Cementerios, sin descarte de coste y sin activar el efecto de Ficha: Blackout no fue desterrada.\nPasa a End Phase para cumplir el objetivo del panel. Ese objetivo sólo indica la fase; la destrucción de las copias concretas se comprueba en el estado y en la traza de Blackout.\nDeshaz para recuperar las mismas copias y vuelve a ejecutar. Exporta y reanuda la línea para comprobar su reproducción. Negación, protección y cartas que dejan el campo pueden cambiar el resultado; este ejemplo muestra la resolución sin respuesta.",
+  "optionText": [
+    "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: Aleister the Invoker, Blue-Eyes White Dragon · Swordsoul Blackout · jugador 1"
+  ],
+  "actionHasTitle": null,
+  "capturePass": true
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "ygo-r34-release-helper-preparation/v1",
+  "pass": true,
+  "releaseScriptsExecuted": false,
+  "candidateBindingCreated": false,
+  "candidateResultCopiedOrRetagged": false,
+  "checks": {
+    "eleven_helpers_prepared": true,
+    "no_source_binding_created": true,
+    "no_acceptance_or_release_receipts_created": true,
+    "unbound_template_real_counts_pending": true,
+    "frozen_prior130_current134_groups136": true,
+    "download_baseline_r33_exact": true,
+    "no_early_global_html_write": true,
+    "normal_push_exact_fetch_preserved": true,
+    "new_backup_only_and_old13_bound": true,
+    "manual_27_csv_16_overview_not_run": true,
+    "dossiers_zero_causal_replay_explicit": true,
+    "node_sources_not_html_and_native_browser_exact": true,
+    "promotion_separate_and_checkpoint_aligned": true
+  },
+  "files": [
+    {
+      "path": "await-publication.py",
+      "bytes": 778,
+      "sha256": "439b35820eb073c303da1cfbbfde0c96d1bee6b5bb616cb0358c88ce330ddb29",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "backup-project.py",
+      "bytes": 8464,
+      "sha256": "4602fc43551fbd4398f0ff35571df2e50035be38cf620f71e67f103d5960ade7",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "finalize-docs.py",
+      "bytes": 27430,
+      "sha256": "9d667eb8f1e52d4ce19d7fd656c51a0d1fe761fb719904f45d768e85e0fdab0b",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "finish-accepted.py",
+      "bytes": 7591,
+      "sha256": "59f7251acd303cbb98c85c4f479ceed3d8e45c45ec1906bb1773a527ac42ec33",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "live-data.py",
+      "bytes": 7204,
+      "sha256": "ce77397243b7ac5b8633b72b7d942314e127e66830c4c2bfdf95f633378fc8df",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "observe-ci.py",
+      "bytes": 6826,
+      "sha256": "b8d741d4482707747912885558c215e76e89bddb129275771feb993dbfe53168",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "observe-diagnostic.py",
+      "bytes": 4213,
+      "sha256": "9918ddfce505e351eeae162d3f7b7ef73f04d2c312183d421be4cab78b125a0f",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "promote-canonical.py",
+      "bytes": 5634,
+      "sha256": "076b4277431fbaf663202dd473307ff414d87b47c19f51015d2cf84ca08548c7",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "release/verify-live-program-download.py",
+      "bytes": 22312,
+      "sha256": "88b6623b63a0c901c4f581a1dc0e3e29f647fd5ac450fa07ee672f4e298f0c76",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "release/verify-published-feed.py",
+      "bytes": 5055,
+      "sha256": "85b359d1919179c7e59d5c6b61ae2908113f43f4910d12b99f745de2282e24c6",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    },
+    {
+      "path": "verify-frozen.py",
+      "bytes": 5301,
+      "sha256": "76a738e4c0056d53c44d7171e2339f66527e4767dad056f09090958c32b1597b",
+      "syntaxPass": true,
+      "duplicateLiteralDictionaryKeys": []
+    }
+  ]
+}

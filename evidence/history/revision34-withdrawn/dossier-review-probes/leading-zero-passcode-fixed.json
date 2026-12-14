@@ -1,0 +1,50 @@
+{
+  "schema": "ygo-r34-isolated-dossier-leading-zero-fixed-probe/v1",
+  "pass": true,
+  "sourceSha256": "78a1050997ef12732a0f44be2e0c7197399b6cf99c09b704c8a6f2c17a1b3350",
+  "sourceUnchangedAtEnd": true,
+  "syntheticQA": true,
+  "htmlExecuted": false,
+  "sourceApisStubbedInIsolatedNode": true,
+  "existingTestsExecuted": false,
+  "networkRequests": 0,
+  "durableWrites": 0,
+  "cases": [
+    {
+      "name": "eight_digit_padding",
+      "expectedPass": true,
+      "actualPass": true,
+      "status": "DOSSIER_PREVIEW_READY",
+      "checkPass": true
+    },
+    {
+      "name": "decimal",
+      "expectedPass": true,
+      "actualPass": true,
+      "status": "DOSSIER_PREVIEW_READY",
+      "checkPass": true
+    },
+    {
+      "name": "wrong_nine_digit_prefix",
+      "expectedPass": false,
+      "actualPass": false,
+      "status": "DOSSIER_EXPLICIT_SELECTION_EVIDENCE_REQUIRED",
+      "checkPass": true
+    },
+    {
+      "name": "wrong_suffix",
+      "expectedPass": false,
+      "actualPass": false,
+      "status": "DOSSIER_EXPLICIT_SELECTION_EVIDENCE_REQUIRED",
+      "checkPass": true
+    },
+    {
+      "name": "wrong_cid_numeric_token",
+      "expectedPass": false,
+      "actualPass": false,
+      "status": "DOSSIER_EXPLICIT_SELECTION_EVIDENCE_REQUIRED",
+      "checkPass": true
+    }
+  ],
+  "resolvesOriginalProbe": "/workspace/r34-validation/dossier-review-probes/leading-zero-passcode.json"
+}

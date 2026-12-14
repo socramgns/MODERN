@@ -1,0 +1,617 @@
+{
+  "schema": "ygo-r34-withdrawn-evidence-manifest/v1",
+  "scope": "ARCHIVE_INTEGRITY_NOT_RELEASE_ACCEPTANCE",
+  "candidateAccepted": false,
+  "sourceCommit": "94e339c506aef57dcd348642f6b9c22b43b42779",
+  "buildId": "d25214a1592b7e0d47f7a89933ca3660a5554d8e0ec422ee340bd04239a1afb1",
+  "htmlSha256": "bc3c0bb62c55c4793c6d7a2f0713fbf15c34bd958774d34cf55e528cc65d57f6",
+  "archivedAt": "2026-12-14T03:44:03.438069+00:00",
+  "files": [
+    {
+      "path": "CONTINUACION_R34.json",
+      "sourcePath": "/workspace/r34-validation/CONTINUACION_R34.json",
+      "bytes": 2299,
+      "sha256": "c5e966bf89b8ad5259cbd69a8a56f802eadf99f88ca7e47aa00c3e3afe122dab"
+    },
+    {
+      "path": "RELEASE_HELPERS_README.md",
+      "sourcePath": "/workspace/r34-validation/RELEASE_HELPERS_README.md",
+      "bytes": 7780,
+      "sha256": "b9fb8de622b23fd002746be26d6b858e81d062aea567e28c3dbdb870101c074b"
+    },
+    {
+      "path": "assistive-setup-feasibility.json",
+      "sourcePath": "/workspace/r34-validation/assistive-setup-feasibility.json",
+      "bytes": 370,
+      "sha256": "58adb5a9426a446fb3d77b4210d44fcc4025a4e37024f21b5aa49bc3d0c7a1bd"
+    },
+    {
+      "path": "await-canonical-promotion.log",
+      "sourcePath": "/workspace/r34-validation/await-canonical-promotion.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "await-publication.log",
+      "sourcePath": "/workspace/r34-validation/await-publication.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-output.json",
+      "sourcePath": "/workspace/r34-validation/build-output.json",
+      "bytes": 8680,
+      "sha256": "91c16151f12d1cc09fa27549d16a8c7c5543ae93ba6b5d364e8a9b2377827b26"
+    },
+    {
+      "path": "candidate-binding-preparation.json",
+      "sourcePath": "/workspace/r34-validation/candidate-binding-preparation.json",
+      "bytes": 1971,
+      "sha256": "a367c965ea35ce025b91ff35ccd9cb014e1cb70b90e9541c6e0500870ed319f3"
+    },
+    {
+      "path": "ci/acceptance.json",
+      "sourcePath": "/workspace/r34-validation/ci/acceptance.json",
+      "bytes": 2191,
+      "sha256": "deafb568fe594a3c565e0a95ccc67b7b1e80b1c2e26511e1b4c88488f52881da"
+    },
+    {
+      "path": "ci/annotations.json",
+      "sourcePath": "/workspace/r34-validation/ci/annotations.json",
+      "bytes": 5182,
+      "sha256": "27a89a5c4060894c2786fd6dd6ddf53d6a087214268581a36aa2c81b41b7c6a0"
+    },
+    {
+      "path": "ci/check.json",
+      "sourcePath": "/workspace/r34-validation/ci/check.json",
+      "bytes": 3790,
+      "sha256": "27af6994cf3581364a42f18b69464138bac22621b5556462a454026068f72a5b"
+    },
+    {
+      "path": "ci/jobs.json",
+      "sourcePath": "/workspace/r34-validation/ci/jobs.json",
+      "bytes": 9852,
+      "sha256": "7dd3ec0890f26bb5084ec993de980f1f8278078ae2cf90cf881526752cb5c44e"
+    },
+    {
+      "path": "ci/run.json",
+      "sourcePath": "/workspace/r34-validation/ci/run.json",
+      "bytes": 13277,
+      "sha256": "e6200f446217e44385ec2534048ac2bd1a7d36bbdbf39f5d411d8b89afd88106"
+    },
+    {
+      "path": "diagnostic-source.json",
+      "sourcePath": "/workspace/r34-validation/diagnostic-source.json",
+      "bytes": 2072,
+      "sha256": "60663075d917c69c2faa0fd31f23708b1f01d693df8f447c203bd8329672f63f"
+    },
+    {
+      "path": "diagnostic/acceptance.json",
+      "sourcePath": "/workspace/r34-validation/diagnostic/acceptance.json",
+      "bytes": 3789,
+      "sha256": "d7fb19f12daf359d7ae527646a6314a421ebd07f57949fc252195becef3ea3ad"
+    },
+    {
+      "path": "diagnostic/annotations.json",
+      "sourcePath": "/workspace/r34-validation/diagnostic/annotations.json",
+      "bytes": 4918,
+      "sha256": "a8adceeaf006ade5e06e042c0910f37ef53fb58f0afc1d5957ff1eff54b307d5"
+    },
+    {
+      "path": "diagnostic/jobs.json",
+      "sourcePath": "/workspace/r34-validation/diagnostic/jobs.json",
+      "bytes": 6417,
+      "sha256": "525a8f6e20bc07c0b3c1838c57cc919c5ca3e1aad47649c99ebf1ab430ece888"
+    },
+    {
+      "path": "diagnostic/run.json",
+      "sourcePath": "/workspace/r34-validation/diagnostic/run.json",
+      "bytes": 13270,
+      "sha256": "cc5137c845e7a7e2e6a8aca62dbb2f59e3c8c9adfd9c6a526fad7680256affae"
+    },
+    {
+      "path": "dossier-contract.json",
+      "sourcePath": "/workspace/r34-validation/dossier-contract.json",
+      "bytes": 2112,
+      "sha256": "48fe28510e8f8767085facaff5e9fa19ddc0064046b45c127ec3bd616909fbc0"
+    },
+    {
+      "path": "dossier-implementation-notes.json",
+      "sourcePath": "/workspace/r34-validation/dossier-implementation-notes.json",
+      "bytes": 3129,
+      "sha256": "5c6c9890d17f9b5d00477e1cf3194d62051ebf5629f83707ebd39a0d621d3e97"
+    },
+    {
+      "path": "dossier-review-probes/leading-zero-passcode-fixed-final.cjs",
+      "sourcePath": "/workspace/r34-validation/dossier-review-probes/leading-zero-passcode-fixed-final.cjs",
+      "bytes": 2680,
+      "sha256": "d922d668c40b939bb024e1347f35d32882fe0cc7b9f204e5cf9f360bff5bb956"
+    },
+    {
+      "path": "dossier-review-probes/leading-zero-passcode-fixed-final.json",
+      "sourcePath": "/workspace/r34-validation/dossier-review-probes/leading-zero-passcode-fixed-final.json",
+      "bytes": 1407,
+      "sha256": "6848ed8e4eef5875683769207bb5476e4c217d5a917cc1b858e14bc7900febe3"
+    },
+    {
+      "path": "dossier-review-probes/leading-zero-passcode-fixed.cjs",
+      "sourcePath": "/workspace/r34-validation/dossier-review-probes/leading-zero-passcode-fixed.cjs",
+      "bytes": 2674,
+      "sha256": "af29636ae8f0e79a1cca653a8fd3fa27831cf6df9a1fd9d325d92f096270d159"
+    },
+    {
+      "path": "dossier-review-probes/leading-zero-passcode-fixed.json",
+      "sourcePath": "/workspace/r34-validation/dossier-review-probes/leading-zero-passcode-fixed.json",
+      "bytes": 1407,
+      "sha256": "da9181800698ec96bf1975cb2f329f02493097dc993674c549e7a3fb0115b170"
+    },
+    {
+      "path": "dossier-review-probes/leading-zero-passcode.cjs",
+      "sourcePath": "/workspace/r34-validation/dossier-review-probes/leading-zero-passcode.cjs",
+      "bytes": 2373,
+      "sha256": "c16f65a95e51d74167dcde9753dc2ceede98bc67695f44f031d85935e3c19dd4"
+    },
+    {
+      "path": "dossier-review-probes/leading-zero-passcode.json",
+      "sourcePath": "/workspace/r34-validation/dossier-review-probes/leading-zero-passcode.json",
+      "bytes": 654,
+      "sha256": "deeedc51cd7946b95d9fbffdf840e4ec3ace6a6fe274ebe233b981da6914090c"
+    },
+    {
+      "path": "dossier-review-probes/normalization-size-boundary-fixed.cjs",
+      "sourcePath": "/workspace/r34-validation/dossier-review-probes/normalization-size-boundary-fixed.cjs",
+      "bytes": 3344,
+      "sha256": "3d6bf4e51e081ac92a4fe0395a5d910acfcb90d8f57425c59741e806219df282"
+    },
+    {
+      "path": "dossier-review-probes/normalization-size-boundary-fixed.json",
+      "sourcePath": "/workspace/r34-validation/dossier-review-probes/normalization-size-boundary-fixed.json",
+      "bytes": 1054,
+      "sha256": "2e85fa6c8f2f14b29045d95a243ce8d419b0bf4b8008a644b97bac1f7fb837b7"
+    },
+    {
+      "path": "dossier-review-probes/normalization-size-boundary.cjs",
+      "sourcePath": "/workspace/r34-validation/dossier-review-probes/normalization-size-boundary.cjs",
+      "bytes": 2362,
+      "sha256": "3285e67b051d2e3422bcd8c5aa4bc134dde00de7300f666745b742198f462715"
+    },
+    {
+      "path": "dossier-review-probes/normalization-size-boundary.json",
+      "sourcePath": "/workspace/r34-validation/dossier-review-probes/normalization-size-boundary.json",
+      "bytes": 698,
+      "sha256": "ffd327f7908cf69400e129a16254355645b517a8a104c3601e033cdf2c3242e8"
+    },
+    {
+      "path": "dossiers-independent-subreview.json",
+      "sourcePath": "/workspace/r34-validation/dossiers-independent-subreview.json",
+      "bytes": 4750,
+      "sha256": "8562fcd37d9f01e035e9f05a4bc79037092957127a5f1a71efd521cac20c57f9"
+    },
+    {
+      "path": "example-menu-test-preservation.json",
+      "sourcePath": "/workspace/r34-validation/example-menu-test-preservation.json",
+      "bytes": 3299,
+      "sha256": "12b35783c1ab9ee81176f9d9bcd54854f5cde21bf1172472228e7f768091c44b"
+    },
+    {
+      "path": "finish-accepted.log",
+      "sourcePath": "/workspace/r34-validation/finish-accepted.log",
+      "bytes": 451,
+      "sha256": "c06b4ea739a35a95072ae332b4404316232817ed4c00139a8b39a97a4e1925ae"
+    },
+    {
+      "path": "frozen-source-review.json",
+      "sourcePath": "/workspace/r34-validation/frozen-source-review.json",
+      "bytes": 33055,
+      "sha256": "a586f81826daf736fcdc29ae4ba9eb60605e31b4bee04aa886d1aeba13c5d572"
+    },
+    {
+      "path": "independent-feature-review.json",
+      "sourcePath": "/workspace/r34-validation/independent-feature-review.json",
+      "bytes": 5829,
+      "sha256": "c9edd28ee031d8d84f0ba4961ecae384e3de1bc6b2f270a74acdbb61b39dfc0b"
+    },
+    {
+      "path": "live-data.log",
+      "sourcePath": "/workspace/r34-validation/live-data.log",
+      "bytes": 286,
+      "sha256": "d71123f9383865a378debcf5018c0442ca741552e441a7d3c237c3326e1266c0"
+    },
+    {
+      "path": "live-technical-data.json",
+      "sourcePath": "/workspace/r34-validation/live-technical-data.json",
+      "bytes": 1259714,
+      "sha256": "69336e18ab0c96d2043e6187983211e2ce4c37508d787b67516e2ea89b822019"
+    },
+    {
+      "path": "local/blackout-browser.json",
+      "sourcePath": "/workspace/r34-validation/local/blackout-browser.json",
+      "bytes": 2951,
+      "sha256": "d772a7ad924ca378995f18472598df2f185104adc6ebc58555ba80877d81c065"
+    },
+    {
+      "path": "local/blackout-browser.log",
+      "sourcePath": "/workspace/r34-validation/local/blackout-browser.log",
+      "bytes": 1607,
+      "sha256": "9f85174cacc49cb921cfa065f250f8e36c2e64067d5583cc4ca0228ac0c3e6a1"
+    },
+    {
+      "path": "local/blackout-normal-first-source-binding.json",
+      "sourcePath": "/workspace/r34-validation/local/blackout-normal-first-source-binding.json",
+      "bytes": 3351,
+      "sha256": "293d2d8e8d6edde95b91c7bd35b7b7542f406bb38448fa3d94e8c442f85137be"
+    },
+    {
+      "path": "local/blackout-normal-first.json",
+      "sourcePath": "/workspace/r34-validation/local/blackout-normal-first.json",
+      "bytes": 11976,
+      "sha256": "90b87848776de541cbe3be7bbbea96f9f2c7b523b4ef1de3c8874888e9659fc8"
+    },
+    {
+      "path": "local/blackout-normal-first.log",
+      "sourcePath": "/workspace/r34-validation/local/blackout-normal-first.log",
+      "bytes": 1333,
+      "sha256": "f842f1a6a922ef83049b4820a2f9416f0d203393cf7ac2c74ac521d1ffe1811e"
+    },
+    {
+      "path": "local/blackout-normal-second-source-binding.json",
+      "sourcePath": "/workspace/r34-validation/local/blackout-normal-second-source-binding.json",
+      "bytes": 3352,
+      "sha256": "91006647a2a835d4f7bf2913b451afa0e1e30c42bca223c640d29554d55bdeb3"
+    },
+    {
+      "path": "local/blackout-normal-second.json",
+      "sourcePath": "/workspace/r34-validation/local/blackout-normal-second.json",
+      "bytes": 13241,
+      "sha256": "a42e1db5b1bc860dbe2008342198710c48291552338b6c088c965e9e2d3afdd5"
+    },
+    {
+      "path": "local/blackout-normal-second.log",
+      "sourcePath": "/workspace/r34-validation/local/blackout-normal-second.log",
+      "bytes": 1891,
+      "sha256": "bf8a9de9371f0a6767307c7d5e39af603fdddd496827d5488dcad110f82ff3ef"
+    },
+    {
+      "path": "local/blackout-normal-source-binding.json",
+      "sourcePath": "/workspace/r34-validation/local/blackout-normal-source-binding.json",
+      "bytes": 3344,
+      "sha256": "9842e3b6e8696e168301bc9b19dd010ba6b5762df3da9afc4e633b1563269ee7"
+    },
+    {
+      "path": "local/blackout-normal.json",
+      "sourcePath": "/workspace/r34-validation/local/blackout-normal.json",
+      "bytes": 12309,
+      "sha256": "e050555614f7d4cfd465880b4f31008b885701640b69a8aa23e4a4eab6bf3c54"
+    },
+    {
+      "path": "local/blackout-normal.log",
+      "sourcePath": "/workspace/r34-validation/local/blackout-normal.log",
+      "bytes": 225,
+      "sha256": "75e0627b5ee3d049f9c49a7430f26526ed7cf0c37eb169172a5f6f61ecfe38b7"
+    },
+    {
+      "path": "local/built-html-inspection.json",
+      "sourcePath": "/workspace/r34-validation/local/built-html-inspection.json",
+      "bytes": 4002,
+      "sha256": "ca2f22c086feca98402cf55ef54ee5b2a6cfbaad5bb85723ef9e6f01b59ad5cf"
+    },
+    {
+      "path": "local/development/initial-build-output.json",
+      "sourcePath": "/workspace/r34-validation/local/development/initial-build-output.json",
+      "bytes": 8680,
+      "sha256": "f9bad2b86ee8d4f36a75e338c1b01a67af8a3c9970d3d7635f0a3158aa379c3d"
+    },
+    {
+      "path": "local/format-dossiers-browser.json",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers-browser.json",
+      "bytes": 4218,
+      "sha256": "837120d05fd0f372f31b147ea33f4ffd73d7ca0946c232cb223c80f379fe0c28"
+    },
+    {
+      "path": "local/format-dossiers-browser.log",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers-browser.log",
+      "bytes": 2138,
+      "sha256": "2afb62a4a6c8924d027e2140c180b3c80daf4e12aae4fdb48ed811288134ce5b"
+    },
+    {
+      "path": "local/format-dossiers-final.log",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers-final.log",
+      "bytes": 3260,
+      "sha256": "b97327f90b51efccf63df2e2ea48f0543fd7a204797b8ca3a7525a382988aa29"
+    },
+    {
+      "path": "local/format-dossiers-first-binding.json",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers-first-binding.json",
+      "bytes": 1295,
+      "sha256": "346cf4ec4ac58310bdbf435bc5c11744a15b108c3c61561f61ed67f9f58aaadd"
+    },
+    {
+      "path": "local/format-dossiers-first.json",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers-first.json",
+      "bytes": 5137,
+      "sha256": "ba6b677f55fc76c89b7b4fec698ce819b642ecd441545e196e17bd3829ba7fbe"
+    },
+    {
+      "path": "local/format-dossiers-second-binding.json",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers-second-binding.json",
+      "bytes": 1295,
+      "sha256": "175d90337ee663f8548bb64765437b1311f26f818740247891038ca919db5d47"
+    },
+    {
+      "path": "local/format-dossiers-second.json",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers-second.json",
+      "bytes": 5282,
+      "sha256": "50e1f7985fda44b2188c92e95e05d2884f2edbea35a9cc9938e7bba3447a41bf"
+    },
+    {
+      "path": "local/format-dossiers-source-binding.json",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers-source-binding.json",
+      "bytes": 1883,
+      "sha256": "b41e5e5d7398008c0ea6526e0b2985a6c5a342bf535eedcad465eeff53bde9ed"
+    },
+    {
+      "path": "local/format-dossiers-third-binding.json",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers-third-binding.json",
+      "bytes": 1883,
+      "sha256": "2f82b1d6d69ea2eb7317693fa658f74ab538fb3b39ccd9a868d2bf8d1f3ce378"
+    },
+    {
+      "path": "local/format-dossiers-third.json",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers-third.json",
+      "bytes": 4532,
+      "sha256": "d5986a4e045de665861e86b77e2dc2d13a1430cd84bc603ac04ea7afe66ad46d"
+    },
+    {
+      "path": "local/format-dossiers.json",
+      "sourcePath": "/workspace/r34-validation/local/format-dossiers.json",
+      "bytes": 4880,
+      "sha256": "ac0ee459a26b375922ff49aea6e45c876c3f3bb8dd1d219080910d5f1214a1f6"
+    },
+    {
+      "path": "local/regressions/blackout_banish_r32.log",
+      "sourcePath": "/workspace/r34-validation/local/regressions/blackout_banish_r32.log",
+      "bytes": 145,
+      "sha256": "47b09da5b0aa7cf94950975996ed0c35888c788db6e1a9e2faeb0fe8a219dbc6"
+    },
+    {
+      "path": "local/regressions/blue_eyes_pending.log",
+      "sourcePath": "/workspace/r34-validation/local/regressions/blue_eyes_pending.log",
+      "bytes": 6019,
+      "sha256": "a19ec686c1442db10a6f7f825d1488d176a71bbbd6f63ad26ee012b237faef10"
+    },
+    {
+      "path": "local/regressions/coverage.log",
+      "sourcePath": "/workspace/r34-validation/local/regressions/coverage.log",
+      "bytes": 2590,
+      "sha256": "669373bd8fe9bb5cf71abc3d8efc0654661a451c30634d15515ca86a114077af"
+    },
+    {
+      "path": "local/regressions/droll_priority_r33.log",
+      "sourcePath": "/workspace/r34-validation/local/regressions/droll_priority_r33.log",
+      "bytes": 144,
+      "sha256": "575c74d894c285741a1b4207c15629975f338a9f6ec1bac91060db98d3aa2ac7"
+    },
+    {
+      "path": "local/regressions/format_pools.log",
+      "sourcePath": "/workspace/r34-validation/local/regressions/format_pools.log",
+      "bytes": 2896,
+      "sha256": "7a2ec3a6258cefe5541776fb24e5f7f111d20e09026262a6f9806e682ba248a9"
+    },
+    {
+      "path": "local/regressions/priority_chain.log",
+      "sourcePath": "/workspace/r34-validation/local/regressions/priority_chain.log",
+      "bytes": 12564,
+      "sha256": "f808178f7d48f9083fe1320c5878fb559b033dc2f149b966dc206010f53f6c44"
+    },
+    {
+      "path": "local/regressions/receipt.json",
+      "sourcePath": "/workspace/r34-validation/local/regressions/receipt.json",
+      "bytes": 14588,
+      "sha256": "eb6a7fc09f979767ee46795444a735c6c91daa5d8b47787e0bcf18a5d5c40d66"
+    },
+    {
+      "path": "local/regressions/scenario_examples.log",
+      "sourcePath": "/workspace/r34-validation/local/regressions/scenario_examples.log",
+      "bytes": 4090,
+      "sha256": "e7f094ba1cc7a703294672c3e84b0ba20c524a6b933f7c0e4e0dfa806c653d08"
+    },
+    {
+      "path": "local/regressions/trigger_order.log",
+      "sourcePath": "/workspace/r34-validation/local/regressions/trigger_order.log",
+      "bytes": 4964,
+      "sha256": "936fa5ff75f2082e6242b2059059d4149cb084be7d1d9aaf94aad84a5cceff36"
+    },
+    {
+      "path": "local/regressions/update_store_r29.log",
+      "sourcePath": "/workspace/r34-validation/local/regressions/update_store_r29.log",
+      "bytes": 2377,
+      "sha256": "8da8d9de095f530b4fac27e67c9b7029c704e0dabd25e23cbd2b14358047b03f"
+    },
+    {
+      "path": "observe-ci.log",
+      "sourcePath": "/workspace/r34-validation/observe-ci.log",
+      "bytes": 273,
+      "sha256": "97bc06a83fdfea978b5c431f4a19ea997c07a3aa444c664cf02643a5e1cb8537"
+    },
+    {
+      "path": "observe-diagnostic.log",
+      "sourcePath": "/workspace/r34-validation/observe-diagnostic.log",
+      "bytes": 162,
+      "sha256": "0b1b5617b0e6b09ef88bdc2b596290f9f21fd3b906ea857ee3d252b6b923c604"
+    },
+    {
+      "path": "prior-backup-guards.json",
+      "sourcePath": "/workspace/r34-validation/prior-backup-guards.json",
+      "bytes": 2615,
+      "sha256": "61015bd71bdb125db0fc863a8c5754c70a411610df7992bb09c1397e85326fb1"
+    },
+    {
+      "path": "reference-scope-review.json",
+      "sourcePath": "/workspace/r34-validation/reference-scope-review.json",
+      "bytes": 10669,
+      "sha256": "fbc2cdf6ae3591999b69900c715033f17cef9811019387f7779d8f3a4a196352"
+    },
+    {
+      "path": "release-helper-preparation.json",
+      "sourcePath": "/workspace/r34-validation/release-helper-preparation.json",
+      "bytes": 3318,
+      "sha256": "cd1a93bdd99fda15d4ba974afd9726a425928856bdd3226eb085e26983024131"
+    },
+    {
+      "path": "release-helpers-readonly-review.json",
+      "sourcePath": "/workspace/r34-validation/release-helpers-readonly-review.json",
+      "bytes": 11561,
+      "sha256": "bd9177765dc1abba8d719f39c9caacd7c01cf36d017c1e525e18dc4943e1f796"
+    },
+    {
+      "path": "reproducible-build.json",
+      "sourcePath": "/workspace/r34-validation/reproducible-build.json",
+      "bytes": 412,
+      "sha256": "656695d460be135554ed198dd92bb526c67323a6a2e556ed6cdf0aaa0ee0e55b"
+    },
+    {
+      "path": "reproducible-build.log",
+      "sourcePath": "/workspace/r34-validation/reproducible-build.log",
+      "bytes": 8680,
+      "sha256": "91c16151f12d1cc09fa27549d16a8c7c5543ae93ba6b5d364e8a9b2377827b26"
+    },
+    {
+      "path": "runner-preservation.json",
+      "sourcePath": "/workspace/r34-validation/runner-preservation.json",
+      "bytes": 576,
+      "sha256": "25d5299413f97edc6288952205cf1f5773232ae432818bcbbd64bd2241db4c40"
+    },
+    {
+      "path": "source.json",
+      "sourcePath": "/workspace/r34-validation/source.json",
+      "bytes": 2072,
+      "sha256": "c777bc7b334d925051cd5c1d68ec64da187a7391f4ea1ebbcae5a05616e7e020"
+    },
+    {
+      "path": "source.template.json",
+      "sourcePath": "/workspace/r34-validation/source.template.json",
+      "bytes": 1646,
+      "sha256": "48327fc55796d4ef7c24bdcd822d7c2f38009d61d6e5f96f916fdcf24e83a43e"
+    },
+    {
+      "path": "visual-review/capture-expanded.py",
+      "sourcePath": "/workspace/r34-validation/visual-review/capture-expanded.py",
+      "bytes": 2887,
+      "sha256": "9ec283135747aa86bc13af82924d8920906095c1b89ba1378478844b06db359f"
+    },
+    {
+      "path": "visual-review/capture-report.json",
+      "sourcePath": "/workspace/r34-validation/visual-review/capture-report.json",
+      "bytes": 11819,
+      "sha256": "0a43e23cc29798e735398fbe30286f36915e180033e3fbe2eb3864da539f04ff"
+    },
+    {
+      "path": "visual-review/capture-target-choices.py",
+      "sourcePath": "/workspace/r34-validation/visual-review/capture-target-choices.py",
+      "bytes": 3669,
+      "sha256": "a49f3976b073b7589694977bfb3c9c515adc01378805f638cd2d7e34d8d3041d"
+    },
+    {
+      "path": "visual-review/capture.py",
+      "sourcePath": "/workspace/r34-validation/visual-review/capture.py",
+      "bytes": 5739,
+      "sha256": "0663cc53bca2948f7d845fe34739761552f75c49a7ae6bbb7ac15fce7606511e"
+    },
+    {
+      "path": "visual-review/desktop-blackout-actions.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/desktop-blackout-actions.png",
+      "bytes": 551244,
+      "sha256": "3007fed5a45032df6e775d17044adbb73f792b1ca6a6825d779f2d8a281efbaf"
+    },
+    {
+      "path": "visual-review/desktop-blackout-example.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/desktop-blackout-example.png",
+      "bytes": 69200,
+      "sha256": "f37cc1d58e290969392300d2bff6d0714c883d472cf9b9ea31875c5929451c39"
+    },
+    {
+      "path": "visual-review/desktop-dossier-controls.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/desktop-dossier-controls.png",
+      "bytes": 718501,
+      "sha256": "e5b12c9e145691550f9caf7afb4e7156f0cb05e6d355e449f82d85ca3f9d1048"
+    },
+    {
+      "path": "visual-review/desktop-dossier-preview.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/desktop-dossier-preview.png",
+      "bytes": 662330,
+      "sha256": "70777b32166223a39785af93526b124db30f74334d10cc30a73ee261d71d632e"
+    },
+    {
+      "path": "visual-review/expanded-capture-report.json",
+      "sourcePath": "/workspace/r34-validation/visual-review/expanded-capture-report.json",
+      "bytes": 2283,
+      "sha256": "43fc20698eaa8cf600fa6c055626e43f34207859ce141e1643ee4b331f414df7"
+    },
+    {
+      "path": "visual-review/mobile-virtual-blackout-actions.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/mobile-virtual-blackout-actions.png",
+      "bytes": 156625,
+      "sha256": "59b35a3a0a0d7647e2bfaa4df2100fd10e33fc0c54e0795bd7976d10258b7515"
+    },
+    {
+      "path": "visual-review/mobile-virtual-blackout-example.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/mobile-virtual-blackout-example.png",
+      "bytes": 38139,
+      "sha256": "afa7bba7e87bc5dd648225c97f22d222be06165a0fc9eab765ca7238b68819b6"
+    },
+    {
+      "path": "visual-review/mobile-virtual-blackout-expanded-select.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/mobile-virtual-blackout-expanded-select.png",
+      "bytes": 154305,
+      "sha256": "812a3867f92a754b52b272a0a90b61c2e1c98329b6b41a2deaef7069b66dd32e"
+    },
+    {
+      "path": "visual-review/mobile-virtual-blackout-instructions.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/mobile-virtual-blackout-instructions.png",
+      "bytes": 161036,
+      "sha256": "29b8e443a950b53e833b68f59c2ec4a82eef516038efc425da3722b8c5af62bd"
+    },
+    {
+      "path": "visual-review/mobile-virtual-blackout-three-target-options.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/mobile-virtual-blackout-three-target-options.png",
+      "bytes": 156323,
+      "sha256": "87d73f1b4bbf0bbccc99a67d294677a8496417c108ad760baf2de062aaa5e70b"
+    },
+    {
+      "path": "visual-review/mobile-virtual-dossier-controls.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/mobile-virtual-dossier-controls.png",
+      "bytes": 193501,
+      "sha256": "6e979e6f045a992cf054b3536e90683c5a25e9176c7175739c3ae63d057fe2cc"
+    },
+    {
+      "path": "visual-review/mobile-virtual-dossier-preview.png",
+      "sourcePath": "/workspace/r34-validation/visual-review/mobile-virtual-dossier-preview.png",
+      "bytes": 597726,
+      "sha256": "508571c3335b477e1a25ed43bbd5c8fa4751cb4a406f141a54ae432235871b92"
+    },
+    {
+      "path": "visual-review/target-choice-capture-report.json",
+      "sourcePath": "/workspace/r34-validation/visual-review/target-choice-capture-report.json",
+      "bytes": 1246,
+      "sha256": "ac7e3f3ce41f08feb3806c202654f47611d9c367476fce9f4c6dac3c48c36e46"
+    },
+    {
+      "path": "visual-review/visual-review.json",
+      "sourcePath": "/workspace/r34-validation/visual-review/visual-review.json",
+      "bytes": 6399,
+      "sha256": "3a629889eef6048abb6a645fad48289f506a33bac8bd0735d14592ceef4fd5ce"
+    },
+    {
+      "path": "README_ARCHIVE.md",
+      "sourcePath": null,
+      "bytes": 2257,
+      "sha256": "ca6f1fd7b39ae75b76a4f42b2e1a462b131e093f1ca3748396feb73afd4359f7"
+    },
+    {
+      "path": "withdrawal-receipt.json",
+      "sourcePath": null,
+      "bytes": 1664,
+      "sha256": "6d4cfe0da184addad5371f3fd03212f76ac9fe2424dee6d2354924e22783b97f"
+    }
+  ]
+}

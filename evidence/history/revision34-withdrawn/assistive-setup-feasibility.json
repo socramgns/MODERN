@@ -1,0 +1,13 @@
+{
+  "schema": "ygo-r34-assistive-setup-feasibility/v1",
+  "systemPackageHelperExists": false,
+  "systemPackageHelperExecutable": false,
+  "sudoAvailable": false,
+  "uid": 1000,
+  "orcaAvailable": false,
+  "speechDispatcherAvailable": false,
+  "displayAvailable": false,
+  "actualAssistiveTechnologyRun": false,
+  "physicalDevicesTested": false,
+  "criteriaClosed": []
+}

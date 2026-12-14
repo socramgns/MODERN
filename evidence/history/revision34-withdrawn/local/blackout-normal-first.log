@@ -1,0 +1,19 @@
+{
+  "pass": false,
+  "total": 27,
+  "witnesses": 22,
+  "failed": [
+    {
+      "name": "Mirrorjade proper Fusion departure is explicitly declined at resolution, never invented as an automatic new effect",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(t.actions.some(a=>a.type===MIRRORJADE&&a.sourceUid===target&&a.player===1))\n\n    at /workspace/MODERN-r34/tests/blackout_normal_r34.cjs:115:291\n    at test (/workspace/MODERN-r34/tests/blackout_normal_r34.cjs:30:40)\n    at /workspace/MODERN-r34/tests/blackout_normal_r34.cjs:114:8"
+    },
+    {
+      "name": "QA: changing controller, race or face-up status in the same field stay does not erase selected targets",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: No allowed resolution/explicit replacement choice: []\n    at resolve (/workspace/MODERN-r34/tests/blackout_normal_r34.cjs:40:4)\n    at /workspace/MODERN-r34/tests/blackout_normal_r34.cjs:129:72\n    at test (/workspace/MODERN-r34/tests/blackout_normal_r34.cjs:30:40)\n    at /workspace/MODERN-r34/tests/blackout_normal_r34.cjs:126:8"
+    }
+  ],
+  "output": "/workspace/r34-validation/local/blackout-normal-first.json",
+  "bindingPath": "/workspace/r34-validation/local/blackout-normal-first-source-binding.json"
+}

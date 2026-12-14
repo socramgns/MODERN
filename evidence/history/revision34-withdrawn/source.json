@@ -1,0 +1,53 @@
+{
+  "revision": "2026.12-stable.34",
+  "buildId": "d25214a1592b7e0d47f7a89933ca3660a5554d8e0ec422ee340bd04239a1afb1",
+  "htmlSha256": "bc3c0bb62c55c4793c6d7a2f0713fbf15c34bd958774d34cf55e528cc65d57f6",
+  "bytes": 9455110,
+  "sourceCommit": "94e339c506aef57dcd348642f6b9c22b43b42779",
+  "sourceBranch": "entrega/analizador-yugioh-estable34",
+  "runId": 49174211639,
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/49174211639",
+  "expectedGroups": 136,
+  "requiredGroups": 136,
+  "bindingState": "BOUND_IMMUTABLE_CANDIDATE_AND_MAIN_RUN",
+  "exampleCount": 35,
+  "registryIdentityCount": 57,
+  "cardActionAssociations": 126,
+  "priorityAdapterCount": 53,
+  "researchVerificationPath": "evidence/revision34/research/verification.json",
+  "researchVerificationSha256": "a17b2c3a883596b53dd47f5d2d8c8ea37892ccf668eeca0bf97eb7cdb7bb1b79",
+  "focusedSuites": {
+    "blackout": {
+      "nodeReportPath": "local/blackout-normal.json",
+      "nodeBindingPath": "local/blackout-normal-source-binding.json",
+      "browserReportPath": "local/blackout-browser.json",
+      "nodeSchema": "ygo-blackout-normal-r34/v1",
+      "browserSchema": "ygo-blackout-r34-browser/v1",
+      "nodeCases": 29,
+      "replayWitnesses": 24,
+      "browserChecks": 21,
+      "requiredRuntimeFiles": [
+        "src/app/combo-engine.js",
+        "src/app/swordsoul-blackout.js",
+        "src/data/cards.json"
+      ],
+      "requiredTestFile": "tests/blackout_normal_r34.cjs"
+    },
+    "dossiers": {
+      "nodeReportPath": "local/format-dossiers.json",
+      "nodeBindingPath": "local/format-dossiers-source-binding.json",
+      "browserReportPath": "local/format-dossiers-browser.json",
+      "nodeSchema": "ygo-format-dossiers-r34/v1",
+      "browserSchema": "ygo-format-dossiers-r34-browser/v1",
+      "nodeCases": 29,
+      "replayWitnesses": 0,
+      "browserChecks": 28,
+      "requiredRuntimeFiles": [
+        "src/app/update-store.js",
+        "src/app/formats.js",
+        "src/app/format-dossiers.js"
+      ],
+      "requiredTestFile": "tests/format_dossiers_r34.cjs"
+    }
+  }
+}

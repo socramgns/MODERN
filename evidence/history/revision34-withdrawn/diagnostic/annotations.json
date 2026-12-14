@@ -1,0 +1,38 @@
+[
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/94e339c506aef57dcd348642f6b9c22b43b42779/.github",
+    "start_line": 2,
+    "start_column": null,
+    "end_line": 2,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "",
+    "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/94e339c506aef57dcd348642f6b9c22b43b42779/.github",
+    "start_line": 15,
+    "start_column": null,
+    "end_line": 15,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "YGO_COMPATIBILITY_DIAGNOSTIC",
+    "message": "{\"schema\":\"ygo-compatibility-diagnostic/v1\",\"sourceCommit\":\"94e339c506aef57dcd348642f6b9c22b43b42779\",\"sourceRun\":\"49174285017\",\"run\":\"49174285017\",\"buildId\":\"d25214a1592b7e0d47f7a89933ca3660a5554d8e0ec422ee340bd04239a1afb1\",\"htmlSha256\":\"bc3c0bb62c55c4793c6d7a2f0713fbf15c34bd958774d34cf55e528cc65d57f6\",\"pass\":true,\"compatibilityPass\":true,\"buildBindingMatches\":true,\"identifiersValid\":true,\"allThreeRuntimeChecksPassed\":true,\"allThreeCompatibilityEnginesPassed\":true,\"report\":{\"status\":\"READ\",\"bytes\":90800,\"sha256\":\"2c6e8b827fc0f8670c0b470eb0b12b4d71d2fab45924dae0f391d9ee139df565\"},\"runtimeReport\":{\"status\":\"READ\",\"bytes\":336,\"sha256\":\"efefc3423177c95e747caae72a8bf792b4e40afbc6b99bdb17702ebd49c05309\"},\"buildReport\":{\"status\":\"READ\",\"bytes\":9775,\"sha256\":\"d5111fa1b5b341a5667eab9098f410c8df6b79a61e845e3b2f91e63f97ad8094\"},\"executedEngines\":[\"chromium\",\"firefox\",\"webkit\"],\"pendingEngines\":[],\"browsers\":[{\"engine\":\"chromium\",\"status\":\"PASSED\",\"pass\":true,\"tests\":14,\"passedTests\":14,\"failedTests\":[],\"failedTestCount\":0,\"fileNavigation\":{\"status\":\"VERIFIED\",\"verified\":true,\"detail\":\"{\\\"ready\\\":true,\\\"catalog\\\":true}\"},\"pageErrors\":[]},{\"engine\":\"firefox\",\"status\":\"PASSED\",\"pass\":true,\"tests\":14,\"passedTests\":14,\"failedTests\":[],\"failedTestCount\":0,\"fileNavigation\":{\"status\":\"VERIFIED\",\"verified\":true,\"detail\":\"{\\\"ready\\\":true,\\\"catalog\\\":true}\"},\"pageErrors\":[]},{\"engine\":\"webkit\",\"status\":\"PASSED\",\"pass\":true,\"tests\":14,\"passedTests\":14,\"failedTests\":[],\"failedTestCount\":0,\"fileNavigation\":{\"status\":\"VERIFIED\",\"verified\":true,\"detail\":\"{\\\"ready\\\":true,\\\"catalog\\\":true}\"},\"pageErrors\":[]}],\"runtimeChecks\":[{\"engine\":\"chromium\",\"version\":\"151.0.7922.34\",\"title\":\"R25 runtime check\",\"pass\":true},{\"engine\":\"firefox\",\"version\":\"153.0\",\"title\":\"R25 runtime check\",\"pass\":true},{\"engine\":\"webkit\",\"version\":\"26.5\",\"title\":\"R25 runtime check\",\"pass\":true}],\"diagnosticTruncated\":false,\"browserRecordsOmitted\":0,\"runtimeRecordsOmitted\":0,\"scope\":\"EXISTING_STRICT_COMPATIBILITY_TEST_DIAGNOSTIC_NOT_COMPLETE_RELEASE_ACCEPTANCE\"}",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/socramgns/MODERN/blob/94e339c506aef57dcd348642f6b9c22b43b42779/.github",
+    "start_line": 39,
+    "start_column": null,
+    "end_line": 39,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "R23_OFFLINE_CONTROL",
+    "message": "{\"schema\":\"ygo-browser-offline-control/v1\",\"pass\":true,\"checks\":[{\"name\":\"online_control_returns_real_server_sentinel\",\"pass\":true},{\"name\":\"online_control_reached_server_once\",\"pass\":true},{\"name\":\"unintercepted_http_request_fails_with_internet_disconnected\",\"pass\":true},{\"name\":\"blocked_request_never_reached_real_server\",\"pass\":true},{\"name\":\"restored_control_returns_real_server_sentinel\",\"pass\":true},{\"name\":\"restored_document_reports_online\",\"pass\":true},{\"name\":\"exactly_two_real_server_requests_received\",\"pass\":true}],\"executable\":\"/ms-playwright/chromium-1234/chrome-linux64/chrome\",\"engineVersion\":\"151.0.7922.34\",\"onlineNavigator\":true,\"navigatorBeforeOfflineRequest\":false,\"offlineNavigationError\":\"Page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:39641/r23-control?phase=offline&nonce=3c486bd0262e453494c3d37149234b62\\nCall log:\\n  - navigating to \\\"http://127.0.0.1:39641/r23-control?phase=offline&nonce=3c486bd0262e453494c3d37149234b62\\\", waiting until \\\"domcontentloaded\\\"\\n\",\"restoredNavigator\":true,\"serverRequests\":[\"/r23-control?phase=online&nonce=3c486bd0262e453494c3d37149234b62\",\"/r23-control?phase=restored&nonce=3c486bd0262e453494c3d37149234b62\"],\"serverRequestCount\":2}",
+    "raw_details": ""
+  }
+]

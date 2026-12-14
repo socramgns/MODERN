@@ -1,0 +1,3 @@
+{"run": "49174211639", "state": ["in_progress", null, [["verify", "in_progress", null]]]}
+{"run": "49174211639", "state": ["completed", "success", [["verify", "completed", "success"], ["publish", "completed", "success"]]]}
+{"pass": true, "groups": 136, "failedChecks": []}

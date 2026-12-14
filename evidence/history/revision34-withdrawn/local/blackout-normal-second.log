@@ -1,0 +1,14 @@
+{
+  "pass": false,
+  "total": 29,
+  "witnesses": 23,
+  "failed": [
+    {
+      "name": "Mirrorjade proper Fusion departure is explicitly declined at resolution, never invented as an automatic new effect",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Missing TRIGGER_ORDER_ACTIVATE; available [{\"discardUid\":\"P1:main:23771716:1\",\"type\":\"TRIGGER_ORDER_ACTIVATE\",\"player\":1,\"sourceUid\":\"P1:extra:70534340:1\",\"effectId\":\"PRIORITY_LUBELLION_FUSION_MIRRORJADE\",\"triggerId\":\"2:SEGOC:1:0:P1:extra:70534340:1\"},{\"discardUid\":\"P1:main:47372349:1\",\"type\":\"TRIGGER_ORDER_ACTIVATE\",\"player\":1,\"sourceUid\":\"P1:extra:70534340:1\",\"effectId\":\"PRIORITY_LUBELLION_FUSION_MIRRORJADE\",\"triggerId\":\"2:SEGOC:1:0:P1:extra:70534340:1\"},{\"discardUid\":\"P1:main:97127906:1\",\"type\":\"TRIGGER_ORDER_ACTIVATE\",\"player\":1,\"sourceUid\":\"P1:extra:70534340:1\",\"effectId\":\"PRIORITY_LUBELLION_FUSION_MIRRORJADE\",\"triggerId\":\"2:SEGOC:1:0:P1:extra:70534340:1\"},{\"discardUid\":\"P1:main:70924884:1\",\"type\":\"TRIGGER_ORDER_ACTIVATE\",\"player\":1,\"sourceUid\":\"P1:extra:70534340:1\",\"effectId\":\"PRIORITY_LUBELLION_FUSION_MIRRORJADE\",\"triggerId\":\"2:SEGOC:1:0:P1:extra:70534340:1\"},{\"type\":\"TRIGGER_ORDER_DECLINE\",\"player\":1,\"sourceUid\":\"P1:extra:70534340:1\",\"effectId\":\"PRIORITY_LUBELLION_FUSION_MIRRORJADE\",\"triggerId\":\"2:SEGOC:1:0:P1:extra:70534340:1\"}]\n    at step (/workspace/MODERN-r34/tests/trigger_order.cjs:15:109)\n    at /workspace/MODERN-r34/tests/blackout_normal_r34.cjs:116:51\n    at test (/workspace/MODERN-r34/tests/blackout_normal_r34.cjs:30:40)\n    at /workspace/MODERN-r34/tests/blackout_normal_r34.cjs:114:8"
+    }
+  ],
+  "output": "/workspace/r34-validation/local/blackout-normal-second.json",
+  "bindingPath": "/workspace/r34-validation/local/blackout-normal-second-source-binding.json"
+}

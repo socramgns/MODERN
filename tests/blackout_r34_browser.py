@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BLACKOUT, MOYE, ALEISTER, BEWD = 14821890, 20001443, 86120751, 89631139
 EFFECT, REPLACE = 'ACTIVATE_SWORDSOUL_BLACKOUT', 'PRIORITY_BLACKOUT_REPLACEMENT'
 SPARK, WOLF, GAZELLE, BALELYNX = 83994433, 87871125, 26889158, 14812471
+FISH = 23771716
 
 
 def passes(page):
@@ -57,7 +58,22 @@ def fixture(page, mode):
             {'player': 1, 'from': 'deck', 'cardId': GAZELLE, 'zone': 'monster', 'zoneIndex': 0,
                 'faceUp': True, 'position': 'ATTACK', 'summonTurn': 1},
             {'player': 1, 'from': 'extra', 'cardId': BALELYNX, 'zone': 'gy'}]
+    elif mode == 'three-targets':
+        assert FISH in value['opponentRemainingDeckIds']
+        value['setup']['placements'].append({'player': 1, 'from': 'deck', 'cardId': FISH,
+            'zone': 'monster', 'zoneIndex': 2, 'faceUp': True, 'position': 'ATTACK', 'summonTurn': 1})
     return value
+
+
+def action_description(page):
+    return page.locator('#ygoDuelActionDescription').evaluate('''description=>{
+        const select=document.getElementById('ygoDuelActions'),option=select.selectedOptions[0];
+        return {text:description.textContent,selectedText:option?.textContent??null,
+            width:description.clientWidth,scrollWidth:description.scrollWidth,
+            height:description.clientHeight,lineHeight:parseFloat(getComputedStyle(description).lineHeight),
+            describedBy:select.getAttribute('aria-describedby')?.split(/\\s+/)||[],
+            documentWidth:document.documentElement.clientWidth,documentScrollWidth:document.documentElement.scrollWidth};
+    }''')
 
 
 def main():
@@ -129,6 +145,8 @@ def main():
             page.locator('#ygoAdvancedImport').set_input_files({'name': 'blackout-r34-trace.json', 'mimeType': 'application/json', 'buffer': json.dumps(value).encode()})
             page.wait_for_function("()=>document.getElementById('ygoAdvancedImport').value===''&&document.getElementById('ygoAdvancedStatus').textContent.startsWith('Informe reanudado:')")
             check('visible_reimport_reexecutes_identical_physical_destruction_history', report(page)['current'] == completed['current'] and report(page)['scenario'] == completed['scenario'])
+            resumed_description = action_description(page)
+            check('reimport_refreshes_complete_description_for_the_current_selected_action', resumed_description['selectedText'] is not None and resumed_description['text'] == resumed_description['selectedText'])
             forged = copy.deepcopy(value)
             next(a for a in forged['scenario']['actions'] if a.get('effectId') == EFFECT)['opponentTargetUids'][0] = own
             page.locator('#ygoAdvancedImport').set_input_files({'name': 'blackout-r34-forged.json', 'mimeType': 'application/json', 'buffer': json.dumps(forged).encode()})
@@ -160,6 +178,37 @@ def main():
             check('single_balelynx_protects_both_simultaneous_salamangreat_targets', locate(preserved, wolf)[1] == locate(preserved, gazelle)[1] == 'monster' and len([e for e in preserved['scenario']['actions'][-1]['events'] if e['type'] == 'DESTROYED_BY_EFFECT']) == 1)
             final = passes(page)
             check('replacement_trace_replays_from_imported_declaration_and_preserves_provisional_scope', final['scenario']['replay']['pass'] is True and final['competitiveScore'] is None and final['certified'] is False)
+            original_viewport = page.viewport_size
+            page.set_viewport_size({'width': 320, 'height': 1000})
+            import_fixture(page, fixture(page, 'three-targets'))
+            page.locator('#ygoDuelActionFilter').fill('Blackout')
+            target_choices = choices(page, 'PRIORITY_ACTIVATE', effectId=EFFECT)
+            check('mobile_declared_fixture_exposes_three_distinct_legal_target_pairs', len(target_choices) == 3 and page.locator('#ygoDuelActions option').count() == 3 and len({tuple(x['action']['opponentTargetUids']) for x in target_choices}) == 3)
+            descriptions = []
+            selected_pair = None
+            for choice in target_choices:
+                page.locator('#ygoDuelActions').select_option(str(choice['index']))
+                page.locator('#ygoDuelActionDescription').scroll_into_view_if_needed()
+                detail = action_description(page)
+                descriptions.append(detail)
+                selected_pair = choice['action']['opponentTargetUids']
+            result['mobileTargetDescriptions'] = descriptions
+            check('mobile_selected_action_description_reveals_every_complete_target_pair', len({d['text'] for d in descriptions}) == 3 and all(d['text'] == d['selectedText'] and all(text in d['text'] for text in ['Blackout', 'sin coste', 'Wyrm propio', 'dos objetivos rivales', 'Mo Ye']) and d['width'] > 0 and d['scrollWidth'] <= d['width'] + 1 and d['height'] > d['lineHeight'] * 2 and d['documentScrollWidth'] <= d['documentWidth'] + 1 for d in descriptions) and page.locator('#ygoDuelActionDescription').is_visible() and all(set(['ygoDuelActionCount', 'ygoDuelActionDescription']).issubset(d['describedBy']) for d in descriptions))
+            page.locator('#ygoDuelStep').click()
+            page.wait_for_function('()=>YGOAdvancedWorkbench.report().scenario?.actions.length===1')
+            chosen = report(page)['scenario']['actions'][-1]
+            after_choice = action_description(page)
+            check('executing_the_visible_mobile_pair_uses_it_and_clears_unavailable_blackout_choices', chosen['effectId'] == EFFECT and chosen['opponentTargetUids'] == selected_pair and page.locator('#ygoDuelActions option').count() == 0 and after_choice['selectedText'] is None and after_choice['text'].startswith('Sin acción seleccionada.') and all(name not in after_choice['text'] for name in ['Fish', 'Aleister', 'Blue-Eyes']))
+            undo(page)
+            after_undo = action_description(page)
+            check('undo_rebuilds_the_complete_selected_action_description', page.locator('#ygoDuelActions option').count() == 3 and after_undo['selectedText'] is not None and after_undo['text'] == after_undo['selectedText'] and 'dos objetivos rivales' in after_undo['text'])
+            previous_text = after_undo['text']
+            page.locator('#ygoDuelActionFilter').fill('NO_ACTION_MATCHES_THIS_FILTER')
+            empty = action_description(page)
+            page.locator('#ygoDuelActionFilter').fill('Blackout')
+            restored_description = action_description(page)
+            check('filtering_clears_stale_action_text_and_restores_the_current_choice', empty['selectedText'] is None and empty['text'].startswith('Sin acción seleccionada.') and empty['text'] != previous_text and restored_description['selectedText'] is not None and restored_description['text'] == restored_description['selectedText'])
+            page.set_viewport_size(original_viewport)
             check('no_page_errors_and_delivered_html_bytes_unchanged', not result['pageErrors'] and hashlib.sha256(artifact.read_bytes()).hexdigest() == expected)
             context.close()
             browser.close()

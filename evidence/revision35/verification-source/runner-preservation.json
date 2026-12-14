@@ -1,0 +1,31 @@
+{
+  "pass": true,
+  "priorCommands": 130,
+  "totalCommands": 134,
+  "expectedGroups": 136,
+  "allPriorArgumentsAndOrderPreserved": true,
+  "newCommands": [
+    "blackout_normal_r34",
+    "blackout_r34_in_browser",
+    "format_dossiers_r34",
+    "format_dossiers_r34_in_browser"
+  ],
+  "perTestBudgetsUnchanged": true,
+  "priorAssertionsPreserved": true,
+  "expectedExampleListExtended": {
+    "previous": 34,
+    "current": 35,
+    "allPriorIdsRetained": true
+  },
+  "priorFullStepBudgetMinutes": 85,
+  "newFullStepBudgetMinutes": 85,
+  "mainWorkflowUnchangedFromR33": true,
+  "expectedActionDescriptionExtended": {
+    "previous": "ygoDuelActionCount",
+    "current": "ygoDuelActionCount ygoDuelActionDescription",
+    "restoredDisabledReasonContractRetained": true,
+    "testFile": "tests/accessibility_r23.py"
+  },
+  "priorBlackoutBrowserChecksPreserved": 21,
+  "currentBlackoutBrowserChecks": 27
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-r34-dossier-node-source-binding/v1",
+  "pass": false,
+  "reportSha256": "50e1f7985fda44b2188c92e95e05d2884f2edbea35a9cc9938e7bba3447a41bf",
+  "cases": 27,
+  "freshReplayWitnesses": 0,
+  "runtimeFiles": {
+    "src/app/update-store.js": "e37355b319761cecc2e8167f964ceec2aef3066af334e2ca28f5ae08df4cb2d2",
+    "src/app/formats.js": "cdc389541f9b81c45a434ccae67b68e2f74f937e1d9201b6e35f5f2446b406ce",
+    "src/app/format-pools.js": "2aa1bdae242f7322b5347b5906cb38ec77d1237c09429ae167bfe272d3b10e09",
+    "src/app/format-dossiers.js": "e715d5438831327f4159db6e7d6b2811dc481d7f9c77e56d5a3832577328becb"
+  },
+  "testSources": {
+    "tests/format_dossiers_r34.cjs": "5692c96de34ce35df71aae1d4115dd64eda6a6117734c6a7ab39f92ebb90e12a",
+    "tests/fixtures/dossiers-r34/synthetic-declaration.json": "f82e63117dc5aac570810da6be210b5ec9cd06becfd21408a9da0351a3232b47",
+    "tests/fixtures/dossiers-r34/retained-five-cid-unresolved.json": "94d9eb04d687df6dae07898641f08bab4ce6979f508658c02314c8bdc5d51b9a",
+    "evidence/revision34/research/speed-five-card-followup/sources/4038.html": "82c676e0ca50a1120b00e75269b82ebe1adb5a9e6562e9af120b075b5d9dab84"
+  },
+  "htmlBuildBinding": null,
+  "runtimeHashesUnchangedAtRunBoundaries": true,
+  "runtimeStableDuringRunIndependentlyProven": false
+}
