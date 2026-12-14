@@ -1,0 +1,125 @@
+{
+  "schema": "ygo-r35-program-download-helper-amendment-review/v1",
+  "pass": true,
+  "reviewedAtUtc": "2026-12-14T16:18:38.916553+00:00",
+  "reviewMode": "READ_ONLY_STATIC_DIFF_AND_FILE_HASH_REVIEW_WITH_ONE_AUTHORIZED_EXTERNAL_JSON_RECEIPT",
+  "sourceCommit": "993cc2bfb1d0cbf98589ddb6cc7575ff8e7a3de8",
+  "buildId": "90c69597d320c28436434d8d8d58385c2eb28fd05cecc13b87dd80a95ef49961",
+  "htmlSha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
+  "originalHelper": {
+    "path": "/workspace/r35-validation/release/live-program-download/attempt1-failed/verify-live-program-download.py",
+    "sha256": "464508bf38d166df9e04f9fda8037ea1f2dc77da4e25273d5267c4e3c5719fea"
+  },
+  "amendedHelper": {
+    "path": "/workspace/r35-validation/release/verify-live-program-download.py",
+    "sha256": "c3313d1f17a231a8dac213950c04cc69ddaa0e49435efc83610dfcc8b453eab8",
+    "bytes": 25985
+  },
+  "checks": {
+    "python_source_parses_without_execution": true,
+    "all_eight_original_check_names_and_order_retained": true,
+    "seven_original_acceptance_expressions_unchanged": true,
+    "startup_expression_only_strengthened_with_fixture_persisted": true,
+    "full_ten_snapshot_identity_comparison_retained": true,
+    "before_and_after_persistence_full_working_state_equality_required": true,
+    "public_api_persists_existing_tcg_and_ocg_snapshots": true,
+    "preparation_requires_pass_durable_same_identity_and_three_error_free_current_slots": true,
+    "reload_diagnostic_records_status_exact_body_hash_and_before_after_without_changing_assertion": true,
+    "fixture_scope_and_unmanaged_startup_limitation_explicit": true,
+    "failed_attempts_one_and_two_preserved_with_failed_gate": true,
+    "all_619_source_preparation_hashes_still_exact": true,
+    "original_39_check_helper_review_is_preserved": true
+  },
+  "checkCount": 13,
+  "unchangedAcceptanceExpressionNames": [
+    "bound_ci_and_exact_published_target_receipt_required_before_browser",
+    "real_program_only_check_discovers_exact_accepted_target_from_baseline",
+    "native_user_click_downloads_exact_target_html_bytes",
+    "application_itself_verifies_and_persists_download_binding",
+    "download_does_not_install_target_or_change_deck_catalogue_or_restrictions",
+    "real_http_reload_keeps_baseline_and_recovers_the_saved_deck",
+    "manual_program_requests_are_real_and_isolated_without_javascript_errors"
+  ],
+  "failedAttempts": [
+    {
+      "attempt": 1,
+      "pass": false,
+      "checks": 7,
+      "failedCheckNames": [
+        "real_http_reload_keeps_baseline_and_recovers_the_saved_deck"
+      ],
+      "files": [
+        {
+          "path": "release/live-program-download/attempt1-failed/await-publication.log",
+          "sha256": "edc63eacf15dd45d1ee5bf104316d2a3cb453f0a029a776864bd2d77439878ad",
+          "bytes": 1102
+        },
+        {
+          "path": "release/live-program-download/attempt1-failed/receipt.json",
+          "sha256": "dd1ed245f9f5e36ede6b98d4e5e199682e2164009105225def91e0485709fa22",
+          "bytes": 9476
+        },
+        {
+          "path": "release/live-program-download/attempt1-failed/retained-failure.json",
+          "sha256": "2a5feb07f3d8099548714855ed8aa752284f70ed6e7487471470d00093cc0522",
+          "bytes": 365
+        },
+        {
+          "path": "release/live-program-download/attempt1-failed/verify-live-program-download.py",
+          "sha256": "464508bf38d166df9e04f9fda8037ea1f2dc77da4e25273d5267c4e3c5719fea",
+          "bytes": 22312
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "pass": false,
+      "checks": 7,
+      "failedCheckNames": [
+        "real_http_reload_keeps_baseline_and_recovers_the_saved_deck"
+      ],
+      "files": [
+        {
+          "path": "release/live-program-download/attempt2-failed/attempt2-diagnostic.log",
+          "sha256": "978aed69f46aece5d453aec23597e24fbd179ecbd081fbfdd599c6ef845d0b6f",
+          "bytes": 804
+        },
+        {
+          "path": "release/live-program-download/attempt2-failed/receipt.json",
+          "sha256": "becd3424f9044d56da4e0369892bfddfc08838c2e7ec7ab9da140ab63b6da85e",
+          "bytes": 94132
+        },
+        {
+          "path": "release/live-program-download/attempt2-failed/retained-failure.json",
+          "sha256": "3f39f7e743b18ed3cdbfa6ed423f98f8f86316e62d5125371f6ca0ca4b33c14e",
+          "bytes": 714
+        },
+        {
+          "path": "release/live-program-download/attempt2-failed/verify-live-program-download.py",
+          "sha256": "1a953634fb6048f39f33c198f147256c8edcec5c2471e9bc296ac32d9fc3306a",
+          "bytes": 22835
+        }
+      ]
+    }
+  ],
+  "sourceFilesChanged": [],
+  "blockingFindings": [],
+  "executionAcceptanceGranted": false,
+  "browserExecutedByReviewer": false,
+  "networkRequestsByReviewer": 0,
+  "gitCommandsExecutedByReviewer": false,
+  "applicationModified": false,
+  "originalHelperReviewSuperseded": false,
+  "acceptanceRequirements": [
+    "The matching no-download R33 control must be retained to substantiate attribution of the unmanaged startup identity drift.",
+    "A fresh execution must pass all eight original gates with the amended helper hash recorded.",
+    "The exact equality of all ten snapshot identities must remain required; no normalization or ID removal is accepted.",
+    "Final documentation must disclose that reload preservation uses existing snapshots persisted as user declarations and does not fix or certify unmanaged embedded snapshot startup.",
+    "The historical 39-check review describes the original helper; this amendment review only covers the external helper change."
+  ],
+  "limitations": [
+    "This is a preparatory static review, not proof that the amended browser verification passed.",
+    "Observed identical names and limits with different IDs do not establish equivalent identity mappings or close C29.",
+    "No assistive technology or physical devices were tested."
+  ]
+}

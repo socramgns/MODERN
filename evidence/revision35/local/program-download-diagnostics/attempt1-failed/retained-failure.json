@@ -1,0 +1,9 @@
+{
+  "scope": "FAILED_FIRST_RELOAD_COMPARISON_PRESERVED_NOT_ACCEPTANCE",
+  "candidateSourceCommit": "993cc2bfb1d0cbf98589ddb6cc7575ff8e7a3de8",
+  "downloadedTargetBytesExact": true,
+  "firstSixChecksPassed": true,
+  "seventhCheckPassed": false,
+  "failedReceiptSha256": "dd1ed245f9f5e36ede6b98d4e5e199682e2164009105225def91e0485709fa22",
+  "appCodeChanged": false
+}

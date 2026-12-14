@@ -1,0 +1,7 @@
+exact_accepted_r33_artifact_before_execution PASS
+same_native_offline_baseline_fixture_and_saved_40_card_deck PASS
+reload_is_real_http_of_exact_r33_bytes PASS
+deck_catalogue_build_revision_automatic_unchanged_without_program_operations PASS
+same_three_unpersisted_snapshot_id_variations_reproduced_without_download FAIL
+{"type": "RuntimeError", "message": "SAME_THREE_UNPERSISTED_SNAPSHOT_ID_VARIATIONS_REPRODUCED_WITHOUT_DOWNLOAD"}
+{"pass": false, "checks": 5, "elapsedSeconds": 44.04, "receipt": "/workspace/r35-validation/release/legacy-r33-reload-control/receipt.json"}

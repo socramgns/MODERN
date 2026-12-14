@@ -1,0 +1,54 @@
+{
+  "schema": "ygo-r35-finalizer-amendment-review/v1",
+  "pass": true,
+  "reviewedAtUtc": "2026-12-14T16:20:12.076075+00:00",
+  "sourceCommit": "993cc2bfb1d0cbf98589ddb6cc7575ff8e7a3de8",
+  "buildId": "90c69597d320c28436434d8d8d58385c2eb28fd05cecc13b87dd80a95ef49961",
+  "htmlSha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
+  "amendedFinalizer": {
+    "path": "/workspace/r35-validation/finalize-docs.py",
+    "sha256": "c2aef5427c1834c27b1ce088b2e19dec830f59a4b4b0930373a0b699bb8a2e2c",
+    "bytes": 33989
+  },
+  "originalFinalizer": {
+    "path": "/workspace/r35-validation/finalize-docs-before-download-amendment.py",
+    "sha256": "4b6ff5d5bdcafe8cc9919c4ccce5b215ef3c3cc671591bd14e3e81a13ecec1d9"
+  },
+  "checks": {
+    "source_parses_without_execution": true,
+    "original_finalizer_sha_matches_historical_review": true,
+    "no_original_assertions_removed_or_weakened": true,
+    "all_new_acceptance_guards_precede_first_mutation": true,
+    "eight_check_download_gate_retained": true,
+    "fixture_preservation_durability_identity_and_non_certification_required": true,
+    "download_helper_amendment_pass_and_exact_hash_required": true,
+    "finalizer_amendment_pass_and_self_hash_required": true,
+    "both_amendment_reviews_exact_source_build_html_required": true,
+    "control_requires_reproduction_exact_r33_bytes_and_no_program_operations": true,
+    "both_failed_attempts_and_control_and_review_history_are_archived": true,
+    "acceptance_and_docs_disclose_persisted_fixture_and_unfixed_race": true,
+    "source_619_hashes_unchanged": true,
+    "original_39_check_review_unchanged": true
+  },
+  "checkCount": 14,
+  "staticOnly": true,
+  "finalizerExecutedByReviewer": false,
+  "browserExecutedByReviewer": false,
+  "gitCommandsExecutedByReviewer": false,
+  "networkRequestsByReviewer": 0,
+  "applicationModified": false,
+  "repositoryModifiedByReviewer": false,
+  "executionAcceptanceGranted": false,
+  "firstFilesystemMutationLine": 199,
+  "newGuardsCompletedBeforeLine": 97,
+  "removedOriginalAssertions": [],
+  "sourceHashMismatches": [],
+  "blockingFindings": [],
+  "limitations": [
+    "This preparatory static review does not claim successful finalization or delivery.",
+    "The separate no-download control and a fresh eight-check program-download pass remain execution requirements.",
+    "The historical helper review stays intact and is not retagged for modified scripts.",
+    "The unmanaged embedded snapshot startup limitation remains open and is explicitly documented; this fixture amendment does not fix it.",
+    "No assistive technology or physical device testing is claimed."
+  ]
+}

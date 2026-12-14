@@ -1,0 +1,24 @@
+{
+  "schema": "ygo-external-diagnostic-attempt-preservation/v1",
+  "retainedAtUtc": "2026-12-14T16:20:18.713464+00:00",
+  "originalPass": false,
+  "originalReproductionConfirmed": false,
+  "reason": "Control reproduced the same three snapshot ID-only variations, but its additional allChangedIdsNumericToNull predicate incorrectly excluded one TCG Yummy Snatchy null-to-numeric ID binding. This failed attempt remains byte-exact; the next control will test ID-only changes with exact direction breakdown instead of requiring a homogeneous direction. No application or delivery gate assertion changed.",
+  "files": [
+    {
+      "path": "control.py",
+      "sha256": "08c9452ff0aef34b2aa221f104dd9b68fda08b7ebfc2d05f4cbedcbc7a50b097",
+      "bytes": 14570
+    },
+    {
+      "path": "execution.log",
+      "sha256": "1eb87df4f4f8fa6d12a6f882f0cf850e634aa06ab02a6176b692291f802fbd02",
+      "bytes": 574
+    },
+    {
+      "path": "receipt.json",
+      "sha256": "ed14f604575ee361022e7544f81c30dcc8942520652fd863492206c970dbd338",
+      "bytes": 161940
+    }
+  ]
+}

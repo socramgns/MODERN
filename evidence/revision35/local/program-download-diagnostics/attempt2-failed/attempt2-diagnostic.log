@@ -1,0 +1,9 @@
+bound_ci_and_exact_published_target_receipt_required_before_browser PASS
+accepted_baseline_starts_offline_with_automatic_checks_disabled_and_retained_deck PASS
+real_program_only_check_discovers_exact_accepted_target_from_baseline PASS
+native_user_click_downloads_exact_target_html_bytes PASS
+application_itself_verifies_and_persists_download_binding PASS
+download_does_not_install_target_or_change_deck_catalogue_or_restrictions PASS
+real_http_reload_keeps_baseline_and_recovers_the_saved_deck FAIL
+{"type": "RuntimeError", "message": "REAL_HTTP_RELOAD_KEEPS_BASELINE_AND_RECOVERS_THE_SAVED_DECK"}
+{"pass": false, "checks": 7, "failed": ["real_http_reload_keeps_baseline_and_recovers_the_saved_deck"], "seconds": 112.48, "receipt": "/workspace/r35-validation/release/live-program-download/receipt.json"}

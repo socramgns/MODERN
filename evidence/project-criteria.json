@@ -196,10 +196,10 @@
       "status": "VERIFICADO_R25"
     }
   ],
-  "revision": "2026.12-stable.33",
-  "buildId": "ee9bba8b4fed1bf0eb788f2250d0683b7be018645a1ffba8e33922e32704a1b5",
-  "htmlSha256": "e6424e57c80d5bbc707ccfd73d44ad444017b88451a39f4ea42a41bbbf52f553",
-  "acceptedCandidateCommit": "dff8b25252b15af4f9ef18aa83c700e856353e88",
+  "revision": "2026.12-stable.35",
+  "buildId": "90c69597d320c28436434d8d8d58385c2eb28fd05cecc13b87dd80a95ef49961",
+  "htmlSha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
+  "acceptedCandidateCommit": "993cc2bfb1d0cbf98589ddb6cc7575ff8e7a3de8",
   "verifiedCriteria": 29,
   "totalCriteria": 32,
   "pendingCriteria": 3,
@@ -308,7 +308,8 @@
     "remeasuredInRevision30": false,
     "remeasuredInRevision31": false,
     "remeasuredInRevision32": false,
-    "remeasuredInRevision33": false
+    "remeasuredInRevision33": false,
+    "remeasuredInRevision35": false
   },
   "reviewedR28Scope": {
     "extendsPreviouslyAcceptedCriteria": [
@@ -415,6 +416,29 @@
     "cardActionAssociations": 125,
     "priorityAdapters": 52,
     "includedExamples": 34,
+    "catalogueExpanded": false,
+    "researchClosesC29": false,
+    "actualAssistiveOrPhysicalEvidenceAdded": false
+  },
+  "reviewedR35Scope": {
+    "newlyClosedCriteria": [],
+    "normalBlackoutTrapDestructionImplemented": true,
+    "blackoutCardId": 14821890,
+    "blackoutEffectId": "ACTIVATE_SWORDSOUL_BLACKOUT",
+    "blackoutActivationScope": "REGISTERED_EXPLICIT_PRIORITY",
+    "selectedActionDescriptionImplemented": true,
+    "selectedActionDescriptionUsesTextContent": true,
+    "withdrawnRevision34WasAccepted": false,
+    "blackoutTargets": "ONE_CONTROLLED_WYRM_AND_TWO_OPPONENT_CARDS",
+    "blackoutTokenEffectBudgetSeparate": true,
+    "sourceDossiersImplemented": true,
+    "dossierAuthority": "USER_DECLARED_EVIDENCE_DOSSIER",
+    "dossierAutomaticallyInstallsLegalPool": false,
+    "hashProvesSourceAuthenticity": false,
+    "registeredIds": 57,
+    "cardActionAssociations": 126,
+    "priorityAdapters": 53,
+    "includedExamples": 35,
     "catalogueExpanded": false,
     "researchClosesC29": false,
     "actualAssistiveOrPhysicalEvidenceAdded": false

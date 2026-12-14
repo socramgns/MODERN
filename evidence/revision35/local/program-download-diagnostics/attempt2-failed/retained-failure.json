@@ -1,0 +1,24 @@
+{
+  "schema": "ygo-retained-release-gate-failure/v1",
+  "attempt": 2,
+  "pass": false,
+  "preservedAtUtc": "2026-12-14T16:17:15.479367+00:00",
+  "files": [
+    {
+      "path": "receipt.json",
+      "sha256": "becd3424f9044d56da4e0369892bfddfc08838c2e7ec7ab9da140ab63b6da85e",
+      "bytes": 94132
+    },
+    {
+      "path": "attempt2-diagnostic.log",
+      "sha256": "978aed69f46aece5d453aec23597e24fbd179ecbd081fbfdd599c6ef845d0b6f",
+      "bytes": 804
+    },
+    {
+      "path": "verify-live-program-download.py",
+      "sha256": "1a953634fb6048f39f33c198f147256c8edcec5c2471e9bc296ac32d9fc3306a",
+      "bytes": 22835
+    }
+  ],
+  "scope": "Diagnostic report preserved unchanged; no app source was modified."
+}
