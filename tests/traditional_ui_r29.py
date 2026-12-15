@@ -22,6 +22,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from browser_offline import _override_chromium_network_state
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -105,6 +106,7 @@ def run_engine(browser, engine, url, build):
         response = page.reload(wait_until='domcontentloaded') if reload else page.goto(url, wait_until='domcontentloaded')
         assert response and hashlib.sha256(response.body()).hexdigest() == build['htmlSha256']
         delivered = ready(page)
+        open_analysis_tools(page)
         assert delivered['buildId'] == build['buildId']
         native_offline(True)
         assert page.evaluate('()=>navigator.onLine') is False

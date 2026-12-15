@@ -20,6 +20,7 @@ import time
 from playwright.sync_api import sync_playwright
 from browser_offline import new_offline_page
 from release5_browser import ready
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL_HASH = 'cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6'
@@ -135,6 +136,7 @@ def run(url=None, evidence_dir=None):
         page = new_offline_page(context)
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         current = settled(page)
         check('exact_current_html_runs_offline_without_source_injection', response is not None
               and hashlib.sha256(response.body()).hexdigest() == digest
@@ -272,6 +274,7 @@ def run(url=None, evidence_dir=None):
         stale_page = new_offline_page(context)
         stale_page.on('pageerror', lambda error: errors.append('stale-tab: ' + str(error)))
         stale_page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(stale_page)
         stale_initial = settled(stale_page)
         check('a_second_real_tab_loads_the_old_durable_runtime_before_the_new_identity_exists',
               stale_initial['q']['buildId'] == build['buildId']
@@ -329,6 +332,7 @@ def run(url=None, evidence_dir=None):
         # catalogue again; this is an explicit user-facing restore operation.
         import_backup(page, signed(old))
         page.reload(wait_until='domcontentloaded')
+        open_analysis_tools(page)
         after_reload = settled(page)
         check('reload_restores_native_preferences_without_losing_the48_reviewed_statistics', not page.locator('#ygoUpdatesAutomatic').is_checked()
               and after_reload['stats']['currentlyApplied'] == 48 and after_reload['q']['counts']['unknownMonsterStats'] == 3

@@ -1,0 +1,159 @@
+/* Preserve the uploaded Alpha1285 layout. Additional analysis tools are
+ * available on demand below the original interface, without shifting it.
+ * Visual replays contain only current, engine-replayed physical transitions. */
+(()=>{'use strict';
+const W=window,D=document,$=id=>D.getElementById(id),arr=x=>Array.isArray(x)?x:[];
+const panels=['ygoFormatEditor','ygoCardCoverage','ygoDataQuality','ygoDeckIdentityReview','ygoLegacyMappingEvidence','ygoLegacyIdentityDecisions','ygoUpdates','ygoCausalWorkbench','ygoAdvancedWorkbench','ygoDrawContinuation','ygoRulesWorkbench','ygoSupportedSearch','ygoStableRelease','ygoManualEvidence','ygoPoolStatus','ygoFormatStatus','ygoSessionStatus'];
+let host,body,toggle,queued=false,lastSearch=null,players=[],returnPosition=null,returnFocus=null;
+function node(tag,text){const n=D.createElement(tag);if(text!==undefined)n.textContent=String(text);return n;}
+// Reserve the original responsive text geometry while presenting concise,
+// accurate copy. The measuring text is invisible and excluded from the AX tree.
+const slots=[
+ ['.combo-toolbar > .tiny','<b>MAIN + EXTRA</b> son el núcleo del análisis. SIDE se muestra como apoyo y nunca se usa como material de una línea principal. Se generan <b>5 líneas máximas</b>, priorizando starters, extensores, acceso al Extra, interacción y continuidad, con filtros de legalidad del formato activo.','MAIN + EXTRA: explora hasta cinco líneas del escenario elegido. SIDE no se usa como material. Los resultados muestran su alcance y sus pasos verificados.'],
+ ['.combo-toolbar > button.adv-btn.gold','⚡ ANALIZAR TOP 5 MEJORES CARTAS DE LA BARAJA','⚡ ANALIZAR JUGADAS DE LA BARAJA'],
+ ['.combo-lab-note','Cada línea representa un <b>combo completo y desarrollado</b>, no una secuencia de 2–5 cartas. El motor busca líneas largas desde Main Deck hacia Extra Deck, conserva varias ramas independientes y prioriza el resultado final estimado: acceso, extensiones, interacción, removal, recursión y mejor campo posible. SIDE nunca se usa como material.','Reproducciones visuales de las líneas verificadas para la mano y el objetivo elegidos. La cobertura de efectos es parcial. Consulta los costes y la traza de cada jugada.'],
+ ['.combo-endboard-section > .combo-lab-title','▣ END BOARD · 5 MEJORES CAMPOS POSIBLES','▣ CAMPOS FINALES · HASTA 5 LÍNEAS']
+];
+function reserveSlots(){
+ for(const [selector,markup,text]of slots){
+  const target=D.querySelector(selector);if(!target||target.firstElementChild?.classList.contains('ygo-reference-slot-measure'))continue;
+  target.classList.add('ygo-reference-slot');const measure=node('span'),visible=node('span',text);
+  measure.className='ygo-reference-slot-measure';measure.setAttribute('aria-hidden','true');measure.innerHTML=markup;
+  visible.className='ygo-reference-slot-text';target.replaceChildren(measure,visible);
+ }
+}
+function restoreScale(){
+ const rows=[...D.querySelectorAll('.tierRow[data-min]')],labels=['T0','T1','T1.5','T2','T2.5','T3','T3.5'];
+ for(const [i,row]of rows.entries()){
+  const badge=row.querySelector('.badge'),description=row.querySelector('span');
+  if(badge&&labels[i]&&badge.textContent!==labels[i])badge.textContent=labels[i];
+  const text=['Estructura estimada alta','Estructura estimada alta','Estructura estimada media-alta','Estructura estimada media-alta','Estructura estimada media','Estructura estimada media','Estructura estimada baja'][i];
+  if(description&&text&&description.textContent!==text)description.textContent=text;
+ }
+ const heading=rows[0]?.parentElement?.querySelector('.boxTitle'),title='CLASIFICACIÓN POR TIER';
+ if(heading){heading.id='ygoTierScaleTitle';heading.setAttribute('aria-label','Clasificación por tier: escala estructural provisional');if(heading.textContent!==title)heading.textContent=title;}
+ const match=$('score')?.textContent.trim().match(/^(\d+(?:[.,]\d+)?)/),score=match?Number(match[1].replace(',','.')):null;
+ const legal=D.documentElement.dataset.scoreLegal,authority=D.documentElement.dataset.scoreAuthority||'',currentTier=$('tier')?.textContent.trim();
+ if(score!==null&&Number.isFinite(score)&&legal!=='0'&&!['SIN TIER','PENDIENTE'].includes(currentTier)&&!authority.includes('FORMATO_SIN_PUNTUACION')){
+  const index=rows.findIndex(row=>score>=Number(row.dataset.min)),label=labels[index];
+  let changed=false;
+  for(const id of ['tier','miniTier']){const target=$(id);if(target&&label&&target.textContent!==label){target.textContent=label;changed=true;}}
+  for(const id of ['tierDesc','miniDesc']){const desc=$(id);if(desc&&desc.textContent!=='Estimación estructural provisional')desc.textContent='Estimación estructural provisional';}
+  if(changed)W.YGOUIState?.sync?.();
+ }
+}
+function stopPlayers(){for(const stop of players)stop();players=[];}
+function movePanels(){
+ if(!body)return;
+ for(const id of panels){const panel=$(id);if(panel&&!host.contains(panel))body.append(panel);}
+ const traditional=D.querySelector('.fmt[data-f="TCG Traditional"]');
+ if(traditional&&!host.contains(traditional))$('ygoAdditionalFormats').append(traditional);
+ const cards=$('comboDeckCards');
+ if(cards&&!arr(W.deckState?.main).some(row=>Number(row.qty)>0)&&cards.children.length===1&&cards.firstElementChild.matches('.result.muted'))cards.replaceChildren();
+ const empty=['main','extra','side'].every(zone=>!arr(W.deckState?.[zone]).some(row=>Number(row.qty??1)>0)),summary=$('comboDeckSummary');
+ if(empty&&summary?.textContent)summary.textContent='';
+ const formatLabel=D.querySelector('.formats')?.previousElementSibling;
+ if(formatLabel?.tagName==='LABEL'){const text=D.querySelector('.fmt.active')?.dataset.f==='TCG Traditional'?'Formato: TCG Traditional':'Formato:';if(formatLabel.textContent!==text)formatLabel.textContent=text;}
+ reserveSlots();restoreScale();
+}
+function schedule(){if(queued)return;queued=true;queueMicrotask(()=>{queued=false;movePanels();});}
+function openTools(id='ygoCausalWorkbench'){
+ if(!host.open){returnPosition={left:W.scrollX,top:W.scrollY};returnFocus=D.activeElement;}
+ host.open=true;toggle.setAttribute('aria-expanded','true');movePanels();
+ const target=$(id)||body;target.scrollIntoView({block:'start',behavior:'auto'});
+ const heading=target.querySelector?.('h3');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+ return true;
+}
+function restorePosition(){if(returnPosition)W.scrollTo({...returnPosition,behavior:'auto'});const focus=returnFocus?.isConnected?returnFocus:toggle;focus?.focus?.({preventScroll:true});}
+function closeTools(){host.open=false;toggle.setAttribute('aria-expanded','false');restorePosition();}
+function cardName(item){const c=item?.card||item;return String(c?.name||'Carta sin nombre');}
+function renderField(target,state){
+ target.replaceChildren();
+ const fieldSpell=item=>!!(Number((item?.card||item)?.typeBits)&0x80000);
+ const shown=item=>item.faceUp===false?'Carta colocada':cardName(item);
+ for(const p of [1,0]){
+  const label=node('div',p?'Rival':'Tu campo');label.className='ygo449-opponent';target.append(label);
+  for(const zone of ['monster','spelltrap']){
+   const row=node('div');row.className='ygo449-row';
+   for(let index=0;index<5;index++){
+    const cell=node('div');cell.className='ygo449-zone';
+    const item=arr(state.zones[p][zone]).find(x=>(x.zoneIndex??0)===index&&(zone!=='spelltrap'||!fieldSpell(x)));
+    cell.textContent=item?shown(item):(zone==='monster'?'Monstruo':'Mágica / Trampa');
+    if(item){
+     cell.classList.add('ygo-reference-card');cell.dataset.uid=item.uid;
+     if(item.faceUp!==false){
+      cell.title=cardName(item);const content=node('div');content.className='ygo449-card';
+      const url=W.comboCardUrl?.(item.card||item);
+      if(url){const image=node('img');image.alt='';image.loading='lazy';image.referrerPolicy='no-referrer';image.src=url;image.onerror=()=>image.remove();content.append(image);}
+      content.append(node('b',cardName(item)));cell.replaceChildren(content);
+     }
+    }
+    row.append(cell);
+   }
+   target.append(row);
+  }
+  const extras=arr(state.zones[p].monster).filter(x=>x.zoneIndex>=5),fields=arr(state.zones[p].spelltrap).filter(fieldSpell);
+  if(extras.length||fields.length){
+   const special=node('div');special.className='ygo-reference-special';
+   for(const [name,items]of [['Campo',fields],['Zona Extra',extras]])for(const item of items){const cell=node('div',name+': '+shown(item));cell.dataset.uid=item.uid;cell.className='ygo-reference-card';special.append(cell);}
+   target.append(special);
+  }
+  target.append(node('p','Mano: '+arr(state.zones[p].hand).length+' · Cementerio: '+arr(state.zones[p].gy).length+' · Destierro: '+arr(state.zones[p].banished).length));
+ }
+ target.append(node('p','LP: '+state.lp.join(' / ')));
+}
+function paintReplays(){
+ const target=$('comboVisualTop5'),end=$('comboEndBoard');if(!target||!end)return;
+ const search=W.YGOComboWorkbench?.lastSearch||null;
+ // Context changes clear results rather than retaining an attractive stale video.
+ if(search===null){if(lastSearch!==null){stopPlayers();target.replaceChildren();end.replaceChildren();}lastSearch=null;return;}
+ const signature=JSON.stringify({context:search.lines?.[0]?.context,lines:arr(search.lines).map(x=>({actions:x.actions,deck:x.deckFingerprint}))});
+ if(signature===lastSearch)return;lastSearch=signature;stopPlayers();target.replaceChildren();end.replaceChildren();
+ for(const [index,line]of arr(search.lines).entries()){
+  const proof=W.YGOComboEngine.replay(line,{deck:line.before?.provenance?.deck});
+  if(!proof.pass||!line.actions?.length)continue;
+  const article=node('article');article.className='combo-video combo-video-card ygo-reference-replay';
+  article.append(node('h4','Jugada '+(index+1)+' · '+line.actions.length+' pasos verificados'));
+  const field=node('div');field.className='ygo449-field';field.setAttribute('aria-label','Reproducción visual del campo');
+  const caption=node('p'),controls=node('div'),back=node('button','Anterior'),play=node('button','Reproducir'),next=node('button','Siguiente'),details=node('button','Ver costes y traza');
+  controls.className='ygo-reference-replay-controls';for(const b of [back,play,next,details])b.type='button';
+  let at=0,timer=null;const stop=()=>{if(timer!==null)clearInterval(timer);timer=null;play.textContent='Reproducir';};players.push(stop);
+  const paint=()=>{const state=at?line.actions[at-1].after:line.before;renderField(field,state);caption.textContent=at?'Paso '+at+'/'+line.actions.length+' · '+line.actions[at-1].type:'Estado inicial declarado · 0/'+line.actions.length;back.disabled=at===0;next.disabled=at===line.actions.length;};
+  back.onclick=()=>{stop();at=Math.max(0,at-1);paint();};next.onclick=()=>{stop();at=Math.min(line.actions.length,at+1);paint();};
+  play.onclick=()=>{if(timer!==null){stop();return;}if(at===line.actions.length)at=0;play.textContent='Pausar';paint();timer=setInterval(()=>{at++;paint();if(at===line.actions.length)stop();},1200);};
+  details.onclick=()=>openTools('ygoCausalResults');controls.append(back,play,next,details);article.append(field,caption,controls);paint();target.append(article);
+  const summary=node('article');summary.className='combo-endboard-result ygo-reference-replay';summary.append(node('h4','Campo final '+(index+1)));const board=node('div');board.className='ygo449-field';renderField(board,line.state);summary.append(board);end.append(summary);
+ }
+}
+function install(){
+ const app=D.querySelector('.app');if(!app||host)return;
+ const style=node('style');style.textContent=`
+ #ygoToolsPanel:not([open]){display:none}#ygoToolsPanel{margin:12px 0;border:1px solid #0bdcff;border-radius:10px;background:#03132c;padding:12px;max-width:100%;box-sizing:border-box}
+ #ygoToolsPanel>summary{cursor:pointer;color:#ffe600;font-weight:bold;min-height:44px;padding:10px}#ygoToolsBody{min-width:0;max-width:100%}
+ .ygo-reference-slot{position:relative}.ygo-reference-slot-measure{visibility:hidden;pointer-events:none}.ygo-reference-slot-text{position:absolute;inset:0}
+ .combo-toolbar>button.ygo-reference-slot .ygo-reference-slot-text{display:grid;place-items:center;padding:inherit}
+ #ygoTierScaleTitle:after{content:'PROVISIONAL';position:absolute;right:8px;top:13px;font-size:9px;letter-spacing:0;color:#b9d7ef;text-shadow:none}
+ #ygoToolsToggle{position:fixed;right:12px;bottom:12px;width:44px;height:44px;z-index:10000;border:1px solid #0bdcff;border-radius:50%;background:#03132c;color:#fff;font-size:23px;cursor:pointer;box-shadow:0 0 9px #087fff}
+ #ygoAdditionalFormats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px}#ygoAdditionalFormats .fmt{width:auto;min-width:160px;padding:5px 12px}
+ .ygo-reference-replay{min-width:0;border:1px solid #087fff;border-radius:8px;background:#03132c;padding:8px;overflow:hidden}.ygo-reference-replay h4{margin:5px 0;color:#ffe600}
+ .ygo-reference-replay .ygo449-zone{font-size:10px;text-align:center;overflow-wrap:anywhere;padding:3px}.ygo-reference-replay .ygo449-opponent{font-size:11px}
+ .ygo-reference-replay .ygo449-field{display:grid;gap:6px;width:100%;padding:8px;border:1px solid rgba(56,201,255,.22);background:linear-gradient(180deg,rgba(4,20,38,.96),rgba(8,12,25,.96));min-height:235px}
+ .ygo-reference-replay .ygo449-card b{font-size:9px;white-space:normal;overflow-wrap:anywhere}
+ .ygo-reference-special{display:flex;gap:5px;flex-wrap:wrap;font-size:11px}.ygo-reference-special>div{border:1px solid #087fff;padding:5px;overflow-wrap:anywhere}
+ .ygo-reference-replay .ygo449-field p{font-size:11px;margin:3px}.ygo-reference-card{border-color:#00dfff!important;background:#092d4d!important}
+ .ygo-reference-replay-controls{display:flex;flex-wrap:wrap;gap:5px}.ygo-reference-replay-controls button{min-height:36px;padding:5px 8px;border:1px solid #087fff;background:#062452;color:#fff;border-radius:5px;cursor:pointer}
+ .ygo-reference-replay-controls button:disabled{opacity:.5;cursor:default}@media(prefers-reduced-motion:reduce){.ygo-reference-replay *{animation:none!important}}
+ `;D.head.append(style);
+ host=node('details');host.id='ygoToolsPanel';host.append(node('summary','Opciones de análisis, formatos y datos'));body=node('div');body.id='ygoToolsBody';
+ const formats=node('div');formats.id='ygoAdditionalFormats';formats.setAttribute('role','group');formats.setAttribute('aria-label','Formatos adicionales de la baraja');formats.append(node('span','Formato adicional:'));body.append(formats);host.append(body);app.append(host);
+ toggle=node('button','⚙');toggle.id='ygoToolsToggle';toggle.type='button';toggle.title='Abrir opciones de análisis y datos';toggle.setAttribute('aria-label',toggle.title);toggle.setAttribute('aria-controls',host.id);toggle.setAttribute('aria-expanded','false');D.body.append(toggle);
+ toggle.onclick=()=>host.open?closeTools():openTools();host.addEventListener('toggle',()=>{toggle.setAttribute('aria-expanded',String(host.open));if(!host.open)restorePosition();});
+ D.addEventListener('keydown',event=>{if(event.key==='Escape'&&host.open&&$('v12Modal')?.getAttribute('aria-hidden')!=='false'){event.preventDefault();closeTools();}});
+ D.addEventListener('click',event=>{if(event.target.closest?.('.combo-toolbar > button.adv-btn.gold')){event.preventDefault();event.stopImmediatePropagation();openTools();}},true);
+ const observer=new MutationObserver(schedule);observer.observe(app,{childList:true,subtree:true});movePanels();
+ for(const event of ['ygo-combo-workbench-updated','ygo-combo-results-invalidated','ygo-combo-goal-updated','ygo-updates-status','ygo-ui-state-updated','ygo-catalog-updated','ygo-format-snapshot-updated','ygo-combo-scenario-updated'])W.addEventListener(event,()=>{schedule();paintReplays();});
+ W.YGOReferenceView=Object.freeze({version:'alpha1285-layout-r36',openTools,closeTools,refresh:()=>{movePanels();paintReplays();},status:()=>({reference:'Alpha1285',toolsOpen:host.open,mainLayoutReordered:false,competitiveScore:'PROVISIONAL'})});
+ Promise.allSettled([W.YGOUpdates?.ready,W.YGOAdvancedWorkbench?.ready,W.YGOUIState?.ready]).then(()=>{movePanels();paintReplays();});
+}
+install();
+})();

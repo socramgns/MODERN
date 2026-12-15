@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 from browser_offline import new_offline_page
 from expanded_examples_browser import execute_step, report
 from release5_browser import load_example, ready
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 BEWD, ALEISTER, INVOCATION = 89631139, 86120751, 74063034
@@ -81,6 +82,7 @@ def run(url=None):
         page = new_offline_page(context)
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         ready(page)
         page.wait_for_function('()=>window.YGODrawContinuationWorkbench&&window.YGODataQuality')
         page.evaluate('async()=>{await YGODrawContinuationWorkbench.ready;await YGODataQuality.ready}')

@@ -51,7 +51,7 @@ function syncModals(){
 }
 function pressed(selector){for(const button of D.querySelectorAll(selector))setAttribute(button,'aria-pressed',String(button.classList.contains('active')));}
 function syncSelections(){
- pressed('.formats .fmt');pressed('.deck-tabs .deck-tab');pressed('.lab-tabs .lab-tab');
+ pressed('.fmt');pressed('.deck-tabs .deck-tab');pressed('.lab-tabs .lab-tab');
  for(const button of D.querySelectorAll('.deck-tabs .deck-tab'))setAttribute(button,'aria-controls','deckList');
  for(const[index,button]of [...D.querySelectorAll('.lab-tabs .lab-tab')].entries()){
   const target=['lab-db','lab-ban'][index];if(target&&D.getElementById(target))setAttribute(button,'aria-controls',target);}

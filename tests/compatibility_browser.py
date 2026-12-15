@@ -22,6 +22,7 @@ import time
 
 from playwright.sync_api import sync_playwright
 from browser_offline import _override_chromium_network_state
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 FILENAME = 'Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html'
@@ -132,6 +133,7 @@ def browser_run(browser, engine, url, build, fixture, trace=None):
     page.on('pageerror', lambda error: errors.append(str(error)))
     trace['phase'] = 'HTTP_NAVIGATE'
     response = page.goto(url, wait_until='domcontentloaded')
+    open_analysis_tools(page)
     served_hash = hashlib.sha256(response.body()).hexdigest() if response else None
     check('delivered_document_bytes_match_manifest', served_hash == build['htmlSha256'], served_hash)
     trace['phase'] = 'BOOT_WAIT'
@@ -177,6 +179,7 @@ def browser_run(browser, engine, url, build, fixture, trace=None):
     trace['phase'] = 'SESSION_RELOAD'
     set_offline(False)
     page.reload(wait_until='domcontentloaded')
+    open_analysis_tools(page)
     trace['phase'] = 'RELOAD_WAIT'
     wait_ready(page, require_boot=True)
     set_offline(True)
@@ -203,6 +206,7 @@ def browser_run(browser, engine, url, build, fixture, trace=None):
     file_result = {'status': 'NOT_EXECUTED', 'verified': False}
     try:
         filepage.goto((ROOT / build['output']).as_uri(), wait_until='domcontentloaded', timeout=30000)
+        open_analysis_tools(filepage)
         wait_ready(filepage)
         file_boot = filepage.evaluate('()=>({ready:__YGO_BOOT_HEALTH_1263().ready,catalog:YGODataCatalog.status().loaded})')
         file_result = {'status': 'VERIFIED' if file_boot['ready'] and file_boot['catalog'] else 'FAILED',

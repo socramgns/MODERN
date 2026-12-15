@@ -24,6 +24,7 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 from browser_offline import new_offline_page, _override_chromium_network_state
 from release5_browser import load_example, ready
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 PINNED = 'ae5dedb957c2c48ab86554fee08a0fca73d8b1cf'
@@ -273,6 +274,7 @@ def run(url=None, evidence_dir=None, fixtures_dir=None, catalog_dir=None):
         page.on('response', record_response)
         try:
             response = page.goto(target, wait_until='domcontentloaded')
+            open_analysis_tools(page)
             boot(page)
             page.locator('#ygoUpdatesAutomatic').uncheck()
             page.wait_for_function('()=>YGOUpdates.status().automatic===false')
@@ -440,6 +442,7 @@ def run(url=None, evidence_dir=None, fixtures_dir=None, catalog_dir=None):
             page.on('response', record_response)
             request_count = len(requests)
             response = page.goto(target, wait_until='domcontentloaded')
+            open_analysis_tools(page)
             boot(page)
             restored = read(page)
             check('fresh_native_offline_page_restores_catalogue_before_ui_and_session_hydration',

@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright
 from browser_offline import new_offline_page
 
 from advanced_browser import fixtures, open_details, ready
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -40,6 +41,7 @@ def run(url=None):
         page = new_offline_page(context)
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         ready(page)
         check('exact_delivered_bytes_boot_offline', response is not None
               and hashlib.sha256(response.body()).hexdigest() == html_hash
@@ -213,6 +215,7 @@ def run(url=None):
         mobile.set_offline(True)
         touch = mobile.new_page()
         touch.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(touch)
         ready(touch)
         touch.evaluate('async value=>await YGOComboWorkbench.loadScenario(value)', invoked)
         open_details(touch, 1)

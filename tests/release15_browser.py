@@ -14,6 +14,7 @@ from browser_offline import new_offline_page
 from expanded_examples_browser import report
 from release5_browser import load_example, ready
 from release8_browser import cards, undo_to
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTION = 'ACTIVATE_MONSTER_REBORN'
@@ -84,6 +85,7 @@ def run(url=None):
         page = new_offline_page(context)
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         ready(page)
         page.wait_for_function('()=>window.YGODeckIdentityReview&&YGOComboEngine.capabilities().handlers.includes("ACTIVATE_MONSTER_REBORN")')
         page.evaluate('async()=>{await YGODataQuality.ready;await YGODeckIdentityReview.ready}')
@@ -283,6 +285,7 @@ def run(url=None):
             other = importing.new_page()
             other.on('pageerror', lambda error: errors.append(str(error)))
             other.goto(target, wait_until='domcontentloaded')
+            open_analysis_tools(other)
             ready(other)
             other.locator('#ygoFormatFile').set_input_files({
                 'name': 'reviewed-copy-roundtrip.json', 'mimeType': 'application/json',

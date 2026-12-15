@@ -18,6 +18,7 @@ from browser_offline import new_offline_page
 from expanded_examples_browser import report
 from release5_browser import load_example, ready
 from release8_browser import cards
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 OLD_IDS = ['spark', 'spirit', 'invoked', 'swordsoul', 'branded', 'tenyi', 'salamangreat',
@@ -152,6 +153,7 @@ def run(url=None, evidence_dir=None):
         page = new_offline_page(context)
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         ready(page)
         check('release24_boots_exact_delivered_bytes_offline_without_source_injection', response is not None
               and hashlib.sha256(response.body()).hexdigest() == digest

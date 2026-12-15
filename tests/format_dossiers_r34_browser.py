@@ -19,6 +19,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / 'tests/fixtures/dossiers-r34'
@@ -154,6 +155,7 @@ def main():
             page = context.new_page()
             page.on('pageerror', lambda error: report['pageErrors'].append(str(error)))
             response = page.goto(url, wait_until='domcontentloaded')
+            open_analysis_tools(page)
             initial = ready(page)
             check('exact_standalone_html_ready_with_native_storage_and_dossier_controls',
                   response.status == 200 and sha(response.body()) == digest and initial['build'] == build['buildId'])
@@ -207,6 +209,7 @@ def main():
             session = page.evaluate('()=>YGOUIState.saveSession()')
             assert session['saved']
             response = page.reload(wait_until='domcontentloaded')
+            open_analysis_tools(page)
             ready(page)
             panel = open_panel(page)
             check('real_http_reload_recovers_same_dossier_and_preserves_active_work',
@@ -287,6 +290,7 @@ def main():
             boundary_page = boundary_context.new_page()
             boundary_page.on('pageerror', lambda error: report['pageErrors'].append(str(error)))
             boundary_response = boundary_page.goto(url, wait_until='domcontentloaded')
+            open_analysis_tools(boundary_page)
             boundary_ready = ready(boundary_page)
             open_panel(boundary_page)
             boundary_before = protected_state(boundary_page)

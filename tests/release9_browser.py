@@ -13,6 +13,7 @@ from browser_offline import new_offline_page
 from expanded_examples_browser import execute_step, report
 from release5_browser import load_example, ready
 from release8_browser import cards, undo_to
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,6 +49,7 @@ def run(url=None):
         page = new_offline_page(context)
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         ready(page)
         check('release9_boots_offline_from_the_manifest_bound_document', response is not None
               and hashlib.sha256(response.body()).hexdigest() == html_hash

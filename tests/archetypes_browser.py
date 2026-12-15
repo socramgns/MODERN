@@ -15,6 +15,7 @@ import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ['Invoked', 'Swordsoul', 'Branded', 'BlueEyes']
@@ -131,6 +132,7 @@ def run(url, source_inject=False):
         browser=pw.chromium.launch(headless=True,executable_path=executable,args=['--no-sandbox'])
         page=browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(url,wait_until='domcontentloaded')
+        open_analysis_tools(page)
         page.evaluate('async()=>{await window.__YGO_ENGINE_READY;await window.YGODataCatalog.ready;}')
         pinned=None;configured=None
         if not source_inject:

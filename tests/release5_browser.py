@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 from browser_offline import new_offline_page
 
 from blue_eyes_browser import cards, click_action, fixture, import_scenario, report, with_opponent
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,9 +31,10 @@ def ready(page):
 
 
 def load_example(page, example_id):
+    open_analysis_tools(page)
     details = page.locator('#ygoExampleSelect').evaluate('(el)=>el.closest("details")?.open')
     if details is False:
-        page.locator('details').filter(has=page.locator('#ygoExampleSelect')).locator('summary').first.click()
+        page.locator('#ygoExampleSelect').locator('xpath=ancestor::details[1]').locator(':scope > summary').click()
     page.locator('#ygoExampleSelect').select_option(example_id)
     page.locator('#ygoExampleLoad').click()
     page.wait_for_function('''id=>{
@@ -97,6 +99,7 @@ def run(url=None):
         page = new_offline_page(context)
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         ready(page)
         check('offline_browser_received_exact_delivered_html_bytes',
               response is not None and hashlib.sha256(response.body()).hexdigest() == html_hash

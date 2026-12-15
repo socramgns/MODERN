@@ -13,6 +13,7 @@ import threading
 import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
+from ui_tools import open_analysis_tools
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -90,6 +91,7 @@ def run(url,source_inject=False):
         if html is not None:context.route(url,lambda route:route.fulfill(status=200,content_type='text/html',body=html))
         page=context.new_page();page.on('pageerror',lambda error:errors.append(str(error)))
         page.goto(url,wait_until='domcontentloaded');ready(page)
+        open_analysis_tools(page)
         # This replay fixture keeps the delivered catalogue and format context
         # stable while update behavior is covered by the dedicated update suites.
         update_settings=page.evaluate('async()=>{await YGOUpdates.ready;return YGOUpdates.configure({automatic:false});}')

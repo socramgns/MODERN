@@ -20,6 +20,7 @@ from playwright.sync_api import sync_playwright
 
 from format_pools_browser import fixtures
 from traditional_ui_r29 import ready
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,6 +54,7 @@ def run(url):
             page.on('pageerror', lambda error: errors.append(str(error)))
             response = page.goto(url, wait_until='domcontentloaded')
             current = ready(page)
+            open_analysis_tools(page)
             check('real_http_document_matches_delivered_hash_and_build', response is not None
                   and response.status == 200 and hashlib.sha256(response.body()).hexdigest() == digest
                   and current['buildId'] == build['buildId'])

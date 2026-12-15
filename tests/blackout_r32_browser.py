@@ -23,6 +23,7 @@ from playwright.sync_api import sync_playwright
 from chixiao_r31_browser import (QuietHandler, deck, copies, ready, import_fixture,
                                  report, locate, card, choices, visible_choice,
                                  step, undo, MOYE, LONGYUAN, CHIXIAO, DROLL, NORMALS)
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 BLACKOUT, TOKEN = 14821890, 20001444
@@ -90,6 +91,7 @@ def main():
             page = context.new_page()
             page.on('pageerror', lambda error: result['pageErrors'].append(str(error)))
             response = page.goto(url, wait_until='domcontentloaded')
+            open_analysis_tools(page)
             actual_build = ready(page)
             check('native_http_exact_delivered_bytes', response.status == 200 and hashlib.sha256(response.body()).hexdigest() == expected and actual_build['buildId'] == build['buildId'])
             initial = import_fixture(page, fixture(page))

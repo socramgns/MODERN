@@ -1,0 +1,50 @@
+{
+  "schema": "ygo-accepted-release-document-archive/v1",
+  "revision": "2026.12-stable.35",
+  "sourceDocumentationCommit": "6422a94d89cdd7d6f16b46368779e699fefe0686",
+  "acceptedSourceCommit": "993cc2bfb1d0cbf98589ddb6cc7575ff8e7a3de8",
+  "files": [
+    {
+      "sourcePath": "README.md",
+      "archivePath": "evidence/history/revision35-accepted/README.md",
+      "sha256": "77d472d49d6ab74c38de59bd7510a9824b4bc9081bd2dc6b97b8fba4655c4730",
+      "bytes": 5507
+    },
+    {
+      "sourcePath": "docs/ESTADO_PROYECTO.md",
+      "archivePath": "evidence/history/revision35-accepted/docs/ESTADO_PROYECTO.md",
+      "sha256": "4914f99afdc7daf8a2e9d0cdf357d545fa26782226a8e3a2746b52da60ec0b89",
+      "bytes": 5473
+    },
+    {
+      "sourcePath": "docs/DESARROLLO.md",
+      "archivePath": "evidence/history/revision35-accepted/docs/DESARROLLO.md",
+      "sha256": "52291c98aa82609bc88f89b2d04d328e057c162f1a0414b2b7481190f3a860d9",
+      "bytes": 5533
+    },
+    {
+      "sourcePath": "evidence/README.md",
+      "archivePath": "evidence/history/revision35-accepted/evidence/README.md",
+      "sha256": "1e63197ce9b12655ef78f1b0bdae6c7deea953a909785be2b604957dfd8499de",
+      "bytes": 5703
+    },
+    {
+      "sourcePath": "evidence/project-criteria.json",
+      "archivePath": "evidence/history/revision35-accepted/evidence/project-criteria.json",
+      "sha256": "34787edb9f865599bc909428a518d6211ed8e720643993f2575f043f7b2f1d40",
+      "bytes": 16741
+    },
+    {
+      "sourcePath": "evidence/release-acceptance.json",
+      "archivePath": "evidence/history/revision35-accepted/evidence/release-acceptance.json",
+      "sha256": "8fc4047cebc89ce2db4f4a07af18dfd3c56580c2d550bd133231810d287f61c9",
+      "bytes": 3574
+    },
+    {
+      "sourcePath": "evidence/remote-acceptance.json",
+      "archivePath": "evidence/history/revision35-accepted/evidence/remote-acceptance.json",
+      "sha256": "3892fab3e53d4975cd9cf6d6206af1049e2feea20cacb8b78a61e79f0fc12eee",
+      "bytes": 2191
+    }
+  ]
+}

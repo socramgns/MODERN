@@ -21,6 +21,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 from playwright.sync_api import sync_playwright
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 MOYE, LONGYUAN, CHIXIAO, DROLL = 20001443, 93490856, 69248256, 94145021
@@ -99,13 +100,16 @@ def card(value, player, zone, card_id):
 def ready(page):
     page.wait_for_function('''()=>window.YGOAdvancedWorkbench && window.YGOStableRelease
         && window.YGOScenarioExamples && document.getElementById('ygoDuelStep')''', timeout=60000)
-    return page.evaluate('''async()=>{
+    manifest = page.evaluate('''async()=>{
         await YGODataCatalog.ready; await YGOUIState.ready; await YGOComboWorkbench.ready;
         await YGOAdvancedWorkbench.ready; await YGOUpdates.ready;
         const result=await YGOUpdates.configure({automatic:false});
         if(!result.pass)throw Error(result.status);
         return YGO_BUILD_MANIFEST;
     }''')
+    if page.locator('#ygoToolsToggle').count() and not page.locator('#ygoToolsPanel').evaluate('(el)=>el.open'):
+        page.locator('#ygoToolsToggle').click()
+    return manifest
 
 
 def import_fixture(page, value):
@@ -245,6 +249,7 @@ def run(url):
         page.on('pageerror', lambda error: errors.append(str(error)))
         try:
             response = page.goto(url, wait_until='domcontentloaded')
+            open_analysis_tools(page)
             delivered = ready(page)
             check('native_http_boots_exact_manifest_bound_delivered_bytes', response is not None
                   and hashlib.sha256(response.body()).hexdigest() == build['htmlSha256']

@@ -12,6 +12,7 @@ import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from ui_tools import open_analysis_tools
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -65,6 +66,7 @@ def run(url,source_inject=False):
         if html is not None:context.route(url,lambda route:route.fulfill(status=200,content_type='text/html',body=html))
         page=context.new_page();page.on('pageerror',lambda error:errors.append(str(error)))
         page.goto(url,wait_until='domcontentloaded');ready(page)
+        open_analysis_tools(page)
         if not source_inject:
             actual=page.evaluate('()=>YGO_BUILD_MANIFEST.buildId')
             check('delivered_build_identity',actual==build['buildId'])
@@ -93,6 +95,7 @@ def run(url,source_inject=False):
         check('format_library_and_session_save_extended_deck',saved['r']['saved'] and saved['session']['saved'] and sum(c['qty'] for c in saved['saved'][0]['deck']['deckState']['extra'])==18)
         compact=page.evaluate('()=>YGOExports.compact()')
         page.reload(wait_until='domcontentloaded');ready(page)
+        open_analysis_tools(page)
         restored=page.evaluate('()=>({value:YGOFormatEditor.export(),ui:YGOUIState.last,session:document.getElementById("ygoSessionStatus").textContent})')
         check('session_restores_goat_fusion_deck_over_15',restored['ui']['counts']['extra']==18 and restored['ui']['format']=='GOAT' and 'recuperada' in restored['session'].lower())
         shared=page.evaluate('''async value=>{await YGOExports.importShared(value);return{value:YGOFormatEditor.export(),ui:YGOUIState.last}}''',compact)
@@ -121,6 +124,7 @@ def run(url,source_inject=False):
         skill_saved=page.evaluate('()=>({named:YGOFormatEditor.saveNamed(),session:YGOUIState.saveSession()})')
         check('skill_deck_named_and_session_save',skill_saved['named']['saved'] and skill_saved['session']['saved'])
         page.reload(wait_until='domcontentloaded');ready(page)
+        open_analysis_tools(page)
         after=page.evaluate('()=>({ui:YGOUIState.last,value:YGOFormatEditor.export()})')
         check('session_restores_independent_skill',after['ui']['counts']['main']==20 and after['ui']['counts']['skills']==1 and after['value']['deckState']['skills'][0]['id']==skill)
         check('skill_session_keeps_name_and_format_context',after['value']['name']==dl['name'] and after['value']['formatContext']==dl['formatContext'])

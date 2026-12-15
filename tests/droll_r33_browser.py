@@ -15,6 +15,7 @@ from http.server import ThreadingHTTPServer
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 from chixiao_r31_browser import QuietHandler, ready, report, card, locate, choices, visible_choice, step, undo
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 ALEISTER, INVOCATION, DROLL = 86120751, 74063034, 94145021
@@ -54,6 +55,7 @@ def main():
             context.route('**/*',lambda route:route.continue_() if urlparse(route.request.url).netloc==origin else route.abort())
             page=context.new_page();page.on('pageerror',lambda error:result['pageErrors'].append(str(error)))
             response=page.goto(url,wait_until='domcontentloaded');actual=ready(page)
+            open_analysis_tools(page)
             check('native_http_exact_html_and_droll_module',response.status==200 and hashlib.sha256(response.body()).hexdigest()==expected and actual['buildId']==build['buildId'] and page.evaluate('()=>!!window.YGODrollPriority'))
             menu=page.locator('#ygoExampleSelect').locator('xpath=ancestor::details[1]')
             if not menu.evaluate('(el)=>el.open'):menu.locator('summary').first.click()

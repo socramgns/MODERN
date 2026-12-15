@@ -20,6 +20,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 from browser_offline import new_offline_page
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -117,6 +118,7 @@ def run(url):
                 page = new_offline_page(context)
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 page.goto(url, wait_until='domcontentloaded'); ready(page)
+                open_analysis_tools(page)
                 check('native_offline_browser_keeps_the_incorporated_snapshot', page.evaluate('()=>navigator.onLine') is False)
                 delivered = page.evaluate('()=>YGO_BUILD_MANIFEST')
                 check('delivered_html_matches_current_build_and_sha256', delivered['buildId'] == build['buildId']
@@ -222,6 +224,7 @@ def run(url):
                 check('deck_json_roundtrip_preserves_all_event_fields_and_quantities', roundtrip['result']['pass'] and roundtrip['preserved'])
                 saved = page.evaluate('()=>YGOUIState.saveSession()')
                 page.reload(wait_until='domcontentloaded'); ready(page)
+                open_analysis_tools(page)
                 restored = state(page)
                 check('native_session_reload_preserves_dated_event_and_twenty_card_deck', saved['saved']
                       and restored['context'] == valid and restored['deck'] == accepted['deck']
@@ -230,6 +233,7 @@ def run(url):
                 legacy = {**valid, 'event': {'id': 'legacy-undated', 'requiresBanlist': False}}
                 page.evaluate('value=>{YGOUIState.setFormatContext(value);YGOUIState.sync();YGOUIState.saveSession();}', legacy)
                 page.reload(wait_until='domcontentloaded'); ready(page)
+                open_analysis_tools(page)
                 legacy_restored = state(page)
                 check('old_undated_session_is_recoverable_with_explicit_pending_event_evidence',
                       legacy_restored['context'] == legacy and legacy_restored['deck'] == accepted['deck']
@@ -260,6 +264,7 @@ def run(url):
                       rolled['pass'] and rolled['current'] is True and rolled['previous'] is False and rolled['profile'] is True, rolled)
                 page.evaluate('''async()=>{const s=YGOFormats.getSnapshot('speedDuel');await YGOFormats.installSnapshot('speedDuel',{...s,noGeneralList:false,identity:undefined});}''')
                 page.reload(wait_until='domcontentloaded'); ready(page)
+                open_analysis_tools(page)
                 durable = page.evaluate('''async()=>{const s=await YGOUpdateStore.load('formats:speedDuel');return{current:s.current.noGeneralList,active:YGOFormats.getSnapshot('speedDuel').noGeneralList,profile:BANLIST_PROFILES.speedDuel.noGeneralList,counts:YGOUIState.last.counts};}''')
                 check('native_snapshot_reload_preserves_false_flag_profile_and_twenty_card_deck',
                       durable['current'] is False and durable['active'] is False and durable['profile'] is False and durable['counts']['main']==20, durable)

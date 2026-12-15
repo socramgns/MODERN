@@ -15,6 +15,7 @@ from blue_eyes_browser import import_scenario
 from expanded_examples_browser import report
 from release5_browser import load_example, ready
 from release8_browser import cards, undo_to
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 FAITH, INVOCATION, BLUE_EYES = 31560081, 74063034, 89631139
@@ -87,6 +88,7 @@ def run(url=None):
         page = new_offline_page(context)
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         ready(page)
         check('release22_runs_manifest_bound_bytes_offline', response is not None
               and hashlib.sha256(response.body()).hexdigest() == digest

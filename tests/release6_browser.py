@@ -14,6 +14,7 @@ from playwright.sync_api import sync_playwright
 from browser_offline import new_offline_page
 
 from advanced_browser import ready
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 SPARK, WOLF, ROAR, MECHABA = 83994433, 87871125, 51339637, 75286621
@@ -122,6 +123,7 @@ def run(url=None, source_inject=False):
         page = new_offline_page(context)
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         ready(page)
         check('source_injected_development_boot' if source_inject else 'exact_delivered_bytes_boot_offline',
               response is not None and hashlib.sha256(response.body()).hexdigest() == hashlib.sha256(html).hexdigest()

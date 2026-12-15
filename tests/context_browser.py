@@ -16,6 +16,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from browser_offline import new_offline_page
+from ui_tools import open_analysis_tools
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -54,6 +55,7 @@ def run(url):
             return context,page
         browser_context,page=offline_context()
         page.goto(url,wait_until='domcontentloaded');ready(page)
+        open_analysis_tools(page)
         check('incorporated_snapshot_context_uses_native_offline_browser',page.evaluate('()=>navigator.onLine') is False)
         delivered=page.evaluate('()=>YGO_BUILD_MANIFEST')
         html_hash=hashlib.sha256((ROOT/build['output']).read_bytes()).hexdigest()
@@ -64,6 +66,7 @@ def run(url):
         stored=page.evaluate('''value=>{const before=YGOUIState.contextVersion;YGOUIState.setFormatContext(value);YGOUIState.sync();const result=YGOUIState.saveSession();return{before,after:YGOUIState.contextVersion,result,context:YGOUIState.getFormatContext(),saved:JSON.parse(localStorage.getItem(YGOUIState.sessionKey))};}''',expected_context)
         check('format_context_increments_version_and_saves',stored['after']>stored['before'] and stored['result']['saved'] and stored['saved']['formatContext']==expected_context,{'context':stored['context'],'version':stored['after']})
         page.reload(wait_until='domcontentloaded');ready(page)
+        open_analysis_tools(page)
         restored=page.evaluate('()=>({context:YGOUIState.getFormatContext(),counts:YGOUIState.last.counts,fp:YGOComboEngine.deckFingerprint(deckState),saved:JSON.parse(localStorage.getItem(YGOUIState.sessionKey))})')
         check('format_context_and_deck_survive_reload',restored['context']==expected_context and restored['counts']['main']==40 and restored['fp']==loaded['fp'],restored['context'])
         compact=page.evaluate('()=>YGOExports.compact()')
@@ -74,6 +77,7 @@ def run(url):
         check('import_shared_restores_context',shared_result['context']==expected_context and shared_result['fp']==loaded['fp'] and shared_result['counts']['main']==40)
         shared_context,other=offline_context()
         other.goto(url+'#baraja='+encoded,wait_until='domcontentloaded');ready(other)
+        open_analysis_tools(other)
         check('fresh_shared_context_also_keeps_the_incorporated_snapshot_offline',other.evaluate('()=>navigator.onLine') is False)
         other.wait_for_function('YGOUIState.getFormatContext().event?.tag==="regression" && YGOUIState.last.counts.main===40',timeout=30000)
         actual_shared=other.evaluate('()=>({context:YGOUIState.getFormatContext(),fp:YGOComboEngine.deckFingerprint(deckState)})')

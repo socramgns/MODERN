@@ -14,6 +14,7 @@ from browser_offline import new_offline_page
 from expanded_examples_browser import report
 from release5_browser import load_example, ready
 from release8_browser import cards, undo_to
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 SYNCHRO = 'SYNCHRO_STARDUST_SPARK_DRAGON'
@@ -87,6 +88,7 @@ def run(url=None):
         page = new_offline_page(context)
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(target, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         ready(page)
         page.wait_for_function('()=>window.YGOStardustSynchro&&YGOComboEngine.capabilities().handlers.includes("SYNCHRO_STARDUST_SPARK_DRAGON")')
         check('release16_runs_the_manifest_bound_document_without_network', response is not None

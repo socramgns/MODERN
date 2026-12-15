@@ -15,6 +15,7 @@ from http.server import ThreadingHTTPServer
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 from chixiao_r31_browser import QuietHandler, ready, report, card, locate, choices, visible_choice, step, undo, import_fixture, deck
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 BLACKOUT, MOYE, ALEISTER, BEWD = 14821890, 20001443, 86120751, 89631139
@@ -111,6 +112,7 @@ def main():
             page = context.new_page()
             page.on('pageerror', lambda error: result['pageErrors'].append(str(error)))
             response = page.goto(url, wait_until='domcontentloaded')
+            open_analysis_tools(page)
             manifest = ready(page)
             check('native_http_runs_exact_artifact_and_blackout_adapter', response.status == 200 and hashlib.sha256(response.body()).hexdigest() == expected and manifest['buildId'] == build['buildId'] and page.evaluate('()=>!!YGOSwordsoulBlackout.capabilities().normalTrapDestructionImplemented'))
             check('all_previous_example_ids_and_new_thirty_fifth_are_preserved', page.locator('#ygoExampleSelect option').count() == 35 and page.evaluate('()=>YGOScenarioExamples.list().slice(-3).map(x=>x.id)') == ['blackout-banish', 'droll-priority', 'blackout-normal'])

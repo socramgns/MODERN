@@ -16,6 +16,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -105,6 +106,7 @@ def run(url):
         page = context.new_page(); page.on('pageerror', lambda error: errors.append(str(error)))
         try:
             page.goto(url, wait_until='domcontentloaded'); current = ready(page)
+            open_analysis_tools(page)
             delivered = context.request.get(url)
             check('unmodified_delivered_html_hash_and_build', delivered.ok and hashlib.sha256(delivered.body()).hexdigest() == build['htmlSha256'] and current['build'] == build['buildId'])
             mapping_ready = page.evaluate('async()=>await YGOLegacyMappingEvidence.ready')
@@ -161,6 +163,7 @@ def run(url):
             click_done(page, 'Rollback'); rolled = state(page)
             check('rollback_restores_previous_pool_without_context_or_deck_change', rolled['saved']['version'] == first['version'] and rolled['context'] == active_context and rolled['deck'] == before['deck'])
             page.evaluate('()=>YGOUIState.saveSession()'); page.reload(wait_until='domcontentloaded'); ready(page); page.locator('#ygoFormatPools').evaluate('(element)=>element.open=true')
+            open_analysis_tools(page)
             restored = state(page)
             check('reload_recovers_durable_pool_and_preserves_selected_context', restored['saved'] == rolled['saved'] and restored['deck'] == before['deck'] and restored['context'] == active_context)
             check('recovered_context_hash_is_checked_before_session_ready', page.evaluate('()=>YGOFormats.normalizePoolSnapshot(YGOUIState.getFormatContext().poolSnapshot,"tcg",YGOUIState.getFormatContext()).complete') is True)
@@ -189,6 +192,7 @@ def run(url):
             corruption_before = state(page); page.evaluate('()=>YGOUIState.saveSession()')
             page.evaluate('''()=>new Promise((resolve,reject)=>{const request=indexedDB.open('YGO_RUNTIME_UPDATES_V1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('channels','readwrite'),store=tx.objectStore('channels'),read=store.get('pools:tcg');read.onsuccess=()=>{const record=read.result;record.current.sha256='0'.repeat(64);store.put(record);};tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error)};};})''')
             page.reload(wait_until='domcontentloaded'); ready(page); page.locator('#ygoFormatPools').evaluate('(element)=>element.open=true')
+            open_analysis_tools(page)
             corrupted = state(page)
             check('corrupt_current_is_diagnosed_without_autoactivation', corrupted['saved'] is None and corrupted['context'] == corruption_before['context'] and corrupted['deck'] == corruption_before['deck'] and any(row.get('format') == 'tcg' and row.get('slot') == 'current' for row in corrupted['status']['issues']))
             check('valid_previous_pool_remains_recoverable_after_current_corruption', page.locator('#ygoFormatPoolRollback').is_enabled())
@@ -204,6 +208,7 @@ def run(url):
             slot_pair = page.evaluate('async()=>await YGOUpdateStore.load("pools:tcg")')
             check('new_installs_can_outlive_history_of_selected_pool_without_replacing_it', slot_pair['current']['version'] == fourth['version'] and slot_pair['previous']['version'] == third['version'] and state(page)['context'] == oldest_selected)
             page.evaluate('()=>YGOUIState.saveSession()'); page.reload(wait_until='domcontentloaded'); ready(page)
+            open_analysis_tools(page)
             old_restored = state(page)
             complete = page.evaluate('()=>YGOFormats.normalizePoolSnapshot(YGOUIState.getFormatContext().poolSnapshot,"tcg",YGOUIState.getFormatContext()).complete')
             check('reload_rehashes_selected_pool_even_when_no_longer_in_durable_history', old_restored['saved']['version'] == fourth['version'] and old_restored['context'] == oldest_selected and old_restored['deck'] == before['deck'] and complete)

@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 from side_skills_editor_r30 import fixtures
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -75,6 +76,7 @@ def run(url):
             page = context.new_page()
             page.on('pageerror', lambda error: errors.append(str(error)))
             response = page.goto(url, wait_until='domcontentloaded')
+            open_analysis_tools(page)
             ready(page)
             check('real_http_response_matches_delivered_build_and_hash', response is not None and response.status == 200
                   and hashlib.sha256(response.body()).hexdigest() == digest
@@ -124,6 +126,7 @@ def run(url):
             saved = page.evaluate('()=>YGOUIState.saveSession()')
             check('repaired_session_is_saved', saved['saved'])
             response = page.reload(wait_until='domcontentloaded')
+            open_analysis_tools(page)
             ready(page)
             check('reload_preserves_the_repair_metadata_and_context', response.status == 200
                   and hashlib.sha256(response.body()).hexdigest() == digest and exported(page) == repaired)

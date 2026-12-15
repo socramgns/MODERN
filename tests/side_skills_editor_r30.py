@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import sync_playwright
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -105,6 +106,7 @@ def run(url, source_inject=False):
         page.on('pageerror', lambda error: errors.append(str(error)))
         try:
             response = page.goto(url, wait_until='domcontentloaded')
+            open_analysis_tools(page)
             ready(page)
             check('bound_delivered_build_and_catalogue', response is not None and response.status == 200
                   and (source_inject or hashlib.sha256(response.body()).hexdigest() == build['htmlSha256'])
@@ -191,6 +193,7 @@ def run(url, source_inject=False):
             session = page.evaluate('()=>YGOUIState.saveSession()')
             check('session_saves_side_and_active_skills', session['saved'])
             page.reload(wait_until='domcontentloaded')
+            open_analysis_tools(page)
             ready(page)
             check('session_reload_keeps_side_skills_active_skill_evidence_and_context', exported(page) == saved)
             speed_denied = page.evaluate('''async id=>{const before=JSON.stringify(YGOFormatEditor.export()),results=[];for(const zone of ['main','extra']){let error=null;try{await YGOFormatEditor.setEntry(zone,id,1)}catch(e){error=e.message}results.push(!!error&&before===JSON.stringify(YGOFormatEditor.export()));}return results;}''', skills[0])

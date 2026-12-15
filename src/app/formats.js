@@ -101,8 +101,43 @@ function getSnapshot(format){seedSnapshots();const value=snapshots.get(keyOf(for
 function derivedTraditional(parent){const value=normalizeSnapshot({...parent,format:'tcgTraditional',derivation:{schema:'ygo-format-derivation/v1',format:'tcg',rule:'FORBIDDEN_TO_LIMITED',identity:snapshotIdentity(parent,'tcg')}},'tcgTraditional');return{...value,identity:snapshotIdentity(value,'tcgTraditional')};}
 function matchesParent(child,parent){return!!parent?.complete&&child?.identity===derivedTraditional(parent).identity;}
 function validateTraditionalDerivation(child,parent){const p=validateSnapshot('tcg',parent,{requireIdentity:true}),c=validateSnapshot('tcgTraditional',child,{requireIdentity:true});const pass=p.pass&&c.pass&&!!c.snapshot.derivation&&matchesParent(c.snapshot,p.snapshot);return{pass,status:pass?'VALID_TRADITIONAL_DERIVATION':'DERIVATION_PARENT_MISMATCH',issues:pass?[]:['DERIVATION_PARENT_MISMATCH']};}
+// Embedded rule identities must not depend on legacy display-cache hydration.
+// Resolve only the recognized embedded tables against immutable build rows;
+// imported/durable snapshots retain their explicitly declared identities.
+let embeddedNameIndex=null,embeddedBootReady=typeof W.YGODataCatalog?.baseSnapshot!=='function';
+function embeddedProfile(key,profile){
+ if(key==='ocg')return profile?.alpha1047Embedded===true&&date(profile.date)==='2026-10-01';
+ const parent=W.BANLIST_PROFILES?.tcg;
+ const tcg=parent?.officialNameSnapshotComplete11263===true&&date(parent.date)==='2026-10-19';
+ if(key==='tcg')return tcg&&profile===parent;
+ return key==='tcgTraditional'&&tcg&&date(profile?.date)==='2026-10-19'&&profile?.source===parent.source&&arr(profile.data).length===arr(parent.data).length&&arr(profile.data).every(row=>typeof row.officialName==='string');
+}
+function embeddedIndex(){
+ if(embeddedNameIndex)return embeddedNameIndex;
+ const base=W.YGODataCatalog?.baseSnapshot?.();
+ if(!Array.isArray(base?.rows)||!base.rows.length||base.rows.length!==base.manifest?.cardCount)return null;
+ const index=new Map();
+ for(const row of base.rows){
+  const id=row?.[0];if(!Number.isSafeInteger(id)||id<1)continue;
+  const renamed=base.manifest.canonicalNames?.[id];
+  for(const name of [row[1],renamed?.canonicalName,...arr(renamed?.legacyNames)]){
+   const key=normalize(name);if(!key)continue;
+   if(!index.has(key))index.set(key,new Set());index.get(key).add(id);
+  }
+ }
+ embeddedNameIndex=index;return index;
+}
+function seedInput(key,profile){
+ if(!embeddedProfile(key,profile))return profile;
+ const index=embeddedIndex();if(!index)return null;
+ return{...profile,data:profile.data.map(row=>{
+  const name=String(row.officialName||row.name||'').trim(),ids=index.get(normalize(name));
+  return{...row,name,id:ids?.size===1?[...ids][0]:null};
+ })};
+}
 function seedSnapshots(){
- for(const [key,profile] of Object.entries(W.BANLIST_PROFILES||{})){const format=keyOf(key);if(!format||snapshots.has(format)||!Array.isArray(profile?.data))continue;const value=normalizeSnapshot({...profile,format},format);if(value.complete)snapshots.set(format,{...value,identity:snapshotIdentity(value,format)});}
+ if(!embeddedBootReady)return;
+ for(const [key,profile] of Object.entries(W.BANLIST_PROFILES||{})){const format=keyOf(key);if(!format||snapshots.has(format)||!Array.isArray(profile?.data))continue;const input=seedInput(format,profile);if(!input)continue;const value=normalizeSnapshot({...input,format},format);if(value.complete)snapshots.set(format,{...value,identity:snapshotIdentity(value,format)});}
  const parent=snapshots.get('tcg'),child=snapshots.get('tcgTraditional');
  if(parent&&!child)snapshots.set('tcgTraditional',derivedTraditional(parent));
  else if(parent&&child&&!child.derivation&&!updateMeta.has('tcgTraditional')){
@@ -117,7 +152,7 @@ function recordSnapshot(format,input){const key=keyOf(format);if(!key)return{pas
 function selectedSnapshot(key,context){
  if(own(context,'snapshot'))return normalizeSnapshot(context.snapshot,key);
  seedSnapshots();const retained=snapshots.get(key);if(retained)return clone(retained);
- const profile=W.BANLIST_PROFILES?.[key];return normalizeSnapshot(profile?{...profile,format:key}:null,key);
+ const profile=W.BANLIST_PROFILES?.[key],input=embeddedBootReady&&profile?seedInput(key,profile):null;return normalizeSnapshot(input?{...input,format:key}:null,key);
 }
 function identity(card){
  const data=W.YGODataCatalog?.canonicalIdentity?.(card);if(data?.canonicalId!=null)return String(data.canonicalId);
@@ -608,7 +643,7 @@ function installSnapshotGuard(){
  const guard=async function(profile){const pair=Object.entries(W.BANLIST_PROFILES||{}).find(([,value])=>value===profile),key=keyOf(pair?.[0]||profile?.format);if(!key)throw Error('UNMANAGED_BANLIST_PROFILE_PENDING');await ready;const cached=getSnapshot(key);if(cached?.complete){profile.data=clone(cached.data);return clone(cached.data);}const error=Error('NO_VALID_MANAGED_BANLIST_SNAPSHOT');error.previousSnapshotPreserved=false;throw error;};
  guard.__ygoFormatsGuard=true;W.fetchBanData=guard;return true;
 }
-const ready=Promise.resolve(W.__YGO_ENGINE_READY).then(async()=>{seedSnapshots();const result=await restore();installSnapshotGuard();if(typeof W.dispatchEvent==='function'&&typeof W.CustomEvent==='function')W.dispatchEvent(new W.CustomEvent('ygo-formats-ready'));return result;});
+const ready=Promise.resolve(W.__YGO_ENGINE_READY).then(async()=>{await W.YGODataCatalog?.ready;embeddedBootReady=true;seedSnapshots();const result=await restore();installSnapshotGuard();if(typeof W.dispatchEvent==='function'&&typeof W.CustomEvent==='function')W.dispatchEvent(new W.CustomEvent('ygo-formats-ready'));return result;});
 W.YGOFormats=Object.freeze({version:'construction-formats-v2',ready,policies,references,keyOf,normalizeDate:date,normalizeSnapshot,validateSnapshot,validateTraditionalDerivation,prepareSnapshotBatch,followTraditional,validateDeck,snapshotIdentity,recordSnapshot,refreshSnapshot,installSnapshot,rollbackSnapshot,restore,captureLiveState,registerProvider,freshness,refreshStaleSnapshots,availability,normalizePoolSnapshot,eventEvidence,contextEvidence,restrictionEvidence,availabilityEvidence,installSnapshotGuard,getSnapshot,defaultTtlMs:DEFAULT_TTL_MS});
 ready.catch(()=>{});
 })();

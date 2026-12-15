@@ -9,6 +9,7 @@ import argparse,hashlib,json,time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from browser_offline import new_offline_page
+from ui_tools import open_analysis_tools
 ROOT=Path(__file__).resolve().parents[1]
 
 def run(url,output):
@@ -57,6 +58,7 @@ def run(url,output):
   expected_lines=[x.strip() for x in serialized['text'].splitlines() if x.strip() and not x.startswith('#created')]
   actual_lines=[x.strip() for x in export_text.splitlines() if x.strip() and not x.startswith('#created')]
   record('ydk_download_preserves_cards',expected_lines==actual_lines,{'bytes':len(export_text),'name':downloaded.suggested_filename,'expectedLines':expected_lines,'actualLines':actual_lines})
+  open_analysis_tools(page)
   with page.expect_download() as pending:page.locator('[data-action=analysis]').click()
   pending.value.save_as(str(ROOT/'tests/export-analysis.json'));analysis=json.loads((ROOT/'tests/export-analysis.json').read_text())
   record('json_export_records_scope',analysis['schema']=='ygo-analysis/v1' and analysis['status']['build']['buildId']==build['buildId'] and analysis['status']['score']['competitiveCertified'] is False)

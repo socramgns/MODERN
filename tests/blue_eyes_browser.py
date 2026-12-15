@@ -13,6 +13,7 @@ import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from playwright.sync_api import sync_playwright
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -127,6 +128,7 @@ def run(url):
         page = context.new_page()
         page.on('pageerror', lambda error: errors.append(str(error)))
         response = page.goto(url, wait_until='domcontentloaded')
+        open_analysis_tools(page)
         wait_ready(page)
         check('browser_received_exact_delivered_html_bytes',
               response is not None and hashlib.sha256(response.body()).hexdigest() == html_hash)
