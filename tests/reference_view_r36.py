@@ -68,6 +68,60 @@ def search_example(page, example_id='invoked', goal=None):
     return page.evaluate('()=>YGOComboWorkbench.lastSearch')
 
 
+def failed_publication_refresh(page):
+    """Exercise the installed publisher and UI refresh without replacing APIs."""
+    return page.evaluate('''async()=>{
+        const capture=()=>{
+            const r=YGOComboWorkbench.report();
+            return{binding:{deck:YGOComboEngine.deckFingerprint(deckState),
+                    format:YGOAlpha973.activeFormatKey(),contextVersion:YGOUIState.contextVersion,
+                    formatContext:YGOUIState.getFormatContext(),modelBuild:YGO_BUILD_MANIFEST.buildId,
+                    catalogue:YGO_CATALOG_MANIFEST.cardsSha256,
+                    baseCatalogue:YGO_BUILD_MANIFEST.catalogSha256,
+                    banDate:BANLIST_PROFILES.tcg.date,rawBanlist:JSON.stringify(BANLIST_PROFILES.tcg.data),
+                    managedIdentities:Object.fromEntries(Object.keys(YGOFormats.policies)
+                        .map(key=>[key,YGOFormats.getSnapshot(key)?.identity||null]))},
+                scenario:{openingIds:r.openingIds,remainingDeckIds:r.remainingDeckIds,
+                    setup:r.setup,scenarioContext:r.scenarioContext,opponent:r.opponent,goal:r.goal,
+                    policy:document.getElementById('ygoCausalPolicy').value},
+                hand:[...document.querySelectorAll('#ygoCausalHand select')].map(el=>Number(el.value)),
+                publishing:YGOUpdates.isPublishing,status:r.status,
+                resultsCleared:r.search===null&&r.strategy===null&&r.simulation===null,
+                videos:document.querySelectorAll('#comboVisualTop5 .ygo-reference-replay').length,
+                finalBoards:document.querySelectorAll('#comboEndBoard .ygo-reference-replay').length};
+        };
+        const before=capture(),input=YGOComboWorkbench.input();
+        let whilePublishing=null,afterPublishingRefresh=null,update;
+        const listener=()=>{
+            if(!YGOUpdates.isPublishing||whilePublishing)return;
+            removeEventListener('ygo-updates-status',listener);
+            whilePublishing=capture();
+            YGOUIState.sync();
+            afterPublishingRefresh=capture();
+        };
+        addEventListener('ygo-updates-status',listener);
+        try{
+            update=await YGOUpdates.check({force:true,catalogue:false,formats:true,application:false});
+        }finally{
+            removeEventListener('ygo-updates-status',listener);
+        }
+        const after=capture();
+        YGOUIState.sync();YGOReferenceView.refresh();
+        const afterFinalRefresh=capture(),finalInput=YGOComboWorkbench.input();
+        const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+        return{before,whilePublishing,afterPublishingRefresh,after,afterFinalRefresh,input,
+            nativePublicationObserved:whilePublishing?.publishing===true&&afterPublishingRefresh?.publishing===true,
+            sameFullBinding:[whilePublishing,afterPublishingRefresh,after,afterFinalRefresh]
+                .every(value=>value&&same(before.binding,value.binding)),
+            sameScenario:same(before.scenario,after.scenario)&&same(before.scenario,afterFinalRefresh.scenario),
+            sameInput:same(input,finalInput),
+            update:{pass:update.pass,status:update.status,results:(update.results||[]).map(component=>({
+                component:component.component,pass:component.pass,status:component.status,
+                results:(component.results||[]).map(({format,pass,status,error,previousPreserved})=>
+                    ({format,pass,status,error,previousPreserved}))}))}};
+    }''')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--url')
@@ -231,6 +285,66 @@ def main():
                             rendered = videos.first.locator('[data-uid]').evaluate_all('(nodes)=>nodes.map(el=>el.dataset.uid)')
                             check(example_id+'_replay_preserves_every_physical_field_card_including_extra_and_field_spell',
                                   len(rendered)==len(set(rendered)) and set(rendered)==set(expected_uids))
+                        # Roar includes physical fields, explicit response rules
+                        # and a declared deck order, so preserving an empty setup
+                        # or only the selected format cannot satisfy this case.
+                        publication = failed_publication_refresh(page)
+                        report['publicationRegression'] = publication
+                        provider_results = next((component['results'] for component in publication['update']['results']
+                            if component['component']=='formats'),[])
+                        check('native_failed_provider_publication_and_ui_refresh_are_observed',
+                              publication['nativePublicationObserved'] and not publication['update']['pass']
+                              and all(any(row['format']==key and row['pass'] is False
+                                  and row['status']=='REFRESH_FAILED_USING_PREVIOUS_SNAPSHOT'
+                                  and row['previousPreserved'] is True for row in provider_results)
+                                  for key in ['tcg','ocg']))
+                        check('failed_publication_keeps_complete_runtime_binding_identical',publication['sameFullBinding'])
+                        during = publication['afterPublishingRefresh']
+                        check('publication_refresh_invalidates_results_and_hides_replays_without_clearing_hand_controls',
+                              during['status']=='CATALOGUE_UPDATE_IN_PROGRESS' and during['resultsCleared']
+                              and during['videos']==0 and during['finalBoards']==0
+                              and during['hand']==publication['before']['hand']
+                              and during['scenario']['scenarioContext']==publication['before']['scenario']['scenarioContext'])
+                        initial_scenario = publication['before']['scenario']
+                        check('failed_publication_and_following_refresh_preserve_complete_physical_scenario',
+                              len(initial_scenario['openingIds'])==5 and initial_scenario['remainingDeckIds']
+                              and initial_scenario['setup']['placements']
+                              and initial_scenario['scenarioContext']['responseTypes']==['ROAR']
+                              and publication['sameScenario'] and publication['sameInput']
+                              and publication['afterFinalRefresh']['hand']==publication['before']['hand'])
+                        check('failed_publication_leaves_old_results_invalidated_after_publishing_ends',
+                              all(not publication[key]['publishing']
+                                  and publication[key]['status']=='CURRENT_CONTEXT'
+                                  and publication[key]['resultsCleared']
+                                  and publication[key]['videos']==0 and publication[key]['finalBoards']==0
+                                  for key in ['after','afterFinalRefresh']))
+                        page.locator('#ygoCausalStart').click()
+                        page.wait_for_function('!YGOComboWorkbench.isBusy&&YGOComboWorkbench.lastSearch!==null',timeout=90000)
+                        repeated = page.evaluate('()=>YGOComboWorkbench.lastSearch')
+                        check('same_preserved_scenario_can_search_again_without_reimport_after_provider_failure',
+                              repeated['pass'] and repeated['lines'] and videos.count()>0
+                              and all(line['replay']['pass'] for line in repeated['lines'])
+                              and page.evaluate('()=>YGOComboWorkbench.input()')==publication['input'])
+                        videos.first.get_by_role('button',name='Siguiente',exact=True).click()
+                        replay_index = next(i for i,line in enumerate(repeated['lines']) if line['actions'])
+                        page.locator('#ygoCausalResults article').nth(replay_index).get_by_role(
+                            'button',name='Comprobar replay de nuevo',exact=True).click()
+                        check('repeated_search_has_a_current_native_visual_transition_and_engine_replay',
+                              'Paso 1/' in videos.first.locator('p').last.text_content()
+                              and page.locator('#ygoCausalStatus').text_content().startswith('Replay válido:')
+                              and page.evaluate('()=>YGOComboWorkbench.report().status')=='CURRENT_CONTEXT')
+                        page.locator('#ygoToolsToggle').click()
+                        page.locator('.formats .fmt[data-f="OCG"]').click()
+                        page.wait_for_function('''YGOComboWorkbench.lastSearch===null
+                            &&YGOComboWorkbench.report().status==='CURRENT_CONTEXT'
+                            &&YGOComboWorkbench.report().context.format==='ocg' ''')
+                        changed = page.evaluate('()=>YGOComboWorkbench.report()')
+                        check('true_format_change_still_clears_preserved_hand_setup_context_and_replays',
+                              changed['context']['format']=='ocg' and changed['openingIds']==[]
+                              and changed['remainingDeckIds'] is None and changed['setup'] is None
+                              and changed['scenarioContext']=={} and videos.count()==0
+                              and page.locator('#comboEndBoard .ygo-reference-replay').count()==0
+                              and page.locator('#ygoCausalHand select').evaluate_all('(nodes)=>nodes.every(el=>el.value==="")'))
                         search_example(page)
                         page.locator('#ygoToolsToggle').click()
                         page.locator('.formats .fmt[data-f="OCG"]').click()

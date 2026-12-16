@@ -3,9 +3,9 @@
   "revision": "2026.12-stable.36",
   "sourceBranch": "entrega/analizador-yugioh-estable36",
   "sourceCommitBinding": "BOUND_EXTERNALLY_AFTER_COMMIT",
-  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
-  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
-  "bytes": 9474064,
+  "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+  "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+  "bytes": 9474232,
   "referenceFile": "Calculadora_de_Barajas_YuGiOh_Alpha_1285.html",
   "referenceHtmlSha256": "aa53a50c382c8fbdebc5645160b819c1470a89c52fa249fa234b8c198c95be16",
   "expectedGroups": 138,
@@ -97,8 +97,8 @@
     },
     {
       "path": "src/app/combo-workbench.js",
-      "sha256": "5d7b6a149fae6a2e94663d26836ab920ef745d7f6e1a78357a30f8cbf39ea971",
-      "bytes": 37256
+      "sha256": "e37626d3c694b7f9e8cd5f6e5d3068666e08ba4a08b559d01f6ceaf43f8de46b",
+      "bytes": 37424
     },
     {
       "path": "src/app/coverage.js",
@@ -1577,8 +1577,8 @@
     },
     {
       "path": "tests/reference_view_r36.py",
-      "sha256": "29080516ad632a4c1c6deaa36cd1e5595980729170383c7aefcac394d2d03c71",
-      "bytes": 16954
+      "sha256": "d9da48927c215ee1ad34decefbc591e114b54b95b3749e73d8fed09a30ec7cba",
+      "bytes": 26047
     },
     {
       "path": "tests/release10_browser.py",
@@ -1881,8 +1881,10 @@
       "bytes": 27675
     }
   ],
-  "priorCandidateSourceCommit": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
-  "priorCandidateRunId": 49635216018,
+  "priorCandidateSourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "priorCandidateRunId": 49689629995,
   "priorCandidateAccepted": false,
-  "changesAfterPriorCandidate": "TEST_WORKFLOWS_AND_SAME_BROWSER_REFERENCE_ORACLE_ONLY; APPLICATION_AND_HTML_BYTES_UNCHANGED"
+  "changesAfterPriorCandidate": "Scoped workbench publication invalidation fix: same binding preserves declared hand and scenario, invalidates results; real context changes retain full reset. Additive native publisher regression; original reference geometry and prior assertions preserved.",
+  "priorCandidateConclusion": "cancelled",
+  "failedPublicationOpeningRetentionFixed": true
 }

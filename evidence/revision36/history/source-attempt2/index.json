@@ -1,0 +1,51 @@
+{
+  "schema": "ygo-r36-cancelled-source-attempt/v1",
+  "accepted": false,
+  "sourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "runId": 49689629995,
+  "runConclusion": "cancelled",
+  "reason": "A real failed-publication opening-loss defect was reproduced before publication; cancellation prevented publishing this candidate.",
+  "diagnosticFollowupPassIsNotProofOfBugCorrection": true,
+  "files": [
+    {
+      "path": "candidate-source-proof.json",
+      "bytes": 66190,
+      "sha256": "18c2547b76f093915365c6a815ad31eb7ae72159312f3c751fae77733342952f"
+    },
+    {
+      "path": "ci-cancelled.json",
+      "bytes": 2137,
+      "sha256": "c6a23ffc74788d440d2535bc8488b87d9e65be041792eaca4bf39cc5ce298fce"
+    },
+    {
+      "path": "diagnostic-first-failed.json",
+      "bytes": 5325,
+      "sha256": "4a751af8ee510dd471a1e8067b068ee2f67f2d01b1b5da8c9b5d8d4481124cdd"
+    },
+    {
+      "path": "diagnostic-followup-passed.json",
+      "bytes": 3789,
+      "sha256": "84c0b3e56249ac3d6a07d76640a50db12ba3fd66ea66402c0d8583e760318911"
+    },
+    {
+      "path": "publication-counterexample-review.json",
+      "bytes": 4893,
+      "sha256": "31a7c7d194099acb97faa1abff327a29d7fc8a672adac4c9ee586d10b553a13a"
+    },
+    {
+      "path": "publication-counterexample.json",
+      "bytes": 358481,
+      "sha256": "49dbac71f9671a32a82cf571fe5d29344a4c90e110c51a0897f1f97f57bf9a8d"
+    },
+    {
+      "path": "publication-counterexample.py",
+      "bytes": 4089,
+      "sha256": "8dcdd52fd51737ec6f9c4564cd5399e9b3161e1d861aa431eda04abba4fb03ad"
+    },
+    {
+      "path": "source.json",
+      "bytes": 552,
+      "sha256": "3f2653eaabfc475d7c6fce044223c4796f1c7ba63559c3a69f71f54f1eadd4c5"
+    }
+  ]
+}
