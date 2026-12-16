@@ -60,7 +60,7 @@ def run(url):
         return page.evaluate('()=>YGOFormatEditor.export()')
 
     def open_editor(page):
-        panel = page.locator('#ygoFormatZone').locator('xpath=ancestor::details')
+        panel = page.locator('#ygoFormatZone').locator('xpath=ancestor::details[1]')
         if not panel.get_attribute('open') == '':
             panel.locator('summary').click()
 

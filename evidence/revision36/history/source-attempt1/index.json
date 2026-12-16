@@ -1,0 +1,29 @@
+{
+  "schema": "ygo-r36-failed-source-attempt/v1",
+  "accepted": false,
+  "sourceCommit": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+  "runId": 49635216018,
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "files": [
+    {
+      "path": "candidate-source-proof.json",
+      "bytes": 65737,
+      "sha256": "0b2db16b503e684bddea0e9e59865582e69f94e4ba873f656ab4e1d4dc45b7a2"
+    },
+    {
+      "path": "ci-acceptance.json",
+      "bytes": 2382,
+      "sha256": "d71ec82abbde54999fcb66f6d8778c5dc1a2d3f7e70de788eba94c2780ab9068"
+    },
+    {
+      "path": "ci-annotations.json",
+      "bytes": 6057,
+      "sha256": "89e4d8c1a3ed4fa4b22b2c400be991da644a8ba18aaad112901e1ed7dd798793"
+    },
+    {
+      "path": "source.json",
+      "bytes": 552,
+      "sha256": "cbf5ea848917dc4eec21af7ff5966cc82a10e63703136a98e347371657ce1988"
+    }
+  ]
+}

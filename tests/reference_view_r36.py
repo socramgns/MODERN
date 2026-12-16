@@ -39,6 +39,13 @@ def snapshots(page):
         .map(key=>[key,YGOFormats.getSnapshot(key)?.identity||null]))''')
 
 
+def geometry(page, selectors):
+    return page.evaluate('''keys=>Object.fromEntries(keys.map(key=>{
+        const b=document.querySelector(key)?.getBoundingClientRect();
+        return[key,b?{x:b.x,y:b.y+scrollY,w:b.width,h:b.height}:null];
+    }))''', selectors)
+
+
 def search_example(page, example_id='invoked', goal=None):
     if not page.locator('#ygoToolsPanel').evaluate('(el)=>el.open'):
         page.locator('#ygoToolsToggle').click()
@@ -71,12 +78,18 @@ def main():
     expected = hashlib.sha256(artifact.read_bytes()).hexdigest()
     assert expected == build['htmlSha256']
     reference = json.loads((ROOT/'tests/fixtures/alpha1285-layout.json').read_text())
+    reference_artifact = ROOT/'tests/fixtures/alpha1285-reference.html'
+    reference_bytes = reference_artifact.read_bytes()
+    assert hashlib.sha256(reference_bytes).hexdigest() == reference['referenceSha256']
     report = {'schema':'ygo-reference-view-r36/v1','pass':False,'buildId':build['buildId'],
               'htmlSha256':expected,'referenceSha256':reference['referenceSha256'],
               'checks':[],'pageErrors':[],'sourceInjection':False,'applicationApisReplaced':False,
               'transport':'NATIVE_PRIVATE_HTTP_FOREIGN_REQUESTS_ABORTED',
-              'physicalDevicesTested':False,'assistiveTechnologyTested':False,'competitiveCertified':False}
-    server = None
+              'physicalDevicesTested':False,'assistiveTechnologyTested':False,'competitiveCertified':False,
+              'geometryOracle':'EXACT_ALPHA1285_SAME_BROWSER_CONTEXT_VIEWPORT_RUNTIME_MEASUREMENT',
+              'referenceTransport':'NATIVE_PRIVATE_HTTP_FOREIGN_REQUESTS_ABORTED',
+              'geometryToleranceCssPixels':1,'geometryMeasurements':{},'referencePageErrors':[]}
+    server = reference_server = None
     started = time.monotonic()
 
     def check(name, condition):
@@ -91,6 +104,10 @@ def main():
             server = ThreadingHTTPServer(('127.0.0.1',0), functools.partial(Handler,directory=str(ROOT/'dist')))
             threading.Thread(target=server.serve_forever,daemon=True).start()
             url = f'http://127.0.0.1:{server.server_port}/{artifact.name}'
+        reference_server = ThreadingHTTPServer(('127.0.0.1',0),
+            functools.partial(Handler,directory=str(reference_artifact.parent)))
+        threading.Thread(target=reference_server.serve_forever,daemon=True).start()
+        reference_url = f'http://127.0.0.1:{reference_server.server_port}/{reference_artifact.name}'
         with sync_playwright() as runtime:
             browser = runtime.chromium.launch(headless=True,
                 executable_path=os.environ.get('YGO_CHROMIUM') or shutil.which('chromium'), args=['--no-sandbox'])
@@ -99,7 +116,27 @@ def main():
                 for width,height in [(1440,1000),(390,844)]:
                     context = browser.new_context(viewport={'width':width,'height':height},accept_downloads=True)
                     try:
-                        context.route('**/*',lambda route:route.continue_() if urlsplit(route.request.url).netloc==urlsplit(url).netloc else route.abort())
+                        local_origins = {urlsplit(url).netloc,urlsplit(reference_url).netloc}
+                        context.route('**/*',lambda route:route.continue_() if urlsplit(route.request.url).netloc in local_origins else route.abort())
+                        # Native controls and installed font metrics can differ
+                        # across browser images. Compare against the exact user
+                        # reference in this same context, keeping the 1px limit.
+                        # The recorded JSON remains the selector/absence inventory
+                        # and historical measurement; it is not a different-OS oracle.
+                        selectors = reference['viewports'][str(width)]['anchors']
+                        reference_page = context.new_page()
+                        try:
+                            reference_page.on('pageerror',lambda error:report['referencePageErrors'].append(str(error)))
+                            reference_response = reference_page.goto(reference_url,wait_until='domcontentloaded',timeout=90000)
+                            assert reference_response.status==200
+                            assert hashlib.sha256(reference_response.body()).hexdigest()==reference['referenceSha256']
+                            reference_page.wait_for_function('window.__YGO_ENGINE_READY',timeout=90000)
+                            reference_page.evaluate('async()=>{await window.__YGO_ENGINE_READY;await document.fonts.ready;}')
+                            reference_page.evaluate('()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))')
+                            anchors = geometry(reference_page,list(selectors))
+                            assert all((anchors[key] is None)==(value is None) for key,value in selectors.items())
+                        finally:
+                            reference_page.close()
                         page = context.new_page()
                         page.on('pageerror',lambda error:report['pageErrors'].append(str(error)))
                         response = page.goto(url,wait_until='domcontentloaded',timeout=90000)
@@ -108,11 +145,12 @@ def main():
                               response.status==200 and hashlib.sha256(response.body()).hexdigest()==expected
                               and not page.locator('#ygoToolsPanel').is_visible()
                               and page.locator('#ygoToolsToggle').get_attribute('aria-expanded')=='false')
-                        anchors = reference['viewports'][str(width)]['anchors']
-                        measured = page.evaluate('''keys=>Object.fromEntries(keys.map(key=>{
-                            const b=document.querySelector(key)?.getBoundingClientRect();
-                            return[key,b?{x:b.x,y:b.y+scrollY,w:b.width,h:b.height}:null];
-                        }))''',list(anchors))
+                        page.evaluate('async()=>{await document.fonts.ready;}')
+                        measured = geometry(page,list(anchors))
+                        report['geometryMeasurements'][str(width)] = {
+                            'reference':anchors,'candidate':measured,
+                            'historicalFixture':selectors,
+                            'referenceHtmlSha256':reference['referenceSha256']}
                         for key,original in anchors.items():
                             actual=measured.get(key)
                             condition = actual is None if original is None else (actual is not None
@@ -212,6 +250,8 @@ def main():
     finally:
         if server:
             server.shutdown();server.server_close()
+        if reference_server:
+            reference_server.shutdown();reference_server.server_close()
         report['elapsedSeconds'] = round(time.monotonic()-started,2)
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

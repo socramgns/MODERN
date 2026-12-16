@@ -31,7 +31,7 @@ def main():
     result=subprocess.CompletedProcess(command,124,value(error.stdout),value(error.stderr)+f'\nSuite exceeded its {budget}-second execution budget.')
    log=ROOT/'tests'/f'{name}.log';log.write_text(result.stdout+'\n'+result.stderr)
    rows.append({'name':name,'pass':result.returncode==0,'elapsedMs':round((time.time()-t)*1000),'log':str(log.relative_to(ROOT))})
-   diagnostic_reports={'causal_browser':'archetypes-browser-results.json','blackout_r32_in_browser':'blackout-r32-browser-results.json','droll_r33_in_browser':'droll-r33-browser-results.json','blackout_r34_in_browser':'blackout-r34-browser-results.json','format_dossiers_r34_in_browser':'format-dossiers-r34-browser-results.json'}
+   diagnostic_reports={'reference_view_r36':'reference-view-r36-results.json','causal_browser':'archetypes-browser-results.json','blackout_r32_in_browser':'blackout-r32-browser-results.json','droll_r33_in_browser':'droll-r33-browser-results.json','blackout_r34_in_browser':'blackout-r34-browser-results.json','format_dossiers_r34_in_browser':'format-dossiers-r34-browser-results.json'}
    if result.returncode and name in diagnostic_reports:
     # Expose bounded, non-sensitive failure facts through the normal CI
     # annotation API when an artifact download is unavailable. No raw log,

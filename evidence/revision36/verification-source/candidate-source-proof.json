@@ -1122,8 +1122,8 @@
     },
     {
       "path": "tests/accessibility_updates_r26.py",
-      "sha256": "036a64602e717d8737b42d2e65ff961dceebccf512c21bb549d29173eda12ad5",
-      "bytes": 13874
+      "sha256": "c9d40b9d824fe5623264bfc724bf5045d35b655d085beb31cb6b063ef0c50194",
+      "bytes": 14244
     },
     {
       "path": "tests/accessibility_workflow.py",
@@ -1347,8 +1347,8 @@
     },
     {
       "path": "tests/editor_recovery_r31.py",
-      "sha256": "03cea35ce4f9978f26486cf28c687b716b51791148131e2dab1fbf387166427c",
-      "bytes": 9621
+      "sha256": "b8ccdc549de847553b78d8d3602acd1c396bd257e44ab7bde07d4c50514f5ec7",
+      "bytes": 9624
     },
     {
       "path": "tests/embedded_snapshot_r36.cjs",
@@ -1379,6 +1379,11 @@
       "path": "tests/fixtures/alpha1285-layout.json",
       "sha256": "e644ec304852eb2af60350ca85af8c2e8dcebd0eb479920c09b1e1f78646a8cf",
       "bytes": 4300
+    },
+    {
+      "path": "tests/fixtures/alpha1285-reference.html",
+      "sha256": "aa53a50c382c8fbdebc5645160b819c1470a89c52fa249fa234b8c198c95be16",
+      "bytes": 5227822
     },
     {
       "path": "tests/flip_effects.cjs",
@@ -1457,8 +1462,8 @@
     },
     {
       "path": "tests/local_file_delivery.py",
-      "sha256": "8100d0a42a45203c8cc1e8dbe4663fd0c9dbea058dae00e75b6a8127d9a01633",
-      "bytes": 12535
+      "sha256": "0bc17fe1609723ddc16605bfdc065c7cb8e2ca899b37313aa5e2be5249412a96",
+      "bytes": 12610
     },
     {
       "path": "tests/mechaba_expansion.cjs",
@@ -1572,8 +1577,8 @@
     },
     {
       "path": "tests/reference_view_r36.py",
-      "sha256": "66043116c0f6ba095168105415ddea5a7fb798bd8fe961d04629198469fa8813",
-      "bytes": 13981
+      "sha256": "29080516ad632a4c1c6deaa36cd1e5595980729170383c7aefcac394d2d03c71",
+      "bytes": 16954
     },
     {
       "path": "tests/release10_browser.py",
@@ -1692,8 +1697,8 @@
     },
     {
       "path": "tests/run_all.py",
-      "sha256": "44d2561f251636b23b0c7eec039e83a0d24e354363880e9f0daa59a9b2b67fa6",
-      "bytes": 15037
+      "sha256": "825d5b1d73746c62b82cca34a9753d8f176a2607dd451d0d9602d9e810f72933",
+      "bytes": 15092
     },
     {
       "path": "tests/runtime_historical_stats.cjs",
@@ -1722,8 +1727,8 @@
     },
     {
       "path": "tests/side_skills_editor_r30.py",
-      "sha256": "5396f7647e65e4721d9bc0d5e4d08d2d04126b4210428adab94a89d09333d2eb",
-      "bytes": 17213
+      "sha256": "07fbf6e44d33543638e04fd44e0785b6d1b9fc30f389a05bcbb7eca0c0ca2bd1",
+      "bytes": 17216
     },
     {
       "path": "tests/snapshot_identity_r28.cjs",
@@ -1747,8 +1752,8 @@
     },
     {
       "path": "tests/supported_search_probe.py",
-      "sha256": "fb633053c365084cd5491d66d213711ade2aae1cb6d638d2cbfcb6c0a90a8b16",
-      "bytes": 3577
+      "sha256": "8c903b1ea5adead949ba14ddd7d8846a88d70e4f2e81190994249040f86bb01a",
+      "bytes": 3644
     },
     {
       "path": "tests/traditional_backups_r29.cjs",
@@ -1875,5 +1880,9 @@
       "sha256": "ed025fadb989c62d871d50e422015130a2825800c92479913c89180e08104c67",
       "bytes": 27675
     }
-  ]
+  ],
+  "priorCandidateSourceCommit": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+  "priorCandidateRunId": 49635216018,
+  "priorCandidateAccepted": false,
+  "changesAfterPriorCandidate": "TEST_WORKFLOWS_AND_SAME_BROWSER_REFERENCE_ORACLE_ONLY; APPLICATION_AND_HTML_BYTES_UNCHANGED"
 }

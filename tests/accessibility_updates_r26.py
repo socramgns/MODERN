@@ -85,6 +85,11 @@ async def run(url=None):
                   response.status == 200 and hashlib.sha256(await response.body()).hexdigest() == digest
                   and configured['pass'] is True
                   and await page.evaluate('()=>YGO_BUILD_MANIFEST.buildId') == build['buildId'])
+            # Additional controls are exposed through the actual options button.
+            # Disabled-reason text is intentionally visible only in open tools.
+            tools_button = page.locator('#ygoToolsToggle')
+            if await tools_button.count() and await tools_button.get_attribute('aria-expanded') != 'true':
+                await tools_button.click()
             await page.wait_for_function('()=>document.getElementById("ygoUpdates").dataset.ygoAccessibleRegion==="true"&&document.getElementById("ygoUpdatesCancel").getAttribute("aria-describedby")')
             initial = await page.evaluate('''()=>{
               const host=document.getElementById('ygoUpdates');

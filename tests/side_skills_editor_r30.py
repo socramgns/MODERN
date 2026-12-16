@@ -114,7 +114,7 @@ def run(url, source_inject=False):
             page.locator('#ygoFormatFile').set_input_files({'name': 'synthetic-speed.json', 'mimeType': 'application/json', 'buffer': json.dumps(speed).encode()})
             page.wait_for_function('YGOUIState.last.format==="Speed Duel" && YGOUIState.last.counts.main===20')
             before = exported(page)
-            editor_details = page.locator('#ygoFormatZone').locator('xpath=ancestor::details')
+            editor_details = page.locator('#ygoFormatZone').locator('xpath=ancestor::details[1]')
             editor_details.locator('summary').click()
             page.locator('#ygoFormatZone').select_option('side')
             page.locator('#ygoFormatPasscode').fill(str(skills[0]))

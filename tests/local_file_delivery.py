@@ -12,6 +12,7 @@ import json
 import tempfile
 
 from playwright.sync_api import sync_playwright
+from ui_tools import open_analysis_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -83,6 +84,7 @@ def test_engine(browser, engine, artifact, build, fixture):
         check('offline_file_boot_bound_to_delivered_build', identity['buildId'] == build['buildId']
               and identity['ready'] and identity['protocol'] == 'file:', identity)
 
+        open_analysis_tools(page)
         page.locator('#ygoCausalFile').set_input_files({
             'name': 'Invoked_local_file.json', 'mimeType': 'application/json',
             'buffer': json.dumps(fixture).encode()})

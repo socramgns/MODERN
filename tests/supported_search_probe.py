@@ -1,11 +1,12 @@
 import json,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from ui_tools import open_analysis_tools
 url=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:8766/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html'
 out={'url':url,'pageErrors':[],'checks':{}}
 with sync_playwright() as p:
  b=p.chromium.launch(headless=True,executable_path='/usr/bin/chromium',args=['--no-sandbox']);page=b.new_page();page.on('pageerror',lambda e:out['pageErrors'].append(str(e)))
- page.goto(url,wait_until='domcontentloaded');page.evaluate('async()=>{await __YGO_ENGINE_READY;await YGODataCatalog.ready;}');page.wait_for_selector('#ygoSupportedSearch')
+ page.goto(url,wait_until='domcontentloaded');page.evaluate('async()=>{await __YGO_ENGINE_READY;await YGODataCatalog.ready;}');open_analysis_tools(page);page.wait_for_selector('#ygoSupportedSearch')
  result=page.evaluate("""async()=>{
  const allowed=window.CARD_CATALOG.filter(c=>(c.typeBits&17)===17&&!(c.typeBits&0x4000)&&c.level>=1&&c.level<=4&&c.statsKnown&&YGODataCatalog.poolEvidence(c,'tcg').eligible===true);
  const names=new Set();const cards=allowed.filter(c=>{const id=YGODataCatalog.canonicalIdentity(c.id).canonicalId;if(names.has(id))return false;names.add(id);return !window.BANLIST_PROFILES.tcg.data.some(b=>b.name.toUpperCase()===c.name.toUpperCase()&&b.max<3)}).slice(0,14);
