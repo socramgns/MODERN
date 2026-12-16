@@ -1,0 +1,269 @@
+{
+  "createdAt": "2026-12-16T06:08:10.800850+00:00",
+  "reviewChecksPass": true,
+  "expectedCandidateArtifact": {
+    "revision": "2026.12-stable.36",
+    "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+    "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+    "bytes": 9474232
+  },
+  "sourceBinding": "SOURCE_COMMIT_AND_RUN_PENDING_AT_PREPARATION; LOADED_DYNAMICALLY_FROM_RELEASE_BASE_SOURCE_JSON_AT_EXECUTION",
+  "candidateAcceptanceClaimed": false,
+  "historicalValidationDirectoriesUnmodified": [
+    "/workspace/r36-validation",
+    "/workspace/r36-final-validation"
+  ],
+  "historicalCopyScope": "JSON_LOG_PY_PNG_TXT_MD_CSV_AND_BEFORE_POLICY_ABSENCE_AMENDMENT_VERSIONS; RECEIPTS_PRESERVE_ORIGINAL_SOURCE_AND_RUN_IDENTITIES",
+  "intentionalHistoricalCopyExclusions": [
+    "reproducible-source",
+    "cache_and_dependency_directories",
+    "generated_HTML_including_visual-reference/r35-baseline.html"
+  ],
+  "historicalPreservationNotes": [
+    "Complete physical historical validation directories remain unchanged in /workspace.",
+    "R35 baseline HTML is already protected by accepted backup35 and its immutable Git object.",
+    "Current documentation archives validation records; it does not claim all oldBASE bytes were copied."
+  ],
+  "schema": "ygo-r36-finish-backup-preparation-review/v2",
+  "scope": "STATIC_PREEXECUTION_CONTROL_FLOW_REVIEW_ONLY",
+  "helpers": {
+    "finish": {
+      "path": "/workspace/r36-release-validation/finish-accepted.py",
+      "sha256": "3eeffbbd483c07e49b5a8a6f10c96d9e339fc32704986752ac9bfa4ecaa5fa8b",
+      "bytes": 29885
+    },
+    "backup": {
+      "path": "/workspace/r36-release-validation/backup-project.py",
+      "sha256": "6a989768168a56c0ec0f3e80333a71f21d3df7c15bd757bc8d775ce8a8e1ef7f",
+      "bytes": 30244
+    }
+  },
+  "checks": [
+    {
+      "name": "both_helpers_parse_without_import_or_execution",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "all_acceptance_guards_use_explicit_require_not_optimizable_asserts",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "source_commit_main_run_build_html_and_size_loaded_dynamically_from_release_base_source_json",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "r36_revision_branch_138_group_binding_fixed_dynamic_build_html_bytes_validated",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "both_historical_source_commits_and_main_runs_refused_as_new_candidate",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "all_seven_required_gate_reports_must_pass_with_exact_source_build_html_bindings",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "main_ci_compact_exact_run_138_groups_native_controls_and_no_failures_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "diagnostic_run_positive_main_run_bound_and_fourteen_controls_each_and_native_files_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "live_real_provider_and_reload_preservation_flags_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "frozen_source_and_rebuild_detailed_checks_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "published_feed_exact_bytes_and_eight_live_r35_to_r36_download_controls_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "finalizer_and_finish_backup_helper_review_hashes_checked_before_first_mutation",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "source_release_clean_and_bound_before_finalizer_and_protected_source_diff_preserved_after_docs",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "source_main_and_global_html_modes_0644_checked_before_first_mutation",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "canonical_and_global_predecessor_are_exact_accepted_r35_before_any_write",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "sixteen_prior_accepted_backup_hashes_checked_before_and_after_writes_and_promotion",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "historical_worktree_head_branch_status_index_and_tracked_untracked_bytes_modes_preserved_excluding_ignored",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "finalizer_docreceipt_source_scope_gate_hashes_and_full_evidence_index_revalidated",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "git_staging_and_documentation_commit_restricted_to_nine_document_paths_or_revision36_evidence",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "normal_docs_only_skip_ci_commit_push_then_ls_remote_and_specific_fetch_verifies_pushed_head",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "configuration_records_docs_commit_and_pushed_only_after_remote_verification",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "primary_html_replaced_atomically_from_exact_r35_and_new_alias_published_without_overwriting_existing_path",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "backup_helper_remains_network_disabled_except_local_bundle_file_transport",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "backup_requires_clean_pushed_docs_head_exact_source_global_html_and_all_gates",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "new_backup_staging_destination_receipt_must_be_absent_and_creation_is_exclusive",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "backup_bundles_all_refs_and_exact_html_and_final_validation_and_tracked_documentation",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "backup_manifest_binds_every_payload_file_and_recovery_clone_fsck_all_tracked_list_index_and_hashes",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "backup_source_gate_cfg_bytes_and_sixteen_old_guard_files_rechecked_before_no_overwrite_publication",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "canonical_promotion_detaches_only_release_then_switches_clean_main_from_accepted_r35_to_exact_docs",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "four_promoted_html_paths_and_complete_index_and_clean_git_checked_after_promotion",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "delivery_receipt_written_only_after_restored_backup_and_canonical_promotion_checks",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "secondary_static_review_findings_resolved_without_execution",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "old_validation_base_and_old_backups_not_modified_during_preparation",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "reviewed_expected_e130_c6ab_9474232_candidate_checked_against_cfg_before_finish_and_backup_writes",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "finish_and_backup_each_compare_cfg_html_manifest_and_all_unique_source_proof_rows_to_immutable_git_objects",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "finish_and_backup_each_require_actual_three_diagnostic_rows_14_of_14_native_file_boot_and_no_page_errors",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "finish_and_backup_each_require_real_live_providers_no_tls_bypass_no_replaced_apis_and_reload_preservation",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "finish_and_backup_each_require_ten_nullable_policy_states_three_required_lists_and_exact_before_after_equality",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "standalone_backup_checks_its_own_reviewed_hash_before_first_staging_write",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "accepted_b7_html_bytes_are_never_hardcoded_as_the_new_candidate",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    }
+  ],
+  "checkCount": 40,
+  "secondaryReview": {
+    "completed": true,
+    "blockingFindings": [],
+    "adaptedHelpersAstParsed": true
+  },
+  "execution": {
+    "helpersExecuted": false,
+    "helpersImported": false,
+    "gitExecuted": false,
+    "networkUsed": false,
+    "browserExecuted": false,
+    "testsExecuted": false,
+    "repositoryFilesModified": false,
+    "globalHtmlModified": false,
+    "backupCreated": false,
+    "canonicalPromoted": false,
+    "ciAcceptanceClaimed": false,
+    "finalAcceptance": false
+  },
+  "limitations": [
+    "This source/AST review neither executes mutation paths nor establishes any release acceptance gate.",
+    "The exact new source commit, main run, diagnostic binding and all seven successful current reports remain required.",
+    "Root must independently review these exact helper bytes and finalizer review before invocation.",
+    "Partial execution is intentionally not retried automatically; inspect preserved state."
+  ]
+}

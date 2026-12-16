@@ -1,0 +1,11 @@
+{
+  "schema": "ygo-r36-frozen-helper-path-order-amendment/v1",
+  "reviewChecksPass": true,
+  "beforeSha256": "4947d36dd7425f26369fc76e2fc13d9e71d6c704a2fa52f4275ad7b50e3aba88",
+  "afterSha256": "80bc9281aa0e1ceeed2000778cc66d743c67b8f9db079f7a095e5f91a9552dff",
+  "cause": "String sorting differs from Path component sorting for sibling src/data/official-context and src/data/official/ directory. tools/build.py sorts Path objects.",
+  "change": "Use key=Path for exactly the same 230 inputs, without changing their bytes, expected fingerprint or guards.",
+  "preflightFailedBeforeAnyIsolatedBuildOrGateReceipt": true,
+  "failedLogPreserved": "/workspace/r36-final-validation/frozen-preflight-attempt1.log",
+  "applicationFilesChanged": false
+}

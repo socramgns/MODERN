@@ -1,0 +1,157 @@
+{
+  "reason": "Open the additional analysis tools through the real visible options toggle; all prior assertions retained.",
+  "files": [
+    {
+      "path": "tests/release10_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release15_browser.py",
+      "nativeToggleStepsAdded": 2
+    },
+    {
+      "path": "tests/release5_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release9_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release24_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release12_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/side_skills_editor_r30.py",
+      "nativeToggleStepsAdded": 2
+    },
+    {
+      "path": "tests/compatibility_browser.py",
+      "nativeToggleStepsAdded": 3
+    },
+    {
+      "path": "tests/ux_revision6_browser.py",
+      "nativeToggleStepsAdded": 2
+    },
+    {
+      "path": "tests/release27_browser.py",
+      "nativeToggleStepsAdded": 3
+    },
+    {
+      "path": "tests/release23_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release8_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release20_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/droll_r33_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/expanded_examples_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release13_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/format_context_r28_browser.py",
+      "nativeToggleStepsAdded": 4
+    },
+    {
+      "path": "tests/release17_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release22_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release14_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release21_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/blue_eyes_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/chixiao_r31_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/advanced_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release6_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release16_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/format_pools_browser.py",
+      "nativeToggleStepsAdded": 4
+    },
+    {
+      "path": "tests/archetypes_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/release25_browser.py",
+      "nativeToggleStepsAdded": 2
+    },
+    {
+      "path": "tests/format_interface.py",
+      "nativeToggleStepsAdded": 3
+    },
+    {
+      "path": "tests/release19_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/context_browser.py",
+      "nativeToggleStepsAdded": 3
+    },
+    {
+      "path": "tests/release18_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/blackout_r32_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/format_dossiers_r34_browser.py",
+      "nativeToggleStepsAdded": 3
+    },
+    {
+      "path": "tests/release11_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/blackout_r34_browser.py",
+      "nativeToggleStepsAdded": 1
+    },
+    {
+      "path": "tests/editor_recovery_r31.py",
+      "nativeToggleStepsAdded": 2
+    }
+  ]
+}

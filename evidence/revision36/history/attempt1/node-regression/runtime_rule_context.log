@@ -1,0 +1,53 @@
+{
+  "schema": "ygo-runtime-rule-context-tests/v1",
+  "pass": true,
+  "total": 11,
+  "tests": [
+    {
+      "name": "Baseline real registered transitions replay with separate active and immutable build fingerprints",
+      "pass": true
+    },
+    {
+      "name": "Publication blocks new states, validation, actions and searches without manufacturing results",
+      "pass": true
+    },
+    {
+      "name": "A runtime install rejects old states and replays while the HTML build fingerprint stays immutable",
+      "pass": true
+    },
+    {
+      "name": "Changed source profiles and new aliases cannot inherit registered Effect actions",
+      "pass": true
+    },
+    {
+      "name": "Changed target data blocks the affected effect while newly added safe Normals remain legal targets",
+      "pass": true
+    },
+    {
+      "name": "Registered material recipes exclude changed known profiles and admit new generic Normal materials safely",
+      "pass": true
+    },
+    {
+      "name": "Fresh states reject changed known continuous Extra profiles instead of presenting their old rule claims",
+      "pass": true
+    },
+    {
+      "name": "New safe Main Normals keep basic summons, draws and phase changes without acquiring card effects",
+      "pass": true
+    },
+    {
+      "name": "Changed response sources and nested physical response costs are excluded from actual choices",
+      "pass": true
+    },
+    {
+      "name": "Rollback invalidates runtime-bound states and restores the original registered profiles",
+      "pass": true
+    },
+    {
+      "name": "Real workbench APIs discard in-flight results, preserve old bindings and reject stale imports",
+      "pass": true
+    }
+  ],
+  "externalEvidence": false
+}
+

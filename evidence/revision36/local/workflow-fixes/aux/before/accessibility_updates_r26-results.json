@@ -1,0 +1,24 @@
+{
+  "schema": "ygo-updates-accessibility-r26/v1",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "sourceInjection": false,
+  "transport": "PRIVATE_HTTP",
+  "deviceKind": "REMOTE_VIRTUAL",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "completeAccessibilityCertified": false,
+  "checks": [
+    {
+      "name": "exact_delivered_html_ready_with_automatic_fixture_checks_disabled",
+      "pass": true
+    }
+  ],
+  "details": {},
+  "pageErrors": [],
+  "browserVersion": "154.0.8037.57",
+  "pass": false,
+  "error": "Page.wait_for_function: Timeout 30000ms exceeded.",
+  "elapsedSeconds": 43.947,
+  "remoteRequests": []
+}

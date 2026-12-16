@@ -1,0 +1,33 @@
+{
+  "schema": "ygo-historical-updater-tests/v1",
+  "pass": true,
+  "groups": 6,
+  "tests": [
+    {
+      "name": "An actual old durable runtime receives only the48 reviewed statistical overlays during a new candidate download",
+      "pass": true
+    },
+    {
+      "name": "The transport retains newer active IDs and never reapplies statistics through a different identity",
+      "pass": true
+    },
+    {
+      "name": "The reviewed manifest comes from the frozen base rather than a runtime metadata claim",
+      "pass": true
+    },
+    {
+      "name": "Conflicting known values and changed name, type, source or other identity fields remain untouched and are rejected",
+      "pass": true
+    },
+    {
+      "name": "A partially present exact approved statistic is preserved while only the remainingNULL fields are filled",
+      "pass": true
+    },
+    {
+      "name": "Already reviewed values are stable and each remaining conflicting or type-mismatched ID stays unknown",
+      "pass": true
+    }
+  ],
+  "scope": "REAL_REVIEWED_CATALOGUE_REAL_SQLJS_WASM_HTTP_AND_INDEXEDDB_DOUBLES_NO_OFFICIAL_CERTIFICATION"
+}
+

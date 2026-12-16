@@ -1,0 +1,16 @@
+{
+  "schema": "ygo-helper-preparation-amendment-archive/v1",
+  "files": [
+    {
+      "path": "/workspace/r36-final-validation/helper-history/before-policy-absence-amendment/finalize-docs.py",
+      "sha256": "6902d1e1d0f3c0511e76e4cefefddb06e00e145e9411bfa42531ef6072507610",
+      "bytes": 28708
+    },
+    {
+      "path": "/workspace/r36-final-validation/helper-history/before-policy-absence-amendment/finalizer-preparation-review.json",
+      "sha256": "10e22e43608e1dc81c2a0da7eaf5f8ef6b85de96f2f2d44d0bb9606f18e7c1af",
+      "bytes": 3269
+    }
+  ],
+  "oldPreparationReviewWasNotReleaseAcceptance": true
+}

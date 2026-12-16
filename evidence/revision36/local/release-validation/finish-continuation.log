@@ -1,0 +1,3 @@
+{"pendingGates": ["ci/acceptance.json", "release/published-feed/receipt.json", "release/live-program-download/receipt.json"], "deliveryStarted": false}
+{"pendingGates": [], "deliveryStarted": false}
+All seven exact gates passed; running the reviewed one-shot delivery.

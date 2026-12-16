@@ -1,0 +1,76 @@
+{
+  "schema": "ygo-legacy-mapping-evidence-test/v1",
+  "pass": true,
+  "groups": 16,
+  "tests": [
+    {
+      "name": "Both exact raw UTF-8 mapping files agree with package bytes and pinned receipt hashes",
+      "pass": true
+    },
+    {
+      "name": "The original receipt retains40 renames and51 historical statistic incidents while the current queue has3",
+      "pass": true
+    },
+    {
+      "name": "Every selected exact pair and row ordinal is recomputed from real pinned bytes",
+      "pass": true
+    },
+    {
+      "name": "Non-matching IDs remain a bounded negative finding and numeric API never coerces strings",
+      "pass": true
+    },
+    {
+      "name": "Unknown stats, catalogue rows, active deck and existing32 name proposals are byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "name": "The report carries no applied decisions, certifications, statistics transfer or closed criteria",
+      "pass": true
+    },
+    {
+      "name": "Returned evidence and global asset mutations cannot rewrite the verified private snapshot",
+      "pass": true
+    },
+    {
+      "name": "A same-size changed raw byte is rejected despite the original declared SHA-256",
+      "pass": true
+    },
+    {
+      "name": "Negative-source bytes are also hashed rather than trusting a no-hit assertion",
+      "pass": true
+    },
+    {
+      "name": "Changed source commit, URL, declared hash or source set cannot authenticate a replacement source",
+      "pass": true
+    },
+    {
+      "name": "Mapping row, target, original ID/name, existing proposal and summary tampering is rejected before publication",
+      "pass": true
+    },
+    {
+      "name": "Official claims, transferred-stat declarations and closed-criterion assertions are rejected",
+      "pass": true
+    },
+    {
+      "name": "Unavailable WebCrypto fails visibly without publishing unhashed relations",
+      "pass": true
+    },
+    {
+      "name": "A package with another catalogue hash, duplicate record or reserved key fails closed",
+      "pass": true
+    },
+    {
+      "name": "Accessors are rejected without evaluating an executable evidence property",
+      "pass": true
+    },
+    {
+      "name": "A changed build, catalogue hash or active inventory makes the fixed evidence stale and hides actionable records",
+      "pass": true
+    }
+  ],
+  "sourceRole": "SECONDARY_TECHNICAL_SCRIPT_RENAME_MAPPING",
+  "officialIdentityCertified": false,
+  "statisticsRecovered": 0,
+  "criteriaClosed": []
+}
+

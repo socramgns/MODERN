@@ -1,0 +1,3 @@
+reference 390 ready False
+candidate 390 ready False
+{"errors": [], "diffs": {"390": [".combo-workbench-grid", ".combo-cards-pane", "#comboDeckCards", "#comboWorkbench", "#comboVisualTop5", "#comboEndBoard", "#ygoLab"]}, "reload": null}

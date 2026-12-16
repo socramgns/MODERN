@@ -1,0 +1,866 @@
+{
+  "schema": "ygo-reference-view-r36/v1",
+  "pass": true,
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "referenceSha256": "aa53a50c382c8fbdebc5645160b819c1470a89c52fa249fa234b8c198c95be16",
+  "checks": [
+    {
+      "name": "1440_exact_artifact_and_options_initially_closed",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_.header",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_.top",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#name",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_.formats",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#archetypeDropdown",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#date",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#mainYdkStatus",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#alpha306LoadDeck",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_.scoreHead",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#composition",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_.radarBox",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_.bottom",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#catalog",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#deckList",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#comboWorkbench",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#comboVisualTop5",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#comboEndBoard",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_geometry_or_absence_#ygoLab",
+      "pass": true
+    },
+    {
+      "name": "1440_main_has_nine_original_formats_and_no_unverified_videos",
+      "pass": true
+    },
+    {
+      "name": "1440_native_toggle_exposes_retained_tools_and_additional_format",
+      "pass": true
+    },
+    {
+      "name": "1440_escape_closes_options_and_restores_scroll_and_focus",
+      "pass": true
+    },
+    {
+      "name": "cold_start_test_has_no_preinstalled_restriction_fixture",
+      "pass": true
+    },
+    {
+      "name": "cold_reload_preserves_all_ten_complete_snapshot_identities_without_installation",
+      "pass": true
+    },
+    {
+      "name": "only_current_engine_verified_lines_create_visual_replays",
+      "pass": true
+    },
+    {
+      "name": "visual_next_uses_the_recorded_first_transition",
+      "pass": true
+    },
+    {
+      "name": "replay_details_open_the_existing_full_cost_and_history_tools",
+      "pass": true
+    },
+    {
+      "name": "legacy_empty_state_guard_recognizes_verified_replays",
+      "pass": true
+    },
+    {
+      "name": "goal_edit_removes_old_videos_and_final_boards",
+      "pass": true
+    },
+    {
+      "name": "opening_hand_edit_removes_old_videos_and_final_boards",
+      "pass": true
+    },
+    {
+      "name": "opponent_policy_edit_removes_old_videos_and_final_boards",
+      "pass": true
+    },
+    {
+      "name": "seed_edit_removes_old_videos_and_final_boards",
+      "pass": true
+    },
+    {
+      "name": "new_opening_sample_edit_removes_old_videos_and_final_boards",
+      "pass": true
+    },
+    {
+      "name": "field_replay_preserves_every_physical_field_card_including_extra_and_field_spell",
+      "pass": true
+    },
+    {
+      "name": "roar_replay_preserves_every_physical_field_card_including_extra_and_field_spell",
+      "pass": true
+    },
+    {
+      "name": "format_change_removes_stale_videos_and_final_boards",
+      "pass": true
+    },
+    {
+      "name": "390_exact_artifact_and_options_initially_closed",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_.header",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_.top",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#name",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_.formats",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#archetypeDropdown",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#date",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#mainYdkStatus",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#alpha306LoadDeck",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_.scoreHead",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#composition",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_.radarBox",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_.bottom",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#catalog",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#deckList",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#comboWorkbench",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#comboVisualTop5",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#comboEndBoard",
+      "pass": true
+    },
+    {
+      "name": "390_reference_geometry_or_absence_#ygoLab",
+      "pass": true
+    },
+    {
+      "name": "390_main_has_nine_original_formats_and_no_unverified_videos",
+      "pass": true
+    },
+    {
+      "name": "390_native_toggle_exposes_retained_tools_and_additional_format",
+      "pass": true
+    },
+    {
+      "name": "390_escape_closes_options_and_restores_scroll_and_focus",
+      "pass": true
+    },
+    {
+      "name": "no_page_errors_and_exact_tested_html_preserved",
+      "pass": true
+    }
+  ],
+  "pageErrors": [],
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "transport": "NATIVE_PRIVATE_HTTP_FOREIGN_REQUESTS_ABORTED",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "competitiveCertified": false,
+  "geometryOracle": "EXACT_ALPHA1285_SAME_BROWSER_CONTEXT_VIEWPORT_RUNTIME_MEASUREMENT",
+  "referenceTransport": "NATIVE_PRIVATE_HTTP_FOREIGN_REQUESTS_ABORTED",
+  "geometryToleranceCssPixels": 1,
+  "geometryMeasurements": {
+    "1440": {
+      "reference": {
+        ".header": {
+          "x": 91,
+          "y": 4,
+          "w": 1258,
+          "h": 112
+        },
+        ".top": {
+          "x": 91,
+          "y": 119,
+          "w": 1258,
+          "h": 1453.1875
+        },
+        "#name": {
+          "x": 105,
+          "y": 187,
+          "w": 374,
+          "h": 32
+        },
+        ".formats": {
+          "x": 105,
+          "y": 240,
+          "w": 374,
+          "h": 108
+        },
+        "#archetypeDropdown": {
+          "x": 105,
+          "y": 355,
+          "w": 374,
+          "h": 266
+        },
+        "#date": {
+          "x": 115,
+          "y": 581,
+          "w": 354,
+          "h": 32
+        },
+        "#mainYdkStatus": {
+          "x": 115,
+          "y": 694,
+          "w": 354,
+          "h": 25.1875
+        },
+        "#alpha306LoadDeck": {
+          "x": 121,
+          "y": 804.1875,
+          "w": 167.5,
+          "h": 34
+        },
+        ".scoreHead": {
+          "x": 503,
+          "y": 121,
+          "w": 434,
+          "h": 190
+        },
+        "#composition": {
+          "x": 517,
+          "y": 856,
+          "w": 406,
+          "h": 55
+        },
+        ".radarBox": null,
+        ".bottom": null,
+        "#catalog": {
+          "x": 16,
+          "y": 1835.1875,
+          "w": 700,
+          "h": 390
+        },
+        "#deckList": {
+          "x": 724,
+          "y": 1835.1875,
+          "w": 700,
+          "h": 360
+        },
+        "#comboWorkbench": {
+          "x": 5,
+          "y": 2750.1875,
+          "w": 1430,
+          "h": 568.09375
+        },
+        "#comboVisualTop5": {
+          "x": 16,
+          "y": 3423.28125,
+          "w": 1408,
+          "h": 66.140625
+        },
+        "#comboEndBoard": {
+          "x": 16,
+          "y": 3554.421875,
+          "w": 1408,
+          "h": 92.140625
+        },
+        "#ygoLab": {
+          "x": 5,
+          "y": 3679.5625,
+          "w": 1430,
+          "h": 285
+        }
+      },
+      "candidate": {
+        ".header": {
+          "x": 91,
+          "y": 4,
+          "w": 1258,
+          "h": 112
+        },
+        ".top": {
+          "x": 91,
+          "y": 119,
+          "w": 1258,
+          "h": 1453.1875
+        },
+        "#name": {
+          "x": 105,
+          "y": 187,
+          "w": 374,
+          "h": 32
+        },
+        ".formats": {
+          "x": 105,
+          "y": 240,
+          "w": 374,
+          "h": 108
+        },
+        "#archetypeDropdown": {
+          "x": 105,
+          "y": 355,
+          "w": 374,
+          "h": 266
+        },
+        "#date": {
+          "x": 115,
+          "y": 581,
+          "w": 354,
+          "h": 32
+        },
+        "#mainYdkStatus": {
+          "x": 115,
+          "y": 694,
+          "w": 354,
+          "h": 25.1875
+        },
+        "#alpha306LoadDeck": {
+          "x": 121,
+          "y": 804.1875,
+          "w": 167.5,
+          "h": 34
+        },
+        ".scoreHead": {
+          "x": 503,
+          "y": 121,
+          "w": 434,
+          "h": 190
+        },
+        "#composition": {
+          "x": 517,
+          "y": 856,
+          "w": 406,
+          "h": 55
+        },
+        ".radarBox": null,
+        ".bottom": null,
+        "#catalog": {
+          "x": 16,
+          "y": 1835.1875,
+          "w": 700,
+          "h": 390
+        },
+        "#deckList": {
+          "x": 724,
+          "y": 1835.1875,
+          "w": 700,
+          "h": 360
+        },
+        "#comboWorkbench": {
+          "x": 5,
+          "y": 2750.1875,
+          "w": 1430,
+          "h": 568.09375
+        },
+        "#comboVisualTop5": {
+          "x": 16,
+          "y": 3423.28125,
+          "w": 1408,
+          "h": 66.140625
+        },
+        "#comboEndBoard": {
+          "x": 16,
+          "y": 3554.421875,
+          "w": 1408,
+          "h": 92.140625
+        },
+        "#ygoLab": {
+          "x": 5,
+          "y": 3679.5625,
+          "w": 1430,
+          "h": 285
+        }
+      },
+      "historicalFixture": {
+        ".header": {
+          "x": 91,
+          "y": 4,
+          "w": 1258,
+          "h": 112
+        },
+        ".top": {
+          "x": 91,
+          "y": 119,
+          "w": 1258,
+          "h": 1453.1875
+        },
+        "#name": {
+          "x": 105,
+          "y": 187,
+          "w": 374,
+          "h": 32
+        },
+        ".formats": {
+          "x": 105,
+          "y": 240,
+          "w": 374,
+          "h": 108
+        },
+        "#archetypeDropdown": {
+          "x": 105,
+          "y": 355,
+          "w": 374,
+          "h": 266
+        },
+        "#date": {
+          "x": 115,
+          "y": 581,
+          "w": 354,
+          "h": 32
+        },
+        "#mainYdkStatus": {
+          "x": 115,
+          "y": 694,
+          "w": 354,
+          "h": 25.1875
+        },
+        "#alpha306LoadDeck": {
+          "x": 121,
+          "y": 804.1875,
+          "w": 167.5,
+          "h": 34
+        },
+        ".scoreHead": {
+          "x": 503,
+          "y": 121,
+          "w": 434,
+          "h": 190
+        },
+        "#composition": {
+          "x": 517,
+          "y": 856,
+          "w": 406,
+          "h": 55
+        },
+        ".radarBox": null,
+        ".bottom": null,
+        "#catalog": {
+          "x": 16,
+          "y": 1835.1875,
+          "w": 700,
+          "h": 390
+        },
+        "#deckList": {
+          "x": 724,
+          "y": 1835.1875,
+          "w": 700,
+          "h": 360
+        },
+        "#comboWorkbench": {
+          "x": 5,
+          "y": 2750.1875,
+          "w": 1430,
+          "h": 568.09375
+        },
+        "#comboVisualTop5": {
+          "x": 16,
+          "y": 3423.28125,
+          "w": 1408,
+          "h": 66.140625
+        },
+        "#comboEndBoard": {
+          "x": 16,
+          "y": 3554.421875,
+          "w": 1408,
+          "h": 92.140625
+        },
+        "#ygoLab": {
+          "x": 5,
+          "y": 3679.5625,
+          "w": 1430,
+          "h": 285
+        }
+      },
+      "referenceHtmlSha256": "aa53a50c382c8fbdebc5645160b819c1470a89c52fa249fa234b8c198c95be16"
+    },
+    "390": {
+      "reference": {
+        ".header": {
+          "x": 4,
+          "y": 4,
+          "w": 382,
+          "h": 82
+        },
+        ".top": {
+          "x": 4,
+          "y": 89,
+          "w": 382,
+          "h": 2788.21875
+        },
+        "#name": {
+          "x": 18,
+          "y": 157,
+          "w": 252,
+          "h": 32
+        },
+        ".formats": {
+          "x": 18,
+          "y": 210,
+          "w": 252,
+          "h": 108
+        },
+        "#archetypeDropdown": {
+          "x": 18,
+          "y": 325,
+          "w": 252,
+          "h": 314
+        },
+        "#date": {
+          "x": 28,
+          "y": 599,
+          "w": 232,
+          "h": 32
+        },
+        "#mainYdkStatus": {
+          "x": 28,
+          "y": 738,
+          "w": 232,
+          "h": 37.78125
+        },
+        "#alpha306LoadDeck": {
+          "x": 34,
+          "y": 860.78125,
+          "w": 220,
+          "h": 34
+        },
+        ".scoreHead": {
+          "x": 294,
+          "y": 91,
+          "w": 89.984375,
+          "h": 168
+        },
+        "#composition": {
+          "x": 308,
+          "y": 772,
+          "w": 61.984375,
+          "h": 115
+        },
+        ".radarBox": null,
+        ".bottom": null,
+        "#catalog": {
+          "x": 16,
+          "y": 3155.21875,
+          "w": 358,
+          "h": 280
+        },
+        "#deckList": {
+          "x": 16,
+          "y": 3483.21875,
+          "w": 358,
+          "h": 360
+        },
+        "#comboWorkbench": {
+          "x": 5,
+          "y": 4342.21875,
+          "w": 380,
+          "h": 799.28125
+        },
+        "#comboVisualTop5": {
+          "x": 16,
+          "y": 5291.5,
+          "w": 358,
+          "h": 86.28125
+        },
+        "#comboEndBoard": {
+          "x": 16,
+          "y": 5442.78125,
+          "w": 358,
+          "h": 112.28125
+        },
+        "#ygoLab": {
+          "x": 5,
+          "y": 5588.0625,
+          "w": 380,
+          "h": 285
+        }
+      },
+      "candidate": {
+        ".header": {
+          "x": 4,
+          "y": 4,
+          "w": 382,
+          "h": 82
+        },
+        ".top": {
+          "x": 4,
+          "y": 89,
+          "w": 382,
+          "h": 2788.21875
+        },
+        "#name": {
+          "x": 18,
+          "y": 157,
+          "w": 252,
+          "h": 32
+        },
+        ".formats": {
+          "x": 18,
+          "y": 210,
+          "w": 252,
+          "h": 108
+        },
+        "#archetypeDropdown": {
+          "x": 18,
+          "y": 325,
+          "w": 252,
+          "h": 314
+        },
+        "#date": {
+          "x": 28,
+          "y": 599,
+          "w": 232,
+          "h": 32
+        },
+        "#mainYdkStatus": {
+          "x": 28,
+          "y": 738,
+          "w": 232,
+          "h": 37.78125
+        },
+        "#alpha306LoadDeck": {
+          "x": 34,
+          "y": 860.78125,
+          "w": 220,
+          "h": 34
+        },
+        ".scoreHead": {
+          "x": 294,
+          "y": 91,
+          "w": 89.984375,
+          "h": 168
+        },
+        "#composition": {
+          "x": 308,
+          "y": 772,
+          "w": 61.984375,
+          "h": 115
+        },
+        ".radarBox": null,
+        ".bottom": null,
+        "#catalog": {
+          "x": 16,
+          "y": 3155.21875,
+          "w": 358,
+          "h": 280
+        },
+        "#deckList": {
+          "x": 16,
+          "y": 3483.21875,
+          "w": 358,
+          "h": 360
+        },
+        "#comboWorkbench": {
+          "x": 5,
+          "y": 4342.21875,
+          "w": 380,
+          "h": 799.28125
+        },
+        "#comboVisualTop5": {
+          "x": 16,
+          "y": 5291.5,
+          "w": 358,
+          "h": 86.28125
+        },
+        "#comboEndBoard": {
+          "x": 16,
+          "y": 5442.78125,
+          "w": 358,
+          "h": 112.28125
+        },
+        "#ygoLab": {
+          "x": 5,
+          "y": 5588.0625,
+          "w": 380,
+          "h": 285
+        }
+      },
+      "historicalFixture": {
+        ".header": {
+          "x": 4,
+          "y": 4,
+          "w": 382,
+          "h": 82
+        },
+        ".top": {
+          "x": 4,
+          "y": 89,
+          "w": 382,
+          "h": 2788.21875
+        },
+        "#name": {
+          "x": 18,
+          "y": 157,
+          "w": 252,
+          "h": 32
+        },
+        ".formats": {
+          "x": 18,
+          "y": 210,
+          "w": 252,
+          "h": 108
+        },
+        "#archetypeDropdown": {
+          "x": 18,
+          "y": 325,
+          "w": 252,
+          "h": 314
+        },
+        "#date": {
+          "x": 28,
+          "y": 599,
+          "w": 232,
+          "h": 32
+        },
+        "#mainYdkStatus": {
+          "x": 28,
+          "y": 738,
+          "w": 232,
+          "h": 37.78125
+        },
+        "#alpha306LoadDeck": {
+          "x": 34,
+          "y": 860.78125,
+          "w": 220,
+          "h": 34
+        },
+        ".scoreHead": {
+          "x": 294,
+          "y": 91,
+          "w": 89.984375,
+          "h": 168
+        },
+        "#composition": {
+          "x": 308,
+          "y": 772,
+          "w": 61.984375,
+          "h": 115
+        },
+        ".radarBox": null,
+        ".bottom": null,
+        "#catalog": {
+          "x": 16,
+          "y": 3155.21875,
+          "w": 358,
+          "h": 280
+        },
+        "#deckList": {
+          "x": 16,
+          "y": 3483.21875,
+          "w": 358,
+          "h": 360
+        },
+        "#comboWorkbench": {
+          "x": 5,
+          "y": 4342.21875,
+          "w": 380,
+          "h": 799.28125
+        },
+        "#comboVisualTop5": {
+          "x": 16,
+          "y": 5291.5,
+          "w": 358,
+          "h": 86.28125
+        },
+        "#comboEndBoard": {
+          "x": 16,
+          "y": 5442.78125,
+          "w": 358,
+          "h": 112.28125
+        },
+        "#ygoLab": {
+          "x": 5,
+          "y": 5588.0625,
+          "w": 380,
+          "h": 285
+        }
+      },
+      "referenceHtmlSha256": "aa53a50c382c8fbdebc5645160b819c1470a89c52fa249fa234b8c198c95be16"
+    }
+  },
+  "referencePageErrors": [],
+  "engineVersion": "154.0.8037.57",
+  "elapsedSeconds": 86.67
+}

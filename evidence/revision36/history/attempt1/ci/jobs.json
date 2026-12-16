@@ -1,0 +1,236 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 152866891013,
+      "run_id": 49635216018,
+      "workflow_name": "Verificar HTML del analizador",
+      "head_branch": "entrega/analizador-yugioh-estable36",
+      "run_url": "https://api.github.com/repos/socramgns/MODERN/actions/runs/49635216018",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOBCE01M8AAAAjl5OlBQ",
+      "head_sha": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+      "url": "https://api.github.com/repos/socramgns/MODERN/actions/jobs/152866891013",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/49635216018/job/152866891013",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-15T20:05:42Z",
+      "started_at": "2026-12-15T20:05:45Z",
+      "completed_at": "2026-12-15T20:56:42Z",
+      "name": "verify",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-15T20:05:45Z",
+          "completed_at": "2026-12-15T20:05:46Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-15T20:05:46Z",
+          "completed_at": "2026-12-15T20:06:13Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-15T20:06:13Z",
+          "completed_at": "2026-12-15T20:06:17Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-15T20:06:17Z",
+          "completed_at": "2026-12-15T20:06:17Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-15T20:06:17Z",
+          "completed_at": "2026-12-15T20:06:20Z"
+        },
+        {
+          "name": "Instalar dependencias Python de comprobación",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-15T20:06:20Z",
+          "completed_at": "2026-12-15T20:06:24Z"
+        },
+        {
+          "name": "Verificar dependencias del sistema para los tres motores",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-15T20:06:24Z",
+          "completed_at": "2026-12-15T20:06:27Z"
+        },
+        {
+          "name": "Preparar Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-15T20:06:27Z",
+          "completed_at": "2026-12-15T20:06:28Z"
+        },
+        {
+          "name": "Preparar Firefox",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-15T20:06:28Z",
+          "completed_at": "2026-12-15T20:06:28Z"
+        },
+        {
+          "name": "Preparar WebKit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-15T20:06:28Z",
+          "completed_at": "2026-12-15T20:06:28Z"
+        },
+        {
+          "name": "Registrar la ruta de Chromium para las pruebas existentes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-15T20:06:28Z",
+          "completed_at": "2026-12-15T20:06:30Z"
+        },
+        {
+          "name": "Recuperar la fuente técnica fijada y comprobar idempotencia",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-15T20:06:30Z",
+          "completed_at": "2026-12-15T20:06:32Z"
+        },
+        {
+          "name": "Compilar y comparar el HTML publicado",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-15T20:06:32Z",
+          "completed_at": "2026-12-15T20:06:35Z"
+        },
+        {
+          "name": "Ejecutar pruebas del entregable",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 14,
+          "started_at": "2026-12-15T20:06:35Z",
+          "completed_at": "2026-12-15T20:56:39Z"
+        },
+        {
+          "name": "Exigir comprobación entre motores",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-12-15T20:56:39Z",
+          "completed_at": "2026-12-15T20:56:39Z"
+        },
+        {
+          "name": "Publicar el resultado vinculado de CI",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 16,
+          "started_at": "2026-12-15T20:56:39Z",
+          "completed_at": "2026-12-15T20:56:39Z"
+        },
+        {
+          "name": "Guardar los informes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-15T20:56:39Z",
+          "completed_at": "2026-12-15T20:56:40Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 31,
+          "started_at": "2026-12-15T20:56:40Z",
+          "completed_at": "2026-12-15T20:56:40Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 32,
+          "started_at": "2026-12-15T20:56:40Z",
+          "completed_at": "2026-12-15T20:56:40Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-15T20:56:40Z",
+          "completed_at": "2026-12-15T20:56:40Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-15T20:56:40Z",
+          "completed_at": "2026-12-15T20:56:40Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-15T20:56:40Z",
+          "completed_at": "2026-12-15T20:56:40Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/socramgns/MODERN/check-runs/152866891013",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000111,
+      "runner_name": "GitHub Actions 1000000111",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 152903631505,
+      "run_id": 49635216018,
+      "workflow_name": "Verificar HTML del analizador",
+      "head_branch": "entrega/analizador-yugioh-estable36",
+      "run_url": "https://api.github.com/repos/socramgns/MODERN/actions/runs/49635216018",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOBCE01M8AAAAjmcRCkQ",
+      "head_sha": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+      "url": "https://api.github.com/repos/socramgns/MODERN/actions/jobs/152903631505",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/49635216018/job/152903631505",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-15T20:56:42Z",
+      "started_at": "2026-12-15T20:56:42Z",
+      "completed_at": "2026-12-15T20:56:42Z",
+      "name": "publish",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/socramgns/MODERN/check-runs/152903631505",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

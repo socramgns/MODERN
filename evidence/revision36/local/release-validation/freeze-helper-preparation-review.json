@@ -1,0 +1,55 @@
+{
+  "schema": "ygo-r36-freeze-helper-preparation-review/v1",
+  "createdAt": "2026-12-16T06:07:22.558572+00:00",
+  "scope": "STATIC_PREPARATION_ONLY_NOT_CANDIDATE_ACCEPTANCE",
+  "helper": {
+    "path": "/workspace/r36-release-validation/freeze_and_rebuild.py",
+    "sha256": "bac0cae17636bff3544c1a533135e9e5278b825f2865fe17373a7541312739de",
+    "bytes": 26374,
+    "syntaxParsed": true
+  },
+  "previousCandidateSource": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "observedHeadAtPreparation": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "sourceCommitAndMainRunBindingPending": true,
+  "buildIdentityReadDynamicallyFromFreshSourceJson": true,
+  "guardsReviewed": {
+    "freshSourceAndRunRejectBothHistoricalAttempts": true,
+    "branchHeadCleanMustMatchConfig": true,
+    "onlyFiveNamedCandidateChangesAndNineNamedHistoricalReceipts": true,
+    "historicalReceiptHashesFixed": true,
+    "allOtherSourceToolsManifestWorkflowsByteExactWithPrevious": true,
+    "proofExact373OriginalPathsWorktreeAndCommit": true,
+    "all230PathSortedBuildInputsAndTwoWorkflowsIncluded": true,
+    "originalAlpha1285UploadShaAndCssPrefixExact": true,
+    "referenceTestAstAdditionsOnlyPreserveSameContextOnePixelOracle": true,
+    "prior134CommandsPlusTwoPlusTwoArtifactGroups": true,
+    "budgets85And100Minutes300And600SecondsUnchanged": true,
+    "outputAndIsolationPathsMustBeAbsent": true,
+    "localGitArchiveNewCommitNoGitMetadata": true,
+    "exactlyOneIsolatedToolsBuildInvocation": true,
+    "distHtmlBuildManifestAndUpdateBytesCompared": true,
+    "rootHtmlAndUpdateAlsoComparedWithCommit": true,
+    "sourceBindingAndReviewedBytesRecheckedAtEnd": true,
+    "noGitMutationsOrRetag": true,
+    "acceptanceRequiresSeparateModelVisualAndCiEvidence": true
+  },
+  "independentStaticReview": {
+    "agent": "/root/r36_freeze_helper_v3/static_helper_review",
+    "pass": true,
+    "finding": "No functional blocker; timeout failure records pass:false but may omit the build log.",
+    "helperImportedOrExecuted": false
+  },
+  "notExecuted": {
+    "helperMain": true,
+    "isolatedBuild": true,
+    "sourceBuild": true,
+    "modelChecks": true,
+    "browserChecks": true,
+    "fullSuite": true,
+    "network": true,
+    "gitMutation": true,
+    "newCI": true
+  },
+  "ciAccepted": false,
+  "finalAcceptance": false
+}

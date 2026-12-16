@@ -1,0 +1,54 @@
+{
+  "engine": "154.0.8037.57",
+  "mode": "private route-fulfilled HTTP + native offline via tests/browser_offline.py",
+  "documents": {
+    "alpha1285": {
+      "sha256": "aa53a50c382c8fbdebc5645160b819c1470a89c52fa249fa234b8c198c95be16",
+      "bytes": 5227822,
+      "captures": {
+        "desktop": {
+          "body": {
+            "w": 1440,
+            "h": 3988
+          },
+          "pageErrors": [],
+          "blockedRequests": 0,
+          "metrics": "/workspace/r36-validation/visual-reference/alpha1285-desktop-metrics.json"
+        },
+        "mobile": {
+          "body": {
+            "w": 390,
+            "h": 5914
+          },
+          "pageErrors": [],
+          "blockedRequests": 0,
+          "metrics": "/workspace/r36-validation/visual-reference/alpha1285-mobile-metrics.json"
+        }
+      }
+    },
+    "r35": {
+      "sha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
+      "bytes": 9455797,
+      "captures": {
+        "desktop": {
+          "body": {
+            "w": 1440,
+            "h": 4464
+          },
+          "pageErrors": [],
+          "blockedRequests": 0,
+          "metrics": "/workspace/r36-validation/visual-reference/r35-desktop-metrics.json"
+        },
+        "mobile": {
+          "body": {
+            "w": 390,
+            "h": 6660
+          },
+          "pageErrors": [],
+          "blockedRequests": 0,
+          "metrics": "/workspace/r36-validation/visual-reference/r35-mobile-metrics.json"
+        }
+      }
+    }
+  }
+}

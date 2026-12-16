@@ -1,0 +1,215 @@
+{
+  "createdAt": "2026-12-16T06:08:10.800850+00:00",
+  "reviewChecksPass": true,
+  "expectedCandidateArtifact": {
+    "revision": "2026.12-stable.36",
+    "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+    "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+    "bytes": 9474232
+  },
+  "sourceBinding": "SOURCE_COMMIT_AND_RUN_PENDING_AT_PREPARATION; LOADED_DYNAMICALLY_FROM_RELEASE_BASE_SOURCE_JSON_AT_EXECUTION",
+  "candidateAcceptanceClaimed": false,
+  "historicalValidationDirectoriesUnmodified": [
+    "/workspace/r36-validation",
+    "/workspace/r36-final-validation"
+  ],
+  "historicalCopyScope": "JSON_LOG_PY_PNG_TXT_MD_CSV_AND_BEFORE_POLICY_ABSENCE_AMENDMENT_VERSIONS; RECEIPTS_PRESERVE_ORIGINAL_SOURCE_AND_RUN_IDENTITIES",
+  "intentionalHistoricalCopyExclusions": [
+    "reproducible-source",
+    "cache_and_dependency_directories",
+    "generated_HTML_including_visual-reference/r35-baseline.html"
+  ],
+  "historicalPreservationNotes": [
+    "Complete physical historical validation directories remain unchanged in /workspace.",
+    "R35 baseline HTML is already protected by accepted backup35 and its immutable Git object.",
+    "Current documentation archives validation records; it does not claim all oldBASE bytes were copied."
+  ],
+  "schema": "ygo-r36-finalizer-preparation-review/v2",
+  "scope": "STATIC_SOURCE_AND_AST_REVIEW_NOT_HELPER_EXECUTION_OR_RELEASE_ACCEPTANCE",
+  "helper": {
+    "path": "/workspace/r36-release-validation/finalize-docs.py",
+    "sha256": "d40aa7e8be6dbf85a6ca80cf701e6cc815f76d0b631490a55b74b095c5e05153",
+    "bytes": 41737
+  },
+  "checks": [
+    {
+      "name": "parses_without_import_or_execution",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "module_has_main_guard",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "no_optimization_sensitive_asserts",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "new_base_preserves_original_attempt_directory",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "fresh_source_commit_main_run_build_html_and_size_loaded_from_pending_cfg",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "seven_identity_bound_gates_before_outputs",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "fresh_main_ci_138_pass_native_controls_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "diagnostic_three_engines_fourteen_each_native_files_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "live_real_data_and_reload_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "download_eight_controls_baseline_r35_all_ten_policy_states_including_absent_lists",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "current_exact_html_59_minimum_visual_and_nine_model_cases_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "original_failed_ci_requires_false_and_original_source_run_six_failures",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "seven_r35_documents_verified_against_immutable_git_objects",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "html_source_proof_and_other_tracked_sources_protected",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "all_outputs_preplanned_and_collision_checked_before_first_write",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "all_existing_evidence_refuses_overwrite_and_symlinks",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "both_history_receipt_trees_workflow_fix_receipts_and_nonstandard_amendment_versions_preserved_without_retagging",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "manual_three_flows_27_csv_16_json_all_not_run",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "criteria_29_32_c29_c30_c31_open_no_general_percent",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "score_provisional_partial_coverage_mirrorjade_activation_pending",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "index_and_documentation_receipt_bind_sources_gate_hashes_and_payload",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "writer_does_not_execute_git_mutations_rebuild_or_network_clients",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "nullable_guard_requires_all_ten_keys_three_required_lists_and_complete_state_equality",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "current_candidate_cfg_checked_against_html_git_object_generated_manifest_and_immutable_source_proof",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "every_source_proof_row_has_unique_safe_path_byte_count_sha256_and_immutable_git_object",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "new_expected_e130_c6ab_9474232_artifact_anchored_by_preexecution_review_not_historical_b7",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "second_ci_attempt_exact_be2_run_cancelled_and_publisher_zero_steps_remains_unaccepted",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "historical_failed_webkit_diagnostic_and_exact_byte_followup_pass_preserved_without_remote_cause_claim",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "current_diagnostic_cfg_matches_all_candidate_keys_exact_main_run_and_three_actual_14_control_rows",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "failed_publication_preserves_hand_scenario_invalidates_results_real_data_changes_clear_state_documented",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    },
+    {
+      "name": "history_records_rechecked_before_first_write_and_generated_html_is_explicitly_excluded",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_AST_CONTROL_FLOW_REVIEW_ONLY"
+    }
+  ],
+  "checkCount": 31,
+  "execution": {
+    "finalizerExecuted": false,
+    "helperImported": false,
+    "networkUsed": false,
+    "repositoryFilesModified": false,
+    "gitMutationsPerformed": false,
+    "globalHtmlModified": false,
+    "backupCreated": false,
+    "isolatedGuardExpressionEvaluated": false
+  },
+  "secondaryReview": {
+    "completed": true,
+    "blockingFindings": [],
+    "resolvedFindings": [
+      "NONSTANDARD_HISTORICAL_AMENDMENT_SUFFIXES_WERE_OMITTED"
+    ]
+  },
+  "limitations": [
+    "AST and source review establish preparation only; no helper was imported or executed.",
+    "New immutable source/run binding, refreshed candidate proof, all seven successful current gates, and current visual/model reports remain required.",
+    "Root must review these exact bytes and expected candidate artifact before invocation.",
+    "A partial execution leaves artifacts for inspection; do not remove receipts to bypass one-shot guards."
+  ]
+}

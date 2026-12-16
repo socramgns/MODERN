@@ -1,0 +1,21 @@
+1440_exact_artifact_and_options_initially_closed PASS
+1440_reference_position_and_size_.header PASS
+1440_reference_position_and_size_.top PASS
+1440_reference_position_and_size_#name PASS
+1440_reference_position_and_size_.formats PASS
+1440_reference_position_and_size_#archetypeDropdown PASS
+1440_reference_position_and_size_#date PASS
+1440_reference_position_and_size_#mainYdkStatus PASS
+1440_reference_position_and_size_#alpha306LoadDeck PASS
+1440_reference_position_and_size_.scoreHead PASS
+1440_reference_position_and_size_#composition PASS
+1440_reference_position_and_size_.radarBox FAIL
+Traceback (most recent call last):
+  File "/workspace/MODERN-r36/tests/reference_view_r36.py", line 96, in main
+    check(f'{width}_reference_position_and_size_{key}',actual is not None and original is not None
+  File "/workspace/MODERN-r36/tests/reference_view_r36.py", line 63, in check
+    assert condition, name
+           ^^^^^^^^^
+AssertionError: 1440_reference_position_and_size_.radarBox
+
+{"pass": false, "checks": 12, "output": "/workspace/r36-validation/reference-view.json"}

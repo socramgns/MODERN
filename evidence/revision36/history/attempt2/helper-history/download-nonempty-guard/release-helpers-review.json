@@ -1,0 +1,32 @@
+{
+  "schema": "ygo-r36-final-release-helpers-preparation-review/v1",
+  "reviewChecksPass": true,
+  "sourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "mainRunId": 49689629995,
+  "parentStaticReviewSha256": "0c79a0d43e966c5d738520b08576a000c3d4cfaac2295f5fc438f53a057ebf99",
+  "helpers": [
+    {
+      "path": "await-publication.py",
+      "sha256": "1a99d56953e71199addcccd9902316d87671a5303c9ef95dfcfad9728047bb7f",
+      "onlyBasePathChangedFromReviewedHelper": true
+    },
+    {
+      "path": "release/verify-published-feed.py",
+      "sha256": "51305d240f911d381dd3f3b505704f92dc406aeea0cda11da2afbac78e22dcc4",
+      "onlyBasePathChangedFromReviewedHelper": true
+    },
+    {
+      "path": "release/verify-live-program-download.py",
+      "sha256": "be6dad7b956a4fc294da265d943b62118c88c93c7dd613a45a91042fb17c4967",
+      "onlyBasePathChangedFromReviewedHelper": true
+    }
+  ],
+  "allInheritedEightChecksAndTenNonemptySnapshotGuardRetained": true,
+  "allChildrenIndependentlyRequireBoundCiAcceptance": true,
+  "ciAccepted": false,
+  "feedVerified": false,
+  "downloadVerified": false,
+  "execution": false
+}

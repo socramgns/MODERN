@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "files": [
+    {
+      "file": "tests/accessibility_updates_r26.py",
+      "priorChecks": 17,
+      "currentChecks": 17,
+      "sameAssertionsAndChecks": true
+    },
+    {
+      "file": "tests/supported_search_probe.py",
+      "priorChecks": 5,
+      "currentChecks": 5,
+      "sameAssertionsAndChecks": true
+    }
+  ]
+}

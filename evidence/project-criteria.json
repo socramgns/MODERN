@@ -196,10 +196,10 @@
       "status": "VERIFICADO_R25"
     }
   ],
-  "revision": "2026.12-stable.35",
-  "buildId": "90c69597d320c28436434d8d8d58385c2eb28fd05cecc13b87dd80a95ef49961",
-  "htmlSha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
-  "acceptedCandidateCommit": "993cc2bfb1d0cbf98589ddb6cc7575ff8e7a3de8",
+  "revision": "2026.12-stable.36",
+  "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+  "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+  "acceptedCandidateCommit": "76b0a196f0463a87bf9f248947db6df8aadf5268",
   "verifiedCriteria": 29,
   "totalCriteria": 32,
   "pendingCriteria": 3,
@@ -309,7 +309,8 @@
     "remeasuredInRevision31": false,
     "remeasuredInRevision32": false,
     "remeasuredInRevision33": false,
-    "remeasuredInRevision35": false
+    "remeasuredInRevision35": false,
+    "remeasuredInRevision36": false
   },
   "reviewedR28Scope": {
     "extendsPreviouslyAcceptedCriteria": [
@@ -442,5 +443,21 @@
     "catalogueExpanded": false,
     "researchClosesC29": false,
     "actualAssistiveOrPhysicalEvidenceAdded": false
+  },
+  "reviewedR36Scope": {
+    "newlyClosedCriteria": [],
+    "referenceLayoutRestored": "Alpha1285",
+    "toolsAvailableOnDemand": true,
+    "verifiedPhysicalReplaysOnly": true,
+    "embeddedRestrictionIdentitySeedingFixed": true,
+    "failedPublicationPreservesCurrentHandAndScenario": true,
+    "failedPublicationInvalidatesResultsAndReplays": true,
+    "actualDatasetChangeClearsScenarioAndResults": true,
+    "restoredVisualChecks": 67,
+    "embeddedSeedModelChecks": 9,
+    "catalogueAndEffectRegistryExpanded": false,
+    "mirrorjadeDepartureActivationImplemented": false,
+    "actualAssistiveOrPhysicalEvidenceAdded": false,
+    "researchClosesC29": false
   }
 }

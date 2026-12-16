@@ -1,0 +1,41 @@
+{
+  "schema": "ygo-r36-final-release-helpers-preparation-review/v1",
+  "reviewChecksPass": true,
+  "sourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "mainRunId": 49689629995,
+  "parentStaticReviewSha256": "0c79a0d43e966c5d738520b08576a000c3d4cfaac2295f5fc438f53a057ebf99",
+  "helpers": [
+    {
+      "path": "await-publication.py",
+      "sha256": "1a99d56953e71199addcccd9902316d87671a5303c9ef95dfcfad9728047bb7f",
+      "onlyBasePathChangedFromReviewedHelper": true
+    },
+    {
+      "path": "release/verify-published-feed.py",
+      "sha256": "51305d240f911d381dd3f3b505704f92dc406aeea0cda11da2afbac78e22dcc4",
+      "onlyBasePathChangedFromReviewedHelper": true
+    },
+    {
+      "path": "release/verify-live-program-download.py",
+      "sha256": "b872803707cdec8afc4989a8d54920bd569c56279da90b7018fe3c6a1a3a5aef",
+      "onlyBasePathChangedFromReviewedHelper": false
+    }
+  ],
+  "allInheritedEightChecksAndTenNonemptySnapshotGuardRetained": false,
+  "allChildrenIndependentlyRequireBoundCiAcceptance": true,
+  "ciAccepted": false,
+  "feedVerified": false,
+  "downloadVerified": false,
+  "execution": false,
+  "parentReviewPreserved": "/workspace/r36-final-validation/helper-history/download-nonempty-guard/release-helpers-review.json",
+  "allInheritedEightChecksAndAllTenPolicyStatesRetained": true,
+  "requiredPopulatedSnapshots": [
+    "tcg",
+    "tcgTraditional",
+    "ocg"
+  ],
+  "otherPolicySnapshotsMayBeAbsent": true,
+  "resolvedPreparationBug": "Source policies explicitly permit absent snapshots. A historical accepted R33-to-R35 download receipt preserves six null policy slots; no native R35 baseline is claimed by this static review. Require all ten keys and populated TCG/Traditional/OCG, preserving complete nullable state equality."
+}

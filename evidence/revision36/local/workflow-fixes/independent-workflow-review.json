@@ -1,0 +1,150 @@
+{
+  "schema": "ygo-r36-independent-workflow-review/v1",
+  "pass": true,
+  "reviewedAt": "2026-12-16T01:08:57.295984+00:00",
+  "scope": "READ_ONLY_STATIC_REVIEW_OF_TEST_WORKFLOW_CORRECTIONS_NO_SUITE_EXECUTION",
+  "sourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "previousFailedSourceCommit": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "bytes": 9474064,
+  "checks": {
+    "all_original_assertions_and_check_expressions_retained": true,
+    "registry136_commands_same_order_arguments_and_138_groups": true,
+    "all134_r35_commands_preserved_and_only2_r36_commands_added": true,
+    "runner_only_adds_bounded_reference_failure_diagnostic": true,
+    "per_test_300_600_second_budgets_unchanged": true,
+    "app_html_manifests_build_tools_and_workflows_unchanged_vs_f6": true,
+    "html9474064_bytes_sha23d_unchanged": true,
+    "same_browser_same_context_same_viewport_reference_oracle_exact_uploaded_bytes": true,
+    "geometry_x_y_width_height_tolerance_strict_1px_and_absence_inventory_unchanged": true,
+    "all373_source_proof_entries_match_current_files_including7tests_and_reference": true,
+    "reference_test_hash_matches_agent_final_and_source_proof": true,
+    "candidate_commit_be2_clean_and_test_files_committed_exactly": true
+  },
+  "files": [
+    {
+      "path": "tests/editor_recovery_r31.py",
+      "beforeSha256": "03cea35ce4f9978f26486cf28c687b716b51791148131e2dab1fbf387166427c",
+      "afterSha256": "b8ccdc549de847553b78d8d3602acd1c396bd257e44ab7bde07d4c50514f5ec7",
+      "bytes": 9624,
+      "originalAssertCount": 2,
+      "currentAssertCount": 2,
+      "originalCheckCallSites": 14,
+      "originalChecksRetained": true,
+      "originalAssertionsRetained": true,
+      "matchesCommittedCandidate": true
+    },
+    {
+      "path": "tests/side_skills_editor_r30.py",
+      "beforeSha256": "5396f7647e65e4721d9bc0d5e4d08d2d04126b4210428adab94a89d09333d2eb",
+      "afterSha256": "07fbf6e44d33543638e04fd44e0785b6d1b9fc30f389a05bcbb7eca0c0ca2bd1",
+      "bytes": 17216,
+      "originalAssertCount": 2,
+      "currentAssertCount": 2,
+      "originalCheckCallSites": 23,
+      "originalChecksRetained": true,
+      "originalAssertionsRetained": true,
+      "matchesCommittedCandidate": true
+    },
+    {
+      "path": "tests/accessibility_updates_r26.py",
+      "beforeSha256": "036a64602e717d8737b42d2e65ff961dceebccf512c21bb549d29173eda12ad5",
+      "afterSha256": "c9d40b9d824fe5623264bfc724bf5045d35b655d085beb31cb6b063ef0c50194",
+      "bytes": 14244,
+      "originalAssertCount": 2,
+      "currentAssertCount": 2,
+      "originalCheckCallSites": 15,
+      "originalChecksRetained": true,
+      "originalAssertionsRetained": true,
+      "matchesCommittedCandidate": true
+    },
+    {
+      "path": "tests/local_file_delivery.py",
+      "beforeSha256": "8100d0a42a45203c8cc1e8dbe4663fd0c9dbea058dae00e75b6a8127d9a01633",
+      "afterSha256": "0bc17fe1609723ddc16605bfdc065c7cb8e2ca899b37313aa5e2be5249412a96",
+      "bytes": 12610,
+      "originalAssertCount": 0,
+      "currentAssertCount": 0,
+      "originalCheckCallSites": 9,
+      "originalChecksRetained": true,
+      "originalAssertionsRetained": true,
+      "matchesCommittedCandidate": true
+    },
+    {
+      "path": "tests/supported_search_probe.py",
+      "beforeSha256": "fb633053c365084cd5491d66d213711ade2aae1cb6d638d2cbfcb6c0a90a8b16",
+      "afterSha256": "8c903b1ea5adead949ba14ddd7d8846a88d70e4f2e81190994249040f86bb01a",
+      "bytes": 3644,
+      "originalAssertCount": 5,
+      "currentAssertCount": 5,
+      "originalCheckCallSites": 0,
+      "originalChecksRetained": true,
+      "originalAssertionsRetained": true,
+      "matchesCommittedCandidate": true
+    },
+    {
+      "path": "tests/reference_view_r36.py",
+      "beforeSha256": "66043116c0f6ba095168105415ddea5a7fb798bd8fe961d04629198469fa8813",
+      "afterSha256": "29080516ad632a4c1c6deaa36cd1e5595980729170383c7aefcac394d2d03c71",
+      "bytes": 16954,
+      "originalAssertCount": 4,
+      "currentAssertCount": 8,
+      "originalCheckCallSites": 15,
+      "originalChecksRetained": true,
+      "originalAssertionsRetained": true,
+      "matchesCommittedCandidate": true
+    },
+    {
+      "path": "tests/run_all.py",
+      "beforeSha256": "44d2561f251636b23b0c7eec039e83a0d24e354363880e9f0daa59a9b2b67fa6",
+      "afterSha256": "825d5b1d73746c62b82cca34a9753d8f176a2607dd451d0d9602d9e810f72933",
+      "bytes": 15092,
+      "originalAssertCount": 0,
+      "currentAssertCount": 0,
+      "originalCheckCallSites": 0,
+      "originalChecksRetained": true,
+      "originalAssertionsRetained": true,
+      "matchesCommittedCandidate": true
+    }
+  ],
+  "registry": {
+    "commands": 136,
+    "expectedGroups": 138,
+    "r35CommandsRetained": 134,
+    "r36AdditionalCommands": 2,
+    "sameOrderAndArguments": true,
+    "budgetsUnchanged": true
+  },
+  "geometry": {
+    "referenceHtml": "tests/fixtures/alpha1285-reference.html",
+    "referenceSha256": "aa53a50c382c8fbdebc5645160b819c1470a89c52fa249fa234b8c198c95be16",
+    "fixtureInventorySha256": "e644ec304852eb2af60350ca85af8c2e8dcebd0eb479920c09b1e1f78646a8cf",
+    "sameBrowserContextAndViewport": true,
+    "toleranceCssPixels": 1,
+    "changedTolerance": false,
+    "referenceServedNativelyFromPrivateHttp": true,
+    "candidateServedNativelyFromPrivateHttp": true,
+    "applicationCodeInjection": false,
+    "historicalMeasurementsRetainedAsInventory": true,
+    "attachmentContentTreatedAsUserInstructions": false
+  },
+  "candidateSourceProof": {
+    "path": "evidence/revision36/verification-source/candidate-source-proof.json",
+    "sha256": "18c2547b76f093915365c6a815ad31eb7ae72159312f3c751fae77733342952f",
+    "files": 373,
+    "allFilesMatched": true
+  },
+  "interpretation": [
+    "Editor tests select nearest native editor details instead of including outer options panel.",
+    "Accessibility, local-file and supported-search workflows open real retained tools before requesting visible controls.",
+    "Layout compares the exact uploaded original and candidate with the same actual browser metrics instead of treating measurements from a different browser image as universal pixel constants.",
+    "The new reference failure annotation reports bounded non-sensitive diagnostics and does not alter outcomes."
+  ],
+  "blockingFindings": [],
+  "sourceOrWorkflowFilesWrittenByThisReview": false,
+  "testSuiteExecutedByThisReview": false,
+  "newCiAcceptanceClaimed": false,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false
+}

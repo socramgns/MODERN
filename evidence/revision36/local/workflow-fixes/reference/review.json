@@ -1,0 +1,72 @@
+{
+  "schema": "ygo-r36-reference-oracle-fix-review/v1",
+  "pass": true,
+  "reviewedAtUtc": "2026-12-16T01:08:21.676569+00:00",
+  "sourceCommitOfFailedCi": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+  "failedCiRun": 49635216018,
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "ciFailureReproducedLocally": false,
+  "ciFailureCauseConfirmed": false,
+  "scope": "TEST_ONLY_REFERENCE_ORACLE_PORTABILITY_AND_FOCUSED_LOCAL_EXECUTION",
+  "reason": "The original geometry fixture was measured with a different browser/OS image than CI. The exact Alpha1285 is now the runtime oracle in the same context and viewport. This removes cross-image metric assumptions without relaxing the required match; the previous CI failure is not attributed without its detailed report.",
+  "changedFiles": [
+    {
+      "path": "tests/reference_view_r36.py",
+      "bytes": 16954,
+      "sha256": "29080516ad632a4c1c6deaa36cd1e5595980729170383c7aefcac394d2d03c71"
+    },
+    {
+      "path": "tests/fixtures/alpha1285-reference.html",
+      "bytes": 5227822,
+      "sha256": "aa53a50c382c8fbdebc5645160b819c1470a89c52fa249fa234b8c198c95be16"
+    }
+  ],
+  "checks": {
+    "original_frozen_test_focused_rerun_passed_locally": true,
+    "runtime_reference_oracle_focused_rerun_passed": true,
+    "all_original_check_call_asts_preserved": true,
+    "same_number_check_call_sites": true,
+    "reference_fixture_is_exact_uploaded_alpha1285": true,
+    "reference_candidate_measured_in_same_browser_context_and_viewport": true,
+    "one_css_pixel_tolerance_retained": true,
+    "two_viewports_with_eighteen_anchor_or_absence_checks_each": true,
+    "reference_and_candidate_real_private_http": true,
+    "zero_original_or_candidate_javascript_errors": true,
+    "exact_frozen_html_bytes_retained": true,
+    "fixture_and_test_final_hashes_match_root_handoff": true
+  },
+  "localEngineVersion": "154.0.8037.57",
+  "runtimeChecks": 59,
+  "runtimeSeconds": 89.49,
+  "maximumObservedGeometryDeltaCssPixels": 0,
+  "retainedAttempts": [
+    {
+      "path": "/workspace/r36-fix-validation/reference/attempt1.json",
+      "pass": false,
+      "checks": 0,
+      "cause": "Filesystem sandbox denied creation of private HTTP socket; no browser check executed."
+    },
+    {
+      "path": "/workspace/r36-fix-validation/reference/attempt2.json",
+      "pass": true,
+      "checks": 59,
+      "scope": "UNCHANGED_FROZEN_F6_TEST_SYSTEM_CHROMIUM"
+    },
+    {
+      "path": "/workspace/r36-fix-validation/reference/runtime-oracle.json",
+      "pass": true,
+      "checks": 59,
+      "scope": "RUNTIME_REFERENCE_ORACLE_SYSTEM_CHROMIUM"
+    }
+  ],
+  "applicationSourceModifiedByThisAgent": false,
+  "htmlModifiedByThisAgent": false,
+  "assertionsWeakened": false,
+  "ciOrRemoteNetworkExecutedByThisAgent": false,
+  "newCiAcceptanceClaimed": false,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "competitiveScore": "STRUCTURAL_PROVISIONAL",
+  "furtherSourceEditsPlanned": false
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "ygo-identity-decisions-tests/v1",
+  "pass": true,
+  "groups": 19,
+  "tests": [
+    {
+      "name": "The packaged original baseline agrees with its exact original file bytes and known hash",
+      "pass": true
+    },
+    {
+      "name": "Source byte and browser canonical digests remain distinct explicit anchors",
+      "pass": true
+    },
+    {
+      "name": "All98 original identities and32 proposals are technically reviewed without claiming resolved identities",
+      "pass": true
+    },
+    {
+      "name": "Every identity preserves original ID, source, type and evidence ordinal while recording a class-specific disposition",
+      "pass": true
+    },
+    {
+      "name": "Proposals preserve all33 candidate occurrences and distinguish20 numeric pairs from12 name-only proposals",
+      "pass": true
+    },
+    {
+      "name": "Full-type differences and ambiguous token candidates remain explicit and unselected",
+      "pass": true
+    },
+    {
+      "name": "The author is automated and no human approval, official certification or closed criterion is manufactured",
+      "pass": true
+    },
+    {
+      "name": "Original rows, active cards, all deck quantities and an existing user review note remain byte-for-byte unchanged",
+      "pass": true
+    },
+    {
+      "name": "Returned decisions and later global asset edits cannot mutate the verified private record",
+      "pass": true
+    },
+    {
+      "name": "Deleted, duplicated, reordered, altered and invented decisions fail complete recomputation",
+      "pass": true
+    },
+    {
+      "name": "True official flags, fabricated human approval and criteria closure are rejected",
+      "pass": true
+    },
+    {
+      "name": "Changing baseline bytes or replacing their declared digest cannot authenticate a new baseline",
+      "pass": true
+    },
+    {
+      "name": "A claimed original-catalogue digest does not hide changed reconstructed source rows",
+      "pass": true
+    },
+    {
+      "name": "Correct browser rows cannot authenticate a substituted raw anchor, canonical digest or hash encoding",
+      "pass": true
+    },
+    {
+      "name": "A verified mapping module and matching active identity/candidate inventory are required",
+      "pass": true
+    },
+    {
+      "name": "Unavailable SHA-256 is a visible failure rather than an unverified completed review",
+      "pass": true
+    },
+    {
+      "name": "Object and array getters, reserved keys and excessive payloads are rejected without executing properties",
+      "pass": true
+    },
+    {
+      "name": "Build/catalogue changes mark the review stale and never rebind its decisions to the new context",
+      "pass": true
+    },
+    {
+      "name": "Numeric identity lookup rejects coercion and reports a missing entry without inventing a proposal",
+      "pass": true
+    }
+  ],
+  "scope": "REAL_BASELINE_AND_PINNED_TECHNICAL_MAPS_READ_ONLY_MODULE_WITH_SYNTHETIC_TAMPERING_CASES_NOT_OFFICIAL_IDENTITY_CERTIFICATION"
+}
+

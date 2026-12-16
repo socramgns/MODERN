@@ -1,0 +1,74 @@
+{
+  "schema": "ygo-editor-recovery-r31/v1",
+  "pass": true,
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "checks": [
+    {
+      "name": "real_http_response_matches_delivered_build_and_hash",
+      "pass": true
+    },
+    {
+      "name": "invalid_construction_import_remains_visible_for_repair",
+      "pass": true
+    },
+    {
+      "name": "positive_non_skill_updates_and_additions_remain_rejected_without_mutation",
+      "pass": true
+    },
+    {
+      "name": "visible_zero_quantity_removes_only_the_invalid_skill_zone_entry",
+      "pass": true
+    },
+    {
+      "name": "repair_clears_the_non_skill_audit_error",
+      "pass": true
+    },
+    {
+      "name": "removing_the_last_entry_keeps_a_logical_keyboard_focus_target",
+      "pass": true
+    },
+    {
+      "name": "an_empty_skill_zone_still_rejects_positive_non_skill_assignment",
+      "pass": true
+    },
+    {
+      "name": "json_export_preserves_repaired_zones_and_identity_evidence",
+      "pass": true
+    },
+    {
+      "name": "repaired_session_is_saved",
+      "pass": true
+    },
+    {
+      "name": "reload_preserves_the_repair_metadata_and_context",
+      "pass": true
+    },
+    {
+      "name": "valid_skill_assignment_remains_allowed_and_preserves_other_zones",
+      "pass": true
+    },
+    {
+      "name": "valid_skill_removal_remains_supported",
+      "pass": true
+    },
+    {
+      "name": "recovery_flow_has_no_unhandled_page_errors",
+      "pass": true
+    },
+    {
+      "name": "delivered_artifact_unchanged_by_test",
+      "pass": true
+    }
+  ],
+  "artifactMode": "NATIVE_HTTP_DELIVERED_BYTES",
+  "sourceInjection": false,
+  "engine": "chromium",
+  "engineVersion": "154.0.8037.57",
+  "pageErrors": [],
+  "externalRequestsBlocked": [],
+  "syntheticConstructionData": true,
+  "assistiveTechnologyTested": false,
+  "physicalDevicesTested": false,
+  "criteriaClosed": []
+}

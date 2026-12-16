@@ -1,0 +1,3 @@
+{"diagnostic": "49689673408", "state": ["in_progress", null]}
+{"diagnostic": "49689673408", "state": ["completed", "failure"]}
+{"pass": false, "failedChecks": ["successful_run_job_and_check", "diagnostic_flags_pass", "fourteen_checks_per_engine", "all_three_native_file_boots"]}

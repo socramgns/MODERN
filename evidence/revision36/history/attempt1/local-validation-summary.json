@@ -1,0 +1,55 @@
+{
+  "schema": "ygo-r36-local-validation-summary/v1",
+  "pass": true,
+  "sourceCommit": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "revision": "2026.12-stable.36",
+  "newHtmlChecks": 59,
+  "newModelChecks": 9,
+  "allRetainedNodeGroupsPassedAcrossRecordedExecutions": true,
+  "retainedNodeGroups": 76,
+  "initialNodeAttemptPass": false,
+  "initialNodeFailures": [
+    "catalog_update_transport",
+    "data_formats_r24",
+    "data_quality",
+    "deck_identity_review"
+  ],
+  "pinnedCacheRecoverySha256": "f1ddab38480970d4e30e7e2382b34b607f29ed920e0b2b80f357f5e6d517164a",
+  "nodeRerunGroups": 4,
+  "focusedInterfaceGroups": 5,
+  "initialTraditionalAttemptPass": false,
+  "traditionalRerunPass": true,
+  "priorFailedReceiptsRetained": true,
+  "allModelGroupsClaimedHtmlBound": false,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "competitiveScore": "STRUCTURAL_PROVISIONAL",
+  "receipts": [
+    {
+      "path": "node-regression/receipt.json",
+      "sha256": "7d0cff9379796d9d078924333f6d018011981452706f66a106e41332baf96ce6"
+    },
+    {
+      "path": "node-regression/cache-recovery-rerun.json",
+      "sha256": "e06c33ab3b7afc08fa9f979885e28ff78455002503ea621ca4876b30849025c8"
+    },
+    {
+      "path": "focused-interfaces/receipt.json",
+      "sha256": "dea52bc781f5a412222ceab6089be3bf97bb2e2406563dd628ac958356979cf0"
+    },
+    {
+      "path": "focused-interfaces/traditional-rerun.json",
+      "sha256": "829c8dbeaa72a222ed783006f8406d9c61a1bbf4acac9294058d0d3ca55387ad"
+    },
+    {
+      "path": "reference-view.json",
+      "sha256": "17ed415dc5910cd55ce3326ddce70026d72a92b0b93b063d3b80ea1e0e0380de"
+    },
+    {
+      "path": "embedded-snapshot.log",
+      "sha256": "b8cffbbc9a89bc9ab1437089ed868096e8532ef7c633913ccf3042bcb2b743f3"
+    }
+  ]
+}

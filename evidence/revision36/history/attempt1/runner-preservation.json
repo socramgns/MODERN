@@ -1,0 +1,171 @@
+{
+  "pass": true,
+  "allPriorAssertionsAndCheckExpressionsRetained": true,
+  "workflowFiles": [
+    {
+      "path": "tests/advanced_browser.py",
+      "retainedAssertionsAndChecks": 41
+    },
+    {
+      "path": "tests/archetypes_browser.py",
+      "retainedAssertionsAndChecks": 11
+    },
+    {
+      "path": "tests/blackout_r32_browser.py",
+      "retainedAssertionsAndChecks": 21
+    },
+    {
+      "path": "tests/blackout_r34_browser.py",
+      "retainedAssertionsAndChecks": 30
+    },
+    {
+      "path": "tests/blue_eyes_browser.py",
+      "retainedAssertionsAndChecks": 19
+    },
+    {
+      "path": "tests/card_keyboard_r30.py",
+      "retainedAssertionsAndChecks": 20
+    },
+    {
+      "path": "tests/chixiao_r31_browser.py",
+      "retainedAssertionsAndChecks": 36
+    },
+    {
+      "path": "tests/compatibility_browser.py",
+      "retainedAssertionsAndChecks": 15
+    },
+    {
+      "path": "tests/context_browser.py",
+      "retainedAssertionsAndChecks": 20
+    },
+    {
+      "path": "tests/droll_r33_browser.py",
+      "retainedAssertionsAndChecks": 20
+    },
+    {
+      "path": "tests/editor_recovery_r31.py",
+      "retainedAssertionsAndChecks": 16
+    },
+    {
+      "path": "tests/end_to_end.py",
+      "retainedAssertionsAndChecks": 18
+    },
+    {
+      "path": "tests/expanded_examples_browser.py",
+      "retainedAssertionsAndChecks": 31
+    },
+    {
+      "path": "tests/format_context_r28_browser.py",
+      "retainedAssertionsAndChecks": 19
+    },
+    {
+      "path": "tests/format_dossiers_r34_browser.py",
+      "retainedAssertionsAndChecks": 33
+    },
+    {
+      "path": "tests/format_interface.py",
+      "retainedAssertionsAndChecks": 32
+    },
+    {
+      "path": "tests/format_pools_browser.py",
+      "retainedAssertionsAndChecks": 49
+    },
+    {
+      "path": "tests/release10_browser.py",
+      "retainedAssertionsAndChecks": 20
+    },
+    {
+      "path": "tests/release11_browser.py",
+      "retainedAssertionsAndChecks": 32
+    },
+    {
+      "path": "tests/release12_browser.py",
+      "retainedAssertionsAndChecks": 26
+    },
+    {
+      "path": "tests/release13_browser.py",
+      "retainedAssertionsAndChecks": 25
+    },
+    {
+      "path": "tests/release14_browser.py",
+      "retainedAssertionsAndChecks": 30
+    },
+    {
+      "path": "tests/release15_browser.py",
+      "retainedAssertionsAndChecks": 37
+    },
+    {
+      "path": "tests/release16_browser.py",
+      "retainedAssertionsAndChecks": 42
+    },
+    {
+      "path": "tests/release17_browser.py",
+      "retainedAssertionsAndChecks": 47
+    },
+    {
+      "path": "tests/release18_browser.py",
+      "retainedAssertionsAndChecks": 40
+    },
+    {
+      "path": "tests/release19_browser.py",
+      "retainedAssertionsAndChecks": 39
+    },
+    {
+      "path": "tests/release20_browser.py",
+      "retainedAssertionsAndChecks": 42
+    },
+    {
+      "path": "tests/release21_browser.py",
+      "retainedAssertionsAndChecks": 40
+    },
+    {
+      "path": "tests/release22_browser.py",
+      "retainedAssertionsAndChecks": 39
+    },
+    {
+      "path": "tests/release23_browser.py",
+      "retainedAssertionsAndChecks": 60
+    },
+    {
+      "path": "tests/release24_browser.py",
+      "retainedAssertionsAndChecks": 44
+    },
+    {
+      "path": "tests/release25_browser.py",
+      "retainedAssertionsAndChecks": 43
+    },
+    {
+      "path": "tests/release27_browser.py",
+      "retainedAssertionsAndChecks": 39
+    },
+    {
+      "path": "tests/release5_browser.py",
+      "retainedAssertionsAndChecks": 23
+    },
+    {
+      "path": "tests/release6_browser.py",
+      "retainedAssertionsAndChecks": 15
+    },
+    {
+      "path": "tests/release8_browser.py",
+      "retainedAssertionsAndChecks": 23
+    },
+    {
+      "path": "tests/release9_browser.py",
+      "retainedAssertionsAndChecks": 19
+    },
+    {
+      "path": "tests/side_skills_editor_r30.py",
+      "retainedAssertionsAndChecks": 25
+    },
+    {
+      "path": "tests/ux_revision6_browser.py",
+      "retainedAssertionsAndChecks": 24
+    }
+  ],
+  "priorCommands": 134,
+  "currentCommands": 136,
+  "expectedGroups": 138,
+  "allPriorCommandsArgumentsAndOrderPreserved": true,
+  "reason": "Additional tools are now opened through their real native options button."
+}

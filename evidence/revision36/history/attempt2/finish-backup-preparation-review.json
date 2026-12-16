@@ -1,0 +1,216 @@
+{
+  "schema": "ygo-r36-finish-backup-preparation-review/v1",
+  "createdAt": "2026-12-16T01:07:32.744997+00:00",
+  "scope": "STATIC_PREEXECUTION_CONTROL_FLOW_REVIEW_ONLY",
+  "reviewChecksPass": true,
+  "helpers": {
+    "finish": {
+      "path": "/workspace/r36-final-validation/finish-accepted.py",
+      "sha256": "b72f1cf68bc182d0471757282bb26ab38932e45bf51f67340c928b47bb275fa9",
+      "bytes": 22473
+    },
+    "backup": {
+      "path": "/workspace/r36-final-validation/backup-project.py",
+      "sha256": "6c255ca1b18faab60a7b2b0d47bcb33de99087727c46fd2a1bfbc17e7cb711b9",
+      "bytes": 22366
+    }
+  },
+  "checks": [
+    {
+      "name": "both_helpers_parse_without_import_or_execution",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "all_acceptance_guards_use_explicit_require_not_optimizable_asserts",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "source_commit_and_main_run_loaded_dynamically_from_final_base_source_json",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "r36_revision_branch_build_html_bytes_and_138_group_identity_fixed",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "failed_attempt_source_commit_and_main_run_not_hardcoded",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "all_seven_required_gate_reports_must_pass_with_exact_source_build_html_bindings",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "main_ci_compact_exact_run_138_groups_native_controls_and_no_failures_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "diagnostic_run_positive_main_run_bound_and_fourteen_controls_each_and_native_files_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "live_real_provider_and_reload_preservation_flags_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "frozen_source_and_rebuild_detailed_checks_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "published_feed_exact_bytes_and_eight_live_r35_to_r36_download_controls_required",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "finalizer_and_finish_backup_helper_review_hashes_checked_before_first_mutation",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "source_release_clean_and_bound_before_finalizer_and_protected_source_diff_preserved_after_docs",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "source_main_and_global_html_modes_0644_checked_before_first_mutation",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "canonical_and_global_predecessor_are_exact_accepted_r35_before_any_write",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "sixteen_prior_accepted_backup_hashes_checked_before_and_after_writes_and_promotion",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "historical_worktree_head_branch_status_index_and_tracked_untracked_bytes_modes_preserved_excluding_ignored",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "finalizer_docreceipt_source_scope_gate_hashes_and_full_evidence_index_revalidated",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "git_staging_and_documentation_commit_restricted_to_nine_document_paths_or_revision36_evidence",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "normal_docs_only_skip_ci_commit_push_then_ls_remote_and_specific_fetch_verifies_pushed_head",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "configuration_records_docs_commit_and_pushed_only_after_remote_verification",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "primary_html_replaced_atomically_from_exact_r35_and_new_alias_published_without_overwriting_existing_path",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "backup_helper_remains_network_disabled_except_local_bundle_file_transport",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "backup_requires_clean_pushed_docs_head_exact_source_global_html_and_all_gates",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "new_backup_staging_destination_receipt_must_be_absent_and_creation_is_exclusive",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "backup_bundles_all_refs_and_exact_html_and_final_validation_and_tracked_documentation",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "backup_manifest_binds_every_payload_file_and_recovery_clone_fsck_all_tracked_list_index_and_hashes",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "backup_source_gate_cfg_bytes_and_sixteen_old_guard_files_rechecked_before_no_overwrite_publication",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "canonical_promotion_detaches_only_release_then_switches_clean_main_from_accepted_r35_to_exact_docs",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "four_promoted_html_paths_and_complete_index_and_clean_git_checked_after_promotion",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "delivery_receipt_written_only_after_restored_backup_and_canonical_promotion_checks",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "secondary_static_review_findings_resolved_without_execution",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    },
+    {
+      "name": "old_validation_base_and_old_backups_not_modified_during_preparation",
+      "pass": true,
+      "method": "STATIC_SOURCE_AND_CONTROL_FLOW_REVIEW"
+    }
+  ],
+  "sourceBinding": "LOADED_DYNAMICALLY_FROM_FINAL_BASE_SOURCE_JSON_AT_EXECUTION; NOT_ACCEPTED_BY_THIS_REVIEW",
+  "secondaryReview": {
+    "completed": true,
+    "blockingFindings": [],
+    "resolvedFindings": [
+      "HISTORICAL_DIRTY_FILE_BYTES_NOT_CAPTURED",
+      "SOURCE_HTML_MODE_COULD_FAIL_AFTER_MUTATION",
+      "DIAGNOSTIC_RUN_NOT_REQUIRED_POSITIVE"
+    ],
+    "minorDiagnosticBindingStateParityAddedAfterDeltaReview": true
+  },
+  "execution": {
+    "helpersExecuted": false,
+    "helpersImported": false,
+    "gitExecuted": false,
+    "networkUsed": false,
+    "browserExecuted": false,
+    "testsExecuted": false,
+    "repositoryFilesModified": false,
+    "globalHtmlModified": false,
+    "backupCreated": false,
+    "canonicalPromoted": false,
+    "ciAcceptanceClaimed": false,
+    "finalAcceptance": false
+  },
+  "limitations": [
+    "This review does not execute mutation paths and does not establish any release acceptance gate.",
+    "A new source commit, exact main run, diagnostic binding and all seven successful reports remain required.",
+    "The root agent must review these exact helper bytes and finalizer preparation report before invocation.",
+    "A partial finish is intentionally not retried automatically; preserved state must be inspected."
+  ]
+}

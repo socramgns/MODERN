@@ -1,0 +1,19 @@
+{
+  "pass": false,
+  "sourceCommit": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "suites": [
+    {
+      "name": "accessibility_updates_r26",
+      "pass": false,
+      "returncode": 1,
+      "seconds": 44.13
+    },
+    {
+      "name": "supported_search",
+      "pass": false,
+      "returncode": 1,
+      "seconds": 42.15
+    }
+  ]
+}

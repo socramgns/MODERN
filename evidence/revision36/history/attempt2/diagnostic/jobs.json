@@ -1,0 +1,193 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 153064149100,
+      "run_id": 49690924957,
+      "workflow_name": "Diagnosticar compatibilidad del HTML",
+      "head_branch": "entrega/analizador-yugioh-estable36",
+      "run_url": "https://api.github.com/repos/socramgns/MODERN/actions/runs/49690924957",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOBCE01M8AAAAjo1WQbA",
+      "head_sha": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+      "url": "https://api.github.com/repos/socramgns/MODERN/actions/jobs/153064149100",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/49690924957/job/153064149100",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-16T01:14:33Z",
+      "started_at": "2026-12-16T01:14:36Z",
+      "completed_at": "2026-12-16T01:17:38Z",
+      "name": "diagnose",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-16T01:14:37Z",
+          "completed_at": "2026-12-16T01:14:38Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-16T01:14:38Z",
+          "completed_at": "2026-12-16T01:15:06Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-16T01:15:06Z",
+          "completed_at": "2026-12-16T01:15:10Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-16T01:15:10Z",
+          "completed_at": "2026-12-16T01:15:11Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-16T01:15:11Z",
+          "completed_at": "2026-12-16T01:15:11Z"
+        },
+        {
+          "name": "Instalar las dependencias fijadas de comprobación",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-16T01:15:11Z",
+          "completed_at": "2026-12-16T01:15:14Z"
+        },
+        {
+          "name": "Comprobar el arranque real de los tres motores",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-16T01:15:14Z",
+          "completed_at": "2026-12-16T01:15:17Z"
+        },
+        {
+          "name": "Preparar Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-16T01:15:17Z",
+          "completed_at": "2026-12-16T01:15:17Z"
+        },
+        {
+          "name": "Preparar Firefox",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-16T01:15:17Z",
+          "completed_at": "2026-12-16T01:15:17Z"
+        },
+        {
+          "name": "Preparar WebKit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-16T01:15:17Z",
+          "completed_at": "2026-12-16T01:15:18Z"
+        },
+        {
+          "name": "Registrar el checkout y la ruta de Chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-16T01:15:18Z",
+          "completed_at": "2026-12-16T01:15:20Z"
+        },
+        {
+          "name": "Recuperar la fuente técnica fijada y comprobar idempotencia",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-16T01:15:20Z",
+          "completed_at": "2026-12-16T01:15:23Z"
+        },
+        {
+          "name": "Compilar y comparar el mismo HTML",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-16T01:15:23Z",
+          "completed_at": "2026-12-16T01:15:26Z"
+        },
+        {
+          "name": "Ejecutar la prueba existente de compatibilidad estricta",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-16T01:15:26Z",
+          "completed_at": "2026-12-16T01:17:34Z"
+        },
+        {
+          "name": "Publicar el diagnóstico acotado y vinculado",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-16T01:17:34Z",
+          "completed_at": "2026-12-16T01:17:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-16T01:17:34Z",
+          "completed_at": "2026-12-16T01:17:34Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-16T01:17:34Z",
+          "completed_at": "2026-12-16T01:17:34Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-16T01:17:34Z",
+          "completed_at": "2026-12-16T01:17:35Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-16T01:17:35Z",
+          "completed_at": "2026-12-16T01:17:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-16T01:17:35Z",
+          "completed_at": "2026-12-16T01:17:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/socramgns/MODERN/check-runs/153064149100",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000000115,
+      "runner_name": "GitHub Actions 1000000115",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

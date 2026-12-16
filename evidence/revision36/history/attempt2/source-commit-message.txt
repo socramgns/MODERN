@@ -1,0 +1,3 @@
+Corregir recorridos de opciones y comparar Alpha1285 en el mismo navegador
+
+Conserva el HTML y todos los controles; archiva la CI fallida y añade diagnósticos vinculados para la comparación visual.

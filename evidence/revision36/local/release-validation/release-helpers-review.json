@@ -1,0 +1,36 @@
+{
+  "schema": "ygo-r36-corrected-release-helpers-review/v1",
+  "reviewChecksPass": true,
+  "sourceCommit": "76b0a196f0463a87bf9f248947db6df8aadf5268",
+  "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+  "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+  "runId": 49732282826,
+  "helpers": [
+    {
+      "path": "await-publication.py",
+      "sha256": "1e74cdaa4c83937445afc0ed3a2b30f5d98328516c19f79f7a19320686c52c03",
+      "onlyValidationBasePathChanged": true
+    },
+    {
+      "path": "release/verify-published-feed.py",
+      "sha256": "18119efb37ccda85599a49105179bd249ce28bf2e6888c57b4c59a59da404302",
+      "onlyValidationBasePathChanged": true
+    },
+    {
+      "path": "release/verify-live-program-download.py",
+      "sha256": "1d9b939c57cda9262192717ca3622343bea60d677c48bd247a855e346f2986db",
+      "onlyValidationBasePathChanged": true
+    }
+  ],
+  "parentReview": "/workspace/r36-final-validation/download-policy-state-amendment-review.json",
+  "parentReviewSha256": "8e7dfd5c9cfbebad374f2693481e9c71211f7609f29d0d1167fe032541e9fb52",
+  "allEightNativeDownloadChecksAndTenNullablePolicyStatesRetained": true,
+  "requiredNonemptyPolicies": [
+    "tcg",
+    "tcgTraditional",
+    "ocg"
+  ],
+  "ciAccepted": false,
+  "publicationVerified": false,
+  "downloadExecuted": false
+}

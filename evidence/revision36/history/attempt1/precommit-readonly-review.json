@@ -1,0 +1,525 @@
+{
+  "schema": "ygo-r36-precommit-readonly-review/v1",
+  "createdAt": "2026-12-15T20:03:18.194003+00:00",
+  "repository": "/workspace/MODERN-r36",
+  "baseCommit": "6422a94d89cdd7d6f16b46368779e699fefe0686",
+  "scope": "PREPARATORY_LOCAL_SOURCE_AND_EXISTING_EVIDENCE_REVIEW",
+  "readOnlyRepository": true,
+  "onlyWrittenArtifact": "/workspace/r36-validation/precommit-readonly-review.json",
+  "sourceFreezeClaimed": false,
+  "blockingSourceFindings": [],
+  "openVerification": [
+    {
+      "status": "PENDING_ROOT_RESOLUTION",
+      "description": "Focused interface receipt currently reports Traditional failure; no accepted rerun receipt was present when this review was captured.",
+      "path": "/workspace/r36-validation/focused-interfaces/receipt.json"
+    },
+    {
+      "status": "EXISTING_REPORT_NOT_CURRENT_BYTE_EVIDENCE",
+      "description": "Passing browser evidence is bound to an earlier build/HTML; it cannot be counted as verification of the currently hashed artifact.",
+      "path": "/workspace/r36-validation/blackout-browser.json"
+    },
+    {
+      "status": "EXISTING_REPORT_NOT_CURRENT_BYTE_EVIDENCE",
+      "description": "Passing browser evidence is bound to an earlier build/HTML; it cannot be counted as verification of the currently hashed artifact.",
+      "path": "/workspace/r36-validation/dossiers-browser.json"
+    }
+  ],
+  "checks": [
+    {
+      "name": "all_prior_python_assertions_and_check_expressions_retained",
+      "pass": true,
+      "files": 41,
+      "priorAssertionsAndCheckCalls": 1230
+    },
+    {
+      "name": "all_prior_runner_commands_and_order_retained",
+      "pass": true,
+      "priorCommands": 134,
+      "currentCommands": 136
+    },
+    {
+      "name": "html_sha256_matches_dist_build_manifest",
+      "pass": true
+    },
+    {
+      "name": "current_source_build_id_matches_dist_manifest",
+      "pass": true,
+      "computedBuildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233"
+    },
+    {
+      "name": "reviewed_javascript_embedded_bytes_match_current_sources",
+      "pass": true
+    },
+    {
+      "name": "reviewed_previous_stale_replay_zone_legacy_guard_tier_description_and_traditional_pressed_findings_resolved_in_source",
+      "pass": true,
+      "method": "READ_ONLY_CODE_REVIEW",
+      "details": [
+        "Results invalidation dispatches explicit event after clearing current results; view listens to invalidation, goal and update availability events.",
+        "Field Spells and Extra monsters use separate presentation for both players.",
+        "Replay and final-board articles expose legacy live-content classes.",
+        "Both tierDesc and miniDesc carry the provisional description; invalid/pending tier guard remains.",
+        "Accessibility selections include all .fmt buttons; additional format group is labelled.",
+        "Embedded banlist seeding waits for immutable catalogue and preserves explicit installed identities."
+      ]
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "src/app/reference-view.js",
+      "sha256": "038f20e3114932131ec16d53bef0c64af6df3a85a673a318d3a3a2b8b46d2a6f",
+      "bytes": 16088,
+      "gitState": "UNTRACKED",
+      "embeddedSourceMatchesCurrentFile": true
+    },
+    {
+      "path": "src/app/formats.js",
+      "sha256": "437fdd21ec89b75273b1ac4c27da247d1c2e9ca8efc472546709ed8477da6052",
+      "bytes": 74770,
+      "gitState": "MODIFIED",
+      "embeddedSourceMatchesCurrentFile": true
+    },
+    {
+      "path": "src/app/combo-workbench.js",
+      "sha256": "5d7b6a149fae6a2e94663d26836ab920ef745d7f6e1a78357a30f8cbf39ea971",
+      "bytes": 37256,
+      "gitState": "MODIFIED",
+      "embeddedSourceMatchesCurrentFile": true
+    },
+    {
+      "path": "src/app/accessibility.js",
+      "sha256": "a81e17942d352c2337defc3720f2981825b1623633adc0a00babeff0deb86dd3",
+      "bytes": 27575,
+      "gitState": "MODIFIED",
+      "embeddedSourceMatchesCurrentFile": true
+    },
+    {
+      "path": "src/template.html",
+      "sha256": "b748d62871a78242fea79337518aae7edb3790292fe33252aa620a23a95acc8e",
+      "bytes": 1054492,
+      "gitState": "MODIFIED"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "79a439988bc8e008ac2b2ef916dc42694b0fc68b0c70987a67b7e7502c58884c",
+      "bytes": 16399,
+      "gitState": "MODIFIED"
+    }
+  ],
+  "testPreservation": [
+    {
+      "path": "tests/advanced_browser.py",
+      "priorAssertionsAndCheckCalls": 41,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "75c1116d19110a1efeefbc31ada8cb8de43ed8f12089f7c0382831f5abb6b94e"
+    },
+    {
+      "path": "tests/archetypes_browser.py",
+      "priorAssertionsAndCheckCalls": 11,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "463c9d0a3b8f52b3d45dde408af6d62f106c8a40496e81723e01f6c26c92100f"
+    },
+    {
+      "path": "tests/blackout_r32_browser.py",
+      "priorAssertionsAndCheckCalls": 21,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "0dd236a5685f14b93eda6090a354e7f6c025175b998d626adf44012519a72708"
+    },
+    {
+      "path": "tests/blackout_r34_browser.py",
+      "priorAssertionsAndCheckCalls": 30,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "aaea44bf712ccfc91091abcaa004618d6e13c059f6cfc8c0267776eab8ad5322"
+    },
+    {
+      "path": "tests/blue_eyes_browser.py",
+      "priorAssertionsAndCheckCalls": 19,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "e7fdf786cffefe6c0d6c96abf1aabdbc07a43a5720a4271acafdaf1e818eeaa7"
+    },
+    {
+      "path": "tests/card_keyboard_r30.py",
+      "priorAssertionsAndCheckCalls": 20,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "054e1115da6b39406f52641cf3d376cdf34d88e97a47b4e87f02074454429601"
+    },
+    {
+      "path": "tests/chixiao_r31_browser.py",
+      "priorAssertionsAndCheckCalls": 36,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "403e94468fd80fd9d248f233d52f6dc1b9dcbd77cc685252e5d568b604043d5b"
+    },
+    {
+      "path": "tests/compatibility_browser.py",
+      "priorAssertionsAndCheckCalls": 15,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "36d1952f3a99fd546309864e5f63a16762e105d0f2e6b6f62dc2cf9301e271f8"
+    },
+    {
+      "path": "tests/context_browser.py",
+      "priorAssertionsAndCheckCalls": 20,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "4d3c20656b99d543075b57f0b34bdb5416b3658899898ae27b669e1d50168f57"
+    },
+    {
+      "path": "tests/droll_r33_browser.py",
+      "priorAssertionsAndCheckCalls": 20,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "61c5282512920fe98d9db23e2ebf9d6dd0050eb1eaed9a5ea3ff5bd35ad581b4"
+    },
+    {
+      "path": "tests/editor_recovery_r31.py",
+      "priorAssertionsAndCheckCalls": 16,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "03cea35ce4f9978f26486cf28c687b716b51791148131e2dab1fbf387166427c"
+    },
+    {
+      "path": "tests/end_to_end.py",
+      "priorAssertionsAndCheckCalls": 18,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "08bf7fe0fc92409d84e91dbb19164efc508ed78deeba597ee0e72f4d5e9073c4"
+    },
+    {
+      "path": "tests/expanded_examples_browser.py",
+      "priorAssertionsAndCheckCalls": 31,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "2f73563e6d9d1cfda9188d6038c360c1f8bfc78fbd26f34a207e5dca8071bdf9"
+    },
+    {
+      "path": "tests/format_context_r28_browser.py",
+      "priorAssertionsAndCheckCalls": 19,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "ca61044cae73bd12a79bc0f941f02af97806b64dd5a79745af8ec7669af09ac2"
+    },
+    {
+      "path": "tests/format_dossiers_r34_browser.py",
+      "priorAssertionsAndCheckCalls": 33,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "9e504ed812158dfdc3a7838b08c84a2c57dae4e557d43d1ea396444b265fd9bc"
+    },
+    {
+      "path": "tests/format_interface.py",
+      "priorAssertionsAndCheckCalls": 32,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "6c09d94bfd62eb96120d9ccfe2f840ffb3ad7afd4a1cb225f4e7782cad0557f8"
+    },
+    {
+      "path": "tests/format_pools_browser.py",
+      "priorAssertionsAndCheckCalls": 49,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "f2840a87fe951dfb963f5493f91e194bf045c0780b967b2f3dd7dbe9ed207b23"
+    },
+    {
+      "path": "tests/release10_browser.py",
+      "priorAssertionsAndCheckCalls": 20,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "c98bc69f3e8945c85597eca2a159755bfcc7769700de9c17f5eccd8b970b809b"
+    },
+    {
+      "path": "tests/release11_browser.py",
+      "priorAssertionsAndCheckCalls": 32,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "9278ee814ea746b66d929c7d04e90084abef189bca04237a873b4216d38e866d"
+    },
+    {
+      "path": "tests/release12_browser.py",
+      "priorAssertionsAndCheckCalls": 26,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "87a7d917079b34d0c513598b4c292a4f9634101156f05a0e4384a2e32aa5e697"
+    },
+    {
+      "path": "tests/release13_browser.py",
+      "priorAssertionsAndCheckCalls": 25,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "9618f1aca49827f9f4d5af61c2744c210a039a4ef485ca604a978275feafef34"
+    },
+    {
+      "path": "tests/release14_browser.py",
+      "priorAssertionsAndCheckCalls": 30,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "d042b8f21b1935b87c2a3717d50a2d356d4341c4233debc4ec2fc2b46e31e130"
+    },
+    {
+      "path": "tests/release15_browser.py",
+      "priorAssertionsAndCheckCalls": 37,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "2dff1247f813f6153d0a5fe1166a0ddeed88bee0913ce571af0f3bfcabbbc90d"
+    },
+    {
+      "path": "tests/release16_browser.py",
+      "priorAssertionsAndCheckCalls": 42,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "6b6da6282ef7259f26d0a5554b8e703602b59754fe9df8c469b7570c0f39aa20"
+    },
+    {
+      "path": "tests/release17_browser.py",
+      "priorAssertionsAndCheckCalls": 47,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "75053d9f87289061ed63c5e624f0b7c5a10edbf897256ad6f93885a751aec555"
+    },
+    {
+      "path": "tests/release18_browser.py",
+      "priorAssertionsAndCheckCalls": 40,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "1382be2efd6f84e72110f8b57fcfc5d906eeeb92433517c96bfc911aef20ec0f"
+    },
+    {
+      "path": "tests/release19_browser.py",
+      "priorAssertionsAndCheckCalls": 39,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "5e163a999af90af5f67dc861057937f35df2350c6c5182b07fa4ad947eb6b5bb"
+    },
+    {
+      "path": "tests/release20_browser.py",
+      "priorAssertionsAndCheckCalls": 42,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "c184a99be29cdec79eca2443285dcea814f995e3070b156eb5ebb347f224eed3"
+    },
+    {
+      "path": "tests/release21_browser.py",
+      "priorAssertionsAndCheckCalls": 40,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "a35c52d78f23ffa570458fb686573aea11d2ed4dbe8f1a05dc6557cb57d41ef4"
+    },
+    {
+      "path": "tests/release22_browser.py",
+      "priorAssertionsAndCheckCalls": 39,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "eeeab6fbce633f71132fdf6e00085befdabcace6c0afa5a7ff2ed7957d5f716f"
+    },
+    {
+      "path": "tests/release23_browser.py",
+      "priorAssertionsAndCheckCalls": 60,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "71bf7eff39bb17f39cb26a2594eaa0dbb815751f8394da6c9026e92a45369b88"
+    },
+    {
+      "path": "tests/release24_browser.py",
+      "priorAssertionsAndCheckCalls": 44,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "c58a8f789ae782368a6570f78ab58040fce3388cd133e5cb01fbf206d40db67f"
+    },
+    {
+      "path": "tests/release25_browser.py",
+      "priorAssertionsAndCheckCalls": 43,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "82fff228789e2498bbc8ecb87d644c7f26f6c3a1a9a66161973f018500d7f6d5"
+    },
+    {
+      "path": "tests/release27_browser.py",
+      "priorAssertionsAndCheckCalls": 39,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "d28385def468bc4c06124c5ce9269731044f115458969446569c79e02a8f6122"
+    },
+    {
+      "path": "tests/release5_browser.py",
+      "priorAssertionsAndCheckCalls": 23,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "d27900685853b5d30a6c6408800d6d969ebfca188461dc34da38fcc234a8ca0d"
+    },
+    {
+      "path": "tests/release6_browser.py",
+      "priorAssertionsAndCheckCalls": 15,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "b3cd47f0ac3cc444caaed4a9e13cb12f3ac371f6de106cf8040272b1d5f75738"
+    },
+    {
+      "path": "tests/release8_browser.py",
+      "priorAssertionsAndCheckCalls": 23,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "5eab2d5dc2a076653d1432d4864863e923e25256e40ab45a94d7eeb03bb687cc"
+    },
+    {
+      "path": "tests/release9_browser.py",
+      "priorAssertionsAndCheckCalls": 19,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "4f877488dc5ab5ae3e50152609c3fd269eb7f16b4c82ca2f5745dfd5defdc452"
+    },
+    {
+      "path": "tests/side_skills_editor_r30.py",
+      "priorAssertionsAndCheckCalls": 25,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "5396f7647e65e4721d9bc0d5e4d08d2d04126b4210428adab94a89d09333d2eb"
+    },
+    {
+      "path": "tests/traditional_ui_r29.py",
+      "priorAssertionsAndCheckCalls": 25,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "902e8a47052faa47e1c8507056ca4103ca1cfbfaad96413ec986b40033228f6a"
+    },
+    {
+      "path": "tests/ux_revision6_browser.py",
+      "priorAssertionsAndCheckCalls": 24,
+      "preserved": true,
+      "missingCount": 0,
+      "sha256": "448ecbf6a5e2ac00ca6c4f90979d34cf313d270d6b9884e0080a4fec1e1b3da8"
+    }
+  ],
+  "binding": {
+    "buildManifestPath": "/workspace/MODERN-r36/dist/build-manifest.json",
+    "buildManifestSha256": "379c385cca4e1fbbba891cba1fb149ef80fee008556c58c2156043ca2ff666ab",
+    "revision": "2026.12-stable.36",
+    "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+    "htmlPath": "/workspace/MODERN-r36/dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html",
+    "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+    "htmlBytes": 9474064
+  },
+  "existingEvidenceInspected": [
+    {
+      "path": "/workspace/r36-validation/reference-view.json",
+      "sha256": "17ed415dc5910cd55ce3326ddce70026d72a92b0b93b063d3b80ea1e0e0380de",
+      "reportedPass": true,
+      "reportedComplete": null,
+      "checkOrSuiteCount": 59,
+      "passedCount": 59,
+      "failedNames": [],
+      "executedByThisReviewer": false,
+      "matchesCurrentBuildId": true,
+      "matchesCurrentHtmlSha256": true
+    },
+    {
+      "path": "/workspace/r36-validation/node-regression/receipt.json",
+      "sha256": "7d0cff9379796d9d078924333f6d018011981452706f66a106e41332baf96ce6",
+      "reportedPass": false,
+      "reportedComplete": true,
+      "checkOrSuiteCount": 76,
+      "passedCount": 72,
+      "failedNames": [
+        "catalog_update_transport",
+        "data_formats_r24",
+        "data_quality",
+        "deck_identity_review"
+      ],
+      "executedByThisReviewer": false
+    },
+    {
+      "path": "/workspace/r36-validation/node-regression/cache-recovery-rerun.json",
+      "sha256": "e06c33ab3b7afc08fa9f979885e28ff78455002503ea621ca4876b30849025c8",
+      "reportedPass": true,
+      "reportedComplete": true,
+      "checkOrSuiteCount": 4,
+      "passedCount": 4,
+      "failedNames": [],
+      "executedByThisReviewer": false
+    },
+    {
+      "path": "/workspace/r36-validation/pinned-cache-recovery.json",
+      "sha256": "f1ddab38480970d4e30e7e2382b34b607f29ed920e0b2b80f357f5e6d517164a",
+      "reportedPass": true,
+      "reportedComplete": null,
+      "checkOrSuiteCount": 0,
+      "passedCount": 0,
+      "failedNames": [],
+      "executedByThisReviewer": false
+    },
+    {
+      "path": "/workspace/r36-validation/blackout-browser.json",
+      "sha256": "2172ba4ca416aa120c3ab82a21f4b0c5a861ddb1a447c7be6ed2ac24699e9f8d",
+      "reportedPass": true,
+      "reportedComplete": null,
+      "checkOrSuiteCount": 27,
+      "passedCount": 27,
+      "failedNames": [],
+      "executedByThisReviewer": false,
+      "matchesCurrentBuildId": false,
+      "matchesCurrentHtmlSha256": false
+    },
+    {
+      "path": "/workspace/r36-validation/dossiers-browser.json",
+      "sha256": "39313673b03bfc5ed3eab9ac7c6b1f4d627d7def01b05e0c0dc315966fea9ff7",
+      "reportedPass": true,
+      "reportedComplete": null,
+      "checkOrSuiteCount": 28,
+      "passedCount": 28,
+      "failedNames": [],
+      "executedByThisReviewer": false,
+      "matchesCurrentBuildId": false,
+      "matchesCurrentHtmlSha256": false
+    },
+    {
+      "path": "/workspace/r36-validation/focused-interfaces/receipt.json",
+      "sha256": "dea52bc781f5a412222ceab6089be3bf97bb2e2406563dd628ac958356979cf0",
+      "reportedPass": false,
+      "reportedComplete": true,
+      "checkOrSuiteCount": 5,
+      "passedCount": 4,
+      "failedNames": [
+        "traditional"
+      ],
+      "executedByThisReviewer": false
+    },
+    {
+      "path": "/workspace/r36-validation/runner-preservation.json",
+      "sha256": "7f692991a1a31fc7babdaf6cdc8e064bf05f190b494ec844fc7a3cae974bfe3a",
+      "reportedPass": true,
+      "reportedComplete": null,
+      "checkOrSuiteCount": 0,
+      "passedCount": 0,
+      "failedNames": [],
+      "executedByThisReviewer": false
+    }
+  ],
+  "nodeEvidenceInterpretation": {
+    "initialSuiteCount": 76,
+    "initialPassed": 72,
+    "initialFailed": 4,
+    "recoveredPinnedCacheRerunPassed": 4,
+    "initialFailuresRetained": true,
+    "statement": "Initial failures and successful cache-recovery reruns remain distinct evidence; this reviewer did not rerun them."
+  },
+  "limitations": {
+    "ciExecutedByReviewer": false,
+    "ciAccepted": false,
+    "fullSuiteExecutedByReviewer": false,
+    "browserExecutedByReviewer": false,
+    "networkUsedByReviewer": false,
+    "gitMutationsPerformed": false,
+    "physicalDevicesTested": false,
+    "assistiveTechnologyTested": false,
+    "competitiveCertified": false,
+    "aggregateNodeSourceBindingIndependentlyEstablished": false
+  },
+  "reviewChecksPass": true,
+  "finalAcceptance": false
+}

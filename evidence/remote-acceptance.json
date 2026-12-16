@@ -1,14 +1,14 @@
 {
-  "schema": "ygo-r35-bound-remote-ci/v1",
+  "schema": "ygo-r36-bound-remote-ci/v1",
   "pass": true,
-  "sourceCommit": "993cc2bfb1d0cbf98589ddb6cc7575ff8e7a3de8",
-  "sourceBranch": "entrega/analizador-yugioh-estable35",
-  "run": "49208654362",
-  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/49208654362",
-  "buildId": "90c69597d320c28436434d8d8d58385c2eb28fd05cecc13b87dd80a95ef49961",
-  "htmlSha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
-  "expectedGroups": 136,
-  "observedAt": "2026-12-14T16:05:37.164195+00:00",
+  "sourceCommit": "76b0a196f0463a87bf9f248947db6df8aadf5268",
+  "sourceBranch": "entrega/analizador-yugioh-estable36",
+  "run": "49732282826",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/49732282826",
+  "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+  "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+  "expectedGroups": 138,
+  "observedAt": "2026-12-16T17:20:20.860447+00:00",
   "checks": {
     "immutable_run_repository_branch_workflow_source": true,
     "run_success": true,
@@ -28,15 +28,15 @@
   "compactCiResult": {
     "schema": "ygo-ci-result-summary/v1",
     "pass": true,
-    "buildId": "90c69597d320c28436434d8d8d58385c2eb28fd05cecc13b87dd80a95ef49961",
-    "htmlSha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
-    "groups": 136,
-    "expectedGroups": 136,
+    "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+    "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+    "groups": 138,
+    "expectedGroups": 138,
     "failed": [],
     "buildBindingMatches": true,
-    "rawReportSha256": "967c2aa26782f3005f61f6c47d8b0d0a8bd7ed0e60e17a1f58943315c0e831d5",
-    "sourceCommit": "993cc2bfb1d0cbf98589ddb6cc7575ff8e7a3de8",
-    "sourceRun": "49208654362"
+    "rawReportSha256": "63be0f76416b3bfee15bd2d991a37071cc52514dad1977f41df1f2b2d9746e7f",
+    "sourceCommit": "76b0a196f0463a87bf9f248947db6df8aadf5268",
+    "sourceRun": "49732282826"
   },
   "engineStartups": [
     {

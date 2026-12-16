@@ -1,0 +1,273 @@
+{
+  "scope": "READ_ONLY_EVENT_OBSERVATION_NOT_ACCEPTANCE",
+  "runs": [
+    {
+      "events": [
+        {
+          "event": "BASELINE",
+          "at": 10523.5,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[],\"main\":[],\"side\":[]}",
+          "banHash": 2968061071,
+          "banDate": "19/10/2026",
+          "banNull": 18,
+          "opening": [],
+          "status": "Baraja o contexto modificados. Selecciona o muestrea cinco cartas.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1025)\n    at UtilityScript.evaluate (<anonymous>:318:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+        },
+        {
+          "event": "ygo-ui-state-updated",
+          "at": 10976.099999997765,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [],
+          "status": "Baraja o contexto modificados. Selecciona o muestrea cinco cartas.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at Object.refresh [as sync] (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:8779:8)\n    at loadScenarioValue (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:9740:1137)\n    at async loadScenario (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:9741:230)"
+        },
+        {
+          "event": "ygo-ui-state-updated",
+          "at": 11039.5,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [
+            86120751,
+            23771716,
+            47372349,
+            97127906,
+            70924884
+          ],
+          "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at Object.refresh [as sync] (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:8779:8)\n    at restoreScale (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12557:34)\n    at movePanels (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12572:17)"
+        },
+        {
+          "event": "ygo-updates-status",
+          "at": 11367.89999999851,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [],
+          "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at notify (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12348:44)\n    at publish (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12352:226)\n    at check (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12367:402)"
+        },
+        {
+          "event": "ygo-updates-status",
+          "at": 11412,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [
+            86120751,
+            23771716,
+            47372349,
+            97127906,
+            70924884
+          ],
+          "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at notify (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12348:44)\n    at publish (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12352:286)\n    at async check (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12367:396)"
+        }
+      ],
+      "opening": [
+        86120751,
+        23771716,
+        47372349,
+        97127906,
+        70924884
+      ],
+      "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados."
+    },
+    {
+      "events": [
+        {
+          "event": "BASELINE",
+          "at": 9369,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[],\"main\":[],\"side\":[]}",
+          "banHash": 2968061071,
+          "banDate": "19/10/2026",
+          "banNull": 18,
+          "opening": [],
+          "status": "Baraja o contexto modificados. Selecciona o muestrea cinco cartas.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1025)\n    at UtilityScript.evaluate (<anonymous>:318:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+        },
+        {
+          "event": "ygo-ui-state-updated",
+          "at": 9835.300000000745,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [],
+          "status": "Baraja o contexto modificados. Selecciona o muestrea cinco cartas.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at Object.refresh [as sync] (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:8779:8)\n    at loadScenarioValue (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:9740:1137)\n    at async loadScenario (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:9741:230)"
+        },
+        {
+          "event": "ygo-ui-state-updated",
+          "at": 9902.800000000745,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [
+            86120751,
+            23771716,
+            47372349,
+            97127906,
+            70924884
+          ],
+          "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at Object.refresh [as sync] (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:8779:8)\n    at restoreScale (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12557:34)\n    at movePanels (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12572:17)"
+        },
+        {
+          "event": "ygo-updates-status",
+          "at": 10164.300000000745,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [],
+          "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at notify (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12348:44)\n    at publish (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12352:226)\n    at check (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12367:402)"
+        },
+        {
+          "event": "ygo-updates-status",
+          "at": 10237.199999999255,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [
+            86120751,
+            23771716,
+            47372349,
+            97127906,
+            70924884
+          ],
+          "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at notify (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12348:44)\n    at publish (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12352:286)\n    at async check (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12367:396)"
+        }
+      ],
+      "opening": [
+        86120751,
+        23771716,
+        47372349,
+        97127906,
+        70924884
+      ],
+      "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados."
+    },
+    {
+      "events": [
+        {
+          "event": "BASELINE",
+          "at": 9598.5,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[],\"main\":[],\"side\":[]}",
+          "banHash": 2968061071,
+          "banDate": "19/10/2026",
+          "banNull": 18,
+          "opening": [],
+          "status": "Baraja o contexto modificados. Selecciona o muestrea cinco cartas.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1025)\n    at UtilityScript.evaluate (<anonymous>:318:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+        },
+        {
+          "event": "ygo-ui-state-updated",
+          "at": 10081.699999999255,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [],
+          "status": "Baraja o contexto modificados. Selecciona o muestrea cinco cartas.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at Object.refresh [as sync] (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:8779:8)\n    at loadScenarioValue (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:9740:1137)\n    at async loadScenario (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:9741:230)"
+        },
+        {
+          "event": "ygo-ui-state-updated",
+          "at": 10147.599999997765,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [
+            86120751,
+            23771716,
+            47372349,
+            97127906,
+            70924884
+          ],
+          "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at Object.refresh [as sync] (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:8779:8)\n    at restoreScale (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12557:34)\n    at movePanels (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12572:17)"
+        },
+        {
+          "event": "ygo-updates-status",
+          "at": 10452.199999999255,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [],
+          "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at notify (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12348:44)\n    at publish (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12352:226)\n    at check (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12367:402)"
+        },
+        {
+          "event": "ygo-updates-status",
+          "at": 10486.199999999255,
+          "context": 0,
+          "catalogue": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+          "deck": "{\"extra\":[[34755994,1],[75286621,1]],\"main\":[[17968114,3],[23771716,3],[42431843,3],[43230671,3],[47372349,3],[64428736,3],[70924884,3],[74063034,3],[75889523,1],[85639257,3],[86120751,3],[89904598,3],[97127906,3],[99785935,3]],\"side\":[]}",
+          "banHash": 1657488454,
+          "banDate": "19/10/2026",
+          "banNull": 19,
+          "opening": [
+            86120751,
+            23771716,
+            47372349,
+            97127906,
+            70924884
+          ],
+          "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados.",
+          "stack": "Error\n    at snapshot (eval at evaluate (:311:30), <anonymous>:1:601)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:1009)\n    at notify (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12348:44)\n    at publish (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12352:286)\n    at async check (http://127.0.0.1:34339/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html:12367:396)"
+        }
+      ],
+      "opening": [
+        86120751,
+        23771716,
+        47372349,
+        97127906,
+        70924884
+      ],
+      "status": "Escenario importado: mano, objetivo, formato y orden inicial conservados."
+    }
+  ],
+  "browserVersion": "154.0.8037.57"
+}

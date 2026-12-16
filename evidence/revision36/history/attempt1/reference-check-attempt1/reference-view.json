@@ -1,0 +1,67 @@
+{
+  "schema": "ygo-reference-view-r36/v1",
+  "pass": false,
+  "buildId": "5ceaab2e533719d7ef96ded4945dcac78d4695e6041a4e9ff201c2dab912d47c",
+  "htmlSha256": "83fc07ddb97f10eb952f45a2fa8b591156562448cae84df5b625fdafe4b048a1",
+  "referenceSha256": "aa53a50c382c8fbdebc5645160b819c1470a89c52fa249fa234b8c198c95be16",
+  "checks": [
+    {
+      "name": "1440_exact_artifact_and_options_initially_closed",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_.header",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_.top",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_#name",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_.formats",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_#archetypeDropdown",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_#date",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_#mainYdkStatus",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_#alpha306LoadDeck",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_.scoreHead",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_#composition",
+      "pass": true
+    },
+    {
+      "name": "1440_reference_position_and_size_.radarBox",
+      "pass": false
+    }
+  ],
+  "pageErrors": [],
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "transport": "NATIVE_PRIVATE_HTTP_FOREIGN_REQUESTS_ABORTED",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "competitiveCertified": false,
+  "engineVersion": "154.0.8037.57",
+  "error": "Traceback (most recent call last):\n  File \"/workspace/MODERN-r36/tests/reference_view_r36.py\", line 96, in main\n    check(f'{width}_reference_position_and_size_{key}',actual is not None and original is not None\n  File \"/workspace/MODERN-r36/tests/reference_view_r36.py\", line 63, in check\n    assert condition, name\n           ^^^^^^^^^\nAssertionError: 1440_reference_position_and_size_.radarBox\n",
+  "elapsedSeconds": 13.57
+}

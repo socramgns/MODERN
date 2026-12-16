@@ -1,0 +1,194 @@
+{
+  "schema": "ygo-r36-release-helpers-static-review/v1",
+  "createdAt": "2026-12-15T20:20:50.710003+00:00",
+  "scope": "STATIC_PREEXECUTION_REVIEW_ONLY",
+  "reviewChecksPass": true,
+  "blockingFindings": [],
+  "resolvedFindings": [
+    {
+      "id": "TEN_SNAPSHOT_COMPLETENESS",
+      "previousIssue": "Equality of snapshots allowing null did not explicitly require ten valid identities.",
+      "status": "RESOLVED_IN_REVIEWED_HELPER",
+      "resolution": "fixture_persisted now requires exactly ten nonempty strings before public download check; later comparisons preserve all ten identities without filtering."
+    }
+  ],
+  "nonBlockingLimitations": [
+    {
+      "id": "WAITER_LIVENESS",
+      "detail": "The waiter remains blocked if no CI acceptance receipt is produced; missing/duplicate expected CI annotations keep the observer waiting. These paths do not authorize publication checks. External orchestration must diagnose a stopped observer."
+    }
+  ],
+  "checks": [
+    {
+      "name": "three_requested_helper_scripts_parse_without_execution",
+      "pass": true
+    },
+    {
+      "name": "source_json_bound_to_requested_immutable_r36_source_build_html_run_and_138_groups",
+      "pass": true
+    },
+    {
+      "name": "accepted_r35_backup_is_real_prior_published_bytes",
+      "pass": true
+    },
+    {
+      "name": "download_baseline_pins_match_real_r35_backup",
+      "pass": true
+    },
+    {
+      "name": "target_git_object_root_and_dist_match_requested_r36_bytes",
+      "pass": true
+    },
+    {
+      "name": "all_eight_inherited_download_checks_and_conditions_preserved",
+      "pass": true
+    },
+    {
+      "name": "ten_snapshot_identities_required_nonempty_before_download_and_exactly_equal_after_download_and_reload",
+      "pass": true
+    },
+    {
+      "name": "feed_network_calls_gated_on_bound_main_ci_acceptance_and_native_controls",
+      "pass": true,
+      "method": "STATIC_CONTROL_FLOW_REVIEW",
+      "detail": "CI receipt/source/run/build/SHA/groups/native-control assertions precede git ls-remote and HTTP reads; manifest and HTML are fetched at resolved immutable feed commit."
+    },
+    {
+      "name": "browser_download_gated_on_bound_ci_and_exact_published_feed_receipt",
+      "pass": true,
+      "method": "STATIC_CONTROL_FLOW_REVIEW",
+      "detail": "run() calls preflight before starting server or importing/launching Playwright. preflight revalidates accepted source/run/build/SHA/native controls, saved feed bytes, and pinned R35 baseline."
+    },
+    {
+      "name": "waiter_starts_feed_then_download_only_after_main_ci_pass",
+      "pass": true,
+      "method": "STATIC_CONTROL_FLOW_REVIEW",
+      "detail": "await-publication.py waits for ci/acceptance.json, requires pass=True, invokes feed helper before download, stops on either nonzero exit. Both children independently enforce stronger bindings."
+    },
+    {
+      "name": "producer_requires_verify_check_publish_success_and_bound_compact_138_group_result",
+      "pass": true,
+      "method": "STATIC_DEPENDENCY_REVIEW",
+      "detail": "observe-ci.py validates immutable source/repo/branch/workflow/run, verify/check/publish success, bound compact result and native controls, then atomically replaces acceptance.json."
+    },
+    {
+      "name": "initial_local_route_removed_before_real_https_application_check_and_private_http_reload",
+      "pass": true,
+      "method": "STATIC_CONTROL_FLOW_REVIEW",
+      "detail": "Only the initial baseline document is fulfilled while natively offline; its route is removed before enabling network. Provider requests use browser transport. Reload checks the actual private HTTP response against R35 hash."
+    },
+    {
+      "name": "download_preservation_claim_does_not_execute_or_install_target",
+      "pass": true,
+      "method": "STATIC_SCOPE_REVIEW",
+      "detail": "Downloaded R36 saved/hash-checked; running document and reloaded session remain R35. Public API persistence of existing restriction snapshots is explicitly disclosed. No restriction IDs are filtered from equality comparisons."
+    }
+  ],
+  "inheritedEightChecks": [
+    {
+      "name": "bound_ci_and_exact_published_target_receipt_required_before_browser",
+      "conditionRetainedWithOnlyTargetRevisionAdapted": true
+    },
+    {
+      "name": "accepted_baseline_starts_offline_with_automatic_checks_disabled_and_retained_deck",
+      "conditionRetainedWithOnlyTargetRevisionAdapted": true
+    },
+    {
+      "name": "real_program_only_check_discovers_exact_accepted_target_from_baseline",
+      "conditionRetainedWithOnlyTargetRevisionAdapted": true
+    },
+    {
+      "name": "native_user_click_downloads_exact_target_html_bytes",
+      "conditionRetainedWithOnlyTargetRevisionAdapted": true
+    },
+    {
+      "name": "application_itself_verifies_and_persists_download_binding",
+      "conditionRetainedWithOnlyTargetRevisionAdapted": true
+    },
+    {
+      "name": "download_does_not_install_target_or_change_deck_catalogue_or_restrictions",
+      "conditionRetainedWithOnlyTargetRevisionAdapted": true
+    },
+    {
+      "name": "real_http_reload_keeps_baseline_and_recovers_the_saved_deck",
+      "conditionRetainedWithOnlyTargetRevisionAdapted": true
+    },
+    {
+      "name": "manual_program_requests_are_real_and_isolated_without_javascript_errors",
+      "conditionRetainedWithOnlyTargetRevisionAdapted": true
+    }
+  ],
+  "sourceBinding": {
+    "revision": "2026.12-stable.36",
+    "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+    "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+    "bytes": 9474064,
+    "sourceBranch": "entrega/analizador-yugioh-estable36",
+    "sourceCommit": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+    "runId": 49635216018,
+    "bindingState": "BOUND_IMMUTABLE_CANDIDATE_AND_MAIN_RUN",
+    "requiredGroups": 138,
+    "expectedGroups": 138,
+    "runUrl": "https://github.com/socramgns/MODERN/actions/runs/49635216018"
+  },
+  "sourceBindingFile": {
+    "path": "/workspace/r36-validation/source.json",
+    "sha256": "cbf5ea848917dc4eec21af7ff5966cc82a10e63703136a98e347371657ce1988"
+  },
+  "baseline": {
+    "path": "/workspace/yugioh-respaldos/estable35/Analizador_YuGiOh.html",
+    "revision": "2026.12-stable.35",
+    "buildId": "90c69597d320c28436434d8d8d58385c2eb28fd05cecc13b87dd80a95ef49961",
+    "htmlSha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b",
+    "bytes": 9455797,
+    "acceptedR35SourceCommit": "993cc2bfb1d0cbf98589ddb6cc7575ff8e7a3de8",
+    "matchesAcceptedR35CommittedHtml": true,
+    "historicalReceiptPath": "/workspace/MODERN-r36/evidence/revision35/local/live-program-download.json",
+    "historicalReceiptSha256": "e973de59e5c01da1b0b1147e77235227f6547359ab8ba0aab25b0e1c45eded2e"
+  },
+  "helpers": [
+    {
+      "kind": "feed",
+      "path": "/workspace/r36-validation/release/verify-published-feed.py",
+      "sha256": "09000923e54c2aad122ab64115d44023fa103ae53416f7d170ea07f118aa42d5",
+      "bytes": 5055
+    },
+    {
+      "kind": "download",
+      "path": "/workspace/r36-validation/release/verify-live-program-download.py",
+      "sha256": "a0e06492356d471663cc2b9380b79ddac92b1ef6f484a74795c0a1ad760bb5e2",
+      "bytes": 26096
+    },
+    {
+      "kind": "await",
+      "path": "/workspace/r36-validation/await-publication.py",
+      "sha256": "08db6bc0d1e1eeb5514d9895360f8cdf5530f4fec68904a67a73b3723ac7aad3",
+      "bytes": 778
+    },
+    {
+      "kind": "ciObserver",
+      "path": "/workspace/r36-validation/observe-ci.py",
+      "sha256": "93df1ef2958e11fd84e4772ef7c365cb3494e3ea52bb68f3618aefb5bdb422df",
+      "bytes": 6826
+    }
+  ],
+  "requestedAwaitLocation": {
+    "requested": "/workspace/r36-validation/release/await-publication.py",
+    "actualReviewed": "/workspace/r36-validation/await-publication.py",
+    "reason": "The orchestration helper resides in the validation root; release helper paths used by it are correct."
+  },
+  "execution": {
+    "helperScriptsExecuted": false,
+    "browserExecuted": false,
+    "networkUsed": false,
+    "ciExecuted": false,
+    "repositoryFilesModified": false,
+    "gitMutationsPerformed": false,
+    "ciAcceptanceReceiptPresentAtReview": false,
+    "ciAcceptanceClaimed": false,
+    "feedPublicationVerified": false,
+    "nativeProgramDownloadVerified": false,
+    "finalAcceptance": false
+  },
+  "onlyWrittenArtifact": "/workspace/r36-validation/release-helpers-review.json"
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "CANDIDATE_WITH_FAILED_PUBLICATION_OPENING_RETENTION_FIX",
+  "sourceBindingPending": true,
+  "previousCandidate": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "cancelledMainRun": 49689629995,
+  "reason": "Real same-binding failed provider publication followed by UI sync erased declared opening permanently.",
+  "oldValidationDirectoriesPreserved": [
+    "/workspace/r36-validation",
+    "/workspace/r36-final-validation"
+  ],
+  "publishedR36": false,
+  "score": "PROVISIONAL"
+}

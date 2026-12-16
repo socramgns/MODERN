@@ -1,0 +1,5 @@
+reference 1440 ready False
+reference 390 ready False
+candidate 1440 ready False
+candidate 390 ready False
+{"errors": [], "diffs": {"1440": ["#comboWorkbench", "#comboVisualTop5", "#comboEndBoard", "#ygoLab"], "390": ["#comboWorkbench", "#comboVisualTop5", "#comboEndBoard", "#ygoLab"]}, "reload": true}

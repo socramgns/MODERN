@@ -1,0 +1,168 @@
+{
+  "schema": "ygo-blackout-r34-browser/v1",
+  "pass": true,
+  "buildId": "d14b8e49929438e05dbf71de569321cc009d8ef680de46fc07a61a1bd8733085",
+  "htmlSha256": "bf5bf624b7e955296981242fb9abf26832ff909659245a0d865817d8266f05a2",
+  "checks": [
+    {
+      "name": "native_http_runs_exact_artifact_and_blackout_adapter",
+      "pass": true
+    },
+    {
+      "name": "all_previous_example_ids_and_new_thirty_fifth_are_preserved",
+      "pass": true
+    },
+    {
+      "name": "embedded_example_loads_declared_previous_turn_set_without_autoplay",
+      "pass": true
+    },
+    {
+      "name": "activation_label_explains_no_cost_and_all_three_targets",
+      "pass": true
+    },
+    {
+      "name": "field_card_activation_spends_name_use_without_paying_or_destroying_targets",
+      "pass": true
+    },
+    {
+      "name": "activation_origin_remains_spelltrap_and_uses_trap_card_speed_two",
+      "pass": true
+    },
+    {
+      "name": "resolution_label_distinguishes_destruction_from_banished_token_effect",
+      "pass": true
+    },
+    {
+      "name": "one_resolution_destroys_three_same_physical_targets_and_cleans_up_trap",
+      "pass": true
+    },
+    {
+      "name": "destruction_preserves_owners_and_does_not_trigger_banished_token_effect",
+      "pass": true
+    },
+    {
+      "name": "completed_trace_replays_and_keeps_competitive_score_provisional",
+      "pass": true
+    },
+    {
+      "name": "visible_export_contains_fixed_targets_zero_cost_and_destruction_trace",
+      "pass": true
+    },
+    {
+      "name": "undo_restores_same_targets_set_source_and_unused_name_budget",
+      "pass": true
+    },
+    {
+      "name": "visible_reimport_reexecutes_identical_physical_destruction_history",
+      "pass": true
+    },
+    {
+      "name": "reimport_refreshes_complete_description_for_the_current_selected_action",
+      "pass": true
+    },
+    {
+      "name": "forged_target_side_is_rejected_without_replacing_the_lab",
+      "pass": true
+    },
+    {
+      "name": "visible_spark_response_prevents_one_target_destruction_without_cancelling_other_two",
+      "pass": true
+    },
+    {
+      "name": "replacement_decision_blocks_final_resolution_until_opponent_chooses",
+      "pass": true
+    },
+    {
+      "name": "replacement_label_explains_graveyard_banish_without_starting_another_chain",
+      "pass": true
+    },
+    {
+      "name": "visible_replacement_moves_real_balelynx_and_records_one_physical_payment",
+      "pass": true
+    },
+    {
+      "name": "single_balelynx_protects_both_simultaneous_salamangreat_targets",
+      "pass": true
+    },
+    {
+      "name": "replacement_trace_replays_from_imported_declaration_and_preserves_provisional_scope",
+      "pass": true
+    },
+    {
+      "name": "mobile_declared_fixture_exposes_three_distinct_legal_target_pairs",
+      "pass": true
+    },
+    {
+      "name": "mobile_selected_action_description_reveals_every_complete_target_pair",
+      "pass": true
+    },
+    {
+      "name": "executing_the_visible_mobile_pair_uses_it_and_clears_unavailable_blackout_choices",
+      "pass": true
+    },
+    {
+      "name": "undo_rebuilds_the_complete_selected_action_description",
+      "pass": true
+    },
+    {
+      "name": "filtering_clears_stale_action_text_and_restores_the_current_choice",
+      "pass": true
+    },
+    {
+      "name": "no_page_errors_and_delivered_html_bytes_unchanged",
+      "pass": true
+    }
+  ],
+  "pageErrors": [],
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "transport": "NATIVE_HTTP_FOREIGN_REQUESTS_BLOCKED",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "competitiveCertified": false,
+  "mobileTargetDescriptions": [
+    {
+      "text": "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: 7 Colored Fish, Aleister the Invoker · Swordsoul Blackout · jugador 1",
+      "selectedText": "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: 7 Colored Fish, Aleister the Invoker · Swordsoul Blackout · jugador 1",
+      "width": 251,
+      "scrollWidth": 251,
+      "height": 114,
+      "lineHeight": 19.5,
+      "describedBy": [
+        "ygoDuelActionCount",
+        "ygoDuelActionDescription"
+      ],
+      "documentWidth": 320,
+      "documentScrollWidth": 320
+    },
+    {
+      "text": "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: 7 Colored Fish, Blue-Eyes White Dragon · Swordsoul Blackout · jugador 1",
+      "selectedText": "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: 7 Colored Fish, Blue-Eyes White Dragon · Swordsoul Blackout · jugador 1",
+      "width": 251,
+      "scrollWidth": 251,
+      "height": 114,
+      "lineHeight": 19.5,
+      "describedBy": [
+        "ygoDuelActionCount",
+        "ygoDuelActionDescription"
+      ],
+      "documentWidth": 320,
+      "documentScrollWidth": 320
+    },
+    {
+      "text": "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: Aleister the Invoker, Blue-Eyes White Dragon · Swordsoul Blackout · jugador 1",
+      "selectedText": "Activar Blackout · sin coste · Wyrm propio: Swordsoul of Mo Ye · dos objetivos rivales: Aleister the Invoker, Blue-Eyes White Dragon · Swordsoul Blackout · jugador 1",
+      "width": 251,
+      "scrollWidth": 251,
+      "height": 114,
+      "lineHeight": 19.5,
+      "describedBy": [
+        "ygoDuelActionCount",
+        "ygoDuelActionDescription"
+      ],
+      "documentWidth": 320,
+      "documentScrollWidth": 320
+    }
+  ],
+  "elapsedSeconds": 61.52
+}

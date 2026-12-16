@@ -1,0 +1,78 @@
+{
+  "schema": "ygo-r36-editor-failure-fix/v1",
+  "pass": true,
+  "sourceCommit": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "htmlUnchanged": true,
+  "testsOnlyChange": true,
+  "applicationSourceChanged": false,
+  "uiToolsHelperChanged": false,
+  "originalFailuresReproduced": true,
+  "cause": "The new outer options details adds an ancestor. Existing broad XPath selected both outer options and actual editor details, causing strict locator errors.",
+  "files": [
+    {
+      "path": "tests/editor_recovery_r31.py",
+      "beforeSha256": "03cea35ce4f9978f26486cf28c687b716b51791148131e2dab1fbf387166427c",
+      "afterSha256": "b8ccdc549de847553b78d8d3602acd1c396bd257e44ab7bde07d4c50514f5ec7",
+      "assertionAndCheckAstCount": 16,
+      "assertionAndCheckExpressionsPreserved": true,
+      "change": "Nearest details ancestor selected explicitly: ancestor::details[1]."
+    },
+    {
+      "path": "tests/side_skills_editor_r30.py",
+      "beforeSha256": "5396f7647e65e4721d9bc0d5e4d08d2d04126b4210428adab94a89d09333d2eb",
+      "afterSha256": "07fbf6e44d33543638e04fd44e0785b6d1b9fc30f389a05bcbb7eca0c0ca2bd1",
+      "assertionAndCheckAstCount": 25,
+      "assertionAndCheckExpressionsPreserved": true,
+      "change": "Nearest details ancestor selected explicitly: ancestor::details[1]."
+    }
+  ],
+  "reruns": [
+    {
+      "path": "editor-rerun.json",
+      "sha256": "4526aa08abbd6683895234e64e2bb402a75f89c276c5215380bc1a9d767bc07b",
+      "pass": true,
+      "checks": 14,
+      "sourceInjection": false,
+      "pageErrors": []
+    },
+    {
+      "path": "side-rerun.json",
+      "sha256": "008922e04b0f30792ba01c118073e3c276e6f775c8c4325cc122814e84ce11ec",
+      "pass": true,
+      "checks": 24,
+      "sourceInjection": false,
+      "pageErrors": []
+    }
+  ],
+  "initialFailureLogsRetained": [
+    {
+      "path": "editor-initial.log",
+      "sha256": "a0132ba4884ca2f6e1cc15e8cb04e9ad6c8e186b52e6b387b0d40698abd40e96",
+      "bytes": 2488
+    },
+    {
+      "path": "editor-rerun.log",
+      "sha256": "4c69576c0b32f01779a01c74d21103a8f5cc497b7fb0a950deb3059be25a0a7a",
+      "bytes": 895
+    },
+    {
+      "path": "side-initial.log",
+      "sha256": "e3b63ebbed97b5afc1c318c7ec62fddf87e7778b7e168b8886ecd7b97b7370a4",
+      "bytes": 3177
+    },
+    {
+      "path": "side-rerun.log",
+      "sha256": "405bf941f38638da426d042f1bed8c0a7d930f6a2df23dda276f8e0c89821a61",
+      "bytes": 1387
+    }
+  ],
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "fullCiAccepted": false,
+  "limitations": [
+    "Local focused tests verify corrected workflow against existing candidate bytes; a fresh full CI run is still required.",
+    "Initial unprivileged launch could not create private HTTP sockets before application execution; launches were repeated with normal auto-reviewed sandbox escalation."
+  ]
+}

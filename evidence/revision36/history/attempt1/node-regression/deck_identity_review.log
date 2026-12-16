@@ -1,0 +1,121 @@
+{
+  "schema": "ygo-deck-identity-review-tests/v1",
+  "pass": false,
+  "total": 22,
+  "tests": [
+    {
+      "name": "Exact candidate IDs and technical provenance are checked against the checksum-validated cached SQLite source",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(oracle.cacheChecks.some(x=>x.file==='cards.cdb'&&x.status==='SHA256_AND_SQLITE_PASS'))\n\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:29:267\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:28:8"
+    },
+    {
+      "name": "Only proposals actually present in the source are listed with conserved quantities and zones",
+      "pass": false,
+      "error": "Error: Identidad o cantidad inválida en main\n    at Object.validateSession (ui-state.js:161:130)\n    at Object.exportDeck [as export] (format-editor.js:20:68)\n    at Object.captureSource (deck-identity-review.js:52:60)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:34:44\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:33:8"
+    },
+    {
+      "name": "An empty selection conserves all printed passcodes and does not select a candidate",
+      "pass": false,
+      "error": "Error: La fuente debe ser un objeto.\n    at fail (deck-identity-review.js:13:41)\n    at object (deck-identity-review.js:25:87)\n    at validateSource (deck-identity-review.js:57:16)\n    at Object.buildCopy (deck-identity-review.js:100:47)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:37:18\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:36:8"
+    },
+    {
+      "name": "Explicit decisions produce the independently expected IDs and merge quantities without moving zones",
+      "pass": false,
+      "error": "Error: La fuente debe ser un objeto.\n    at fail (deck-identity-review.js:13:41)\n    at object (deck-identity-review.js:25:87)\n    at validateSource (deck-identity-review.js:57:16)\n    at Object.buildCopy (deck-identity-review.js:100:47)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:40:39\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:39:8"
+    },
+    {
+      "name": "The exported JSON normalizes through the actual existing importer with all zones and context intact",
+      "pass": false,
+      "error": "Error: La baraja JSON debe ser un objeto.\n    at Object.normalize (format-editor.js:10:141)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:45:36\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:44:8"
+    },
+    {
+      "name": "Merged families above three remain present and carry diagnostic incidents without legality claims",
+      "pass": false,
+      "error": "TypeError: Cannot read properties of undefined (reading 'identityReview')\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:48:28\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:47:8"
+    },
+    {
+      "name": "Source, choices, output, active deck, actual engine state and goal are detached across successful and failed decisions",
+      "pass": false,
+      "error": "Error: Identidad o cantidad inválida en main\n    at Object.validateSession (ui-state.js:161:130)\n    at Object.exportDeck [as export] (format-editor.js:20:68)\n    at Object.captureSource (deck-identity-review.js:52:60)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:51:215\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:50:8"
+    },
+    {
+      "name": "Malformed, duplicate, unknown, absent and invented candidate choices are rejected transactionally",
+      "pass": false,
+      "error": "Error: Identidad o cantidad inválida en main\n    at Object.validateSession (ui-state.js:161:130)\n    at Object.exportDeck [as export] (format-editor.js:20:68)\n    at Object.captureSource (deck-identity-review.js:52:60)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:54:33\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:53:8"
+    },
+    {
+      "name": "Executable properties and sparse or non-JSON values cannot become review decisions or source data",
+      "pass": false,
+      "error": "Error: Identidad o cantidad inválida en main\n    at Object.validateSession (ui-state.js:161:130)\n    at Object.exportDeck [as export] (format-editor.js:20:68)\n    at Object.captureSource (deck-identity-review.js:52:60)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:57:18\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:56:8"
+    },
+    {
+      "name": "A full source fingerprint binds quantities, all zones, name, build, format and declared context",
+      "pass": false,
+      "error": "TypeError: Cannot read properties of undefined (reading 'deck')\n    at s.deck.deckState.side.push.id (/workspace/MODERN-r36/tests/deck_identity_review.cjs:60:29)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:60:314\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:59:8"
+    },
+    {
+      "name": "Changes to the live deck or semantic context invalidate old source snapshots without mutating them",
+      "pass": false,
+      "error": "Error: Identidad o cantidad inválida en main\n    at Object.validateSession (ui-state.js:161:130)\n    at Object.exportDeck [as export] (format-editor.js:20:68)\n    at Object.captureSource (deck-identity-review.js:52:60)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:63:18\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:62:8"
+    },
+    {
+      "name": "Main and Extra incompatibility is rejected without automatic movement or source repair",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: The validation function is expected to return \"true\". Received false\n\nCaught error:\n\nError: El decisiones debe contener datos JSON.\n    at rejects (/workspace/MODERN-r36/tests/deck_identity_review.cjs:26:34)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:66:148\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:65:8"
+    },
+    {
+      "name": "Ambiguous technical token proposals retain every candidate and no manual choice makes Tokens deckable",
+      "pass": true
+    },
+    {
+      "name": "Recognized identity-specific evidence is retained for kept IDs and explicitly omitted for a changed ID",
+      "pass": false,
+      "error": "Error: Identidad o cantidad inválida en main\n    at Object.validateSession (ui-state.js:161:130)\n    at Object.exportDeck [as export] (format-editor.js:20:68)\n    at Object.captureSource (deck-identity-review.js:52:60)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:73:239\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:72:8"
+    },
+    {
+      "name": "Conflicting evidence on converging rows is not silently dropped or promoted to the candidate",
+      "pass": false,
+      "error": "Error: Identidad o cantidad inválida en main\n    at Object.validateSession (ui-state.js:161:130)\n    at Object.exportDeck [as export] (format-editor.js:20:68)\n    at Object.captureSource (deck-identity-review.js:52:60)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:76:132\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:75:8"
+    },
+    {
+      "name": "Format context and independent Skills round-trip through the existing normalizer",
+      "pass": false,
+      "error": "Error: El decisiones debe contener datos JSON.\n    at fail (deck-identity-review.js:13:41)\n    at plain (deck-identity-review.js:19:96)\n    at plain (deck-identity-review.js:20:350)\n    at deck-identity-review.js:18:162\n    at Array.map (<anonymous>)\n    at plain (deck-identity-review.js:18:155)\n    at selected (deck-identity-review.js:75:121)\n    at prepare (deck-identity-review.js:91:66)\n    at Object.buildCopy (deck-identity-review.js:100:218)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:80:166"
+    },
+    {
+      "name": "Reverification recomputes copy IDs, quantities, source decisions, provenance, summary, context and audit",
+      "pass": false,
+      "error": "TypeError: Cannot read properties of undefined (reading 'deckState')\n    at r.identityReview.changes.<computed>.to.id (/workspace/MODERN-r36/tests/deck_identity_review.cjs:84:25)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:85:66\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:83:8"
+    },
+    {
+      "name": "A candidate-valid edited source and recomputed fingerprint still fail against the expected original source",
+      "pass": false,
+      "error": "TypeError: Cannot read properties of undefined (reading 'identityReview')\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:89:42\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:88:8"
+    },
+    {
+      "name": "Presentation edits and externally modified proposals cannot invent candidates or alter the immutable preview names",
+      "pass": false,
+      "error": "TypeError: Cannot convert undefined or null to object\n    at Object.keys (<anonymous>)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:94:570\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:93:8"
+    },
+    {
+      "name": "Build or inventory changes fail closed while source and catalogue diagnostics remain read-only",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: The validation function is expected to return \"true\". Received false\n\nCaught error:\n\nError: La fuente debe ser un objeto.\n    at rejects (/workspace/MODERN-r36/tests/deck_identity_review.cjs:26:34)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:97:87\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:96:8"
+    },
+    {
+      "name": "The final UTF-8 JSON copy cannot exceed the actual existing 4 MiB file import limit",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: The validation function is expected to return \"true\". Received false\n\nCaught error:\n\nError: El decisiones debe contener datos JSON.\n    at rejects (/workspace/MODERN-r36/tests/deck_identity_review.cjs:26:34)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:102:179\n    at test (/workspace/MODERN-r36/tests/deck_identity_review.cjs:27:41)\n    at /workspace/MODERN-r36/tests/deck_identity_review.cjs:99:8"
+    },
+    {
+      "name": "Backend-only use exposes no prepared browser download and does not apply any copy",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "Technical exact-name candidates are not official passcode equivalence, release or ruling certification.",
+    "The copy workflow does not mutate or replace the active deck, catalogue, laboratory state, goal or competitive scoring.",
+    "Source comparison is an explicit data binding, not a cryptographic authorship signature; actual browser downloads/file imports and stale controls are tested in GUI15."
+  ]
+}
+

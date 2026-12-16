@@ -1,0 +1,80 @@
+{
+  "schema": "ygo-r36-reproducible-build/v1",
+  "revision": "2026.12-stable.36",
+  "sourceCommit": "76b0a196f0463a87bf9f248947db6df8aadf5268",
+  "sourceBranch": "entrega/analizador-yugioh-estable36",
+  "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+  "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+  "bytes": 9474232,
+  "startedAt": "2026-12-16T06:09:45.490008+00:00",
+  "pass": true,
+  "isolatedCommittedTree": true,
+  "archiveSourceCommit": "76b0a196f0463a87bf9f248947db6df8aadf5268",
+  "archiveSha256": "166b5177cffb63bba66f856d4076f1381e893f2d7dfcc649aaf6d47f358e172d",
+  "isolationDirectory": "/workspace/r36-release-validation/reproducible-source",
+  "gitMetadataPresent": false,
+  "buildCommand": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tools/build.py"
+  ],
+  "buildWorkingDirectory": "/workspace/r36-release-validation/reproducible-source",
+  "buildInvocations": 1,
+  "buildLog": "/workspace/r36-release-validation/reproducible-build.log",
+  "comparedFiles": [
+    {
+      "path": "dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html",
+      "originalBytes": 9474232,
+      "rebuiltBytes": 9474232,
+      "originalSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+      "rebuiltSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+      "byteExact": true,
+      "committedPath": "Analizador_YuGiOh.html",
+      "byteExactWithCommit": true
+    },
+    {
+      "path": "dist/build-manifest.json",
+      "originalBytes": 9775,
+      "rebuiltBytes": 9775,
+      "originalSha256": "23a72a69f281f5d77f8719d67f3d18799503c03e0976ba247c952d22cb25e136",
+      "rebuiltSha256": "23a72a69f281f5d77f8719d67f3d18799503c03e0976ba247c952d22cb25e136",
+      "byteExact": true,
+      "committedPath": null,
+      "byteExactWithCommit": null
+    },
+    {
+      "path": "updates/app-version.json",
+      "originalBytes": 305,
+      "rebuiltBytes": 305,
+      "originalSha256": "3c608cc4bfdd8dd1bf411170b5b9fd35b1aa2514997752bddacde5c904cadb64",
+      "rebuiltSha256": "3c608cc4bfdd8dd1bf411170b5b9fd35b1aa2514997752bddacde5c904cadb64",
+      "byteExact": true,
+      "committedPath": "updates/app-version.json",
+      "byteExactWithCommit": true
+    }
+  ],
+  "checks": {
+    "build_returned_zero": true,
+    "isolated_without_git_metadata": true,
+    "build_id_matches_config": true,
+    "html_hash_matches_config": true,
+    "html_bytes_matches_config": true,
+    "all_compared_files_byte_exact": true,
+    "root_html_matches_rebuilt_dist_and_commit": true,
+    "source_and_binding_unchanged_at_end": true
+  },
+  "ciAccepted": false,
+  "finalAcceptance": false,
+  "notExecuted": {
+    "fullSuite": true,
+    "browser": true,
+    "network": true,
+    "newCI": true,
+    "gitCommitPushOrBranchMutation": true,
+    "sourceWorktreeBuildOrEdits": true,
+    "physicalDeviceTesting": true,
+    "assistiveTechnologyTesting": true
+  },
+  "buildReturnCode": 0,
+  "buildLogSha256": "566e11f9ddf10963f0e893eb93d119b7b1a3fbe541b57016fdacb8e1b5f2c12b",
+  "createdAt": "2026-12-16T06:09:56.276629+00:00"
+}

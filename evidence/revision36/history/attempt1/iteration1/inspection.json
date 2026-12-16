@@ -1,0 +1,566 @@
+{
+  "reference": {
+    "1440": {
+      "anchors": {
+        ".header": {
+          "x": 91,
+          "y": 4,
+          "w": 1258,
+          "h": 112
+        },
+        ".top": {
+          "x": 91,
+          "y": 119,
+          "w": 1258,
+          "h": 1453.1875
+        },
+        "#name": {
+          "x": 105,
+          "y": 187,
+          "w": 374,
+          "h": 32
+        },
+        ".formats": {
+          "x": 105,
+          "y": 240,
+          "w": 374,
+          "h": 108
+        },
+        "#archetypeDropdown": {
+          "x": 105,
+          "y": 355,
+          "w": 374,
+          "h": 266
+        },
+        "#date": {
+          "x": 115,
+          "y": 581,
+          "w": 354,
+          "h": 32
+        },
+        "#mainYdkStatus": {
+          "x": 115,
+          "y": 694,
+          "w": 354,
+          "h": 25.1875
+        },
+        "#alpha306LoadDeck": {
+          "x": 121,
+          "y": 804.1875,
+          "w": 167.5,
+          "h": 34
+        },
+        ".scoreHead": {
+          "x": 503,
+          "y": 121,
+          "w": 434,
+          "h": 190
+        },
+        "#composition": {
+          "x": 517,
+          "y": 856,
+          "w": 406,
+          "h": 55
+        },
+        ".radarBox": null,
+        ".bottom": null,
+        "#catalog": {
+          "x": 16,
+          "y": 1835.1875,
+          "w": 700,
+          "h": 390
+        },
+        "#deckList": {
+          "x": 724,
+          "y": 1835.1875,
+          "w": 700,
+          "h": 360
+        },
+        "#comboWorkbench": {
+          "x": 5,
+          "y": 2750.1875,
+          "w": 1430,
+          "h": 568.09375
+        },
+        "#comboVisualTop5": {
+          "x": 16,
+          "y": 3423.28125,
+          "w": 1408,
+          "h": 66.140625
+        },
+        "#comboEndBoard": {
+          "x": 16,
+          "y": 3554.421875,
+          "w": 1408,
+          "h": 92.140625
+        },
+        "#ygoLab": {
+          "x": 5,
+          "y": 3679.5625,
+          "w": 1430,
+          "h": 285
+        }
+      },
+      "toolsOpen": false,
+      "bodyWidth": 1440
+    },
+    "390": {
+      "anchors": {
+        ".header": {
+          "x": 4,
+          "y": 4,
+          "w": 382,
+          "h": 82
+        },
+        ".top": {
+          "x": 4,
+          "y": 89,
+          "w": 382,
+          "h": 2788.21875
+        },
+        "#name": {
+          "x": 18,
+          "y": 157,
+          "w": 252,
+          "h": 32
+        },
+        ".formats": {
+          "x": 18,
+          "y": 210,
+          "w": 252,
+          "h": 108
+        },
+        "#archetypeDropdown": {
+          "x": 18,
+          "y": 325,
+          "w": 252,
+          "h": 314
+        },
+        "#date": {
+          "x": 28,
+          "y": 599,
+          "w": 232,
+          "h": 32
+        },
+        "#mainYdkStatus": {
+          "x": 28,
+          "y": 738,
+          "w": 232,
+          "h": 37.78125
+        },
+        "#alpha306LoadDeck": {
+          "x": 34,
+          "y": 860.78125,
+          "w": 220,
+          "h": 34
+        },
+        ".scoreHead": {
+          "x": 294,
+          "y": 91,
+          "w": 89.984375,
+          "h": 168
+        },
+        "#composition": {
+          "x": 308,
+          "y": 772,
+          "w": 61.984375,
+          "h": 115
+        },
+        ".radarBox": null,
+        ".bottom": null,
+        "#catalog": {
+          "x": 16,
+          "y": 3155.21875,
+          "w": 358,
+          "h": 280
+        },
+        "#deckList": {
+          "x": 16,
+          "y": 3483.21875,
+          "w": 358,
+          "h": 360
+        },
+        "#comboWorkbench": {
+          "x": 5,
+          "y": 4342.21875,
+          "w": 380,
+          "h": 799.28125
+        },
+        "#comboVisualTop5": {
+          "x": 16,
+          "y": 5291.5,
+          "w": 358,
+          "h": 86.28125
+        },
+        "#comboEndBoard": {
+          "x": 16,
+          "y": 5442.78125,
+          "w": 358,
+          "h": 112.28125
+        },
+        "#ygoLab": {
+          "x": 5,
+          "y": 5588.0625,
+          "w": 380,
+          "h": 285
+        }
+      },
+      "toolsOpen": false,
+      "bodyWidth": 390
+    }
+  },
+  "candidate": {
+    "1440": {
+      "anchors": {
+        ".header": {
+          "x": 91,
+          "y": 4,
+          "w": 1258,
+          "h": 112
+        },
+        ".top": {
+          "x": 91,
+          "y": 119,
+          "w": 1258,
+          "h": 1453.1875
+        },
+        "#name": {
+          "x": 105,
+          "y": 187,
+          "w": 374,
+          "h": 32
+        },
+        ".formats": {
+          "x": 105,
+          "y": 240,
+          "w": 374,
+          "h": 108
+        },
+        "#archetypeDropdown": {
+          "x": 105,
+          "y": 355,
+          "w": 374,
+          "h": 266
+        },
+        "#date": {
+          "x": 115,
+          "y": 581,
+          "w": 354,
+          "h": 32
+        },
+        "#mainYdkStatus": {
+          "x": 115,
+          "y": 694,
+          "w": 354,
+          "h": 25.1875
+        },
+        "#alpha306LoadDeck": {
+          "x": 121,
+          "y": 804.1875,
+          "w": 167.5,
+          "h": 34
+        },
+        ".scoreHead": {
+          "x": 503,
+          "y": 121,
+          "w": 434,
+          "h": 190
+        },
+        "#composition": {
+          "x": 517,
+          "y": 856,
+          "w": 406,
+          "h": 55
+        },
+        ".radarBox": null,
+        ".bottom": null,
+        "#catalog": {
+          "x": 16,
+          "y": 1835.1875,
+          "w": 700,
+          "h": 390
+        },
+        "#deckList": {
+          "x": 724,
+          "y": 1835.1875,
+          "w": 700,
+          "h": 360
+        },
+        "#comboWorkbench": {
+          "x": 5,
+          "y": 2750.1875,
+          "w": 1430,
+          "h": 555.046875
+        },
+        "#comboVisualTop5": {
+          "x": 16,
+          "y": 3395.234375,
+          "w": 1408,
+          "h": 66.140625
+        },
+        "#comboEndBoard": {
+          "x": 16,
+          "y": 3526.375,
+          "w": 1408,
+          "h": 92.140625
+        },
+        "#ygoLab": {
+          "x": 5,
+          "y": 3651.515625,
+          "w": 1430,
+          "h": 285
+        }
+      },
+      "toolsOpen": false,
+      "bodyWidth": 1440,
+      "snapshotsBefore": {
+        "tcg": "{\"format\":\"tcg\",\"version\":\"2026-10-19\",\"date\":\"2026-10-19\",\"month\":\"2026-10\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en\",\"rows\":[[10389142,\"number42galaxytomahawk\",0,null],[1041278,\"brandedexpulsion\",0,null],[10963799,\"barrierstatueofthetorrent\",0,null],[11110587,\"thatgrasslooksgreener\",1,null],[11398059,\"kingoftheferalimps\",0,null],[13332685,\"amenohabakirinomitsurugi\",0,null],[1357146,\"ronintoadin\",0,null],[15341821,\"dandylion\",0,null],[15854426,\"divinewindofmistvalley\",1,null],[16923472,\"winduphunter\",0,null],[17209452,\"kewltunerotary\",0,null],[17375316,\"confiscation\",0,null],[1845204,\"instantfusion\",1,null],[19613556,\"heavystorm\",0,null],[19740112,\"barrierstatueofthedrought\",0,null],[20292186,\"artifactscythe\",0,null],[20663556,\"substitoad\",1,null],[21044178,\"abyssdweller\",0,null],[21347668,\"purrelysleepymemory\",2,null],[22593417,\"topologicgumblardragon\",0,null],[23002292,\"redreboot\",0,null],[23099524,\"pharaonicadvent\",0,null],[23434538,\"maxxc\",0,null],[23516703,\"summonlimit\",0,null],[23557835,\"dimensionfusion\",0,null],[23558733,\"phoenixianclusteramaryllis\",0,null],[24094258,\"heavymetalfoeselectrumite\",0,null],[24207889,\"therecanbeonlyone\",0,null],[24940422,\"sekkaslight\",1,null],[25311006,\"tripletacticstalent\",0,null],[25661743,\"prohibitedpowerpatronportalterminus\",1,null],[25725326,\"prankkidsmeowmeowmu\",0,null],[25926710,\"kelbektheancientvanguard\",0,null],[27174286,\"returnfromthedifferentdimension\",0,null],[27381364,\"sprightelf\",0,null],[27519978,\"charmerquartetinbloom\",0,null],[27548199,\"borreloadsavagedragon\",0,null],[27552504,\"beatriceladyoftheeternal\",0,null],[27970830,\"gatewayofthesix\",1,null],[28143384,\"aerialeater\",0,null],[28566710,\"lastturn\",0,null],[28642461,\"k966ajokul\",1,null],[29948294,\"brandedinhighspirits\",1,null],[30336082,\"sangensummoning\",1,null],[30342076,\"linkdecoder\",0,null],[3040496,\"chaosrulerthechaoticmagicaldragon\",0,null],[31425736,\"cupsyyummy\",1,null],[31603289,\"cupsyyummyway\",0,null],[32061192,\"malisspdormouse\",1,null],[32548318,\"rahudracotail\",1,null],[32687071,\"amorphagesloth\",0,null],[32723153,\"magicalexplosion\",1,null],[3280747,\"sixthsense\",0,null],[33158448,\"fadawndragster\",0,null],[33198837,\"naturiabeast\",0,null],[33760966,\"dracotailarthalion\",2,null],[33782437,\"onedayofpeace\",1,null],[33854624,\"bystialmagnamhut\",1,null],[33918636,\"superheavysamuraiscarecrow\",0,null],[34022970,\"extryzeal\",1,null],[34086406,\"lavalvalchain\",0,null],[34206604,\"magicalscientist\",0,null],[34408491,\"beelzeofthediabolicdragons\",0,null],[34906152,\"massdriver\",0,null],[34909328,\"ryzealdetonator\",1,null],[34945480,\"outerentityazathot\",0,null],[34989413,\"reprodocus\",0,null],[35059553,\"kaisercolosseum\",0,null],[35772782,\"number67pairadicesmasher\",0,null],[35844557,\"swordryzeal\",2,null],[36521307,\"mathmechcircular\",1,null],[36637374,\"brandedopening\",1,null],[3679218,\"knightmaremermaid\",0,null],[3685372,\"cxyzgimmickpuppetfanatixmachinix\",0,null],[3734202,\"naturiasacredtree\",1,null],[37818794,\"redeyesdarkdragoon\",0,null],[37961969,\"tearlamentshavnis\",1,null],[38273745,\"evilswarmouroboros\",0,null],[38572779,\"miscellaneousaurus\",1,null],[38814750,\"psyframegeargamma\",1,null],[39064822,\"knightmaregoblin\",0,null],[39512984,\"gemknightmasterdiamond\",1,null],[41420027,\"solemnjudgment\",1,null],[41855169,\"jowgenthespiritualist\",0,null],[41999284,\"linkuriboh\",1,null],[42009836,\"fossildynapachycephalo\",0,null],[42703248,\"gianttrunade\",0,null],[42829885,\"theforcefulsentry\",0,null],[43040603,\"monstergate\",1,null],[43262273,\"appointeroftheredlotus\",0,null],[43387895,\"supremekingdragonstarvingvenom\",0,null],[440556,\"bahamutshark\",0,null],[44097050,\"mechaphantombeastauroradon\",0,null],[44362883,\"brandedfusion\",1,null],[44519536,\"leftlegoftheforbiddenone\",1,null],[44763025,\"delinquentduo\",0,null],[44910027,\"victorydragon\",0,null],[46396218,\"azaminailiasilvia\",0,null],[46640168,\"fiendsmithslacrima\",1,null],[47960073,\"k904noroi\",0,null],[47961808,\"barrierstatueoftheinferno\",0,null],[48626373,\"kashtiraariseheart\",0,null],[50277355,\"crosssheep\",0,null],[50588353,\"crystronhalqifibrax\",0,null],[50954680,\"crystalwingsynchrodragon\",0,null],[51858306,\"eclipsewyvern\",0,null],[52340444,\"skystrikermechahornetdrones\",1,null],[52352005,\"xxsabergottoms\",0,null],[52653092,\"numbers0utopiczexal\",0,null],[52687916,\"trishuladragonoftheicebarrier\",0,null],[53334471,\"gozenmatch\",0,null],[54447022,\"soulcharge\",0,null],[54719828,\"number16shockmaster\",0,null],[55144522,\"potofgreed\",0,null],[55204071,\"gimmickpuppetnightmare\",0,null],[55623480,\"fairytailsnow\",1,null],[56910167,\"superdreadnoughtrailcannongustavmax\",1,null],[572850,\"tearlamentsscheiren\",1,null],[57421866,\"leveleater\",0,null],[57585212,\"selfdestructbutton\",0,null],[57953380,\"cardofsafereturn\",0,null],[58036229,\"protectcodetalker\",0,null],[581014,\"daigustoemeral\",1,null],[5851097,\"vanitysemptiness\",0,null],[58577036,\"reasoning\",1,null],[58820923,\"number95galaxyeyesdarkmatterdragon\",0,null],[58921041,\"antispellfragrance\",0,null],[59509952,\"archlordkristya\",0,null],[59537380,\"guardragonagarpain\",0,null],[59581480,\"elfnotetinia\",0,null],[59750328,\"cardofdemise\",1,null],[59859086,\"splashmage\",0,null],[59934749,\"isoldetwotalesofthenobleknights\",0,null],[60682203,\"coldwave\",0,null],[61049315,\"naturiarosewhip\",0,null],[6153210,\"ketudracotail\",1,null],[61665245,\"summonsorceress\",1,null],[61740673,\"imperialorder\",0,null],[62242678,\"hotreddragonarchfiendkingcalamity\",0,null],[62320425,\"agidotheancientsentinel\",0,null],[63101919,\"tempestmagician\",0,null],[63504681,\"number86heroicchampionrhongomyniad\",0,null],[63542003,\"keldothesacredprotector\",1,null],[63789924,\"smokegrenadeofthethief\",0,null],[64697231,\"trapdustshoot\",0,null],[65330383,\"knightmaregryphon\",0,null],[65681983,\"crossoutdesignator\",0,null],[66011101,\"number60dugaresthetimeless\",0,null],[6637331,\"bystialdruiswurm\",1,null],[66730191,\"sangenkaimen\",1,null],[66957584,\"infernitylauncher\",1,null],[67115133,\"radianttyphoonchant\",1,null],[6728559,\"archnemesesprotos\",0,null],[67616300,\"chickengame\",1,null],[68462976,\"secretvillageofthespellcasters\",0,null],[69015963,\"cyberstein\",0,null],[69072185,\"amorphagegoliath\",0,null],[69170557,\"numberc40gimmickpuppetofdarkstrings\",1,null],[69243953,\"butterflydaggerelma\",0,null],[69272449,\"malisspwhiterabbit\",1,null],[70369116,\"predaplantverteanaconda\",0,null],[70636044,\"varudrasthefinalbringeroftheendtimes\",0,null],[70903634,\"rightarmoftheforbiddenone\",1,null],[71344451,\"slashdraw\",1,null],[71650854,\"magicalmidbreakerfield\",1,null],[71818935,\"moonoftheclosedheaven\",0,null],[72330894,\"simorghbirdofsovereignty\",0,null],[72537897,\"obedienceschooled\",1,null],[72892473,\"carddestruction\",1,null],[73356503,\"barrierstatueofthestormwinds\",0,null],[73468603,\"setrotation\",1,null],[73539069,\"strikerdragon\",1,null],[73628505,\"terraforming\",1,null],[7375867,\"dracotailmululu\",1,null],[7394770,\"brilliantfusion\",1,null],[74078255,\"tearlamentsmerrli\",1,null],[74191942,\"painfulchoice\",0,null],[74586817,\"psyframelordomega\",0,null],[74997493,\"saryujaskulldread\",0,null],[75003700,\"dracotaillukias\",2,null],[75433814,\"number40gimmickpuppetofstrings\",1,null],[75500286,\"goldsarcophagus\",1,null],[75732622,\"grindergolem\",0,null],[7594154,\"zennasdeceivingdollmaidens\",0,null],[76375976,\"mysticmine\",0,null],[76794549,\"astrographsorcerer\",1,null],[78706415,\"fiberjar\",0,null],[78872731,\"zoodiacratpier\",1,null],[7902349,\"leftarmoftheforbiddenone\",1,null],[79559912,\"dddwavehighkingcaesar\",0,null],[79571449,\"gracefulcharity\",0,null],[79606837,\"heraldofthearclight\",0,null],[80181649,\"acasefork9\",1,null],[80237445,\"artifactmjollnir\",0,null],[80453041,\"phantomofyubel\",1,null],[8124921,\"rightlegoftheforbiddenone\",1,null],[82732705,\"skilldrain\",1,null],[83152482,\"unioncarrier\",0,null],[83326048,\"dimensionalbarrier\",0,null],[84211599,\"potofprosperity\",1,null],[84636823,\"spellcanceller\",0,null],[84815190,\"baronnedefleur\",0,null],[85115440,\"zoodiacbroadbull\",0,null],[85243784,\"linkross\",0,null],[85602018,\"lastwill\",0,null],[86148577,\"guardragonelpy\",0,null],[8633261,\"iceryzeal\",2,null],[87639778,\"harpiesfeatherstorm\",0,null],[87746184,\"albionthebrandeddragon\",0,null],[88071625,\"thetyrantneptune\",0,null],[88581108,\"truekingofallcalamities\",0,null],[89023486,\"originalsinfulspoilssnakeeye\",0,null],[8903700,\"djinnreleaserofrituals\",0,null],[89997728,\"toontableofcontents\",1,null],[90846359,\"rivalryofwarlords\",0,null],[90884403,\"phantasmallordultimitlbishbaalkin\",0,null],[90953320,\"tghyperlibrarian\",1,null],[91258852,\"spyralmasterplan\",0,null],[91500017,\"toonbookmark\",1,null],[91623717,\"chainstrike\",1,null],[91800273,\"dimensionshifter\",0,null],[91810826,\"tenpaidragonchundra\",1,null],[92731385,\"tearlamentskitkallos\",0,null],[93016201,\"royaloppression\",0,null],[93156774,\"vanquishsoulholliesue\",1,null],[93369354,\"fishborgblaster\",0,null],[93946239,\"intothevoid\",1,null],[94689206,\"blockdragon\",0,null],[95308449,\"finalcountdown\",1,null],[95454996,\"malissqwhitebinder\",0,null],[95474755,\"number89diablosisthemindhacker\",0,null],[97462632,\"griffoh\",1,null],[97631303,\"magicianssouls\",0,null],[98095162,\"curiousthelightsworndominion\",0,null],[99243014,\"synchroovertake\",1,null],[99266988,\"chaosspace\",1,null],[9929398,\"blackwinggofuthevagueshadow\",0,null],[99937011,\"mudoratheswordoracle\",1,null],[null,\"apollousabowofthegoddess\",0,null],[null,\"bonfire\",1,null],[null,\"calledbythegrave\",0,null],[null,\"drolllockbird\",1,null],[null,\"exodiatheforbiddenone\",1,null],[null,\"foolishburial\",1,null],[null,\"harpiesfeatherduster\",1,null],[null,\"malissinunderground\",2,null],[null,\"monsterreborn\",1,null],[null,\"number41bagooskatheterriblytiredtapir\",0,null],[null,\"oneforone\",1,null],[null,\"perfectronhydradrivedragon\",1,null],[null,\"reinforcementofthearmy\",1,null],[null,\"skystrikermobilizeengage\",2,null],[null,\"sunavalondryas\",1,null],[null,\"sunvinehealer\",1,null],[null,\"ultimateoffering\",0,null],[null,\"yummysnatchy\",1,null]]}",
+        "tcgTraditional": "{\"format\":\"tcgTraditional\",\"version\":\"2026-10-19\",\"date\":\"2026-10-19\",\"month\":\"2026-10\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en\",\"rows\":[[10389142,\"number42galaxytomahawk\",1,null],[1041278,\"brandedexpulsion\",1,null],[10963799,\"barrierstatueofthetorrent\",1,null],[11110587,\"thatgrasslooksgreener\",1,null],[11398059,\"kingoftheferalimps\",1,null],[13332685,\"amenohabakirinomitsurugi\",1,null],[1357146,\"ronintoadin\",1,null],[15341821,\"dandylion\",1,null],[15854426,\"divinewindofmistvalley\",1,null],[16923472,\"winduphunter\",1,null],[17209452,\"kewltunerotary\",1,null],[17375316,\"confiscation\",1,null],[1845204,\"instantfusion\",1,null],[19613556,\"heavystorm\",1,null],[19740112,\"barrierstatueofthedrought\",1,null],[20292186,\"artifactscythe\",1,null],[20663556,\"substitoad\",1,null],[21044178,\"abyssdweller\",1,null],[21347668,\"purrelysleepymemory\",2,null],[22593417,\"topologicgumblardragon\",1,null],[23002292,\"redreboot\",1,null],[23099524,\"pharaonicadvent\",1,null],[23434538,\"maxxc\",1,null],[23516703,\"summonlimit\",1,null],[23557835,\"dimensionfusion\",1,null],[23558733,\"phoenixianclusteramaryllis\",1,null],[24094258,\"heavymetalfoeselectrumite\",1,null],[24207889,\"therecanbeonlyone\",1,null],[24940422,\"sekkaslight\",1,null],[25311006,\"tripletacticstalent\",1,null],[25661743,\"prohibitedpowerpatronportalterminus\",1,null],[25725326,\"prankkidsmeowmeowmu\",1,null],[25926710,\"kelbektheancientvanguard\",1,null],[27174286,\"returnfromthedifferentdimension\",1,null],[27381364,\"sprightelf\",1,null],[27519978,\"charmerquartetinbloom\",1,null],[27548199,\"borreloadsavagedragon\",1,null],[27552504,\"beatriceladyoftheeternal\",1,null],[27970830,\"gatewayofthesix\",1,null],[28143384,\"aerialeater\",1,null],[28566710,\"lastturn\",1,null],[28642461,\"k966ajokul\",1,null],[29948294,\"brandedinhighspirits\",1,null],[30336082,\"sangensummoning\",1,null],[30342076,\"linkdecoder\",1,null],[3040496,\"chaosrulerthechaoticmagicaldragon\",1,null],[31425736,\"cupsyyummy\",1,null],[31603289,\"cupsyyummyway\",1,null],[32061192,\"malisspdormouse\",1,null],[32548318,\"rahudracotail\",1,null],[32687071,\"amorphagesloth\",1,null],[32723153,\"magicalexplosion\",1,null],[3280747,\"sixthsense\",1,null],[33158448,\"fadawndragster\",1,null],[33198837,\"naturiabeast\",1,null],[33760966,\"dracotailarthalion\",2,null],[33782437,\"onedayofpeace\",1,null],[33854624,\"bystialmagnamhut\",1,null],[33918636,\"superheavysamuraiscarecrow\",1,null],[34022970,\"extryzeal\",1,null],[34086406,\"lavalvalchain\",1,null],[34206604,\"magicalscientist\",1,null],[34408491,\"beelzeofthediabolicdragons\",1,null],[34906152,\"massdriver\",1,null],[34909328,\"ryzealdetonator\",1,null],[34945480,\"outerentityazathot\",1,null],[34989413,\"reprodocus\",1,null],[35059553,\"kaisercolosseum\",1,null],[35772782,\"number67pairadicesmasher\",1,null],[35844557,\"swordryzeal\",2,null],[36521307,\"mathmechcircular\",1,null],[36637374,\"brandedopening\",1,null],[3679218,\"knightmaremermaid\",1,null],[3685372,\"cxyzgimmickpuppetfanatixmachinix\",1,null],[3734202,\"naturiasacredtree\",1,null],[37818794,\"redeyesdarkdragoon\",1,null],[37961969,\"tearlamentshavnis\",1,null],[38273745,\"evilswarmouroboros\",1,null],[38572779,\"miscellaneousaurus\",1,null],[38814750,\"psyframegeargamma\",1,null],[39064822,\"knightmaregoblin\",1,null],[39512984,\"gemknightmasterdiamond\",1,null],[41420027,\"solemnjudgment\",1,null],[41855169,\"jowgenthespiritualist\",1,null],[41999284,\"linkuriboh\",1,null],[42009836,\"fossildynapachycephalo\",1,null],[42703248,\"gianttrunade\",1,null],[42829885,\"theforcefulsentry\",1,null],[43040603,\"monstergate\",1,null],[43262273,\"appointeroftheredlotus\",1,null],[43387895,\"supremekingdragonstarvingvenom\",1,null],[440556,\"bahamutshark\",1,null],[44097050,\"mechaphantombeastauroradon\",1,null],[44362883,\"brandedfusion\",1,null],[44519536,\"leftlegoftheforbiddenone\",1,null],[44763025,\"delinquentduo\",1,null],[44910027,\"victorydragon\",1,null],[46396218,\"azaminailiasilvia\",1,null],[46640168,\"fiendsmithslacrima\",1,null],[47960073,\"k904noroi\",1,null],[47961808,\"barrierstatueoftheinferno\",1,null],[48626373,\"kashtiraariseheart\",1,null],[50277355,\"crosssheep\",1,null],[50588353,\"crystronhalqifibrax\",1,null],[50954680,\"crystalwingsynchrodragon\",1,null],[51858306,\"eclipsewyvern\",1,null],[52340444,\"skystrikermechahornetdrones\",1,null],[52352005,\"xxsabergottoms\",1,null],[52653092,\"numbers0utopiczexal\",1,null],[52687916,\"trishuladragonoftheicebarrier\",1,null],[53334471,\"gozenmatch\",1,null],[54447022,\"soulcharge\",1,null],[54719828,\"number16shockmaster\",1,null],[55144522,\"potofgreed\",1,null],[55204071,\"gimmickpuppetnightmare\",1,null],[55623480,\"fairytailsnow\",1,null],[56910167,\"superdreadnoughtrailcannongustavmax\",1,null],[572850,\"tearlamentsscheiren\",1,null],[57421866,\"leveleater\",1,null],[57585212,\"selfdestructbutton\",1,null],[57953380,\"cardofsafereturn\",1,null],[58036229,\"protectcodetalker\",1,null],[581014,\"daigustoemeral\",1,null],[5851097,\"vanitysemptiness\",1,null],[58577036,\"reasoning\",1,null],[58820923,\"number95galaxyeyesdarkmatterdragon\",1,null],[58921041,\"antispellfragrance\",1,null],[59509952,\"archlordkristya\",1,null],[59537380,\"guardragonagarpain\",1,null],[59581480,\"elfnotetinia\",1,null],[59750328,\"cardofdemise\",1,null],[59859086,\"splashmage\",1,null],[59934749,\"isoldetwotalesofthenobleknights\",1,null],[60682203,\"coldwave\",1,null],[61049315,\"naturiarosewhip\",1,null],[6153210,\"ketudracotail\",1,null],[61665245,\"summonsorceress\",1,null],[61740673,\"imperialorder\",1,null],[62242678,\"hotreddragonarchfiendkingcalamity\",1,null],[62320425,\"agidotheancientsentinel\",1,null],[63101919,\"tempestmagician\",1,null],[63504681,\"number86heroicchampionrhongomyniad\",1,null],[63542003,\"keldothesacredprotector\",1,null],[63789924,\"smokegrenadeofthethief\",1,null],[64697231,\"trapdustshoot\",1,null],[65330383,\"knightmaregryphon\",1,null],[65681983,\"crossoutdesignator\",1,null],[66011101,\"number60dugaresthetimeless\",1,null],[6637331,\"bystialdruiswurm\",1,null],[66730191,\"sangenkaimen\",1,null],[66957584,\"infernitylauncher\",1,null],[67115133,\"radianttyphoonchant\",1,null],[6728559,\"archnemesesprotos\",1,null],[67616300,\"chickengame\",1,null],[68462976,\"secretvillageofthespellcasters\",1,null],[69015963,\"cyberstein\",1,null],[69072185,\"amorphagegoliath\",1,null],[69170557,\"numberc40gimmickpuppetofdarkstrings\",1,null],[69243953,\"butterflydaggerelma\",1,null],[69272449,\"malisspwhiterabbit\",1,null],[70369116,\"predaplantverteanaconda\",1,null],[70636044,\"varudrasthefinalbringeroftheendtimes\",1,null],[70903634,\"rightarmoftheforbiddenone\",1,null],[71344451,\"slashdraw\",1,null],[71650854,\"magicalmidbreakerfield\",1,null],[71818935,\"moonoftheclosedheaven\",1,null],[72330894,\"simorghbirdofsovereignty\",1,null],[72537897,\"obedienceschooled\",1,null],[72892473,\"carddestruction\",1,null],[73356503,\"barrierstatueofthestormwinds\",1,null],[73468603,\"setrotation\",1,null],[73539069,\"strikerdragon\",1,null],[73628505,\"terraforming\",1,null],[7375867,\"dracotailmululu\",1,null],[7394770,\"brilliantfusion\",1,null],[74078255,\"tearlamentsmerrli\",1,null],[74191942,\"painfulchoice\",1,null],[74586817,\"psyframelordomega\",1,null],[74997493,\"saryujaskulldread\",1,null],[75003700,\"dracotaillukias\",2,null],[75433814,\"number40gimmickpuppetofstrings\",1,null],[75500286,\"goldsarcophagus\",1,null],[75732622,\"grindergolem\",1,null],[7594154,\"zennasdeceivingdollmaidens\",1,null],[76375976,\"mysticmine\",1,null],[76794549,\"astrographsorcerer\",1,null],[78706415,\"fiberjar\",1,null],[78872731,\"zoodiacratpier\",1,null],[7902349,\"leftarmoftheforbiddenone\",1,null],[79559912,\"dddwavehighkingcaesar\",1,null],[79571449,\"gracefulcharity\",1,null],[79606837,\"heraldofthearclight\",1,null],[80181649,\"acasefork9\",1,null],[80237445,\"artifactmjollnir\",1,null],[80453041,\"phantomofyubel\",1,null],[8124921,\"rightlegoftheforbiddenone\",1,null],[82732705,\"skilldrain\",1,null],[83152482,\"unioncarrier\",1,null],[83326048,\"dimensionalbarrier\",1,null],[84211599,\"potofprosperity\",1,null],[84636823,\"spellcanceller\",1,null],[84815190,\"baronnedefleur\",1,null],[85115440,\"zoodiacbroadbull\",1,null],[85243784,\"linkross\",1,null],[85602018,\"lastwill\",1,null],[86148577,\"guardragonelpy\",1,null],[8633261,\"iceryzeal\",2,null],[87639778,\"harpiesfeatherstorm\",1,null],[87746184,\"albionthebrandeddragon\",1,null],[88071625,\"thetyrantneptune\",1,null],[88581108,\"truekingofallcalamities\",1,null],[89023486,\"originalsinfulspoilssnakeeye\",1,null],[8903700,\"djinnreleaserofrituals\",1,null],[89997728,\"toontableofcontents\",1,null],[90846359,\"rivalryofwarlords\",1,null],[90884403,\"phantasmallordultimitlbishbaalkin\",1,null],[90953320,\"tghyperlibrarian\",1,null],[91258852,\"spyralmasterplan\",1,null],[91500017,\"toonbookmark\",1,null],[91623717,\"chainstrike\",1,null],[91800273,\"dimensionshifter\",1,null],[91810826,\"tenpaidragonchundra\",1,null],[92731385,\"tearlamentskitkallos\",1,null],[93016201,\"royaloppression\",1,null],[93156774,\"vanquishsoulholliesue\",1,null],[93369354,\"fishborgblaster\",1,null],[93946239,\"intothevoid\",1,null],[94689206,\"blockdragon\",1,null],[95308449,\"finalcountdown\",1,null],[95454996,\"malissqwhitebinder\",1,null],[95474755,\"number89diablosisthemindhacker\",1,null],[97462632,\"griffoh\",1,null],[97631303,\"magicianssouls\",1,null],[98095162,\"curiousthelightsworndominion\",1,null],[99243014,\"synchroovertake\",1,null],[99266988,\"chaosspace\",1,null],[9929398,\"blackwinggofuthevagueshadow\",1,null],[99937011,\"mudoratheswordoracle\",1,null],[null,\"apollousabowofthegoddess\",1,null],[null,\"bonfire\",1,null],[null,\"calledbythegrave\",1,null],[null,\"drolllockbird\",1,null],[null,\"exodiatheforbiddenone\",1,null],[null,\"foolishburial\",1,null],[null,\"harpiesfeatherduster\",1,null],[null,\"malissinunderground\",2,null],[null,\"monsterreborn\",1,null],[null,\"number41bagooskatheterriblytiredtapir\",1,null],[null,\"oneforone\",1,null],[null,\"perfectronhydradrivedragon\",1,null],[null,\"reinforcementofthearmy\",1,null],[null,\"skystrikermobilizeengage\",2,null],[null,\"sunavalondryas\",1,null],[null,\"sunvinehealer\",1,null],[null,\"ultimateoffering\",1,null],[null,\"yummysnatchy\",1,null]],\"derivation\":{\"schema\":\"ygo-format-derivation/v1\",\"format\":\"tcg\",\"rule\":\"FORBIDDEN_TO_LIMITED\",\"identity\":\"{\\\"format\\\":\\\"tcg\\\",\\\"version\\\":\\\"2026-10-19\\\",\\\"date\\\":\\\"2026-10-19\\\",\\\"month\\\":\\\"2026-10\\\",\\\"precision\\\":\\\"DAY\\\",\\\"mode\\\":\\\"BLACKLIST\\\",\\\"source\\\":\\\"https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en\\\",\\\"rows\\\":[[10389142,\\\"number42galaxytomahawk\\\",0,null],[1041278,\\\"brandedexpulsion\\\",0,null],[10963799,\\\"barrierstatueofthetorrent\\\",0,null],[11110587,\\\"thatgrasslooksgreener\\\",1,null],[11398059,\\\"kingoftheferalimps\\\",0,null],[13332685,\\\"amenohabakirinomitsurugi\\\",0,null],[1357146,\\\"ronintoadin\\\",0,null],[15341821,\\\"dandylion\\\",0,null],[15854426,\\\"divinewindofmistvalley\\\",1,null],[16923472,\\\"winduphunter\\\",0,null],[17209452,\\\"kewltunerotary\\\",0,null],[17375316,\\\"confiscation\\\",0,null],[1845204,\\\"instantfusion\\\",1,null],[19613556,\\\"heavystorm\\\",0,null],[19740112,\\\"barrierstatueofthedrought\\\",0,null],[20292186,\\\"artifactscythe\\\",0,null],[20663556,\\\"substitoad\\\",1,null],[21044178,\\\"abyssdweller\\\",0,null],[21347668,\\\"purrelysleepymemory\\\",2,null],[22593417,\\\"topologicgumblardragon\\\",0,null],[23002292,\\\"redreboot\\\",0,null],[23099524,\\\"pharaonicadvent\\\",0,null],[23434538,\\\"maxxc\\\",0,null],[23516703,\\\"summonlimit\\\",0,null],[23557835,\\\"dimensionfusion\\\",0,null],[23558733,\\\"phoenixianclusteramaryllis\\\",0,null],[24094258,\\\"heavymetalfoeselectrumite\\\",0,null],[24207889,\\\"therecanbeonlyone\\\",0,null],[24940422,\\\"sekkaslight\\\",1,null],[25311006,\\\"tripletacticstalent\\\",0,null],[25661743,\\\"prohibitedpowerpatronportalterminus\\\",1,null],[25725326,\\\"prankkidsmeowmeowmu\\\",0,null],[25926710,\\\"kelbektheancientvanguard\\\",0,null],[27174286,\\\"returnfromthedifferentdimension\\\",0,null],[27381364,\\\"sprightelf\\\",0,null],[27519978,\\\"charmerquartetinbloom\\\",0,null],[27548199,\\\"borreloadsavagedragon\\\",0,null],[27552504,\\\"beatriceladyoftheeternal\\\",0,null],[27970830,\\\"gatewayofthesix\\\",1,null],[28143384,\\\"aerialeater\\\",0,null],[28566710,\\\"lastturn\\\",0,null],[28642461,\\\"k966ajokul\\\",1,null],[29948294,\\\"brandedinhighspirits\\\",1,null],[30336082,\\\"sangensummoning\\\",1,null],[30342076,\\\"linkdecoder\\\",0,null],[3040496,\\\"chaosrulerthechaoticmagicaldragon\\\",0,null],[31425736,\\\"cupsyyummy\\\",1,null],[31603289,\\\"cupsyyummyway\\\",0,null],[32061192,\\\"malisspdormouse\\\",1,null],[32548318,\\\"rahudracotail\\\",1,null],[32687071,\\\"amorphagesloth\\\",0,null],[32723153,\\\"magicalexplosion\\\",1,null],[3280747,\\\"sixthsense\\\",0,null],[33158448,\\\"fadawndragster\\\",0,null],[33198837,\\\"naturiabeast\\\",0,null],[33760966,\\\"dracotailarthalion\\\",2,null],[33782437,\\\"onedayofpeace\\\",1,null],[33854624,\\\"bystialmagnamhut\\\",1,null],[33918636,\\\"superheavysamuraiscarecrow\\\",0,null],[34022970,\\\"extryzeal\\\",1,null],[34086406,\\\"lavalvalchain\\\",0,null],[34206604,\\\"magicalscientist\\\",0,null],[34408491,\\\"beelzeofthediabolicdragons\\\",0,null],[34906152,\\\"massdriver\\\",0,null],[34909328,\\\"ryzealdetonator\\\",1,null],[34945480,\\\"outerentityazathot\\\",0,null],[34989413,\\\"reprodocus\\\",0,null],[35059553,\\\"kaisercolosseum\\\",0,null],[35772782,\\\"number67pairadicesmasher\\\",0,null],[35844557,\\\"swordryzeal\\\",2,null],[36521307,\\\"mathmechcircular\\\",1,null],[36637374,\\\"brandedopening\\\",1,null],[3679218,\\\"knightmaremermaid\\\",0,null],[3685372,\\\"cxyzgimmickpuppetfanatixmachinix\\\",0,null],[3734202,\\\"naturiasacredtree\\\",1,null],[37818794,\\\"redeyesdarkdragoon\\\",0,null],[37961969,\\\"tearlamentshavnis\\\",1,null],[38273745,\\\"evilswarmouroboros\\\",0,null],[38572779,\\\"miscellaneousaurus\\\",1,null],[38814750,\\\"psyframegeargamma\\\",1,null],[39064822,\\\"knightmaregoblin\\\",0,null],[39512984,\\\"gemknightmasterdiamond\\\",1,null],[41420027,\\\"solemnjudgment\\\",1,null],[41855169,\\\"jowgenthespiritualist\\\",0,null],[41999284,\\\"linkuriboh\\\",1,null],[42009836,\\\"fossildynapachycephalo\\\",0,null],[42703248,\\\"gianttrunade\\\",0,null],[42829885,\\\"theforcefulsentry\\\",0,null],[43040603,\\\"monstergate\\\",1,null],[43262273,\\\"appointeroftheredlotus\\\",0,null],[43387895,\\\"supremekingdragonstarvingvenom\\\",0,null],[440556,\\\"bahamutshark\\\",0,null],[44097050,\\\"mechaphantombeastauroradon\\\",0,null],[44362883,\\\"brandedfusion\\\",1,null],[44519536,\\\"leftlegoftheforbiddenone\\\",1,null],[44763025,\\\"delinquentduo\\\",0,null],[44910027,\\\"victorydragon\\\",0,null],[46396218,\\\"azaminailiasilvia\\\",0,null],[46640168,\\\"fiendsmithslacrima\\\",1,null],[47960073,\\\"k904noroi\\\",0,null],[47961808,\\\"barrierstatueoftheinferno\\\",0,null],[48626373,\\\"kashtiraariseheart\\\",0,null],[50277355,\\\"crosssheep\\\",0,null],[50588353,\\\"crystronhalqifibrax\\\",0,null],[50954680,\\\"crystalwingsynchrodragon\\\",0,null],[51858306,\\\"eclipsewyvern\\\",0,null],[52340444,\\\"skystrikermechahornetdrones\\\",1,null],[52352005,\\\"xxsabergottoms\\\",0,null],[52653092,\\\"numbers0utopiczexal\\\",0,null],[52687916,\\\"trishuladragonoftheicebarrier\\\",0,null],[53334471,\\\"gozenmatch\\\",0,null],[54447022,\\\"soulcharge\\\",0,null],[54719828,\\\"number16shockmaster\\\",0,null],[55144522,\\\"potofgreed\\\",0,null],[55204071,\\\"gimmickpuppetnightmare\\\",0,null],[55623480,\\\"fairytailsnow\\\",1,null],[56910167,\\\"superdreadnoughtrailcannongustavmax\\\",1,null],[572850,\\\"tearlamentsscheiren\\\",1,null],[57421866,\\\"leveleater\\\",0,null],[57585212,\\\"selfdestructbutton\\\",0,null],[57953380,\\\"cardofsafereturn\\\",0,null],[58036229,\\\"protectcodetalker\\\",0,null],[581014,\\\"daigustoemeral\\\",1,null],[5851097,\\\"vanitysemptiness\\\",0,null],[58577036,\\\"reasoning\\\",1,null],[58820923,\\\"number95galaxyeyesdarkmatterdragon\\\",0,null],[58921041,\\\"antispellfragrance\\\",0,null],[59509952,\\\"archlordkristya\\\",0,null],[59537380,\\\"guardragonagarpain\\\",0,null],[59581480,\\\"elfnotetinia\\\",0,null],[59750328,\\\"cardofdemise\\\",1,null],[59859086,\\\"splashmage\\\",0,null],[59934749,\\\"isoldetwotalesofthenobleknights\\\",0,null],[60682203,\\\"coldwave\\\",0,null],[61049315,\\\"naturiarosewhip\\\",0,null],[6153210,\\\"ketudracotail\\\",1,null],[61665245,\\\"summonsorceress\\\",1,null],[61740673,\\\"imperialorder\\\",0,null],[62242678,\\\"hotreddragonarchfiendkingcalamity\\\",0,null],[62320425,\\\"agidotheancientsentinel\\\",0,null],[63101919,\\\"tempestmagician\\\",0,null],[63504681,\\\"number86heroicchampionrhongomyniad\\\",0,null],[63542003,\\\"keldothesacredprotector\\\",1,null],[63789924,\\\"smokegrenadeofthethief\\\",0,null],[64697231,\\\"trapdustshoot\\\",0,null],[65330383,\\\"knightmaregryphon\\\",0,null],[65681983,\\\"crossoutdesignator\\\",0,null],[66011101,\\\"number60dugaresthetimeless\\\",0,null],[6637331,\\\"bystialdruiswurm\\\",1,null],[66730191,\\\"sangenkaimen\\\",1,null],[66957584,\\\"infernitylauncher\\\",1,null],[67115133,\\\"radianttyphoonchant\\\",1,null],[6728559,\\\"archnemesesprotos\\\",0,null],[67616300,\\\"chickengame\\\",1,null],[68462976,\\\"secretvillageofthespellcasters\\\",0,null],[69015963,\\\"cyberstein\\\",0,null],[69072185,\\\"amorphagegoliath\\\",0,null],[69170557,\\\"numberc40gimmickpuppetofdarkstrings\\\",1,null],[69243953,\\\"butterflydaggerelma\\\",0,null],[69272449,\\\"malisspwhiterabbit\\\",1,null],[70369116,\\\"predaplantverteanaconda\\\",0,null],[70636044,\\\"varudrasthefinalbringeroftheendtimes\\\",0,null],[70903634,\\\"rightarmoftheforbiddenone\\\",1,null],[71344451,\\\"slashdraw\\\",1,null],[71650854,\\\"magicalmidbreakerfield\\\",1,null],[71818935,\\\"moonoftheclosedheaven\\\",0,null],[72330894,\\\"simorghbirdofsovereignty\\\",0,null],[72537897,\\\"obedienceschooled\\\",1,null],[72892473,\\\"carddestruction\\\",1,null],[73356503,\\\"barrierstatueofthestormwinds\\\",0,null],[73468603,\\\"setrotation\\\",1,null],[73539069,\\\"strikerdragon\\\",1,null],[73628505,\\\"terraforming\\\",1,null],[7375867,\\\"dracotailmululu\\\",1,null],[7394770,\\\"brilliantfusion\\\",1,null],[74078255,\\\"tearlamentsmerrli\\\",1,null],[74191942,\\\"painfulchoice\\\",0,null],[74586817,\\\"psyframelordomega\\\",0,null],[74997493,\\\"saryujaskulldread\\\",0,null],[75003700,\\\"dracotaillukias\\\",2,null],[75433814,\\\"number40gimmickpuppetofstrings\\\",1,null],[75500286,\\\"goldsarcophagus\\\",1,null],[75732622,\\\"grindergolem\\\",0,null],[7594154,\\\"zennasdeceivingdollmaidens\\\",0,null],[76375976,\\\"mysticmine\\\",0,null],[76794549,\\\"astrographsorcerer\\\",1,null],[78706415,\\\"fiberjar\\\",0,null],[78872731,\\\"zoodiacratpier\\\",1,null],[7902349,\\\"leftarmoftheforbiddenone\\\",1,null],[79559912,\\\"dddwavehighkingcaesar\\\",0,null],[79571449,\\\"gracefulcharity\\\",0,null],[79606837,\\\"heraldofthearclight\\\",0,null],[80181649,\\\"acasefork9\\\",1,null],[80237445,\\\"artifactmjollnir\\\",0,null],[80453041,\\\"phantomofyubel\\\",1,null],[8124921,\\\"rightlegoftheforbiddenone\\\",1,null],[82732705,\\\"skilldrain\\\",1,null],[83152482,\\\"unioncarrier\\\",0,null],[83326048,\\\"dimensionalbarrier\\\",0,null],[84211599,\\\"potofprosperity\\\",1,null],[84636823,\\\"spellcanceller\\\",0,null],[84815190,\\\"baronnedefleur\\\",0,null],[85115440,\\\"zoodiacbroadbull\\\",0,null],[85243784,\\\"linkross\\\",0,null],[85602018,\\\"lastwill\\\",0,null],[86148577,\\\"guardragonelpy\\\",0,null],[8633261,\\\"iceryzeal\\\",2,null],[87639778,\\\"harpiesfeatherstorm\\\",0,null],[87746184,\\\"albionthebrandeddragon\\\",0,null],[88071625,\\\"thetyrantneptune\\\",0,null],[88581108,\\\"truekingofallcalamities\\\",0,null],[89023486,\\\"originalsinfulspoilssnakeeye\\\",0,null],[8903700,\\\"djinnreleaserofrituals\\\",0,null],[89997728,\\\"toontableofcontents\\\",1,null],[90846359,\\\"rivalryofwarlords\\\",0,null],[90884403,\\\"phantasmallordultimitlbishbaalkin\\\",0,null],[90953320,\\\"tghyperlibrarian\\\",1,null],[91258852,\\\"spyralmasterplan\\\",0,null],[91500017,\\\"toonbookmark\\\",1,null],[91623717,\\\"chainstrike\\\",1,null],[91800273,\\\"dimensionshifter\\\",0,null],[91810826,\\\"tenpaidragonchundra\\\",1,null],[92731385,\\\"tearlamentskitkallos\\\",0,null],[93016201,\\\"royaloppression\\\",0,null],[93156774,\\\"vanquishsoulholliesue\\\",1,null],[93369354,\\\"fishborgblaster\\\",0,null],[93946239,\\\"intothevoid\\\",1,null],[94689206,\\\"blockdragon\\\",0,null],[95308449,\\\"finalcountdown\\\",1,null],[95454996,\\\"malissqwhitebinder\\\",0,null],[95474755,\\\"number89diablosisthemindhacker\\\",0,null],[97462632,\\\"griffoh\\\",1,null],[97631303,\\\"magicianssouls\\\",0,null],[98095162,\\\"curiousthelightsworndominion\\\",0,null],[99243014,\\\"synchroovertake\\\",1,null],[99266988,\\\"chaosspace\\\",1,null],[9929398,\\\"blackwinggofuthevagueshadow\\\",0,null],[99937011,\\\"mudoratheswordoracle\\\",1,null],[null,\\\"apollousabowofthegoddess\\\",0,null],[null,\\\"bonfire\\\",1,null],[null,\\\"calledbythegrave\\\",0,null],[null,\\\"drolllockbird\\\",1,null],[null,\\\"exodiatheforbiddenone\\\",1,null],[null,\\\"foolishburial\\\",1,null],[null,\\\"harpiesfeatherduster\\\",1,null],[null,\\\"malissinunderground\\\",2,null],[null,\\\"monsterreborn\\\",1,null],[null,\\\"number41bagooskatheterriblytiredtapir\\\",0,null],[null,\\\"oneforone\\\",1,null],[null,\\\"perfectronhydradrivedragon\\\",1,null],[null,\\\"reinforcementofthearmy\\\",1,null],[null,\\\"skystrikermobilizeengage\\\",2,null],[null,\\\"sunavalondryas\\\",1,null],[null,\\\"sunvinehealer\\\",1,null],[null,\\\"ultimateoffering\\\",0,null],[null,\\\"yummysnatchy\\\",1,null]]}\"}}",
+        "ocg": "{\"format\":\"ocg\",\"version\":\"2026-10-01\",\"date\":\"2026-10-01\",\"month\":\"2026-10\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://www.yugioh-card.com/japan/event/limitregulation/?list=202610\",\"rows\":[[1041278,\"brandedexpulsion\",0,null],[10966439,\"marshmaoyummy\",1,null],[11110587,\"thatgrasslooksgreener\",1,null],[11384280,\"cannonsoldier\",0,null],[13597785,\"elfnotelucina\",1,null],[14702066,\"cannonsoldiermk2\",0,null],[1475311,\"allureofdarkness\",1,null],[15341821,\"dandylion\",0,null],[16387555,\"kewltunecue\",1,null],[16923472,\"winduphunter\",0,null],[17178486,\"lifeequalizer\",0,null],[17209452,\"kewltunerotary\",1,null],[17266660,\"heraldoforangelight\",1,null],[17375316,\"confiscation\",0,null],[1845204,\"instantfusion\",1,null],[19613556,\"heavystorm\",1,null],[20292186,\"artifactscythe\",0,null],[20663556,\"substitoad\",0,null],[20938824,\"malisspmarchhare\",1,null],[21044178,\"abyssdweller\",0,null],[22593417,\"topologicgumblardragon\",0,null],[23002292,\"redreboot\",1,null],[23434538,\"maxxc\",1,null],[23516703,\"summonlimit\",0,null],[23557835,\"dimensionfusion\",0,null],[23558733,\"phoenixianclusteramaryllis\",0,null],[23701465,\"primalseed\",1,null],[24094258,\"heavymetalfoeselectrumite\",1,null],[24207889,\"therecanbeonlyone\",1,null],[25661743,\"prohibitedpowerpatronportalterminus\",1,null],[25926710,\"kelbektheancientvanguard\",0,null],[27174286,\"returnfromthedifferentdimension\",0,null],[27381364,\"sprightelf\",0,null],[27552504,\"beatriceladyoftheeternal\",0,null],[27970830,\"gatewayofthesix\",1,null],[28566710,\"lastturn\",0,null],[28642461,\"k966ajokul\",1,null],[29302858,\"vanquishsoulrazen\",1,null],[30271097,\"thefallenthevirtuous\",2,null],[30336082,\"sangensummoning\",1,null],[3040496,\"chaosrulerthechaoticmagicaldragon\",0,null],[31423101,\"divineswordphoenixblade\",0,null],[32061192,\"malisspdormouse\",1,null],[32548318,\"rahudracotail\",1,null],[32723153,\"magicalexplosion\",0,null],[32731036,\"thebystiallubellion\",1,null],[3280747,\"sixthsense\",0,null],[32909498,\"kashtirafenrir\",0,null],[33782437,\"onedayofpeace\",1,null],[33854624,\"bystialmagnamhut\",1,null],[34022970,\"extryzeal\",1,null],[34086406,\"lavalvalchain\",0,null],[34206604,\"magicalscientist\",0,null],[34906152,\"massdriver\",0,null],[34945480,\"outerentityazathot\",0,null],[35059553,\"kaisercolosseum\",0,null],[35726888,\"foolishburialgoods\",2,null],[35772782,\"number67pairadicesmasher\",0,null],[35844557,\"swordryzeal\",1,null],[3679218,\"knightmaremermaid\",0,null],[37961969,\"tearlamentshavnis\",1,null],[38273745,\"evilswarmouroboros\",0,null],[38814750,\"psyframegeargamma\",1,null],[40366667,\"dominusimpulse\",2,null],[41420027,\"solemnjudgment\",1,null],[41482598,\"mirageofnightmare\",0,null],[42703248,\"gianttrunade\",0,null],[42829885,\"theforcefulsentry\",0,null],[43262273,\"appointeroftheredlotus\",1,null],[43387895,\"supremekingdragonstarvingvenom\",0,null],[44362883,\"brandedfusion\",1,null],[44519536,\"leftlegoftheforbiddenone\",1,null],[44763025,\"delinquentduo\",0,null],[44910027,\"victorydragon\",0,null],[45171524,\"mitsurugiprayers\",1,null],[48130397,\"superpolymerization\",2,null],[4928565,\"tearlamentskashtira\",1,null],[50588353,\"crystronhalqifibrax\",0,null],[52119435,\"geonatortransverser\",0,null],[52340444,\"skystrikermechahornetdrones\",1,null],[52653092,\"numbers0utopiczexal\",0,null],[53334471,\"gozenmatch\",1,null],[54447022,\"soulcharge\",0,null],[54719828,\"number16shockmaster\",0,null],[55144522,\"potofgreed\",0,null],[572850,\"tearlamentsscheiren\",1,null],[57421866,\"leveleater\",0,null],[57953380,\"cardofsafereturn\",0,null],[5851097,\"vanitysemptiness\",0,null],[58820923,\"number95galaxyeyesdarkmatterdragon\",0,null],[58921041,\"antispellfragrance\",1,null],[59537380,\"guardragonagarpain\",0,null],[59581480,\"elfnotetinia\",1,null],[59859086,\"splashmage\",0,null],[60682203,\"coldwave\",0,null],[60764609,\"fiendsmithengraver\",1,null],[61049315,\"naturiarosewhip\",0,null],[6153210,\"ketudracotail\",1,null],[61740673,\"imperialorder\",0,null],[62242678,\"hotreddragonarchfiendkingcalamity\",0,null],[62320425,\"agidotheancientsentinel\",0,null],[63101919,\"tempestmagician\",0,null],[63504681,\"number86heroicchampionrhongomyniad\",0,null],[63542003,\"keldothesacredprotector\",1,null],[63789924,\"smokegrenadeofthethief\",0,null],[64697231,\"trapdustshoot\",0,null],[65681983,\"crossoutdesignator\",1,null],[6602300,\"blazefenixtheburningbombardmentbird\",1,null],[6637331,\"bystialdruiswurm\",1,null],[66730191,\"sangenkaimen\",1,null],[68059897,\"malissqredransom\",0,null],[68304193,\"kashtiraunicorn\",1,null],[68462976,\"secretvillageofthespellcasters\",1,null],[69015963,\"cyberstein\",0,null],[69243953,\"butterflydaggerelma\",0,null],[70369116,\"predaplantverteanaconda\",0,null],[70828912,\"prematureburial\",1,null],[70903634,\"rightarmoftheforbiddenone\",1,null],[71818935,\"moonoftheclosedheaven\",0,null],[72537897,\"obedienceschooled\",0,null],[72892473,\"carddestruction\",1,null],[73356503,\"barrierstatueofthestormwinds\",0,null],[73468603,\"setrotation\",1,null],[73628505,\"terraforming\",1,null],[7375867,\"dracotailmululu\",1,null],[7394770,\"brilliantfusion\",1,null],[74078255,\"tearlamentsmerrli\",1,null],[74191942,\"painfulchoice\",0,null],[74586817,\"psyframelordomega\",0,null],[7477101,\"seventhtachyon\",1,null],[75433814,\"number40gimmickpuppetofstrings\",1,null],[75500286,\"goldsarcophagus\",1,null],[75732622,\"grindergolem\",0,null],[76375976,\"mysticmine\",0,null],[77103950,\"primevalplanetperlereino\",2,null],[77679716,\"superheavysamuraisoulbreakerarmor\",0,null],[78058681,\"kewltunesynchro\",1,null],[78706415,\"fiberjar\",0,null],[78872731,\"zoodiacratpier\",2,null],[7902349,\"leftarmoftheforbiddenone\",1,null],[79571449,\"gracefulcharity\",0,null],[79606837,\"heraldofthearclight\",1,null],[79875176,\"tooncannonsoldier\",0,null],[80453041,\"phantomofyubel\",1,null],[80845034,\"wantedseekerofsinfulspoils\",1,null],[8124921,\"rightlegoftheforbiddenone\",1,null],[82732705,\"skilldrain\",1,null],[83152482,\"unioncarrier\",0,null],[83326048,\"dimensionalbarrier\",1,null],[84211599,\"potofprosperity\",1,null],[84749824,\"solemnwarning\",2,null],[85115440,\"zoodiacbroadbull\",0,null],[85243784,\"linkross\",0,null],[85602018,\"lastwill\",0,null],[86148577,\"guardragonelpy\",0,null],[8633261,\"iceryzeal\",1,null],[87639778,\"harpiesfeatherstorm\",0,null],[88071625,\"thetyrantneptune\",0,null],[88581108,\"truekingofallcalamities\",0,null],[8903700,\"djinnreleaserofrituals\",0,null],[89392810,\"kewltunereco\",1,null],[89997728,\"toontableofcontents\",1,null],[90241276,\"snakeeyespoplar\",2,null],[90361010,\"superheavysamuraisoulpiercer\",2,null],[90846359,\"rivalryofwarlords\",1,null],[90953320,\"tghyperlibrarian\",1,null],[91800273,\"dimensionshifter\",0,null],[91810826,\"tenpaidragonchundra\",1,null],[91869203,\"amazonessarcher\",0,null],[92107604,\"runickfountain\",1,null],[92248362,\"k917izuna\",2,null],[92731385,\"tearlamentskitkallos\",0,null],[93016201,\"royaloppression\",0,null],[93156774,\"vanquishsoulholliesue\",1,null],[93369354,\"fishborgblaster\",0,null],[94689206,\"blockdragon\",1,null],[95727991,\"catapultturtle\",0,null],[9674034,\"snakeeyeash\",1,null],[98567237,\"fiendsmithstract\",1,null],[99243014,\"synchroovertake\",1,null],[9929398,\"blackwinggofuthevagueshadow\",0,null],[99937011,\"mudoratheswordoracle\",1,null],[null,\"apollousabowofthegoddess\",0,null],[null,\"ashblossomjoyousspring\",2,null],[null,\"bonfire\",1,null],[null,\"calledbythegrave\",0,null],[null,\"drolllockbird\",1,null],[null,\"exodiatheforbiddenone\",1,null],[null,\"foolishburial\",1,null],[null,\"harpiesfeatherduster\",1,null],[null,\"monsterreborn\",1,null],[null,\"number41bagooskatheterriblytiredtapir\",0,null],[null,\"oneforone\",1,null],[null,\"perfectronhydradrivedragon\",1,null],[null,\"perfecttoonworld\",1,null],[null,\"potofextravagance\",2,null],[null,\"prepreparationofrites\",1,null],[null,\"reinforcementofthearmy\",1,null],[null,\"skystrikermobilizeengage\",2,null],[null,\"splittleknight\",1,null],[null,\"ultimateoffering\",0,null],[null,\"yummysnatchy\",1,null]]}",
+        "master": null,
+        "duelLinksSpeed": null,
+        "duelLinksRush": null,
+        "rush": null,
+        "speedDuel": "{\"format\":\"speedDuel\",\"version\":\"NO_GENERAL_LIST\",\"date\":null,\"month\":null,\"precision\":null,\"mode\":\"BLACKLIST\",\"source\":\"https://www.yugioh-card.com/en/downloads/penalty_guide/Speed_Duel_Addendum_1.2_KDE-US.pdf\",\"rows\":[],\"noGeneralList\":true}",
+        "goat": null,
+        "timeWizard": null
+      },
+      "snapshotsAfter": {
+        "tcg": "{\"format\":\"tcg\",\"version\":\"2026-10-19\",\"date\":\"2026-10-19\",\"month\":\"2026-10\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en\",\"rows\":[[10389142,\"number42galaxytomahawk\",0,null],[1041278,\"brandedexpulsion\",0,null],[10963799,\"barrierstatueofthetorrent\",0,null],[11110587,\"thatgrasslooksgreener\",1,null],[11398059,\"kingoftheferalimps\",0,null],[13332685,\"amenohabakirinomitsurugi\",0,null],[1357146,\"ronintoadin\",0,null],[15341821,\"dandylion\",0,null],[15854426,\"divinewindofmistvalley\",1,null],[16923472,\"winduphunter\",0,null],[17209452,\"kewltunerotary\",0,null],[17375316,\"confiscation\",0,null],[1845204,\"instantfusion\",1,null],[19613556,\"heavystorm\",0,null],[19740112,\"barrierstatueofthedrought\",0,null],[20292186,\"artifactscythe\",0,null],[20663556,\"substitoad\",1,null],[21044178,\"abyssdweller\",0,null],[21347668,\"purrelysleepymemory\",2,null],[22593417,\"topologicgumblardragon\",0,null],[23002292,\"redreboot\",0,null],[23099524,\"pharaonicadvent\",0,null],[23434538,\"maxxc\",0,null],[23516703,\"summonlimit\",0,null],[23557835,\"dimensionfusion\",0,null],[23558733,\"phoenixianclusteramaryllis\",0,null],[24094258,\"heavymetalfoeselectrumite\",0,null],[24207889,\"therecanbeonlyone\",0,null],[24940422,\"sekkaslight\",1,null],[25311006,\"tripletacticstalent\",0,null],[25661743,\"prohibitedpowerpatronportalterminus\",1,null],[25725326,\"prankkidsmeowmeowmu\",0,null],[25926710,\"kelbektheancientvanguard\",0,null],[27174286,\"returnfromthedifferentdimension\",0,null],[27381364,\"sprightelf\",0,null],[27519978,\"charmerquartetinbloom\",0,null],[27548199,\"borreloadsavagedragon\",0,null],[27552504,\"beatriceladyoftheeternal\",0,null],[27970830,\"gatewayofthesix\",1,null],[28143384,\"aerialeater\",0,null],[28566710,\"lastturn\",0,null],[28642461,\"k966ajokul\",1,null],[29948294,\"brandedinhighspirits\",1,null],[30336082,\"sangensummoning\",1,null],[30342076,\"linkdecoder\",0,null],[3040496,\"chaosrulerthechaoticmagicaldragon\",0,null],[31425736,\"cupsyyummy\",1,null],[31603289,\"cupsyyummyway\",0,null],[32061192,\"malisspdormouse\",1,null],[32548318,\"rahudracotail\",1,null],[32687071,\"amorphagesloth\",0,null],[32723153,\"magicalexplosion\",1,null],[3280747,\"sixthsense\",0,null],[33158448,\"fadawndragster\",0,null],[33198837,\"naturiabeast\",0,null],[33760966,\"dracotailarthalion\",2,null],[33782437,\"onedayofpeace\",1,null],[33854624,\"bystialmagnamhut\",1,null],[33918636,\"superheavysamuraiscarecrow\",0,null],[34022970,\"extryzeal\",1,null],[34086406,\"lavalvalchain\",0,null],[34206604,\"magicalscientist\",0,null],[34408491,\"beelzeofthediabolicdragons\",0,null],[34906152,\"massdriver\",0,null],[34909328,\"ryzealdetonator\",1,null],[34945480,\"outerentityazathot\",0,null],[34989413,\"reprodocus\",0,null],[35059553,\"kaisercolosseum\",0,null],[35772782,\"number67pairadicesmasher\",0,null],[35844557,\"swordryzeal\",2,null],[36521307,\"mathmechcircular\",1,null],[36637374,\"brandedopening\",1,null],[3679218,\"knightmaremermaid\",0,null],[3685372,\"cxyzgimmickpuppetfanatixmachinix\",0,null],[3734202,\"naturiasacredtree\",1,null],[37818794,\"redeyesdarkdragoon\",0,null],[37961969,\"tearlamentshavnis\",1,null],[38273745,\"evilswarmouroboros\",0,null],[38572779,\"miscellaneousaurus\",1,null],[38814750,\"psyframegeargamma\",1,null],[39064822,\"knightmaregoblin\",0,null],[39512984,\"gemknightmasterdiamond\",1,null],[41420027,\"solemnjudgment\",1,null],[41855169,\"jowgenthespiritualist\",0,null],[41999284,\"linkuriboh\",1,null],[42009836,\"fossildynapachycephalo\",0,null],[42703248,\"gianttrunade\",0,null],[42829885,\"theforcefulsentry\",0,null],[43040603,\"monstergate\",1,null],[43262273,\"appointeroftheredlotus\",0,null],[43387895,\"supremekingdragonstarvingvenom\",0,null],[440556,\"bahamutshark\",0,null],[44097050,\"mechaphantombeastauroradon\",0,null],[44362883,\"brandedfusion\",1,null],[44519536,\"leftlegoftheforbiddenone\",1,null],[44763025,\"delinquentduo\",0,null],[44910027,\"victorydragon\",0,null],[46396218,\"azaminailiasilvia\",0,null],[46640168,\"fiendsmithslacrima\",1,null],[47960073,\"k904noroi\",0,null],[47961808,\"barrierstatueoftheinferno\",0,null],[48626373,\"kashtiraariseheart\",0,null],[50277355,\"crosssheep\",0,null],[50588353,\"crystronhalqifibrax\",0,null],[50954680,\"crystalwingsynchrodragon\",0,null],[51858306,\"eclipsewyvern\",0,null],[52340444,\"skystrikermechahornetdrones\",1,null],[52352005,\"xxsabergottoms\",0,null],[52653092,\"numbers0utopiczexal\",0,null],[52687916,\"trishuladragonoftheicebarrier\",0,null],[53334471,\"gozenmatch\",0,null],[54447022,\"soulcharge\",0,null],[54719828,\"number16shockmaster\",0,null],[55144522,\"potofgreed\",0,null],[55204071,\"gimmickpuppetnightmare\",0,null],[55623480,\"fairytailsnow\",1,null],[56910167,\"superdreadnoughtrailcannongustavmax\",1,null],[572850,\"tearlamentsscheiren\",1,null],[57421866,\"leveleater\",0,null],[57585212,\"selfdestructbutton\",0,null],[57953380,\"cardofsafereturn\",0,null],[58036229,\"protectcodetalker\",0,null],[581014,\"daigustoemeral\",1,null],[5851097,\"vanitysemptiness\",0,null],[58577036,\"reasoning\",1,null],[58820923,\"number95galaxyeyesdarkmatterdragon\",0,null],[58921041,\"antispellfragrance\",0,null],[59509952,\"archlordkristya\",0,null],[59537380,\"guardragonagarpain\",0,null],[59581480,\"elfnotetinia\",0,null],[59750328,\"cardofdemise\",1,null],[59859086,\"splashmage\",0,null],[59934749,\"isoldetwotalesofthenobleknights\",0,null],[60682203,\"coldwave\",0,null],[61049315,\"naturiarosewhip\",0,null],[6153210,\"ketudracotail\",1,null],[61665245,\"summonsorceress\",1,null],[61740673,\"imperialorder\",0,null],[62242678,\"hotreddragonarchfiendkingcalamity\",0,null],[62320425,\"agidotheancientsentinel\",0,null],[63101919,\"tempestmagician\",0,null],[63504681,\"number86heroicchampionrhongomyniad\",0,null],[63542003,\"keldothesacredprotector\",1,null],[63789924,\"smokegrenadeofthethief\",0,null],[64697231,\"trapdustshoot\",0,null],[65330383,\"knightmaregryphon\",0,null],[65681983,\"crossoutdesignator\",0,null],[66011101,\"number60dugaresthetimeless\",0,null],[6637331,\"bystialdruiswurm\",1,null],[66730191,\"sangenkaimen\",1,null],[66957584,\"infernitylauncher\",1,null],[67115133,\"radianttyphoonchant\",1,null],[6728559,\"archnemesesprotos\",0,null],[67616300,\"chickengame\",1,null],[68462976,\"secretvillageofthespellcasters\",0,null],[69015963,\"cyberstein\",0,null],[69072185,\"amorphagegoliath\",0,null],[69170557,\"numberc40gimmickpuppetofdarkstrings\",1,null],[69243953,\"butterflydaggerelma\",0,null],[69272449,\"malisspwhiterabbit\",1,null],[70369116,\"predaplantverteanaconda\",0,null],[70636044,\"varudrasthefinalbringeroftheendtimes\",0,null],[70903634,\"rightarmoftheforbiddenone\",1,null],[71344451,\"slashdraw\",1,null],[71650854,\"magicalmidbreakerfield\",1,null],[71818935,\"moonoftheclosedheaven\",0,null],[72330894,\"simorghbirdofsovereignty\",0,null],[72537897,\"obedienceschooled\",1,null],[72892473,\"carddestruction\",1,null],[73356503,\"barrierstatueofthestormwinds\",0,null],[73468603,\"setrotation\",1,null],[73539069,\"strikerdragon\",1,null],[73628505,\"terraforming\",1,null],[7375867,\"dracotailmululu\",1,null],[7394770,\"brilliantfusion\",1,null],[74078255,\"tearlamentsmerrli\",1,null],[74191942,\"painfulchoice\",0,null],[74586817,\"psyframelordomega\",0,null],[74997493,\"saryujaskulldread\",0,null],[75003700,\"dracotaillukias\",2,null],[75433814,\"number40gimmickpuppetofstrings\",1,null],[75500286,\"goldsarcophagus\",1,null],[75732622,\"grindergolem\",0,null],[7594154,\"zennasdeceivingdollmaidens\",0,null],[76375976,\"mysticmine\",0,null],[76794549,\"astrographsorcerer\",1,null],[78706415,\"fiberjar\",0,null],[78872731,\"zoodiacratpier\",1,null],[7902349,\"leftarmoftheforbiddenone\",1,null],[79559912,\"dddwavehighkingcaesar\",0,null],[79571449,\"gracefulcharity\",0,null],[79606837,\"heraldofthearclight\",0,null],[80181649,\"acasefork9\",1,null],[80237445,\"artifactmjollnir\",0,null],[80453041,\"phantomofyubel\",1,null],[8124921,\"rightlegoftheforbiddenone\",1,null],[82732705,\"skilldrain\",1,null],[83152482,\"unioncarrier\",0,null],[83326048,\"dimensionalbarrier\",0,null],[84211599,\"potofprosperity\",1,null],[84636823,\"spellcanceller\",0,null],[84815190,\"baronnedefleur\",0,null],[85115440,\"zoodiacbroadbull\",0,null],[85243784,\"linkross\",0,null],[85602018,\"lastwill\",0,null],[86148577,\"guardragonelpy\",0,null],[8633261,\"iceryzeal\",2,null],[87639778,\"harpiesfeatherstorm\",0,null],[87746184,\"albionthebrandeddragon\",0,null],[88071625,\"thetyrantneptune\",0,null],[88581108,\"truekingofallcalamities\",0,null],[89023486,\"originalsinfulspoilssnakeeye\",0,null],[8903700,\"djinnreleaserofrituals\",0,null],[89997728,\"toontableofcontents\",1,null],[90846359,\"rivalryofwarlords\",0,null],[90884403,\"phantasmallordultimitlbishbaalkin\",0,null],[90953320,\"tghyperlibrarian\",1,null],[91258852,\"spyralmasterplan\",0,null],[91500017,\"toonbookmark\",1,null],[91623717,\"chainstrike\",1,null],[91800273,\"dimensionshifter\",0,null],[91810826,\"tenpaidragonchundra\",1,null],[92731385,\"tearlamentskitkallos\",0,null],[93016201,\"royaloppression\",0,null],[93156774,\"vanquishsoulholliesue\",1,null],[93369354,\"fishborgblaster\",0,null],[93946239,\"intothevoid\",1,null],[94689206,\"blockdragon\",0,null],[95308449,\"finalcountdown\",1,null],[95454996,\"malissqwhitebinder\",0,null],[95474755,\"number89diablosisthemindhacker\",0,null],[97462632,\"griffoh\",1,null],[97631303,\"magicianssouls\",0,null],[98095162,\"curiousthelightsworndominion\",0,null],[99243014,\"synchroovertake\",1,null],[99266988,\"chaosspace\",1,null],[9929398,\"blackwinggofuthevagueshadow\",0,null],[99937011,\"mudoratheswordoracle\",1,null],[null,\"apollousabowofthegoddess\",0,null],[null,\"bonfire\",1,null],[null,\"calledbythegrave\",0,null],[null,\"drolllockbird\",1,null],[null,\"exodiatheforbiddenone\",1,null],[null,\"foolishburial\",1,null],[null,\"harpiesfeatherduster\",1,null],[null,\"malissinunderground\",2,null],[null,\"monsterreborn\",1,null],[null,\"number41bagooskatheterriblytiredtapir\",0,null],[null,\"oneforone\",1,null],[null,\"perfectronhydradrivedragon\",1,null],[null,\"reinforcementofthearmy\",1,null],[null,\"skystrikermobilizeengage\",2,null],[null,\"sunavalondryas\",1,null],[null,\"sunvinehealer\",1,null],[null,\"ultimateoffering\",0,null],[null,\"yummysnatchy\",1,null]]}",
+        "tcgTraditional": "{\"format\":\"tcgTraditional\",\"version\":\"2026-10-19\",\"date\":\"2026-10-19\",\"month\":\"2026-10\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en\",\"rows\":[[10389142,\"number42galaxytomahawk\",1,null],[1041278,\"brandedexpulsion\",1,null],[10963799,\"barrierstatueofthetorrent\",1,null],[11110587,\"thatgrasslooksgreener\",1,null],[11398059,\"kingoftheferalimps\",1,null],[13332685,\"amenohabakirinomitsurugi\",1,null],[1357146,\"ronintoadin\",1,null],[15341821,\"dandylion\",1,null],[15854426,\"divinewindofmistvalley\",1,null],[16923472,\"winduphunter\",1,null],[17209452,\"kewltunerotary\",1,null],[17375316,\"confiscation\",1,null],[1845204,\"instantfusion\",1,null],[19613556,\"heavystorm\",1,null],[19740112,\"barrierstatueofthedrought\",1,null],[20292186,\"artifactscythe\",1,null],[20663556,\"substitoad\",1,null],[21044178,\"abyssdweller\",1,null],[21347668,\"purrelysleepymemory\",2,null],[22593417,\"topologicgumblardragon\",1,null],[23002292,\"redreboot\",1,null],[23099524,\"pharaonicadvent\",1,null],[23434538,\"maxxc\",1,null],[23516703,\"summonlimit\",1,null],[23557835,\"dimensionfusion\",1,null],[23558733,\"phoenixianclusteramaryllis\",1,null],[24094258,\"heavymetalfoeselectrumite\",1,null],[24207889,\"therecanbeonlyone\",1,null],[24940422,\"sekkaslight\",1,null],[25311006,\"tripletacticstalent\",1,null],[25661743,\"prohibitedpowerpatronportalterminus\",1,null],[25725326,\"prankkidsmeowmeowmu\",1,null],[25926710,\"kelbektheancientvanguard\",1,null],[27174286,\"returnfromthedifferentdimension\",1,null],[27381364,\"sprightelf\",1,null],[27519978,\"charmerquartetinbloom\",1,null],[27548199,\"borreloadsavagedragon\",1,null],[27552504,\"beatriceladyoftheeternal\",1,null],[27970830,\"gatewayofthesix\",1,null],[28143384,\"aerialeater\",1,null],[28566710,\"lastturn\",1,null],[28642461,\"k966ajokul\",1,null],[29948294,\"brandedinhighspirits\",1,null],[30336082,\"sangensummoning\",1,null],[30342076,\"linkdecoder\",1,null],[3040496,\"chaosrulerthechaoticmagicaldragon\",1,null],[31425736,\"cupsyyummy\",1,null],[31603289,\"cupsyyummyway\",1,null],[32061192,\"malisspdormouse\",1,null],[32548318,\"rahudracotail\",1,null],[32687071,\"amorphagesloth\",1,null],[32723153,\"magicalexplosion\",1,null],[3280747,\"sixthsense\",1,null],[33158448,\"fadawndragster\",1,null],[33198837,\"naturiabeast\",1,null],[33760966,\"dracotailarthalion\",2,null],[33782437,\"onedayofpeace\",1,null],[33854624,\"bystialmagnamhut\",1,null],[33918636,\"superheavysamuraiscarecrow\",1,null],[34022970,\"extryzeal\",1,null],[34086406,\"lavalvalchain\",1,null],[34206604,\"magicalscientist\",1,null],[34408491,\"beelzeofthediabolicdragons\",1,null],[34906152,\"massdriver\",1,null],[34909328,\"ryzealdetonator\",1,null],[34945480,\"outerentityazathot\",1,null],[34989413,\"reprodocus\",1,null],[35059553,\"kaisercolosseum\",1,null],[35772782,\"number67pairadicesmasher\",1,null],[35844557,\"swordryzeal\",2,null],[36521307,\"mathmechcircular\",1,null],[36637374,\"brandedopening\",1,null],[3679218,\"knightmaremermaid\",1,null],[3685372,\"cxyzgimmickpuppetfanatixmachinix\",1,null],[3734202,\"naturiasacredtree\",1,null],[37818794,\"redeyesdarkdragoon\",1,null],[37961969,\"tearlamentshavnis\",1,null],[38273745,\"evilswarmouroboros\",1,null],[38572779,\"miscellaneousaurus\",1,null],[38814750,\"psyframegeargamma\",1,null],[39064822,\"knightmaregoblin\",1,null],[39512984,\"gemknightmasterdiamond\",1,null],[41420027,\"solemnjudgment\",1,null],[41855169,\"jowgenthespiritualist\",1,null],[41999284,\"linkuriboh\",1,null],[42009836,\"fossildynapachycephalo\",1,null],[42703248,\"gianttrunade\",1,null],[42829885,\"theforcefulsentry\",1,null],[43040603,\"monstergate\",1,null],[43262273,\"appointeroftheredlotus\",1,null],[43387895,\"supremekingdragonstarvingvenom\",1,null],[440556,\"bahamutshark\",1,null],[44097050,\"mechaphantombeastauroradon\",1,null],[44362883,\"brandedfusion\",1,null],[44519536,\"leftlegoftheforbiddenone\",1,null],[44763025,\"delinquentduo\",1,null],[44910027,\"victorydragon\",1,null],[46396218,\"azaminailiasilvia\",1,null],[46640168,\"fiendsmithslacrima\",1,null],[47960073,\"k904noroi\",1,null],[47961808,\"barrierstatueoftheinferno\",1,null],[48626373,\"kashtiraariseheart\",1,null],[50277355,\"crosssheep\",1,null],[50588353,\"crystronhalqifibrax\",1,null],[50954680,\"crystalwingsynchrodragon\",1,null],[51858306,\"eclipsewyvern\",1,null],[52340444,\"skystrikermechahornetdrones\",1,null],[52352005,\"xxsabergottoms\",1,null],[52653092,\"numbers0utopiczexal\",1,null],[52687916,\"trishuladragonoftheicebarrier\",1,null],[53334471,\"gozenmatch\",1,null],[54447022,\"soulcharge\",1,null],[54719828,\"number16shockmaster\",1,null],[55144522,\"potofgreed\",1,null],[55204071,\"gimmickpuppetnightmare\",1,null],[55623480,\"fairytailsnow\",1,null],[56910167,\"superdreadnoughtrailcannongustavmax\",1,null],[572850,\"tearlamentsscheiren\",1,null],[57421866,\"leveleater\",1,null],[57585212,\"selfdestructbutton\",1,null],[57953380,\"cardofsafereturn\",1,null],[58036229,\"protectcodetalker\",1,null],[581014,\"daigustoemeral\",1,null],[5851097,\"vanitysemptiness\",1,null],[58577036,\"reasoning\",1,null],[58820923,\"number95galaxyeyesdarkmatterdragon\",1,null],[58921041,\"antispellfragrance\",1,null],[59509952,\"archlordkristya\",1,null],[59537380,\"guardragonagarpain\",1,null],[59581480,\"elfnotetinia\",1,null],[59750328,\"cardofdemise\",1,null],[59859086,\"splashmage\",1,null],[59934749,\"isoldetwotalesofthenobleknights\",1,null],[60682203,\"coldwave\",1,null],[61049315,\"naturiarosewhip\",1,null],[6153210,\"ketudracotail\",1,null],[61665245,\"summonsorceress\",1,null],[61740673,\"imperialorder\",1,null],[62242678,\"hotreddragonarchfiendkingcalamity\",1,null],[62320425,\"agidotheancientsentinel\",1,null],[63101919,\"tempestmagician\",1,null],[63504681,\"number86heroicchampionrhongomyniad\",1,null],[63542003,\"keldothesacredprotector\",1,null],[63789924,\"smokegrenadeofthethief\",1,null],[64697231,\"trapdustshoot\",1,null],[65330383,\"knightmaregryphon\",1,null],[65681983,\"crossoutdesignator\",1,null],[66011101,\"number60dugaresthetimeless\",1,null],[6637331,\"bystialdruiswurm\",1,null],[66730191,\"sangenkaimen\",1,null],[66957584,\"infernitylauncher\",1,null],[67115133,\"radianttyphoonchant\",1,null],[6728559,\"archnemesesprotos\",1,null],[67616300,\"chickengame\",1,null],[68462976,\"secretvillageofthespellcasters\",1,null],[69015963,\"cyberstein\",1,null],[69072185,\"amorphagegoliath\",1,null],[69170557,\"numberc40gimmickpuppetofdarkstrings\",1,null],[69243953,\"butterflydaggerelma\",1,null],[69272449,\"malisspwhiterabbit\",1,null],[70369116,\"predaplantverteanaconda\",1,null],[70636044,\"varudrasthefinalbringeroftheendtimes\",1,null],[70903634,\"rightarmoftheforbiddenone\",1,null],[71344451,\"slashdraw\",1,null],[71650854,\"magicalmidbreakerfield\",1,null],[71818935,\"moonoftheclosedheaven\",1,null],[72330894,\"simorghbirdofsovereignty\",1,null],[72537897,\"obedienceschooled\",1,null],[72892473,\"carddestruction\",1,null],[73356503,\"barrierstatueofthestormwinds\",1,null],[73468603,\"setrotation\",1,null],[73539069,\"strikerdragon\",1,null],[73628505,\"terraforming\",1,null],[7375867,\"dracotailmululu\",1,null],[7394770,\"brilliantfusion\",1,null],[74078255,\"tearlamentsmerrli\",1,null],[74191942,\"painfulchoice\",1,null],[74586817,\"psyframelordomega\",1,null],[74997493,\"saryujaskulldread\",1,null],[75003700,\"dracotaillukias\",2,null],[75433814,\"number40gimmickpuppetofstrings\",1,null],[75500286,\"goldsarcophagus\",1,null],[75732622,\"grindergolem\",1,null],[7594154,\"zennasdeceivingdollmaidens\",1,null],[76375976,\"mysticmine\",1,null],[76794549,\"astrographsorcerer\",1,null],[78706415,\"fiberjar\",1,null],[78872731,\"zoodiacratpier\",1,null],[7902349,\"leftarmoftheforbiddenone\",1,null],[79559912,\"dddwavehighkingcaesar\",1,null],[79571449,\"gracefulcharity\",1,null],[79606837,\"heraldofthearclight\",1,null],[80181649,\"acasefork9\",1,null],[80237445,\"artifactmjollnir\",1,null],[80453041,\"phantomofyubel\",1,null],[8124921,\"rightlegoftheforbiddenone\",1,null],[82732705,\"skilldrain\",1,null],[83152482,\"unioncarrier\",1,null],[83326048,\"dimensionalbarrier\",1,null],[84211599,\"potofprosperity\",1,null],[84636823,\"spellcanceller\",1,null],[84815190,\"baronnedefleur\",1,null],[85115440,\"zoodiacbroadbull\",1,null],[85243784,\"linkross\",1,null],[85602018,\"lastwill\",1,null],[86148577,\"guardragonelpy\",1,null],[8633261,\"iceryzeal\",2,null],[87639778,\"harpiesfeatherstorm\",1,null],[87746184,\"albionthebrandeddragon\",1,null],[88071625,\"thetyrantneptune\",1,null],[88581108,\"truekingofallcalamities\",1,null],[89023486,\"originalsinfulspoilssnakeeye\",1,null],[8903700,\"djinnreleaserofrituals\",1,null],[89997728,\"toontableofcontents\",1,null],[90846359,\"rivalryofwarlords\",1,null],[90884403,\"phantasmallordultimitlbishbaalkin\",1,null],[90953320,\"tghyperlibrarian\",1,null],[91258852,\"spyralmasterplan\",1,null],[91500017,\"toonbookmark\",1,null],[91623717,\"chainstrike\",1,null],[91800273,\"dimensionshifter\",1,null],[91810826,\"tenpaidragonchundra\",1,null],[92731385,\"tearlamentskitkallos\",1,null],[93016201,\"royaloppression\",1,null],[93156774,\"vanquishsoulholliesue\",1,null],[93369354,\"fishborgblaster\",1,null],[93946239,\"intothevoid\",1,null],[94689206,\"blockdragon\",1,null],[95308449,\"finalcountdown\",1,null],[95454996,\"malissqwhitebinder\",1,null],[95474755,\"number89diablosisthemindhacker\",1,null],[97462632,\"griffoh\",1,null],[97631303,\"magicianssouls\",1,null],[98095162,\"curiousthelightsworndominion\",1,null],[99243014,\"synchroovertake\",1,null],[99266988,\"chaosspace\",1,null],[9929398,\"blackwinggofuthevagueshadow\",1,null],[99937011,\"mudoratheswordoracle\",1,null],[null,\"apollousabowofthegoddess\",1,null],[null,\"bonfire\",1,null],[null,\"calledbythegrave\",1,null],[null,\"drolllockbird\",1,null],[null,\"exodiatheforbiddenone\",1,null],[null,\"foolishburial\",1,null],[null,\"harpiesfeatherduster\",1,null],[null,\"malissinunderground\",2,null],[null,\"monsterreborn\",1,null],[null,\"number41bagooskatheterriblytiredtapir\",1,null],[null,\"oneforone\",1,null],[null,\"perfectronhydradrivedragon\",1,null],[null,\"reinforcementofthearmy\",1,null],[null,\"skystrikermobilizeengage\",2,null],[null,\"sunavalondryas\",1,null],[null,\"sunvinehealer\",1,null],[null,\"ultimateoffering\",1,null],[null,\"yummysnatchy\",1,null]],\"derivation\":{\"schema\":\"ygo-format-derivation/v1\",\"format\":\"tcg\",\"rule\":\"FORBIDDEN_TO_LIMITED\",\"identity\":\"{\\\"format\\\":\\\"tcg\\\",\\\"version\\\":\\\"2026-10-19\\\",\\\"date\\\":\\\"2026-10-19\\\",\\\"month\\\":\\\"2026-10\\\",\\\"precision\\\":\\\"DAY\\\",\\\"mode\\\":\\\"BLACKLIST\\\",\\\"source\\\":\\\"https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en\\\",\\\"rows\\\":[[10389142,\\\"number42galaxytomahawk\\\",0,null],[1041278,\\\"brandedexpulsion\\\",0,null],[10963799,\\\"barrierstatueofthetorrent\\\",0,null],[11110587,\\\"thatgrasslooksgreener\\\",1,null],[11398059,\\\"kingoftheferalimps\\\",0,null],[13332685,\\\"amenohabakirinomitsurugi\\\",0,null],[1357146,\\\"ronintoadin\\\",0,null],[15341821,\\\"dandylion\\\",0,null],[15854426,\\\"divinewindofmistvalley\\\",1,null],[16923472,\\\"winduphunter\\\",0,null],[17209452,\\\"kewltunerotary\\\",0,null],[17375316,\\\"confiscation\\\",0,null],[1845204,\\\"instantfusion\\\",1,null],[19613556,\\\"heavystorm\\\",0,null],[19740112,\\\"barrierstatueofthedrought\\\",0,null],[20292186,\\\"artifactscythe\\\",0,null],[20663556,\\\"substitoad\\\",1,null],[21044178,\\\"abyssdweller\\\",0,null],[21347668,\\\"purrelysleepymemory\\\",2,null],[22593417,\\\"topologicgumblardragon\\\",0,null],[23002292,\\\"redreboot\\\",0,null],[23099524,\\\"pharaonicadvent\\\",0,null],[23434538,\\\"maxxc\\\",0,null],[23516703,\\\"summonlimit\\\",0,null],[23557835,\\\"dimensionfusion\\\",0,null],[23558733,\\\"phoenixianclusteramaryllis\\\",0,null],[24094258,\\\"heavymetalfoeselectrumite\\\",0,null],[24207889,\\\"therecanbeonlyone\\\",0,null],[24940422,\\\"sekkaslight\\\",1,null],[25311006,\\\"tripletacticstalent\\\",0,null],[25661743,\\\"prohibitedpowerpatronportalterminus\\\",1,null],[25725326,\\\"prankkidsmeowmeowmu\\\",0,null],[25926710,\\\"kelbektheancientvanguard\\\",0,null],[27174286,\\\"returnfromthedifferentdimension\\\",0,null],[27381364,\\\"sprightelf\\\",0,null],[27519978,\\\"charmerquartetinbloom\\\",0,null],[27548199,\\\"borreloadsavagedragon\\\",0,null],[27552504,\\\"beatriceladyoftheeternal\\\",0,null],[27970830,\\\"gatewayofthesix\\\",1,null],[28143384,\\\"aerialeater\\\",0,null],[28566710,\\\"lastturn\\\",0,null],[28642461,\\\"k966ajokul\\\",1,null],[29948294,\\\"brandedinhighspirits\\\",1,null],[30336082,\\\"sangensummoning\\\",1,null],[30342076,\\\"linkdecoder\\\",0,null],[3040496,\\\"chaosrulerthechaoticmagicaldragon\\\",0,null],[31425736,\\\"cupsyyummy\\\",1,null],[31603289,\\\"cupsyyummyway\\\",0,null],[32061192,\\\"malisspdormouse\\\",1,null],[32548318,\\\"rahudracotail\\\",1,null],[32687071,\\\"amorphagesloth\\\",0,null],[32723153,\\\"magicalexplosion\\\",1,null],[3280747,\\\"sixthsense\\\",0,null],[33158448,\\\"fadawndragster\\\",0,null],[33198837,\\\"naturiabeast\\\",0,null],[33760966,\\\"dracotailarthalion\\\",2,null],[33782437,\\\"onedayofpeace\\\",1,null],[33854624,\\\"bystialmagnamhut\\\",1,null],[33918636,\\\"superheavysamuraiscarecrow\\\",0,null],[34022970,\\\"extryzeal\\\",1,null],[34086406,\\\"lavalvalchain\\\",0,null],[34206604,\\\"magicalscientist\\\",0,null],[34408491,\\\"beelzeofthediabolicdragons\\\",0,null],[34906152,\\\"massdriver\\\",0,null],[34909328,\\\"ryzealdetonator\\\",1,null],[34945480,\\\"outerentityazathot\\\",0,null],[34989413,\\\"reprodocus\\\",0,null],[35059553,\\\"kaisercolosseum\\\",0,null],[35772782,\\\"number67pairadicesmasher\\\",0,null],[35844557,\\\"swordryzeal\\\",2,null],[36521307,\\\"mathmechcircular\\\",1,null],[36637374,\\\"brandedopening\\\",1,null],[3679218,\\\"knightmaremermaid\\\",0,null],[3685372,\\\"cxyzgimmickpuppetfanatixmachinix\\\",0,null],[3734202,\\\"naturiasacredtree\\\",1,null],[37818794,\\\"redeyesdarkdragoon\\\",0,null],[37961969,\\\"tearlamentshavnis\\\",1,null],[38273745,\\\"evilswarmouroboros\\\",0,null],[38572779,\\\"miscellaneousaurus\\\",1,null],[38814750,\\\"psyframegeargamma\\\",1,null],[39064822,\\\"knightmaregoblin\\\",0,null],[39512984,\\\"gemknightmasterdiamond\\\",1,null],[41420027,\\\"solemnjudgment\\\",1,null],[41855169,\\\"jowgenthespiritualist\\\",0,null],[41999284,\\\"linkuriboh\\\",1,null],[42009836,\\\"fossildynapachycephalo\\\",0,null],[42703248,\\\"gianttrunade\\\",0,null],[42829885,\\\"theforcefulsentry\\\",0,null],[43040603,\\\"monstergate\\\",1,null],[43262273,\\\"appointeroftheredlotus\\\",0,null],[43387895,\\\"supremekingdragonstarvingvenom\\\",0,null],[440556,\\\"bahamutshark\\\",0,null],[44097050,\\\"mechaphantombeastauroradon\\\",0,null],[44362883,\\\"brandedfusion\\\",1,null],[44519536,\\\"leftlegoftheforbiddenone\\\",1,null],[44763025,\\\"delinquentduo\\\",0,null],[44910027,\\\"victorydragon\\\",0,null],[46396218,\\\"azaminailiasilvia\\\",0,null],[46640168,\\\"fiendsmithslacrima\\\",1,null],[47960073,\\\"k904noroi\\\",0,null],[47961808,\\\"barrierstatueoftheinferno\\\",0,null],[48626373,\\\"kashtiraariseheart\\\",0,null],[50277355,\\\"crosssheep\\\",0,null],[50588353,\\\"crystronhalqifibrax\\\",0,null],[50954680,\\\"crystalwingsynchrodragon\\\",0,null],[51858306,\\\"eclipsewyvern\\\",0,null],[52340444,\\\"skystrikermechahornetdrones\\\",1,null],[52352005,\\\"xxsabergottoms\\\",0,null],[52653092,\\\"numbers0utopiczexal\\\",0,null],[52687916,\\\"trishuladragonoftheicebarrier\\\",0,null],[53334471,\\\"gozenmatch\\\",0,null],[54447022,\\\"soulcharge\\\",0,null],[54719828,\\\"number16shockmaster\\\",0,null],[55144522,\\\"potofgreed\\\",0,null],[55204071,\\\"gimmickpuppetnightmare\\\",0,null],[55623480,\\\"fairytailsnow\\\",1,null],[56910167,\\\"superdreadnoughtrailcannongustavmax\\\",1,null],[572850,\\\"tearlamentsscheiren\\\",1,null],[57421866,\\\"leveleater\\\",0,null],[57585212,\\\"selfdestructbutton\\\",0,null],[57953380,\\\"cardofsafereturn\\\",0,null],[58036229,\\\"protectcodetalker\\\",0,null],[581014,\\\"daigustoemeral\\\",1,null],[5851097,\\\"vanitysemptiness\\\",0,null],[58577036,\\\"reasoning\\\",1,null],[58820923,\\\"number95galaxyeyesdarkmatterdragon\\\",0,null],[58921041,\\\"antispellfragrance\\\",0,null],[59509952,\\\"archlordkristya\\\",0,null],[59537380,\\\"guardragonagarpain\\\",0,null],[59581480,\\\"elfnotetinia\\\",0,null],[59750328,\\\"cardofdemise\\\",1,null],[59859086,\\\"splashmage\\\",0,null],[59934749,\\\"isoldetwotalesofthenobleknights\\\",0,null],[60682203,\\\"coldwave\\\",0,null],[61049315,\\\"naturiarosewhip\\\",0,null],[6153210,\\\"ketudracotail\\\",1,null],[61665245,\\\"summonsorceress\\\",1,null],[61740673,\\\"imperialorder\\\",0,null],[62242678,\\\"hotreddragonarchfiendkingcalamity\\\",0,null],[62320425,\\\"agidotheancientsentinel\\\",0,null],[63101919,\\\"tempestmagician\\\",0,null],[63504681,\\\"number86heroicchampionrhongomyniad\\\",0,null],[63542003,\\\"keldothesacredprotector\\\",1,null],[63789924,\\\"smokegrenadeofthethief\\\",0,null],[64697231,\\\"trapdustshoot\\\",0,null],[65330383,\\\"knightmaregryphon\\\",0,null],[65681983,\\\"crossoutdesignator\\\",0,null],[66011101,\\\"number60dugaresthetimeless\\\",0,null],[6637331,\\\"bystialdruiswurm\\\",1,null],[66730191,\\\"sangenkaimen\\\",1,null],[66957584,\\\"infernitylauncher\\\",1,null],[67115133,\\\"radianttyphoonchant\\\",1,null],[6728559,\\\"archnemesesprotos\\\",0,null],[67616300,\\\"chickengame\\\",1,null],[68462976,\\\"secretvillageofthespellcasters\\\",0,null],[69015963,\\\"cyberstein\\\",0,null],[69072185,\\\"amorphagegoliath\\\",0,null],[69170557,\\\"numberc40gimmickpuppetofdarkstrings\\\",1,null],[69243953,\\\"butterflydaggerelma\\\",0,null],[69272449,\\\"malisspwhiterabbit\\\",1,null],[70369116,\\\"predaplantverteanaconda\\\",0,null],[70636044,\\\"varudrasthefinalbringeroftheendtimes\\\",0,null],[70903634,\\\"rightarmoftheforbiddenone\\\",1,null],[71344451,\\\"slashdraw\\\",1,null],[71650854,\\\"magicalmidbreakerfield\\\",1,null],[71818935,\\\"moonoftheclosedheaven\\\",0,null],[72330894,\\\"simorghbirdofsovereignty\\\",0,null],[72537897,\\\"obedienceschooled\\\",1,null],[72892473,\\\"carddestruction\\\",1,null],[73356503,\\\"barrierstatueofthestormwinds\\\",0,null],[73468603,\\\"setrotation\\\",1,null],[73539069,\\\"strikerdragon\\\",1,null],[73628505,\\\"terraforming\\\",1,null],[7375867,\\\"dracotailmululu\\\",1,null],[7394770,\\\"brilliantfusion\\\",1,null],[74078255,\\\"tearlamentsmerrli\\\",1,null],[74191942,\\\"painfulchoice\\\",0,null],[74586817,\\\"psyframelordomega\\\",0,null],[74997493,\\\"saryujaskulldread\\\",0,null],[75003700,\\\"dracotaillukias\\\",2,null],[75433814,\\\"number40gimmickpuppetofstrings\\\",1,null],[75500286,\\\"goldsarcophagus\\\",1,null],[75732622,\\\"grindergolem\\\",0,null],[7594154,\\\"zennasdeceivingdollmaidens\\\",0,null],[76375976,\\\"mysticmine\\\",0,null],[76794549,\\\"astrographsorcerer\\\",1,null],[78706415,\\\"fiberjar\\\",0,null],[78872731,\\\"zoodiacratpier\\\",1,null],[7902349,\\\"leftarmoftheforbiddenone\\\",1,null],[79559912,\\\"dddwavehighkingcaesar\\\",0,null],[79571449,\\\"gracefulcharity\\\",0,null],[79606837,\\\"heraldofthearclight\\\",0,null],[80181649,\\\"acasefork9\\\",1,null],[80237445,\\\"artifactmjollnir\\\",0,null],[80453041,\\\"phantomofyubel\\\",1,null],[8124921,\\\"rightlegoftheforbiddenone\\\",1,null],[82732705,\\\"skilldrain\\\",1,null],[83152482,\\\"unioncarrier\\\",0,null],[83326048,\\\"dimensionalbarrier\\\",0,null],[84211599,\\\"potofprosperity\\\",1,null],[84636823,\\\"spellcanceller\\\",0,null],[84815190,\\\"baronnedefleur\\\",0,null],[85115440,\\\"zoodiacbroadbull\\\",0,null],[85243784,\\\"linkross\\\",0,null],[85602018,\\\"lastwill\\\",0,null],[86148577,\\\"guardragonelpy\\\",0,null],[8633261,\\\"iceryzeal\\\",2,null],[87639778,\\\"harpiesfeatherstorm\\\",0,null],[87746184,\\\"albionthebrandeddragon\\\",0,null],[88071625,\\\"thetyrantneptune\\\",0,null],[88581108,\\\"truekingofallcalamities\\\",0,null],[89023486,\\\"originalsinfulspoilssnakeeye\\\",0,null],[8903700,\\\"djinnreleaserofrituals\\\",0,null],[89997728,\\\"toontableofcontents\\\",1,null],[90846359,\\\"rivalryofwarlords\\\",0,null],[90884403,\\\"phantasmallordultimitlbishbaalkin\\\",0,null],[90953320,\\\"tghyperlibrarian\\\",1,null],[91258852,\\\"spyralmasterplan\\\",0,null],[91500017,\\\"toonbookmark\\\",1,null],[91623717,\\\"chainstrike\\\",1,null],[91800273,\\\"dimensionshifter\\\",0,null],[91810826,\\\"tenpaidragonchundra\\\",1,null],[92731385,\\\"tearlamentskitkallos\\\",0,null],[93016201,\\\"royaloppression\\\",0,null],[93156774,\\\"vanquishsoulholliesue\\\",1,null],[93369354,\\\"fishborgblaster\\\",0,null],[93946239,\\\"intothevoid\\\",1,null],[94689206,\\\"blockdragon\\\",0,null],[95308449,\\\"finalcountdown\\\",1,null],[95454996,\\\"malissqwhitebinder\\\",0,null],[95474755,\\\"number89diablosisthemindhacker\\\",0,null],[97462632,\\\"griffoh\\\",1,null],[97631303,\\\"magicianssouls\\\",0,null],[98095162,\\\"curiousthelightsworndominion\\\",0,null],[99243014,\\\"synchroovertake\\\",1,null],[99266988,\\\"chaosspace\\\",1,null],[9929398,\\\"blackwinggofuthevagueshadow\\\",0,null],[99937011,\\\"mudoratheswordoracle\\\",1,null],[null,\\\"apollousabowofthegoddess\\\",0,null],[null,\\\"bonfire\\\",1,null],[null,\\\"calledbythegrave\\\",0,null],[null,\\\"drolllockbird\\\",1,null],[null,\\\"exodiatheforbiddenone\\\",1,null],[null,\\\"foolishburial\\\",1,null],[null,\\\"harpiesfeatherduster\\\",1,null],[null,\\\"malissinunderground\\\",2,null],[null,\\\"monsterreborn\\\",1,null],[null,\\\"number41bagooskatheterriblytiredtapir\\\",0,null],[null,\\\"oneforone\\\",1,null],[null,\\\"perfectronhydradrivedragon\\\",1,null],[null,\\\"reinforcementofthearmy\\\",1,null],[null,\\\"skystrikermobilizeengage\\\",2,null],[null,\\\"sunavalondryas\\\",1,null],[null,\\\"sunvinehealer\\\",1,null],[null,\\\"ultimateoffering\\\",0,null],[null,\\\"yummysnatchy\\\",1,null]]}\"}}",
+        "ocg": "{\"format\":\"ocg\",\"version\":\"2026-10-01\",\"date\":\"2026-10-01\",\"month\":\"2026-10\",\"precision\":\"DAY\",\"mode\":\"BLACKLIST\",\"source\":\"https://www.yugioh-card.com/japan/event/limitregulation/?list=202610\",\"rows\":[[1041278,\"brandedexpulsion\",0,null],[10966439,\"marshmaoyummy\",1,null],[11110587,\"thatgrasslooksgreener\",1,null],[11384280,\"cannonsoldier\",0,null],[13597785,\"elfnotelucina\",1,null],[14702066,\"cannonsoldiermk2\",0,null],[1475311,\"allureofdarkness\",1,null],[15341821,\"dandylion\",0,null],[16387555,\"kewltunecue\",1,null],[16923472,\"winduphunter\",0,null],[17178486,\"lifeequalizer\",0,null],[17209452,\"kewltunerotary\",1,null],[17266660,\"heraldoforangelight\",1,null],[17375316,\"confiscation\",0,null],[1845204,\"instantfusion\",1,null],[19613556,\"heavystorm\",1,null],[20292186,\"artifactscythe\",0,null],[20663556,\"substitoad\",0,null],[20938824,\"malisspmarchhare\",1,null],[21044178,\"abyssdweller\",0,null],[22593417,\"topologicgumblardragon\",0,null],[23002292,\"redreboot\",1,null],[23434538,\"maxxc\",1,null],[23516703,\"summonlimit\",0,null],[23557835,\"dimensionfusion\",0,null],[23558733,\"phoenixianclusteramaryllis\",0,null],[23701465,\"primalseed\",1,null],[24094258,\"heavymetalfoeselectrumite\",1,null],[24207889,\"therecanbeonlyone\",1,null],[25661743,\"prohibitedpowerpatronportalterminus\",1,null],[25926710,\"kelbektheancientvanguard\",0,null],[27174286,\"returnfromthedifferentdimension\",0,null],[27381364,\"sprightelf\",0,null],[27552504,\"beatriceladyoftheeternal\",0,null],[27970830,\"gatewayofthesix\",1,null],[28566710,\"lastturn\",0,null],[28642461,\"k966ajokul\",1,null],[29302858,\"vanquishsoulrazen\",1,null],[30271097,\"thefallenthevirtuous\",2,null],[30336082,\"sangensummoning\",1,null],[3040496,\"chaosrulerthechaoticmagicaldragon\",0,null],[31423101,\"divineswordphoenixblade\",0,null],[32061192,\"malisspdormouse\",1,null],[32548318,\"rahudracotail\",1,null],[32723153,\"magicalexplosion\",0,null],[32731036,\"thebystiallubellion\",1,null],[3280747,\"sixthsense\",0,null],[32909498,\"kashtirafenrir\",0,null],[33782437,\"onedayofpeace\",1,null],[33854624,\"bystialmagnamhut\",1,null],[34022970,\"extryzeal\",1,null],[34086406,\"lavalvalchain\",0,null],[34206604,\"magicalscientist\",0,null],[34906152,\"massdriver\",0,null],[34945480,\"outerentityazathot\",0,null],[35059553,\"kaisercolosseum\",0,null],[35726888,\"foolishburialgoods\",2,null],[35772782,\"number67pairadicesmasher\",0,null],[35844557,\"swordryzeal\",1,null],[3679218,\"knightmaremermaid\",0,null],[37961969,\"tearlamentshavnis\",1,null],[38273745,\"evilswarmouroboros\",0,null],[38814750,\"psyframegeargamma\",1,null],[40366667,\"dominusimpulse\",2,null],[41420027,\"solemnjudgment\",1,null],[41482598,\"mirageofnightmare\",0,null],[42703248,\"gianttrunade\",0,null],[42829885,\"theforcefulsentry\",0,null],[43262273,\"appointeroftheredlotus\",1,null],[43387895,\"supremekingdragonstarvingvenom\",0,null],[44362883,\"brandedfusion\",1,null],[44519536,\"leftlegoftheforbiddenone\",1,null],[44763025,\"delinquentduo\",0,null],[44910027,\"victorydragon\",0,null],[45171524,\"mitsurugiprayers\",1,null],[48130397,\"superpolymerization\",2,null],[4928565,\"tearlamentskashtira\",1,null],[50588353,\"crystronhalqifibrax\",0,null],[52119435,\"geonatortransverser\",0,null],[52340444,\"skystrikermechahornetdrones\",1,null],[52653092,\"numbers0utopiczexal\",0,null],[53334471,\"gozenmatch\",1,null],[54447022,\"soulcharge\",0,null],[54719828,\"number16shockmaster\",0,null],[55144522,\"potofgreed\",0,null],[572850,\"tearlamentsscheiren\",1,null],[57421866,\"leveleater\",0,null],[57953380,\"cardofsafereturn\",0,null],[5851097,\"vanitysemptiness\",0,null],[58820923,\"number95galaxyeyesdarkmatterdragon\",0,null],[58921041,\"antispellfragrance\",1,null],[59537380,\"guardragonagarpain\",0,null],[59581480,\"elfnotetinia\",1,null],[59859086,\"splashmage\",0,null],[60682203,\"coldwave\",0,null],[60764609,\"fiendsmithengraver\",1,null],[61049315,\"naturiarosewhip\",0,null],[6153210,\"ketudracotail\",1,null],[61740673,\"imperialorder\",0,null],[62242678,\"hotreddragonarchfiendkingcalamity\",0,null],[62320425,\"agidotheancientsentinel\",0,null],[63101919,\"tempestmagician\",0,null],[63504681,\"number86heroicchampionrhongomyniad\",0,null],[63542003,\"keldothesacredprotector\",1,null],[63789924,\"smokegrenadeofthethief\",0,null],[64697231,\"trapdustshoot\",0,null],[65681983,\"crossoutdesignator\",1,null],[6602300,\"blazefenixtheburningbombardmentbird\",1,null],[6637331,\"bystialdruiswurm\",1,null],[66730191,\"sangenkaimen\",1,null],[68059897,\"malissqredransom\",0,null],[68304193,\"kashtiraunicorn\",1,null],[68462976,\"secretvillageofthespellcasters\",1,null],[69015963,\"cyberstein\",0,null],[69243953,\"butterflydaggerelma\",0,null],[70369116,\"predaplantverteanaconda\",0,null],[70828912,\"prematureburial\",1,null],[70903634,\"rightarmoftheforbiddenone\",1,null],[71818935,\"moonoftheclosedheaven\",0,null],[72537897,\"obedienceschooled\",0,null],[72892473,\"carddestruction\",1,null],[73356503,\"barrierstatueofthestormwinds\",0,null],[73468603,\"setrotation\",1,null],[73628505,\"terraforming\",1,null],[7375867,\"dracotailmululu\",1,null],[7394770,\"brilliantfusion\",1,null],[74078255,\"tearlamentsmerrli\",1,null],[74191942,\"painfulchoice\",0,null],[74586817,\"psyframelordomega\",0,null],[7477101,\"seventhtachyon\",1,null],[75433814,\"number40gimmickpuppetofstrings\",1,null],[75500286,\"goldsarcophagus\",1,null],[75732622,\"grindergolem\",0,null],[76375976,\"mysticmine\",0,null],[77103950,\"primevalplanetperlereino\",2,null],[77679716,\"superheavysamuraisoulbreakerarmor\",0,null],[78058681,\"kewltunesynchro\",1,null],[78706415,\"fiberjar\",0,null],[78872731,\"zoodiacratpier\",2,null],[7902349,\"leftarmoftheforbiddenone\",1,null],[79571449,\"gracefulcharity\",0,null],[79606837,\"heraldofthearclight\",1,null],[79875176,\"tooncannonsoldier\",0,null],[80453041,\"phantomofyubel\",1,null],[80845034,\"wantedseekerofsinfulspoils\",1,null],[8124921,\"rightlegoftheforbiddenone\",1,null],[82732705,\"skilldrain\",1,null],[83152482,\"unioncarrier\",0,null],[83326048,\"dimensionalbarrier\",1,null],[84211599,\"potofprosperity\",1,null],[84749824,\"solemnwarning\",2,null],[85115440,\"zoodiacbroadbull\",0,null],[85243784,\"linkross\",0,null],[85602018,\"lastwill\",0,null],[86148577,\"guardragonelpy\",0,null],[8633261,\"iceryzeal\",1,null],[87639778,\"harpiesfeatherstorm\",0,null],[88071625,\"thetyrantneptune\",0,null],[88581108,\"truekingofallcalamities\",0,null],[8903700,\"djinnreleaserofrituals\",0,null],[89392810,\"kewltunereco\",1,null],[89997728,\"toontableofcontents\",1,null],[90241276,\"snakeeyespoplar\",2,null],[90361010,\"superheavysamuraisoulpiercer\",2,null],[90846359,\"rivalryofwarlords\",1,null],[90953320,\"tghyperlibrarian\",1,null],[91800273,\"dimensionshifter\",0,null],[91810826,\"tenpaidragonchundra\",1,null],[91869203,\"amazonessarcher\",0,null],[92107604,\"runickfountain\",1,null],[92248362,\"k917izuna\",2,null],[92731385,\"tearlamentskitkallos\",0,null],[93016201,\"royaloppression\",0,null],[93156774,\"vanquishsoulholliesue\",1,null],[93369354,\"fishborgblaster\",0,null],[94689206,\"blockdragon\",1,null],[95727991,\"catapultturtle\",0,null],[9674034,\"snakeeyeash\",1,null],[98567237,\"fiendsmithstract\",1,null],[99243014,\"synchroovertake\",1,null],[9929398,\"blackwinggofuthevagueshadow\",0,null],[99937011,\"mudoratheswordoracle\",1,null],[null,\"apollousabowofthegoddess\",0,null],[null,\"ashblossomjoyousspring\",2,null],[null,\"bonfire\",1,null],[null,\"calledbythegrave\",0,null],[null,\"drolllockbird\",1,null],[null,\"exodiatheforbiddenone\",1,null],[null,\"foolishburial\",1,null],[null,\"harpiesfeatherduster\",1,null],[null,\"monsterreborn\",1,null],[null,\"number41bagooskatheterriblytiredtapir\",0,null],[null,\"oneforone\",1,null],[null,\"perfectronhydradrivedragon\",1,null],[null,\"perfecttoonworld\",1,null],[null,\"potofextravagance\",2,null],[null,\"prepreparationofrites\",1,null],[null,\"reinforcementofthearmy\",1,null],[null,\"skystrikermobilizeengage\",2,null],[null,\"splittleknight\",1,null],[null,\"ultimateoffering\",0,null],[null,\"yummysnatchy\",1,null]]}",
+        "master": null,
+        "duelLinksSpeed": null,
+        "duelLinksRush": null,
+        "rush": null,
+        "speedDuel": "{\"format\":\"speedDuel\",\"version\":\"NO_GENERAL_LIST\",\"date\":null,\"month\":null,\"precision\":null,\"mode\":\"BLACKLIST\",\"source\":\"https://www.yugioh-card.com/en/downloads/penalty_guide/Speed_Duel_Addendum_1.2_KDE-US.pdf\",\"rows\":[],\"noGeneralList\":true}",
+        "goat": null,
+        "timeWizard": null
+      },
+      "snapshotReloadExact": true,
+      "toolsAccessible": true,
+      "anchorDifferences": {
+        "#comboWorkbench": {
+          "reference": {
+            "x": 5,
+            "y": 2750.1875,
+            "w": 1430,
+            "h": 568.09375
+          },
+          "candidate": {
+            "x": 5,
+            "y": 2750.1875,
+            "w": 1430,
+            "h": 555.046875
+          }
+        },
+        "#comboVisualTop5": {
+          "reference": {
+            "x": 16,
+            "y": 3423.28125,
+            "w": 1408,
+            "h": 66.140625
+          },
+          "candidate": {
+            "x": 16,
+            "y": 3395.234375,
+            "w": 1408,
+            "h": 66.140625
+          }
+        },
+        "#comboEndBoard": {
+          "reference": {
+            "x": 16,
+            "y": 3554.421875,
+            "w": 1408,
+            "h": 92.140625
+          },
+          "candidate": {
+            "x": 16,
+            "y": 3526.375,
+            "w": 1408,
+            "h": 92.140625
+          }
+        },
+        "#ygoLab": {
+          "reference": {
+            "x": 5,
+            "y": 3679.5625,
+            "w": 1430,
+            "h": 285
+          },
+          "candidate": {
+            "x": 5,
+            "y": 3651.515625,
+            "w": 1430,
+            "h": 285
+          }
+        }
+      }
+    },
+    "390": {
+      "anchors": {
+        ".header": {
+          "x": 4,
+          "y": 4,
+          "w": 382,
+          "h": 82
+        },
+        ".top": {
+          "x": 4,
+          "y": 89,
+          "w": 382,
+          "h": 2788.21875
+        },
+        "#name": {
+          "x": 18,
+          "y": 157,
+          "w": 252,
+          "h": 32
+        },
+        ".formats": {
+          "x": 18,
+          "y": 210,
+          "w": 252,
+          "h": 108
+        },
+        "#archetypeDropdown": {
+          "x": 18,
+          "y": 325,
+          "w": 252,
+          "h": 314
+        },
+        "#date": {
+          "x": 28,
+          "y": 599,
+          "w": 232,
+          "h": 32
+        },
+        "#mainYdkStatus": {
+          "x": 28,
+          "y": 738,
+          "w": 232,
+          "h": 37.78125
+        },
+        "#alpha306LoadDeck": {
+          "x": 34,
+          "y": 860.78125,
+          "w": 220,
+          "h": 34
+        },
+        ".scoreHead": {
+          "x": 294,
+          "y": 91,
+          "w": 89.984375,
+          "h": 168
+        },
+        "#composition": {
+          "x": 308,
+          "y": 772,
+          "w": 61.984375,
+          "h": 115
+        },
+        ".radarBox": null,
+        ".bottom": null,
+        "#catalog": {
+          "x": 16,
+          "y": 3155.21875,
+          "w": 358,
+          "h": 280
+        },
+        "#deckList": {
+          "x": 16,
+          "y": 3483.21875,
+          "w": 358,
+          "h": 360
+        },
+        "#comboWorkbench": {
+          "x": 5,
+          "y": 4342.21875,
+          "w": 380,
+          "h": 865.234375
+        },
+        "#comboVisualTop5": {
+          "x": 16,
+          "y": 5357.453125,
+          "w": 358,
+          "h": 86.28125
+        },
+        "#comboEndBoard": {
+          "x": 16,
+          "y": 5523.734375,
+          "w": 358,
+          "h": 112.28125
+        },
+        "#ygoLab": {
+          "x": 5,
+          "y": 5669.015625,
+          "w": 380,
+          "h": 285
+        }
+      },
+      "toolsOpen": false,
+      "bodyWidth": 390,
+      "toolsAccessible": true,
+      "anchorDifferences": {
+        "#comboWorkbench": {
+          "reference": {
+            "x": 5,
+            "y": 4342.21875,
+            "w": 380,
+            "h": 799.28125
+          },
+          "candidate": {
+            "x": 5,
+            "y": 4342.21875,
+            "w": 380,
+            "h": 865.234375
+          }
+        },
+        "#comboVisualTop5": {
+          "reference": {
+            "x": 16,
+            "y": 5291.5,
+            "w": 358,
+            "h": 86.28125
+          },
+          "candidate": {
+            "x": 16,
+            "y": 5357.453125,
+            "w": 358,
+            "h": 86.28125
+          }
+        },
+        "#comboEndBoard": {
+          "reference": {
+            "x": 16,
+            "y": 5442.78125,
+            "w": 358,
+            "h": 112.28125
+          },
+          "candidate": {
+            "x": 16,
+            "y": 5523.734375,
+            "w": 358,
+            "h": 112.28125
+          }
+        },
+        "#ygoLab": {
+          "reference": {
+            "x": 5,
+            "y": 5588.0625,
+            "w": 380,
+            "h": 285
+          },
+          "candidate": {
+            "x": 5,
+            "y": 5669.015625,
+            "w": 380,
+            "h": 285
+          }
+        }
+      }
+    }
+  },
+  "errors": []
+}

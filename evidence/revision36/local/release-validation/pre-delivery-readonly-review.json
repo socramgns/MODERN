@@ -1,0 +1,221 @@
+{
+  "schema": "ygo-r36-pre-delivery-readonly-review/v1",
+  "checkedAt": "2026-12-16T17:23:39.466722+00:00",
+  "scope": "STATIC_READONLY_PRE_DELIVERY_AUDIT_NOT_FINAL_ACCEPTANCE",
+  "reviewChecksPass": true,
+  "finalAcceptance": false,
+  "sourceCommit": "76b0a196f0463a87bf9f248947db6df8aadf5268",
+  "sourceBranch": "entrega/analizador-yugioh-estable36",
+  "runId": 49732282826,
+  "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+  "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+  "bytes": 9474232,
+  "sourceConfigSha256": "19db9e48d25479d8bd015ddd0795853939a8f854785b191627f649dd37094197",
+  "rootReviewSha256": "9db40e423af9e493d677a0bf80162356fda5b792324c8981aa3719f006568791",
+  "reviewedFilesSha256": {
+    "finalize-docs.py": "d40aa7e8be6dbf85a6ca80cf701e6cc815f76d0b631490a55b74b095c5e05153",
+    "finish-accepted.py": "3eeffbbd483c07e49b5a8a6f10c96d9e339fc32704986752ac9bfa4ecaa5fa8b",
+    "backup-project.py": "6a989768168a56c0ec0f3e80333a71f21d3df7c15bd757bc8d775ce8a8e1ef7f",
+    "finalizer-preparation-review.json": "fe97e7249448fba907a2c03c0c2e30d1f4afa6e5cad4fcf9d9e0cdb0ba62a002",
+    "finish-backup-preparation-review.json": "a3e1b2851455fb87c0576a6e52fcfa3e4e8cfc9da26a82891d234c61dea3decf",
+    "await-finish.py": "8e6526f3a3a6fabeaf4c08b32e0077ba710c360769ab9880917982b75417ecfa"
+  },
+  "mutatorSha256": {
+    "finalize-docs.py": "d40aa7e8be6dbf85a6ca80cf701e6cc815f76d0b631490a55b74b095c5e05153",
+    "finish-accepted.py": "3eeffbbd483c07e49b5a8a6f10c96d9e339fc32704986752ac9bfa4ecaa5fa8b",
+    "backup-project.py": "6a989768168a56c0ec0f3e80333a71f21d3df7c15bd757bc8d775ce8a8e1ef7f"
+  },
+  "priorBackupGuardsSha256": "9a82ea5ed2ba738033826a978c744b70ef9fbfc9f4894befa8a3dbab070aba8b",
+  "checks": [
+    {
+      "name": "exact_root_review_expected_cfg",
+      "pass": true
+    },
+    {
+      "name": "exact_six_root_reviewed_files",
+      "pass": true
+    },
+    {
+      "name": "exact_finalizer_preparation_hash",
+      "pass": true
+    },
+    {
+      "name": "exact_finish_backup_preparation_hashes",
+      "pass": true
+    },
+    {
+      "name": "reviews_artifact_tuple_matches_cfg",
+      "pass": true
+    },
+    {
+      "name": "publication_helpers_and_parent_review_hashes_match",
+      "pass": true
+    },
+    {
+      "name": "five_programs_ast_parse_without_import_execution",
+      "pass": true
+    },
+    {
+      "name": "three_mutators_use_no_optimizable_assert",
+      "pass": true
+    },
+    {
+      "name": "manual_contract_review_seven_gates_before_mutations",
+      "pass": true,
+      "detail": "Source and AST inspection: finalizer/finish/backup require seven identity-bound reports, main138/native controls, diag14x3/nativefile, real live reload, frozen/rebuild detail, exact feed and eight downloads with all ten nullable policy states; no mutation helpers imported or executed."
+    },
+    {
+      "name": "manual_contract_review_one_shot_preservation_publication_recovery",
+      "pass": true,
+      "detail": "Source inspection: preexisting targets refused; docs-only staging/push verified; exact R35 predecessor and sixteen guards checked before/after; exclusive backup creation and recovery/fsck/per-tracked-file verification precede promotion and delivery receipt; source/cfg/gate bytes rechecked."
+    },
+    {
+      "name": "release_exact_clean_source",
+      "pass": true,
+      "detail": {
+        "head": "76b0a196f0463a87bf9f248947db6df8aadf5268",
+        "branch": "entrega/analizador-yugioh-estable36",
+        "status": ""
+      }
+    },
+    {
+      "name": "main_exact_clean_accepted_r35",
+      "pass": true,
+      "detail": {
+        "head": "6422a94d89cdd7d6f16b46368779e699fefe0686",
+        "branch": "entrega/analizador-yugioh-estable35",
+        "status": ""
+      }
+    },
+    {
+      "name": "global_and_canonical_html_exact_r35_0644",
+      "pass": true
+    },
+    {
+      "name": "candidate_html_exact_0644",
+      "pass": true
+    },
+    {
+      "name": "all_one_shot_targets_and_temps_absent",
+      "pass": true,
+      "detail": [
+        "/workspace/r36-release-validation/documentation-finalized.json",
+        "/workspace/r36-release-validation/delivery-receipt.json",
+        "/workspace/r36-release-validation/canonical-promotion.json",
+        "/workspace/yugioh-respaldos/estable36",
+        "/workspace/yugioh-respaldos/estable36-preparando",
+        "/workspace/yugioh-respaldos/estable36-receipt.json",
+        "/workspace/Analizador_YuGiOh_R36.html",
+        "/workspace/Analizador_YuGiOh.html.r36-final-tmp",
+        "/workspace/Analizador_YuGiOh_R36.html.r36-final-tmp",
+        "/workspace/MODERN-r36/docs/CAMBIOS_REVISION36.md",
+        "/workspace/MODERN-r36/evidence/revision36/index.json"
+      ]
+    },
+    {
+      "name": "cfg_not_started",
+      "pass": true
+    },
+    {
+      "name": "prior_guard_receipt_exact",
+      "pass": true
+    },
+    {
+      "name": "sixteen_prior_accepted_backup_files_intact",
+      "pass": true
+    },
+    {
+      "name": "main_ci_receipt_exact_source_run_and_138groups",
+      "pass": true
+    },
+    {
+      "name": "observed_main_run_source_branch_success_and_jobs",
+      "pass": true
+    },
+    {
+      "name": "proof_and_frozen_bind_cfg",
+      "pass": true
+    },
+    {
+      "name": "frozen_rebuild_checks_all_true",
+      "pass": true
+    },
+    {
+      "name": "independent_source_subreview",
+      "pass": true,
+      "detail": "Separate read-only reviewer confirmed 373 proof paths vs worktree/immutable Git/isolated tree with zero discrepancies, 230 build inputs, same e130 fingerprint across three trees, five HTML instances exact c6ab/9474232, generated manifest exact isolated/receipt, 14 allowed changes and 9 historical records exact. candidate-build.json retains truthful prior PENDING preparation; source.json is authoritative BOUND."
+    },
+    {
+      "name": "seven_existing_gate_receipts_report_pass_bound",
+      "pass": true
+    },
+    {
+      "name": "download_eight_and_ten_nullable_states_preserved",
+      "pass": true
+    },
+    {
+      "name": "documentation_limits_preserved_in_reviewed_programs",
+      "pass": true,
+      "detail": "29/32 criteria; C29/C30/C31 OPEN; score STRUCTURAL_PROVISIONAL; assistive/physical NOT_RUN; no overall percentage acceptance claim. Alpha1285, tools under gear, failed same-binding publication retains hand/setup and true changes clear state are documented; core costs/effects outside finish scope."
+    }
+  ],
+  "blockingFindings": [],
+  "gateReceiptsObserved": [
+    {
+      "path": "ci/acceptance.json",
+      "sha256": "ae468028c4d2ea2f6823c5960b6c204e32eb6061cdb327c3ead16a0562173140",
+      "reportedPass": true,
+      "identityMatches": true
+    },
+    {
+      "path": "diagnostic/acceptance.json",
+      "sha256": "36a5735d276dab50077a3c77c3f99a8c6ce6263f0c0fa731fe0dbdc60db86a9e",
+      "reportedPass": true,
+      "identityMatches": true
+    },
+    {
+      "path": "live-technical-data.json",
+      "sha256": "1d306ebc9289467b4e1fa3e58b66b2719d703f01e57c863517baa3e8cd078a1c",
+      "reportedPass": true,
+      "identityMatches": true
+    },
+    {
+      "path": "frozen-source-review.json",
+      "sha256": "30b3aafc59ae46d6da5920eb522475ed29a8a455e79ad0f0f3b914d1112a0213",
+      "reportedPass": true,
+      "identityMatches": true
+    },
+    {
+      "path": "reproducible-build.json",
+      "sha256": "57a5537d6fb860ccbe7eed6aeccebe99d581c43df7d5d0edaa05c199ae7f2697",
+      "reportedPass": true,
+      "identityMatches": true
+    },
+    {
+      "path": "release/published-feed/receipt.json",
+      "sha256": "b55454ec5d0d03874ef319dee94e2c0c487f1cd841c1b04780a8ecf068adcdf2",
+      "reportedPass": true,
+      "identityMatches": true
+    },
+    {
+      "path": "release/live-program-download/receipt.json",
+      "sha256": "6efe34cbb24f930344c486ba70dbeaf079604585324cde91ed052a065c03eceb",
+      "reportedPass": true,
+      "identityMatches": true
+    }
+  ],
+  "execution": {
+    "mutationHelpersExecuted": false,
+    "mutationHelpersImported": false,
+    "suitesExecuted": false,
+    "networkUsed": false,
+    "gitMutationsPerformed": false,
+    "repositoryGlobalHtmlOrBackupsModified": false,
+    "onlyWrittenPath": "/workspace/r36-release-validation/pre-delivery-readonly-review.json"
+  },
+  "limitations": [
+    "Read-only observations and static review do not perform delivery or replace seven-gate validation in the approved finish program.",
+    "Root must run the reviewed one-shot finish only against unchanged approved bytes; partial execution must be inspected.",
+    "Remote full raw CI report was not downloaded or digest recomputed; exact observed metadata and compact native-control receipt were reviewed."
+  ]
+}

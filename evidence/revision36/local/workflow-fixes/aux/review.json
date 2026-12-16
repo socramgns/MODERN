@@ -1,0 +1,34 @@
+{
+  "schema": "ygo-r36-aux-workflow-fix/v1",
+  "pass": true,
+  "scope": "WORKFLOW_TEST_ADAPTATION_ONLY",
+  "headAtRun": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+  "worktreeTestEditsUncommitted": true,
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "failuresReproduced": true,
+  "beforeReceipt": "before/receipt.json",
+  "afterReceipt": "after/receipt.json",
+  "assertionsPreserved": true,
+  "accessibilityChecks": 15,
+  "accessibilityAllChecksPass": true,
+  "supportedSearchCandidateCount": 5,
+  "supportedSearchUiLines": 5,
+  "pageErrors": {
+    "accessibility": [],
+    "supported": []
+  },
+  "appFilesChangedByAgent": false,
+  "htmlChangedByAgent": false,
+  "gitCommitCreated": false,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "testFiles": {
+    "tests/accessibility_updates_r26.py": "c9d40b9d824fe5623264bfc724bf5045d35b655d085beb31cb6b063ef0c50194",
+    "tests/supported_search_probe.py": "8c903b1ea5adead949ba14ddd7d8846a88d70e4f2e81190994249040f86bb01a"
+  },
+  "causes": {
+    "accessibility_updates_r26": "Disabled reasons are generated for visible controls only; opening native options exposes controls before original audit.",
+    "supported_search": "Panel visibility wait timed out while native options closed; open options through existing sync helper before visibility wait."
+  }
+}

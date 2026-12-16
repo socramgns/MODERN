@@ -1,0 +1,36 @@
+{
+  "pass": false,
+  "complete": true,
+  "suites": [
+    {
+      "name": "examples",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 26.58
+    },
+    {
+      "name": "keyboard",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 17.44
+    },
+    {
+      "name": "a11y",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 16.76
+    },
+    {
+      "name": "traditional",
+      "pass": false,
+      "returncode": 1,
+      "seconds": 42.09
+    },
+    {
+      "name": "ui_persistence",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 34.94
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "ygo-r36-webkit-fixture-investigation/v1",
+  "reviewCompleted": true,
+  "sourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "scope": "READ_ONLY_SOURCE_REVIEW_AND_PUBLIC_API_COUNTEREXAMPLE_NOT_FIX_OR_RELEASE_ACCEPTANCE",
+  "failureDiagnosticRunId": 49689673408,
+  "failurePhase": "FIXTURE_WAIT",
+  "failureEngine": "webkit",
+  "remoteWebkitFailureReproducedLocally": false,
+  "sourceFilesModified": false,
+  "testFilesModified": false,
+  "newRemoteCIExecuted": false,
+  "browserEngineObserved": "154.0.8037.57",
+  "nativeChromiumImports": 3,
+  "naturalChromiumImportsPreservedOpening": 3,
+  "applicationApisReplaced": false,
+  "servedHtmlBytesModified": false,
+  "controlledReproduction": {
+    "reproductionConfirmed": true,
+    "applicationBehaviourCorrect": false,
+    "fullBeforeAfterBindingEqual": true,
+    "initialOpening": [
+      86120751,
+      23771716,
+      47372349,
+      97127906,
+      70924884
+    ],
+    "finalOpening": [],
+    "publishingBefore": false,
+    "publishingWhenRefreshing": true,
+    "publishingAfter": false,
+    "allProviderAttemptsFailedPreservingPreviousSnapshots": false,
+    "pageErrors": [],
+    "publicActions": [
+      "YGOUpdates.configure({automatic:false})",
+      "native input selects examples/Arquetipo_Invoked.json",
+      "YGOUpdates.check({force:true,catalogue:false,formats:true,application:false})",
+      "YGOUIState.sync() during native ygo-updates-status event with isPublishing=true"
+    ],
+    "transport": "Native private HTTP main document; every foreign request aborted, no fulfilled remote responses or replaced providers.",
+    "sourceInjection": false,
+    "path": "/workspace/r36-fix-validation/webkit-fixture/publication-control.json",
+    "sha256": "49dbac71f9671a32a82cf571fe5d29344a4c90e110c51a0897f1f97f57bf9a8d"
+  },
+  "observedFacts": [
+    "wait_ready already awaits UIState.ready; UIState.install awaits catalog, formats and restoreSession. Awaiting formats again alone is not a missing readiness barrier.",
+    "The final YDK importer commits synchronously after its initial25ms await; mergeVerifiedTCG1124 happens before causal signature capture. No importer-local contextRevision setter or later continuation identified.",
+    "Three natural native Chromium imports kept their expected five card opening after observation. They briefly reported opening[] while publishing, and recovered after publishing.",
+    "A controlled real failed-provider check plus UI refresh during publication permanently cleared the opening despite exact equality of every full context binding before and after.",
+    "The workbench update handler clears its opening on any UI-state/catalog event while publishing, even if its signature is unchanged. R36 tier view may call UIState.sync from a MutationObserver.",
+    "Legacy pageshow/DOMContentLoaded settle and650ms banlist-link callbacks can mutate raw tables after readiness, but no observed permanent-loss event was attributed to them."
+  ],
+  "causalConclusion": "A real workbench false invalidation during unchanged-data publication is reproduced. It is a concrete candidate for the remote WebKit loss but the original remote event order is not proven.",
+  "minimalRecommendation": "In update(), handle next===state.signature separately: if publishing, abort/invalidate prior results but preserve opening/setup/context. If next differs, keep the existing full reset. Keep engine raw banlist create/replay/search validation unchanged.",
+  "requiredRegressionCoverage": [
+    "A failed provider check and UI refresh with identical binding preserves hand/setup after publication and removes prior results.",
+    "A genuine installed restriction/context change still clears hand/setup/results.",
+    "Engine tests for same-date raw banlist changes remain unchanged and pass."
+  ],
+  "files": {
+    "src/app/combo-workbench.js": "5d7b6a149fae6a2e94663d26836ab920ef745d7f6e1a78357a30f8cbf39ea971",
+    "src/app/ui-state.js": "b052086dd1c64a6d4fea43efee2916969dc8c557b9d3048cfba73f9f0c2d0004",
+    "src/app/updates.js": "20e7d9ea5d3563dac630f20b979fcece2ba64228239402f8eeac07d37f5d7d27",
+    "src/app/catalog.js": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6",
+    "src/app/formats.js": "437fdd21ec89b75273b1ac4c27da247d1c2e9ca8efc472546709ed8477da6052",
+    "src/modules/085-ygo-alpha-1216-canonical-release.js": "3687d1a10fe99cbd91b506ce3ef4dd8ebe5be7dec8f266da08e351c36fcfb6d2",
+    "tests/compatibility_browser.py": "36d1952f3a99fd546309864e5f63a16762e105d0f2e6b6f62dc2cf9301e271f8"
+  },
+  "traceSha256": "4b57bc9048ec91eedea8510361bcc1d757e7b6c5f52ce1e6bc0ab99adbd62fb9",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "acceptanceClaimed": false
+}

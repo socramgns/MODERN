@@ -1,0 +1,8 @@
+{
+  "sourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "runId": 49689673408,
+  "accepted": false,
+  "observedFailure": "WebKit FIXTURE_WAIT: deck main40 but openingempty after import; Chromium/Firefox14passed.",
+  "sameCodeDiagnosticFollowupPurpose": "Gather natural repeatability evidence; a pass alone will not establish the cause or a code fix.",
+  "applicationOrTestsChangedBeforeFollowup": false
+}

@@ -1,0 +1,3 @@
+Conservar el escenario cuando una actualización fallida mantiene los datos
+
+Durante la publicación con la misma firma se invalidan los resultados y se conserva la mano y el campo declarado. Los cambios reales de contexto mantienen el reinicio. Añade ocho controles al HTML y archiva la candidata retirada.

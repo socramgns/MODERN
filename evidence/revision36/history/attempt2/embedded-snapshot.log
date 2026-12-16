@@ -1,0 +1,42 @@
+{
+  "schema": "ygo-embedded-snapshot-r36/v1",
+  "pass": true,
+  "tests": [
+    {
+      "name": "embedded identities do not depend on legacy IDs or display names",
+      "pass": true
+    },
+    {
+      "name": "early reads defer embedded seeding until the immutable base exists",
+      "pass": true
+    },
+    {
+      "name": "an early unmarked legacy profile cannot become the permanent embedded seed",
+      "pass": true
+    },
+    {
+      "name": "ambiguous technical names retain null rather than an arbitrary hydrated ID",
+      "pass": true
+    },
+    {
+      "name": "Traditional binds to the canonical embedded parent identity",
+      "pass": true
+    },
+    {
+      "name": "later legacy rebuilds cannot change seeded identities or immutable catalogue rows",
+      "pass": true
+    },
+    {
+      "name": "an explicitly installed snapshot retains its declared IDs",
+      "pass": true
+    },
+    {
+      "name": "an independent Traditional declaration survives subsequent parent replacement",
+      "pass": true
+    },
+    {
+      "name": "unrecognized and synthetic profiles are not silently rebound",
+      "pass": true
+    }
+  ]
+}

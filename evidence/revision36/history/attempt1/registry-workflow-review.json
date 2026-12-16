@@ -1,0 +1,1335 @@
+{
+  "schema": "ygo-r36-registry-workflow-review/v1",
+  "pass": true,
+  "sourceCommit": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+  "priorSourceCommit": "993cc2bfb1d0cbf98589ddb6cc7575ff8e7a3de8",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "generatedAt": "2026-12-15T20:12:01.928960+00:00",
+  "method": "Read-only Git object and worktree comparisons; AST inspection without importing or executing the runner. Dynamic argument expressions are compared structurally without locations.",
+  "checks": [
+    {
+      "name": "source_head_matches_bound_commit",
+      "pass": true
+    },
+    {
+      "name": "frozen_runner_matches_bound_commit",
+      "pass": true,
+      "sha256": "44d2561f251636b23b0c7eec039e83a0d24e354363880e9f0daa59a9b2b67fa6"
+    },
+    {
+      "name": "r35_registry_has_134_commands",
+      "pass": true,
+      "count": 134
+    },
+    {
+      "name": "all_134_prior_commands_keep_order_and_arguments",
+      "pass": true,
+      "priorRegistryAstSha256": "2bc4bbc1aa1dc504f06adf26b488d122280e69fdd935c4653c5dc09b8a9e59e6",
+      "r36PrefixRegistryAstSha256": "2bc4bbc1aa1dc504f06adf26b488d122280e69fdd935c4653c5dc09b8a9e59e6"
+    },
+    {
+      "name": "exactly_two_expected_commands_appended",
+      "pass": true,
+      "commands": [
+        {
+          "name": "embedded_snapshot_r36",
+          "arguments": [
+            "'node'",
+            "'tests/embedded_snapshot_r36.cjs'"
+          ],
+          "astSha256": "ac0c8ee1121942bb292f6c1ca6cb3b1f385fc2f04a00feaee4808e03fe5da982"
+        },
+        {
+          "name": "reference_view_r36",
+          "arguments": [
+            "sys.executable",
+            "'tests/reference_view_r36.py'",
+            "'--url'",
+            "url"
+          ],
+          "astSha256": "c044931c158eec204ce363bd20d8190a4b1d0241e4169aabecfd290b41dcda80"
+        }
+      ]
+    },
+    {
+      "name": "r36_registry_has_136_commands",
+      "pass": true,
+      "count": 136
+    },
+    {
+      "name": "two_unregistered_artifact_groups_retained",
+      "pass": true,
+      "groups": [
+        "source_syntax",
+        "artifact_unchanged_during_tests"
+      ]
+    },
+    {
+      "name": "expected_group_count_is_138",
+      "pass": true,
+      "count": 138
+    },
+    {
+      "name": "all_workflows_byte_identical_to_r35",
+      "pass": true,
+      "files": [
+        {
+          "path": ".github/workflows/diagnose-compatibility.yml",
+          "bytes": 5684,
+          "sha256": "ab05f7dc3b5c04774db0367646366de33c78c46e2332cf39a3186104f68b975a",
+          "priorSha256": "ab05f7dc3b5c04774db0367646366de33c78c46e2332cf39a3186104f68b975a",
+          "worktreeSha256": "ab05f7dc3b5c04774db0367646366de33c78c46e2332cf39a3186104f68b975a",
+          "unchangedFromR35": true,
+          "worktreeMatchesCommit": true
+        },
+        {
+          "path": ".github/workflows/verify-html.yml",
+          "bytes": 10948,
+          "sha256": "2b556ce5a730b82bae4bb565b2de09c12b4d58a926f6b25184de7220eb207fa5",
+          "priorSha256": "2b556ce5a730b82bae4bb565b2de09c12b4d58a926f6b25184de7220eb207fa5",
+          "worktreeSha256": "2b556ce5a730b82bae4bb565b2de09c12b4d58a926f6b25184de7220eb207fa5",
+          "unchangedFromR35": true,
+          "worktreeMatchesCommit": true
+        }
+      ]
+    },
+    {
+      "name": "all_workflow_worktree_bytes_match_bound_commit",
+      "pass": true
+    },
+    {
+      "name": "verify_job_timeout_is_100_minutes",
+      "pass": true,
+      "line": 15,
+      "value": 100
+    },
+    {
+      "name": "registered_suite_step_timeout_is_85_minutes",
+      "pass": true,
+      "line": 128,
+      "value": 85
+    },
+    {
+      "name": "runner_executes_suite_with_no_build_in_ci",
+      "pass": true,
+      "line": 129
+    },
+    {
+      "name": "ci_uses_registry_size_plus_two",
+      "pass": true
+    }
+  ],
+  "registry": {
+    "path": "tests/run_all.py",
+    "priorCommands": 134,
+    "commands": 136,
+    "groups": 138,
+    "fullRegistryAstSha256": "c1c39a19d99ccbd71312a3b93c807bd9e5a0f8f33c679e6c11b355c3dc620ec0",
+    "orderedCommands": [
+      {
+        "name": "blackout_normal_r34",
+        "arguments": [
+          "'node'",
+          "'tests/blackout_normal_r34.cjs'"
+        ],
+        "astSha256": "24e988b399467ae4a9bd907e7d6b38e71d89ad8be5e62c20f5c4b0aac722f9ed"
+      },
+      {
+        "name": "blackout_r34_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/blackout_r34_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "012693a55b525a26138905e38ee1f74046d2da012a8f787f86c6e0e519fa820b"
+      },
+      {
+        "name": "format_dossiers_r34",
+        "arguments": [
+          "'node'",
+          "'tests/format_dossiers_r34.cjs'"
+        ],
+        "astSha256": "a26c6b850818f4f5a11c83c522cde675153b74c8614b055fb18b387e939c9506"
+      },
+      {
+        "name": "format_dossiers_r34_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/format_dossiers_r34_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "a8ba5a847ca0ea4670afb34a55a125923dd5f9729f64a5384e8498cc7ee6f523"
+      },
+      {
+        "name": "droll_priority_r33",
+        "arguments": [
+          "'node'",
+          "'tests/droll_priority_r33.cjs'"
+        ],
+        "astSha256": "855108fa0664dd5a8f942297ce88b6d8bfa0b571eefabe7b2b05ddac5217b1f9"
+      },
+      {
+        "name": "droll_r33_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/droll_r33_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "9ab09437119352af0364c735a7b5bab18e0aabf1d5692b39dc9fd3cab6ce39a9"
+      },
+      {
+        "name": "blackout_banish_r32",
+        "arguments": [
+          "'node'",
+          "'tests/blackout_banish_r32.cjs'"
+        ],
+        "astSha256": "5d09d3947b294ff3f0ce62a451d0448cfd4bf87cff25a22322f5006c574ca1dc"
+      },
+      {
+        "name": "blackout_r32_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/blackout_r32_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "6dc9ca3f398e4316d8ac63f11532455b999841ee80b0d4d347c41bf93910fed7"
+      },
+      {
+        "name": "chixiao_banish_r31",
+        "arguments": [
+          "'node'",
+          "'tests/chixiao_banish_r31.cjs'"
+        ],
+        "astSha256": "b0dc462b17aca41085737383d212306eb39d133d3f433cb22e71ed064e24cbc4"
+      },
+      {
+        "name": "editor_recovery_r31",
+        "arguments": [
+          "sys.executable",
+          "'tests/editor_recovery_r31.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "1f5d94f9033b5065c22f98a6838d45194c23a4308fa9705fb0a607834e3f4077"
+      },
+      {
+        "name": "chixiao_r31_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/chixiao_r31_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "6d56e64df40aa85a499eb7569a7214e1629cf21459e3e7a4ecd3e8b0920055a6"
+      },
+      {
+        "name": "side_skills_editor_r30",
+        "arguments": [
+          "sys.executable",
+          "'tests/side_skills_editor_r30.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "9760e79e3f72c4e47cbd2c2715341e41e44b8128366aa14734aa0588bd521414"
+      },
+      {
+        "name": "card_keyboard_r30",
+        "arguments": [
+          "sys.executable",
+          "'tests/card_keyboard_r30.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "fb270af1d793f201f6e33ec2b694a7e051d5dc36afe9470be8192dafd0f31ed0"
+      },
+      {
+        "name": "update_store_r29",
+        "arguments": [
+          "'node'",
+          "'tests/update_store_r29.cjs'"
+        ],
+        "astSha256": "517b93dd576ecdd6649632fad49bacf6985274dbd97bb982e2edc5cf43a023c4"
+      },
+      {
+        "name": "traditional_updates_r29",
+        "arguments": [
+          "'node'",
+          "'tests/traditional_updates_r29.cjs'"
+        ],
+        "astSha256": "1c3ec86b96b76311305c4db16ccc512f3fe22f292ba8f00f636d21012d8a9f06"
+      },
+      {
+        "name": "traditional_backups_r29",
+        "arguments": [
+          "'node'",
+          "'tests/traditional_backups_r29.cjs'"
+        ],
+        "astSha256": "fddba025a83ff3064e72884ae128302b65b5237cc0b679687de8009a791ee785"
+      },
+      {
+        "name": "traditional_ui_r29",
+        "arguments": [
+          "sys.executable",
+          "'tests/traditional_ui_r29.py'",
+          "'--url'",
+          "url",
+          "'--engines'",
+          "'chromium'",
+          "'firefox'",
+          "'webkit'",
+          "'--require-all'"
+        ],
+        "astSha256": "ec2859a5c598a613456e17b3deba1e549af51c840258374c50e410c3748237ff"
+      },
+      {
+        "name": "snapshot_identity_r28",
+        "arguments": [
+          "'node'",
+          "'tests/snapshot_identity_r28.cjs'"
+        ],
+        "astSha256": "1e768563d1c6468140676578c52ca400defd95f7b54e57120fada31cf5766851"
+      },
+      {
+        "name": "format_snapshot_r28",
+        "arguments": [
+          "'node'",
+          "'tests/format_snapshot_r28.cjs'"
+        ],
+        "astSha256": "e87730f671acd94d4e30fa4d64876c90f7bb9eda88f5fd49a90d22c556e29875"
+      },
+      {
+        "name": "format_event_r28",
+        "arguments": [
+          "'node'",
+          "'tests/format_event_r28.cjs'"
+        ],
+        "astSha256": "8d71453549a81da78713d18da781ed457438835a54033990beb06c4dfd83be5e"
+      },
+      {
+        "name": "format_context_r28_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/format_context_r28_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "8292b269f03956b42eb13d37404768c4f0c04b5af3d166a4a5679ef8e1f4dd39"
+      },
+      {
+        "name": "backup_stale_tabs",
+        "arguments": [
+          "'node'",
+          "'tests/backup_stale_tabs.cjs'"
+        ],
+        "astSha256": "7a4242228912fc040feb15650e54c41a044403c3620abc3a255696b493029767"
+      },
+      {
+        "name": "historical_statistics_sources",
+        "arguments": [
+          "sys.executable",
+          "'tests/historical_stats.py'"
+        ],
+        "astSha256": "99e3de34484cecb5fbb1c637b12aebebe6ac979208333a0908d928eee48e5463"
+      },
+      {
+        "name": "historical_statistics_runtime",
+        "arguments": [
+          "'node'",
+          "'tests/runtime_historical_stats.cjs'"
+        ],
+        "astSha256": "6ee228714c340517d544a6e6d6fc3ddced218ab27dda98dce79a4c27680014de"
+      },
+      {
+        "name": "legacy_identity_decisions",
+        "arguments": [
+          "'node'",
+          "'tests/identity_decisions.cjs'"
+        ],
+        "astSha256": "887dffe81393dacfd5d11eb89b06be5335c732e643a5bb3115760e5c90d3d7f8"
+      },
+      {
+        "name": "rush_legend",
+        "arguments": [
+          "'node'",
+          "'tests/rush_legend.cjs'"
+        ],
+        "astSha256": "bd53f52bbecf3eedfc0150f77e2f8423c62e52e675ae7a6bf4e517f4d07ad7c4"
+      },
+      {
+        "name": "historical_statistics_refresh",
+        "arguments": [
+          "'node'",
+          "'tests/historical_updater.cjs'"
+        ],
+        "astSha256": "a865d66b092bfda2a93bc0246e3406f142d731084f697c817f0c1214d382c699"
+      },
+      {
+        "name": "release27_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release27_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "7eb132084b93d635d3d119fe137df5e50af299ad8522398e29ebf75ac200f921"
+      },
+      {
+        "name": "format_pools",
+        "arguments": [
+          "'node'",
+          "'tests/format_pools.cjs'"
+        ],
+        "astSha256": "52ca94c69efc6f0cb5a150efb5792a838e5c6f6d0b76a2bad2249dde4a04cd64"
+      },
+      {
+        "name": "legacy_mapping_evidence",
+        "arguments": [
+          "'node'",
+          "'tests/legacy_mapping_evidence.cjs'"
+        ],
+        "astSha256": "fefea66c1ff467b19ffcfa76521d76343c5b7f4528baad8c6effb7f79969a85d"
+      },
+      {
+        "name": "format_pools_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/format_pools_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "c08164100e52613dbee489366c412cc54b04aa37a92f274bef980886b0c71f4d"
+      },
+      {
+        "name": "accessibility_updates_r26",
+        "arguments": [
+          "sys.executable",
+          "'tests/accessibility_updates_r26.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "8801c19af458c62172fb798aab62ffd104a75b175d3bfcbae473e14215a4f927"
+      },
+      {
+        "name": "catalog_runtime_updates",
+        "arguments": [
+          "'node'",
+          "'tests/catalog_runtime_updates.cjs'"
+        ],
+        "astSha256": "71fc05f0bc0a41f729fd91d7b5839a122b0aae3d588956379cd1629377729e11"
+      },
+      {
+        "name": "catalog_update_transport",
+        "arguments": [
+          "'node'",
+          "'tests/catalog_updater.cjs'"
+        ],
+        "astSha256": "b91e1c0d43b898be8df8c2b633a5922f237076d5238b5a11ec72788511e705f8"
+      },
+      {
+        "name": "banlist_updates",
+        "arguments": [
+          "'node'",
+          "'tests/banlist_updates.cjs'"
+        ],
+        "astSha256": "e9b5ec15f1fc37ae6a677fb61dffea0dce32e4420b86c40391ccc3e012898c71"
+      },
+      {
+        "name": "application_updates",
+        "arguments": [
+          "'node'",
+          "'tests/app_updates.cjs'"
+        ],
+        "astSha256": "842f459cb30b8ee72d346725a52805877c9547367d4ea93ac35f5c9bbf3eba4f"
+      },
+      {
+        "name": "update_context_coherence",
+        "arguments": [
+          "'node'",
+          "'tests/update_context_coherence.cjs'"
+        ],
+        "astSha256": "c1b602af11d7ef46200aa1acb2cf7f2499c74572f869fee50f8fbe7064d9de0b"
+      },
+      {
+        "name": "runtime_rule_context",
+        "arguments": [
+          "'node'",
+          "'tests/runtime_rule_context.cjs'"
+        ],
+        "astSha256": "c0baf67398c595972b0c3ad20366ec763e6792ff2b9b9baf0ac69a40fdd5e3a9"
+      },
+      {
+        "name": "updates_manager",
+        "arguments": [
+          "'node'",
+          "'tests/updates_manager.cjs'"
+        ],
+        "astSha256": "539418a14edef84bd6c47dc64e628add8fadda7a2fa5d434d19ca3f91aa3cc8c"
+      },
+      {
+        "name": "update_feed_publisher",
+        "arguments": [
+          "sys.executable",
+          "'tests/publish_update_feed.py'"
+        ],
+        "astSha256": "e5207397cbcac8e29f2a0a291642d1da7026c89a9b81fdf096806a49516ba240"
+      },
+      {
+        "name": "release25_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release25_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "64f32b91c7092bc520d807d81de9ab9bacecc58009ae905b05a752f1af7dfe19"
+      },
+      {
+        "name": "priority_fusions",
+        "arguments": [
+          "'node'",
+          "'tests/priority_fusions.cjs'"
+        ],
+        "astSha256": "1c061885bef49c288cf6f9156ae0e8694b9de21c4ab16f0b02d12ee61b48a376"
+      },
+      {
+        "name": "priority_responses_expanded",
+        "arguments": [
+          "'node'",
+          "'tests/priority_responses_expanded.cjs'"
+        ],
+        "astSha256": "e1e15ee0fa72d16ecb2dbc85ff2288771f3b2d6e388e10ff5d63a1b97f2628aa"
+      },
+      {
+        "name": "card_profiles_expanded",
+        "arguments": [
+          "'node'",
+          "'tests/card_profiles_expanded.cjs'"
+        ],
+        "astSha256": "6e4bdb299ef526dc42854180d89afe5f28eb4ad3625e545554270c84d01d89d1"
+      },
+      {
+        "name": "metalfoes_effects",
+        "arguments": [
+          "'node'",
+          "'tests/metalfoes_effects.cjs'"
+        ],
+        "astSha256": "fa76da1d290ce39fe3d40020aa6873b5d892ef4a676ee5348c7b30309c9109ac"
+      },
+      {
+        "name": "data_formats_r24",
+        "arguments": [
+          "'node'",
+          "'tests/data_formats_r24.cjs'"
+        ],
+        "astSha256": "c2cb0538bfaff819ba81fd6c4baea44fffd3337399acbf8852ca217de706db30"
+      },
+      {
+        "name": "priority_extension_contracts",
+        "arguments": [
+          "'node'",
+          "'tests/priority_extension_contracts.cjs'"
+        ],
+        "astSha256": "a520ee4d46bee8b1703a5d0ec41eb8565016ecfb6ddc9ffda3b5126161febed2"
+      },
+      {
+        "name": "release24_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release24_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "c7f7c7ab6ebb7ed3fab313ec8e94f5ccbc49e05ecf1f4c602addfea833ec62b8"
+      },
+      {
+        "name": "priority_chain",
+        "arguments": [
+          "'node'",
+          "'tests/priority_chain.cjs'"
+        ],
+        "astSha256": "6419546df763f6964f9001793aac54b968c46cc7d53dcbdaae6a1f2b85b386ad"
+      },
+      {
+        "name": "trigger_order",
+        "arguments": [
+          "'node'",
+          "'tests/trigger_order.cjs'"
+        ],
+        "astSha256": "5fceb8ef7bc46d97ffcce940d89040a3f8913259ea4743bad0060a23008f1f77"
+      },
+      {
+        "name": "damage_step",
+        "arguments": [
+          "'node'",
+          "'tests/damage_step.cjs'"
+        ],
+        "astSha256": "2e1f091fd0f973059286dba98a2d792de63260308659f199329484b4957ad06d"
+      },
+      {
+        "name": "xyz_summon",
+        "arguments": [
+          "'node'",
+          "'tests/xyz_summon.cjs'"
+        ],
+        "astSha256": "97a7b3a50357a94fc92df653e2645c201beaad45ab8eff685a0ef9a6bd5d9433"
+      },
+      {
+        "name": "pendulum_summon",
+        "arguments": [
+          "'node'",
+          "'tests/pendulum_summon.cjs'"
+        ],
+        "astSha256": "177a627680cd09378778fdc6ce82d8c50cd93c811d089e4af4f29f7d7c7e9efb"
+      },
+      {
+        "name": "draw_sequences",
+        "arguments": [
+          "'node'",
+          "'tests/draw_sequences.cjs'"
+        ],
+        "astSha256": "b1bbda54259f12815788cd1318c81b9e20e2bcd6b92da364eab9d14696287fc6"
+      },
+      {
+        "name": "data_review_r23",
+        "arguments": [
+          "'node'",
+          "'tests/data_review_r23.cjs'"
+        ],
+        "astSha256": "a6a793018610ce2185c685a0c887e77639d39680948e5a518dec7bf5cc4a3fe0"
+      },
+      {
+        "name": "release23_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release23_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "58049101249024bf00b12feb45f5ddbb279f8bd40f5ebaa20e9b92b8777c3f4f"
+      },
+      {
+        "name": "accessibility_r23",
+        "arguments": [
+          "sys.executable",
+          "'tests/accessibility_r23.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "93dae68f9024e9c132779025bfb4e53d365441fccd502af9a0af2fa76422e10b"
+      },
+      {
+        "name": "release6_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release6_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "3d21a5a99f127af199466cec6d889a26a09e12966a395fe12685066c63f9a1d1"
+      },
+      {
+        "name": "laboratory_usability",
+        "arguments": [
+          "sys.executable",
+          "'tests/ux_revision6_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "7e627da53b9d3fe98ed2aa5feaca2b0a7f53e044e3d4bb56b36f37ecf87b8d28"
+      },
+      {
+        "name": "local_file_delivery",
+        "arguments": [
+          "sys.executable",
+          "'tests/local_file_delivery.py'",
+          "'--engine'",
+          "'firefox'"
+        ],
+        "astSha256": "d8be346082b8eb569956a3842572b098b12966515eea8386d67105da8aec926a"
+      },
+      {
+        "name": "registered_response_chains",
+        "arguments": [
+          "'node'",
+          "'tests/chain_responses.cjs'"
+        ],
+        "astSha256": "060c74c0f6cbfc693d2de7b2f5aa0ff6319b022c2f0bccc233ca1ac63922b0f6"
+      },
+      {
+        "name": "response_windows",
+        "arguments": [
+          "'node'",
+          "'tests/response_windows.cjs'"
+        ],
+        "astSha256": "beb239a6966ba1c56d8ad30ad3ac2f54987312a25c855cc8d220ef54a09c21f5"
+      },
+      {
+        "name": "new_card_effects",
+        "arguments": [
+          "'node'",
+          "'tests/new_card_effects.cjs'"
+        ],
+        "astSha256": "2eedaa93a89204e3f81ec4672ef1bb9a072462b0b55bba5094e8b0c457d63075"
+      },
+      {
+        "name": "official_context_at_build",
+        "arguments": [
+          "sys.executable",
+          "'tests/official_context_build.py'"
+        ],
+        "astSha256": "64a07d1810b889a8e7193ffe8d6a2a4f6665faa954f1490f86addd9301bede27"
+      },
+      {
+        "name": "search_horizons",
+        "arguments": [
+          "'node'",
+          "'tests/search_limits.cjs'"
+        ],
+        "astSha256": "5e8029646fc81af621033348b7913dcdac0d0e27a2b1440d86f1bf1ed11eba71"
+      },
+      {
+        "name": "catalogue_expansion",
+        "arguments": [
+          "sys.executable",
+          "'tests/catalog_expansion.py'"
+        ],
+        "astSha256": "cd65f31e8cb5319d4db87f3938db15bfef97bc6c2e39cd94ef35508c2a792ed4"
+      },
+      {
+        "name": "draw_uncertainty",
+        "arguments": [
+          "'node'",
+          "'tests/draw_uncertainty.cjs'"
+        ],
+        "astSha256": "15fbf4adf93bb72207e054d1b3fcb9d74cd68cbfedc6c7cd3eaa458afb06f1ed"
+      },
+      {
+        "name": "draw_continuation",
+        "arguments": [
+          "'node'",
+          "'tests/draw_continuation.cjs'"
+        ],
+        "astSha256": "d3126ffe5ba933713903137c7b443768fce349ad6405b6d06b22451025ef8d1c"
+      },
+      {
+        "name": "data_quality",
+        "arguments": [
+          "'node'",
+          "'tests/data_quality.cjs'"
+        ],
+        "astSha256": "c191362e705d8263d2e417ca630ab5a1ee272d052225a6c906a08254639705e8"
+      },
+      {
+        "name": "deck_identity_review",
+        "arguments": [
+          "'node'",
+          "'tests/deck_identity_review.cjs'"
+        ],
+        "astSha256": "15d43191e317e3adf67b3711bd381c40196569e4855b73d07501d988233d60cd"
+      },
+      {
+        "name": "monster_reborn",
+        "arguments": [
+          "'node'",
+          "'tests/monster_reborn.cjs'"
+        ],
+        "astSha256": "a92c6cbb5d14f7a2ef63d6ab39acb5a932a6debd5d7c665111b4d6000d2e5573"
+      },
+      {
+        "name": "stardust_synchro",
+        "arguments": [
+          "'node'",
+          "'tests/stardust_synchro.cjs'"
+        ],
+        "astSha256": "4d33abc292d6938ca4451ac0e1b2ff27eeb6dc96578f3254d567b54bdbfa6f34"
+      },
+      {
+        "name": "azure_eyes",
+        "arguments": [
+          "'node'",
+          "'tests/azure_eyes.cjs'"
+        ],
+        "astSha256": "c6c9c226b4ef01945c069c37a7bb1185b7f3e29679df2c2e90ba8192ae2dba8c"
+      },
+      {
+        "name": "spirit_revival",
+        "arguments": [
+          "'node'",
+          "'tests/spirit_revival.cjs'"
+        ],
+        "astSha256": "ed21574f4dcba28d9b941c036e524e03d0f3f5b94043615279beedae6fd9af8a"
+      },
+      {
+        "name": "wolf_revival",
+        "arguments": [
+          "'node'",
+          "'tests/wolf_revival.cjs'"
+        ],
+        "astSha256": "3a9d746e101b8ad1984a6f2de1f95f679f9fcde210bfbc0b013029a608558e01"
+      },
+      {
+        "name": "albaz_fusion",
+        "arguments": [
+          "'node'",
+          "'tests/albaz_fusion.cjs'"
+        ],
+        "astSha256": "a1fc5d19786bbc08ba3db4ade676d544771ab12ce558c9d6a3ff9274e72c39b0"
+      },
+      {
+        "name": "multiple_attacks",
+        "arguments": [
+          "'node'",
+          "'tests/multiple_attacks.cjs'"
+        ],
+        "astSha256": "1d78b69f33eb7a566aee93a75300752b06dfd290464c18f6a6267d9a8ad74841"
+      },
+      {
+        "name": "flip_effects",
+        "arguments": [
+          "'node'",
+          "'tests/flip_effects.cjs'"
+        ],
+        "astSha256": "14b816aa77e90d75a888c9fdffffa9e0ffbee385dc98b40f7bb0918336b81cf1"
+      },
+      {
+        "name": "unresolved_source_audit",
+        "arguments": [
+          "sys.executable",
+          "'tools/audit_unresolved_sources.py'",
+          "'--output'",
+          "'dist/unresolved-source-audit.json'"
+        ],
+        "astSha256": "8ebb3199b4b9bab546f0266ca9e3feb7963b6b0b163958b98967734fd3e29c91"
+      },
+      {
+        "name": "official_documents",
+        "arguments": [
+          "sys.executable",
+          "'tests/official_validation.py'"
+        ],
+        "astSha256": "4608b5136b835717603ee2ce5fef798766a9e2fa4b838f28c5f1b443bf7e3c0b"
+      },
+      {
+        "name": "duel_phases",
+        "arguments": [
+          "'node'",
+          "'tests/duel_phases.cjs'"
+        ],
+        "astSha256": "e40333a8fa969393846fe9eb6aaad7910143c323458c92fb5cddf81dd0e33101"
+      },
+      {
+        "name": "physical_responses",
+        "arguments": [
+          "'node'",
+          "'tests/responses.cjs'"
+        ],
+        "astSha256": "87b46b7749676e6727bdef56b40167ceaf9b01c15f0dab9dc27cf57c776e3b4a"
+      },
+      {
+        "name": "expanded_archetypes",
+        "arguments": [
+          "'node'",
+          "'tests/archetypes_expanded.cjs'"
+        ],
+        "astSha256": "fa185b50c11130feaab198a7086ba7d57e89d708b532e5c32a216572a34f318c"
+      },
+      {
+        "name": "blue_eyes_duel",
+        "arguments": [
+          "'node'",
+          "'tests/blue_eyes_duel.cjs'"
+        ],
+        "astSha256": "e2d14c942efe5fffe7626bcf601c3c74e2cf22b27cede7d64d6ac6139342e69e"
+      },
+      {
+        "name": "blue_eyes_protection_and_gy",
+        "arguments": [
+          "'node'",
+          "'tests/blue_eyes_pending.cjs'"
+        ],
+        "astSha256": "9ca896f36e871af5d4db230f339ed5b062960f1775b64416a0dd3ba543e4d76c"
+      },
+      {
+        "name": "mechaba_spell_activations",
+        "arguments": [
+          "'node'",
+          "'tests/mechaba_expansion.cjs'"
+        ],
+        "astSha256": "74ed04076461e71f6c8fc1cd99bd1d59eff47a1ba7fc4c6551ad9347bf43d6ce"
+      },
+      {
+        "name": "mechaba_monster_zones",
+        "arguments": [
+          "'node'",
+          "'tests/mechaba_monster_zones.cjs'"
+        ],
+        "astSha256": "3282e78042abbd25d48f5ce06aa649e9de86827f7ca89fb4c3f2bc893a7aa17b"
+      },
+      {
+        "name": "mechaba_quick_hand",
+        "arguments": [
+          "'node'",
+          "'tests/mechaba_quick_hand.cjs'"
+        ],
+        "astSha256": "9400a0904f2b7d4fb8b795cca933625cab27ea97f9a8d8086d6259ab5d223d4d"
+      },
+      {
+        "name": "field_spell_activations",
+        "arguments": [
+          "'node'",
+          "'tests/field_spell_activations.cjs'"
+        ],
+        "astSha256": "f058abfa2cb662b16c15501fd24d321f09c5b918e6f88d908cbbc8f8eaae6646"
+      },
+      {
+        "name": "normal_trap_activations",
+        "arguments": [
+          "'node'",
+          "'tests/normal_trap_activations.cjs'"
+        ],
+        "astSha256": "21d4173aab26c54e446b183976c70d6a6f035af8f4e51498178d5ea3084b0fe6"
+      },
+      {
+        "name": "compulsory_evacuation",
+        "arguments": [
+          "'node'",
+          "'tests/compulsory_evacuation.cjs'"
+        ],
+        "astSha256": "0ae45505993c13f0dd88714596279fbb77bd1d0da030ee5733d7d1e9b05e7e58"
+      },
+      {
+        "name": "typed_field_goals",
+        "arguments": [
+          "'node'",
+          "'tests/field_goals.cjs'"
+        ],
+        "astSha256": "62ff733dcacedf1cd2699330ab668e9d31627ece7a6de96bb9ba20dd9877d3e7"
+      },
+      {
+        "name": "goal_progress",
+        "arguments": [
+          "'node'",
+          "'tests/goal_progress.cjs'"
+        ],
+        "astSha256": "d33c83afad9c4e9096dfe90ac80bb34d426dd6eacd08ee9ef8f93af1b3e682d9"
+      },
+      {
+        "name": "mechaba_official_references",
+        "arguments": [
+          "sys.executable",
+          "'tests/mechaba_official_references.py'"
+        ],
+        "astSha256": "e8ff2f0d97dba19ff488780117c63f53e19d2b0b2396975f30d722987bedea3a"
+      },
+      {
+        "name": "card_action_coverage",
+        "arguments": [
+          "'node'",
+          "'tests/coverage.cjs'"
+        ],
+        "astSha256": "3a51e3808817dd3e55a1672e0b0a47854a4399dfe9b79db078d2ec2f2c68bb23"
+      },
+      {
+        "name": "builtin_scenarios",
+        "arguments": [
+          "'node'",
+          "'tests/scenario_examples.cjs'"
+        ],
+        "astSha256": "807524d5a2f92bd9f6b89aa4c6c2de5d468b94d8e18abba36af358d3d67278f2"
+      },
+      {
+        "name": "expanded_examples_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/expanded_examples_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "2e940c88939a16b2af4dc7de4635a09944cfafed3f058c5178a3eef0062e1696"
+      },
+      {
+        "name": "release8_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release8_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "e5a059c2faa39eeb6d645e146182eb0f627cb1a27519b80a735cd34949d4b974"
+      },
+      {
+        "name": "release9_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release9_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "d3b403907eec6cec8a68161a5eb4b6fd6bc0145fb96a2564ef2dca64c5d2889e"
+      },
+      {
+        "name": "release10_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release10_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "d0c9fe397e9c7cce1eedafdd4d7719bfb6935d91263abb6226c28d542761ceba"
+      },
+      {
+        "name": "release11_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release11_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "ed2da4270b4d8355914625df5100ba20b710fc35f91651e6aaf7fae653a9c512"
+      },
+      {
+        "name": "release12_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release12_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "025e60f96cc2f2a3b65ec7fd07326b358d1cee88bd96e7659b33aa7542461e27"
+      },
+      {
+        "name": "release13_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release13_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "5e33e6fb0747cac8ff8b99f4cbe59236a6344b0a9afb83fb4b15ff27fd0105a8"
+      },
+      {
+        "name": "release14_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release14_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "4fc3eee37734c25a8517a63ad4ac5a92b335a85fe08fe038d51266c58d9e7fd9"
+      },
+      {
+        "name": "release15_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release15_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "b130a3a87a4edb273713096cf95e9c75c64d9d38be31c3d3c07be605a10a6044"
+      },
+      {
+        "name": "release16_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release16_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "93fca846d236f44c0620d74e50540060c44610e7468a670d822b951f0c3adce5"
+      },
+      {
+        "name": "release17_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release17_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "5fd1612d25ee0ad5f6e866c9adae0e0eddbf661eff5e4d85ece0797d7f7ff8e6"
+      },
+      {
+        "name": "release18_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release18_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "be6c46aaab9ae6acefc86e3fb3a13b4d2c56b9e3dcc78d2bcf3ba4440872a7d4"
+      },
+      {
+        "name": "release19_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release19_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "682352d518c0822da8b4615db2e4bc571fb6c64ebf77caad560d52970481c3bb"
+      },
+      {
+        "name": "release20_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release20_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "83dffb453b3707c0151335cbaa986b19f7d121de11963a353a08dda5d664617d"
+      },
+      {
+        "name": "release21_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release21_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "952dd094456b2a09692cb9dc06afffa7e15a47021f8aab9a20e73afbec1f61f7"
+      },
+      {
+        "name": "release22_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release22_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "bcce7a1486a805752278a81b8f20da1d1e4259c375bfd64db3c324b52096704f"
+      },
+      {
+        "name": "accessibility_workflow",
+        "arguments": [
+          "sys.executable",
+          "'tests/accessibility_workflow.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "008bceef76f432082c167f333c08fc9280594f6a64d715e85d49e38962458df2"
+      },
+      {
+        "name": "mobile_accessibility",
+        "arguments": [
+          "sys.executable",
+          "'tests/mobile_accessibility.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "1cfcb8e02f222a1b2f6f14dcd4c0f5e7f7facf1f786265dfb59d36cd50e1181a"
+      },
+      {
+        "name": "release5_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/release5_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "734dfc1d260ceb792f5d99d77d9b9927361f98034d76b80babf1f6dc3a59cec1"
+      },
+      {
+        "name": "blue_eyes_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/blue_eyes_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "eb609606ececabdcd813d7faee2723799902865cd050ede778f2cf5faac60f84"
+      },
+      {
+        "name": "recommendations",
+        "arguments": [
+          "'node'",
+          "'tests/recommendations.cjs'"
+        ],
+        "astSha256": "9f93d04f532138ea748c3b7d77cb907342f523acf62e317699f656d686dced9b"
+      },
+      {
+        "name": "format_interface",
+        "arguments": [
+          "sys.executable",
+          "'tests/format_interface.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "6c87933285abac19889e9fba43cbcba02485d2ef55d08dcf0a330e06e5875edb"
+      },
+      {
+        "name": "advanced_interface",
+        "arguments": [
+          "sys.executable",
+          "'tests/advanced_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "c66756e0b1a176eae3b741910e5a5fe29745ebbcfa17b0ca3248d3146c1eb623"
+      },
+      {
+        "name": "browser_compatibility",
+        "arguments": [
+          "sys.executable",
+          "'tests/compatibility_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "a32b43b94123bfe743c79e2e562408d3428249f624ba308ce5c19a17e80ccd56"
+      },
+      {
+        "name": "formats",
+        "arguments": [
+          "'node'",
+          "'tests/formats.cjs'"
+        ],
+        "astSha256": "336f9f471c8fc3ad077404c2710edbdee755cda6e828e7b6ff8695ae26405952"
+      },
+      {
+        "name": "provenance",
+        "arguments": [
+          "'node'",
+          "'tests/provenance.cjs'"
+        ],
+        "astSha256": "4adeb0794312be4f284affd119fe7572e059840829757ad29e1393d9a898b249"
+      },
+      {
+        "name": "strategy",
+        "arguments": [
+          "'node'",
+          "'tests/strategy.cjs'"
+        ],
+        "astSha256": "bb7aef4f62be8089068a8b6f6375f406253042fe0802aeeb176ecfbe483b5cb8"
+      },
+      {
+        "name": "causal_core",
+        "arguments": [
+          "'node'",
+          "'tests/combo_engine.cjs'"
+        ],
+        "astSha256": "756ea3ba3ed63673a4f483c7c628f4e0fec6600142ad2c58d8337e8f3b28e88f"
+      },
+      {
+        "name": "archetype_rules",
+        "arguments": [
+          "'node'",
+          "'tests/archetypes.cjs'"
+        ],
+        "astSha256": "b959b5241d1a0538368df3e4652ff03871e530c1638cbcaddf616dac0685c044"
+      },
+      {
+        "name": "causal_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/archetypes_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "89675987d89bfc338b1a86002d1e2634dad9283773761f0a4280aff4ed955cdf"
+      },
+      {
+        "name": "catalogue",
+        "arguments": [
+          "sys.executable",
+          "'tests/catalog_probe.py'"
+        ],
+        "astSha256": "5158711879f751ae526fcad39a2a777305db2dfe84233fe7c7fb9ffe8ebf6e5f"
+      },
+      {
+        "name": "probability_and_calibration",
+        "arguments": [
+          "'node'",
+          "'tests/probability_calibration.cjs'"
+        ],
+        "astSha256": "912b36d73ec9b6490369c799aabe25f9ebef6458ed4a00bb29d8dff2d49f494a"
+      },
+      {
+        "name": "probability_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/probability_browser.py'"
+        ],
+        "astSha256": "2294f16f1d1e0a763783563daa7a82acd1fe74f718d227ac9909a8ea7ef496fb"
+      },
+      {
+        "name": "ui_and_persistence",
+        "arguments": [
+          "sys.executable",
+          "'tests/ui_probe.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "db42ab749d1170f9608c1d8e8635a6faf012eb74e282b0f5f7036068c57b554c"
+      },
+      {
+        "name": "worker",
+        "arguments": [
+          "sys.executable",
+          "'tests/worker_probe.py'",
+          "url",
+          "'tests/worker-results.json'"
+        ],
+        "astSha256": "b40248931ae34bc62b30809e3001368243d483bebabb4e48b78b80f27d105c70"
+      },
+      {
+        "name": "supported_search",
+        "arguments": [
+          "sys.executable",
+          "'tests/supported_search_probe.py'",
+          "url"
+        ],
+        "astSha256": "77d08366b53a7e7a67f1fdaacd8574adf0a4d472f8d9c1b7bfc573bda4919193"
+      },
+      {
+        "name": "delivered_bytes_e2e",
+        "arguments": [
+          "sys.executable",
+          "'tests/end_to_end.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "ca6ce6f060f3f51f234e1ab8381c7d3dc7a6339a3fe531c13be1b9ebcda8190c"
+      },
+      {
+        "name": "context_in_browser",
+        "arguments": [
+          "sys.executable",
+          "'tests/context_browser.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "f3f12e60f135a7f547adbc3b34ab5ac4a0bb331e10a40484995535e335b5e270"
+      },
+      {
+        "name": "embedded_snapshot_r36",
+        "arguments": [
+          "'node'",
+          "'tests/embedded_snapshot_r36.cjs'"
+        ],
+        "astSha256": "ac0c8ee1121942bb292f6c1ca6cb3b1f385fc2f04a00feaee4808e03fe5da982"
+      },
+      {
+        "name": "reference_view_r36",
+        "arguments": [
+          "sys.executable",
+          "'tests/reference_view_r36.py'",
+          "'--url'",
+          "url"
+        ],
+        "astSha256": "c044931c158eec204ce363bd20d8190a4b1d0241e4169aabecfd290b41dcda80"
+      }
+    ]
+  },
+  "notExecuted": [
+    "No suite commands or test runner were executed.",
+    "No build was executed in this registry/workflow audit.",
+    "No browser, network, CI rerun, git mutation, branch mutation, commit, push or global configuration operation was executed.",
+    "No manual assistive technology or physical device checks were executed."
+  ],
+  "writtenFiles": [
+    "/workspace/r36-validation/registry-workflow-review.json"
+  ]
+}

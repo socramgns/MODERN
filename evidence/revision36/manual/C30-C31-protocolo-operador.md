@@ -1,0 +1,3 @@
+# C30 y C31 · plantilla R36 sin ejecutar
+
+Tres flujos, 27 tareas CSV y 16 indicaciones JSON siguen NOT_RUN. Abrir ⚙ para acceder a las herramientas adicionales; Escape vuelve al punto anterior. Registrar foco y anuncios reales, importación, jugada, costes, guardado y recuperación. El video sólo debe representar una línea verificada y debe borrarse al cambiar el escenario. Conservar la disposición original Alpha1285: la automatización no certifica su comodidad en un equipo físico. Identificar equipo, sistema, navegador y lector, fecha, hash del HTML y evidencia. No sustituir NOT_RUN sin una ejecución real; los navegadores virtuales no acreditan C30 ni C31.

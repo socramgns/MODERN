@@ -1,0 +1,211 @@
+{
+  "schema": "ygo-r36-finalizer-preparation-review/v1",
+  "scope": "STATIC_REVIEW_PLUS_ISOLATED_IN_MEMORY_GUARD_EXPRESSION_PROBES_NOT_HELPER_EXECUTION",
+  "reviewChecksPass": true,
+  "createdAt": "2026-12-16T01:12:20.660371+00:00",
+  "helper": {
+    "path": "/workspace/r36-final-validation/finalize-docs.py",
+    "sha256": "07619d059d5d882cdf066a301cb584ddc4bcc0f0a230995daf8e2dd2250d92d6",
+    "bytes": 29757
+  },
+  "checks": [
+    {
+      "name": "parses_without_import_or_execution",
+      "pass": true
+    },
+    {
+      "name": "module_has_main_guard",
+      "pass": true
+    },
+    {
+      "name": "no_optimization_sensitive_asserts",
+      "pass": true
+    },
+    {
+      "name": "new_base_preserves_original_attempt_directory",
+      "pass": true
+    },
+    {
+      "name": "source_commit_and_main_run_loaded_dynamically",
+      "pass": true
+    },
+    {
+      "name": "seven_identity_bound_gates_before_outputs",
+      "pass": true
+    },
+    {
+      "name": "fresh_main_ci_138_pass_native_controls_required",
+      "pass": true
+    },
+    {
+      "name": "diagnostic_three_engines_fourteen_each_native_files_required",
+      "pass": true
+    },
+    {
+      "name": "live_real_data_and_reload_required",
+      "pass": true
+    },
+    {
+      "name": "download_eight_controls_baseline_r35_all_ten_policy_states_including_absent_lists",
+      "pass": true
+    },
+    {
+      "name": "current_exact_html_59_minimum_visual_and_nine_model_cases_required",
+      "pass": true
+    },
+    {
+      "name": "original_failed_ci_requires_false_and_original_source_run_six_failures",
+      "pass": true
+    },
+    {
+      "name": "seven_r35_documents_verified_against_immutable_git_objects",
+      "pass": true
+    },
+    {
+      "name": "html_source_proof_and_other_tracked_sources_protected",
+      "pass": true
+    },
+    {
+      "name": "all_outputs_preplanned_and_collision_checked_before_first_write",
+      "pass": true
+    },
+    {
+      "name": "all_existing_evidence_refuses_overwrite_and_symlinks",
+      "pass": true
+    },
+    {
+      "name": "raw_history_and_workflow_fix_receipts_preserved_without_retagging",
+      "pass": true
+    },
+    {
+      "name": "manual_three_flows_27_csv_16_json_all_not_run",
+      "pass": true
+    },
+    {
+      "name": "criteria_29_32_c29_c30_c31_open_no_general_percent",
+      "pass": true
+    },
+    {
+      "name": "score_provisional_partial_coverage_mirrorjade_activation_pending",
+      "pass": true
+    },
+    {
+      "name": "index_and_documentation_receipt_bind_sources_gate_hashes_and_payload",
+      "pass": true
+    },
+    {
+      "name": "writer_does_not_execute_git_mutations_rebuild_or_network_clients",
+      "pass": true
+    },
+    {
+      "name": "corrected_guard_expression_accepts_real_null_policy_states_and_rejects_missing_extra_required_absence_type_or_changed_reload",
+      "pass": true
+    }
+  ],
+  "execution": {
+    "finalizerExecuted": false,
+    "helperImported": false,
+    "networkUsed": false,
+    "repositoryFilesModified": false,
+    "gitMutationsPerformed": false,
+    "globalHtmlModified": false,
+    "backupCreated": false,
+    "isolatedGuardExpressionEvaluated": true
+  },
+  "limitations": [
+    "Full helper was neither imported nor executed. Source/AST review and six isolated pure guard-expression probes do not constitute release acceptance; root must independently review this exact writer before execution.",
+    "No pending gate is represented as passing by preparation.",
+    "One-shot finalization must be invoked by finish-accepted.py after all seven fresh bound gates pass.",
+    "Any partial execution leaves artifacts for inspection; do not delete receipts to bypass guards."
+  ],
+  "amendment": {
+    "reason": "Root found the preparation guard wrongly required all ten policy slots to contain nonempty identities. Some policies intentionally lack a restriction snapshot; ten-slot state equality must preserve those nulls.",
+    "previousStaticReviewAssumptionInvalid": true,
+    "previousHelperSha256": "6902d1e1d0f3c0511e76e4cefefddb06e00e145e9411bfa42531ef6072507610",
+    "previousReviewSha256": "10e22e43608e1dc81c2a0da7eaf5f8ef6b85de96f2f2d44d0bb9606f18e7c1af",
+    "archivedPreviousFiles": [
+      {
+        "path": "/workspace/r36-final-validation/helper-history/before-policy-absence-amendment/finalize-docs.py",
+        "sha256": "6902d1e1d0f3c0511e76e4cefefddb06e00e145e9411bfa42531ef6072507610",
+        "bytes": 28708
+      },
+      {
+        "path": "/workspace/r36-final-validation/helper-history/before-policy-absence-amendment/finalizer-preparation-review.json",
+        "sha256": "10e22e43608e1dc81c2a0da7eaf5f8ef6b85de96f2f2d44d0bb9606f18e7c1af",
+        "bytes": 3269
+      }
+    ],
+    "acceptedHistoricalReceipt": {
+      "path": "/workspace/MODERN-r36/evidence/revision35/local/live-program-download.json",
+      "sha256": "e973de59e5c01da1b0b1147e77235227f6547359ab8ba0aab25b0e1c45eded2e",
+      "scope": "Existing accepted R35 release download receipt, not a newly executed R35-to-R36 download"
+    },
+    "observedPolicyKeys": [
+      "tcg",
+      "tcgTraditional",
+      "ocg",
+      "master",
+      "duelLinksSpeed",
+      "duelLinksRush",
+      "rush",
+      "speedDuel",
+      "goat",
+      "timeWizard"
+    ],
+    "observedAbsentPolicies": [
+      "master",
+      "duelLinksSpeed",
+      "duelLinksRush",
+      "rush",
+      "goat",
+      "timeWizard"
+    ],
+    "requiredNonemptyBaselineLists": [
+      "ocg",
+      "tcg",
+      "tcgTraditional"
+    ],
+    "allPolicyValuesRetainedWithoutFiltering": true,
+    "fakeSnapshotsInstalled": false,
+    "isolatedGuardExpressionProbes": [
+      {
+        "name": "historical_accepted_release_ten_slots_with_six_null_lists_are_preserved",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "name": "missing_policy_key_rejected",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "extra_policy_key_rejected",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "required_tcg_list_absence_rejected",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "invalid_snapshot_value_type_rejected",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "name": "replacement_of_absent_list_during_reload_rejected",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ],
+    "eightDownloadChecksRetained": true,
+    "generalCompletenessClaimRemoved": true
+  }
+}

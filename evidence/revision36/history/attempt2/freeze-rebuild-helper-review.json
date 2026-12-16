@@ -1,0 +1,28 @@
+{
+  "schema": "ygo-r36-freeze-rebuild-helper-preparation/v1",
+  "pass": true,
+  "createdAt": "2026-12-16T01:07:26.568632+00:00",
+  "helper": "/workspace/r36-final-validation/freeze_and_rebuild.py",
+  "helperSha256": "4947d36dd7425f26369fc76e2fc13d9e71d6c704a2fa52f4275ad7b50e3aba88",
+  "checks": {
+    "syntaxParsedWithoutImportOrExecution": true,
+    "noOptimizationSensitiveAssertGates": true,
+    "singleIsolatedBuildCall": true,
+    "noBrowserOrSuiteOrNetworkLibrariesImported": true,
+    "newSourceAndCleanHeadBranchRequired": true,
+    "proof373AndBuildInputs230Required": true,
+    "twoWorkflowsRequired": true,
+    "allProtectedBytesEqualFailedCandidate": true,
+    "sameUploadedReferenceAndCssRequired": true,
+    "prior134ArgumentsOrderAndTwoNewCommandsRequired": true,
+    "limits85And100Required": true,
+    "noExistingReportsOrIsolationCanBeReplaced": true,
+    "onlyOrdinaryTarMembersExtracted": true,
+    "sourceAndCfgRecheckedAfterBuild": true,
+    "freshReceiptsBoundToCfgSourceNotRetaggedHistorical": true
+  },
+  "executed": false,
+  "sourceJsonPresentAtReview": true,
+  "freshAcceptanceClaimed": false,
+  "scope": "STATIC_PREPARATION_ONLY"
+}

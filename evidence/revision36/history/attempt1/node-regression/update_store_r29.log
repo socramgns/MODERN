@@ -1,0 +1,26 @@
+PASS Pair first install hashes the whole baseline and makes each baseline available for rollback
+PASS Normal batches and explicit preservePrevious false keep rotating the verified current
+PASS Batch initial history matches single commit for missing, verified and corrupt slots
+PASS Preserving an unchanged parent retains its verified history while the child rotates normally
+PASS PreservePrevious uses verified previous or supplied initial and never retains corrupt history
+PASS Wrong preservePrevious types reject the entire batch before hashing or writing
+PASS All batch entries and caller expected revisions are captured before the first digest yields
+PASS A stale copied batch expectation aborts both channels after a competing digest-time write
+PASS SetMeta accepts a fresh revision and rejects a stale revision without altering either snapshot
+PASS SetMeta captures its metadata and expected revision while verification awaits a digest
+PASS SetMeta keeps the original expectation through a competing write and internal retry
+PASS Single commit captures payload, metadata, initial baseline and expected revision before hashing
+PASS Rollback captures its expected revision before verification yields
+PASS Second-put failure aborts the first paired write including supplied history and metadata
+PASS Exact history restoration restores the whole verified previous payload instead of rotating the failed import
+PASS Exact null history removes the raw previous slot while false keeps normal initial null semantics
+PASS Exact history restoration validates flag, required history and conflicting options before hashing
+PASS Exact history payload and restore flag are captured before a pending digest
+PASS Metadata replacement is a strict boolean and default or false retain normal merge behavior
+PASS Exact history restoration rejects a newer tab and a second-put failure without changing any slot
+PASS Rollback metadata merges atomically with the raw slot swap and one revision increment
+PASS Rollback metadata rejects invalid values and captures the patch before verification yields
+PASS Rollback metadata cannot overwrite a competing writer during history verification
+PASS Batch size, valid channel and duplicate guards still reject without storage writes
+{"pass":true,"groups":24,"scope":"Actual update-store module; Node IndexedDB fault injection only, no browser claim."}
+

@@ -1,0 +1,68 @@
+{
+  "schema": "ygo-r36-reproducible-build/v1",
+  "revision": "2026.12-stable.36",
+  "sourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "sourceBranch": "entrega/analizador-yugioh-estable36",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "bytes": 9474064,
+  "startedAt": "2026-12-16T01:08:50.068022+00:00",
+  "createdAt": "2026-12-16T01:08:59.263015+00:00",
+  "pass": true,
+  "isolatedCommittedTree": true,
+  "isolationDirectory": "/workspace/r36-final-validation/reproducible-source",
+  "gitMetadataPresent": false,
+  "buildReturnCode": 0,
+  "buildCommand": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "tools/build.py"
+  ],
+  "buildWorkingDirectory": "/workspace/r36-final-validation/reproducible-source",
+  "buildLog": "/workspace/r36-final-validation/reproducible-build.log",
+  "buildLogSha256": "f97233edc48efe7f0b82dcb1f36247fda83de4c6c14030e24b018d7abc70952a",
+  "comparedFiles": [
+    {
+      "path": "dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html",
+      "originalBytes": 9474064,
+      "rebuiltBytes": 9474064,
+      "originalSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+      "rebuiltSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+      "byteExact": true
+    },
+    {
+      "path": "dist/build-manifest.json",
+      "originalBytes": 9775,
+      "rebuiltBytes": 9775,
+      "originalSha256": "379c385cca4e1fbbba891cba1fb149ef80fee008556c58c2156043ca2ff666ab",
+      "rebuiltSha256": "379c385cca4e1fbbba891cba1fb149ef80fee008556c58c2156043ca2ff666ab",
+      "byteExact": true
+    },
+    {
+      "path": "updates/app-version.json",
+      "originalBytes": 305,
+      "rebuiltBytes": 305,
+      "originalSha256": "bcb1cb96a481286b2cb774be2e9df50571ddcacb01734fa171b1d858f0de7cf2",
+      "rebuiltSha256": "bcb1cb96a481286b2cb774be2e9df50571ddcacb01734fa171b1d858f0de7cf2",
+      "byteExact": true
+    }
+  ],
+  "checks": {
+    "build_returned_zero": true,
+    "isolated_without_git_metadata": true,
+    "build_id_matches_config": true,
+    "html_hash_matches_config": true,
+    "html_bytes_matches_config": true,
+    "all_compared_files_byte_exact": true,
+    "root_html_matches_rebuilt_dist": true
+  },
+  "notExecuted": {
+    "fullSuite": true,
+    "browser": true,
+    "network": true,
+    "newCI": true,
+    "gitCommitPushOrBranchMutation": true,
+    "sourceWorktreeBuildOrEdits": true,
+    "physicalDeviceTesting": true,
+    "assistiveTechnologyTesting": true
+  }
+}

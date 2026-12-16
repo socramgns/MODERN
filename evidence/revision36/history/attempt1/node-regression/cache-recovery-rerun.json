@@ -1,0 +1,31 @@
+{
+  "pass": true,
+  "complete": true,
+  "reason": "Pinned cache was absent from newly created worktree; exact original bytes restored and verified against the manifest before rerun.",
+  "suites": [
+    {
+      "name": "catalog_update_transport",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 6.11
+    },
+    {
+      "name": "data_formats_r24",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 5.51
+    },
+    {
+      "name": "data_quality",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 2.35
+    },
+    {
+      "name": "deck_identity_review",
+      "pass": true,
+      "returncode": 0,
+      "seconds": 7.31
+    }
+  ]
+}

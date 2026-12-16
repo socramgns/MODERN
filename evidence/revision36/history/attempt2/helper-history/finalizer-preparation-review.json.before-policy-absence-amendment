@@ -1,0 +1,116 @@
+{
+  "schema": "ygo-r36-finalizer-preparation-review/v1",
+  "scope": "STATIC_PREEXECUTION_REVIEW_ONLY",
+  "reviewChecksPass": true,
+  "createdAt": "2026-12-16T01:05:47.578809+00:00",
+  "helper": {
+    "path": "/workspace/r36-final-validation/finalize-docs.py",
+    "sha256": "6902d1e1d0f3c0511e76e4cefefddb06e00e145e9411bfa42531ef6072507610",
+    "bytes": 28708
+  },
+  "checks": [
+    {
+      "name": "parses_without_import_or_execution",
+      "pass": true
+    },
+    {
+      "name": "module_has_main_guard",
+      "pass": true
+    },
+    {
+      "name": "no_optimization_sensitive_asserts",
+      "pass": true
+    },
+    {
+      "name": "new_base_preserves_original_attempt_directory",
+      "pass": true
+    },
+    {
+      "name": "source_commit_and_main_run_loaded_dynamically",
+      "pass": true
+    },
+    {
+      "name": "seven_identity_bound_gates_before_outputs",
+      "pass": true
+    },
+    {
+      "name": "fresh_main_ci_138_pass_native_controls_required",
+      "pass": true
+    },
+    {
+      "name": "diagnostic_three_engines_fourteen_each_native_files_required",
+      "pass": true
+    },
+    {
+      "name": "live_real_data_and_reload_required",
+      "pass": true
+    },
+    {
+      "name": "download_eight_controls_baseline_r35_ten_nonempty_identities",
+      "pass": true
+    },
+    {
+      "name": "current_exact_html_59_minimum_visual_and_nine_model_cases_required",
+      "pass": true
+    },
+    {
+      "name": "original_failed_ci_requires_false_and_original_source_run_six_failures",
+      "pass": true
+    },
+    {
+      "name": "seven_r35_documents_verified_against_immutable_git_objects",
+      "pass": true
+    },
+    {
+      "name": "html_source_proof_and_other_tracked_sources_protected",
+      "pass": true
+    },
+    {
+      "name": "all_outputs_preplanned_and_collision_checked_before_first_write",
+      "pass": true
+    },
+    {
+      "name": "all_existing_evidence_refuses_overwrite_and_symlinks",
+      "pass": true
+    },
+    {
+      "name": "raw_history_and_workflow_fix_receipts_preserved_without_retagging",
+      "pass": true
+    },
+    {
+      "name": "manual_three_flows_27_csv_16_json_all_not_run",
+      "pass": true
+    },
+    {
+      "name": "criteria_29_32_c29_c30_c31_open_no_general_percent",
+      "pass": true
+    },
+    {
+      "name": "score_provisional_partial_coverage_mirrorjade_activation_pending",
+      "pass": true
+    },
+    {
+      "name": "index_and_documentation_receipt_bind_sources_gate_hashes_and_payload",
+      "pass": true
+    },
+    {
+      "name": "writer_does_not_execute_git_mutations_rebuild_or_network_clients",
+      "pass": true
+    }
+  ],
+  "execution": {
+    "finalizerExecuted": false,
+    "helperImported": false,
+    "networkUsed": false,
+    "repositoryFilesModified": false,
+    "gitMutationsPerformed": false,
+    "globalHtmlModified": false,
+    "backupCreated": false
+  },
+  "limitations": [
+    "Static source/AST review only; root must independently review this exact writer before execution.",
+    "No pending gate is represented as passing by preparation.",
+    "One-shot finalization must be invoked by finish-accepted.py after all seven fresh bound gates pass.",
+    "Any partial execution leaves artifacts for inspection; do not delete receipts to bypass guards."
+  ]
+}

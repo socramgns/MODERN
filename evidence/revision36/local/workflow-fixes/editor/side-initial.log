@@ -1,0 +1,38 @@
+bound_delivered_build_and_catalogue PASS
+Traceback (most recent call last):
+  File "/workspace/MODERN-r36/tests/side_skills_editor_r30.py", line 242, in <module>
+    result = run(url, args.source_inject)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/MODERN-r36/tests/side_skills_editor_r30.py", line 118, in run
+    editor_details.locator('summary').click()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 17876, in click
+    self._sync(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_locator.py", line 165, in click
+    return await self._frame._click(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py", line 593, in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.click: Error: strict mode violation: locator("#ygoFormatZone").locator("xpath=ancestor::details").locator("summary") resolved to 25 elements:
+    1) <summary>Opciones de análisis, formatos y datos</summary> aka get_by_text("Opciones de análisis,")
+    2) <summary>Revisar pruebas manuales de este equipo</summary> aka get_by_text("Revisar pruebas manuales de")
+    3) <summary>Editar identidades y Skills</summary> aka get_by_text("Editar identidades y Skills")
+    4) <summary>Guardar y recuperar todas las zonas</summary> aka get_by_text("Guardar y recuperar todas las")
+    5) <summary>Revisar fuentes, fechas y disponibilidad</summary> aka get_by_text("Revisar fuentes, fechas y")
+    6) <summary>Importar y recuperar pools de cartas por formato</summary> aka get_by_text("Importar y recuperar pools de")
+    7) <summary>Conservar fuentes e impresiones por formato</summary> aka get_by_text("Conservar fuentes e")
+    8) <summary>Revisar cartas y exportar el registro</summary> aka get_by_text("Revisar cartas y exportar el")
+    9) <summary>Revisar incidencias y exportar informe</summary> aka get_by_text("Revisar incidencias y")
+    10) <summary>Registrar decisiones de revisión sin cambiar cart…</summary> aka get_by_text("Registrar decisiones de")
+    ...
+
+Call log:
+  - waiting for locator("#ygoFormatZone").locator("xpath=ancestor::details").locator("summary")
+

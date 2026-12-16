@@ -1,0 +1,18 @@
+{
+  "schema": "ygo-r36-validation-continuation/v1",
+  "failedAttemptPreserved": "/workspace/r36-validation",
+  "failedSource": "f6c2c3b57a10399915cd59fda11e665c8edf1423",
+  "failedRun": "49635216018",
+  "failedGroups": [
+    "editor_recovery_r31",
+    "side_skills_editor_r30",
+    "accessibility_updates_r26",
+    "local_file_delivery",
+    "supported_search",
+    "reference_view_r36"
+  ],
+  "candidateHtmlUnchanged": true,
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "newSourceCommitPending": true,
+  "note": "All old receipts retain their original bindings; fresh acceptance will be recorded in this directory."
+}

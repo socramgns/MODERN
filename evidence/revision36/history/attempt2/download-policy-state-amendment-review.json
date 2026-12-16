@@ -1,0 +1,81 @@
+{
+  "schema": "ygo-r36-download-policy-state-amendment-static-review/v1",
+  "pass": true,
+  "reviewChecksPass": true,
+  "checkedAtUtc": "2026-12-16T01:13:33.120994+00:00",
+  "sourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "sourceBranch": "entrega/analizador-yugioh-estable36",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "revision": "2026.12-stable.36",
+  "runId": 49689629995,
+  "scope": "STATIC_HELPER_AMENDMENT_AND_RETAINED_JSON_COMPATIBILITY_ONLY",
+  "blockingFindings": [],
+  "checks": {
+    "syntax_parsed_without_import_or_execution": true,
+    "only_fixture_guard_ast_changed": true,
+    "all_eight_named_check_calls_and_conditions_retained": true,
+    "exact_ten_policy_keys_pinned_and_match_accepted_r35_source": true,
+    "accepted_r35_get_snapshot_explicitly_returns_null_for_uninstalled_policy": true,
+    "retained_json_has_four_nonempty_states_and_six_absent_states": true,
+    "required_three_populated_snapshots_and_other_null_or_nonempty_states_admitted": true,
+    "old_all_nonempty_condition_rejects_known_valid_policy_state_shape": true,
+    "full_historical_before_after_equality_includes_all_ten_states": true,
+    "preparation_full_state_equality_retained": true,
+    "download_and_reload_full_state_comparisons_retained": true,
+    "same_eight_check_success_aggregation_retained": true,
+    "comment_describes_ten_policy_states_including_absent_snapshots": true,
+    "baseline_backup_matches_pinned_r35_bytes_build_and_revision": true,
+    "archived_helper_matches_retained_review_hash": true,
+    "historical_receipt_scope_is_explicit_r33_to_r35": true,
+    "main_ci_feed_and_browser_preflight_gates_unchanged": true
+  },
+  "amendedHelper": {
+    "path": "/workspace/r36-final-validation/release/verify-live-program-download.py",
+    "sha256": "b872803707cdec8afc4989a8d54920bd569c56279da90b7018fe3c6a1a3a5aef",
+    "bytes": 26458
+  },
+  "retainedPriorHelper": {
+    "path": "/workspace/r36-final-validation/helper-history/download-nonempty-guard/verify-live-program-download.py",
+    "sha256": "be6dad7b956a4fc294da265d943b62118c88c93c7dd613a45a91042fb17c4967"
+  },
+  "retainedPriorReview": {
+    "path": "/workspace/r36-final-validation/helper-history/download-nonempty-guard/release-helpers-review.json",
+    "sha256": "65c7e9f5c79543245d48b04cc2a9dc1f5fa43c2afdb3f5ab05c348c85dc3ad4e"
+  },
+  "historicalEvidence": {
+    "path": "/workspace/MODERN-r36/evidence/revision35/local/live-program-download.json",
+    "sha256": "e973de59e5c01da1b0b1147e77235227f6547359ab8ba0aab25b0e1c45eded2e",
+    "sourceApplicationRevision": "2026.12-stable.33",
+    "downloadedTargetRevision": "2026.12-stable.35",
+    "policyStateShape": {
+      "tcg": "NONEMPTY_IDENTITY_STRING",
+      "tcgTraditional": "NONEMPTY_IDENTITY_STRING",
+      "ocg": "NONEMPTY_IDENTITY_STRING",
+      "master": "ABSENT",
+      "duelLinksSpeed": "ABSENT",
+      "duelLinksRush": "ABSENT",
+      "rush": "ABSENT",
+      "speedDuel": "NONEMPTY_IDENTITY_STRING",
+      "goat": "ABSENT",
+      "timeWizard": "ABSENT"
+    },
+    "newR35BrowserExecutionClaimed": false,
+    "limitation": "The retained R35 release receipt observed R33 -> R35. Its policy shape is historical compatibility evidence, not an execution of the current R35 baseline. R35 code policy keys and pinned R35 backup bytes were independently read and checked."
+  },
+  "resolution": "Require the exact ten policy keys, require complete nonempty TCG/Traditional/OCG identities, allow other states to remain absent or carry a nonempty identity, and retain full before/after equality without dropping any policy state or fabricating snapshots.",
+  "supersededClaim": "The earlier static review endorsed ten nonempty snapshot identities. That requirement was incorrect: policy registration does not imply an installed restriction snapshot. Its archived helper and review remain unchanged.",
+  "execution": {
+    "helperImported": false,
+    "helperExecuted": false,
+    "browserExecuted": false,
+    "applicationExecuted": false,
+    "networkUsed": false,
+    "ciExecuted": false,
+    "repositoryFilesModified": false,
+    "acceptanceClaimed": false
+  },
+  "competitiveScore": "STRUCTURAL_PROVISIONAL",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false
+}

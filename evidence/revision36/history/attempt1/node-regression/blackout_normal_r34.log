@@ -1,0 +1,9 @@
+{
+  "pass": true,
+  "total": 29,
+  "witnesses": 24,
+  "failed": [],
+  "output": "/workspace/MODERN-r36/tests/blackout-normal-r34-results.json",
+  "bindingPath": "/workspace/MODERN-r36/tests/blackout-normal-r34-results-source-binding.json"
+}
+

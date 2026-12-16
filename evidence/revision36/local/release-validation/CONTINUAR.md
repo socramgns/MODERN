@@ -1,0 +1,20 @@
+# R36: candidata corregida; continuar las mismas validaciones
+
+Fuente congelada: `76b0a196f0463a87bf9f248947db6df8aadf5268`, rama `entrega/analizador-yugioh-estable36`, `/workspace/MODERN-r36`.
+Build `e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad`; HTML SHA `c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e`; 9,474,232 bytes; revisión `2026.12-stable.36`.
+
+67 controles del HTML pasan (59 originales +8 de conservación ante publicación fallida), geometría 0px de diferencia en18anclas a1440/390, score provisional.9modelos de siembra y35casos núcleo causal pasan. Diagnóstico exacto49732318199 PASS14cadaChromium/Firefox/WebKit y3fileboots. Live providers/reload PASS22,025registros observados. Auditoría373archivos y230inputs +único build aislado PASS.
+
+CI integral exacta49732282826 en curso (138grupos;134comandosR35+2R36+2integridad); NO iniciar otra candidata ni repetir suites mientras esta siga pendiente. Esperar el resultado del mismo run. `/workspace/r36-release-validation/ci-observer.log` y `ci/acceptance.json` son fuentes de estado. No se descargan logs/artifacts de hosts denegados: sólo metadatos/anotaciones GitHub.
+
+`await-publication.py` espera CI exitosa; verifica feed inmutable y descarga nativa real R35→R36 (8checks, diez estados de políticas incluidas listas ausentes, sóloTCG/Traditional/OCG obligatorias). Guarda receipts en release/published-feed yrelease/live-program-download.
+
+`await-finish.py` está lanzado, revisado y autorizado tras las siete gates. Valida hashes exactos de finalizer/finish/backup/rootreview; espera marcador de publicación terminada y luego ejecuta finish-accepted.py una sola vez. Éste finaliza docs/evidencia, commit docs-only skipci+push verificado, primaryHTML/aliasR36 0644, nuevo respaldoestable36 conclone/fsck/hashcadaarchivo y16guards previos, y promueve MAIN a stable36 dejando releaseworktree detached. Toda acción queda bloqueada ante gatefallida, otraedición o contexto inesperado. No ejecutar finalize-docs.py por separado. Revisar finish-continuation.log ydelivery-receipt.json; no repetir un finish parcial sin inspeccionar el estado.
+
+Tras delivery-receipt.pass:true, root debe ejecutar `python3 /workspace/r36-release-validation/final-audit.py` (SHA d545b0c0443ef2a3f2f36b46cb099e5bbafcd4a2e0b2d2fcfa7b709e17f47a71), revisión final readonly sin suites/red/clone nuevos. No ejecutar antes: missingreceipt escribe fallo. Luego entregar enlace `/workspace/Analizador_YuGiOh.html` y alternativa GitHub raw del commit fuente76b0a196f0463a87bf9f248947db6df8aadf5268, sin ZIP.
+
+Históricos se preservan: /workspace/r36-validation F6 falló6gruposCI49635216018; /workspace/r36-final-validation BE2main49689629995 cancelado antespublicación porbugreal (failedpublishmismafirma+UIrefreshborrabamano). BE2diag49689673408WebKitfail yfollowup49690924957PASS no prueban causa remota exacta. Counterexample raw+proofs enrepo evidence/revision36/history/source-attempt1 ysource-attempt2. R35 sigue canónico/global hasta finish; respaldos anteriores16guardados nunca se sustituyen. R34 retirado/noacceptedbackup.
+
+No porcentaje global nuevo:29/32criterios sinponderar no miden esfuerzo/cobertura. C29 inventarios oficiales/mapeos/versiones/región, C30 ATreal yC31equiposfísicos siguenOPEN; manualesNOT_RUN.6familias TCG parciales,57IDs,126asociaciones,53adapters,35ejemplos; Mirrorjade departure sólo declinación. No ampliar features mientras se cierra esta entrega. Usuario exige conservar distribuciónAlpha1285 y queherramientas extra estén bajo⚙, videos sóloengineverificados. Mantener puntuaciónprovisional por decisión explícita del usuario.
+
+Actualización de continuación: también está lanzado await-final-audit.py; espera delivery.pass y ejecuta final-audit.py una sola vez. Leer final-audit-continuation.log y final-audit.json antes de ejecutar nada manualmente. No duplicar el auditor si este worker sigue activo o ya existe un resultado. Procesos al preparar: observe-ci68489, await-publication11412, await-finish29263, await-final-audit31166; IDs de sesión sólo válidos mientras ese entorno no se reinicie.

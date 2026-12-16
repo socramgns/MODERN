@@ -1,0 +1,143 @@
+{
+  "schema": "ygo-format-dossiers-r34-browser/v1",
+  "pass": true,
+  "buildId": "df471b9455fd25308529be0523acd6500c03559ac35acdc4f2e8d17905d6c77e",
+  "htmlSha256": "9028a3569c9dba57b944ed3c940c535a07f02af3a052839267c42ab3a74d2462",
+  "checks": [
+    {
+      "name": "exact_standalone_html_ready_with_native_storage_and_dossier_controls",
+      "pass": true
+    },
+    {
+      "name": "visible_panel_explains_declarations_are_separate_from_legal_pools",
+      "pass": true
+    },
+    {
+      "name": "native_template_export_is_an_empty_draft_without_certification",
+      "pass": true
+    },
+    {
+      "name": "preview_displays_version_source_counts_and_exact_imported_utf8_digest",
+      "pass": true
+    },
+    {
+      "name": "preview_shows_candidates_printing_and_unknowns_without_installing",
+      "pass": true
+    },
+    {
+      "name": "keyboard_install_writes_native_dossier_channel_and_moves_focus_to_status",
+      "pass": true
+    },
+    {
+      "name": "installed_candidates_stay_unselected_with_no_official_or_legal_pool_claim",
+      "pass": true
+    },
+    {
+      "name": "dossier_install_preserves_active_deck_context_pool_and_restrictions",
+      "pass": true
+    },
+    {
+      "name": "native_export_preserves_complete_declaration_and_content_digest",
+      "pass": true
+    },
+    {
+      "name": "second_install_keeps_previous_dossier_without_touching_active_editor",
+      "pass": true
+    },
+    {
+      "name": "visible_rollback_recovers_previous_dossier_only",
+      "pass": true
+    },
+    {
+      "name": "real_http_reload_recovers_same_dossier_and_preserves_active_work",
+      "pass": true
+    },
+    {
+      "name": "corrupt_import_is_rejected_without_losing_native_dossier_or_deck",
+      "pass": true
+    },
+    {
+      "name": "imported_certification_claim_cannot_be_installed",
+      "pass": true
+    },
+    {
+      "name": "oversized_input_is_rejected_without_replacing_valid_dossier",
+      "pass": true
+    },
+    {
+      "name": "preview_renders_imported_markup_as_plain_text_without_creating_nodes",
+      "pass": true
+    },
+    {
+      "name": "independent_dossier_format_selection_does_not_change_deck_or_pool_context",
+      "pass": true
+    },
+    {
+      "name": "retained_five_cid_fixture_shows_publisher_print_codes_with_unresolved_passcodes",
+      "pass": true
+    },
+    {
+      "name": "stored_real_observations_preserve_original_capture_timestamps_and_unknown_jurisdiction",
+      "pass": true
+    },
+    {
+      "name": "dossier_panel_reflows_at_320_css_pixels",
+      "pass": true,
+      "detail": {
+        "client": 254,
+        "scroll": 254,
+        "right": 287,
+        "viewport": 320,
+        "docScroll": 320,
+        "docClient": 320
+      }
+    },
+    {
+      "name": "source_urls_are_not_fetched_and_plain_text_payload_never_executes",
+      "pass": true
+    },
+    {
+      "name": "exported_dossier_reimports_by_native_controls_without_changing_other_dossier_or_editor",
+      "pass": true
+    },
+    {
+      "name": "native_corrupt_current_is_rejected_without_losing_previous_or_other_work",
+      "pass": true
+    },
+    {
+      "name": "visible_recovery_after_native_corruption_restores_only_verified_previous",
+      "pass": true
+    },
+    {
+      "name": "native_near_limit_file_installs_without_modifying_deck_or_pool",
+      "pass": true
+    },
+    {
+      "name": "native_near_limit_export_is_compact_and_within_the_import_byte_limit",
+      "pass": true
+    },
+    {
+      "name": "native_near_limit_download_reimports_without_losing_content_or_changing_editor",
+      "pass": true
+    },
+    {
+      "name": "native_checks_have_no_page_errors_and_artifact_bytes_remain_exact",
+      "pass": true
+    }
+  ],
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "transport": "NATIVE_PRIVATE_HTTP_FOREIGN_REQUESTS_BLOCKED",
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "competitiveCertified": false,
+  "officialAvailabilityCertified": false,
+  "legalPoolInstalled": false,
+  "criteriaClosed": [],
+  "pageErrors": [],
+  "nativeStorageCorruptionIsQaProbe": true,
+  "qaProbeCountsAsCausalReplay": false,
+  "engineVersion": "154.0.8037.57",
+  "elapsedSeconds": 39.6,
+  "blockedForeignRequests": []
+}

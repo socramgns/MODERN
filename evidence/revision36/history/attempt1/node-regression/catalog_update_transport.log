@@ -1,0 +1,23 @@
+PASS vendored package provenance and exact embedded WASM
+PASS immutable GitHub discovery and unchanged commit
+PASS real SQLite addition, exact setcode, precedence, names and unknowns
+PASS HTTP403 raw fallback requires both full matching reads
+PASS raw branch race aborts before candidate publication
+PASS raw fallback unchanged inventory preserves pinned active data
+PASS failed transport, partial body and fixed source guards
+PASS bad SQLite header, truncated pages and corrupt SQLite integrity
+PASS duplicate IDs, missing text and technical column validation
+PASS alias self loops and cross-card cycles rejected
+PASS immutable source receipts, parser digest and validator rejection
+
+Error: ENOENT: no such file or directory, open '/workspace/MODERN-r36/.cache/catalog/ae5dedb957c2c48ab86554fee08a0fca73d8b1cf-cards.cdb'
+    at Object.openSync (node:fs:622:18)
+    at Object.readFileSync (node:fs:488:35)
+    at /workspace/MODERN-r36/tests/catalog_updater.cjs:200:61
+    at group (/workspace/MODERN-r36/tests/catalog_updater.cjs:111:40)
+    at /workspace/MODERN-r36/tests/catalog_updater.cjs:197:9 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/MODERN-r36/.cache/catalog/ae5dedb957c2c48ab86554fee08a0fca73d8b1cf-cards.cdb'
+}

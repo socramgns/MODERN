@@ -1,0 +1,124 @@
+{
+  "schema": "ygo-r36-bound-compatibility-diagnostic/v1",
+  "pass": false,
+  "sourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+  "runId": 49689673408,
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/49689673408",
+  "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+  "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+  "checks": {
+    "run_source_repository_workflow_branch_event": true,
+    "successful_run_job_and_check": false,
+    "one_diagnostic_annotation": true,
+    "source_build_html_and_run": true,
+    "diagnostic_flags_pass": false,
+    "all_three_engines": true,
+    "fourteen_checks_per_engine": false,
+    "all_three_native_file_boots": false
+  },
+  "diagnostic": {
+    "schema": "ygo-compatibility-diagnostic/v1",
+    "sourceCommit": "be2d3ccb83a429572d43552c55982cf6043bbd7a",
+    "sourceRun": "49689673408",
+    "run": "49689673408",
+    "buildId": "b7dfeefeb9ed12310d7a4ad7bcce8e1bb39ce408ef2b67dee0daad78cf8ba233",
+    "htmlSha256": "23d7d497140e311a6fb121a78a871732429a75283d553220b70e6856c122fb51",
+    "pass": false,
+    "compatibilityPass": false,
+    "buildBindingMatches": true,
+    "identifiersValid": true,
+    "allThreeRuntimeChecksPassed": true,
+    "allThreeCompatibilityEnginesPassed": false,
+    "report": {
+      "status": "READ",
+      "bytes": 89504,
+      "sha256": "f7c918c202e01c756a68a8f2666a45a1346e7fb47b8655f67780b5d2b2ed7d3d"
+    },
+    "runtimeReport": {
+      "status": "READ",
+      "bytes": 336,
+      "sha256": "efefc3423177c95e747caae72a8bf792b4e40afbc6b99bdb17702ebd49c05309"
+    },
+    "buildReport": {
+      "status": "READ",
+      "bytes": 9775,
+      "sha256": "379c385cca4e1fbbba891cba1fb149ef80fee008556c58c2156043ca2ff666ab"
+    },
+    "executedEngines": [
+      "chromium",
+      "firefox",
+      "webkit"
+    ],
+    "pendingEngines": [],
+    "browsers": [
+      {
+        "engine": "chromium",
+        "status": "PASSED",
+        "pass": true,
+        "tests": 14,
+        "passedTests": 14,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "fileNavigation": {
+          "status": "VERIFIED",
+          "verified": true,
+          "detail": "{\"ready\":true,\"catalog\":true}"
+        },
+        "pageErrors": []
+      },
+      {
+        "engine": "firefox",
+        "status": "PASSED",
+        "pass": true,
+        "tests": 14,
+        "passedTests": 14,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "fileNavigation": {
+          "status": "VERIFIED",
+          "verified": true,
+          "detail": "{\"ready\":true,\"catalog\":true}"
+        },
+        "pageErrors": []
+      },
+      {
+        "engine": "webkit",
+        "status": "FAILED",
+        "pass": false,
+        "tests": 3,
+        "passedTests": 3,
+        "failedTests": [],
+        "failedTestCount": 0,
+        "error": "COMPATIBILITY_DIAGNOSTIC {\"phase\":\"FIXTURE_WAIT\",\"state\":{\"documentState\":\"complete\",\"online\":true,\"catalogue\":{\"present\":true,\"loaded\":true,\"count\":21986,\"error\":\"\"},\"ui\":{\"present\":true,\"last\":true,\"main\":40},\"workbench\":{\"present\":true,\"readyPromisePresent\":true,\"busy\":false,\"opening\":[]},\"importMessages\":{\"causal\":\"Baraja o contexto modificados. Selecciona o muestrea cinco cartas.\",\"format\":\"\",\"session\":\"\"},\"fileInput\":{\"present\":true,\"disabled\":false,\"handler\":\"function\",\"files\":0,\"name\":null,\"size\":null,\"type\":null,\"textMethod\":\"undefined\"},\"boot\":{\"present\":true,\"ready\":true,\"done\":88,\"total\":88,\"error\":\"\",\"errors\":[]},\"visibleText\":\"Saltar a los datos de la baraja\\nSaltar al laboratorio de jugadas\\nSaltar a la base de cartas\\nCALCULADORA DE BARAJAS\\n\\nAN\\u00c1LISIS \\u25c6 ESTRATEGIA \\u25c6 TIER LIST\\n\\n\\u2699 DATOS DEL MAZO\\nNombre del mazo:\\n\\nFormato:\\n\\u2699 TCG\\nOCG\\nMaster Duel\\nDuel Links\\nDL RUSH\\nRush Duel\\nSpeed Duel\\nGOAT\\nTime Wizard\\n\\u265b SUGERIR / MEJORAR ARQUET\",\"fileReadProbe\":{\"status\":\"UNAVAILABLE\"}},\"partialChecks\":3,\"pageErrors\":[],\"blockedRequestSchemes\":{\"https\":10},\"requestFailures\":[{\"scheme\":\"https\",\"type\":\"fetch\",\"error\":\"Blocked by Web Inspector\"},{\"scheme\":\"https\",\"type\":\"fetch\",\"error\":\"Blocked by Web Inspector\"},{\"scheme\":\"https\",\"type\":\"fetch\",\"error\":\"Blocked by Web Inspector\"},{\"scheme\":\"https\",\"type\":\"fetch\",\"error\":\"Blocked by Web Inspector\"}]} ORIGINAL_ERROR Page.wait_for_function: Timeout 60000ms exceeded.",
+        "pageErrors": []
+      }
+    ],
+    "runtimeChecks": [
+      {
+        "engine": "chromium",
+        "version": "151.0.7922.34",
+        "title": "R25 runtime check",
+        "pass": true
+      },
+      {
+        "engine": "firefox",
+        "version": "153.0",
+        "title": "R25 runtime check",
+        "pass": true
+      },
+      {
+        "engine": "webkit",
+        "version": "26.5",
+        "title": "R25 runtime check",
+        "pass": true
+      }
+    ],
+    "diagnosticTruncated": false,
+    "browserRecordsOmitted": 0,
+    "runtimeRecordsOmitted": 0,
+    "scope": "EXISTING_STRICT_COMPATIBILITY_TEST_DIAGNOSTIC_NOT_COMPLETE_RELEASE_ACCEPTANCE"
+  },
+  "fullRawRemoteReportDownloaded": false,
+  "assistiveTechnologyTested": false,
+  "physicalDevicesTested": false
+}

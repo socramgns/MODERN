@@ -1,0 +1,52 @@
+{
+  "schema": "ygo-r36-publication-fix-receipt/v1",
+  "pass": true,
+  "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+  "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+  "checks": 67,
+  "preservedChecks": 59,
+  "additiveChecks": 8,
+  "engineVersion": "154.0.8037.57",
+  "geometryMaximumDifferenceCssPixels": {
+    "1440": 0,
+    "390": 0
+  },
+  "geometryToleranceCssPixels": 1,
+  "nativePublicationObserved": true,
+  "sameFullBinding": true,
+  "sameScenario": true,
+  "sameInput": true,
+  "pageErrors": [],
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "files": {
+    "/workspace/MODERN-r36/src/app/combo-workbench.js": {
+      "bytes": 37424,
+      "sha256": "e37626d3c694b7f9e8cd5f6e5d3068666e08ba4a08b559d01f6ceaf43f8de46b"
+    },
+    "/workspace/MODERN-r36/tests/reference_view_r36.py": {
+      "bytes": 26047,
+      "sha256": "d9da48927c215ee1ad34decefbc591e114b54b95b3749e73d8fed09a30ec7cba"
+    },
+    "/workspace/MODERN-r36/Analizador_YuGiOh.html": {
+      "bytes": 9474232,
+      "sha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e"
+    },
+    "/workspace/MODERN-r36/dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html": {
+      "bytes": 9474232,
+      "sha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e"
+    },
+    "/workspace/r36-release-validation/reference-view.json": {
+      "bytes": 518155,
+      "sha256": "f764f2b9a0f48f0bed3768c07b907583f5fb9ca4a82a7cd1b523370b26052555"
+    }
+  },
+  "firstAttempt": {
+    "pass": false,
+    "checks": 0,
+    "reason": "SANDBOX_DENIED_PRIVATE_LOCAL_HTTP_SOCKET",
+    "report": "/workspace/r36-fix-validation/publication-fix/reference-view-attempt1.json",
+    "log": "/workspace/r36-fix-validation/publication-fix/reference-view-attempt1.log"
+  },
+  "successfulAttemptLog": "/workspace/r36-fix-validation/publication-fix/reference-view-attempt2.log"
+}

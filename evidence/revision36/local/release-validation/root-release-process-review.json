@@ -1,0 +1,32 @@
+{
+  "schema": "ygo-r36-root-release-process-review/v1",
+  "reviewChecksPass": true,
+  "expected": {
+    "revision": "2026.12-stable.36",
+    "sourceCommit": "76b0a196f0463a87bf9f248947db6df8aadf5268",
+    "sourceBranch": "entrega/analizador-yugioh-estable36",
+    "runId": 49732282826,
+    "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
+    "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
+    "bytes": 9474232
+  },
+  "reviewedFilesSha256": {
+    "finalize-docs.py": "d40aa7e8be6dbf85a6ca80cf701e6cc815f76d0b631490a55b74b095c5e05153",
+    "finish-accepted.py": "3eeffbbd483c07e49b5a8a6f10c96d9e339fc32704986752ac9bfa4ecaa5fa8b",
+    "backup-project.py": "6a989768168a56c0ec0f3e80333a71f21d3df7c15bd757bc8d775ce8a8e1ef7f",
+    "finalizer-preparation-review.json": "fe97e7249448fba907a2c03c0c2e30d1f4afa6e5cad4fcf9d9e0cdb0ba62a002",
+    "finish-backup-preparation-review.json": "a3e1b2851455fb87c0576a6e52fcfa3e4e8cfc9da26a82891d234c61dea3decf",
+    "await-finish.py": "8e6526f3a3a6fabeaf4c08b32e0077ba710c360769ab9880917982b75417ecfa"
+  },
+  "rootReviewedSourceAndPlannedDocumentation": true,
+  "mutationScope": "Accepted R36 documentation/evidence commit on delivery branch, exact HTML files in workspace, new recovery backup, canonical worktree promotion after all seven gates.",
+  "preservedConstraints": [
+    "29 of 32 scoped criteria; C29/C30/C31 open",
+    "provisional competitive score",
+    "manual AT/physical-device tasks NOT_RUN",
+    "all prior backups and historical worktrees retained",
+    "no force push or app-source changes during finalization"
+  ],
+  "finalAcceptance": false,
+  "sevenGatesCompleteAtPreparation": false
+}

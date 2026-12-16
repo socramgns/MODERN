@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/r36-final-validation/freeze_and_rebuild.py", line 279, in <module>
+    main()
+  File "/workspace/r36-final-validation/freeze_and_rebuild.py", line 145, in main
+    require(fingerprint(inputs, lambda name: read(ROOT/name)) == BUILD
+  File "/workspace/r36-final-validation/freeze_and_rebuild.py", line 38, in require
+    raise RuntimeError(message)
+RuntimeError: Committed or worktree build fingerprint mismatch
