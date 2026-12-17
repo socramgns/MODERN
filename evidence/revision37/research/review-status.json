@@ -1,0 +1,235 @@
+{
+  "schema": "ygo-r37-data-format-research-status/v1",
+  "reviewedAt": "2026-12-16T22:28:10.630068+00:00",
+  "newAttempts": [
+    {
+      "receipt": "speed/receipts/sbtk-product-network.json",
+      "receiptStatus": "CAPTURADO_PENDIENTE_REVISION",
+      "httpStatus": 200,
+      "reviewStatus": "CAPTURADO_PARA_TESTIGO_ACOTADO",
+      "document": "sources/sbtk-product-network.html",
+      "sourceUrl": "https://www.yugioh-card.com/en/products/sd_sbtk/"
+    },
+    {
+      "receipt": "speed/receipts/sbtk-product.json",
+      "receiptStatus": "BLOQUEADO",
+      "httpStatus": null,
+      "reviewStatus": "BLOQUEADO",
+      "document": null,
+      "sourceUrl": "https://www.yugioh-card.com/en/products/sd_sbtk/"
+    },
+    {
+      "receipt": "stats/receipts/blar-product.json",
+      "receiptStatus": "CAPTURADO",
+      "httpStatus": 200,
+      "reviewStatus": "RESULTADO_NEGATIVO_NO_CONTIENE_SKULL_BUGGY",
+      "document": "sources/blar-product.html",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=11119005&rp=99999&request_locale=en"
+    },
+    {
+      "receipt": "stats/receipts/core-of-chaos-detail.json",
+      "receiptStatus": "CAPTURADO",
+      "httpStatus": 200,
+      "reviewStatus": "CAPTURADO_PARA_TESTIGO_ACOTADO",
+      "document": "sources/core-of-chaos-detail.html",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=18156&request_locale=en"
+    },
+    {
+      "receipt": "stats/receipts/core-of-chaos-official-image.json",
+      "receiptStatus": "CAPTURADO",
+      "httpStatus": 200,
+      "reviewStatus": "MUESTRA_PNG_SIN_PASSCODE_NI_IMPRESION",
+      "document": "sources/core-of-chaos-official-image.png",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/get_image.action?type=2&cid=18156&ciid=1&enc=qJoGfNnOY_jyvpyM2YyNUQ&request_locale=en"
+    },
+    {
+      "receipt": "stats/receipts/phhy-product-after-sandbox.json",
+      "receiptStatus": "CAPTURADO",
+      "httpStatus": 200,
+      "reviewStatus": "LOCALIZADOR_DEPENDIENTE_NO_MAPEO_PASSCODE",
+      "document": "sources/phhy-product-after-sandbox.html",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001228000&rp=99999&request_locale=en"
+    },
+    {
+      "receipt": "stats/receipts/phhy-product.json",
+      "receiptStatus": "BLOQUEADO",
+      "httpStatus": null,
+      "reviewStatus": "BLOQUEADO",
+      "document": null,
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001228000&rp=99999&request_locale=en"
+    },
+    {
+      "receipt": "stats/receipts/shell-of-chaos-detail.json",
+      "receiptStatus": "CAPTURADO",
+      "httpStatus": 200,
+      "reviewStatus": "CAPTURADO_PARA_TESTIGO_ACOTADO",
+      "document": "sources/shell-of-chaos-detail.html",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=18155&request_locale=en"
+    },
+    {
+      "receipt": "stats/receipts/shell-of-chaos-official-image.json",
+      "receiptStatus": "CAPTURADO",
+      "httpStatus": 200,
+      "reviewStatus": "MUESTRA_PNG_SIN_PASSCODE_NI_IMPRESION",
+      "document": "sources/shell-of-chaos-official-image.png",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/get_image.action?type=2&cid=18155&ciid=1&enc=1JDbQK593qiueN-jGNvdnQ&request_locale=en"
+    },
+    {
+      "receipt": "stats/receipts/skull-buggy-detail.json",
+      "receiptStatus": "CAPTURADO",
+      "httpStatus": 200,
+      "reviewStatus": "CAPTURADO_PARA_TESTIGO_ACOTADO",
+      "document": "sources/skull-buggy-detail.html",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15883&request_locale=en"
+    },
+    {
+      "receipt": "stats/receipts/skull-buggy-official-image.json",
+      "receiptStatus": "CAPTURADO",
+      "httpStatus": 200,
+      "reviewStatus": "MUESTRA_PNG_SIN_PASSCODE_NI_IMPRESION",
+      "document": "sources/skull-buggy-official-image.png",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/get_image.action?type=2&cid=15883&ciid=1&enc=ujD7GBhxBFbap45yjoU8qg&request_locale=en"
+    },
+    {
+      "receipt": "stats/receipts/skull-buggy-search.json",
+      "receiptStatus": "CAPTURADO",
+      "httpStatus": 200,
+      "reviewStatus": "LOCALIZADOR_DEPENDIENTE_NO_MAPEO_PASSCODE",
+      "document": "sources/skull-buggy-search.html",
+      "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&keyword=Fossil%20Machine%20Skull%20Buggy&stype=1&request_locale=en"
+    }
+  ],
+  "newCapturesWithHttp200": 10,
+  "blockedBeforeHttp": 2,
+  "newHtmlBodies": 7,
+  "newPngBodies": 3,
+  "historicalDetailBodiesCopiedUnmodified": 5,
+  "officialCidStatisticsRecords": 3,
+  "officialCidPrintingRows": 6,
+  "newOfficialCidPasscodeMappings": 0,
+  "selectedPasscodes": 0,
+  "legacyIdentitiesAtBaseline": 98,
+  "unknownLegacyStatisticsWithinThoseIdentities": 3,
+  "unknownLegacyIds": [
+    100000620,
+    101111010,
+    101111011
+  ],
+  "catalogueRowsChanged": 0,
+  "migrationsApplied": 0,
+  "statisticsTransferred": false,
+  "sourceIdentityResolved": false,
+  "currentListProven": false,
+  "completeLegalPool": false,
+  "officialPasscodesVerified": false,
+  "runtimePoolInstalled": false,
+  "scoreRemainsProvisional": true,
+  "criteriaClosed": [],
+  "blockedEvidence": [
+    {
+      "status": "BLOQUEADO",
+      "scope": "CID_PASSCODE_MAPPING",
+      "reason": "No official numeric passcode is retained for five SBTK candidates or three CID-statistic candidates."
+    },
+    {
+      "status": "BLOQUEADO",
+      "scope": "LEGACY_EQUIVALENCE_AND_MIGRATION",
+      "reason": "Skull Buggy has historical statistics/text conflicts; Shell/Core differ in SPECIAL_SUMMON_ONLY. No legacy identity decision/migration applied."
+    },
+    {
+      "status": "BLOQUEADO",
+      "scope": "EXACT_SPEED_PRINT_JURISDICTION_EVENT",
+      "reason": "No image ties numeric passcode, Speed symbol and exact chosen print; jurisdiction/event effective date remain unproven."
+    },
+    {
+      "status": "BLOQUEADO",
+      "scope": "SKILL_IDENTITIES_AND_RULES",
+      "reason": "Commercial SBTK page announces four Sneak Peek Skills but does not identify them; no complete event material is proven."
+    }
+  ],
+  "limits": [
+    "Network transport success is not proof of current legality or complete coverage.",
+    "Historical copies keep original capture dates.",
+    "No runtime/source/HTML/catalogue/operational-manifest edits in this research scope.",
+    "Source capture scripts are retained for provenance and were not used by offline verification."
+  ],
+  "historicalInaccessibleNotRetried": [
+    {
+      "status": "BLOQUEADO",
+      "sourceUrl": "https://www.konami.com/yugioh/rushduel/howto/",
+      "originalReceipt": "evidence/revision29/research/receipts/rush-howto.json",
+      "originalReceiptSha256": "7a0f8194f0f8d9ba7f61862324b5e85a344ea8ee3d1123bdb134addab821c287",
+      "historicalAttemptedAt": "2026-12-06T04:26:55.627128+00:00",
+      "historicalFailure": "PROXY_TUNNEL_403",
+      "newR37RequestMade": false,
+      "approved": false,
+      "scope": "Inherited missing document; no new availability/HTTP observation in R37."
+    },
+    {
+      "status": "BLOQUEADO",
+      "sourceUrl": "https://www.konami.com/yugioh/masterduel/us/en/",
+      "originalReceipt": "evidence/revision29/research/receipts/master-duel.json",
+      "originalReceiptSha256": "3942f54d98e620c7546c6d904f4f06accbe253d5bb5cca7cf7a8018c3c27c612",
+      "historicalAttemptedAt": "2026-12-06T04:26:55.646160+00:00",
+      "historicalFailure": "PROXY_TUNNEL_403",
+      "newR37RequestMade": false,
+      "approved": false,
+      "scope": "Inherited missing document; no new availability/HTTP observation in R37."
+    },
+    {
+      "status": "BLOQUEADO",
+      "sourceUrl": "https://www.konami.com/yugioh/duel_links/en/",
+      "originalReceipt": "evidence/revision29/research/receipts/duel-links.json",
+      "originalReceiptSha256": "2d39c0d8a60fe202eda60c1788f1c387f9f063be0793d591228dab7d32b92f61",
+      "historicalAttemptedAt": "2026-12-06T04:26:55.642593+00:00",
+      "historicalFailure": "PROXY_TUNNEL_403",
+      "newR37RequestMade": false,
+      "approved": false,
+      "scope": "Inherited missing document; no new availability/HTTP observation in R37."
+    },
+    {
+      "status": "BLOQUEADO",
+      "sourceUrl": "https://www.yugioh-card.com/en/downloads/penalty_guide/Speed_Duel_Addendum-Official_KDE-US_YGO_TCG_Policy.pdf",
+      "originalReceipt": "evidence/revision29/research/receipts/speed-policy.json",
+      "originalReceiptSha256": "5ff8428320431e1817380ad9435db1fe4ab4fb9c6d24690baeef621735f50a5d",
+      "historicalAttemptedAt": "2026-12-06T04:26:55.626716+00:00",
+      "historicalFailure": "PROXY_TUNNEL_403",
+      "newR37RequestMade": false,
+      "approved": false,
+      "scope": "Inherited missing document; no new availability/HTTP observation in R37."
+    },
+    {
+      "status": "BLOQUEADO",
+      "sourceUrl": "https://www.yugioh-card.com/en/downloads/penalty_guide/Speed_Duel_Addendum_1.2_KDE-US.pdf",
+      "originalReceipt": "evidence/revision29/research/receipts/speed-policy-1-2.json",
+      "originalReceiptSha256": "3cbda5d39f307c80007b700d45e4a892421777d2b7d5b31d66c7ba5f250cfaed",
+      "historicalAttemptedAt": "2026-12-06T04:27:34.512336+00:00",
+      "historicalFailure": "PROXY_TUNNEL_403",
+      "newR37RequestMade": false,
+      "approved": false,
+      "scope": "Inherited missing document; no new availability/HTTP observation in R37."
+    },
+    {
+      "status": "BLOQUEADO",
+      "sourceUrl": "https://img.yugioh-card.com/ygo_cms/ygo/all/uploads/Speed_Duel_Guide_EN.pdf",
+      "originalReceipt": "evidence/revision29/research/receipts/speed-guide.json",
+      "originalReceiptSha256": "1f3a0443136e62be3d9e39a1b10898c6cc4444f9e63a4fc38f825e05a737bd47",
+      "historicalAttemptedAt": "2026-12-06T04:26:55.626967+00:00",
+      "historicalFailure": "PROXY_TUNNEL_403",
+      "newR37RequestMade": false,
+      "approved": false,
+      "scope": "Inherited missing document; no new availability/HTTP observation in R37."
+    },
+    {
+      "status": "BLOQUEADO",
+      "sourceUrl": "https://www.yugioh-card.com/uk/gameplay/detail.php?id=5618",
+      "originalReceipt": "evidence/revision29/research/receipts/speed-basics.json",
+      "originalReceiptSha256": "ae7dcf8bd71626acd28bf0a7335dc6930016941a651d52d295109da5e80b3a0b",
+      "historicalAttemptedAt": "2026-12-06T04:27:34.512548+00:00",
+      "historicalFailure": "HTTP_404",
+      "newR37RequestMade": false,
+      "approved": false,
+      "scope": "Inherited missing document; no new availability/HTTP observation in R37."
+    }
+  ]
+}

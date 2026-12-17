@@ -1,0 +1,238 @@
+{
+  "schema": "ygo-r37-mirrorjade-rule-matrix/v1",
+  "createdAtUtc": "2026-12-16T22:26:09.722496+00:00",
+  "purpose": "Semantic expectations; rows are not automated test results or general rule certification",
+  "sourceKeys": {
+    "EN": "konami-mirrorjade-en.html",
+    "JP supplement": "konami-mirrorjade-faq-index-jp.html (supplement timestamp 2021-12-08)",
+    "2020 notice": "konami-2020-rules-escalated.html (effective date 2020-04-01)",
+    "FAQ23560": "konami-mirrorjade-faq-23560.html",
+    "FAQ23496": "konami-mirrorjade-faq-23496.html",
+    "FAQ23934": "konami-mirrorjade-faq-23934.html",
+    "script": "retained-c44146295.lua, secondary technical reference"
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "scenario": "Fusion Summoned in owner MZONE; rival Blackout actually destroys to GY",
+      "expected": "Offer optional GY trigger after complete current Chain; no delayed record yet",
+      "basis": "EN;JP supplement;script68"
+    },
+    {
+      "id": "R02",
+      "scenario": "Same departure; controller declines in SEGOC",
+      "expected": "Record decline; no activation, cost, named use or delayed destruction",
+      "basis": "EN;script e2 TRIGGER_O"
+    },
+    {
+      "id": "R03",
+      "scenario": "Same departure; optional CL activated and resolves unnegated",
+      "expected": "Create independent current-turn delayed End destruction only on resolution",
+      "basis": "JP supplement;script regop"
+    },
+    {
+      "id": "R04",
+      "scenario": "Rival makes leave by face-up banishment directly",
+      "expected": "Offer optional trigger in face-up banishment; no GY activation inferred",
+      "basis": "JP supplement"
+    },
+    {
+      "id": "R05",
+      "scenario": "Rival Albaz effect sends owner-controlled Fusion Summoned Mirrorjade as Fusion Material",
+      "expected": "Material is effect processing; sent physical card goes to owner GY; optional GY trigger after resolution/current Chain",
+      "basis": "EN;JP supplement;FAQ23560 by-player breadth;script regcon"
+    },
+    {
+      "id": "R06",
+      "scenario": "Rival destroys Mirrorjade by battle",
+      "expected": "Optional trigger can activate in Damage Step after actual departure",
+      "basis": "JP supplement;script DAMAGE_STEP/DAMAGE_CAL"
+    },
+    {
+      "id": "R07",
+      "scenario": "Blackout activation/effect negated before destroying Mirrorjade",
+      "expected": "No departure; no trigger/schedule",
+      "basis": "Physical event requirement"
+    },
+    {
+      "id": "R08",
+      "scenario": "Spark protection prevents Mirrorjade destruction",
+      "expected": "No departure; consume only actual shield effect as modeled; no trigger",
+      "basis": "Physical event requirement"
+    },
+    {
+      "id": "R09",
+      "scenario": "Destruction replacement prevents actual departure",
+      "expected": "No Mirrorjade departure trigger; replacement itself creates no activation",
+      "basis": "Physical event requirement"
+    },
+    {
+      "id": "R10",
+      "scenario": "Owner card sends/destroys own owner-controlled Mirrorjade",
+      "expected": "No trigger: cause is not opponent",
+      "basis": "EN;script rp"
+    },
+    {
+      "id": "R11",
+      "scenario": "Owner-controlled Mirrorjade leaves through game rule without opponent card",
+      "expected": "No inferred opponent-card trigger",
+      "basis": "EN;script rp;exclude unreviewed rules"
+    },
+    {
+      "id": "R12",
+      "scenario": "Fusion Summoned Mirrorjade is controlled by non-owner when it leaves",
+      "expected": "No trigger, whichever player supplied departing effect",
+      "basis": "EN;JP supplement"
+    },
+    {
+      "id": "R13",
+      "scenario": "Control returns to owner before eventual opponent-card departure",
+      "expected": "Eligible if Fusion qualification is still present; ownership and prior control are separate facts",
+      "basis": "EN;JP supplement"
+    },
+    {
+      "id": "R14",
+      "scenario": "A declared starting field is labeled only DECLARED_STARTING_FIELD/properlySummoned",
+      "expected": "No witnessed Fusion qualification may be invented from setup",
+      "basis": "Local provenance scope;not a rules prohibition on real prior Fusion"
+    },
+    {
+      "id": "R15",
+      "scenario": "Fusion Summoned, then sent GY, then Monster Reborn Special Summons it, then rival destroys",
+      "expected": "No new departure trigger: revival is not Fusion Summon even though proper first-summon qualification persists",
+      "basis": "EN FusionSummoned;technical core ops184/223"
+    },
+    {
+      "id": "R16",
+      "scenario": "Fusion Summoned Mirrorjade is set then flips face-up or leaves face-down",
+      "expected": "FusionSummoned qualification survives; departure may trigger in public destination",
+      "basis": "JP supplement explicit"
+    },
+    {
+      "id": "R17",
+      "scenario": "Fusion Summoned Mirrorjade is temporarily banished then returns without new summon",
+      "expected": "FusionSummoned qualification survives; do not clear merely for field-stay counter",
+      "basis": "JP supplement explicit"
+    },
+    {
+      "id": "R18",
+      "scenario": "Rival Compulsory returns it to face-down Extra Deck",
+      "expected": "No departure effect activation",
+      "basis": "JP supplement;2020 notice"
+    },
+    {
+      "id": "R19",
+      "scenario": "Monster returns to Main Deck",
+      "expected": "No effect activation there unless text explicitly specifies it; Mirrorjade does not",
+      "basis": "2020 notice"
+    },
+    {
+      "id": "R20",
+      "scenario": "Rival banishes Mirrorjade face-down",
+      "expected": "No departure effect activation",
+      "basis": "JP supplement"
+    },
+    {
+      "id": "R21",
+      "scenario": "Leaves field to GY, then same Chain moves it to face-up banishment BEFORE trigger activation",
+      "expected": "No activation: it did not remain at first activation location",
+      "basis": "2020 notice;FAQ23934"
+    },
+    {
+      "id": "R22",
+      "scenario": "Destroyed to GY and immediately banished during SAME effect resolution",
+      "expected": "No activation from later banishment or GY",
+      "basis": "FAQ23934 exact"
+    },
+    {
+      "id": "R23",
+      "scenario": "GY→banishment→GY return cycle BEFORE trigger activation",
+      "expected": "No restored opportunity from physical UID/location match; original stay broken",
+      "basis": "2020 notice;FAQ23934;continuous-stay interpretation"
+    },
+    {
+      "id": "R24",
+      "scenario": "Departure CL activated from GY, then Crow banishes source in response",
+      "expected": "Existing activated effect can resolve and schedule; source need not stay for regop",
+      "basis": "JP supplement (source independence EP);script regop no relation condition;Mechaba FAQ distinguishes negation and movement"
+    },
+    {
+      "id": "R25",
+      "scenario": "Spirit negates departure activation from GY",
+      "expected": "No delayed schedule; GY-only response eligibility",
+      "basis": "Core priority adapter;script regop only upon resolving CL"
+    },
+    {
+      "id": "R26",
+      "scenario": "Mechaba negates departure activation and banishes same GY source",
+      "expected": "Physical matching cost remains paid; no schedule",
+      "basis": "Retained official Mechaba FAQ16041/22388/23949;core priority adapter"
+    },
+    {
+      "id": "R27",
+      "scenario": "Departure activates from face-up banishment",
+      "expected": "Mechaba may negate; Spirit GY-only cannot respond merely by monster type",
+      "basis": "Activation-zone-specific existing adapters"
+    },
+    {
+      "id": "R28",
+      "scenario": "Mirrorjade negated while on field then leaves to GY",
+      "expected": "Do not carry field instance negation to new GY activation; unreviewed persistent/name negation requires separate packet",
+      "basis": "Location separation;bounded reviewed adapters"
+    },
+    {
+      "id": "R29",
+      "scenario": "Successful schedule, then source changes zone, revives or changes controller",
+      "expected": "Delayed destruction persists for scheduling player and current turn",
+      "basis": "JP supplement explicit source need not remain;script field effect registered tp"
+    },
+    {
+      "id": "R30",
+      "scenario": "End Phase delayed processing",
+      "expected": "No Chain Link or target selection at departure activation; destroy current opponent-controlled monsters when applied",
+      "basis": "EN;JP supplement;script desop"
+    },
+    {
+      "id": "R31",
+      "scenario": "New monsters enter rival field before End processing; old ones have left",
+      "expected": "Destroy monsters currently controlled by opponent, not remembered departure-time list",
+      "basis": "EN;script desop"
+    },
+    {
+      "id": "R32",
+      "scenario": "Current opponent monster has valid destruction protection/replacement",
+      "expected": "Apply actual effect-destruction protection/replacement; no targeting immunity inference",
+      "basis": "Non-targeting script desop;bounded D.destroyByEffect"
+    },
+    {
+      "id": "R33",
+      "scenario": "No opposing monsters at End Phase but later they arrive in same End Phase",
+      "expected": "Do not consume delayed record while empty; apply once monsters exist, or expire at End close",
+      "basis": "Secondary script descon/reset;avoid overclaiming official empty-field timing"
+    },
+    {
+      "id": "R34",
+      "scenario": "No opposing monsters throughout End Phase",
+      "expected": "Expire at end of that turn; do not carry into later turns",
+      "basis": "EN this turn;secondary script reset PHASE_END"
+    },
+    {
+      "id": "R35",
+      "scenario": "Two independently qualifying departures or copies during same turn",
+      "expected": "No printed name/code/turn limit for departure; keep independent per-event effects; dedup same event only",
+      "basis": "EN;JP text;script e2 no CountLimit"
+    },
+    {
+      "id": "R36",
+      "scenario": "Quick banish effect already used or its next-turn skip flag exists",
+      "expected": "Does not block separate optional departure effect",
+      "basis": "EN separate effect sentences;script e1 vs e2"
+    },
+    {
+      "id": "R37",
+      "scenario": "Stardust Dragon/My Body as a Shield response to departure activation",
+      "expected": "Not legal on basis of future destruction; no immediate destruction in CL",
+      "basis": "FAQ23496 explicit"
+    }
+  ]
+}

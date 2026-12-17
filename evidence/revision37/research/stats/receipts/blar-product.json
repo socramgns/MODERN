@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-r37-source-receipt/v1",
+  "id": "blar-product",
+  "requestedUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=11119005&rp=99999&request_locale=en",
+  "attemptedAt": "2026-12-16T18:54:52.001557+00:00",
+  "transport": "HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "status": "CAPTURADO",
+  "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=11119005&rp=99999&request_locale=en",
+  "httpStatus": 200,
+  "contentType": "text/html;charset=UTF-8",
+  "responseDate": "Wed, 16 Dec 2026 18:54:52 GMT",
+  "lastModified": null,
+  "transportAuthenticatedInThisProcess": true,
+  "documentPath": "sources/blar-product.html",
+  "bytes": 373912,
+  "sha256": "62763b390ff454df28ce8f785c7a82fa8630d0684a3d48bd3ce758ef1a0b3568",
+  "finishedAt": "2026-12-16T18:54:53.193446+00:00"
+}

@@ -1,0 +1,220 @@
+{
+  "schema": "ygo-r37-mirrorjade-reference-inventory/v1",
+  "createdAtUtc": "2026-12-16T22:26:09.722496+00:00",
+  "files": [
+    {
+      "path": "konami-2020-rules-escalated.html",
+      "bytes": 142197,
+      "sha256": "5a90912a3103ef39233cfa1f060743e6df65d506dc163ba877e9cd5502190a31",
+      "url": "https://www.yugioh-card.com/japan/notice/revision/",
+      "retrievedAtUtc": "2026-12-16T18:56:14.029145+00:00",
+      "sourceRole": "PRIMARY_OFFICIAL_HOST",
+      "authenticatedTransport": true,
+      "receiptShaMatches": true,
+      "jurisdiction": "OCG_JAPANESE_OFFICIAL_RULES_OR_TEXT"
+    },
+    {
+      "path": "konami-2020-rules-escalated.receipt.json",
+      "bytes": 1833,
+      "sha256": "f0a791b5e5934bbaf2f4d2dfbd9f30a94ed97ca2b3284661ab9e78a46624d123",
+      "sourceRole": "RETRIEVAL_RECEIPT_NOT_AN_INDEPENDENT_ORIGIN_CERTIFICATE"
+    },
+    {
+      "path": "konami-2020-rules-escalated.txt",
+      "bytes": 63361,
+      "sha256": "f24b50205242c9aa94b3def9d7be2ab8eb3f4de7a4e4562a089500344122e624",
+      "sourceRole": "DERIVED_PLAIN_TEXT_FROM_CAPTURED_HTML",
+      "authenticatedTransport": false,
+      "notOriginalBytes": true
+    },
+    {
+      "path": "konami-2020-rules.receipt.json",
+      "bytes": 449,
+      "sha256": "2b91c9e5ff26b5a890a3025a87c400e6c5d8f5caed16bc2d36db8fb425ad708c",
+      "sourceRole": "RETRIEVAL_RECEIPT_NOT_AN_INDEPENDENT_ORIGIN_CERTIFICATE"
+    },
+    {
+      "path": "konami-mirrorjade-en.html",
+      "bytes": 170732,
+      "sha256": "07b177d4408eda3208f45a11e985aacff0ec08b2abfadebdea49bc9fd2344f10",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17069&request_locale=en",
+      "retrievedAtUtc": "2026-12-16T18:57:02.161763+00:00",
+      "sourceRole": "PRIMARY_OFFICIAL_HOST",
+      "authenticatedTransport": true,
+      "receiptShaMatches": true,
+      "jurisdiction": "TCG_ENGLISH_PRINTED_TEXT"
+    },
+    {
+      "path": "konami-mirrorjade-en.receipt.json",
+      "bytes": 2632,
+      "sha256": "604116eece9ca08ff6fa819c4833465ce6862be1766e7b54898860f0bb46b5ca",
+      "sourceRole": "RETRIEVAL_RECEIPT_NOT_AN_INDEPENDENT_ORIGIN_CERTIFICATE"
+    },
+    {
+      "path": "konami-mirrorjade-en.txt",
+      "bytes": 13748,
+      "sha256": "04ae7a3f719d55a3918064906839f9c9e33d1907194eb71889e995aaf3559155",
+      "sourceRole": "DERIVED_PLAIN_TEXT_FROM_CAPTURED_HTML",
+      "authenticatedTransport": false,
+      "notOriginalBytes": true
+    },
+    {
+      "path": "konami-mirrorjade-faq-23496.html",
+      "bytes": 86612,
+      "sha256": "e243acd1edc6f9809ce8740e103c836831fb06d985d6fa1ea7c97aa378cc24c2",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23496&request_locale=ja",
+      "retrievedAtUtc": "2026-12-16T18:58:00.043928+00:00",
+      "sourceRole": "PRIMARY_OFFICIAL_OCG_JA_FAQ",
+      "authenticatedTransport": true,
+      "receiptShaMatches": true,
+      "jurisdiction": "OCG_JAPANESE_OFFICIAL_RULES_OR_TEXT"
+    },
+    {
+      "path": "konami-mirrorjade-faq-23496.receipt.json",
+      "bytes": 2635,
+      "sha256": "335e63db5f5350ed0b141d68bde46a62b5b7439be1b8ce1abc7f4696e4784b6c",
+      "sourceRole": "RETRIEVAL_RECEIPT_NOT_AN_INDEPENDENT_ORIGIN_CERTIFICATE"
+    },
+    {
+      "path": "konami-mirrorjade-faq-23496.txt",
+      "bytes": 8189,
+      "sha256": "47a8b8fb729151713dcdabf1fd21147d737c03257b37e961ab6f5a3c080f68d9",
+      "sourceRole": "DERIVED_PLAIN_TEXT_FROM_CAPTURED_HTML",
+      "authenticatedTransport": false,
+      "notOriginalBytes": true
+    },
+    {
+      "path": "konami-mirrorjade-faq-23560.html",
+      "bytes": 88834,
+      "sha256": "2455de72774058e8aac8761d0e4307ebf5ebac2ac7be6e92c31e90b9978eb68f",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23560&request_locale=ja",
+      "retrievedAtUtc": "2026-12-16T18:57:59.315031+00:00",
+      "sourceRole": "PRIMARY_OFFICIAL_OCG_JA_FAQ",
+      "authenticatedTransport": true,
+      "receiptShaMatches": true,
+      "jurisdiction": "OCG_JAPANESE_OFFICIAL_RULES_OR_TEXT"
+    },
+    {
+      "path": "konami-mirrorjade-faq-23560.receipt.json",
+      "bytes": 2635,
+      "sha256": "a64431c5e111734f248b9a1894039a34e8ef2ba7d6bc477d52baf7653b504f86",
+      "sourceRole": "RETRIEVAL_RECEIPT_NOT_AN_INDEPENDENT_ORIGIN_CERTIFICATE"
+    },
+    {
+      "path": "konami-mirrorjade-faq-23560.txt",
+      "bytes": 9898,
+      "sha256": "265f1cff8480e87e084fb2216852f54542f3090341362098775136ae251d5af4",
+      "sourceRole": "DERIVED_PLAIN_TEXT_FROM_CAPTURED_HTML",
+      "authenticatedTransport": false,
+      "notOriginalBytes": true
+    },
+    {
+      "path": "konami-mirrorjade-faq-23934.html",
+      "bytes": 88975,
+      "sha256": "67f29ca4e9b3ee506c5b88df82a462146d9b890e04704e2ca6007f19aa632fc7",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid=23934&request_locale=ja",
+      "retrievedAtUtc": "2026-12-16T18:58:00.851404+00:00",
+      "sourceRole": "PRIMARY_OFFICIAL_OCG_JA_FAQ",
+      "authenticatedTransport": true,
+      "receiptShaMatches": true,
+      "jurisdiction": "OCG_JAPANESE_OFFICIAL_RULES_OR_TEXT"
+    },
+    {
+      "path": "konami-mirrorjade-faq-23934.receipt.json",
+      "bytes": 2621,
+      "sha256": "ff5a2689b272939515d88cd86a79bbeda89a8222ccf0b4c78671ad575d601393",
+      "sourceRole": "RETRIEVAL_RECEIPT_NOT_AN_INDEPENDENT_ORIGIN_CERTIFICATE"
+    },
+    {
+      "path": "konami-mirrorjade-faq-23934.txt",
+      "bytes": 9706,
+      "sha256": "603b50bca116ea1ba6d0a471aa106e385ce8343aee56b776d6630462c80db86f",
+      "sourceRole": "DERIVED_PLAIN_TEXT_FROM_CAPTURED_HTML",
+      "authenticatedTransport": false,
+      "notOriginalBytes": true
+    },
+    {
+      "path": "konami-mirrorjade-faq-index-jp.html",
+      "bytes": 93408,
+      "sha256": "de79c98b0b66e3e1925ec0be9e67a00b4ac8f729cba3e242ce82c4dfc0132d89",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=4&cid=17069&request_locale=ja",
+      "retrievedAtUtc": "2026-12-16T18:57:01.031923+00:00",
+      "sourceRole": "PRIMARY_OFFICIAL_HOST",
+      "authenticatedTransport": true,
+      "receiptShaMatches": true,
+      "jurisdiction": "OCG_JAPANESE_OFFICIAL_RULES_OR_TEXT"
+    },
+    {
+      "path": "konami-mirrorjade-faq-index-jp.receipt.json",
+      "bytes": 2629,
+      "sha256": "7af56c98616493da8d0c35e580532020a68c6fa6432db5249e1bd5d60c3c2f94",
+      "sourceRole": "RETRIEVAL_RECEIPT_NOT_AN_INDEPENDENT_ORIGIN_CERTIFICATE"
+    },
+    {
+      "path": "konami-mirrorjade-faq-index-jp.txt",
+      "bytes": 12554,
+      "sha256": "4d776adefb0eaab83433c09299458dd4eb823512b3d8b947b3f36b1a223aeaa5",
+      "sourceRole": "DERIVED_PLAIN_TEXT_FROM_CAPTURED_HTML",
+      "authenticatedTransport": false,
+      "notOriginalBytes": true
+    },
+    {
+      "path": "konami-mirrorjade-jp-escalated.html",
+      "bytes": 189778,
+      "sha256": "c78ad400762129a2be519b5458b3c01d415480c599b07d2adde8998e2113c107",
+      "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17069&request_locale=ja",
+      "retrievedAtUtc": "2026-12-16T18:56:13.148253+00:00",
+      "sourceRole": "PRIMARY_OFFICIAL_HOST",
+      "authenticatedTransport": true,
+      "receiptShaMatches": true,
+      "jurisdiction": "OCG_JAPANESE_OFFICIAL_RULES_OR_TEXT"
+    },
+    {
+      "path": "konami-mirrorjade-jp-escalated.receipt.json",
+      "bytes": 2618,
+      "sha256": "c0da94e0d4c53722e5d80c3d9214e54ab40f90ba3c0ce3c09380c82a480bf183",
+      "sourceRole": "RETRIEVAL_RECEIPT_NOT_AN_INDEPENDENT_ORIGIN_CERTIFICATE"
+    },
+    {
+      "path": "konami-mirrorjade-jp-escalated.txt",
+      "bytes": 20606,
+      "sha256": "302337dc7dd332d8ccb9e82a87a2269eda77ec5d3b21c8cdfdb5838cca489676",
+      "sourceRole": "DERIVED_PLAIN_TEXT_FROM_CAPTURED_HTML",
+      "authenticatedTransport": false,
+      "notOriginalBytes": true
+    },
+    {
+      "path": "konami-mirrorjade-jp.receipt.json",
+      "bytes": 491,
+      "sha256": "1eb0fda231bb2e2b9bd8324fb6e9b8af351ca14380ad4c70203a488d3d8d5b8c",
+      "sourceRole": "RETRIEVAL_RECEIPT_NOT_AN_INDEPENDENT_ORIGIN_CERTIFICATE"
+    },
+    {
+      "path": "retained-c44146295.lua",
+      "bytes": 3291,
+      "sha256": "145576dad9dc6405d6eb67535b5f67b0dd0bf6cac50b80212abd1171f8a35875",
+      "sourceRole": "SECONDARY_TECHNICAL_SIMULATOR_SCRIPT",
+      "inheritedFrom": "evidence/revision23/references/r23-priority-references/reviewed-script/official/c44146295.lua",
+      "originAuthenticatedInThisReview": false
+    },
+    {
+      "path": "technical-catalogue-row-44146295.json",
+      "bytes": 1029,
+      "sha256": "1c8f22ea0c6fcd30abc2a2e52d06c43f8d977624ab158e891f6a0e901ca12cfb",
+      "sourceRole": "DERIVED_TECHNICAL_CATALOGUE_ROW"
+    }
+  ],
+  "scope": {
+    "primaryTransport": "HTTPS normal certificate validation with inherited proxy; sandbox escalation only after EPERM local restriction. Earlier failed receipts retained. No TLS bypass.",
+    "primaryFreshness": "Authenticated bytes returned at retrieval time only; no world-wide currentness, TCG rules certificate, card database completeness, tournament legality or complete-engine claim.",
+    "sourceJurisdictions": [
+      "TCG official English printed text",
+      "OCG official Japanese card supplement and FAQs",
+      "OCG Japanese notice with effective date 2020-04-01"
+    ],
+    "technicalIdentityMapping": "The local passcode 44146295 mapping is technical retained data; official pages are CID17069.",
+    "networkRequests": 9,
+    "successfulCaptures": 7,
+    "failedLocalSandboxAttempts": 2
+  }
+}

@@ -1,0 +1,525 @@
+{
+  "schema": "ygo-r37-three-legacy-stats-review/v1",
+  "inputs": [
+    {
+      "path": "src/data/review/revision27/identity-decisions.json",
+      "sha256": "c444d401508d63c902846ec9ddddf9d3200d4ce015f1c1bd896f46fa96872e50"
+    },
+    {
+      "path": "src/data/review/revision27/historical-statistics-review.json",
+      "sha256": "0f8f28ca5655c57e19e31c26a9cb6eece961e5d944093ec9436e4d7e76f164b9"
+    },
+    {
+      "path": "src/data/cards.json",
+      "sha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f"
+    }
+  ],
+  "identities": [
+    {
+      "key": "UNRESOLVED_IDENTITY:100000620",
+      "id": 100000620,
+      "name": "Fossil Machine Skull Buggy",
+      "typeBits": 97,
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "declaredLegacySource": "cards-unofficial(2).cdb",
+      "disposition": "PRESERVE_UNOFFICIAL_EXCLUDE_ORDINARY_CAUSAL_USE",
+      "reason": "La identidad procede de una declaración heredada no oficial sin cotejo con las cinco fuentes actuales fijadas. Conservar el passcode y su procedencia; excluir su uso causal ordinario mientras falte evidencia suficiente.",
+      "reviewed": true,
+      "originalIdPreserved": true,
+      "sourceIdentityResolved": false,
+      "officialIdentityCertified": false,
+      "migrationApplied": false,
+      "statisticsTransferred": false,
+      "technicalRenameTargets": [],
+      "technicalEvidence": [],
+      "candidateIdsPreserved": [
+        10040267
+      ],
+      "evidence": {
+        "baseline": {
+          "path": "src/data/review/legacy-review-baseline-r23.json",
+          "sha256": "a4103ade2eadfff63042acd0aa5a318dc3e708939034c76f4bf65c2283460aeb",
+          "jsonPointer": "/records/89"
+        },
+        "originalCatalogue": {
+          "repository": "socramgns/MODERN",
+          "commit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+          "path": "src/data/cards.json",
+          "sha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+          "rowOrdinalZeroBased": 6548
+        },
+        "technicalRenameReview": {
+          "path": "src/data/review/revision26/technical-script-rename-review.json",
+          "sha256": "174bc534ebf5b8c2a94a45ce26768bf28cae4227414990cca9976f42732121fc",
+          "id": 100000620
+        }
+      }
+    },
+    {
+      "key": "UNRESOLVED_IDENTITY:101111010",
+      "id": 101111010,
+      "name": "Shell of Chaos",
+      "typeBits": 33,
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "disposition": "PRESERVE_PRERELEASE_REQUIRE_EXPLICIT_IDENTITY_REVIEW",
+      "reason": "El ID prerelease heredado tiene una relación numérica de renombre de script en una fuente técnica secundaria. Conservar el ID original; esa relación no autoriza una equivalencia oficial ni una sustitución automática.",
+      "reviewed": true,
+      "originalIdPreserved": true,
+      "sourceIdentityResolved": false,
+      "officialIdentityCertified": false,
+      "migrationApplied": false,
+      "statisticsTransferred": false,
+      "technicalRenameTargets": [
+        77312273
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111010,
+          "newId": 77312273,
+          "mapRowZeroBased": 569,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "candidateIdsPreserved": [
+        77312273
+      ],
+      "evidence": {
+        "baseline": {
+          "path": "src/data/review/legacy-review-baseline-r23.json",
+          "sha256": "a4103ade2eadfff63042acd0aa5a318dc3e708939034c76f4bf65c2283460aeb",
+          "jsonPointer": "/records/104"
+        },
+        "originalCatalogue": {
+          "repository": "socramgns/MODERN",
+          "commit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+          "path": "src/data/cards.json",
+          "sha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+          "rowOrdinalZeroBased": 15081
+        },
+        "technicalRenameReview": {
+          "path": "src/data/review/revision26/technical-script-rename-review.json",
+          "sha256": "174bc534ebf5b8c2a94a45ce26768bf28cae4227414990cca9976f42732121fc",
+          "id": 101111010
+        }
+      }
+    },
+    {
+      "key": "UNRESOLVED_IDENTITY:101111011",
+      "id": 101111011,
+      "name": "Core of Chaos",
+      "typeBits": 4129,
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "declaredLegacySource": "prerelease-phhy.cdb",
+      "disposition": "PRESERVE_PRERELEASE_REQUIRE_EXPLICIT_IDENTITY_REVIEW",
+      "reason": "El ID prerelease heredado tiene una relación numérica de renombre de script en una fuente técnica secundaria. Conservar el ID original; esa relación no autoriza una equivalencia oficial ni una sustitución automática.",
+      "reviewed": true,
+      "originalIdPreserved": true,
+      "sourceIdentityResolved": false,
+      "officialIdentityCertified": false,
+      "migrationApplied": false,
+      "statisticsTransferred": false,
+      "technicalRenameTargets": [
+        3806388
+      ],
+      "technicalEvidence": [
+        {
+          "oldId": 101111011,
+          "newId": 3806388,
+          "mapRowZeroBased": 532,
+          "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+          "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+          "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+          "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+        }
+      ],
+      "candidateIdsPreserved": [
+        3806388
+      ],
+      "evidence": {
+        "baseline": {
+          "path": "src/data/review/legacy-review-baseline-r23.json",
+          "sha256": "a4103ade2eadfff63042acd0aa5a318dc3e708939034c76f4bf65c2283460aeb",
+          "jsonPointer": "/records/105"
+        },
+        "originalCatalogue": {
+          "repository": "socramgns/MODERN",
+          "commit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+          "path": "src/data/cards.json",
+          "sha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+          "rowOrdinalZeroBased": 3087
+        },
+        "technicalRenameReview": {
+          "path": "src/data/review/revision26/technical-script-rename-review.json",
+          "sha256": "174bc534ebf5b8c2a94a45ce26768bf28cae4227414990cca9976f42732121fc",
+          "id": 101111011
+        }
+      }
+    }
+  ],
+  "proposals": [
+    {
+      "key": "MIGRATION_PROPOSAL:100000620",
+      "id": 100000620,
+      "name": "Fossil Machine Skull Buggy",
+      "classification": "EXCLUDED_UNOFFICIAL_LEGACY",
+      "candidateIdsPreserved": [
+        10040267
+      ],
+      "candidates": [
+        {
+          "id": 10040267,
+          "name": "Fossil Machine Skull Buggy",
+          "typeBits": 97,
+          "normalizedNameEqual": true,
+          "fullTypeEqual": true,
+          "broadTypeEqual": true,
+          "exactTechnicalPairFound": false,
+          "technicalEvidence": []
+        }
+      ],
+      "technicalSupport": "NORMALIZED_NAME_ONLY_NO_REVIEWED_MAP_PAIR",
+      "disposition": "REJECT_NAME_ONLY_EQUIVALENCE_PRESERVE_SOURCE",
+      "reason": "La coincidencia de nombre normalizado genera una propuesta, pero no prueba equivalencia de identidad. No existe un par numérico saliente en los dos mapas revisados; conservar el ID y los candidatos como diagnóstico, sin usarlos para una migración.",
+      "reviewed": true,
+      "fullTypeDifferenceCandidateIds": [],
+      "ambiguous": false,
+      "migrationSelection": null,
+      "originalIdPreserved": true,
+      "sourceIdentityResolved": false,
+      "officialIdentityCertified": false,
+      "migrationApplied": false,
+      "statisticsTransferred": false,
+      "evidence": {
+        "baseline": {
+          "path": "src/data/review/legacy-review-baseline-r23.json",
+          "sha256": "a4103ade2eadfff63042acd0aa5a318dc3e708939034c76f4bf65c2283460aeb",
+          "jsonPointer": "/records/1"
+        },
+        "originalCatalogue": {
+          "repository": "socramgns/MODERN",
+          "commit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+          "path": "src/data/cards.json",
+          "sha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+          "rowOrdinalZeroBased": 6548
+        },
+        "technicalRenameReview": {
+          "path": "src/data/review/revision26/technical-script-rename-review.json",
+          "sha256": "174bc534ebf5b8c2a94a45ce26768bf28cae4227414990cca9976f42732121fc",
+          "id": 100000620
+        }
+      }
+    },
+    {
+      "key": "MIGRATION_PROPOSAL:101111010",
+      "id": 101111010,
+      "name": "Shell of Chaos",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "candidateIdsPreserved": [
+        77312273
+      ],
+      "candidates": [
+        {
+          "id": 77312273,
+          "name": "Shell of Chaos",
+          "typeBits": 33554465,
+          "normalizedNameEqual": true,
+          "fullTypeEqual": false,
+          "broadTypeEqual": true,
+          "exactTechnicalPairFound": true,
+          "technicalEvidence": [
+            {
+              "oldId": 101111010,
+              "newId": 77312273,
+              "mapRowZeroBased": 569,
+              "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+              "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+              "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+              "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+            }
+          ]
+        }
+      ],
+      "technicalSupport": "EXACT_ID_SECONDARY_RENAME_PAIR",
+      "disposition": "RETAIN_EXACT_TECHNICAL_PAIR_AS_CANDIDATE_ONLY",
+      "reason": "El par numérico exacto original/candidato existe en los mapas técnicos fijados. Registrar la relación para revisión posterior; conservar el passcode original y no seleccionar el candidato ni transferir datos. Los bits completos de tipo difieren; la coincidencia de tipo amplio no resuelve esa diferencia.",
+      "reviewed": true,
+      "fullTypeDifferenceCandidateIds": [
+        77312273
+      ],
+      "ambiguous": false,
+      "migrationSelection": null,
+      "originalIdPreserved": true,
+      "sourceIdentityResolved": false,
+      "officialIdentityCertified": false,
+      "migrationApplied": false,
+      "statisticsTransferred": false,
+      "evidence": {
+        "baseline": {
+          "path": "src/data/review/legacy-review-baseline-r23.json",
+          "sha256": "a4103ade2eadfff63042acd0aa5a318dc3e708939034c76f4bf65c2283460aeb",
+          "jsonPointer": "/records/12"
+        },
+        "originalCatalogue": {
+          "repository": "socramgns/MODERN",
+          "commit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+          "path": "src/data/cards.json",
+          "sha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+          "rowOrdinalZeroBased": 15081
+        },
+        "technicalRenameReview": {
+          "path": "src/data/review/revision26/technical-script-rename-review.json",
+          "sha256": "174bc534ebf5b8c2a94a45ce26768bf28cae4227414990cca9976f42732121fc",
+          "id": 101111010
+        }
+      }
+    },
+    {
+      "key": "MIGRATION_PROPOSAL:101111011",
+      "id": 101111011,
+      "name": "Core of Chaos",
+      "classification": "OBSOLETE_PRERELEASE_PASSCODE_REVIEW",
+      "candidateIdsPreserved": [
+        3806388
+      ],
+      "candidates": [
+        {
+          "id": 3806388,
+          "name": "Core of Chaos",
+          "typeBits": 33558561,
+          "normalizedNameEqual": true,
+          "fullTypeEqual": false,
+          "broadTypeEqual": true,
+          "exactTechnicalPairFound": true,
+          "technicalEvidence": [
+            {
+              "oldId": 101111011,
+              "newId": 3806388,
+              "mapRowZeroBased": 532,
+              "sourceRepository": "ProjectIgnis/DeltaPuppetOfStrings",
+              "sourceRevision": "56a6e9db41c10b95a9ec2e09b9cee848cc015fa2",
+              "sourceUrl": "https://raw.githubusercontent.com/ProjectIgnis/DeltaPuppetOfStrings/56a6e9db41c10b95a9ec2e09b9cee848cc015fa2/mappings.json",
+              "sourceSha256": "62eeadef70348b2aab5b8dc5beecb542d11a2cc423d43988c9be88e9728ac37f"
+            }
+          ]
+        }
+      ],
+      "technicalSupport": "EXACT_ID_SECONDARY_RENAME_PAIR",
+      "disposition": "RETAIN_EXACT_TECHNICAL_PAIR_AS_CANDIDATE_ONLY",
+      "reason": "El par numérico exacto original/candidato existe en los mapas técnicos fijados. Registrar la relación para revisión posterior; conservar el passcode original y no seleccionar el candidato ni transferir datos. Los bits completos de tipo difieren; la coincidencia de tipo amplio no resuelve esa diferencia.",
+      "reviewed": true,
+      "fullTypeDifferenceCandidateIds": [
+        3806388
+      ],
+      "ambiguous": false,
+      "migrationSelection": null,
+      "originalIdPreserved": true,
+      "sourceIdentityResolved": false,
+      "officialIdentityCertified": false,
+      "migrationApplied": false,
+      "statisticsTransferred": false,
+      "evidence": {
+        "baseline": {
+          "path": "src/data/review/legacy-review-baseline-r23.json",
+          "sha256": "a4103ade2eadfff63042acd0aa5a318dc3e708939034c76f4bf65c2283460aeb",
+          "jsonPointer": "/records/13"
+        },
+        "originalCatalogue": {
+          "repository": "socramgns/MODERN",
+          "commit": "b06c6ba6bc8545795f51cf81d7bbdea077a4a754",
+          "path": "src/data/cards.json",
+          "sha256": "cc265022039bba09fc31e8e3a48afb0030e5a81cab0c30c386843fcd75e1cba6",
+          "rowOrdinalZeroBased": 3087
+        },
+        "technicalRenameReview": {
+          "path": "src/data/review/revision26/technical-script-rename-review.json",
+          "sha256": "174bc534ebf5b8c2a94a45ce26768bf28cae4227414990cca9976f42732121fc",
+          "id": 101111011
+        }
+      }
+    }
+  ],
+  "excludedHistoricalStatistics": [
+    {
+      "id": 100000620,
+      "name": "Fossil Machine Skull Buggy",
+      "typeBits": 97,
+      "disposition": "CONFLICTING_HISTORICAL_VALUES_PRESERVE_UNKNOWN",
+      "originalStatistics": {
+        "atk": null,
+        "defOrLinkMarkers": null,
+        "packedLevel": null
+      },
+      "sourceMatches": [
+        {
+          "sourceId": "historical-cdb-02",
+          "typeBits": 97,
+          "historicalName": "Fossil Machine Skull Buggy",
+          "statistics": {
+            "atk": 2000,
+            "defOrLinkMarkers": 800,
+            "packedLevel": 4
+          },
+          "typeMatchesExactly": true,
+          "knownFieldConflicts": [],
+          "supportedMissingStatistics": true
+        },
+        {
+          "sourceId": "historical-cdb-03",
+          "typeBits": 97,
+          "historicalName": "Fossil Machine Skull Buggy",
+          "statistics": {
+            "atk": 1400,
+            "defOrLinkMarkers": 1200,
+            "packedLevel": 4
+          },
+          "typeMatchesExactly": true,
+          "knownFieldConflicts": [],
+          "supportedMissingStatistics": true
+        },
+        {
+          "sourceId": "historical-cdb-06",
+          "typeBits": 97,
+          "historicalName": "Fossil Machine Skull Buggy",
+          "statistics": {
+            "atk": 1400,
+            "defOrLinkMarkers": 1200,
+            "packedLevel": 4
+          },
+          "typeMatchesExactly": true,
+          "knownFieldConflicts": [],
+          "supportedMissingStatistics": true
+        }
+      ],
+      "changesApplied": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111010,
+      "name": "Shell of Chaos",
+      "typeBits": 33,
+      "disposition": "EXACT_TYPE_EVIDENCE_UNAVAILABLE_PRESERVE_UNKNOWN",
+      "originalStatistics": {
+        "atk": null,
+        "defOrLinkMarkers": null,
+        "packedLevel": null
+      },
+      "sourceMatches": [
+        {
+          "sourceId": "historical-cdb-00",
+          "typeBits": 33554465,
+          "historicalName": "Shell of Chaos",
+          "statistics": {
+            "atk": 1600,
+            "defOrLinkMarkers": 0,
+            "packedLevel": 4
+          },
+          "typeMatchesExactly": false,
+          "knownFieldConflicts": [],
+          "supportedMissingStatistics": false
+        }
+      ],
+      "changesApplied": false,
+      "officialIdentityCertified": false
+    },
+    {
+      "id": 101111011,
+      "name": "Core of Chaos",
+      "typeBits": 4129,
+      "disposition": "EXACT_TYPE_EVIDENCE_UNAVAILABLE_PRESERVE_UNKNOWN",
+      "originalStatistics": {
+        "atk": null,
+        "defOrLinkMarkers": null,
+        "packedLevel": null
+      },
+      "sourceMatches": [
+        {
+          "sourceId": "historical-cdb-00",
+          "typeBits": 33558561,
+          "historicalName": "Core of Chaos",
+          "statistics": {
+            "atk": 0,
+            "defOrLinkMarkers": 1600,
+            "packedLevel": 2
+          },
+          "typeMatchesExactly": false,
+          "knownFieldConflicts": [],
+          "supportedMissingStatistics": false
+        }
+      ],
+      "changesApplied": false,
+      "officialIdentityCertified": false
+    }
+  ],
+  "originalRows": [
+    {
+      "rowOrdinalZeroBased": 3087,
+      "row": [
+        101111011,
+        "Core of Chaos",
+        "Cannot be Normal Summoned/Set. Must be Special Summoned by a card effect. If this face-up card would leave the field, banish it instead. You can only use each of the following effects of \"Core of Chaos\" once per turn. You can banish 1 DARK monster from your hand or GY; Special Summon this card from your hand, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except LIGHT and DARK Synchro Monsters. If this card is Special Summoned: You can target 1 of your banished \"Shell of Chaos\"; Special Summon it.",
+        4129,
+        16,
+        1788933460080,
+        "prerelease-phhy.cdb",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "rowOrdinalZeroBased": 6548,
+      "row": [
+        100000620,
+        "Fossil Machine Skull Buggy",
+        "1 Rock-Type monster in your Graveyard + 1 monster in your opponent's Graveyard\r\nYou must use \"Fossil Fusion\" to Fusion Summon this card.\r\n\r\n(This card is always treated as a \"Cenozoic\" card.)",
+        97,
+        1,
+        1788933459964,
+        "cards-unofficial(2).cdb",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "rowOrdinalZeroBased": 15081,
+      "row": [
+        101111010,
+        "Shell of Chaos",
+        "Cannot be Normal Summoned/Set. Must be Special Summoned by a card effect. If this face-up card would leave the field, banish it instead. You can only use each of the following effects of \"Shell of Chaos\" once per turn. You can banish 1 LIGHT monster from your hand or GY; Special Summon this card from your hand, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except LIGHT and DARK Synchro Monsters. If this card is Special Summoned: You can target 1 of your banished \"Core of Chaos\"; Special Summon it.",
+        33,
+        32,
+        1788933460080,
+        "prerelease-phhy.cdb",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "legacyStatisticsRemainUnknown": true,
+  "sourceIdentityResolved": false,
+  "officialIdentityCertified": false,
+  "migrationApplied": false,
+  "statisticsTransferred": false,
+  "criteriaClosed": []
+}

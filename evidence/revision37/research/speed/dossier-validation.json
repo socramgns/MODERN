@@ -1,0 +1,41 @@
+{
+  "schema": "ygo-r37-detached-dossier-validation/v1",
+  "validatedAt": "2026-12-16T18:56:43.535Z",
+  "status": "PREVIEW_VALIDO_SIN_INSTALAR",
+  "module": {
+    "path": "src/app/format-dossiers.js",
+    "sha256": "dcbb9e00c9f03a6b8283b437e412815c60705ca049db9c679be8272fd8ac8c43"
+  },
+  "asset": {
+    "path": "proposed/sbtk-five-candidates.dossier.json",
+    "bytes": 983334,
+    "sha256": "d7c8ea9ec1582cc30d72fe1a348d0ffcee6ca2491cc67a97778a8097c5a74d60"
+  },
+  "scope": "Real dossier module preview with read-only in-memory store and fixed Speed format stub; does not test browser persistence or prove identity/source/current legality.",
+  "summary": {
+    "format": "speedDuel",
+    "version": "r37-sbtk-five-candidates-1",
+    "title": "SBTK Sneak Peak: cinco CIDs, impresión y candidatos pendientes",
+    "asOfDate": "2026-12-16",
+    "sourceCount": 6,
+    "witnessCount": 7,
+    "entryCount": 5,
+    "selectedPasscodeCount": 0,
+    "retainedTextSourcesVerified": 6,
+    "declaredSourceHashesWithoutBody": 0,
+    "officiallyCertified": false,
+    "officialAvailabilityVerified": false,
+    "officialPasscodesVerified": false,
+    "currentListProven": false,
+    "competitiveCertified": false,
+    "completeLegalPool": false,
+    "contentSha256": "7913efc9710838c3f7035b8499f5fa506c0de3f8cb2756574d42cc2156640cae",
+    "rawByteSha256": "d7c8ea9ec1582cc30d72fe1a348d0ffcee6ca2491cc67a97778a8097c5a74d60",
+    "rawByteEncoding": "TextEncoder(inputString)/UTF-8",
+    "expectedRevision": 0
+  },
+  "storageWrites": 0,
+  "installedDossier": null,
+  "runtimePoolInstalled": false,
+  "criteriaClosed": []
+}

@@ -1,0 +1,22 @@
+{
+  "source": "src/data/cards.json",
+  "sourceSha256": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+  "sourceRole": "TECHNICAL_CATALOGUE_MAPPING_AND_PRINTED_TEXT_NOT_OFFICIAL_PASSCODE_CERTIFICATION",
+  "row": [
+    44146295,
+    "Mirrorjade the Iceblade Dragon",
+    "\"Fallen of Albaz\" + 1 Fusion, Synchro, Xyz, or Link Monster\r\nYou can only control 1 \"Mirrorjade the Iceblade Dragon\". Once per turn (Quick Effect): You can send 1 Fusion Monster from your Extra Deck to the GY that mentions \"Fallen of Albaz\" as material; banish 1 monster on the field, also this card cannot use this effect next turn. If your opponent makes this Fusion Summoned card in your control leave the field, you can: Destroy all monsters your opponent controls during the End Phase of this turn.\r\n\r\n* The above text is unofficial and describes the card's functionality in the OCG.",
+    97,
+    32,
+    1792623881000,
+    "cards.cdb",
+    8388608,
+    3000,
+    2500,
+    8,
+    "0",
+    3,
+    0,
+    243269761
+  ]
+}

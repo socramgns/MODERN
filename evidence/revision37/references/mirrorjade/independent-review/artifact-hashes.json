@@ -1,0 +1,71 @@
+{
+  "schema": "r37-independent-review-artifact-hashes/v1",
+  "createdAtUtc": "2026-12-16T22:38:11.568787+00:00",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1848,
+      "sha256": "ef14be9912c2995a27f25d304f090790f8b0b647a50a98902ec659a054684d2c"
+    },
+    {
+      "path": "node-suite-final.json",
+      "bytes": 26264,
+      "sha256": "4f47be465b56f0fb979a34114f52b6f4bb2c6066070c7ad9d0476fe5ac497afe"
+    },
+    {
+      "path": "node-suite-final.log",
+      "bytes": 26264,
+      "sha256": "4f47be465b56f0fb979a34114f52b6f4bb2c6066070c7ad9d0476fe5ac497afe"
+    },
+    {
+      "path": "node-suite-final.receipt.json",
+      "bytes": 3732,
+      "sha256": "e9478c51e6a8065687c09df9a43348421d8bd7d8c16560c77655388330d9dfd4"
+    },
+    {
+      "path": "node-suite-first.json",
+      "bytes": 11857,
+      "sha256": "7a7546e7023e849420f18b0cd499a31abb282ff3678b5bfb57d357028b92fdd8"
+    },
+    {
+      "path": "node-suite-first.log",
+      "bytes": 11857,
+      "sha256": "7a7546e7023e849420f18b0cd499a31abb282ff3678b5bfb57d357028b92fdd8"
+    },
+    {
+      "path": "priority-expiry-probe.cjs",
+      "bytes": 1776,
+      "sha256": "113c1b5c445120121a89df717a5f399dddb408b6c8fbbe6c3c243c9fc7e40d55"
+    },
+    {
+      "path": "priority-expiry-probe.json",
+      "bytes": 1462,
+      "sha256": "c4fe5f7127d21a511738e5992b139e8dbb000530af509427a3bd54215a172a75"
+    },
+    {
+      "path": "review.json",
+      "bytes": 9485,
+      "sha256": "519aae779c2c3b83fab815b94fef2d177cb89d0771a9b317f1625df303d07847"
+    },
+    {
+      "path": "search-prefix-fixed.json",
+      "bytes": 1394,
+      "sha256": "9fbaa444c8f33f878567321e8d7141a862ddec23143cf8747c26950a173a4e6c"
+    },
+    {
+      "path": "search-prefix-fixed.log",
+      "bytes": 1394,
+      "sha256": "9fbaa444c8f33f878567321e8d7141a862ddec23143cf8747c26950a173a4e6c"
+    },
+    {
+      "path": "search-prefix-probe.cjs",
+      "bytes": 1138,
+      "sha256": "777bca13f4dbeeb2aa878e8101827fc8beb029a441b62e935bb542d4b91834d0"
+    },
+    {
+      "path": "search-prefix-probe.json",
+      "bytes": 1396,
+      "sha256": "f1dceb172f3ff9c60870cd6ec958ca290a81c235d44de3bb1df13403dd549844"
+    }
+  ]
+}

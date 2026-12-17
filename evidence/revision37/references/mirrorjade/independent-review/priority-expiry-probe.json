@@ -1,0 +1,48 @@
+{
+  "schema": "r37-independent-diagnostic-probe/v1",
+  "gameplayWitness": false,
+  "reason": "Uses a process-local diagnostic adapter to exercise pending-trigger expiration through real E.execute lifecycle; no repository engine/test modification.",
+  "mirrorjadeUid": "P0:extra:44146295:1",
+  "finalZone": "banished",
+  "observations": [
+    {
+      "type": "MIRRORJADE_DEPARTURE_OBSERVED",
+      "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+      "sourceUid": "P0:extra:44146295:1",
+      "player": 0,
+      "turn": 2,
+      "from": "monster",
+      "previousController": 0,
+      "ownerPlayer": 0,
+      "summonType": "FUSION",
+      "declaredProperSummon": true,
+      "causedByPlayer": 1,
+      "departureEventIndex": 63,
+      "departureEventType": "DESTROYED_BY_EFFECT",
+      "activationStay": {
+        "uid": "P0:extra:44146295:1",
+        "player": 0,
+        "zone": "gy",
+        "cardId": 44146295,
+        "ownerPlayer": 0,
+        "zoneIndex": null,
+        "zoneStay": 2,
+        "stay": null
+      }
+    }
+  ],
+  "expired": [
+    {
+      "type": "TRIGGER_OPPORTUNITY_EXPIRED",
+      "kind": "MIRRORJADE_DEPARTURE",
+      "sourceUid": "P0:extra:44146295:1",
+      "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+      "reason": "SOURCE_LEFT_TRIGGER_LOCATION_BEFORE_ACTIVATION"
+    }
+  ],
+  "hasDepartureActivation": false,
+  "priorityWindowOpen": true,
+  "expectedPriorityWindowOpen": true,
+  "triggerOrder": null,
+  "pending": []
+}

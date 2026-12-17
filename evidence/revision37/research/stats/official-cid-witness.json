@@ -1,0 +1,254 @@
+{
+  "schema": "ygo-r37-official-cid-statistics-witness/v1",
+  "generatedAt": "2026-12-16T22:26:55.569992+00:00",
+  "scope": "Tres identidades CID oficiales candidatas; sin transferencia a IDs legacy ni importación operativa.",
+  "records": [
+    {
+      "witnessId": "skull-buggy-cid-stats-printing",
+      "officialCid": "15883",
+      "name": "Fossil Machine Skull Buggy",
+      "status": "OFFICIAL_CID_FIELDS_TRANSCRIBED_NOT_IMPORTED",
+      "source": {
+        "path": "sources/skull-buggy-detail.html",
+        "sha256": "14cfcb2f68566c3fd4b63cf1c3b92dab515f0f7aa7aa25bd56bf02005a4b9abd",
+        "receipt": "receipts/skull-buggy-detail.json"
+      },
+      "statistics": {
+        "attribute": "EARTH",
+        "level": 4,
+        "atk": 1400,
+        "def": 1200,
+        "speciesAsDisplayed": "Rock ／ Fusion／Effect"
+      },
+      "statisticsLocator": {
+        "lineStart": 1008,
+        "lineEnd": 1081
+      },
+      "statisticsExactHtml": "<div class=\"frame imgset\">\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\n\t\t\t\t\t\t\t<img class=\"icon_img\" src=\"external/image/parts/attribute/attribute_icon_earth.png\" alt=\"EARTH\" title=\"EARTH\">\n\t\t\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\n\t\t\t\t\t\t\tEARTH\n\t\t\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\n\t\t\n\t\t\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\t\t\t\t\t<img class=\"icon_img\" src=\"external/image/parts/icon_level.png\" alt=\"\" title=\"\">\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\t\t\t\t\tLevel 4\n\t\t\t\t\t\t</span>\n\t\t\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\n\n\t\t\t\t<div class=\"frame\">\n\t\t\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\t\t\t\t\tATK\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\t\t\t\t\t1400\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\t\t\t\t\tDEF\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t1200\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\n\n\t\t\t\t<div class=\"frame\">\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<p class=\"species\">\n\t\t\n\t\t\t\t\t\t\t<span>Rock</span>\n\t\t\n\t\t\t\t\t\t\t<span>／</span>\n\n\t\t\n\t\t\t\t\t\t\t<span>Fusion／Effect</span>\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\t\t\t\t</p>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\n\n\t\n\t\n\t\t</div><!-- #CardTextSet -->",
+      "cardTextAsDisplayed": "1 Rock monster in your GY + 1 Level 4 or lower monster Must first be Special Summoned with \"Fossil Fusion\". When this card destroys an opponent's monster by battle: You can inflict 600 damage to your opponent. You can banish this card from your GY; add 1 monster from your Deck to your hand that mentions \"Fossil Fusion\". You can only use this effect of \"Fossil Machine Skull Buggy\" once per turn.",
+      "cardTextExactHtml": "1 Rock monster in your GY + 1 Level 4 or lower monster&lt;br&gt;Must first be Special Summoned with &quot;Fossil Fusion&quot;. When this card destroys an opponent's monster by battle: You can inflict 600 damage to your opponent. You can banish this card from your GY; add 1 monster from your Deck to your hand that mentions &quot;Fossil Fusion&quot;. You can only use this effect of &quot;Fossil Machine Skull Buggy&quot; once per turn.",
+      "cardTextLocator": {
+        "lineStart": 1089,
+        "lineEnd": 1089
+      },
+      "printings": [
+        {
+          "printingCode": "SGX4-END22",
+          "productName": "SPEED DUEL GX: MIDTERM DESTRUCTION",
+          "officialPid": "2000001338000",
+          "dateAsDisplayed": "2024-03-29",
+          "region": null,
+          "locale": "en",
+          "locator": {
+            "lineStart": 1266,
+            "lineEnd": 1271
+          },
+          "exactCodeFragment": "<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tSGX4-END22\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>",
+          "rowLocator": {
+            "lineStart": 1257,
+            "lineEnd": 1275
+          },
+          "rowExactHtml": "<div class=\"time\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t2024-03-29\r\n\t\t\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"card_img\">\r\n\t\t\t\t\t\t\t\t<img id=\"update_list_card_image_1\" alt=\"1\" class=\"\">\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"flex_1 contents \" >\r\n\t\t\t\t\t\t\t\t<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tSGX4-END22\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<div class=\"pack_name flex_1\" >\r\n\t\t\t\t\t\t\t\t\tSPEED DUEL GX: MIDTERM DESTRUCTION\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<input type=\"hidden\" class=\"link_value\" value=\"/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001338000&rp=99999\">"
+        },
+        {
+          "printingCode": "GFP2-EN021",
+          "productName": "GHOSTS FROM THE PAST: THE 2ND HAUNTING",
+          "officialPid": "2000001159000",
+          "dateAsDisplayed": "2022-05-06",
+          "region": null,
+          "locale": "en",
+          "locator": {
+            "lineStart": 1305,
+            "lineEnd": 1310
+          },
+          "exactCodeFragment": "<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tGFP2-EN021\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>",
+          "rowLocator": {
+            "lineStart": 1296,
+            "lineEnd": 1314
+          },
+          "rowExactHtml": "<div class=\"time\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t2022-05-06\r\n\t\t\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"card_img\">\r\n\t\t\t\t\t\t\t\t<img id=\"update_list_card_image_1\" alt=\"1\" class=\"\">\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"flex_1 contents \" >\r\n\t\t\t\t\t\t\t\t<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tGFP2-EN021\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<div class=\"pack_name flex_1\" >\r\n\t\t\t\t\t\t\t\t\tGHOSTS FROM THE PAST: THE 2ND HAUNTING\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<input type=\"hidden\" class=\"link_value\" value=\"/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001159000&rp=99999\">"
+        }
+      ],
+      "legacyDiagnosticOnly": {
+        "legacyId": 100000620,
+        "candidatePasscodeFromR27": 10040267,
+        "candidatePasscodeEightDigitSpelling": "10040267",
+        "officialCidPasscodeLinkEstablished": false,
+        "legacyEquivalenceEstablished": false,
+        "migrationSelection": null,
+        "statisticsTransferred": false
+      },
+      "limitations": [
+        "La página identifica CID y ediciones, pero no publica el passcode candidato en texto.",
+        "Las imágenes oficiales conservadas son SAMPLE con texto/ID de edición y passcode omitidos; no establecen un enlace CID–passcode.",
+        "La fecha conservada pertenece a la edición en la vista inglesa; región y primera disponibilidad no se infieren."
+      ]
+    },
+    {
+      "witnessId": "shell-of-chaos-cid-stats-printing",
+      "officialCid": "18155",
+      "name": "Shell of Chaos",
+      "status": "OFFICIAL_CID_FIELDS_TRANSCRIBED_NOT_IMPORTED",
+      "source": {
+        "path": "sources/shell-of-chaos-detail.html",
+        "sha256": "5bf795ad45a4164b417c8913384995d63faa40f7a173b40879b26aeb2a08311a",
+        "receipt": "receipts/shell-of-chaos-detail.json"
+      },
+      "statistics": {
+        "attribute": "DARK",
+        "level": 4,
+        "atk": 1600,
+        "def": 0,
+        "speciesAsDisplayed": "Machine ／ Effect"
+      },
+      "statisticsLocator": {
+        "lineStart": 996,
+        "lineEnd": 1069
+      },
+      "statisticsExactHtml": "<div class=\"frame imgset\">\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\n\t\t\t\t\t\t\t<img class=\"icon_img\" src=\"external/image/parts/attribute/attribute_icon_dark.png\" alt=\"DARK\" title=\"DARK\">\n\t\t\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\n\t\t\t\t\t\t\tDARK\n\t\t\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\n\t\t\n\t\t\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\t\t\t\t\t<img class=\"icon_img\" src=\"external/image/parts/icon_level.png\" alt=\"\" title=\"\">\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\t\t\t\t\tLevel 4\n\t\t\t\t\t\t</span>\n\t\t\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\n\n\t\t\t\t<div class=\"frame\">\n\t\t\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\t\t\t\t\tATK\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\t\t\t\t\t1600\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\t\t\t\t\tDEF\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t0\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\n\n\t\t\t\t<div class=\"frame\">\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<p class=\"species\">\n\t\t\n\t\t\t\t\t\t\t<span>Machine</span>\n\t\t\n\t\t\t\t\t\t\t<span>／</span>\n\n\t\t\n\t\t\t\t\t\t\t<span>Effect</span>\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\t\t\t\t</p>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\n\n\t\n\t\n\t\t</div><!-- #CardTextSet -->",
+      "cardTextAsDisplayed": "Cannot be Normal Summoned/Set. Must be Special Summoned by card effect. If this face-up card would leave the field, banish it instead. You can only use each of the following effects of \"Shell of Chaos\" once per turn. You can banish 1 LIGHT monster from your hand or GY; Special Summon this card from your hand, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except LIGHT or DARK Synchro Monsters. If this card is Special Summoned: You can target 1 of your banished \"Core of Chaos\"; Special Summon it.",
+      "cardTextExactHtml": "Cannot be Normal Summoned/Set. Must be Special Summoned by card effect. If this face-up card would leave the field, banish it instead. You can only use each of the following effects of &quot;Shell of Chaos&quot; once per turn. You can banish 1 LIGHT monster from your hand or GY; Special Summon this card from your hand, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except LIGHT or DARK Synchro Monsters. If this card is Special Summoned: You can target 1 of your banished &quot;Core of Chaos&quot;; Special Summon it.",
+      "cardTextLocator": {
+        "lineStart": 1077,
+        "lineEnd": 1077
+      },
+      "printings": [
+        {
+          "printingCode": "MP24-EN308",
+          "productName": "25TH ANNIVERSARY TIN: DUELING MIRRORS",
+          "officialPid": "2000001375000",
+          "dateAsDisplayed": "2024-09-20",
+          "region": null,
+          "locale": "en",
+          "locator": {
+            "lineStart": 1254,
+            "lineEnd": 1259
+          },
+          "exactCodeFragment": "<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tMP24-EN308\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>",
+          "rowLocator": {
+            "lineStart": 1245,
+            "lineEnd": 1263
+          },
+          "rowExactHtml": "<div class=\"time\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t2024-09-20\r\n\t\t\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"card_img\">\r\n\t\t\t\t\t\t\t\t<img id=\"update_list_card_image_1\" alt=\"1\" class=\"\">\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"flex_1 contents \" >\r\n\t\t\t\t\t\t\t\t<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tMP24-EN308\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<div class=\"pack_name flex_1\" >\r\n\t\t\t\t\t\t\t\t\t25TH ANNIVERSARY TIN: DUELING MIRRORS\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<input type=\"hidden\" class=\"link_value\" value=\"/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001375000&rp=99999\">"
+        },
+        {
+          "printingCode": "PHHY-EN010",
+          "productName": "PHOTON HYPERNOVA",
+          "officialPid": "2000001228000",
+          "dateAsDisplayed": "2023-02-10",
+          "region": null,
+          "locale": "en",
+          "locator": {
+            "lineStart": 1293,
+            "lineEnd": 1298
+          },
+          "exactCodeFragment": "<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tPHHY-EN010\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>",
+          "rowLocator": {
+            "lineStart": 1284,
+            "lineEnd": 1302
+          },
+          "rowExactHtml": "<div class=\"time\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t2023-02-10\r\n\t\t\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"card_img\">\r\n\t\t\t\t\t\t\t\t<img id=\"update_list_card_image_1\" alt=\"1\" class=\"\">\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"flex_1 contents \" >\r\n\t\t\t\t\t\t\t\t<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tPHHY-EN010\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<div class=\"pack_name flex_1\" >\r\n\t\t\t\t\t\t\t\t\tPHOTON HYPERNOVA\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<input type=\"hidden\" class=\"link_value\" value=\"/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001228000&rp=99999\">"
+        }
+      ],
+      "legacyDiagnosticOnly": {
+        "legacyId": 101111010,
+        "candidatePasscodeFromR27": 77312273,
+        "candidatePasscodeEightDigitSpelling": "77312273",
+        "officialCidPasscodeLinkEstablished": false,
+        "legacyEquivalenceEstablished": false,
+        "migrationSelection": null,
+        "statisticsTransferred": false
+      },
+      "limitations": [
+        "La página identifica CID y ediciones, pero no publica el passcode candidato en texto.",
+        "Las imágenes oficiales conservadas son SAMPLE con texto/ID de edición y passcode omitidos; no establecen un enlace CID–passcode.",
+        "La fecha conservada pertenece a la edición en la vista inglesa; región y primera disponibilidad no se infieren."
+      ]
+    },
+    {
+      "witnessId": "core-of-chaos-cid-stats-printing",
+      "officialCid": "18156",
+      "name": "Core of Chaos",
+      "status": "OFFICIAL_CID_FIELDS_TRANSCRIBED_NOT_IMPORTED",
+      "source": {
+        "path": "sources/core-of-chaos-detail.html",
+        "sha256": "81ef34983ef5b0c57ea41292916f6359f9f54dc025a5785964cb0528fdbd0c10",
+        "receipt": "receipts/core-of-chaos-detail.json"
+      },
+      "statistics": {
+        "attribute": "LIGHT",
+        "level": 2,
+        "atk": 0,
+        "def": 1600,
+        "speciesAsDisplayed": "Thunder ／ Tuner／Effect"
+      },
+      "statisticsLocator": {
+        "lineStart": 996,
+        "lineEnd": 1069
+      },
+      "statisticsExactHtml": "<div class=\"frame imgset\">\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\n\t\t\t\t\t\t\t<img class=\"icon_img\" src=\"external/image/parts/attribute/attribute_icon_light.png\" alt=\"LIGHT\" title=\"LIGHT\">\n\t\t\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\n\t\t\t\t\t\t\tLIGHT\n\t\t\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\n\t\t\n\t\t\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\t\t\t\t\t<img class=\"icon_img\" src=\"external/image/parts/icon_level.png\" alt=\"\" title=\"\">\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\t\t\t\t\tLevel 2\n\t\t\t\t\t\t</span>\n\t\t\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\n\n\t\t\t\t<div class=\"frame\">\n\t\t\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\t\t\t\t\tATK\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\t\t\t\t\t0\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<span class=\"item_box_title\">\n\t\t\t\t\t\t\tDEF\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"item_box_value\">\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t1600\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\n\n\t\t\t\t<div class=\"frame\">\n\t\t\t\t\t<div class=\"item_box\">\n\t\t\t\t\t\t<p class=\"species\">\n\t\t\n\t\t\t\t\t\t\t<span>Thunder</span>\n\t\t\n\t\t\t\t\t\t\t<span>／</span>\n\n\t\t\n\t\t\t\t\t\t\t<span>Tuner／Effect</span>\n\t\t\n\t\t\n\t\t\n\t\t\n\t\t\t\t\t\t</p>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\n\n\t\n\t\n\t\t</div><!-- #CardTextSet -->",
+      "cardTextAsDisplayed": "Cannot be Normal Summoned/Set. Must be Special Summoned by card effect. If this face-up card would leave the field, banish it instead. You can only use each of the following effects of \"Core of Chaos\" once per turn. You can banish 1 DARK monster from your hand or GY; Special Summon this card from your hand, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except LIGHT or DARK Synchro Monsters. If this card is Special Summoned: You can target 1 of your banished \"Shell of Chaos\"; Special Summon it.",
+      "cardTextExactHtml": "Cannot be Normal Summoned/Set. Must be Special Summoned by card effect. If this face-up card would leave the field, banish it instead. You can only use each of the following effects of &quot;Core of Chaos&quot; once per turn. You can banish 1 DARK monster from your hand or GY; Special Summon this card from your hand, also you cannot Special Summon monsters from the Extra Deck for the rest of this turn, except LIGHT or DARK Synchro Monsters. If this card is Special Summoned: You can target 1 of your banished &quot;Shell of Chaos&quot;; Special Summon it.",
+      "cardTextLocator": {
+        "lineStart": 1077,
+        "lineEnd": 1077
+      },
+      "printings": [
+        {
+          "printingCode": "MP24-EN309",
+          "productName": "25TH ANNIVERSARY TIN: DUELING MIRRORS",
+          "officialPid": "2000001375000",
+          "dateAsDisplayed": "2024-09-20",
+          "region": null,
+          "locale": "en",
+          "locator": {
+            "lineStart": 1254,
+            "lineEnd": 1259
+          },
+          "exactCodeFragment": "<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tMP24-EN309\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>",
+          "rowLocator": {
+            "lineStart": 1245,
+            "lineEnd": 1263
+          },
+          "rowExactHtml": "<div class=\"time\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t2024-09-20\r\n\t\t\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"card_img\">\r\n\t\t\t\t\t\t\t\t<img id=\"update_list_card_image_1\" alt=\"1\" class=\"\">\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"flex_1 contents \" >\r\n\t\t\t\t\t\t\t\t<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tMP24-EN309\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<div class=\"pack_name flex_1\" >\r\n\t\t\t\t\t\t\t\t\t25TH ANNIVERSARY TIN: DUELING MIRRORS\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<input type=\"hidden\" class=\"link_value\" value=\"/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001375000&rp=99999\">"
+        },
+        {
+          "printingCode": "PHHY-EN011",
+          "productName": "PHOTON HYPERNOVA",
+          "officialPid": "2000001228000",
+          "dateAsDisplayed": "2023-02-10",
+          "region": null,
+          "locale": "en",
+          "locator": {
+            "lineStart": 1293,
+            "lineEnd": 1298
+          },
+          "exactCodeFragment": "<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tPHHY-EN011\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>",
+          "rowLocator": {
+            "lineStart": 1284,
+            "lineEnd": 1302
+          },
+          "rowExactHtml": "<div class=\"time\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t2023-02-10\r\n\t\t\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"card_img\">\r\n\t\t\t\t\t\t\t\t<img id=\"update_list_card_image_1\" alt=\"1\" class=\"\">\r\n\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t<div class=\"flex_1 contents \" >\r\n\t\t\t\t\t\t\t\t<div class=\"card_number\">\r\n\t\t\r\n\t\t\t\t\t\t\t\t\tPHHY-EN011\r\n\t\t\t\t\t\t\t\t\t\r\n\t\t\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<div class=\"pack_name flex_1\" >\r\n\t\t\t\t\t\t\t\t\tPHOTON HYPERNOVA\r\n\t\t\t\t\t\t\t\t</div>\r\n\t\t\t\t\t\t\t\t<input type=\"hidden\" class=\"link_value\" value=\"/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001228000&rp=99999\">"
+        }
+      ],
+      "legacyDiagnosticOnly": {
+        "legacyId": 101111011,
+        "candidatePasscodeFromR27": 3806388,
+        "candidatePasscodeEightDigitSpelling": "03806388",
+        "officialCidPasscodeLinkEstablished": false,
+        "legacyEquivalenceEstablished": false,
+        "migrationSelection": null,
+        "statisticsTransferred": false
+      },
+      "limitations": [
+        "La página identifica CID y ediciones, pero no publica el passcode candidato en texto.",
+        "Las imágenes oficiales conservadas son SAMPLE con texto/ID de edición y passcode omitidos; no establecen un enlace CID–passcode.",
+        "La fecha conservada pertenece a la edición en la vista inglesa; región y primera disponibilidad no se infieren."
+      ]
+    }
+  ],
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": []
+}

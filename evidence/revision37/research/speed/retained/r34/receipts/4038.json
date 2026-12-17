@@ -1,0 +1,21 @@
+{
+  "schema": "ygo-five-cid-detail-capture/v1",
+  "cid": "4038",
+  "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4038&iid=1&request_locale=en",
+  "attemptedAt": "2026-12-13T06:19:50.273941+00:00",
+  "transport": "DEFAULT_TLS_TRUST_INHERITED_PROXY_NO_COOKIES_NO_CREDENTIALS",
+  "transportAuthenticatedInThisProcess": true,
+  "officialPasscodeMappingVerified": false,
+  "criteriaClosed": [],
+  "runtimePoolInstalled": false,
+  "httpStatus": 200,
+  "retrievedAt": "2026-12-13T06:19:51.176874+00:00",
+  "contentType": "text/html;charset=UTF-8",
+  "responseDate": "Sun, 13 Dec 2026 06:19:50 GMT",
+  "lastModified": null,
+  "bytes": 146186,
+  "sha256": "82c676e0ca50a1120b00e75269b82ebe1adb5a9e6562e9af120b075b5d9dab84",
+  "sourceDocument": "sources/4038.html",
+  "finalUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=4038&iid=1&request_locale=en",
+  "status": "RETRIEVED_NOT_YET_REVIEWED"
+}

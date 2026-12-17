@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-r37-source-receipt/v1",
+  "id": "phhy-product-after-sandbox",
+  "requestedUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001228000&rp=99999&request_locale=en",
+  "attemptedAt": "2026-12-16T18:54:32.945960+00:00",
+  "transport": "HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "status": "CAPTURADO",
+  "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001228000&rp=99999&request_locale=en",
+  "httpStatus": 200,
+  "contentType": "text/html;charset=UTF-8",
+  "responseDate": "Wed, 16 Dec 2026 18:54:33 GMT",
+  "lastModified": null,
+  "transportAuthenticatedInThisProcess": true,
+  "documentPath": "sources/phhy-product-after-sandbox.html",
+  "bytes": 397935,
+  "sha256": "98edccef7bfb2a3297190d3e49afa2c44f443506d1adf3124f297902987c739d",
+  "finishedAt": "2026-12-16T18:54:34.781547+00:00"
+}

@@ -48,7 +48,7 @@ const handImpermColumn=(st,player)=>[0,1,2,3,4].find(column=>!columnNegated(st,p
 // effect never turns it into a Graveyard activation, while banishing a GY
 // source as cost never changes where its effect was activated.
 function graveyardActivation(st,handler,action){
- if(handler.gyActivationNegatable!==true||handler.activationPacket!=='SINGLE'||!['USE','ACTIVATION'].includes(handler.activationRestriction))return null;
+ if(handler.gyActivationNegatable!==true||handler.activationPacket!=='SINGLE'||!['USE','ACTIVATION','NONE'].includes(handler.activationRestriction))return null;
  const source=H.locate(st,action.sourceUid);if(source?.zone!=='gy')return null;
  return{source,player:actor(st,action),restriction:handler.activationRestriction};
 }
@@ -110,6 +110,7 @@ const normalTrapPackets=new Map([['ACTIVATE_INFINITE_IMPERMANENCE',I.IMPERM],['A
 // Explicitly reviewed monster-effect packets, not every hand/GY action or
 // catalogue identity. Summon procedures and Spell/Trap effects never enter here.
 const nonFieldMonsterPackets=new Map([
+ ['MIRRORJADE_DEPARTURE',{ids:[I.MIRRORJADE],zones:['gy','banished'],restriction:'NONE'}],
  ['TENYI_HAND_SPECIAL',{ids:[87052196,98159737,23431858,24557335],zones:['hand'],restriction:'USE'}],
  ['TENYI_ASHUNA_DECK',{ids:[87052196],zones:['hand','gy'],restriction:'USE'}],
  ['TENYI_ADHARA_RECOVER',{ids:[98159737],zones:['hand','gy'],restriction:'USE'}],
@@ -237,8 +238,9 @@ E.registerHandler({type:'ACTIVATE_COMPULSORY_EVACUATION_DEVICE',scope:'DUEL',qui
  return{activationEvents,events:[{type:wasToken?'COMPULSORY_TOKEN_CEASED':'COMPULSORY_RETURN_MONSTER',player:a.player,uid:a.targetUid,sourceUid:a.sourceUid,cardId:id(x),from:'monster',fromPlayer,ownerPlayer:owner,toPlayer:owner,requestedTo,to,destroyed:false,targeted:true}],paid:[]};
 }});
 
-function appendOptionalDeparture(st,events,target,player){
- if(id(target)===I.MIRRORJADE&&target.ownerPlayer!==player&&target.summonType==='FUSION'){
+function appendOptionalDeparture(st,events,target,player,previousController){
+ if(id(target)===I.MIRRORJADE&&target.ownerPlayer===previousController&&target.ownerPlayer!==player&&target.summonType==='FUSION'){
+  if(st.context.priorityMode===true&&W.YGOMirrorjadeDeparture?.observes?.(st))return;
   st.delayedEffects=arr(st.delayedEffects);st.delayedEffects.push({kind:'MIRRORJADE_END_PHASE_DESTROY',player:target.ownerPlayer,sourceUid:target.uid,scheduledTurn:st.turn});events.push({type:'MIRRORJADE_LEAVING_TRIGGER_ACTIVATED',player:target.ownerPlayer,uid:target.uid,scheduledTurn:st.turn});
  }
 }
@@ -259,7 +261,7 @@ E.registerHandler({type:'MIRRORJADE_BANISH',scope:'DUEL',fieldMonsterEffect:true
  const source=H.locate(st,a.sourceUid),cost=H.locate(st,a.costUid);if(cost?.player!==a.player||cost.zone!=='extra'||id(cost.item)!==I.LUBELLION)throw Error('MIRRORJADE_EXTRA_FUSION_COST_REQUIRED');H.markUsed(st,'MIRRORJADE_BANISH:'+a.sourceUid);H.move(st,a.costUid,'gy');const paid=[{kind:'SEND_GY',uid:a.costUid,player:a.player,from:'extra',to:'gy'}];
  if(a.effectNegated||a.activationNegated||a.ashNegated||source.item.effectsNegated)return{paid,events:[{type:'MIRRORJADE_EFFECT_NEGATED',player:a.player,uid:a.sourceUid,costUid:a.costUid}]};
  const target=H.locate(st,a.banishUid);if(target?.zone!=='monster'||!face(target.item))throw Error('MIRRORJADE_RESOLUTION_MONSTER_REQUIRED');const departed=structuredClone(target.item),events=[{type:'SELECT_AT_RESOLUTION',player:a.player,uid:a.banishUid,nonTargeting:true}];H.move(st,a.banishUid,'banished');const remaining=H.locate(st,a.sourceUid);if(remaining?.zone==='monster')remaining.item.mirrorjadeUnavailableTurn=st.turn+1;
- appendOptionalDeparture(st,events,departed,a.player);events.push({type:'MIRRORJADE_BANISH',player:a.player,uid:a.sourceUid,banishUid:a.banishUid,nonTargeting:true,banished:true,cannotUseTurn:st.turn+1});return{paid,events};
+ appendOptionalDeparture(st,events,departed,a.player,target.player);events.push({type:'MIRRORJADE_BANISH',player:a.player,uid:a.sourceUid,banishUid:a.banishUid,nonTargeting:true,banished:true,cannotUseTurn:st.turn+1});return{paid,events};
 }});
 
 E.registerHandler({type:'DROLL_LOCK',scope:'DUEL',monsterEffect:true,quickEffect:true,activationZones:['hand'],activationPacket:'SINGLE',activationRestriction:'NONE',enumerate:st=>open(st)&&!st.locks.some(l=>l.kind==='NO_DECK_TO_HAND'&&l.untilTurn>=st.turn)?arr(st.drollWindows).filter(w=>w.turn===st.turn).flatMap(w=>rows(st,1-w.player,'hand',x=>id(x)===I.DROLL).map(source=>({type:'DROLL_LOCK',player:1-w.player,sourceUid:source.uid,afterPlayer:w.player,eventIndex:w.eventIndex}))):[],apply:(st,a)=>{

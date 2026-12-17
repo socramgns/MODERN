@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-r37-source-receipt/v1",
+  "id": "core-of-chaos-detail",
+  "requestedUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=18156&request_locale=en",
+  "attemptedAt": "2026-12-16T18:55:02.928361+00:00",
+  "transport": "HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "status": "CAPTURADO",
+  "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=18156&request_locale=en",
+  "httpStatus": 200,
+  "contentType": "text/html;charset=UTF-8",
+  "responseDate": "Wed, 16 Dec 2026 18:55:03 GMT",
+  "lastModified": null,
+  "transportAuthenticatedInThisProcess": true,
+  "documentPath": "sources/core-of-chaos-detail.html",
+  "bytes": 140835,
+  "sha256": "81ef34983ef5b0c57ea41292916f6359f9f54dc025a5785964cb0528fdbd0c10",
+  "finishedAt": "2026-12-16T18:55:03.400493+00:00"
+}

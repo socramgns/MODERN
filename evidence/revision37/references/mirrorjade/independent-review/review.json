@@ -1,0 +1,151 @@
+{
+  "schema": "ygo-r37-mirrorjade-independent-review/v1",
+  "reviewedAtUtc": "2026-12-16T22:38:11.568328+00:00",
+  "status": "PASS_REVIEWED_SOURCE_AND_INDEPENDENT_NODE_SCOPE",
+  "scope": "Read-only engine/test review; writes limited to this new evidence folder and own validation directory. No Git/build/CI/HTML actions performed.",
+  "sourceReads": [
+    {
+      "path": "src/app/combo-engine.js",
+      "bytes": 95600,
+      "sha256": "268d1feae33c9c10d5f37d35fbd5f446b3243a6278efd8100087527eb4e2502d"
+    },
+    {
+      "path": "src/app/mirrorjade-departure.js",
+      "bytes": 11772,
+      "sha256": "732487fa6c726df6a2e1c1a56b78ce8806499fb9ed0652d368e7980c2690da9a"
+    },
+    {
+      "path": "src/app/swordsoul-blackout.js",
+      "bytes": 21111,
+      "sha256": "accfb49c2f2fb38cdf8c89a9270a143f545910706acb4a961b6d489eea7ce871"
+    },
+    {
+      "path": "src/app/albaz-fusion.js",
+      "bytes": 18312,
+      "sha256": "d66cbaa680b0f9fa00541071c4b29f341060bedaf1100f6f53587da002ea0f73"
+    },
+    {
+      "path": "src/app/trigger-order.js",
+      "bytes": 27376,
+      "sha256": "f1b439a0d237e9128631b72118f0433628ebecfaac97395b0b2c59af6f71c65d"
+    },
+    {
+      "path": "src/app/duel-phases.js",
+      "bytes": 40672,
+      "sha256": "3e239af2d06f271d15c137c6999590aa9e857ff78e477bb6ff81372713cc7c11"
+    },
+    {
+      "path": "src/app/responses.js",
+      "bytes": 52501,
+      "sha256": "7597c1b2df8b1cf1b869fb347182a5a20b6bd438737036b7b7b9741e87176657"
+    },
+    {
+      "path": "tests/mirrorjade_departure_r37.cjs",
+      "bytes": 27402,
+      "sha256": "b4b3117fde3e97230495454224826ce0017371a9b4cc7ccdcfeb707b59ad8551"
+    },
+    {
+      "path": "tests/trigger_order.cjs",
+      "bytes": 11450,
+      "sha256": "2a9e281bf329a450caeeafb79f564ae64f3fbee682ef791542534063fce350b5"
+    },
+    {
+      "path": "tests/combo_engine.cjs",
+      "bytes": 21696,
+      "sha256": "df13bdd845a398da62065804b2417a581bd0510cdb891fea74564406ab11a5f1"
+    }
+  ],
+  "primaryReferenceInventory": "../inventory.json",
+  "semanticMatrix": "../rule-matrix.json",
+  "ruleRows": 37,
+  "initialNodeRun": {
+    "command": "R37_MIRRORJADE_OUTPUT=/workspace/r37-validation/mirrorjade-rules/node-suite-first.json node tests/mirrorjade_departure_r37.cjs",
+    "pass": true,
+    "total": 12,
+    "acceptance": false,
+    "reason": "Initial suite passes but negative tests that bypass lifecycle and missing required scenario coverage were reported; source/tests remain under active implementation."
+  },
+  "findings": [
+    {
+      "id": "B01",
+      "issue": "Empty opposing field consumed delayed destruction too early during End Phase",
+      "status": "RESOLVED_REAL_REPLAY_AND_SOURCE",
+      "resolution": "Delayed effects require a nonempty opposing field and current turn. Empty End leaves the record unconsumed; actual turn close expires it without later-turn carry."
+    },
+    {
+      "id": "B02",
+      "issue": "Before-field/final-zone collection could infer a trigger after a multiple-movement same-resolution departure",
+      "status": "RESOLVED_SOURCE_AND_FULL_LIFECYCLE_QA",
+      "resolution": "Collector requires exactly one zoneStay increment and recorded first destination equal to live zone. Registered diagnostic E.execute transitions cover hidden/facedown and GY-to-banish/return cycles. These are QA branches, not gameplay histories."
+    },
+    {
+      "id": "B03",
+      "issue": "Pruning all deferred trigger opportunities could leave no fast-effect priority window",
+      "status": "RESOLVED_SOURCE_AND_FULL_LIFECYCLE_QA",
+      "resolution": "enqueueBatch reopens FAST_AFTER_CHAIN/RETURN when all deferred opportunities expire. Independently verified with a diagnostic E.execute Chain, and in final suite."
+    },
+    {
+      "id": "B04",
+      "issue": "Own-card and foreign-controller negatives used direct H.move/D.destroyByEffect without executing transition collectors",
+      "status": "RESOLVED_BY_ADDITIONAL_MEANINGFUL_COVERAGE",
+      "resolution": "Original direct-helper negatives remain QA only and are not the basis of this review. New diagnostic transitions actually execute collectors for own-card/control/location exclusions, and actual replay covers admitted positives and real Reborn qualification loss."
+    },
+    {
+      "id": "B05",
+      "issue": "Malformed explicit replayPrefix.actions object may pass preexisting replay gate then throw in new search spread",
+      "status": "RESOLVED_NEW_GATE_AND_INDEPENDENT_REPRO",
+      "resolution": "New explicit option requires an object, nonempty actions array, matching deck/context/current final state and successful full replay; clone errors fail closed. Malformed actions, empty/string, payment/deck/context/opening/final-state mutations are rejected. Inputs remain unchanged; results replay from original opening."
+    },
+    {
+      "id": "B06",
+      "issue": "Required Albaz material, real Reborn, hidden return, source-before-activation, repeated departures, and delayed source-return coverage absent from initial12 suite",
+      "status": "RESOLVED_WITH_GAMEPLAY_AND_QA_LIMITS",
+      "resolution": "Final26/26 includes actual Fusion→Blackout both owners, decline, Spirit/Mechaba/Crow/Veiler/Spark, Albaz opposing Mirrorjade material and negation costs, Damage Step battle, real Reborn SPECIAL with proper-Fusion history, delayed destruction surviving new Reborn field stay, empty End expiry, continuation search and tamper cases. Direct face-up banished optional priority activation and repeated same-turn histories are QA. Legacy atomic banish has real replay and preserves prior accepted scheduling without duplication."
+    }
+  ],
+  "limits": [
+    "Acceptance applies only to source/test SHA in node-suite-final.receipt.json; relevant changes require rechecking.",
+    "The 37-row rule matrix lists semantic expectations, not 37 executed gameplay histories.",
+    "Direct optional priority activation from face-up banishment, repeated same-turn departure histories, own-card/foreign-controller/hidden/double-movement exclusions use clearly marked diagnostic adapters/QA states, not missing real card packets.",
+    "Legacy atomic banish keeps its previous automatic accepted scheduling and a real replay witness; this does not claim a general optional atomic branch.",
+    "Official Japanese supplement says set/flip and temporary banish-and-return preserve FusionSummoned. Those general execution packets remain outside the new feature; a field-stay counter alone must not erase the qualification.",
+    "Primary HTTPS captures authenticate returned bytes at the receipt time only. FAQ/2020 notice jurisdiction is OCG; English printed text is TCG. No global currentness or complete TCG ruling certificate.",
+    "Retained Lua and local catalogue/passcode mapping are secondary technical data, never executable card logic or new official passcode certification.",
+    "Preexisting global E.replay can accept malformed action objects; only the new explicit-prefix gate is closed here. No universal replay robustness claim.",
+    "No all-card completeness, global optimality, competitive score calibration, format pool change or product HTML/UI acceptance."
+  ],
+  "pass": true,
+  "passMeaning": "Acceptance of the frozen reviewed source for declared scenarios only; not a complete-rules or product release certificate.",
+  "sourceStableThroughoutIndependentRun": true,
+  "remainingSemanticBlockersInReviewedScope": [],
+  "validation": {
+    "independentNode": {
+      "command": [
+        "node",
+        "tests/mirrorjade_departure_r37.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "total": 26,
+      "freshReplayWitnesses": 20,
+      "receipt": "node-suite-final.receipt.json",
+      "report": "node-suite-final.json",
+      "log": "node-suite-final.log",
+      "hashesStable": true
+    },
+    "independentDiagnosticProbes": [
+      "priority-expiry-probe.json confirms source-location expiry reopens FAST_AFTER_CHAIN through E.execute lifecycle; not a gameplay witness.",
+      "search-prefix-probe.json preserves pre-fix malformed-prefix TypeError; search-prefix-fixed.json confirms current SEARCH_REPLAY_PREFIX_INVALID without throw."
+    ],
+    "otherRegressionSuites": "Implementation agent reports 9 suites / 286 cases pass; this reviewer did not rerun those nine suites.",
+    "buildCiGui": "Not performed by this reviewer; root handles product/build/browser review separately."
+  },
+  "reviewedSemantics": [
+    "Prior owner control and FusionSummoned come from the physical pre-departure Monster Zone state, separate from properlySummoned.",
+    "Registered departures into public GY or face-up banishment open optional SEGOC after the current Chain; only unnegated resolution schedules. No invented departure HOPT; dedup is per physical departure.",
+    "Before activation the source must remain in its original public-zone stay. Once activated/scheduled, source location and later field stay do not cancel the reviewed effect.",
+    "End processing starts no Chain, uses current opposing monsters and registered destruction protection/replacements, and expires within the current turn.",
+    "Albaz player0 Main-phase adapter pays discard and named use at activation, selects exact Albaz plus one opposing material at resolution, preserves ownership, and feeds departure after that Chain.",
+    "search.replayPrefix is explicit opt-in verified continuation. Default path is unchanged; full opening plus suffix replays and inputs remain immutable."
+  ]
+}

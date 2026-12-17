@@ -1,0 +1,23 @@
+{
+  "schema": "ygo-r37-source-receipt/v1",
+  "id": "core-of-chaos-official-image",
+  "requestedUrl": "https://www.db.yugioh-card.com/yugiohdb/get_image.action?type=2&cid=18156&ciid=1&enc=qJoGfNnOY_jyvpyM2YyNUQ&request_locale=en",
+  "attemptedAt": "2026-12-16T18:55:51.914073+00:00",
+  "transport": "HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "status": "CAPTURADO",
+  "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/get_image.action?type=2&cid=18156&ciid=1&enc=qJoGfNnOY_jyvpyM2YyNUQ&request_locale=en",
+  "httpStatus": 200,
+  "contentType": "application/octet-stream;charset=utf-8",
+  "responseDate": "Wed, 16 Dec 2026 18:55:52 GMT",
+  "lastModified": null,
+  "transportAuthenticatedInThisProcess": true,
+  "documentPath": "sources/core-of-chaos-official-image.png",
+  "bytes": 34153,
+  "sha256": "c576e9eb0ef5060eea27a5dccd4e62df925c3d581c265279e6a2c5a97e4bc1a0",
+  "finishedAt": "2026-12-16T18:55:52.198872+00:00",
+  "detectedFileType": ".png"
+}

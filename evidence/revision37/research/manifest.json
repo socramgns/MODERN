@@ -1,0 +1,300 @@
+{
+  "schema": "ygo-r37-research-manifest/v1",
+  "createdAt": "2026-12-16T22:28:43.011448+00:00",
+  "hashAlgorithm": "SHA-256",
+  "scope": "All research package files except this manifest; documentation bound separately. Integrity is not certification.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2856,
+      "sha256": "ac29175ebc58f9063350b6e8b20aa0925f41ce37d94d6408638ac46482296834"
+    },
+    {
+      "path": "review-status.json",
+      "bytes": 10687,
+      "sha256": "923b1070da8878088178de16e00d10c119eaedb6e056da6c8d3af1b933c48a52"
+    },
+    {
+      "path": "speed/README.md",
+      "bytes": 3889,
+      "sha256": "aa39d97e291cb2e6c40730bebe5efe057c60ed7768ff30d70af886a6204d9dea"
+    },
+    {
+      "path": "speed/build_review.py",
+      "bytes": 8316,
+      "sha256": "8120807da071a94b98c55ea6b2b616cafc6ee941a3d9b8fe5e8c2823831962e3"
+    },
+    {
+      "path": "speed/capture.py",
+      "bytes": 2190,
+      "sha256": "e09661f467092e1db34ed1ee95e420ddd4a924aa07114c84767f00f1a3f33c85"
+    },
+    {
+      "path": "speed/dossier-validation.json",
+      "bytes": 1608,
+      "sha256": "6c29e2dff9af43610240c5e6f8b76258a153873421397aa64a8e7e59c60ec5a0"
+    },
+    {
+      "path": "speed/proposed/sbtk-five-candidates.dossier.json",
+      "bytes": 983334,
+      "sha256": "d7c8ea9ec1582cc30d72fe1a348d0ffcee6ca2491cc67a97778a8097c5a74d60"
+    },
+    {
+      "path": "speed/receipts/sbtk-product-network.json",
+      "bytes": 777,
+      "sha256": "c0e8beee2880fdee82827f8081215e0f386b8ab2fac3b416b8bbb16b351ace9d"
+    },
+    {
+      "path": "speed/receipts/sbtk-product.json",
+      "bytes": 361,
+      "sha256": "25f878b10fd3b36c93f0848ccf115daa1cb65cec32d4f7708a53e5c0c89fef77"
+    },
+    {
+      "path": "speed/retained/r32-ledger.json",
+      "bytes": 6194,
+      "sha256": "9ade3f4a7edf21e715b859649c65bd64517f8ac8ac301ad402c8e0d547c65db4"
+    },
+    {
+      "path": "speed/retained/r34/receipts/11964.json",
+      "bytes": 955,
+      "sha256": "480e102c8aada710169a6780b2afd6a7c120115ca632d3187f60070cc1f2245e"
+    },
+    {
+      "path": "speed/retained/r34/receipts/4038.json",
+      "bytes": 951,
+      "sha256": "fdf24dd998d565b286cc20111e49da539ca38c7cbc44b44e1d3f6e7324da4ecb"
+    },
+    {
+      "path": "speed/retained/r34/receipts/4849.json",
+      "bytes": 951,
+      "sha256": "5acae7772881ef229b85a8ccfa5180115d0c1d1a28e9a10c3a6f5199cac60b1d"
+    },
+    {
+      "path": "speed/retained/r34/receipts/5009.json",
+      "bytes": 951,
+      "sha256": "a16fe61f2182bb00c8007c955dd81e821efa9af3c0aaeca1e0223742d1289e47"
+    },
+    {
+      "path": "speed/retained/r34/receipts/5559.json",
+      "bytes": 951,
+      "sha256": "e16396912da4aebdbdc93cfe2e0e4ba4218b2c22f7ab0df9b7bc9ee17ad583cb"
+    },
+    {
+      "path": "speed/retained/r34/sources/11964.html",
+      "bytes": 158220,
+      "sha256": "42c47435fbfb2848b9c5981f0566595adaf1a8d3248f61cb0f09b6f0369b1a63"
+    },
+    {
+      "path": "speed/retained/r34/sources/4038.html",
+      "bytes": 146186,
+      "sha256": "82c676e0ca50a1120b00e75269b82ebe1adb5a9e6562e9af120b075b5d9dab84"
+    },
+    {
+      "path": "speed/retained/r34/sources/4849.html",
+      "bytes": 141152,
+      "sha256": "d6d90a39b1b8ff6cb7933fa57d605ce1e289cd0e7c24e34856e532ccc16ef34a"
+    },
+    {
+      "path": "speed/retained/r34/sources/5009.html",
+      "bytes": 144187,
+      "sha256": "2d1b5455cc7b345070e84351d48b9876388dcb7c933df8b604ce0018d85a555d"
+    },
+    {
+      "path": "speed/retained/r34/sources/5559.html",
+      "bytes": 175102,
+      "sha256": "95a1eef420e7ae9baadc74d3128409212e81df48e7df8bb011dc92ea4ab868d7"
+    },
+    {
+      "path": "speed/retained/r34-ledger.json",
+      "bytes": 6521,
+      "sha256": "873a82c8cf19092b403704655a2e0b689839a90e2dbbeb2dbfaa3f70e0ea9714"
+    },
+    {
+      "path": "speed/review.json",
+      "bytes": 12286,
+      "sha256": "9782f250ad42b02ff2f7326a13b3049341279779a92f2220e456ba9d62cec166"
+    },
+    {
+      "path": "speed/sources/sbtk-product-network.html",
+      "bytes": 32403,
+      "sha256": "d56afe00fd1583002c6d575a37823bb2c164ab5cfdab0a6b5828557472b20722"
+    },
+    {
+      "path": "speed/validate_dossier.cjs",
+      "bytes": 2647,
+      "sha256": "da8666e2c6de32ab2d203be17df0a7981c8f446f02b02034d75b11456b8c0eed"
+    },
+    {
+      "path": "stats/README.md",
+      "bytes": 4015,
+      "sha256": "3edf9dd77dff2603434ff7f0c3e106c7e21a91d674a997b45ff00652816f3a71"
+    },
+    {
+      "path": "stats/baseline-comparison.json",
+      "bytes": 20047,
+      "sha256": "aa6a6c92029430b4400d1e9613825d89d955966b9c2fb0b1c105f06bd7c18e32"
+    },
+    {
+      "path": "stats/build_witness.py",
+      "bytes": 6387,
+      "sha256": "d284e984d8939db17731a46ddc33f27739ada1ba506bf77868512416ce06fb89"
+    },
+    {
+      "path": "stats/capture.py",
+      "bytes": 1813,
+      "sha256": "cebebf9d183b6cd803218015b4ce4562302fd12456502670eb62c2783b0ef1a9"
+    },
+    {
+      "path": "stats/official-cid-witness.json",
+      "bytes": 21336,
+      "sha256": "d5d36d6d89d6b4052346dde5b162e64349fb15dab3a6748d523f82d1b1aad105"
+    },
+    {
+      "path": "stats/proposed-cid-asset.json",
+      "bytes": 3424,
+      "sha256": "12166cb434bb9fdb2f1afb6720e5b03a7bea6f14ed194d2c701680e0ff9213eb"
+    },
+    {
+      "path": "stats/receipts/blar-product.json",
+      "bytes": 967,
+      "sha256": "c63017dd4f9f02ba8d62e00281edb076525444f77dff0b8ba105083b3c8315ad"
+    },
+    {
+      "path": "stats/receipts/core-of-chaos-detail.json",
+      "bytes": 945,
+      "sha256": "e5705542b01bcd0bb4f023cb43d08f4d1ec0f3e49d7a465efed3b3f0049b52d1"
+    },
+    {
+      "path": "stats/receipts/core-of-chaos-official-image.json",
+      "bytes": 1070,
+      "sha256": "ecf004e42e3eb50395725f6d892f836694a24caf85825f4c6e3f7cd25b3d74d7"
+    },
+    {
+      "path": "stats/receipts/phhy-product-after-sandbox.json",
+      "bytes": 1005,
+      "sha256": "2315315a7df7e0b4111b1db8b83f63af754e5f9c0d4dcb067aef82a1bcbd5bf7"
+    },
+    {
+      "path": "stats/receipts/phhy-product.json",
+      "bytes": 643,
+      "sha256": "9927d7dbcd411f616d2d5ded4397124894b95ba9394ed61e64479b2a0af55b10"
+    },
+    {
+      "path": "stats/receipts/shell-of-chaos-detail.json",
+      "bytes": 947,
+      "sha256": "5815f5b505c6ddbb7e6d7880603d05a5ae22896a0b3bfd4754f41445bb94457c"
+    },
+    {
+      "path": "stats/receipts/shell-of-chaos-official-image.json",
+      "bytes": 1072,
+      "sha256": "8a8be4d6ab14141786ab03a56974b611cac7ff5b1527c2096dc6cb36ec14e705"
+    },
+    {
+      "path": "stats/receipts/skull-buggy-detail.json",
+      "bytes": 941,
+      "sha256": "3a011d235173ef0121e9fff5d8100316bb1cc66573d42ff995767b8abbaab072"
+    },
+    {
+      "path": "stats/receipts/skull-buggy-official-image.json",
+      "bytes": 1065,
+      "sha256": "012cfbf1a24d4c4f725e72aac4a2fee906bb8ab4e350cf37b353f22286076dc2"
+    },
+    {
+      "path": "stats/receipts/skull-buggy-search.json",
+      "bytes": 1019,
+      "sha256": "50dc98c01919a21908ef009c21b62b0e7fab6236973e4820855c65197c42617f"
+    },
+    {
+      "path": "stats/sources/blar-product.html",
+      "bytes": 373912,
+      "sha256": "62763b390ff454df28ce8f785c7a82fa8630d0684a3d48bd3ce758ef1a0b3568"
+    },
+    {
+      "path": "stats/sources/core-of-chaos-detail.html",
+      "bytes": 140835,
+      "sha256": "81ef34983ef5b0c57ea41292916f6359f9f54dc025a5785964cb0528fdbd0c10"
+    },
+    {
+      "path": "stats/sources/core-of-chaos-official-image.png",
+      "bytes": 34153,
+      "sha256": "c576e9eb0ef5060eea27a5dccd4e62df925c3d581c265279e6a2c5a97e4bc1a0"
+    },
+    {
+      "path": "stats/sources/phhy-product-after-sandbox.html",
+      "bytes": 397935,
+      "sha256": "98edccef7bfb2a3297190d3e49afa2c44f443506d1adf3124f297902987c739d"
+    },
+    {
+      "path": "stats/sources/shell-of-chaos-detail.html",
+      "bytes": 140843,
+      "sha256": "5bf795ad45a4164b417c8913384995d63faa40f7a173b40879b26aeb2a08311a"
+    },
+    {
+      "path": "stats/sources/shell-of-chaos-official-image.png",
+      "bytes": 37325,
+      "sha256": "c538a5cbe728473c598dd6a23dc90d08ffd98ea216b5c3a16ea30d142ff5d38c"
+    },
+    {
+      "path": "stats/sources/skull-buggy-detail.html",
+      "bytes": 148090,
+      "sha256": "14cfcb2f68566c3fd4b63cf1c3b92dab515f0f7aa7aa25bd56bf02005a4b9abd"
+    },
+    {
+      "path": "stats/sources/skull-buggy-official-image.png",
+      "bytes": 38241,
+      "sha256": "859ef923c7a2e16c94a65294bc1e25f0d82053c0b00a33fdfce147cf953ac2ba"
+    },
+    {
+      "path": "stats/sources/skull-buggy-search.html",
+      "bytes": 123924,
+      "sha256": "c3e2cb1588c188dfd7447f73a25bf99bf619954658dd1b9308641a8d51f39435"
+    },
+    {
+      "path": "verify_research.py",
+      "bytes": 5943,
+      "sha256": "3b3a3adf2d653e4e9bbc939e95a80b2a6205cee9ea923120a2d24ddfb7da1c3f"
+    }
+  ],
+  "externalBindings": [
+    {
+      "path": "docs/REVISION_DATOS_FORMATOS_R37.md",
+      "bytes": 6270,
+      "sha256": "473f526e196389d91fa1946272ccfe1c5075b6516a50d4ca72ec7874e5985bdb"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/rush-howto.json",
+      "bytes": 757,
+      "sha256": "7a0f8194f0f8d9ba7f61862324b5e85a344ea8ee3d1123bdb134addab821c287"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/master-duel.json",
+      "bytes": 762,
+      "sha256": "3942f54d98e620c7546c6d904f4f06accbe253d5bb5cca7cf7a8018c3c27c612"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/duel-links.json",
+      "bytes": 755,
+      "sha256": "2d39c0d8a60fe202eda60c1788f1c387f9f063be0793d591228dab7d32b92f61"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-policy.json",
+      "bytes": 887,
+      "sha256": "5ff8428320431e1817380ad9435db1fe4ab4fb9c6d24690baeef621735f50a5d"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-policy-1-2.json",
+      "bytes": 851,
+      "sha256": "3cbda5d39f307c80007b700d45e4a892421777d2b7d5b31d66c7ba5f250cfaed"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-guide.json",
+      "bytes": 818,
+      "sha256": "1f3a0443136e62be3d9e39a1b10898c6cc4444f9e63a4fc38f825e05a737bd47"
+    },
+    {
+      "path": "evidence/revision29/research/receipts/speed-basics.json",
+      "bytes": 966,
+      "sha256": "ae7dcf8bd71626acd28bf0a7335dc6930016941a651d52d295109da5e80b3a0b"
+    }
+  ]
+}

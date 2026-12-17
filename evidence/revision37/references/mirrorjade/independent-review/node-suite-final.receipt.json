@@ -1,0 +1,120 @@
+{
+  "schema": "r37-independent-node-run-receipt/v1",
+  "startedAtUtc": "2026-12-16T22:35:49.826612+00:00",
+  "finishedAtUtc": "2026-12-16T22:36:09.102693+00:00",
+  "elapsedSeconds": 19.27595562300121,
+  "command": [
+    "node",
+    "tests/mirrorjade_departure_r37.cjs"
+  ],
+  "environmentOverride": {
+    "R37_MIRRORJADE_OUTPUT": "/workspace/r37-validation/mirrorjade-rules/node-suite-final.json"
+  },
+  "exitCode": 0,
+  "pre": [
+    {
+      "path": "src/app/combo-engine.js",
+      "bytes": 95600,
+      "sha256": "268d1feae33c9c10d5f37d35fbd5f446b3243a6278efd8100087527eb4e2502d"
+    },
+    {
+      "path": "src/app/mirrorjade-departure.js",
+      "bytes": 11772,
+      "sha256": "732487fa6c726df6a2e1c1a56b78ce8806499fb9ed0652d368e7980c2690da9a"
+    },
+    {
+      "path": "src/app/swordsoul-blackout.js",
+      "bytes": 21111,
+      "sha256": "accfb49c2f2fb38cdf8c89a9270a143f545910706acb4a961b6d489eea7ce871"
+    },
+    {
+      "path": "src/app/albaz-fusion.js",
+      "bytes": 18312,
+      "sha256": "d66cbaa680b0f9fa00541071c4b29f341060bedaf1100f6f53587da002ea0f73"
+    },
+    {
+      "path": "src/app/trigger-order.js",
+      "bytes": 27376,
+      "sha256": "f1b439a0d237e9128631b72118f0433628ebecfaac97395b0b2c59af6f71c65d"
+    },
+    {
+      "path": "src/app/duel-phases.js",
+      "bytes": 40672,
+      "sha256": "3e239af2d06f271d15c137c6999590aa9e857ff78e477bb6ff81372713cc7c11"
+    },
+    {
+      "path": "src/app/responses.js",
+      "bytes": 52501,
+      "sha256": "7597c1b2df8b1cf1b869fb347182a5a20b6bd438737036b7b7b9741e87176657"
+    },
+    {
+      "path": "tests/mirrorjade_departure_r37.cjs",
+      "bytes": 27402,
+      "sha256": "b4b3117fde3e97230495454224826ce0017371a9b4cc7ccdcfeb707b59ad8551"
+    },
+    {
+      "path": "tests/trigger_order.cjs",
+      "bytes": 11450,
+      "sha256": "2a9e281bf329a450caeeafb79f564ae64f3fbee682ef791542534063fce350b5"
+    },
+    {
+      "path": "tests/combo_engine.cjs",
+      "bytes": 21696,
+      "sha256": "df13bdd845a398da62065804b2417a581bd0510cdb891fea74564406ab11a5f1"
+    }
+  ],
+  "post": [
+    {
+      "path": "src/app/combo-engine.js",
+      "bytes": 95600,
+      "sha256": "268d1feae33c9c10d5f37d35fbd5f446b3243a6278efd8100087527eb4e2502d"
+    },
+    {
+      "path": "src/app/mirrorjade-departure.js",
+      "bytes": 11772,
+      "sha256": "732487fa6c726df6a2e1c1a56b78ce8806499fb9ed0652d368e7980c2690da9a"
+    },
+    {
+      "path": "src/app/swordsoul-blackout.js",
+      "bytes": 21111,
+      "sha256": "accfb49c2f2fb38cdf8c89a9270a143f545910706acb4a961b6d489eea7ce871"
+    },
+    {
+      "path": "src/app/albaz-fusion.js",
+      "bytes": 18312,
+      "sha256": "d66cbaa680b0f9fa00541071c4b29f341060bedaf1100f6f53587da002ea0f73"
+    },
+    {
+      "path": "src/app/trigger-order.js",
+      "bytes": 27376,
+      "sha256": "f1b439a0d237e9128631b72118f0433628ebecfaac97395b0b2c59af6f71c65d"
+    },
+    {
+      "path": "src/app/duel-phases.js",
+      "bytes": 40672,
+      "sha256": "3e239af2d06f271d15c137c6999590aa9e857ff78e477bb6ff81372713cc7c11"
+    },
+    {
+      "path": "src/app/responses.js",
+      "bytes": 52501,
+      "sha256": "7597c1b2df8b1cf1b869fb347182a5a20b6bd438737036b7b7b9741e87176657"
+    },
+    {
+      "path": "tests/mirrorjade_departure_r37.cjs",
+      "bytes": 27402,
+      "sha256": "b4b3117fde3e97230495454224826ce0017371a9b4cc7ccdcfeb707b59ad8551"
+    },
+    {
+      "path": "tests/trigger_order.cjs",
+      "bytes": 11450,
+      "sha256": "2a9e281bf329a450caeeafb79f564ae64f3fbee682ef791542534063fce350b5"
+    },
+    {
+      "path": "tests/combo_engine.cjs",
+      "bytes": 21696,
+      "sha256": "df13bdd845a398da62065804b2417a581bd0510cdb891fea74564406ab11a5f1"
+    }
+  ],
+  "sourceStableThroughoutRun": true,
+  "buildOrCi": false
+}

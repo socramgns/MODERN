@@ -1,0 +1,414 @@
+{
+  "schema": "ygo-mirrorjade-departure-r37-tests/v1",
+  "pass": true,
+  "total": 12,
+  "tests": [
+    {
+      "name": "Printed departure has no HOPT and adapter is optional Speed1 in GY/banishment",
+      "pass": true
+    },
+    {
+      "name": "Owner 0 witnessed Fusion departure opens optional SEGOC only after physical Blackout resolution",
+      "pass": true
+    },
+    {
+      "name": "Owner 1 witnessed Fusion departure opens optional SEGOC only after physical Blackout resolution",
+      "pass": true
+    },
+    {
+      "name": "Decline records an optional choice without scheduling or automatically activating",
+      "pass": true
+    },
+    {
+      "name": "GY activation may be negated by Spirit and never schedules",
+      "pass": true
+    },
+    {
+      "name": "Mechaba pays a real matching cost and negates/banishes departure source",
+      "pass": true
+    },
+    {
+      "name": "Departure remains effective after Crow moves source following activation",
+      "pass": true
+    },
+    {
+      "name": "Negated Blackout and protected Mirrorjade do not produce departure opportunities",
+      "pass": true
+    },
+    {
+      "name": "Declared normal/special setup, proper revive and own-card destruction cannot forge qualification",
+      "pass": true
+    },
+    {
+      "name": "Owner under opposing control is excluded even when Fusion status persists (QA only)",
+      "pass": true
+    },
+    {
+      "name": "End Phase delayed destruction uses current monsters and protects Spark without another activation chain",
+      "pass": true
+    },
+    {
+      "name": "Tampered pending provenance, delayed owner/index and fabricated resolved state are rejected",
+      "pass": true
+    }
+  ],
+  "witnesses": [
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+          "linkId": "2:5:1"
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 1,
+          "sourceUid": "P1:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P1:extra:44146295:1:2",
+          "linkId": "2:5:1"
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_DECLINE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+          "linkId": "2:5:1"
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_RESOLVE_MIRRORJADE_END_DESTRUCTION"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+          "linkId": "2:5:1",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+          "linkId": "2:5:1"
+        }
+      ]
+    }
+  ],
+  "admittedScope": {
+    "version": "mirrorjade-departure-v1",
+    "cardId": 44146295,
+    "triggerKind": "MIRRORJADE_DEPARTURE",
+    "effectId": "TRIGGER_MIRRORJADE_DEPARTURE",
+    "optional": true,
+    "bothPlayers": true,
+    "activationZones": [
+      "gy",
+      "banished"
+    ],
+    "requiresOwnerControlBeforeDeparture": true,
+    "requiresFusionSummoned": true,
+    "printedDepartureUseLimit": null,
+    "deduplication": "PHYSICAL_DEPARTURE_EVENT_AND_ZONE_STAY",
+    "priorityTiming": "SEGOC_AFTER_CURRENT_CHAIN_COMPLETES",
+    "atomicAction": "MIRRORJADE_DEPARTURE",
+    "legacyAtomicBanishSchedulingPreserved": true,
+    "registeredDepartureEvents": [
+      "DESTROYED_BY_EFFECT",
+      "DESTROYED_BY_BATTLE",
+      "MIRRORJADE_BANISH",
+      "SENT_TO_GY_AS_FUSION_MATERIAL:ALBAZ_FUSION"
+    ],
+    "endPhase": "CURRENT_TURN_NON_ACTIVATING_DELAYED_DESTRUCTION_OF_CURRENT_OPPOSING_MONSTERS",
+    "certified": false,
+    "limitations": [
+      "Only registered physical destruction, Mirrorjade banish and Albaz Fusion material departures into public GY or face-up banishment are observed. Hidden returns, face-down banishment, attachments and unreviewed redirects are outside scope.",
+      "A declared Fusion-summoned opening is an explicit assumption, not a witnessed summon. Reborn is SPECIAL and does not qualify merely because properlySummoned persists.",
+      "Legacy atomic Mirrorjade banish retains its prior automatic accepted optional effect; other registered departures offer explicit activation or decline. Atomic compound optional opportunities require explicit declines until a single packet remains.",
+      "No general TCG completeness or official ruling certification is claimed."
+    ]
+  },
+  "limitations": [
+    "Declared openings and QA mutations do not certify prior summons or count as witnessed histories.",
+    "Registered public departures only; arbitrary card effects, redirects and attachments are excluded."
+  ]
+}

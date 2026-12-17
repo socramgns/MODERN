@@ -1,0 +1,11 @@
+{
+  "schema": "ygo-r37-source-capture/v1",
+  "sourceUrl": "https://www.yugioh-card.com/en/products/sd_sbtk/",
+  "attemptedAt": "2026-12-16T18:54:21.573772+00:00",
+  "transport": "NORMAL_CA_INHERITED_PROXY_NO_COOKIES_NO_CREDENTIALS",
+  "status": "BLOQUEADO",
+  "criteriaClosed": [],
+  "runtimePoolInstalled": false,
+  "errorType": "URLError",
+  "retry": false
+}

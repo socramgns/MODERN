@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-r37-source-receipt/v1",
+  "id": "skull-buggy-detail",
+  "requestedUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15883&request_locale=en",
+  "attemptedAt": "2026-12-16T18:56:10.701402+00:00",
+  "transport": "HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "status": "CAPTURADO",
+  "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=15883&request_locale=en",
+  "httpStatus": 200,
+  "contentType": "text/html;charset=UTF-8",
+  "responseDate": "Wed, 16 Dec 2026 18:56:10 GMT",
+  "lastModified": null,
+  "transportAuthenticatedInThisProcess": true,
+  "documentPath": "sources/skull-buggy-detail.html",
+  "bytes": 148090,
+  "sha256": "14cfcb2f68566c3fd4b63cf1c3b92dab515f0f7aa7aa25bd56bf02005a4b9abd",
+  "finishedAt": "2026-12-16T18:56:11.451545+00:00"
+}

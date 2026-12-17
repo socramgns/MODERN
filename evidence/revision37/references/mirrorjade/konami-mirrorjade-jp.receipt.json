@@ -1,0 +1,10 @@
+{
+  "url": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=2&cid=17069&request_locale=ja",
+  "retrievedAtUtc": "2026-12-16T18:53:59.422603+00:00",
+  "tlsValidationDisabled": false,
+  "proxyPolicy": "INHERITED_ENVIRONMENT",
+  "sourceRole": "PRIMARY_OFFICIAL_HOST",
+  "freshnessClaim": "Only bytes returned by this HTTPS retrieval; not global/currentness certification",
+  "error": "URLError(PermissionError(1, 'Operation not permitted'))",
+  "authenticatedTransport": false
+}

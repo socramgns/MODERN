@@ -1,0 +1,314 @@
+{
+  "schema": "ygo-r37-speed-review/v1",
+  "reviewedAt": "2026-12-16T18:56:43.376049+00:00",
+  "status": "REVISION_DOCUMENTAL_CON_PROPUESTA_SEPARADA",
+  "newHttp200Documents": 1,
+  "historicalDetailDocumentsRetained": 5,
+  "newOfficialNumericPasscodeMappings": 0,
+  "dossierFile": "evidence/revision37/research/speed/proposed/sbtk-five-candidates.dossier.json",
+  "dossierReviewState": "CANDIDATE_ONLY",
+  "dossierInstalled": false,
+  "runtimePreviewEvidence": "dossier-validation.json",
+  "catalogueChanged": false,
+  "runtimePoolInstalled": false,
+  "officialPasscodesVerified": false,
+  "completeSpeedPool": false,
+  "currentListProven": false,
+  "sourceIdentityResolved": false,
+  "scoreRemainsProvisional": true,
+  "criteriaClosed": [],
+  "sources": [
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/sources/4038.html",
+        "bytes": 146186,
+        "sha256": "82c676e0ca50a1120b00e75269b82ebe1adb5a9e6562e9af120b075b5d9dab84"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34/sources/4038.html",
+        "bytes": 146186,
+        "sha256": "82c676e0ca50a1120b00e75269b82ebe1adb5a9e6562e9af120b075b5d9dab84"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_CAPTURE_NOT_REFETCHED"
+    },
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/receipts/4038.json",
+        "bytes": 951,
+        "sha256": "fdf24dd998d565b286cc20111e49da539ca38c7cbc44b44e1d3f6e7324da4ecb"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34/receipts/4038.json",
+        "bytes": 951,
+        "sha256": "fdf24dd998d565b286cc20111e49da539ca38c7cbc44b44e1d3f6e7324da4ecb"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_CAPTURE_NOT_REFETCHED"
+    },
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/sources/5559.html",
+        "bytes": 175102,
+        "sha256": "95a1eef420e7ae9baadc74d3128409212e81df48e7df8bb011dc92ea4ab868d7"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34/sources/5559.html",
+        "bytes": 175102,
+        "sha256": "95a1eef420e7ae9baadc74d3128409212e81df48e7df8bb011dc92ea4ab868d7"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_CAPTURE_NOT_REFETCHED"
+    },
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/receipts/5559.json",
+        "bytes": 951,
+        "sha256": "e16396912da4aebdbdc93cfe2e0e4ba4218b2c22f7ab0df9b7bc9ee17ad583cb"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34/receipts/5559.json",
+        "bytes": 951,
+        "sha256": "e16396912da4aebdbdc93cfe2e0e4ba4218b2c22f7ab0df9b7bc9ee17ad583cb"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_CAPTURE_NOT_REFETCHED"
+    },
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/sources/11964.html",
+        "bytes": 158220,
+        "sha256": "42c47435fbfb2848b9c5981f0566595adaf1a8d3248f61cb0f09b6f0369b1a63"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34/sources/11964.html",
+        "bytes": 158220,
+        "sha256": "42c47435fbfb2848b9c5981f0566595adaf1a8d3248f61cb0f09b6f0369b1a63"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_CAPTURE_NOT_REFETCHED"
+    },
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/receipts/11964.json",
+        "bytes": 955,
+        "sha256": "480e102c8aada710169a6780b2afd6a7c120115ca632d3187f60070cc1f2245e"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34/receipts/11964.json",
+        "bytes": 955,
+        "sha256": "480e102c8aada710169a6780b2afd6a7c120115ca632d3187f60070cc1f2245e"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_CAPTURE_NOT_REFETCHED"
+    },
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/sources/5009.html",
+        "bytes": 144187,
+        "sha256": "2d1b5455cc7b345070e84351d48b9876388dcb7c933df8b604ce0018d85a555d"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34/sources/5009.html",
+        "bytes": 144187,
+        "sha256": "2d1b5455cc7b345070e84351d48b9876388dcb7c933df8b604ce0018d85a555d"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_CAPTURE_NOT_REFETCHED"
+    },
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/receipts/5009.json",
+        "bytes": 951,
+        "sha256": "a16fe61f2182bb00c8007c955dd81e821efa9af3c0aaeca1e0223742d1289e47"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34/receipts/5009.json",
+        "bytes": 951,
+        "sha256": "a16fe61f2182bb00c8007c955dd81e821efa9af3c0aaeca1e0223742d1289e47"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_CAPTURE_NOT_REFETCHED"
+    },
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/sources/4849.html",
+        "bytes": 141152,
+        "sha256": "d6d90a39b1b8ff6cb7933fa57d605ce1e289cd0e7c24e34856e532ccc16ef34a"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34/sources/4849.html",
+        "bytes": 141152,
+        "sha256": "d6d90a39b1b8ff6cb7933fa57d605ce1e289cd0e7c24e34856e532ccc16ef34a"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_CAPTURE_NOT_REFETCHED"
+    },
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/receipts/4849.json",
+        "bytes": 951,
+        "sha256": "5acae7772881ef229b85a8ccfa5180115d0c1d1a28e9a10c3a6f5199cac60b1d"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34/receipts/4849.json",
+        "bytes": 951,
+        "sha256": "5acae7772881ef229b85a8ccfa5180115d0c1d1a28e9a10c3a6f5199cac60b1d"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_CAPTURE_NOT_REFETCHED"
+    },
+    {
+      "original": {
+        "path": "evidence/revision32/research/speed-product-1202001006/ledger.json",
+        "bytes": 6194,
+        "sha256": "9ade3f4a7edf21e715b859649c65bd64517f8ac8ac301ad402c8e0d547c65db4"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r32-ledger.json",
+        "bytes": 6194,
+        "sha256": "9ade3f4a7edf21e715b859649c65bd64517f8ac8ac301ad402c8e0d547c65db4"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_REVIEW_NOT_NEW_CAPTURE"
+    },
+    {
+      "original": {
+        "path": "evidence/revision34/research/speed-five-card-followup/ledger.json",
+        "bytes": 6521,
+        "sha256": "873a82c8cf19092b403704655a2e0b689839a90e2dbbeb2dbfaa3f70e0ea9714"
+      },
+      "retained": {
+        "path": "evidence/revision37/research/speed/retained/r34-ledger.json",
+        "bytes": 6521,
+        "sha256": "873a82c8cf19092b403704655a2e0b689839a90e2dbbeb2dbfaa3f70e0ea9714"
+      },
+      "copyMeaning": "UNCHANGED_HISTORICAL_REVIEW_NOT_NEW_CAPTURE"
+    }
+  ],
+  "commercialPage": {
+    "source": {
+      "path": "evidence/revision37/research/speed/sources/sbtk-product-network.html",
+      "bytes": 32403,
+      "sha256": "d56afe00fd1583002c6d575a37823bb2c164ab5cfdab0a6b5828557472b20722"
+    },
+    "receipt": {
+      "path": "evidence/revision37/research/speed/receipts/sbtk-product-network.json",
+      "bytes": 777,
+      "sha256": "c0e8beee2880fdee82827f8081215e0f386b8ab2fac3b416b8bbb16b351ace9d"
+    },
+    "responseDate": "Wed, 16 Dec 2026 18:54:43 GMT",
+    "lastModified": "Thu, 03 Dec 2026 20:20:55 GMT",
+    "publishedDate": null,
+    "sourcePublicationDateNotInferredFromHttpHeaders": true,
+    "observedRows": [
+      "Set Size 50*",
+      "Official Tournament Store Launch Date 12/05/2019",
+      "Launch Date 12/06/2019",
+      "Konami Tournament Legal Date 12/06/2019",
+      "MSRP $1.49 Per Pack (4 cards per pack)"
+    ],
+    "facts": [
+      "booster has 45 cards and 5 new Skill Cards",
+      "page says choose 1 of 4 different new Skill Cards at Sneak Peek",
+      "page says these Skills only available at Sneak Peek Event"
+    ],
+    "limits": [
+      "commercial booster page is not a five-card passcode map",
+      "booster launch date is not substituted for Sneak Peak roster date",
+      "four Skill identities and rules are not provided by these retained bytes",
+      "no statement of current legality is derived"
+    ]
+  },
+  "rows": [
+    {
+      "officialCid": "4038",
+      "name": "Two-Headed King Rex",
+      "candidateTechnicalPasscodes": [
+        94119974
+      ],
+      "printingCode": "SBTK-ENSP1",
+      "printingSourceCapture": "2026-12-13T06:19:51.176874+00:00",
+      "sourceSha256": "82c676e0ca50a1120b00e75269b82ebe1adb5a9e6562e9af120b075b5d9dab84",
+      "selectedPasscode": null,
+      "mappingStatus": "BLOQUEADO_POR_FALTA_DE_TESTIGO_OFICIAL_CID_PASSCODE",
+      "missingEvidence": [
+        "official CID ↔ printed numeric passcode",
+        "Speed logo tied to this exact SBTK-ENSP print",
+        "jurisdiction and event effective date",
+        "named Skill inventory and event rules"
+      ],
+      "printingRegion": null,
+      "sourceIdentityResolved": false
+    },
+    {
+      "officialCid": "5559",
+      "name": "Jack's Knight",
+      "candidateTechnicalPasscodes": [
+        90876561
+      ],
+      "printingCode": "SBTK-ENSP2",
+      "printingSourceCapture": "2026-12-13T17:12:08.370353+00:00",
+      "sourceSha256": "95a1eef420e7ae9baadc74d3128409212e81df48e7df8bb011dc92ea4ab868d7",
+      "selectedPasscode": null,
+      "mappingStatus": "BLOQUEADO_POR_FALTA_DE_TESTIGO_OFICIAL_CID_PASSCODE",
+      "missingEvidence": [
+        "official CID ↔ printed numeric passcode",
+        "Speed logo tied to this exact SBTK-ENSP print",
+        "jurisdiction and event effective date",
+        "named Skill inventory and event rules"
+      ],
+      "printingRegion": null,
+      "sourceIdentityResolved": false
+    },
+    {
+      "officialCid": "11964",
+      "name": "Sphere Kuriboh",
+      "candidateTechnicalPasscodes": [
+        33245030
+      ],
+      "printingCode": "SBTK-ENSP3",
+      "printingSourceCapture": "2026-12-13T17:12:08.827164+00:00",
+      "sourceSha256": "42c47435fbfb2848b9c5981f0566595adaf1a8d3248f61cb0f09b6f0369b1a63",
+      "selectedPasscode": null,
+      "mappingStatus": "BLOQUEADO_POR_FALTA_DE_TESTIGO_OFICIAL_CID_PASSCODE",
+      "missingEvidence": [
+        "official CID ↔ printed numeric passcode",
+        "Speed logo tied to this exact SBTK-ENSP print",
+        "jurisdiction and event effective date",
+        "named Skill inventory and event rules"
+      ],
+      "printingRegion": null,
+      "sourceIdentityResolved": false
+    },
+    {
+      "officialCid": "5009",
+      "name": "Riryoku",
+      "candidateTechnicalPasscodes": [
+        34016756
+      ],
+      "printingCode": "SBTK-ENSP4",
+      "printingSourceCapture": "2026-12-13T17:12:09.157644+00:00",
+      "sourceSha256": "2d1b5455cc7b345070e84351d48b9876388dcb7c933df8b604ce0018d85a555d",
+      "selectedPasscode": null,
+      "mappingStatus": "BLOQUEADO_POR_FALTA_DE_TESTIGO_OFICIAL_CID_PASSCODE",
+      "missingEvidence": [
+        "official CID ↔ printed numeric passcode",
+        "Speed logo tied to this exact SBTK-ENSP print",
+        "jurisdiction and event effective date",
+        "named Skill inventory and event rules"
+      ],
+      "printingRegion": null,
+      "sourceIdentityResolved": false
+    },
+    {
+      "officialCid": "4849",
+      "name": "Reinforcements",
+      "candidateTechnicalPasscodes": [
+        17814387
+      ],
+      "printingCode": "SBTK-ENSP5",
+      "printingSourceCapture": "2026-12-13T17:12:09.494700+00:00",
+      "sourceSha256": "d6d90a39b1b8ff6cb7933fa57d605ce1e289cd0e7c24e34856e532ccc16ef34a",
+      "selectedPasscode": null,
+      "mappingStatus": "BLOQUEADO_POR_FALTA_DE_TESTIGO_OFICIAL_CID_PASSCODE",
+      "missingEvidence": [
+        "official CID ↔ printed numeric passcode",
+        "Speed logo tied to this exact SBTK-ENSP print",
+        "jurisdiction and event effective date",
+        "named Skill inventory and event rules"
+      ],
+      "printingRegion": null,
+      "sourceIdentityResolved": false
+    }
+  ]
+}

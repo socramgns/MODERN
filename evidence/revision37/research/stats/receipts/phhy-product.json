@@ -1,0 +1,16 @@
+{
+  "schema": "ygo-r37-source-receipt/v1",
+  "id": "phhy-product",
+  "requestedUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&sess=1&pid=2000001228000&rp=99999&request_locale=en",
+  "attemptedAt": "2026-12-16T18:54:15.118562+00:00",
+  "transport": "HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "status": "BLOQUEADO",
+  "httpStatus": null,
+  "error": "<urlopen error [Errno 1] Operation not permitted>",
+  "transportAuthenticatedInThisProcess": false,
+  "finishedAt": "2026-12-16T18:54:15.133302+00:00"
+}

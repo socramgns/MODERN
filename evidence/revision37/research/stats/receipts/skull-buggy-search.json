@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-r37-source-receipt/v1",
+  "id": "skull-buggy-search",
+  "requestedUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&keyword=Fossil%20Machine%20Skull%20Buggy&stype=1&request_locale=en",
+  "attemptedAt": "2026-12-16T18:55:28.294386+00:00",
+  "transport": "HTTPS_DEFAULT_TLS_TRUST_INHERITED_PROXY",
+  "currentListProven": false,
+  "officiallyCertifiedPool": false,
+  "completePool": false,
+  "criteriaClosed": [],
+  "status": "CAPTURADO",
+  "sourceUrl": "https://www.db.yugioh-card.com/yugiohdb/card_search.action?ope=1&keyword=Fossil%20Machine%20Skull%20Buggy&stype=1&request_locale=en",
+  "httpStatus": 200,
+  "contentType": "text/html;charset=UTF-8",
+  "responseDate": "Wed, 16 Dec 2026 18:55:28 GMT",
+  "lastModified": null,
+  "transportAuthenticatedInThisProcess": true,
+  "documentPath": "sources/skull-buggy-search.html",
+  "bytes": 123924,
+  "sha256": "c3e2cb1588c188dfd7447f73a25bf99bf619954658dd1b9308641a8d51f39435",
+  "finishedAt": "2026-12-16T18:55:29.626246+00:00"
+}

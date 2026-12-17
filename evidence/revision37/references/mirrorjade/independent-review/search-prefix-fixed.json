@@ -1,0 +1,40 @@
+{
+  "schema": "r37-independent-search-prefix-diagnostic/v1",
+  "gameplayWitness": false,
+  "case": "Malformed explicit replayPrefix.actions object must fail closed without throwing",
+  "existingReplayResult": {
+    "pass": true,
+    "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID",
+    "steps": 1,
+    "deckFingerprint": "{\"extra\":[],\"main\":[[17968114,3],[18108166,1],[23771716,1],[26725158,1],[27125110,1],[42431843,3],[43230671,3],[46796664,1],[46986414,1],[47372349,1],[48202661,3],[63749102,1],[64428736,1],[68468459,1],[70924884,1],[74367458,1],[75889523,3],[81354330,1],[85639257,3],[89631139,1],[89904598,3],[91152256,1],[97127906,1],[99785935,3]],\"side\":[]}",
+    "witnesses": {
+      "interruptions": [],
+      "extensionEvidence": [
+        {
+          "interruptions": []
+        },
+        {
+          "mirrorjadeDeparture": {
+            "observed": [],
+            "scheduled": [],
+            "printedDepartureUseLimit": null,
+            "certified": false
+          }
+        }
+      ],
+      "interruptionCoverageComplete": false,
+      "recoveryCoverageComplete": false,
+      "lockCoverageComplete": true,
+      "payments": [],
+      "locks": [],
+      "recovery": []
+    },
+    "scope": "tcg-causal-archetypes-v2",
+    "certified": false,
+    "globalOptimalityProven": false
+  },
+  "searchResult": {
+    "pass": false,
+    "status": "SEARCH_REPLAY_PREFIX_INVALID"
+  }
+}

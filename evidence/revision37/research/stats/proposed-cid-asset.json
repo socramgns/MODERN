@@ -1,0 +1,110 @@
+{
+  "schema": "ygo-r37-proposed-cid-asset/v1",
+  "status": "PROPOSED_RESEARCH_ONLY_NOT_IMPORTABLE",
+  "keyType": "OFFICIAL_CID",
+  "records": [
+    {
+      "officialCid": "15883",
+      "name": "Fossil Machine Skull Buggy",
+      "statistics": {
+        "attribute": "EARTH",
+        "level": 4,
+        "atk": 1400,
+        "def": 1200,
+        "speciesAsDisplayed": "Rock ／ Fusion／Effect"
+      },
+      "printings": [
+        {
+          "printingCode": "SGX4-END22",
+          "productName": "SPEED DUEL GX: MIDTERM DESTRUCTION",
+          "officialPid": "2000001338000",
+          "dateAsDisplayed": "2024-03-29",
+          "region": null,
+          "locale": "en"
+        },
+        {
+          "printingCode": "GFP2-EN021",
+          "productName": "GHOSTS FROM THE PAST: THE 2ND HAUNTING",
+          "officialPid": "2000001159000",
+          "dateAsDisplayed": "2022-05-06",
+          "region": null,
+          "locale": "en"
+        }
+      ],
+      "witnessId": "skull-buggy-cid-stats-printing",
+      "selectedPasscode": null
+    },
+    {
+      "officialCid": "18155",
+      "name": "Shell of Chaos",
+      "statistics": {
+        "attribute": "DARK",
+        "level": 4,
+        "atk": 1600,
+        "def": 0,
+        "speciesAsDisplayed": "Machine ／ Effect"
+      },
+      "printings": [
+        {
+          "printingCode": "MP24-EN308",
+          "productName": "25TH ANNIVERSARY TIN: DUELING MIRRORS",
+          "officialPid": "2000001375000",
+          "dateAsDisplayed": "2024-09-20",
+          "region": null,
+          "locale": "en"
+        },
+        {
+          "printingCode": "PHHY-EN010",
+          "productName": "PHOTON HYPERNOVA",
+          "officialPid": "2000001228000",
+          "dateAsDisplayed": "2023-02-10",
+          "region": null,
+          "locale": "en"
+        }
+      ],
+      "witnessId": "shell-of-chaos-cid-stats-printing",
+      "selectedPasscode": null
+    },
+    {
+      "officialCid": "18156",
+      "name": "Core of Chaos",
+      "statistics": {
+        "attribute": "LIGHT",
+        "level": 2,
+        "atk": 0,
+        "def": 1600,
+        "speciesAsDisplayed": "Thunder ／ Tuner／Effect"
+      },
+      "printings": [
+        {
+          "printingCode": "MP24-EN309",
+          "productName": "25TH ANNIVERSARY TIN: DUELING MIRRORS",
+          "officialPid": "2000001375000",
+          "dateAsDisplayed": "2024-09-20",
+          "region": null,
+          "locale": "en"
+        },
+        {
+          "printingCode": "PHHY-EN011",
+          "productName": "PHOTON HYPERNOVA",
+          "officialPid": "2000001228000",
+          "dateAsDisplayed": "2023-02-10",
+          "region": null,
+          "locale": "en"
+        }
+      ],
+      "witnessId": "core-of-chaos-cid-stats-printing",
+      "selectedPasscode": null
+    }
+  ],
+  "catalogueRowsChanged": 0,
+  "legacyIdentitiesResolved": 0,
+  "migrationApplied": false,
+  "requiresBeforeCatalogueUse": [
+    "Acreditar el par CID–passcode por fuente suficiente, sin inferencia por nombre.",
+    "Resolver explícitamente equivalencia del ID legado; Skull Buggy tiene conflicto histórico y texto distinto, Shell/Core difieren en SPECIAL_SUMMON_ONLY.",
+    "Validar migración/versionado, notas de usuario, mazos guardados, runtime, manifest y artefacto único antes de cualquier importación.",
+    "Conservar datos y procedencia originales y establecer política de reversión."
+  ],
+  "criteriaClosed": []
+}
