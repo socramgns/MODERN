@@ -12,3 +12,6 @@ evidence/revision34/research/**/*.html -text -eol whitespace=-blank-at-eol,-blan
 *.png binary
 *.pdf binary
 *.zip binary
+
+# R37 captured primary and retained evidence must preserve exact response bytes.
+evidence/revision37/**/*.html -text -eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

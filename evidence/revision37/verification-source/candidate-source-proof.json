@@ -17,6 +17,11 @@
   "previousAcceptedDocumentationCommit": "2df355b73aa90ac80121186572a569d02d1d5339",
   "files": [
     {
+      "path": ".gitattributes",
+      "bytes": 884,
+      "sha256": "1d3874108d15cd6aa43eaa359216e799da50a5c5d227212727333c09dd0d4c9f"
+    },
+    {
       "path": ".github/workflows/diagnose-compatibility.yml",
       "bytes": 5684,
       "sha256": "ab05f7dc3b5c04774db0367646366de33c78c46e2332cf39a3186104f68b975a"
