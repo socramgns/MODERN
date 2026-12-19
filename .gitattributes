@@ -15,3 +15,6 @@ evidence/revision34/research/**/*.html -text -eol whitespace=-blank-at-eol,-blan
 
 # R37 captured primary and retained evidence must preserve exact response bytes.
 evidence/revision37/**/*.html -text -eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab
+
+# Saved unified diffs retain their original context whitespace as evidence.
+evidence/revision37/references/mirrorjade/independent-review/startup-fix/*.diff -text -eol whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab

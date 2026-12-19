@@ -1,0 +1,46 @@
+{
+  "schema": "r37-independent-startup-fix-artifact-hashes/v1",
+  "createdAtUtc": "2026-12-17T04:06:57.386087+00:00",
+  "files": [
+    {
+      "path": "startup-fix-review.json",
+      "bytes": 7449,
+      "sha256": "f8f0c89ee9bbacd5d69bfd73a396dbc96c4dc8a875f88cf233fb7f6ba0e2fc2b"
+    },
+    {
+      "path": "startup-fix/albaz-startup-source.diff",
+      "bytes": 8401,
+      "sha256": "4586c2d629da37bcb2aca321e55cbdaf0e6c539dbe002ff8c9d25b23a911eba5"
+    },
+    {
+      "path": "startup-fix/albaz-startup-tests.diff",
+      "bytes": 6846,
+      "sha256": "f0842f27bf3058cb2528e822ca8c0bddc21061a0bbdaf4f20fda9b67f6c45879"
+    },
+    {
+      "path": "startup-fix/change-scope.json",
+      "bytes": 691,
+      "sha256": "918f06af6e562b821fa5c86954a5e0ce4c50deffcaa80de4defeef7bf837e2ec"
+    },
+    {
+      "path": "startup-fix/node29-results.json",
+      "bytes": 26736,
+      "sha256": "a702db1d5c2a4c3280491e3e882efa6843bd510ce6c30f66ebc01dd90a12cf0d"
+    },
+    {
+      "path": "startup-fix/node29.log",
+      "bytes": 26736,
+      "sha256": "a702db1d5c2a4c3280491e3e882efa6843bd510ce6c30f66ebc01dd90a12cf0d"
+    },
+    {
+      "path": "startup-fix/node29.receipt.json",
+      "bytes": 2744,
+      "sha256": "252387e5b576fef7930310883d7303ce960e2a48b6c08619a7e427d5699b7376"
+    },
+    {
+      "path": "startup-fix/previous-compiled-priority-startup-probe.json",
+      "bytes": 6786,
+      "sha256": "99f1e0c01c23c80fa6790a13da4f50da34c25d28dfd53e031e23805b64571885"
+    }
+  ]
+}

@@ -1,0 +1,951 @@
+{
+  "schema": "ygo-mirrorjade-departure-r37-tests/v1",
+  "pass": true,
+  "total": 29,
+  "tests": [
+    {
+      "name": "Printed departure has no HOPT and adapter is optional Speed1 in GY/banishment",
+      "pass": true
+    },
+    {
+      "name": "Owner 0 witnessed Fusion departure opens optional SEGOC only after physical Blackout resolution",
+      "pass": true
+    },
+    {
+      "name": "Owner 1 witnessed Fusion departure opens optional SEGOC only after physical Blackout resolution",
+      "pass": true
+    },
+    {
+      "name": "Decline records an optional choice without scheduling or automatically activating",
+      "pass": true
+    },
+    {
+      "name": "GY activation may be negated by Spirit and never schedules",
+      "pass": true
+    },
+    {
+      "name": "Mechaba pays a real matching cost and negates/banishes departure source",
+      "pass": true
+    },
+    {
+      "name": "Departure remains effective after Crow moves source following activation",
+      "pass": true
+    },
+    {
+      "name": "Negated Blackout and protected Mirrorjade do not produce departure opportunities",
+      "pass": true
+    },
+    {
+      "name": "Declared normal/special setup, proper revive and own-card destruction cannot forge qualification",
+      "pass": true
+    },
+    {
+      "name": "Owner under opposing control is excluded even when Fusion status persists (QA only)",
+      "pass": true
+    },
+    {
+      "name": "End Phase delayed destruction uses current monsters and protects Spark without another activation chain",
+      "pass": true
+    },
+    {
+      "name": "Tampered pending provenance, delayed owner/index and fabricated resolved state are rejected",
+      "pass": true
+    },
+    {
+      "name": "Public banished departure activates there, excludes Spirit and permits Mechaba (diagnostic transitions only)",
+      "pass": true
+    },
+    {
+      "name": "Hidden/facedown, own-card, owner-control and same-resolution location changes are excluded through full lifecycle (QA only)",
+      "pass": true
+    },
+    {
+      "name": "A departure source moved by a lower same-chain link expires and still opens priority (diagnostic adapter, no gameplay witness)",
+      "pass": true
+    },
+    {
+      "name": "Distinct same-turn departure events do not share an invented HOPT (diagnostic second Fusion state only)",
+      "pass": true
+    },
+    {
+      "name": "Albaz uses its own exact source and opposing real Fusion Mirrorjade with optional departure after chain",
+      "pass": true
+    },
+    {
+      "name": "Albaz MECHABA_NEGATE consumes discard and named use without moving either material",
+      "pass": true
+    },
+    {
+      "name": "Albaz EFFECT_VEILER consumes discard and named use without moving either material",
+      "pass": true
+    },
+    {
+      "name": "Empty End Phase does not consume destruction early and expires it when the turn closes",
+      "pass": true
+    },
+    {
+      "name": "Legacy atomic Mirrorjade banish retains one scheduling packet and costs without observer duplication",
+      "pass": true
+    },
+    {
+      "name": "Bounded continuation search requires a freshly verified prefix and returns full opening replay witnesses",
+      "pass": true
+    },
+    {
+      "name": "A real Fusion Mirrorjade destroyed in the explicit Damage Step opens its optional GY trigger",
+      "pass": true
+    },
+    {
+      "name": "Negation applied on the field does not negate the separate departure activation in GY",
+      "pass": true
+    },
+    {
+      "name": "A genuinely Fusion Summoned then revived Mirrorjade keeps proper qualification but cannot trigger as a SPECIAL Summon",
+      "pass": true
+    },
+    {
+      "name": "Scheduled destruction survives a real Reborn into a new field stay before End Phase",
+      "pass": true
+    },
+    {
+      "name": "Albaz waits for deferred catalog/SEGOC startup and reports no priority adapter until registration actually completes",
+      "pass": true
+    },
+    {
+      "name": "Already hydrated Albaz startup plus the ready retry registers the priority profile, collector and adapter exactly once",
+      "pass": true
+    },
+    {
+      "name": "Albaz keeps its synchronous atomic summon/Fusion path when no priority module is present",
+      "pass": true
+    }
+  ],
+  "witnesses": [
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+          "linkId": "2:5:1"
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 1,
+          "sourceUid": "P1:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P1:extra:44146295:1:2",
+          "linkId": "2:5:1"
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_DECLINE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+          "linkId": "2:5:1"
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_RESOLVE_MIRRORJADE_END_DESTRUCTION"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+          "linkId": "2:5:1",
+          "resolved": true
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+          "linkId": "2:5:1"
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_NEXT_TURN",
+        "DUEL_DRAW_FOR_TURN",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "BRANDED_NORMAL_SUMMON_ALBAZ",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 1,
+          "sourceUid": "P1:extra:44146295:1",
+          "scheduledTurn": 3,
+          "departureId": "3:MIRRORJADE:P1:extra:44146295:1:2",
+          "linkId": "3:12:1"
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_NEXT_TURN",
+        "DUEL_DRAW_FOR_TURN",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "BRANDED_NORMAL_SUMMON_ALBAZ",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_NEXT_TURN",
+        "DUEL_DRAW_FOR_TURN",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "BRANDED_NORMAL_SUMMON_ALBAZ",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_NEXT_TURN",
+        "DUEL_DRAW_FOR_TURN",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_NORMAL_SUMMON_OR_SET"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+          "linkId": "2:5:1",
+          "resolved": true,
+          "expired": true
+        }
+      ]
+    },
+    {
+      "types": [
+        "BRANDED_FUSION_LUBELLION",
+        "LUBELLION_FUSION_MIRRORJADE",
+        "MIRRORJADE_BANISH"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS"
+      ],
+      "replayPass": true,
+      "origin": "BOUNDED_SEARCH_WITH_VERIFIED_PREFIX",
+      "globalOptimalityProven": false
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_NEXT_TURN",
+        "DUEL_DRAW_FOR_TURN",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_DECLARE_ATTACK",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 1,
+          "sourceUid": "P1:extra:44146295:1",
+          "scheduledTurn": 3,
+          "departureId": "3:MIRRORJADE:P1:extra:44146295:1:2",
+          "linkId": "3:18:1"
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 1,
+          "sourceUid": "P1:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P1:extra:44146295:1:2",
+          "linkId": "2:6:1"
+        }
+      ]
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_DECLARE_ATTACK",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "TRIGGER_ORDER_DECLINE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_DAMAGE_STEP",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": []
+    },
+    {
+      "types": [
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "TRIGGER_ORDER_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_ACTIVATE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_RESOLVE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_ADVANCE_PHASE",
+        "PRIORITY_PASS",
+        "PRIORITY_PASS",
+        "DUEL_RESOLVE_MIRRORJADE_END_DESTRUCTION"
+      ],
+      "replayPass": true,
+      "origin": "EXECUTED_TRANSITIONS",
+      "finalDelayed": [
+        {
+          "kind": "MIRRORJADE_END_PHASE_DESTROY",
+          "player": 0,
+          "sourceUid": "P0:extra:44146295:1",
+          "scheduledTurn": 2,
+          "departureId": "2:MIRRORJADE:P0:extra:44146295:1:2",
+          "linkId": "2:5:1",
+          "resolved": true
+        }
+      ]
+    }
+  ],
+  "admittedScope": {
+    "version": "mirrorjade-departure-v1",
+    "cardId": 44146295,
+    "triggerKind": "MIRRORJADE_DEPARTURE",
+    "effectId": "TRIGGER_MIRRORJADE_DEPARTURE",
+    "optional": true,
+    "bothPlayers": true,
+    "activationZones": [
+      "gy",
+      "banished"
+    ],
+    "requiresOwnerControlBeforeDeparture": true,
+    "requiresFusionSummoned": true,
+    "printedDepartureUseLimit": null,
+    "deduplication": "PHYSICAL_DEPARTURE_EVENT_AND_ZONE_STAY",
+    "priorityTiming": "SEGOC_AFTER_CURRENT_CHAIN_COMPLETES",
+    "atomicAction": "MIRRORJADE_DEPARTURE",
+    "legacyAtomicBanishSchedulingPreserved": true,
+    "registeredDepartureEvents": [
+      "DESTROYED_BY_EFFECT",
+      "DESTROYED_BY_BATTLE",
+      "MIRRORJADE_BANISH",
+      "SENT_TO_GY_AS_FUSION_MATERIAL:ALBAZ_FUSION"
+    ],
+    "endPhase": "CURRENT_TURN_NON_ACTIVATING_DELAYED_DESTRUCTION_OF_CURRENT_OPPOSING_MONSTERS",
+    "certified": false,
+    "limitations": [
+      "Only registered physical destruction, Mirrorjade banish and Albaz Fusion material departures into public GY or face-up banishment are observed. Hidden returns, face-down banishment, attachments and unreviewed redirects are outside scope.",
+      "Opening declarations do not establish FusionSummoned: the engine labels them DECLARED_STARTING_FIELD. Registered Fusion Summons establish it; Reborn is SPECIAL and does not qualify merely because properlySummoned persists.",
+      "Legacy atomic Mirrorjade banish retains its prior automatic accepted optional effect; other registered departures offer explicit activation or decline. Atomic compound optional opportunities require explicit declines until a single packet remains.",
+      "No general TCG completeness or official ruling certification is claimed."
+    ]
+  },
+  "limitations": [
+    "Declared openings and QA mutations do not certify prior summons or count as witnessed histories.",
+    "Registered public departures only; arbitrary card effects, redirects and attachments are excluded."
+  ]
+}

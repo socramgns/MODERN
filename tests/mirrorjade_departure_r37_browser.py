@@ -158,6 +158,15 @@ def delayed(value):
             if effect['kind'] == 'MIRRORJADE_END_PHASE_DESTROY']
 
 
+def albaz_registration(page):
+    """Read installed registries, independently of the advertised capability."""
+    return page.evaluate('''()=>({
+        effect:YGOPriorityChain.effectMetadata('PRIORITY_ALBAZ_FUSION')||null,
+        trigger:YGOTriggerOrder.capabilities().profiles.find(
+            p=>p.kind==='ALBAZ_FUSION'&&p.effectId==='PRIORITY_ALBAZ_FUSION')||null
+    })''')
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--url')
@@ -226,6 +235,16 @@ def main():
                 and manifest['buildId'] == build['buildId'] and capabilities['optional'] is True
                 and capabilities['effectId'] == EFFECT and capabilities['requiresFusionSummoned'] is True
                 and capabilities['printedDepartureUseLimit'] is None)
+            installed_albaz = albaz_registration(page)
+            result['installedAlbazAdapter'] = installed_albaz
+            check('compiled_html_installs_actual_albaz_priority_effect_and_segoc_profile_after_ready',
+                installed_albaz['effect'] is not None and installed_albaz['trigger'] is not None
+                and installed_albaz['effect']['cardId'] == ALBAZ
+                and installed_albaz['effect']['kind'] == 'MONSTER_EFFECT'
+                and installed_albaz['effect']['spellSpeed'] == 1
+                and installed_albaz['trigger']['cardId'] == ALBAZ
+                and installed_albaz['trigger']['mandatory'] is False
+                and installed_albaz['trigger']['activationZones'] == ['monster'])
 
             initial, fused, mirror = fusion(page)
             survivor = card(fused, 0, 'monster', NORMALS[5])['uid']

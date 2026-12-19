@@ -1,25 +1,38 @@
 {
-  "schema": "ygo-r37-candidate-source-proof/v1",
+  "schema": "ygo-r37-corrected-candidate-source-proof/v1",
   "revision": "2026.12-stable.37",
+  "buildId": "dd5d36bfdd0087a89c6861903ba1f5d45bda845d8f14a30e924cd271200e03d0",
+  "htmlSha256": "f00dbd8c48dab046fac56938391f182e009033e0e13936621a756b35e3b855f7",
+  "bytes": 9495850,
   "sourceBranch": "entrega/analizador-yugioh-estable37",
   "sourceCommitBinding": "BOUND_EXTERNALLY_AFTER_COMMIT",
-  "buildId": "181f53f59b7c6f370ca5ea3886803112ad4e8dbdbb8e8e54ccfbffbbdd714ab4",
-  "htmlSha256": "400a28ff7ac20941391b8d85f541ab8de1b8d0b16c60517daa7bc4d3cff69dc7",
-  "bytes": 9495272,
-  "referenceFile": "tests/fixtures/alpha1285-reference.html",
+  "referenceFile": "Calculadora_de_Barajas_YuGiOh_Alpha_1285.html",
   "referenceHtmlSha256": "aa53a50c382c8fbdebc5645160b819c1470a89c52fa249fa234b8c198c95be16",
-  "expectedGroups": 140,
+  "expectedGroups": 141,
   "priorCommands": 136,
-  "newCommands": 2,
+  "newCommands": 3,
+  "newBrowserBudgetSeconds": 1200,
+  "newAlbazBrowserBudgetSeconds": 900,
+  "fullTestStepBudgetMinutes": 105,
+  "verifyJobBudgetMinutes": 120,
+  "priorCommandBudgetsPreserved": true,
+  "nativeWorkflowGatesPreserved": true,
   "competitiveScore": "STRUCTURAL_PROVISIONAL",
   "physicalDevicesTested": false,
   "assistiveTechnologyTested": false,
   "previousAcceptedDocumentationCommit": "2df355b73aa90ac80121186572a569d02d1d5339",
+  "withdrawnCandidateSourceCommit": "ff9fc41d86040b7f59f3bb166f42c1a92d184eea",
+  "withdrawnCandidateRunId": 49970501820,
+  "withdrawnCandidateAccepted": false,
+  "withdrawnCandidatePublisherSteps": 0,
+  "correctedAlbazColdStartRegistration": true,
+  "nativeReportRoundtripImplemented": true,
+  "reportImportLimitBytes": 12582912,
   "files": [
     {
       "path": ".gitattributes",
-      "bytes": 884,
-      "sha256": "1d3874108d15cd6aa43eaa359216e799da50a5c5d227212727333c09dd0d4c9f"
+      "bytes": 1109,
+      "sha256": "c9f054f2a3b761b8f183a20cfff8d892b2c8e864def84a4d97b493d884f1d036"
     },
     {
       "path": ".github/workflows/diagnose-compatibility.yml",
@@ -43,13 +56,13 @@
     },
     {
       "path": "src/app/advanced-workbench.js",
-      "bytes": 64124,
-      "sha256": "1f6acfd5ed93e07cb71cd0a0de61ebeed88f357acf2d81d4aed5901422b934a1"
+      "bytes": 64244,
+      "sha256": "8e6b7872911b48d3b59782004cfe68981dfcbf3071c75a8b90119b61ddffca23"
     },
     {
       "path": "src/app/albaz-fusion.js",
-      "bytes": 18312,
-      "sha256": "d66cbaa680b0f9fa00541071c4b29f341060bedaf1100f6f53587da002ea0f73"
+      "bytes": 18770,
+      "sha256": "dee3a062ac03dffacd2b7f6dec3488394a082fbf49d016eb99162a1321a6e176"
     },
     {
       "path": "src/app/app-updater.js",
@@ -1152,6 +1165,11 @@
       "sha256": "b3dc42070bd529313083eddf001d218b4cc1d7dbb4bb2619509dc9ea404aa924"
     },
     {
+      "path": "tests/albaz_priority_r37_browser.py",
+      "bytes": 21301,
+      "sha256": "13c0d6d05586a152abc0471fa6c16de39b1708567ae9436013b826e29a1f029b"
+    },
+    {
       "path": "tests/app_updates.cjs",
       "bytes": 23465,
       "sha256": "cf2974ef43b5350dfdb395518de8c6eee6aa2a7e4fc8d1a6f794384370cf5f43"
@@ -1503,13 +1521,13 @@
     },
     {
       "path": "tests/mirrorjade_departure_r37.cjs",
-      "bytes": 27402,
-      "sha256": "b4b3117fde3e97230495454224826ce0017371a9b4cc7ccdcfeb707b59ad8551"
+      "bytes": 31285,
+      "sha256": "e495e5c08a0504aefa211d2d706b4b4f06e67589d3554c8d5d2c411ca3f1611c"
     },
     {
       "path": "tests/mirrorjade_departure_r37_browser.py",
-      "bytes": 26233,
-      "sha256": "87b96ead162f089909f3f5a2c9e095f17918b6698cefa83c558cc9bf6c9f2912"
+      "bytes": 27355,
+      "sha256": "0ac7070b7347a6b6fcbb273164c404fec89e2431d069b4c3f41cc6c16d32318b"
     },
     {
       "path": "tests/mobile_accessibility.py",
@@ -1718,8 +1736,8 @@
     },
     {
       "path": "tests/run_all.py",
-      "bytes": 15422,
-      "sha256": "2a19a6c16c452fb48a13ac1b39456eba134bce4e108752d10f62617b5f17788f"
+      "bytes": 15648,
+      "sha256": "44c0cbabbe34dcff2f88c4698cf155d8b42b9b33300228414dafed5fba5a72ea"
     },
     {
       "path": "tests/runtime_historical_stats.cjs",
@@ -1901,10 +1919,5 @@
       "bytes": 27675,
       "sha256": "ed025fadb989c62d871d50e422015130a2825800c92479913c89180e08104c67"
     }
-  ],
-  "newBrowserBudgetSeconds": 900,
-  "priorCommandBudgetsPreserved": true,
-  "fullTestStepBudgetMinutes": 105,
-  "verifyJobBudgetMinutes": 120,
-  "nativeWorkflowGatesPreserved": true
+  ]
 }

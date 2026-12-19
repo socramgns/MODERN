@@ -1,0 +1,110 @@
+{
+  "schema": "ygo-r37-withdrawn-candidate/v1",
+  "sourceCommit": "ff9fc41d86040b7f59f3bb166f42c1a92d184eea",
+  "htmlSha256": "400a28ff7ac20941391b8d85f541ab8de1b8d0b16c60517daa7bc4d3cff69dc7",
+  "buildId": "181f53f59b7c6f370ca5ea3886803112ad4e8dbdbb8e8e54ccfbffbbdd714ab4",
+  "mainRunId": 49970501820,
+  "mainConclusion": "cancelled",
+  "publisherStepsExecuted": 0,
+  "diagnosticRunId": 49970613329,
+  "diagnosticPass": true,
+  "mirrorjadeBrowserChecksPassed": 23,
+  "actualAlbazPriorityRegistered": false,
+  "startupCapabilityClaimWasIncorrect": true,
+  "accepted": false,
+  "published": false,
+  "reason": "Confirmed compiled HTML cold start skipped optional Albaz priority registration while source harness with ready catalog registered it.",
+  "files": [
+    {
+      "path": "evidence/revision37/history/source-attempt1/source.json",
+      "sha256": "4efe2f7042743db857ab8227bfaae31bdaa53b329f81f1138233cf005736313b",
+      "bytes": 552
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/diagnostic-source.json",
+      "sha256": "52794e0eaebf8cd53c98133acd27239b40cc7294fbd21ca1a2652d7e3815db5d",
+      "bytes": 580
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/candidate-build.json",
+      "sha256": "c801e731cfbf5ab1094c8f2e477768d112576239515202c868db3721507521ca",
+      "bytes": 9776
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/frozen-source-review.json",
+      "sha256": "d62700a05742233f21d159a1eb5ff2942ad35e9bea4f832fcb57ffb85f7a417b",
+      "bytes": 10024
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/reproducible-build.json",
+      "sha256": "cffa69df5900bf014a09e1c302d7da03674fd8909954243a0b495955e0e76bea",
+      "bytes": 1441
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/ci/acceptance.json",
+      "sha256": "754a09cb7ad390f18cfcf20100397fd58a840a1ad88c256c3399e7cd49861221",
+      "bytes": 2137
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/ci/run.json",
+      "sha256": "6e15578df99ec4e1cfca7e71f3296e4890d06c4cb4780970eaf07f119eaefa9d",
+      "bytes": 13240
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/ci/jobs.json",
+      "sha256": "d4301cfff174b4fa3ecbd187d43e36023edcd9bf9bd7a7fd2493c7c1a404d0f3",
+      "bytes": 8017
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/ci/annotations.json",
+      "sha256": "e520592571c4e0c2156a0231c98492b600fdcac571cb544c6fe3d0e314f09016",
+      "bytes": 6200
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/diagnostic/acceptance.json",
+      "sha256": "4924c2336bc7de78bab4bc947edc7d5bc9104b5573dbe41bfb7aa357a60d3176",
+      "bytes": 3789
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/reference-view.json",
+      "sha256": "f77c7a75e40fbd7c6050fcf1d7ef5d5f34d97ef6b66e5b57b07b5b8bf73c58b5",
+      "bytes": 518156
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/mirrorjade-source-results.json",
+      "sha256": "4f47be465b56f0fb979a34114f52b6f4bb2c6066070c7ad9d0476fe5ac497afe",
+      "bytes": 26264
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/mirrorjade-browser-results.json",
+      "sha256": "5e32feb0301bcb871d065657624fe43fba4a79e7c8e1b9632c71ed7bcd43c3a8",
+      "bytes": 7350
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/metrics.json",
+      "sha256": "9dd6f31226adf6ee6655a2c0507f271c9e98d70fa7142171c52e83ba794305b9",
+      "bytes": 1351
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/priority-startup-probe.json",
+      "sha256": "99f1e0c01c23c80fa6790a13da4f50da34c25d28dfd53e031e23805b64571885",
+      "bytes": 6786
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/probe-priority-startup.py",
+      "sha256": "d2a4c76e773f94f5afd4d0fc8772dbd579d6cb28206ff2484b2bb8d4d99c7687",
+      "bytes": 1777
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/ci-observer.log",
+      "sha256": "ead71ec1c7b160631281c73cf7f6b0ddd2ff634369cec3358db276828a2e4c18",
+      "bytes": 451
+    },
+    {
+      "path": "evidence/revision37/history/source-attempt1/publication-waiter.log",
+      "sha256": "5dc212424623dd1f53833cc84fb41bd00f2e25f4de5bb4bb7718dca566b7bcf6",
+      "bytes": 324
+    }
+  ],
+  "correctedCandidatePending": true
+}

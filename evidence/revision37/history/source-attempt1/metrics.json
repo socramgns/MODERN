@@ -1,0 +1,43 @@
+{
+  "revision": "2026.12-stable.37",
+  "sourceCommit": "ff9fc41d86040b7f59f3bb166f42c1a92d184eea",
+  "buildId": "181f53f59b7c6f370ca5ea3886803112ad4e8dbdbb8e8e54ccfbffbbdd714ab4",
+  "htmlSha256": "400a28ff7ac20941391b8d85f541ab8de1b8d0b16c60517daa7bc4d3cff69dc7",
+  "registeredIds": 57,
+  "cardActionAssociations": 129,
+  "uniqueCardActionPairs": 126,
+  "priorityAdapters": 54,
+  "includedExamples": 35,
+  "archetypeFamilies": 6,
+  "archetypes": [
+    "Invoked",
+    "Swordsoul (Mo Ye/Chixiao/Longyuan/Chengying/Blackout Token trigger)",
+    "Branded",
+    "Blue-Eyes",
+    "Tenyi",
+    "Salamangreat"
+  ],
+  "measuredVia": "EXACT_COMPILED_HTML_NATIVE_CHROMIUM_RUNTIME_API",
+  "runtimeInventory": {
+    "coverageRegistryLength": 57,
+    "coverageActionAssociations": 129,
+    "uniqueCardActionPairs": 126,
+    "priorityEffectsLength": 54,
+    "scenarioExamplesLength": 35,
+    "coreArchetypes": [
+      "Invoked",
+      "Swordsoul (Mo Ye/Chixiao/Longyuan/Chengying/Blackout Token trigger)",
+      "Branded",
+      "Blue-Eyes",
+      "Tenyi",
+      "Salamangreat"
+    ],
+    "coreArchetypesLength": 6,
+    "apis": {
+      "coverage": "YGOCardCoverage.registry()",
+      "priority": "YGOPriorityChain.capabilities().effects",
+      "examples": "YGOScenarioExamples.list()",
+      "coreArchetypes": "YGOComboEngine.capabilities().archetypes"
+    }
+  }
+}

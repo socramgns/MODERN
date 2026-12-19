@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/r37-release-validation/await-publication.py", line 12, in <module>
+    assert report['pass'] is True, 'Exact CI did not pass; publication checks remain blocked.'
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Exact CI did not pass; publication checks remain blocked.

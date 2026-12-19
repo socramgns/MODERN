@@ -1,0 +1,164 @@
+{
+  "schema": "ygo-r37-independent-albaz-startup-fix-review/v1",
+  "reviewedAtUtc": "2026-12-17T04:06:57.385526+00:00",
+  "pass": true,
+  "status": "PASS_MINIMAL_SOURCE_AND_CONTROLLED_STARTUP_TESTS",
+  "passMeaning": "The minimal startup-only fix and29 source tests pass independent review. This is not new compiled-HTML integration acceptance.",
+  "originalReview": {
+    "path": "review.json",
+    "sha256": "519aae779c2c3b83fab815b94fef2d177cb89d0771a9b317f1625df303d07847",
+    "unchanged": true,
+    "scope": "Original PASS covered the then-frozen source and26 Node cases; it did not load built HTML and was not complete integration evidence. Its old Albaz/test hashes are not the startup fix hashes."
+  },
+  "previousCompiledFailure": {
+    "artifact": "startup-fix/previous-compiled-priority-startup-probe.json",
+    "sha256": "99f1e0c01c23c80fa6790a13da4f50da34c25d28dfd53e031e23805b64571885",
+    "build": "181f53f59b7c6f370ca5ea3886803112ad4e8dbdbb8e8e54ccfbffbbdd714ab4",
+    "htmlSha256": "400a28ff7ac20941391b8d85f541ab8de1b8d0b16c60517daa7bc4d3cff69dc7",
+    "sourceInjection": false,
+    "priorityEffects": 54,
+    "actualAlbazEffectRegistered": false,
+    "actualAlbazTriggerRegistered": false,
+    "falseCapabilityClaim": "PRIORITY_ALBAZ_FUSION",
+    "interpretation": "Old compiled startup advertised the packet while both actual registrations were missing. Earlier unrelated GUI/CI successes do not replace checking that packet."
+  },
+  "changeScope": {
+    "previousSourcePath": "/workspace/r37-release-validation/reproducible-source/src/app/albaz-fusion.js",
+    "previousSourceSha256": "d66cbaa680b0f9fa00541071c4b29f341060bedaf1100f6f53587da002ea0f73",
+    "currentSourceSha256": "dee3a062ac03dffacd2b7f6dec3488394a082fbf49d016eb99162a1321a6e176",
+    "sourceIdenticalAfterRemovingOnlyStartupWrapperFlagRetryAndCapability": true,
+    "previousTestsSha256": "b4b3117fde3e97230495454224826ce0017371a9b4cc7ccdcfeb707b59ad8551",
+    "currentTestsSha256": "e495e5c08a0504aefa211d2d706b4b4f06e67589d3554c8d5d2c411ca3f1611c",
+    "previous26TestsByteIdenticalAfterRemovingNewStartupHarnessAndThreeCases": true,
+    "sourceDiffLines": 27,
+    "testDiffLines": 21
+  },
+  "reviewedHashes": [
+    {
+      "path": "src/app/albaz-fusion.js",
+      "bytes": 18770,
+      "sha256": "dee3a062ac03dffacd2b7f6dec3488394a082fbf49d016eb99162a1321a6e176"
+    },
+    {
+      "path": "tests/mirrorjade_departure_r37.cjs",
+      "bytes": 31285,
+      "sha256": "e495e5c08a0504aefa211d2d706b4b4f06e67589d3554c8d5d2c411ca3f1611c"
+    },
+    {
+      "path": "src/app/trigger-order.js",
+      "bytes": 27376,
+      "sha256": "f1b439a0d237e9128631b72118f0433628ebecfaac97395b0b2c59af6f71c65d"
+    },
+    {
+      "path": "src/app/priority-chain.js",
+      "bytes": 41329,
+      "sha256": "9d8edddb8efe2c78809a7916ee16119964083ff5db6d682cec282af9f495176a"
+    },
+    {
+      "path": "src/app/catalog.js",
+      "bytes": 45861,
+      "sha256": "d755a91af6c017379b9b82ea00b19983056c5ffd7168b1fd39b110d7a61ba1a6"
+    },
+    {
+      "path": "src/app/combo-engine.js",
+      "bytes": 95600,
+      "sha256": "268d1feae33c9c10d5f37d35fbd5f446b3243a6278efd8100087527eb4e2502d"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 16438,
+      "sha256": "ec237ce307785ee8e2ce435252302e4dfeca869e96f9d3fe74233716ad406a28"
+    }
+  ],
+  "manifestLoadOrder": [
+    {
+      "index": 2,
+      "path": "src/app/catalog.js"
+    },
+    {
+      "index": 18,
+      "path": "src/app/priority-chain.js"
+    },
+    {
+      "index": 19,
+      "path": "src/app/trigger-order.js"
+    },
+    {
+      "index": 20,
+      "path": "src/app/mirrorjade-departure.js"
+    },
+    {
+      "index": 21,
+      "path": "src/app/albaz-fusion.js"
+    }
+  ],
+  "findings": [
+    {
+      "id": "STARTUP01",
+      "status": "RESOLVED_SOURCE",
+      "conclusion": "Priority block is now a guarded function attempted synchronously and on catalogue ready. Missing dependencies or Albaz data return false, preserving a later attempt."
+    },
+    {
+      "id": "STARTUP02",
+      "status": "RESOLVED_SOURCE_AND_TESTS",
+      "conclusion": "Closure-local installed flag is set after all three registrations finish. Ready retry after synchronous success exits; tests count exactly one profile, collector and effect."
+    },
+    {
+      "id": "STARTUP03",
+      "status": "RESOLVED_SOURCE_AND_TESTS",
+      "conclusion": "Capability requires successful installation and actual effectMetadata; it remains null before registration or without priority."
+    },
+    {
+      "id": "STARTUP04",
+      "status": "PRESERVED_REAL_ATOMIC_REPLAY",
+      "conclusion": "Legacy synchronous atomic handler remains outside the priority installer. Without P/T, real Normal Summon→Albaz Fusion freshly replays and reports null capability with zero priority registrations."
+    }
+  ],
+  "semanticsPreserved": {
+    "businessBodyByteIdenticalAfterRemovingOnlyStartupChanges": true,
+    "original26TestsByteIdentical": true,
+    "newCardsOrFormats": false,
+    "searchOrDepartureRulesChanged": false
+  },
+  "independentNodeRun": {
+    "command": [
+      "node",
+      "tests/mirrorjade_departure_r37.cjs"
+    ],
+    "exitCode": 0,
+    "pass": true,
+    "total": 29,
+    "freshReplayWitnesses": 20,
+    "sourceStableThroughoutRun": true,
+    "startedAtUtc": "2026-12-17T04:04:25.971035+00:00",
+    "finishedAtUtc": "2026-12-17T04:04:48.261370+00:00",
+    "receipt": "startup-fix/node29.receipt.json",
+    "results": "startup-fix/node29-results.json",
+    "log": "startup-fix/node29.log",
+    "threeNewCases": [
+      "Albaz waits for deferred catalog/SEGOC startup and reports no priority adapter until registration actually completes",
+      "Already hydrated Albaz startup plus the ready retry registers the priority profile, collector and adapter exactly once",
+      "Albaz keeps its synchronous atomic summon/Fusion path when no priority module is present"
+    ]
+  },
+  "compiledIntegration": {
+    "completeCompiledIntegrationProven": false,
+    "compiledHtmlLoadedByThisReviewer": false,
+    "buildOrCiRunByThisReviewer": false,
+    "ciGatesInherited": false,
+    "requiredRootChecks": [
+      "Fresh browser context loads exact newly built HTML without source injection.",
+      "Actual priority registry includes PRIORITY_ALBAZ_FUSION; expected55 effects for this fixed configuration; effect cardId68468459 and exactly one ALBAZ_FUSION trigger profile.",
+      "Capability agrees with both actual registration observations.",
+      "Real GUI executes Albaz cost/material/negation/departure on that new HTML, with hash binding."
+    ]
+  },
+  "limits": [
+    "Controlled deferred tests replace catalogue ready with a Promise while harness card data are already hydrated. They reproduce deferred SEGOC availability/callback order, not real cold HTML/catalogue hydration.",
+    "Idempotence is proved for sync+ready retry within this module instance, not repeated full-module evaluation, replaced engines or failed partial registrations.",
+    "Fixed source load order and Promise FIFO are reviewed: trigger-order is included and subscribes to catalogue ready before Albaz retry. Arbitrary alternative loaders are outside scope.",
+    "No source/test edits, Git, build, CI or network performed here. Original review and original primary evidence were not rewritten.",
+    "No general rules certificate, all-card completeness, competitive calibration or publication acceptance."
+  ],
+  "remainingSourceBlockers": []
+}

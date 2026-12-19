@@ -1,0 +1,3 @@
+{"run": "49970501820", "state": ["in_progress", null, [["verify", "in_progress", null]]]}
+{"run": "49970501820", "state": ["completed", "cancelled", [["verify", "completed", "cancelled"], ["publish", "completed", "cancelled"]]]}
+{"pass": false, "groups": null, "failedChecks": ["run_success", "verify_job_success", "verify_check_success", "publisher_job_success", "compact_schema_and_pass", "all_expected_groups_pass", "raw_report_digest_announced"]}

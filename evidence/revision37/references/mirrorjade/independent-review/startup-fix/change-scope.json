@@ -1,0 +1,11 @@
+{
+  "previousSourcePath": "/workspace/r37-release-validation/reproducible-source/src/app/albaz-fusion.js",
+  "previousSourceSha256": "d66cbaa680b0f9fa00541071c4b29f341060bedaf1100f6f53587da002ea0f73",
+  "currentSourceSha256": "dee3a062ac03dffacd2b7f6dec3488394a082fbf49d016eb99162a1321a6e176",
+  "sourceIdenticalAfterRemovingOnlyStartupWrapperFlagRetryAndCapability": true,
+  "previousTestsSha256": "b4b3117fde3e97230495454224826ce0017371a9b4cc7ccdcfeb707b59ad8551",
+  "currentTestsSha256": "e495e5c08a0504aefa211d2d706b4b4f06e67589d3554c8d5d2c411ca3f1611c",
+  "previous26TestsByteIdenticalAfterRemovingNewStartupHarnessAndThreeCases": true,
+  "sourceDiffLines": 27,
+  "testDiffLines": 21
+}
