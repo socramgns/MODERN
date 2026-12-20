@@ -1,0 +1,13 @@
+{
+  "revision": "2026.12-stable.37",
+  "buildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+  "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+  "bytes": 9496248,
+  "sourceCommit": "b3761b831aa09d6e9eece3797e7d768ffb8067a8",
+  "sourceBranch": "entrega/analizador-yugioh-estable37",
+  "runId": 50584630865,
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/50584630865",
+  "expectedGroups": 141,
+  "requiredGroups": 141,
+  "bindingState": "BOUND_IMMUTABLE_CANDIDATE_AND_MAIN_RUN"
+}

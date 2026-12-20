@@ -1,0 +1,244 @@
+{
+  "schema": "ygo-mirrorjade-departure-r37-browser/v1",
+  "pass": true,
+  "buildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+  "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+  "checks": [
+    {
+      "name": "exact_manifest_bound_standalone_runs_real_optional_departure_adapter",
+      "pass": true
+    },
+    {
+      "name": "compiled_html_installs_actual_albaz_priority_effect_and_segoc_profile_after_ready",
+      "pass": true
+    },
+    {
+      "name": "visible_branded_and_lubellion_steps_physically_fusion_summon_same_extra_copy",
+      "pass": true
+    },
+    {
+      "name": "blackout_completes_before_optional_activate_or_decline_is_offered_in_public_selector",
+      "pass": true
+    },
+    {
+      "name": "bounded_search_finds_explicit_activation_and_fresh_replay_without_changing_the_lab",
+      "pass": true
+    },
+    {
+      "name": "search_rejects_forged_prefix_final_state_without_changing_the_lab",
+      "pass": true
+    },
+    {
+      "name": "optional_activation_starts_a_gy_monster_effect_and_schedules_nothing_until_resolution",
+      "pass": true
+    },
+    {
+      "name": "resolved_departure_schedules_once_for_current_turn_without_target_or_name_budget",
+      "pass": true
+    },
+    {
+      "name": "end_phase_exposes_separate_delayed_resolution_and_blocks_turn_end",
+      "pass": true
+    },
+    {
+      "name": "delayed_end_resolution_destroys_current_opposing_monster_without_new_activation_link",
+      "pass": true
+    },
+    {
+      "name": "undo_restores_pending_delayed_effect_and_same_physical_survivor",
+      "pass": true
+    },
+    {
+      "name": "visible_export_contains_the_exact_replayed_physical_departure_and_delayed_history",
+      "pass": true
+    },
+    {
+      "name": "visible_reimport_reexecutes_and_restores_the_complete_history",
+      "pass": true
+    },
+    {
+      "name": "visible_import_rejects_forged_source_without_replacing_the_lab",
+      "pass": true
+    },
+    {
+      "name": "visible_import_rejects_forged_trigger_without_replacing_the_lab",
+      "pass": true
+    },
+    {
+      "name": "visible_import_rejects_forged_end-owner_without_replacing_the_lab",
+      "pass": true
+    },
+    {
+      "name": "visible_import_rejects_forged_delayed-record_without_replacing_the_lab",
+      "pass": true
+    },
+    {
+      "name": "owner_0_may_explicitly_decline_without_scheduling_or_automatic_end_destruction",
+      "pass": true
+    },
+    {
+      "name": "owner_1_may_explicitly_decline_without_scheduling_or_automatic_end_destruction",
+      "pass": true
+    },
+    {
+      "name": "spirit_gy_negate_legally_negates_the_departure_without_scheduling",
+      "pass": true
+    },
+    {
+      "name": "mechaba_response_pays_a_real_matching_monster_before_resolution",
+      "pass": true
+    },
+    {
+      "name": "mechaba_negate_legally_negates_the_departure_without_scheduling",
+      "pass": true
+    },
+    {
+      "name": "declared_prior_fusion_does_not_fabricate_witnessed_departure_qualification",
+      "pass": true
+    },
+    {
+      "name": "no_page_errors_and_delivered_html_bytes_unchanged",
+      "pass": true
+    }
+  ],
+  "pageErrors": [],
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "liveStateMutated": false,
+  "transport": "NATIVE_HTTP_FOREIGN_REQUESTS_BLOCKED",
+  "scope": "Registered public departure after witnessed Fusion and opposing Blackout; explicit SEGOC and current-turn delayed destruction.",
+  "limitations": [
+    "Decks, hands and unrelated starting field cards are declared assumptions.",
+    "Only Chromium and registered transitions are exercised; no general TCG completeness is claimed.",
+    "Physical devices, assistive technology and competitive certification are outside this test."
+  ],
+  "admittedScope": {
+    "version": "mirrorjade-departure-v1",
+    "cardId": 44146295,
+    "triggerKind": "MIRRORJADE_DEPARTURE",
+    "effectId": "TRIGGER_MIRRORJADE_DEPARTURE",
+    "optional": true,
+    "bothPlayers": true,
+    "activationZones": [
+      "gy",
+      "banished"
+    ],
+    "requiresOwnerControlBeforeDeparture": true,
+    "requiresFusionSummoned": true,
+    "printedDepartureUseLimit": null,
+    "deduplication": "PHYSICAL_DEPARTURE_EVENT_AND_ZONE_STAY",
+    "priorityTiming": "SEGOC_AFTER_CURRENT_CHAIN_COMPLETES",
+    "atomicAction": "MIRRORJADE_DEPARTURE",
+    "legacyAtomicBanishSchedulingPreserved": true,
+    "registeredDepartureEvents": [
+      "DESTROYED_BY_EFFECT",
+      "DESTROYED_BY_BATTLE",
+      "MIRRORJADE_BANISH",
+      "SENT_TO_GY_AS_FUSION_MATERIAL:ALBAZ_FUSION"
+    ],
+    "endPhase": "CURRENT_TURN_NON_ACTIVATING_DELAYED_DESTRUCTION_OF_CURRENT_OPPOSING_MONSTERS",
+    "certified": false,
+    "limitations": [
+      "Only registered physical destruction, Mirrorjade banish and Albaz Fusion material departures into public GY or face-up banishment are observed. Hidden returns, face-down banishment, attachments and unreviewed redirects are outside scope.",
+      "Opening declarations do not establish FusionSummoned: the engine labels them DECLARED_STARTING_FIELD. Registered Fusion Summons establish it; Reborn is SPECIAL and does not qualify merely because properlySummoned persists.",
+      "Legacy atomic Mirrorjade banish retains its prior automatic accepted optional effect; other registered departures offer explicit activation or decline. Atomic compound optional opportunities require explicit declines until a single packet remains.",
+      "No general TCG completeness or official ruling certification is claimed."
+    ]
+  },
+  "runtimeInventory": {
+    "coverageRegistryLength": 57,
+    "coverageActionAssociations": 129,
+    "uniqueCardActionPairs": 126,
+    "priorityEffectsLength": 55,
+    "scenarioExamplesLength": 35,
+    "coreArchetypes": [
+      "Invoked",
+      "Swordsoul (Mo Ye/Chixiao/Longyuan/Chengying/Blackout Token trigger)",
+      "Branded",
+      "Blue-Eyes",
+      "Tenyi",
+      "Salamangreat"
+    ],
+    "coreArchetypesLength": 6,
+    "apis": {
+      "coverage": "YGOCardCoverage.registry()",
+      "priority": "YGOPriorityChain.capabilities().effects",
+      "examples": "YGOScenarioExamples.list()",
+      "coreArchetypes": "YGOComboEngine.capabilities().archetypes"
+    }
+  },
+  "installedAlbazAdapter": {
+    "effect": {
+      "id": "PRIORITY_ALBAZ_FUSION",
+      "kind": "MONSTER_EFFECT",
+      "cardId": 68468459,
+      "spellSpeed": 1,
+      "activationZones": [
+        "monster"
+      ],
+      "ashCategories": []
+    },
+    "trigger": {
+      "kind": "ALBAZ_FUSION",
+      "effectId": "PRIORITY_ALBAZ_FUSION",
+      "cardId": 68468459,
+      "mandatory": false,
+      "activationZones": [
+        "monster"
+      ]
+    }
+  },
+  "boundedSearch": {
+    "pass": true,
+    "status": "SUPPORTED_ARCHETYPE_LINES",
+    "globalOptimalityProven": false,
+    "globalEnumerationComplete": false,
+    "lines": [
+      {
+        "replay": {
+          "pass": true,
+          "status": "SUPPORTED_ARCHETYPE_REPLAY_VALID"
+        },
+        "openingMatches": true,
+        "prefixMatches": true,
+        "originalPrefixSteps": 15,
+        "combinedSteps": 21,
+        "actions": [
+          {
+            "type": "TRIGGER_ORDER_ACTIVATE",
+            "effectId": "TRIGGER_MIRRORJADE_DEPARTURE"
+          },
+          {
+            "type": "PRIORITY_PASS",
+            "effectId": null
+          },
+          {
+            "type": "PRIORITY_PASS",
+            "effectId": null
+          },
+          {
+            "type": "PRIORITY_RESOLVE",
+            "effectId": null
+          },
+          {
+            "type": "PRIORITY_PASS",
+            "effectId": null
+          },
+          {
+            "type": "PRIORITY_PASS",
+            "effectId": null
+          }
+        ],
+        "hasDelayed": true
+      }
+    ]
+  },
+  "forgedSearchPrefix": {
+    "pass": false,
+    "status": "SEARCH_REPLAY_PREFIX_INVALID",
+    "lineCount": 0
+  },
+  "elapsedSeconds": 775.55,
+  "passed": 24,
+  "failed": 0
+}

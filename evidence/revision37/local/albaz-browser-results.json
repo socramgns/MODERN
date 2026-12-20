@@ -1,0 +1,151 @@
+{
+  "schema": "ygo-albaz-priority-r37-browser/v1",
+  "pass": true,
+  "buildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+  "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+  "checks": [
+    {
+      "name": "exact_standalone_installs_real_albaz_priority_effect_and_segoc_profile",
+      "pass": true
+    },
+    {
+      "name": "compiled_execute_prepares_real_opposing_fusion_and_turn_three_without_changing_live_lab",
+      "pass": true
+    },
+    {
+      "name": "visible_import_freshly_replays_physical_prefix_and_preserves_opposing_fusion_qualification",
+      "pass": true
+    },
+    {
+      "name": "real_visible_normal_summon_opens_optional_albaz_trigger_with_real_discard",
+      "pass": true
+    },
+    {
+      "name": "albaz_activation_pays_one_physical_discard_and_name_use_without_moving_materials",
+      "pass": true
+    },
+    {
+      "name": "albaz_selects_its_exact_source_and_opposing_fusion_at_resolution_before_departure_offer",
+      "pass": true
+    },
+    {
+      "name": "one_albaz_resolution_preserves_owners_and_offers_rival_departure_after_chain",
+      "pass": true
+    },
+    {
+      "name": "opposing_departure_activation_waits_for_its_own_chain_resolution",
+      "pass": true
+    },
+    {
+      "name": "opposing_departure_schedules_current_turn_once_and_keeps_albaz_discard_and_use",
+      "pass": true
+    },
+    {
+      "name": "visible_export_contains_exact_fusion_materials_cost_and_valid_opening_replay",
+      "pass": true
+    },
+    {
+      "name": "visible_reimport_reexecutes_the_complete_albaz_and_departure_history",
+      "pass": true
+    },
+    {
+      "name": "visible_import_rejects_forged_opposing_material_without_changing_the_lab",
+      "pass": true
+    },
+    {
+      "name": "same_physical_departure_may_be_explicitly_declined_without_automatic_schedule",
+      "pass": true
+    },
+    {
+      "name": "no_page_errors_and_compiled_artifact_bytes_unchanged",
+      "pass": true
+    }
+  ],
+  "pageErrors": [],
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "liveStateDirectlyMutated": false,
+  "preparation": "DETACHED_STATES_REGISTERED_EXECUTE_AND_FRESH_OPENING_REPLAY",
+  "transport": "NATIVE_HTTP_FOREIGN_REQUESTS_BLOCKED",
+  "limitations": [
+    "Decks and hands are declared assumptions; subsequent transitions freshly replay.",
+    "The detached Branded/turn prefix uses the compiled document APIs; Albaz and optional departure choices use visible controls.",
+    "Only the registered player-zero Albaz recipe and Chromium are exercised; no general rules or competitive certification."
+  ],
+  "installedAlbazAdapter": {
+    "effect": {
+      "id": "PRIORITY_ALBAZ_FUSION",
+      "kind": "MONSTER_EFFECT",
+      "cardId": 68468459,
+      "spellSpeed": 1,
+      "activationZones": [
+        "monster"
+      ],
+      "ashCategories": []
+    },
+    "trigger": {
+      "kind": "ALBAZ_FUSION",
+      "effectId": "PRIORITY_ALBAZ_FUSION",
+      "cardId": 68468459,
+      "mandatory": false,
+      "activationZones": [
+        "monster"
+      ]
+    }
+  },
+  "physicalPrefix": {
+    "steps": 29,
+    "replayPass": true,
+    "detachedExecuteInputsUnchanged": true,
+    "liveLabUnchanged": true,
+    "turn": 3,
+    "phase": "MAIN 1",
+    "activePlayer": 0,
+    "rivalMirror": "P1:extra:44146295:1",
+    "ownMirror": "P0:extra:44146295:1",
+    "albaz": "P0:main:68468459:1",
+    "cost": "P0:main:14558127:1",
+    "rivalFusionWitness": true,
+    "types": [
+      "PRIORITY_ACTIVATE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_RESOLVE",
+      "TRIGGER_ORDER_ACTIVATE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_RESOLVE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "DUEL_ADVANCE_PHASE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "DUEL_NEXT_TURN",
+      "DUEL_DRAW_FOR_TURN",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "DUEL_ADVANCE_PHASE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "DUEL_ADVANCE_PHASE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS"
+    ],
+    "serializedReplayPass": true
+  },
+  "nativeExport": {
+    "bytes": 10383053,
+    "sha256": "2ffcf5a7f633991a5fa93e70861b1cb1e07910d8a48b6b7174b3d2dc6c15c0f3",
+    "sameDownloadedBytesImported": true,
+    "importLimitBytes": 12582912
+  },
+  "elapsedSeconds": 282.49,
+  "passed": 14,
+  "failed": 0
+}

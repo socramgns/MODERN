@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "schema": "ygo-r37-reviewed-continuation/v1",
+  "revision": "2026.12-stable.37",
+  "sourceCommit": "b3761b831aa09d6e9eece3797e7d768ffb8067a8",
+  "buildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+  "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+  "bytes": 9496248,
+  "localPreparationSha256": "5ec5ccf4db5a50c460eaa5bacf3e622c8ef97b91f345c93235025f52bdb799b6",
+  "rootReviewSha256": "6d8f66ee524d41f256c3fdcc40ba61fc467c69efceb8456317a6036b69c170ae",
+  "closureAttemptLaunched": true
+}

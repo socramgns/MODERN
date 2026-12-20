@@ -1,0 +1,101 @@
+{
+  "schema": "ygo-r37-prior-backup-guards/v1",
+  "pass": true,
+  "files": [
+    {
+      "path": "/workspace/yugioh-respaldos/estable29-receipt.json",
+      "bytes": 538,
+      "sha256": "9e729a872cc393a35fd3ca3286f7a15662ce7b21b6dab65ce8691f9f0447890d"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable30-receipt.json",
+      "bytes": 680,
+      "sha256": "a9ef653310df3d49563de557789c162f859f2420f88d48ff7246aac403bb0dd7"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable30/manifest.json",
+      "bytes": 48943,
+      "sha256": "4752f2e7b81d70a49add0fdaeb800bd4f3960cd251a22723b2f802ec4477ed91"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable30/Analizador_YuGiOh.html",
+      "bytes": 9356675,
+      "sha256": "053ed8b8e6df027a93acbdec32dffe5cd622d0f6e6e9a701d88d2891854014a2"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable31-receipt.json",
+      "bytes": 757,
+      "sha256": "d8d9049d43832ec1cd7a5313c4b97abc288a44b55966b08ea36a22ece6cad510"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable31/manifest.json",
+      "bytes": 464412,
+      "sha256": "e78489f4686ef7c5a4d6cee7335f200ed4cb9a15fbd00498b7604c4ce2295f5f"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable31/Analizador_YuGiOh.html",
+      "bytes": 9361544,
+      "sha256": "86a1b5f58a2b4ead0a2c60f96e4cd8bd9ec08a7d378060fdccaa5b1a33c27f65"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable32-receipt.json",
+      "bytes": 832,
+      "sha256": "e9a6c47632efbf2b2114b0f639e46e51a4021f00df8a11ad2584d68f7ee3bf2d"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable32/manifest.json",
+      "bytes": 40060,
+      "sha256": "e5f364214b6452a2706d4e7af505be24da3e9437f5d43d155639b92482e9d8b1"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable32/Analizador_YuGiOh.html",
+      "bytes": 9377373,
+      "sha256": "17d12c1cb2c4f6a706f77cd8a832e5f227d57c6898264f19217234e9cbcf3c09"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable33-receipt.json",
+      "bytes": 908,
+      "sha256": "4bee9b71905ec758e753ae5d900c7248df01ce5f69f3a2ae0d8ae7bc2d308284"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable33/manifest.json",
+      "bytes": 42720,
+      "sha256": "5425a78ff8235d0aa4b8573d7f1ebd06058c8803f263685acd1d904299847aa3"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable33/Analizador_YuGiOh.html",
+      "bytes": 9391285,
+      "sha256": "e6424e57c80d5bbc707ccfd73d44ad444017b88451a39f4ea42a41bbbf52f553"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable35-receipt.json",
+      "bytes": 1018,
+      "sha256": "82259c6785ac97b62ea7633958209c06490b307d3c11d387af45a719690c48bb"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable35/manifest.json",
+      "bytes": 49576,
+      "sha256": "4aeae8f080141a75d172694984f31e235e57831efbbfd6560b6a57879a00185a"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable35/Analizador_YuGiOh.html",
+      "bytes": 9455797,
+      "sha256": "284dbe376e6997a5bd780b73af5e08775a19db78b0ad626bd6586c4852d1ab5b"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable36-receipt.json",
+      "bytes": 810,
+      "sha256": "8a17f70b5600bc9e7423910eb37a42e533ca39d72a9931218da124bd5615daf2"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable36/manifest.json",
+      "bytes": 20065,
+      "sha256": "2c83e02a1ed7efacd12abe80b816a5ca84cb9a5403581f5434f288b4f442afbd"
+    },
+    {
+      "path": "/workspace/yugioh-respaldos/estable36/Analizador_YuGiOh.html",
+      "bytes": 9474232,
+      "sha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e"
+    }
+  ]
+}

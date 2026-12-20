@@ -1,0 +1,64 @@
+{
+  "schema": "ygo-r37-recovery-finish-backup-preparation-review/v1",
+  "reviewChecksPass": true,
+  "execution": {
+    "helpersExecuted": false
+  },
+  "releaseAccepted": false,
+  "expectedCandidateArtifact": {
+    "revision": "2026.12-stable.37",
+    "buildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+    "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+    "bytes": 9496248
+  },
+  "expectedSourceBinding": {
+    "sourceCommit": "b3761b831aa09d6e9eece3797e7d768ffb8067a8",
+    "sourceBranch": "entrega/analizador-yugioh-estable37",
+    "runId": 50584630865
+  },
+  "helpers": {
+    "finish": {
+      "path": "/workspace/r37-recovery-validation/finish-release.py",
+      "sha256": "ca64382416425584b603ffbb9e831fe4b7735ebc90c441ab3b4b9ae73c8f6f6e"
+    },
+    "backup": {
+      "path": "/workspace/r37-recovery-validation/backup-project.py",
+      "sha256": "40103e5cc57bac115334410ee39633654922fa4e43a6c83e34d6e94e3f5fe54e"
+    },
+    "common": {
+      "path": "/workspace/r37-recovery-validation/release_common.py",
+      "sha256": "d59a262bc673fab1cbf33fb4f8a51407d5486c15595889046e7801c128f6ce4f"
+    }
+  },
+  "priorBackupGuardsSha256": "18aa553bf5baa388aaeb0a50d5b7efdb1885f2fb10e197cfcd7f95ce672e71bb",
+  "reviewedProperties": [
+    "141_groups_136_prior_commands_3_new_and_2_integrity",
+    "prior_command_order_arguments_and_budgets_retained_with_only_two_exact_reviewed_inventory_assertion_updates",
+    "new_browser_windows_1200_900_full105_job120",
+    "seven_exact_source_bound_release_gates",
+    "five_exact_local_reports_and_original_downloaded_JSON_bytes_required_before_finish",
+    "reject_withdrawn_ff9_C4_unreopenable_6c_and_failed_380b73_f00d_candidates",
+    "fifteen_legacy_packets_retained_plus_exact_installed_Mirrorjade_identity_44146295_gy_banished_NONE",
+    "exclusive_one_shot_finish_and_backup_preflight_markers_prevent_automatic_partial_retry",
+    "docs_only_direct_child_commit_then_verified_exact_remote_push",
+    "four_identical_HTML_paths_with_mode0644_required_at_delivery",
+    "actual_bundle_clone_full_fsck_and_all_tracked_file_hashes_and_index_modes",
+    "nineteen_prior_backup_file_guards_and_historical_worktrees_preserved_excluding_ignored",
+    "canonical_main_promotion_only_after_verified_new_backup"
+  ],
+  "reviewLimitations": [
+    "STATIC_PREEXECUTION_REVIEW_ONLY_NOT_RELEASE_ACCEPTANCE",
+    "No remote gate success or unperformed local test is inferred.",
+    "Exclusive first-mutation markers protect finish/backup wrappers; direct finalizer execution is not retry-safe.",
+    "Predecessor protection here covers exactly nineteen listed receipt/manifest/HTML files.",
+    "Historical worktree preservation excludes ignored files.",
+    "Final audit performs no suite/network reruns but writes its own report."
+  ],
+  "independentStaticReview": {
+    "completed": true,
+    "blockers": [],
+    "executedHelpers": false,
+    "executedTests": false,
+    "networkUsed": false
+  }
+}

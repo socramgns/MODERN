@@ -1,0 +1,50 @@
+{
+  "schema": "ygo-r37-recovery-finalizer-preparation-review/v1",
+  "reviewChecksPass": true,
+  "execution": {
+    "finalizerExecuted": false
+  },
+  "releaseAccepted": false,
+  "expectedCandidateArtifact": {
+    "revision": "2026.12-stable.37",
+    "buildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+    "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+    "bytes": 9496248
+  },
+  "expectedSourceBinding": {
+    "sourceCommit": "b3761b831aa09d6e9eece3797e7d768ffb8067a8",
+    "sourceBranch": "entrega/analizador-yugioh-estable37",
+    "runId": 50584630865
+  },
+  "helper": {
+    "path": "/workspace/r37-recovery-validation/finalize-docs.py",
+    "sha256": "104c65153d2204658fa651d63c3c047f09939f7cfdc8b52dd5b11ae8fd3ad717"
+  },
+  "reviewedProperties": [
+    "seven_exact_bound_gates_before_documentation_writes",
+    "source_HTML_tests_workflows_protected_and_rechecked_against_immutable_commit",
+    "current_candidate_local_remote_counts_required_without_retagging_old_reports",
+    "withdrawn_380b73_inventory_candidate_134_of_141_seven_failures_publisher_skipped_zero_steps_preserved",
+    "fifteen_legacy_response_contracts_and_one_installed_Mirrorjade_packet_scoped_separately",
+    "complete_nonrecursive_evidence_hash_index",
+    "29_of_32_unweighted_not_global_percentage",
+    "manual_actual_use_NOT_RUN_and_score_PROVISIONAL",
+    "original_downloaded_JSON_bytes_reimported_with_all_data_checked_in_release_wrapper",
+    "no_legacy_identity_migrations_or_official_pool_installation"
+  ],
+  "reviewLimitations": [
+    "STATIC_PREEXECUTION_REVIEW_ONLY_NOT_RELEASE_ACCEPTANCE",
+    "No remote gate success or unperformed local test is inferred.",
+    "Exclusive first-mutation markers protect finish/backup wrappers; direct finalizer execution is not retry-safe.",
+    "Predecessor protection here covers exactly nineteen listed receipt/manifest/HTML files.",
+    "Historical worktree preservation excludes ignored files.",
+    "Final audit performs no suite/network reruns but writes its own report."
+  ],
+  "independentStaticReview": {
+    "completed": true,
+    "blockers": [],
+    "executedHelpers": false,
+    "executedTests": false,
+    "networkUsed": false
+  }
+}

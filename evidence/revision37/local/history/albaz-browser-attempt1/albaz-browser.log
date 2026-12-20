@@ -1,0 +1,4 @@
+exact_standalone_installs_real_albaz_priority_effect_and_segoc_profile PASS
+compiled_execute_prepares_real_opposing_fusion_and_turn_three_without_changing_live_lab PASS
+browser_workflow_completes FAIL
+{"pass": false, "checks": 3, "passed": 2, "failed": 1, "output": "/workspace/r37-final-validation/albaz-browser-results.json"}

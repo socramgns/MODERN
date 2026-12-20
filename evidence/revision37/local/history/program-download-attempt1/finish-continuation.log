@@ -1,0 +1,13 @@
+{"pending": ["ci/acceptance.json", "live-technical-data.json", "release/published-feed/receipt.json", "release/live-program-download/receipt.json", "publication-completed.json"], "deliveryStarted": false}
+{"pending": ["ci/acceptance.json", "release/published-feed/receipt.json", "release/live-program-download/receipt.json", "publication-completed.json"], "deliveryStarted": false}
+{"pending": ["release/live-program-download/receipt.json", "publication-completed.json"], "deliveryStarted": false}
+Traceback (most recent call last):
+  File "/workspace/r37-recovery-validation/await-finish.py", line 84, in <module>
+    main()
+  File "/workspace/r37-recovery-validation/await-finish.py", line 42, in main
+    C.identity(report, cfg, name)
+  File "/workspace/r37-recovery-validation/release_common.py", line 150, in identity
+    require(report.get('pass') is True, 'Gate failed: ' + label)
+  File "/workspace/r37-recovery-validation/release_common.py", line 48, in require
+    raise RuntimeError(message)
+RuntimeError: Gate failed: release/live-program-download/receipt.json

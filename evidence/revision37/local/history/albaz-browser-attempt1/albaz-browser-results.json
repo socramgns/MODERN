@@ -1,0 +1,105 @@
+{
+  "schema": "ygo-albaz-priority-r37-browser/v1",
+  "pass": false,
+  "buildId": "7ba13f830453ebeae3844a80401337748add145ba30849b3a08a79b9ea918b60",
+  "htmlSha256": "6c29c5e12001fd192622cf8c6a94b2ce3604a63ab12ef9f5fb29febba7f4937a",
+  "checks": [
+    {
+      "name": "exact_standalone_installs_real_albaz_priority_effect_and_segoc_profile",
+      "pass": true
+    },
+    {
+      "name": "compiled_execute_prepares_real_opposing_fusion_and_turn_three_without_changing_live_lab",
+      "pass": true
+    },
+    {
+      "name": "browser_workflow_completes",
+      "pass": false
+    }
+  ],
+  "pageErrors": [],
+  "sourceInjection": false,
+  "applicationApisReplaced": false,
+  "liveStateDirectlyMutated": false,
+  "preparation": "DETACHED_STATES_REGISTERED_EXECUTE_AND_FRESH_OPENING_REPLAY",
+  "transport": "NATIVE_HTTP_FOREIGN_REQUESTS_BLOCKED",
+  "limitations": [
+    "Decks and hands are declared assumptions; subsequent transitions freshly replay.",
+    "The detached Branded/turn prefix uses the compiled document APIs; Albaz and optional departure choices use visible controls.",
+    "Only the registered player-zero Albaz recipe and Chromium are exercised; no general rules or competitive certification."
+  ],
+  "installedAlbazAdapter": {
+    "effect": {
+      "id": "PRIORITY_ALBAZ_FUSION",
+      "kind": "MONSTER_EFFECT",
+      "cardId": 68468459,
+      "spellSpeed": 1,
+      "activationZones": [
+        "monster"
+      ],
+      "ashCategories": []
+    },
+    "trigger": {
+      "kind": "ALBAZ_FUSION",
+      "effectId": "PRIORITY_ALBAZ_FUSION",
+      "cardId": 68468459,
+      "mandatory": false,
+      "activationZones": [
+        "monster"
+      ]
+    }
+  },
+  "physicalPrefix": {
+    "steps": 29,
+    "replayPass": true,
+    "detachedExecuteInputsUnchanged": true,
+    "liveLabUnchanged": true,
+    "turn": 3,
+    "phase": "MAIN 1",
+    "activePlayer": 0,
+    "rivalMirror": "P1:extra:44146295:1",
+    "ownMirror": "P0:extra:44146295:1",
+    "albaz": "P0:main:68468459:1",
+    "cost": "P0:main:14558127:1",
+    "rivalFusionWitness": true,
+    "types": [
+      "PRIORITY_ACTIVATE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_RESOLVE",
+      "TRIGGER_ORDER_ACTIVATE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_RESOLVE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "DUEL_ADVANCE_PHASE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "DUEL_NEXT_TURN",
+      "DUEL_DRAW_FOR_TURN",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "DUEL_ADVANCE_PHASE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS",
+      "DUEL_ADVANCE_PHASE",
+      "PRIORITY_PASS",
+      "PRIORITY_PASS"
+    ]
+  },
+  "error": {
+    "type": "TimeoutError",
+    "message": "Page.wait_for_function: Timeout 30000ms exceeded.",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/MODERN-r37/tests/albaz_priority_r37_browser.py\", line 193, in main\n    current = import_report(page, prepared['report'], 'albaz-r37-prepared-physical-prefix.json')\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/MODERN-r37/tests/albaz_priority_r37_browser.py\", line 125, in import_report\n    page.wait_for_function(\"()=>document.getElementById('ygoAdvancedImport').value===''&&document.getElementById('ygoAdvancedStatus').textContent.startsWith('Informe reanudado:')\")\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/sync_api/_generated.py\", line 12761, in wait_for_function\n    self._sync(\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_sync_base.py\", line 115, in _sync\n    return task.result()\n           ^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_page.py\", line 1151, in wait_for_function\n    return await self._main_frame.wait_for_function(**locals_to_params(locals()))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_frame.py\", line 940, in wait_for_function\n    await self._channel.send(\"waitForFunction\", self._timeout, params)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 76, in send\n    return await self._connection.wrap_api_call(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/playwright/_impl/_connection.py\", line 632, in wrap_api_call\n    raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\nplaywright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 30000ms exceeded.\n"
+  },
+  "elapsedSeconds": 50.62,
+  "passed": 2,
+  "failed": 1
+}

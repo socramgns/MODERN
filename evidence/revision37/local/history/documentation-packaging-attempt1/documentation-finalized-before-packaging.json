@@ -1,0 +1,29 @@
+{
+  "schema": "ygo-r37-documentation-finalization/v1",
+  "revision": "2026.12-stable.37",
+  "sourceCommit": "b3761b831aa09d6e9eece3797e7d768ffb8067a8",
+  "sourceBranch": "entrega/analizador-yugioh-estable37",
+  "buildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+  "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+  "bytes": 9496248,
+  "pass": true,
+  "sourceProtectedUnchanged": true,
+  "verifiedCriteria": 29,
+  "totalCriteria": 32,
+  "pendingCriteria": [
+    "C29",
+    "C30",
+    "C31"
+  ],
+  "gateHashes": {
+    "ci/acceptance.json": "200fa22afd29b7b2bdf905fe1ef3a569e7f1250d33769e1c8cbe6e16da36f469",
+    "diagnostic/acceptance.json": "979db708314e3449b3561d8d6d0c5db2e4c34e4775430d2dcd7e49df880e2d35",
+    "live-technical-data.json": "ef30f0a8cae8b696147d8008294667a93dd9ab36b65f1ed5634244d4d1341096",
+    "frozen-source-review.json": "bebd487de0e0f1a1ae8c0bac4db01b96b301f55ead21c773c59502360d111545",
+    "reproducible-build.json": "eedbd2315279d9f722dea448a355309c9033584d465c979403bde757a1ee2c36",
+    "release/published-feed/receipt.json": "f3c9bd6ab77705a1d635e1228a13e3a631528312f94238dac0d9ec670872f03a",
+    "release/live-program-download/receipt.json": "3069487559578e0e56db8246c06c780f3653f39b13e69b9cca31cf7b70714ca7"
+  },
+  "indexSha256": "d01151f947f9139b7e5f1d3cd72ecc7e1fd1be45b8a0aed61b49cea690e3c052",
+  "finalizedAt": "2026-12-20T06:26:21.988410+00:00"
+}

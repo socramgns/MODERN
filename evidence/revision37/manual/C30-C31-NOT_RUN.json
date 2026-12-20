@@ -1,0 +1,73 @@
+{
+  "schema": "ygo-manual-device-accessibility/v1",
+  "buildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+  "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+  "testedAt": null,
+  "testerAlias": "",
+  "environment": {
+    "deviceKind": null,
+    "deviceModel": "",
+    "os": "",
+    "osVersion": "",
+    "browser": "",
+    "browserVersion": "",
+    "physicalDeviceConfirmed": false,
+    "emulationUsed": false,
+    "assistiveTechnology": {
+      "name": "NONE",
+      "version": null,
+      "actualUse": false
+    }
+  },
+  "performedByReporter": false,
+  "flows": [
+    {
+      "id": "open-import",
+      "tasks": [
+        "Abrir las herramientas con ⚙ cuando el control esté en las opciones de análisis. Abrir el HTML descargado e importar JSON o YDK.",
+        "Revisar Main, Extra y Side, nombres de controles y mensajes del selector de archivos.",
+        "Editar una Skill del Side de Speed Duel sin cambiar la Skill activa, otras cartas ni el contexto declarado.",
+        "Importar una carta no Skill en la zona Skills y eliminarla con cantidad cero; comprobar mensaje, foco y conservación de otras zonas.",
+        "Importar, previsualizar, guardar, exportar y recuperar un dossier de fuentes por formato; conservar candidatos inciertos y baraja/pool/contexto sin certificar disponibilidad oficial."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    },
+    {
+      "id": "play-save-resume",
+      "tasks": [
+        "Abrir las herramientas con ⚙ cuando el control esté en las opciones de análisis. Cargar un ejemplo físico, ejecutar sus pasos, comprobar objetivo y replay.",
+        "Deshacer, exportar y reanudar; rechazar un informe inválido conservando la partida.",
+        "Tras la Sincronía de Chixiao, distinguir añadir a mano y desterrar boca arriba; elegir Mo Ye o Longyuan, deshacer y reanudar el replay.",
+        "Cargar Blackout: elegir su destierro por Chixiao, distinguir zona y posición de la Ficha, ordenar/declinar el disparo y comprobar deshacer, exportar y replay.",
+        "Cargar Droll: añadir una carta real del Main Deck tras resolver toda la cadena, pasar prioridad y enviar Droll de la mano al Cementerio; comprobar bloqueo bilateral, deshacer, exportar y replay.",
+        "Cargar Blackout normal, seleccionar el Wyrm propio y dos cartas rivales, leer la descripción completa de la acción seleccionada antes de ejecutar y comprobar sus cambios; pasar prioridad y resolver, protección, deshacer, exportar y reanudar la traza."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    },
+    {
+      "id": "keyboard-assistive",
+      "tasks": [
+        "Abrir las herramientas con ⚙ cuando el control esté en las opciones de análisis. Recorrer controles sin ratón; comprobar saltos, foco, selección y diálogos.",
+        "Si se usa un lector, registrar anuncios reales; probar contraste, movimiento y ampliación.",
+        "Operar la vinculación de Traditional con el lector y verificar anuncios, descripciones y conservación del contexto declarado.",
+        "Escribir una cantidad sin confirmarla y comprobar que un refresco no pierde ni confirma el borrador; revisar rechazo y recuperación del valor inválido.",
+        "Abrir detalles y añadir cartas mediante Enter/Espacio, escuchar sus nombres y comprobar foco y ausencia de desplazamiento involuntario."
+      ],
+      "result": "NOT_RUN",
+      "observed": "",
+      "evidenceReference": ""
+    }
+  ],
+  "limitations": [
+    "Plantilla preparada para los bytes identificados; ninguna tarea manual se ha ejecutado. No acredita tecnología de asistencia ni dispositivo físico.",
+    "Recalcular build y SHA-256 antes de ejecutar. Completar versiones, fecha y observaciones solamente después de uso real.",
+    "La ruta HTTP no acredita apertura local file://; una máquina remota virtual no acredita un dispositivo físico."
+  ],
+  "overviewTaskCount": 16,
+  "taskRegister": "registro-anuncios-NOT_RUN.csv",
+  "registeredTaskCount": 27
+}

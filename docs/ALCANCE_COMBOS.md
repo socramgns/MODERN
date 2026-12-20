@@ -1,14 +1,14 @@
 # Alcance del motor de combos y los datos
 
-La base aceptada es **R36, `2026.12-stable.36`**, fuente `76b0a196f0463a87bf9f248947db6df8aadf5268`. **R37 es un candidato pendiente de verificación y aceptación**; sus cambios no heredan la aceptación, el build ni los resultados de CI de R36. El [recibo de aceptación R36](../evidence/revision36/release-status.json) identifica los bytes y las comprobaciones de esa entrega.
+Entrega **2026.12-stable.37**: [HTML único sin comprimir](https://github.com/socramgns/MODERN/raw/b3761b831aa09d6e9eece3797e7d768ffb8067a8/Analizador_YuGiOh.html?download=1). Fuente `b3761b831aa09d6e9eece3797e7d768ffb8067a8`; build `03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da`; SHA-256 `48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53`; 9,496,248 bytes.
 
 Se conserva la distribución visual de referencia **Alpha1285**, con los nueve botones principales de formato y las herramientas adicionales en ⚙. La puntuación T0–T3.5 continúa visible como **provisional**, según la decisión del usuario. El alcance es un analizador de barajas con un laboratorio de rutas revisadas; no se acredita una simulación universal del juego.
 
-## Cobertura causal aceptada en R36
+## Cobertura causal aceptada en R37
 
 El motor trabaja con copias físicas, zonas, propietario y controlador, costes, restricciones, usos e historial. Las rutas admitidas pueden buscarse y reproducirse desde su origen. Un texto de carta, un dato técnico o la participación como material no implementan sus efectos.
 
-El inventario aceptado conserva **seis familias TCG parciales**, **57 IDs explícitos**, **126 asociaciones carta/acción**, **53 adaptadores de prioridad** y **35 ejemplos**. Son los conteos registrados en el recibo R36; no son porcentajes de efectos, cartas completas ni jugadas legales. Cargar un ejemplo prepara un estado inicial. Las acciones disponibles dependen después del estado y de las restricciones vigentes.
+El inventario aceptado conserva **seis familias TCG parciales**, **57 IDs explícitos**, **129 asociaciones carta/acción**, **55 adaptadores de prioridad** y **35 ejemplos**. Son los conteos registrados en el recibo R37; no son porcentajes de efectos, cartas completas ni jugadas legales. Cargar un ejemplo prepara un estado inicial. Las acciones disponibles dependen después del estado y de las restricciones vigentes.
 
 El [informe de cobertura](../src/app/coverage.js) contrasta las asociaciones declaradas con los handlers, proveedores, procedimientos y adaptadores realmente cargados. Distingue acciones específicas parciales, invocaciones registradas, acciones básicas de monstruos Normales, cartas sin acciones específicas y Skills fuera del motor causal. También distingue los datos técnicos cotejados de las identidades sin resolver. Las acciones genéricas no amplían por sí solas el inventario de efectos específicos, y Side o Skills no se convierten en cartas activas del escenario. Las políticas de construcción de otros formatos no extienden el motor causal TCG.
 
@@ -31,7 +31,7 @@ Los procedimientos, materiales, blancos y consecuencias admitidos son finitos. L
 
 La [guía de reglas R24](USO_REGLAS_REVISION24.md) documenta los perfiles heredados de esa revisión; las capacidades del código y los recibos posteriores determinan las ampliaciones aceptadas.
 
-En **R36**, el paquete atómico de Mirrorjade programa automáticamente la destrucción diferida de End Phase cuando otro Mirrorjade lo destierra dentro del supuesto registrado. Esa ruta no representa una activación opcional posterior a una cadena. En la destrucción de Blackout, el controlador debe declinar explícitamente el efecto opcional de salida para continuar por la ruta revisada; su activación posterior está pendiente en la base R36. **El candidato R37 trabaja en esa activación opcional posterior a la cadena**; aquí no se declara verificada, aceptada ni publicada.
+Mirrorjade ofrece activar o declinar su efecto opcional después de terminar la cadena que causó una salida física admitida. Exige que haya sido Invocado por Fusión en el campo de su propietario y llegue al Cementerio o destierro boca arriba. La activación admite las respuestas revisadas, sin devolver costes ni usos. Si resuelve, programa la destrucción de los monstruos rivales actuales en la End Phase de ese turno; esa destrucción no inicia otra cadena. No se inventa un límite por turno para este efecto. Se conserva la programación histórica de la ruta atómica de destierro, sin duplicarla.
 
 ## Catálogo, identidades y formatos
 
@@ -63,8 +63,8 @@ Hay **29 de 32 criterios verificados**, un recuento sin ponderación. No mide po
 - **C30:** uso real de tecnología de asistencia.
 - **C31:** pruebas en equipos físicos identificados.
 
-Los tres flujos manuales, 27 tareas CSV y 16 indicaciones de C30/C31 siguen **NOT_RUN** en el [registro R36](../evidence/revision36/manual/C30-C31-NOT_RUN.json). Las comprobaciones automatizadas no sustituyen esos usos reales.
+Los tres flujos manuales, 27 tareas CSV y 16 indicaciones de C30/C31 siguen **NOT_RUN** en el [registro R37](../evidence/revision37/manual/C30-C31-NOT_RUN.json). Las comprobaciones automatizadas no sustituyen esos usos reales.
 
-El [recibo de CI R36](../evidence/revision36/remote-ci/acceptance.json) vincula la fuente aceptada con **138/138 grupos**, build `e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad` y SHA-256 `c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e`. Se documentan arranques de Chromium, Firefox y WebKit, apertura local y descarga real R35→R36. El informe remoto completo no se descargó ni se recomputó su hash anunciado. Estos resultados pertenecen a R36 y no certifican cualquier origen `file://`, lectores de pantalla, equipos físicos ni el candidato R37.
+El [CI exacto](https://github.com/socramgns/MODERN/actions/runs/50584630865) supera **141/141 grupos**, conservando los 136 comandos de R36 y añadiendo tres, además de sintaxis e integridad. Las nuevas pruebas tienen 29 casos de modelo y 24 comprobaciones de Mirrorjade en el HTML y 14 de la integración de Albaz. La referencia visual conserva 67 comprobaciones. El diagnóstico comprueba 14 casos en cada uno de Chromium, Firefox y WebKit y la apertura local en los tres. También se verifican el build aislado, proveedores reales, los bytes publicados y ocho controles de descarga R36→R37. El informe remoto completo no se descargó; su hash anunciado no se recomputó.
 
-[Estado del proyecto](ESTADO_PROYECTO.md) · [Cambios R36](CAMBIOS_REVISION36.md) · [Índice de evidencia R36](../evidence/revision36/index.json) · [Evidencia general](../evidence/README.md).
+[Estado del proyecto](ESTADO_PROYECTO.md) · [Cambios R37](CAMBIOS_REVISION37.md) · [Índice R37](../evidence/revision37/index.json) · [Evidencia](../evidence/README.md).

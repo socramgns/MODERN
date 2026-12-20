@@ -1,0 +1,14 @@
+{
+  "schema": "ygo-r37-precommit-export-regression/v1",
+  "accepted": false,
+  "published": false,
+  "sourceCommitEstablished": false,
+  "buildId": "7ba13f830453ebeae3844a80401337748add145ba30849b3a08a79b9ea918b60",
+  "htmlSha256": "6c29c5e12001fd192622cf8c6a94b2ce3604a63ab12ef9f5fb29febba7f4937a",
+  "albazCompiledChecksPass": 14,
+  "referenceChecksPass": 67,
+  "exactOriginalExportReimportPassed": false,
+  "exportedBytes": 16891804,
+  "importLimitBytes": 12582912,
+  "reason": "Pretty-printed exported report exceeded the importer limit; parsed-and-reserialized test did not exercise native downloaded bytes."
+}

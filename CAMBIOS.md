@@ -1,3 +1,7 @@
+# R37 · 2026.12-stable.37
+
+Mirrorjade: salida opcional tras cadena, respuestas y destrucción diferida; Albaz con prioridad y continuación de búsqueda con historial validado. Visual Alpha1285 y puntuación provisional conservados. [Detalle](docs/CAMBIOS_REVISION37.md).
+
 # Cambios · revisión 36
 
 Entrega **2026.12-stable.36**: [HTML único sin comprimir](https://github.com/socramgns/MODERN/raw/76b0a196f0463a87bf9f248947db6df8aadf5268/Analizador_YuGiOh.html?download=1). Fuente `76b0a196f0463a87bf9f248947db6df8aadf5268`; build `e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad`; SHA-256 `c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e`; 9,474,232 bytes.

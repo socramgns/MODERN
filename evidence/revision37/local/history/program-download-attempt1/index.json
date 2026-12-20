@@ -1,0 +1,68 @@
+{
+  "schema": "ygo-r37-download-verification-attempt/v1",
+  "pass": false,
+  "sourceCommit": "b3761b831aa09d6e9eece3797e7d768ffb8067a8",
+  "mainCiRun": 50584630865,
+  "mainCiPass": true,
+  "ciGroups": 141,
+  "publishedFeedPass": true,
+  "failure": "BASELINE_R36_OPTIONS_PANEL_CLOSED_BEFORE_NATIVE_DOWNLOAD_CLICK",
+  "completedChecks": 3,
+  "actualHtmlDownloadAttempted": false,
+  "finishStarted": false,
+  "sourceChanged": false,
+  "files": [
+    {
+      "path": "final-audit-continuation.log",
+      "bytes": 66,
+      "sha256": "119d4cec17cf53a41d2dd15df34d545598cb84929f388308ff711f55940c8944"
+    },
+    {
+      "path": "finish-continuation.log",
+      "bytes": 1073,
+      "sha256": "7b5ce594dfbd0d3cc3054437385f426e5bde9424ca4a5860b7ef080864eb6f2f"
+    },
+    {
+      "path": "live-program-download/receipt.json",
+      "bytes": 98273,
+      "sha256": "23a4c7935eec83649c04851f2533389b4a0f218237133ebd3d4c62e8795b7994"
+    },
+    {
+      "path": "local-continuation.json",
+      "bytes": 569,
+      "sha256": "d6696b57ff3f68ef6b42ac6ecc8037bb5fe0948acf95c52538acaed86e546f5a"
+    },
+    {
+      "path": "local-continuation.log",
+      "bytes": 760,
+      "sha256": "c84cc2d24fd33c269b8ba0d0a1119fec80c9177b841c840df22ede9be33dd9e3"
+    },
+    {
+      "path": "navigation-fix-review.json",
+      "bytes": 3993,
+      "sha256": "5d0d0b68f73035c36a8aaa51004ffb6cb36798e6c53893feb63d28b9a8c57936"
+    },
+    {
+      "path": "publication-waiter.log",
+      "bytes": 1142,
+      "sha256": "3b082b9bd22153aa1e7e11a156f6f8eb4a6c04abcfbe1e7447fa1fd9cf56bf5e"
+    },
+    {
+      "path": "release/verify-live-program-download.py.json",
+      "bytes": 27128,
+      "sha256": "be79106dbc265f3c153ea7b0cb026572cdd84c65944c9e5c2879bafaf8a61335"
+    },
+    {
+      "path": "root-release-process-review.json",
+      "bytes": 4403,
+      "sha256": "6d8f66ee524d41f256c3fdcc40ba61fc467c69efceb8456317a6036b69c170ae"
+    }
+  ],
+  "independentReadOnlyReview": {
+    "pass": true,
+    "baselineUiFilesExactToAcceptedR36": true,
+    "nativeGearInteractionRequired": true,
+    "sourceOrCiChangesRequired": false
+  },
+  "originalVerifierStoredAsJson": "release/verify-live-program-download.py.json"
+}

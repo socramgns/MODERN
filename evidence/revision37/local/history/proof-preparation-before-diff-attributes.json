@@ -1,0 +1,12 @@
+{
+  "pass": true,
+  "scope": "PRECOMMIT_BINDING_NOT_RELEASE_ACCEPTANCE",
+  "revision": "2026.12-stable.37",
+  "buildId": "7ba13f830453ebeae3844a80401337748add145ba30849b3a08a79b9ea918b60",
+  "htmlSha256": "6c29c5e12001fd192622cf8c6a94b2ce3604a63ab12ef9f5fb29febba7f4937a",
+  "bytes": 9495730,
+  "proofFiles": 378,
+  "proofSha256": "69973c02aaa0a836627d106e84216fff82054d1f23b93d3287ce0046eedfe10f",
+  "expectedGroups": 141,
+  "withdrawnCandidatePublisherSteps": 0
+}

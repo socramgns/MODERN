@@ -196,13 +196,17 @@
       "status": "VERIFICADO_R25"
     }
   ],
-  "revision": "2026.12-stable.36",
-  "buildId": "e130e64ca108f2389099cd67c25806439bc3111f79bdd663b10b1d2e2692e3ad",
-  "htmlSha256": "c6abfc04c2467d2e2dab8332d44a77977e022d8cdf0fbbf18fed531992cf281e",
-  "acceptedCandidateCommit": "76b0a196f0463a87bf9f248947db6df8aadf5268",
+  "revision": "2026.12-stable.37",
+  "buildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+  "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+  "acceptedCandidateCommit": "b3761b831aa09d6e9eece3797e7d768ffb8067a8",
   "verifiedCriteria": 29,
   "totalCriteria": 32,
-  "pendingCriteria": 3,
+  "pendingCriteria": [
+    "C29",
+    "C30",
+    "C31"
+  ],
   "unweightedClosedRatio": 0.90625,
   "wholeGameCoveragePercent": null,
   "remainingEffortPercent": null,
@@ -295,22 +299,10 @@
     ]
   },
   "globalEngineeringEstimate": {
-    "estimatePercent": 85,
-    "indicativeRangePercent": [
-      80,
-      90
-    ],
+    "estimatePercent": null,
     "exactMeasurement": false,
     "measuredEffortOrTime": false,
-    "universalGameCoveragePercent": null,
-    "independentOfAcceptanceCriterionRatio": true,
-    "unchangedHistoricalEstimateFromRevision": "2026.12-stable.29",
-    "remeasuredInRevision30": false,
-    "remeasuredInRevision31": false,
-    "remeasuredInRevision32": false,
-    "remeasuredInRevision33": false,
-    "remeasuredInRevision35": false,
-    "remeasuredInRevision36": false
+    "reason": "No weighted global scope or effort measurement exists; historical R29 estimate is not a current metric."
   },
   "reviewedR28Scope": {
     "extendsPreviouslyAcceptedCriteria": [
@@ -459,5 +451,32 @@
     "mirrorjadeDepartureActivationImplemented": false,
     "actualAssistiveOrPhysicalEvidenceAdded": false,
     "researchClosesC29": false
+  },
+  "historicalEngineeringEstimateR29": {
+    "estimatePercent": 85,
+    "indicativeRangePercent": [
+      80,
+      90
+    ],
+    "exactMeasurement": false,
+    "measuredEffortOrTime": false,
+    "universalGameCoveragePercent": null,
+    "independentOfAcceptanceCriterionRatio": true,
+    "unchangedHistoricalEstimateFromRevision": "2026.12-stable.29",
+    "remeasuredInRevision30": false,
+    "remeasuredInRevision31": false,
+    "remeasuredInRevision32": false,
+    "remeasuredInRevision33": false,
+    "remeasuredInRevision35": false,
+    "remeasuredInRevision36": false
+  },
+  "reviewedR37Scope": {
+    "mirrorjadeOptionalDeparture": true,
+    "albazPriorityAdapter": true,
+    "validatedReplayPrefixContinuation": true,
+    "newlyClosedCriteria": [],
+    "dataIdentityMigrations": 0,
+    "physicalDevicesTested": false,
+    "assistiveTechnologyTested": false
   }
 }

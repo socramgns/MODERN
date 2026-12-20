@@ -1,0 +1,16 @@
+{
+  "schema": "ygo-r37-original-export-transport/v1",
+  "buildId": "7ba13f830453ebeae3844a80401337748add145ba30849b3a08a79b9ea918b60",
+  "htmlSha256": "6c29c5e12001fd192622cf8c6a94b2ce3604a63ab12ef9f5fb29febba7f4937a",
+  "exportBytes": 16891804,
+  "importLimitBytes": 12582912,
+  "exportSha256": "1863e54e43a55f04ac4e7960355579107f3ad1cf9b8481c9d47bd834ddf935c7",
+  "physicalPrefix": {
+    "steps": 40,
+    "replayPass": true
+  },
+  "sameDownloadedBytesImported": true,
+  "status": "No completado: El informe supera 12 MB.",
+  "labPreserved": true,
+  "actualOriginalExportReimportPassed": false
+}

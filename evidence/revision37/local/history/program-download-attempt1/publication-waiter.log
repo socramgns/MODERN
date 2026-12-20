@@ -1,0 +1,8 @@
+RUN verify-published-feed.py
+{"pass": true, "feedCommit": "9f7aca57f3cff92786a0377397134c7fff581f98", "sourceCommit": "b3761b831aa09d6e9eece3797e7d768ffb8067a8", "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53", "bytes": 9496248}
+RUN verify-live-program-download.py
+bound_ci_and_exact_published_target_receipt_required_before_browser PASS
+accepted_baseline_starts_offline_with_automatic_checks_disabled_and_retained_deck PASS
+real_program_only_check_discovers_exact_accepted_target_from_baseline PASS
+{"type": "TimeoutError", "message": "Locator.click: Timeout 90000ms exceeded.\nCall log:\n  - waiting for locator(\"#ygoUpdatesDownloadApplication\")\n    - locator resolved to <button type=\"button\" id=\"ygoUpdatesDownloadApplication\">Descargar nuevo HTML verificado</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms"}
+{"pass": false, "checks": 3, "failed": [], "seconds": 104.35, "receipt": "/workspace/r37-recovery-validation/release/live-program-download/receipt.json"}

@@ -1,0 +1,15 @@
+{
+  "schema": "ygo-r37-documentation-packaging-recovery/v1",
+  "scope": "EVIDENCE_PRESENTATION_ONLY_NO_APP_SOURCE_TEST_OR_GATE_CHANGE",
+  "sourceCommit": "b3761b831aa09d6e9eece3797e7d768ffb8067a8",
+  "gitWhitespaceFailure": "evidence/revision37/local/logs/reproducible-build.log:2: new blank line at EOF.",
+  "originalDocumentationReceiptSha256": "0982fd5efd7006a4cfbc8a611444294669a0c4d1e31418f1cf2d27c26b210707",
+  "originalIndexSha256": "d01151f947f9139b7e5f1d3cd72ecc7e1fd1be45b8a0aed61b49cea690e3c052",
+  "rawCapturePreservedLosslesslyAt": "evidence/revision37/local/logs/reproducible-build.log.json",
+  "rawCaptureSha256": "7face5abb7f85f1d2721bde6bb4fda712aa72d8cb7f2d056e9c36c219218627e",
+  "displayViewSha256": "0c1e1ceaa8d0fde122d419de097d3c54dec926a9a297bdd3aaee71e26882d9f5",
+  "onlyDisplayChange": "ONE_EXTRA_FINAL_NEWLINE_REMOVED",
+  "finalizerReexecuted": false,
+  "originalSourceBuildAndCiUnchanged": true,
+  "sevenGateHashesUnchanged": true
+}
