@@ -1,0 +1,42 @@
+{
+  "sourceCommit": "380b73eb9b1557324e0f86cbc1de28f12837fb4a",
+  "buildId": "dd5d36bfdd0087a89c6861903ba1f5d45bda845d8f14a30e924cd271200e03d0",
+  "htmlSha256": "f00dbd8c48dab046fac56938391f182e009033e0e13936621a756b35e3b855f7",
+  "bytes": 9495850,
+  "pass": true,
+  "schema": "ygo-r37-local-preparation/v1",
+  "checks": {
+    "mirrorjade29sourcePass": true,
+    "mirrorjadeCompiledPass": true,
+    "albazCompiledPass": true,
+    "referencePass": true,
+    "metricsBound": true
+  },
+  "files": [
+    {
+      "path": "mirrorjade-source-results.json",
+      "bytes": 26736,
+      "sha256": "a702db1d5c2a4c3280491e3e882efa6843bd510ce6c30f66ebc01dd90a12cf0d"
+    },
+    {
+      "path": "mirrorjade-browser-results.json",
+      "bytes": 7937,
+      "sha256": "0e189060a55e4558d84ea42726bee4f04feed673fca8bd611f0b560f2c6911bb"
+    },
+    {
+      "path": "albaz-browser-results.json",
+      "bytes": 4493,
+      "sha256": "1dde93f24f7efeec1446d274f0f9117cb2ca6242c2133e9397e50c641e27de90"
+    },
+    {
+      "path": "reference-view.json",
+      "bytes": 518156,
+      "sha256": "ea481637c02d43e4e0ddc78b06a5cf8855b2df4ee5b139d58ab2a1e4ff262c6d"
+    },
+    {
+      "path": "metrics.json",
+      "bytes": 1351,
+      "sha256": "97b361daad4b05b70f3877bd8e957c6656ab2361c5d760a638c87dcdfac5de9d"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{"pending": ["ci/acceptance.json", "release/published-feed/receipt.json", "release/live-program-download/receipt.json", "publication-completed.json"], "deliveryStarted": false}
+Traceback (most recent call last):
+  File "/workspace/r37-final-validation/await-finish.py", line 84, in <module>
+    main()
+  File "/workspace/r37-final-validation/await-finish.py", line 42, in main
+    C.identity(report, cfg, name)
+  File "/workspace/r37-final-validation/release_common.py", line 146, in identity
+    require(report.get('pass') is True, 'Gate failed: ' + label)
+  File "/workspace/r37-final-validation/release_common.py", line 44, in require
+    raise RuntimeError(message)
+RuntimeError: Gate failed: ci/acceptance.json

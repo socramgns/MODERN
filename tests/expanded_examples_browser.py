@@ -92,7 +92,10 @@ def check_mechaba_release(page, check):
         references:data?.references.map(r=>({faqId:r.faqId,formatAuthority:r.formatAuthority,language:r.language})),
         links:box?[...box.querySelectorAll('a')].map(a=>({href:a.href,rel:a.rel,target:a.target})):[],
         explanation:box?.textContent||'',
-        registry:YGOResponses.capabilities().mechabaNonFieldMonsterActivations};
+        registry:YGOResponses.capabilities().mechabaNonFieldMonsterActivations,
+        mirrorjadePacketInstalled:window.YGOMirrorjadeDeparture?.kind==='MIRRORJADE_DEPARTURE'
+          &&YGOComboEngine.capabilities().handlers.includes('MIRRORJADE_DEPARTURE')
+          &&YGOPriorityChain.effectMetadata('TRIGGER_MIRRORJADE_DEPARTURE')?.cardId===44146295};
     }''')
     expected_faqs = [16041, 22388, 23949]
     expected_urls = [f'https://www.db.yugioh-card.com/yugiohdb/faq_search.action?ope=5&fid={faq}&request_locale=ja'
@@ -115,11 +118,16 @@ def check_mechaba_release(page, check):
         'SALAMANGREAT_GAZELLE_HAND', 'SALAMANGREAT_SPINNY_DISCARD', 'SALAMANGREAT_SPINNY_REVIVE',
         'MOYE_DRAW', 'DUEL_ANCIENTS_END_SUMMON', 'ANCIENTS_RECOVER_BLUE_EYES', 'TENYI_SHTHANA_REVIVE',
         'LONGYUAN_SPECIAL', 'LONGYUAN_BURN', 'DD_CROW_BANISH', 'DROLL_LOCK'}
-    check('delivered_mechaba_registry_contains_the_fifteen_reviewed_hand_and_gy_handlers',
-          len(evidence['registry']) == 15
-          and {row['type'] for row in evidence['registry']} == expected_handlers
+    legacy_registry = [row for row in evidence['registry'] if row['type'] != 'MIRRORJADE_DEPARTURE']
+    departure_registry = [row for row in evidence['registry'] if row['type'] == 'MIRRORJADE_DEPARTURE']
+    check('delivered_mechaba_registry_preserves_fifteen_legacy_packets_and_one_installed_mirrorjade_packet',
+          len(evidence['registry']) == 16 and len(legacy_registry) == 15
+          and {row['type'] for row in legacy_registry} == expected_handlers
           and all(row['cardIds'] and row['activationZones']
-                  and set(row['activationZones']).issubset({'hand', 'gy'}) for row in evidence['registry']))
+                  and set(row['activationZones']).issubset({'hand', 'gy'}) for row in legacy_registry)
+          and departure_registry == [{'type': 'MIRRORJADE_DEPARTURE', 'cardIds': [44146295],
+                                      'activationZones': ['gy', 'banished'], 'restriction': 'NONE'}]
+          and evidence['mirrorjadePacketInstalled'] is True)
     for origin in ['hand', 'gy']:
         try:
             packet = page.evaluate('''origin=>{

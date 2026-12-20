@@ -1,0 +1,74 @@
+{
+  "schema": "ygo-r37-bound-remote-ci/v1",
+  "pass": false,
+  "sourceCommit": "380b73eb9b1557324e0f86cbc1de28f12837fb4a",
+  "sourceBranch": "entrega/analizador-yugioh-estable37",
+  "run": "50552371417",
+  "runUrl": "https://github.com/socramgns/MODERN/actions/runs/50552371417",
+  "buildId": "dd5d36bfdd0087a89c6861903ba1f5d45bda845d8f14a30e924cd271200e03d0",
+  "htmlSha256": "f00dbd8c48dab046fac56938391f182e009033e0e13936621a756b35e3b855f7",
+  "expectedGroups": 141,
+  "observedAt": "2026-12-20T00:39:29.738650+00:00",
+  "checks": {
+    "immutable_run_repository_branch_workflow_source": true,
+    "run_success": false,
+    "verify_job_success": false,
+    "verify_check_success": false,
+    "publisher_job_success": false,
+    "one_compact_summary": true,
+    "compact_schema_and_pass": false,
+    "summary_source_and_run": true,
+    "summary_build_and_html": true,
+    "all_expected_groups_pass": false,
+    "raw_report_digest_announced": true,
+    "three_real_browser_startups": true,
+    "seven_native_offline_controls": true,
+    "native_git_control": true
+  },
+  "compactCiResult": {
+    "schema": "ygo-ci-result-summary/v1",
+    "pass": false,
+    "buildId": "dd5d36bfdd0087a89c6861903ba1f5d45bda845d8f14a30e924cd271200e03d0",
+    "htmlSha256": "f00dbd8c48dab046fac56938391f182e009033e0e13936621a756b35e3b855f7",
+    "groups": 141,
+    "expectedGroups": 141,
+    "failed": [
+      "flip_effects",
+      "mechaba_monster_zones",
+      "mechaba_quick_hand",
+      "field_spell_activations",
+      "normal_trap_activations",
+      "expanded_examples_in_browser",
+      "release12_in_browser"
+    ],
+    "buildBindingMatches": true,
+    "rawReportSha256": "c84ec7def760b6b9beec930bbc5e72f23c4f99e90eae5e30217458cf5c00ae36",
+    "sourceCommit": "380b73eb9b1557324e0f86cbc1de28f12837fb4a",
+    "sourceRun": "50552371417"
+  },
+  "engineStartups": [
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "title": "R25 runtime check",
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "title": "R25 runtime check",
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "title": "R25 runtime check",
+      "pass": true
+    }
+  ],
+  "fullRawRemoteReportDownloaded": false,
+  "rawReportDigestRecomputed": false,
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false,
+  "publishedFeedBytesVerified": false
+}

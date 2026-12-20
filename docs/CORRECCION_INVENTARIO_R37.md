@@ -1,0 +1,11 @@
+# Corrección del inventario de respuestas R37
+
+R37 continúa como candidato. La fuente `380b73eb9b1557324e0f86cbc1de28f12837fb4a`, build `dd5d36bfdd0087a89c6861903ba1f5d45bda845d8f14a30e924cd271200e03d0`, falló en siete de 141 grupos de CI (`50552371417`). El publicador quedó omitido sin ejecutar pasos; no se promovió el HTML ni se sustituyó R36. Sus resultados y el intento de cierre interrumpido se conservan en [source-attempt2](../evidence/revision37/history/source-attempt2/index.json).
+
+Los cinco grupos Node reprodujeron una entrada adicional en el inventario de Mechaba: `responses.js` anunciaba `MIRRORJADE_DEPARTURE` también en entornos aislados que no cargaban su implementación. Sus otras 211 comprobaciones pasaron. La capacidad nueva se anuncia ahora cuando el módulo publica su marcador, después de instalar el handler atómico, el perfil de disparo, el adaptador de prioridad y el observador. El contrato físico de respuestas y los efectos anteriores permanecen iguales.
+
+Las dos comprobaciones antiguas del navegador completo esperaban exactamente 15 entradas y, en una de ellas, sólo zonas mano/Cementerio. El HTML instalado contiene legítimamente una decimosexta: Mirrorjade, identidad técnica `44146295`, zonas `gy` y `banished`, restricción `NONE`. Ambas pruebas conservan los 15 contratos anteriores y verifican por separado la nueva entrada y su instalación real. No se amplía la lista de zonas de los 15 anteriores ni se sustituye una igualdad por un umbral abierto. Sus tareas y demás aserciones siguen presentes. Las dos suites completas pasan localmente sus 27 y 24 controles sobre el HTML corregido, sin errores de JavaScript.
+
+Los cinco archivos de pruebas Node anteriores se conservan sin cambios: pasan sus 216 comprobaciones después de corregir el anuncio de la capacidad. Los 29 casos de Mirrorjade también pasan; el primer caso verifica adicionalmente el inventario real antes y después de instalar el módulo. Los resultados son pruebas de fuente locales, sin atribuirles aceptación remota ni ensayos físicos. Los informes del HTML corregido y la nueva CI se vincularán a sus propios bytes.
+
+La distribución visual, la puntuación competitiva provisional y los pendientes C29, C30 y C31 conservan su alcance. [Evidencia local y diferencias](../evidence/revision37/references/mirrorjade/independent-review/capability-fix/receipt.json).

@@ -1,9 +1,9 @@
 {
   "schema": "ygo-r37-corrected-candidate-source-proof/v1",
   "revision": "2026.12-stable.37",
-  "buildId": "dd5d36bfdd0087a89c6861903ba1f5d45bda845d8f14a30e924cd271200e03d0",
-  "htmlSha256": "f00dbd8c48dab046fac56938391f182e009033e0e13936621a756b35e3b855f7",
-  "bytes": 9495850,
+  "buildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+  "htmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+  "bytes": 9496248,
   "sourceBranch": "entrega/analizador-yugioh-estable37",
   "sourceCommitBinding": "BOUND_EXTERNALLY_AFTER_COMMIT",
   "referenceFile": "Calculadora_de_Barajas_YuGiOh_Alpha_1285.html",
@@ -28,6 +28,28 @@
   "correctedAlbazColdStartRegistration": true,
   "nativeReportRoundtripImplemented": true,
   "reportImportLimitBytes": 12582912,
+  "withdrawnInventoryCandidateSourceCommit": "380b73eb9b1557324e0f86cbc1de28f12837fb4a",
+  "withdrawnInventoryCandidateRunId": 50552371417,
+  "withdrawnInventoryCandidateAccepted": false,
+  "withdrawnInventoryPublisherSteps": 0,
+  "withdrawnInventoryCandidateGroups": 141,
+  "withdrawnInventoryCandidatePassedGroups": 134,
+  "withdrawnInventoryCandidateFailedGroups": [
+    "flip_effects",
+    "mechaba_monster_zones",
+    "mechaba_quick_hand",
+    "field_spell_activations",
+    "normal_trap_activations",
+    "expanded_examples_in_browser",
+    "release12_in_browser"
+  ],
+  "responseInventoryRegistrationGuardImplemented": true,
+  "legacyResponsePacketContractsPreserved": 15,
+  "installedMirrorjadeResponsePackets": 1,
+  "reviewedLegacyBrowserInventoryAssertionsUpdated": [
+    "tests/expanded_examples_browser.py",
+    "tests/release12_browser.py"
+  ],
   "files": [
     {
       "path": ".gitattributes",
@@ -276,8 +298,8 @@
     },
     {
       "path": "src/app/responses.js",
-      "bytes": 52501,
-      "sha256": "7597c1b2df8b1cf1b869fb347182a5a20b6bd438737036b7b7b9741e87176657"
+      "bytes": 52899,
+      "sha256": "81eea062913e1ced932ee1a26669156ced5f5f47e01b206ab7c9c794f0e8f6b3"
     },
     {
       "path": "src/app/rules-workbench.js",
@@ -1391,8 +1413,8 @@
     },
     {
       "path": "tests/expanded_examples_browser.py",
-      "bytes": 23844,
-      "sha256": "2f73563e6d9d1cfda9188d6038c360c1f8bfc78fbd26f34a207e5dca8071bdf9"
+      "bytes": 24617,
+      "sha256": "49f9b0877f9fde13f3235c15a3a653b3d3a5f315a78e86f98aed5f681ee5a732"
     },
     {
       "path": "tests/field_goals.cjs",
@@ -1521,8 +1543,8 @@
     },
     {
       "path": "tests/mirrorjade_departure_r37.cjs",
-      "bytes": 31285,
-      "sha256": "e495e5c08a0504aefa211d2d706b4b4f06e67589d3554c8d5d2c411ca3f1611c"
+      "bytes": 32004,
+      "sha256": "4153d1d48e6406f64c9198eb15c6c634ed0cef0a10fcffa7cd2c112eff93f00f"
     },
     {
       "path": "tests/mirrorjade_departure_r37_browser.py",
@@ -1631,8 +1653,8 @@
     },
     {
       "path": "tests/release12_browser.py",
-      "bytes": 20046,
-      "sha256": "87a7d917079b34d0c513598b4c292a4f9634101156f05a0e4384a2e32aa5e697"
+      "bytes": 20846,
+      "sha256": "bec722a057133002efdf65948d28e3d2259336009d65812b9e9c99b8ee5cb707"
     },
     {
       "path": "tests/release13_browser.py",

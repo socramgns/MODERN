@@ -1,0 +1,8 @@
+{"pendingLocalChecks": []}
+Local native checks passed and source-bound; awaiting the same seven release gates.
+Traceback (most recent call last):
+  File "/workspace/r37-final-validation/prepare-local-and-watch.py", line 112, in <module>
+    main()
+  File "/workspace/r37-final-validation/prepare-local-and-watch.py", line 106, in main
+    raise RuntimeError('Reviewed closure failed; inspect preserved state without repeating it')
+RuntimeError: Reviewed closure failed; inspect preserved state without repeating it

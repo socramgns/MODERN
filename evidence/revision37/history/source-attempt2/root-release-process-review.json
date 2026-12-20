@@ -1,0 +1,58 @@
+{
+  "schema": "ygo-r37-root-release-process-review/v1",
+  "reviewChecksPass": true,
+  "expected": {
+    "revision": "2026.12-stable.37",
+    "buildId": "dd5d36bfdd0087a89c6861903ba1f5d45bda845d8f14a30e924cd271200e03d0",
+    "htmlSha256": "f00dbd8c48dab046fac56938391f182e009033e0e13936621a756b35e3b855f7",
+    "bytes": 9495850,
+    "sourceCommit": "380b73eb9b1557324e0f86cbc1de28f12837fb4a",
+    "sourceBranch": "entrega/analizador-yugioh-estable37",
+    "runId": 50552371417,
+    "runUrl": "https://github.com/socramgns/MODERN/actions/runs/50552371417",
+    "expectedGroups": 141,
+    "requiredGroups": 141,
+    "bindingState": "BOUND_IMMUTABLE_CANDIDATE_AND_MAIN_RUN"
+  },
+  "reviewedFilesSha256": {
+    "release_common.py": "dbbbfc5d50670354e7ef98b9dbbf2aa241d49985d2ab882188272ff3fa81e09f",
+    "finish-release.py": "ca64382416425584b603ffbb9e831fe4b7735ebc90c441ab3b4b9ae73c8f6f6e",
+    "backup-project.py": "40103e5cc57bac115334410ee39633654922fa4e43a6c83e34d6e94e3f5fe54e",
+    "await-finish.py": "49cef7d26200a016d8cf271f3f7c197e0976c5f1e8661e178aaa45dbf037cedf",
+    "await-final-audit.py": "3478d8dbaaedc0e5f085f769d9fbd1ae277f602ed75bc67a7b478d304c77097c",
+    "finalize-docs.py": "85feaf262d161193614773f5a7ad0c3b548f93fbc788c7c629ab0bdff4fc95df",
+    "final-audit.py": "ba7ed76408beba2416382e498636bae7f79e75c108104628133f2d71a117eccb",
+    "prepare-local-and-watch.py": "cea9067c9b783846ead5d720c042cef450c817c409a8af954d7141ce130b39eb",
+    "freeze-and-rebuild.py": "8129aa1ce8e1eaa6c0fd5e69fade89f34644ff8e53d3a261c850c63a23e51c58",
+    "prepare-proof.py": "aaee6d4f6165c9f267deb378d7f840b23227017cb049e7823885a4afc0bf883f",
+    "observe-ci.py": "77c186ff8e41a37d93b91010c03bfc4572951747e76e0ad41cdab74ffb9a112e",
+    "observe-diagnostic.py": "c8b0386472eab8a13c7fde99989180c69ffcf9a554543a4d01588ea4cbe669de",
+    "live-data.py": "73f6b7dc52f5f1c834b34e121880797b8ae83cc19e15fbbcb0a8978e9e57adcd",
+    "await-publication.py": "11c70c2fe60cda23870c91afb6bb9f112ffef8904c83e40e37256d4dcd802e64",
+    "release/verify-published-feed.py": "7622d8cf069a8c3f24692a0b2f6233a43ddd0abe2e8b5a13b59eec9541b6e724",
+    "release/verify-live-program-download.py": "711d896b82ac1638eac8471127ed2b6b1973126c56090ec04757036fc87ce3e7",
+    "prior-backup-guards.json": "18aa553bf5baa388aaeb0a50d5b7efdb1885f2fb10e197cfcd7f95ce672e71bb",
+    "finish-backup-preparation-review.json": "ed23225af6e9e844f8edaa37ed5fc27b02fc14524643573b9368d097a71f6a89",
+    "finalizer-preparation-review.json": "a66578b0fce00ff0f141229a7369080e6e7181d247609f810728073f6c04bfdf"
+  },
+  "automatedClosureAuthorizedAfterExactGates": true,
+  "reviewedProperties": [
+    "four_local_native_and_model_reports_all_pass_exact_counts_and_identity",
+    "runtime_inventory_actual_57_129_126_55_35_6",
+    "same_downloaded_report_bytes_reimport_and_preserve_complete_history",
+    "seven_release_gates_plus_publication_completion_before_finish",
+    "five_local_reports_bound_by_hash_before_finalization",
+    "source_commit_and_HTML_frozen_no_more_application_edits",
+    "one_shot_finish_and_audit_no_automatic_partial_retry",
+    "docs_only_push_exact_branch_then_readable_HTML_new_backup_verified_recovery_then_canonical_promotion",
+    "previous_nineteen_backup_files_and_historical_worktrees_preserved",
+    "manual_NOT_RUN_provisional_score_no_global_project_percent"
+  ],
+  "executionAtReview": {
+    "finishReleaseExecuted": false,
+    "backupExecuted": false,
+    "finalizerExecuted": false,
+    "finalAuditExecuted": false,
+    "staticReviewExecutedNoHelper": true
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "scope": "LOCAL_SOURCE_TESTS_NOT_RELEASE_ACCEPTANCE",
+  "pass": true,
+  "withdrawnSourceCommit": "380b73eb9b1557324e0f86cbc1de28f12837fb4a",
+  "withdrawnCiRun": 50552371417,
+  "legacyNodeChecks": 216,
+  "mirrorjadeCases": 29,
+  "schema": "ygo-r37-capability-recovery/v1",
+  "changes": [
+    "Optional Mirrorjade packet announced only after module installation",
+    "Five original Node test files unchanged",
+    "Two browser inventory assertions preserve legacy15 and separately check exact installed Mirrorjade16th packet",
+    "R37 model first case asserts real before15 and after16 registration"
+  ],
+  "files": [
+    {
+      "path": "expanded_examples_browser.py.diff.json",
+      "bytes": 3028,
+      "sha256": "afe7dac962e9adcbc09d5ddd0d222f9e8d3953325be734fc3205e721e2675dc2"
+    },
+    {
+      "path": "mirrorjade_departure_r37.cjs.diff.json",
+      "bytes": 6355,
+      "sha256": "29aa3c64730e65698766d961fe997e67ed3f6b8aa1424d2215b1135e47dd833b"
+    },
+    {
+      "path": "node-regression-results.json",
+      "bytes": 917,
+      "sha256": "cbabaa7fc1b7da8547e8f5302f9b8fe44a5f1ea63100afdf33b285f443bfb63b"
+    },
+    {
+      "path": "node29-results.json",
+      "bytes": 26736,
+      "sha256": "a702db1d5c2a4c3280491e3e882efa6843bd510ce6c30f66ebc01dd90a12cf0d"
+    },
+    {
+      "path": "release12_browser.py.diff.json",
+      "bytes": 3297,
+      "sha256": "84f81c97021199ec1041d7e3336585a2fe577a9e760f4a821eca44729061d2a1"
+    },
+    {
+      "path": "responses.js.diff.json",
+      "bytes": 8861,
+      "sha256": "8ca2809847d8b7fdcdb37443a8d07743028d9556cf355aef4f08106f4d9a101a"
+    },
+    {
+      "path": "targeted-browser.json",
+      "bytes": 16852,
+      "sha256": "00b2e190f4953f7e3957fb9e0676207934fb178afd116ef784b13aece2c56460"
+    }
+  ],
+  "correctedCompiledBuildId": "03aaf3030afb72fee0674b044dafafb4fa42c75a8921b1ddcaa7da2407d0d6da",
+  "correctedCompiledHtmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+  "targetedBrowserPass": true,
+  "targetedBrowserChecks": 51
+}

@@ -86,16 +86,23 @@ def run(url=None):
                         'roar', 'crow', 'droll', 'field', 'trap', 'evacuation', 'shuffle', 'reborn', 'synchro', 'azure', 'spirit-reborn', 'wolf-reborn', 'albaz', 'hayabusa', 'faith-flip', 'priority-chain', 'simultaneous-triggers', 'xyz-corn', 'pendulum-metalfoes', 'damage-step', 'draw-sequences', 'branded-priority', 'tenyi-priority', 'salamangreat-priority', 'metalfoes-priority', 'blackout-banish', 'droll-priority', 'blackout-normal']
         check('twenty_one_visible_examples_preserve_the_previous_twenty_identifiers',
               page.locator('#ygoExampleSelect').evaluate('(el)=>[...el.options].map(o=>o.value)') == expected_ids)
-        capabilities = page.evaluate('()=>({core:YGOComboEngine.capabilities(),response:YGOResponses.capabilities()})')
+        capabilities = page.evaluate('()=>({core:YGOComboEngine.capabilities(),response:YGOResponses.capabilities(),mirrorjadePacketInstalled:window.YGOMirrorjadeDeparture?.kind==="MIRRORJADE_DEPARTURE"&&YGOPriorityChain.effectMetadata("TRIGGER_MIRRORJADE_DEPARTURE")?.cardId===44146295})')
         roots = capabilities['core'].get('normalTrapActivations', [])
         check('normal_trap_registry_explicitly_limits_the_new_card_activation',
               len(roots) == 2 and {row['type']: row['cardId'] for row in roots} == {ACTION: IMPERM, 'ACTIVATE_COMPULSORY_EVACUATION_DEVICE': 94192409}
               and len(capabilities['core']['normalSpellActivations']) == 4
               and len(capabilities['core']['fieldSpellActivations']) == 2)
-        check('mechaba_models_a_physical_trap_cost_without_widening_monster_registry',
+        monster_packets = capabilities['response']['mechabaNonFieldMonsterActivations']
+        legacy_packets = [row for row in monster_packets if row['type'] != 'MIRRORJADE_DEPARTURE']
+        departure_packets = [row for row in monster_packets if row['type'] == 'MIRRORJADE_DEPARTURE']
+        check('mechaba_models_a_physical_trap_cost_and_preserves_fifteen_legacy_monster_packets',
               'TRAP' in capabilities['response']['mechabaModeledCardTypes']
               and set(capabilities['response']['mechabaNormalTrapActivations']) == {ACTION, 'ACTIVATE_COMPULSORY_EVACUATION_DEVICE'}
-              and len(capabilities['response']['mechabaNonFieldMonsterActivations']) == 15)
+              and len(legacy_packets) == 15 and len(monster_packets) == 16
+              and departure_packets == [{'type': 'MIRRORJADE_DEPARTURE', 'cardIds': [44146295],
+                                         'activationZones': ['gy', 'banished'], 'restriction': 'NONE'}]
+              and 'MIRRORJADE_DEPARTURE' in capabilities['core']['handlers']
+              and capabilities['mirrorjadePacketInstalled'] is True)
         try:
             initial = load_example(page, 'trap')
             base = page.evaluate('()=>YGOScenarioExamples.get("trap")')

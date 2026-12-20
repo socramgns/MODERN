@@ -1,0 +1,50 @@
+[
+  {
+    "name": "flip_effects",
+    "returncode": 0,
+    "durationSeconds": 4.06,
+    "pass": true,
+    "total": 63,
+    "failedCases": []
+  },
+  {
+    "name": "mechaba_monster_zones",
+    "returncode": 0,
+    "durationSeconds": 4.52,
+    "pass": true,
+    "total": 33,
+    "failedCases": []
+  },
+  {
+    "name": "mechaba_quick_hand",
+    "returncode": 0,
+    "durationSeconds": 3.33,
+    "pass": true,
+    "total": 28,
+    "failedCases": []
+  },
+  {
+    "name": "field_spell_activations",
+    "returncode": 0,
+    "durationSeconds": 2.77,
+    "pass": true,
+    "total": 39,
+    "failedCases": []
+  },
+  {
+    "name": "normal_trap_activations",
+    "returncode": 0,
+    "durationSeconds": 3.11,
+    "pass": true,
+    "total": 53,
+    "failedCases": []
+  },
+  {
+    "name": "mirrorjade_departure_r37",
+    "returncode": 0,
+    "durationSeconds": 18.25,
+    "pass": true,
+    "total": 29,
+    "failedCases": []
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "schema": "ygo-r37-reproducible-build/v1",
+  "revision": "2026.12-stable.37",
+  "sourceCommit": "380b73eb9b1557324e0f86cbc1de28f12837fb4a",
+  "sourceBranch": "entrega/analizador-yugioh-estable37",
+  "buildId": "dd5d36bfdd0087a89c6861903ba1f5d45bda845d8f14a30e924cd271200e03d0",
+  "htmlSha256": "f00dbd8c48dab046fac56938391f182e009033e0e13936621a756b35e3b855f7",
+  "bytes": 9495850,
+  "pass": true,
+  "archiveSourceCommit": "380b73eb9b1557324e0f86cbc1de28f12837fb4a",
+  "archiveSha256": "e09ee40929ec8d531b5bc657463cb532ff7f75feb0e7614234c0b3a265a20c1d",
+  "buildInvocations": 1,
+  "isolatedCommittedTree": true,
+  "gitMetadataPresent": false,
+  "buildReturnCode": 0,
+  "comparedFiles": [
+    {
+      "path": "dist/Calculadora_de_Barajas_YuGiOh_Alpha_1263_Corregida.html",
+      "pass": true,
+      "sha256": "f00dbd8c48dab046fac56938391f182e009033e0e13936621a756b35e3b855f7",
+      "bytes": 9495850
+    },
+    {
+      "path": "dist/build-manifest.json",
+      "pass": true,
+      "sha256": "5b2cf6181ce538cdbba8695a043133d47e7fd0dc8ede47a67b6099cc3a1385a9",
+      "bytes": 9775
+    },
+    {
+      "path": "updates/app-version.json",
+      "pass": true,
+      "sha256": "eda0e3b68d0daad9497a402aa7ac138f8a5b3cfbb24d89a1f9b4a661db5d3fdd",
+      "bytes": 305
+    }
+  ],
+  "checks": {
+    "isolated_build_completed": true,
+    "isolated_output_bytes_match": true
+  },
+  "physicalDevicesTested": false,
+  "assistiveTechnologyTested": false
+}
