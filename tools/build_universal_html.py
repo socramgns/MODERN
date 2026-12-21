@@ -18,11 +18,14 @@ BASE_SHA = '48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53'
 WORKER_SOURCES = [
     'src/vendor/ocgcore/sdk.browser.js', 'src/app/universal-core-runtime.js',
     'src/app/universal-core-decisions.js', 'src/app/universal-core-search.js',
+    'src/app/universal-rules-validation.js', 'src/app/universal-core-probe.js',
     'src/app/universal-core-worker.js',
 ]
-EXTENSIONS = ['src/app/engine-router.js', 'src/app/universal-backend.js',
+EXTENSIONS = ['src/app/engine-router.js', 'src/app/universal-rules-validation.js',
+              'src/app/universal-rules-transport.js', 'src/app/universal-backend.js',
+              'src/app/universal-rules-updater.js',
               'src/app/universal-workbench.js', 'src/app/reference-view.js']
-REPLACEMENTS = ['src/app/advanced-workbench.js']
+REPLACEMENTS = ['src/app/update-store.js', 'src/app/advanced-workbench.js']
 
 
 def digest(data):
@@ -99,7 +102,7 @@ def build(base, packs, output, source_archive=None):
                    'status': 'LOCAL_DEVELOPMENT_NOT_A_STABLE_OR_UNIVERSAL_RELEASE',
                    'applicationLicenseChanged': False, 'published': False,
                    'baseRevision': '2026.12-stable.37', 'competitiveScore': 'PROVISIONAL',
-                   'automaticRuleUpdates': False, 'officialPoolVerified': False,
+                   'automaticRuleUpdates': 'SAME_CORE_DATA_AND_LUA_WHEN_FIXED_FEED_IS_AVAILABLE', 'nativeRulesFeedPublished': False, 'officialPoolVerified': False,
                    'notices': notices, 'correspondingSourceIncluded': archive is not None}
     html = base_bytes.decode()
     pattern = r'window\.YGO_BUILD_MANIFEST=(.*?);\nwindow\.YGO_CATALOG_MANIFEST='
@@ -107,7 +110,7 @@ def build(base, packs, output, source_archive=None):
     if not match:
         raise ValueError('Stable manifest marker not found')
     active_manifest = json.loads(match.group(1))
-    active_manifest.update({'revision': '2026.12-stable.37.1', 'buildId': build_id,
+    active_manifest.update({'revision': '2026.12-stable.37.2', 'buildId': build_id,
                             'development': True, 'baseRevision': '2026.12-stable.37',
                             'version': 'Alpha 1263 · motor general en desarrollo'})
     active_manifest['scope'].update({'search': 'NATIVE_FIRST_TURN_DEVELOPMENT', 'universalCertified': False})

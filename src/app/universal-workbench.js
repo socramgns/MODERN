@@ -39,8 +39,8 @@ function installSources(section){
    const url=URL.createObjectURL(new Blob([bytes],{type:'application/gzip'})),link=node('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }catch(error){message('No se pudo descargar: '+String(error.message||error));}
  };
- for(const [asset,label]of [[assets.correspondingSource,'Descargar fuentes del motor'],[{filename:'scripts.json.gz',...assets.manifest.files['scripts.json.gz'],base64:assets.scriptsGzipBase64},'Descargar scripts de efectos'],[assets.scriptSources,'Descargar índice de scripts']]){
-  if(!asset)continue;const button=node('button',label);button.type='button';button.onclick=()=>download(asset,asset.filename||asset.file);details.append(button);
+ for(const [getAsset,label]of [[a=>a.correspondingSource,'Descargar fuentes del motor'],[a=>({filename:'scripts.json.gz',...a.manifest.files['scripts.json.gz'],base64:a.scriptsGzipBase64}),'Descargar scripts de efectos'],[a=>a.scriptSources,'Descargar índice de scripts']]){
+  if(!getAsset(assets))continue;const button=node('button',label);button.type='button';button.onclick=()=>{const asset=getAsset(W.YGOUniversalBackend?.sourceAssets?.() || assets);return download(asset,asset.filename||asset.file);};details.append(button);
  }
  const licenses=node('details');licenses.append(node('summary','Textos originales de licencia'));
  for(const [filename,text]of Object.entries(build.notices||{})){const pre=node('pre',filename+'\n'+text);pre.style.cssText='white-space:pre-wrap;max-height:200px;overflow:auto';licenses.append(pre);}details.append(licenses);section.append(details);
@@ -51,14 +51,14 @@ function render(result){
  host.append(node('p',lines.length+' jugadas verificadas dentro del presupuesto. La clasificación compara los resultados explorados; no acredita la mejor jugada global ni una tasa de victoria.'));
  const scope=result.scope||{};
  host.append(node('p','Escenario de práctica: primer turno propio, sin mano ni campo rival y sin respuestas rivales. El orden inicial declarado es una muestra concreta; otros órdenes pueden producir resultados distintos.'));
- host.append(node('p','Esta edición usa versiones fijas de datos y efectos para el motor general. Las actualizaciones del catálogo todavía no actualizan estos scripts de reglas.'));
+ host.append(node('p','El motor general actualiza sus datos y efectos como un paquete compatible. Una revisión del catálogo de búsqueda por sí sola no instala reglas nuevas.'));
  if(!lines.length)host.append(node('p','No se obtuvo una jugada completa y reproducible con estos límites. Esto no demuestra que la baraja carezca de jugadas legales.'));
  if(result.coverage){const details=node('details');details.append(node('summary','Alcance y límites de la exploración'),node('pre',JSON.stringify({scope,coverage:result.coverage,stats:result.stats},null,2)));host.append(details);}
  lines.slice(0,5).forEach((line,index)=>trace(host,line,index));
 }
 async function run(options={}){
  if(await ready===false)throw Error('El panel de exploración no está disponible.');if(state.busy||W.YGOComboWorkbench.isBusy)throw Error('Termina o cancela la exploración actual antes de iniciar otra.');
- if(W.YGOUpdates?.isPublishing===true)throw Error('Espera a que termine la revisión de datos.');
+ if(W.YGOUpdates?.isPublishing===true||W.YGOUniversalRulesUpdater?.isPublishing===true)throw Error('Espera a que termine la revisión de datos y reglas.');
  const engine=backend(),spec=copy(input());
  if(options.spec!==undefined&&json(options.spec)!==json(spec))throw Error('Importa primero el escenario para que la mano y el orden visibles coincidan con la búsqueda.');
  const startInput=inputKey();invalidate();
@@ -93,11 +93,27 @@ function install(){
  const start=node('button','Explorar con motor general'),stop=node('button','Detener motor general');start.id='ygoUniversalStart';stop.id='ygoUniversalStop';start.type=stop.type='button';stop.disabled=true;controls.append(label,start,stop);section.append(controls);
  const status=node('p'),results=node('div');status.id='ygoUniversalStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');results.id='ygoUniversalResults';section.append(status,results);host.append(section);
  installSources(section);
+ installRulesUpdates(section);
  start.onclick=()=>{run().catch(error=>message('No completado: '+String(error?.message||error)));};stop.onclick=cancel;goal.onchange=()=>invalidate('Prioridad modificada. Vuelve a explorar.');
  const check=()=>{if(state.search&&!current())invalidate('La baraja, la mano, el formato o las reglas cambiaron. Vuelve a explorar.');else if(state.busy){try{if(W.YGOUpdates?.isPublishing===true||state.activeInputKey!==inputKey()||state.activeBindingKey!==null&&state.activeBindingKey!==bindingKey())invalidate('El escenario cambió durante la exploración.');}catch(_){invalidate('El escenario cambió durante la exploración.');}}};
  for(const event of ['ygo-ui-state-updated','ygo-catalog-updated','ygo-format-snapshot-updated','ygo-updates-status','ygo-universal-binding-updated'])W.addEventListener(event,check);
  for(const event of ['ygo-combo-results-invalidated','ygo-combo-scenario-updated','ygo-combo-goal-updated','ygo-combo-workbench-updated'])W.addEventListener(event,()=>invalidate());
  message(W.YGOUniversalBackend?'Listo para explorar una mano y un orden declarados.':'Este archivo no incorpora todavía el motor general.');resolveReady(true);
+}
+function installRulesUpdates(section){
+ const updater=W.YGOUniversalRulesUpdater;if(!updater)return;
+ const details=node('details');details.id='ygoNativeRulesUpdates';details.append(node('summary','Actualización de datos y efectos'));
+ const automatic=node('input');automatic.type='checkbox';automatic.id='ygoNativeRulesAutomatic';const label=node('label',' Revisar paquetes compatibles automáticamente');label.prepend(automatic);details.append(label);
+ details.append(node('p','Los paquetes incluyen datos, efectos e índice de fuentes. Se comprueban su integridad, compatibilidad y tres escenarios de reglas antes de activarse. Se puede volver a la versión anterior. Cambiar el núcleo requiere otro HTML. La revisión automática necesita conexión y un paquete publicado en el repositorio.'));
+ const check=node('button','Buscar y aplicar actualización'),rollback=node('button','Volver a reglas anteriores'),cancel=node('button','Cancelar revisión'),file=node('input'),status=node('p');
+ check.type=rollback.type=cancel.type='button';check.id='ygoNativeRulesCheck';rollback.id='ygoNativeRulesRollback';cancel.id='ygoNativeRulesCancel';file.type='file';file.accept='.json,application/json';file.id='ygoNativeRulesImport';status.id='ygoNativeRulesStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ const importLabel=node('label','Importar paquete completo de reglas ');importLabel.append(file);details.append(check,rollback,cancel,importLabel,status);section.append(details);
+ const labels={EMBEDDED_RULES:'Usando las reglas incluidas en este HTML.',RULES_INSTALLED:'Datos y efectos actualizados y verificados.',RULES_RESTORED:'Paquete guardado restaurado y verificado.',RULES_ROLLED_BACK:'Versión anterior de reglas restaurada.',RULES_FEED_NOT_PUBLISHED:'Todavía no hay un paquete de reglas publicado en el canal de actualización.',RULES_ANALYSIS_BUSY:'Termina la exploración actual antes de actualizar.',RULES_NEW_HTML_REQUIRED:'Esta actualización necesita una versión nueva del HTML.',RULES_RECOVERY_CONFLICT:'Otra pestaña cambió las reglas guardadas. Reabre el HTML para recuperar el estado actual.'};
+ const paint=()=>{const value=updater.status();automatic.checked=value.automatic;for(const element of [automatic,check,rollback,file])element.disabled=value.busy;cancel.disabled=!value.busy;status.textContent=(labels[value.status] || value.status)+(value.sequence?' · paquete '+value.sequence:'')+(value.lastError?' · '+value.lastError:'');};
+ const run=async work=>{try{await work();}catch(error){status.textContent='No completado: '+String(error.message||error);}finally{paint();}};
+ check.onclick=()=>run(()=>updater.check({install:true}));rollback.onclick=()=>run(()=>updater.rollback());cancel.onclick=()=>updater.cancel();automatic.onchange=()=>run(()=>updater.configure({automatic:automatic.checked}));
+ file.onchange=()=>run(async()=>{const chosen=file.files[0];if(!chosen)return;try{if(chosen.size>32*1024*1024)throw Error('El paquete supera 32 MB.');const bytes=new Uint8Array(await chosen.arrayBuffer()),packet=W.YGOUniversalRulesValidation.parse(bytes);await updater.apply({packet});}finally{file.value='';}});
+ W.addEventListener('ygo-native-rules-status',paint);updater.ready.then(paint);paint();
 }
 W.YGOUniversalWorkbench=Object.freeze({ready,run,cancel,get isBusy(){return state.busy;},get lastSearch(){return current()?copy(state.search):null;},report:()=>({schema:'ygo-universal-workbench/v1',search:current()?copy(state.search):null,competitiveScore:null,certified:false,globalOptimalityProven:false})});
 async function init(){try{if(await W.YGOComboWorkbench.ready===false)throw Error('CAUSAL_WORKBENCH_UNAVAILABLE');install();}catch(error){console.error('UNIVERSAL_WORKBENCH_INIT',error);resolveReady(false);}}

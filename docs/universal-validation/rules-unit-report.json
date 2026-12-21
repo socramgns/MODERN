@@ -1,0 +1,156 @@
+{
+  "schema": "ygo-native-rules-unit-tests/v1",
+  "pass": true,
+  "count": 29,
+  "checks": [
+    {
+      "name": "Real complete data, Lua and source-index pack validates",
+      "pass": true,
+      "milliseconds": 3210
+    },
+    {
+      "name": "Core and SDK changes require a new HTML",
+      "pass": true,
+      "milliseconds": 3
+    },
+    {
+      "name": "Corrupt compressed data is rejected before Lua parsing",
+      "pass": true,
+      "milliseconds": 3
+    },
+    {
+      "name": "Unsafe JSON keys and invalid UTF-8 fail closed",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Fixed provider pins all three resources to one immutable commit",
+      "pass": true,
+      "milliseconds": 38
+    },
+    {
+      "name": "Partial and oversized downloads cannot be installed",
+      "pass": true,
+      "milliseconds": 24
+    },
+    {
+      "name": "Candidate tampering and immutable manifest drift are rejected",
+      "pass": true,
+      "milliseconds": 2
+    },
+    {
+      "name": "Release downgrade and same-sequence binding conflict are rejected",
+      "pass": true,
+      "milliseconds": 1
+    },
+    {
+      "name": "Redirects are never accepted as package provenance",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Unpublished feed returns no available update",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Cancellation returns no candidate or downloaded files",
+      "pass": true,
+      "milliseconds": 2
+    },
+    {
+      "name": "Preparation and probe complete before durable write and activation",
+      "pass": true,
+      "milliseconds": 2
+    },
+    {
+      "name": "Native-probe failure leaves memory and persistence unchanged",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Quota failure never activates a prepared worker",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Competing tab write is retained and candidate is discarded",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Activation failure restores exact prior payload, history and metadata",
+      "pass": true,
+      "milliseconds": 1
+    },
+    {
+      "name": "Failed compensation does not overwrite a later writer",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Rollback retains sequence floor and prevents silent reinstallation",
+      "pass": true,
+      "milliseconds": 1
+    },
+    {
+      "name": "Another tab rollback cannot lower the durable sequence floor",
+      "pass": true,
+      "milliseconds": 1
+    },
+    {
+      "name": "Reload repeats preparation instead of trusting a stored pass flag",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Restoration discards an old candidate when another tab replaces its record",
+      "pass": true,
+      "milliseconds": 1
+    },
+    {
+      "name": "A failed post-preparation storage read disposes the candidate worker",
+      "pass": true,
+      "milliseconds": 1
+    },
+    {
+      "name": "A stale tab cannot roll back a newly installed durable version",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Settings persist without rotating rule history",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "An install preserves another tab latest automatic=false setting",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "An automatic run reads current durable settings before any network request",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Busy operation and cancellation cannot commit a prepared candidate",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "A new analysis started during preparation postpones publication",
+      "pass": true,
+      "milliseconds": 0
+    },
+    {
+      "name": "Six-hour scheduler respects connectivity, idle state, settings and closure",
+      "pass": true,
+      "milliseconds": 3
+    }
+  ],
+  "realNativeExecution": false,
+  "realSourcePacksValidated": true,
+  "persistenceCasesUseModelStoreAndBackend": true,
+  "externalNetworkRequests": false
+}

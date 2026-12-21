@@ -65,13 +65,13 @@
  function deckKey(deck){return stable(Object.fromEntries(['main','extra','side'].map(zone=>[zone,arr(deck?.[zone]).map(row=>[Number(row.id??row.cardId),Number(row.qty??1)]).sort((a,b)=>a[0]-b[0])])));}
  function worldContext(spec){
   const profile=W.BANLIST_PROFILES?.[format(spec?.context?.format)];
-  return stable({publishing:W.YGOUpdates?.isPublishing===true,modelBuild:W.YGO_BUILD_MANIFEST?.buildId??null,catalogue:W.YGO_CATALOG_MANIFEST?.cardsSha256??null,baseCatalogue:W.YGO_BUILD_MANIFEST?.catalogSha256??null,contextVersion:W.YGOUIState?.contextVersion??null,activeFormat:W.YGOAlpha973?.activeFormatKey?.()??W.__YGO_ACTIVE_BAN_KEY??null,banlist:profile?{date:profile.date??null,data:profile.data??[]}:null,deck:W.deckState?deckKey(W.deckState):null});
+  return stable({publishing:W.YGOUpdates?.isPublishing===true,publishingRules:W.YGOUniversalRulesUpdater?.isPublishing===true,modelBuild:W.YGO_BUILD_MANIFEST?.buildId??null,catalogue:W.YGO_CATALOG_MANIFEST?.cardsSha256??null,baseCatalogue:W.YGO_BUILD_MANIFEST?.catalogSha256??null,contextVersion:W.YGOUIState?.contextVersion??null,activeFormat:W.YGOAlpha973?.activeFormatKey?.()??W.__YGO_ACTIVE_BAN_KEY??null,banlist:profile?{date:profile.date??null,data:profile.data??[]}:null,deck:W.deckState?deckKey(W.deckState):null});
  }
  function capture(chosen,request,extraCurrent){
   const specKey=stable(request.spec),worldKey=worldContext(request.spec),bindingKey=signature(chosen.binding),capabilityKey=stable(chosen.capabilities);
   const check=()=>{
    if(request.signal?.aborted||request.options?.signal?.aborted||request.shouldCancel?.()||request.options?.shouldCancel?.())throw error('CANCELLED');
-   if(W.YGOUpdates?.isPublishing===true||worldContext(request.spec)!==worldKey)throw error('ENGINE_CONTEXT_CHANGED');
+   if(W.YGOUpdates?.isPublishing===true||W.YGOUniversalRulesUpdater?.isPublishing===true||worldContext(request.spec)!==worldKey)throw error('ENGINE_CONTEXT_CHANGED');
    if(stable(request.spec)!==specKey)throw error('ENGINE_INPUT_CHANGED');
    if(signature(providerBinding(chosen.adapter))!==bindingKey||stable(providerCapabilities(chosen.adapter))!==capabilityKey)throw error('ENGINE_BINDING_CHANGED');
    if(extraCurrent&&!extraCurrent())throw error('ENGINE_INPUT_CHANGED');

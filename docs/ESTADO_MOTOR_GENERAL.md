@@ -21,6 +21,11 @@ esta integración ni se ha modificado la licencia global de la aplicación.
   Una búsqueda sin resultados conserva su incertidumbre.
 - Reproductores en los contenedores originales Alpha1285, con comprobación nueva
   antes de mostrar cada vídeo y descarte de contexto obsoleto.
+- Actualización conjunta de datos y Lua del motor: descarga desde un commit fijo,
+  comprobación del paquete completo, tres escenarios nativos con reproducciones
+  nuevas, guardado transaccional y sustitución del motor después de guardar.
+  Incluye importación de paquetes, restauración al reabrir, revisión automática
+  cada seis horas mientras la página está abierta y reversión de versión.
 - La puntuación competitiva permanece provisional.
 
 El modo nuevo es un escenario de práctica: primer turno TCG moderno, cinco cartas
@@ -31,11 +36,15 @@ pool oficial ni una fecha de legalidad.
 
 ## Trabajo que sigue abierto para el objetivo completo
 
-1. **Actualización conjunta de reglas y datos.** El catálogo existente sí tiene
-   actualizador; los scripts y el core nuevos están fijados. Falta producir,
-   distribuir y consumir paquetes compatibles de datos, scripts y core, con
-   comprobación de fuentes, sustitución atómica, pruebas previas y recuperación.
-   Descargar nuevas cartas por sí solo no programa sus efectos.
+1. **Publicación y mantenimiento del canal de reglas.** El generador de paquetes
+   y su consumidor están implementados. Todavía no se ha publicado un feed nativo
+   de producción: las pruebas del proveedor usan respuestas HTTP identificadas
+   expresamente como fixtures locales. Falta automatizar su producción, revisión
+   y publicación con fuentes nuevas, ampliar sus regresiones y coordinar la
+   versión del catálogo de interfaz con la de los datos del motor. Una revisión
+   del catálogo por sí sola no instala efectos. El actualizador de reglas admite
+   datos y Lua compatibles con el mismo core/SDK; cambiar el núcleo exige otro
+   HTML revisado, descargado y abierto por el usuario.
 2. **Escenarios generales.** Inicio segundo, campos declarados con historia
    acreditada, decisiones rivales obligatorias, búsqueda adversarial y varios
    turnos. El core debe seguir decidiendo legalidad; el buscador debe explorar y
@@ -69,14 +78,22 @@ python tools/build_universal_assets.py --db-dir /workspace/universal-research/ba
 python tests/universal_assets.py --pack-dir .cache/universal
 node tests/universal_core_native.mjs
 node tests/universal_core_search_native.mjs
+python tools/build_universal_rules_release.py --sequence 2
+node tests/universal_rules.cjs
 python tools/build_universal_sources.py
 python tools/build_universal_html.py --base /workspace/Analizador_YuGiOh_R37.html --source-archive .cache/universal/corresponding-source.tar.gz
 python tests/universal_html_browser.py
+python tests/universal_rules_browser.py
 ```
 
 El recibo `.receipt.json` acompaña al HTML y vincula su hash con el SDK, el core,
 los paquetes y los módulos fuente. El informe `.cache/universal/html-browser-report.json`
 indica el resultado de la integración, el HTML exacto probado y su modo de acceso.
+El informe `.cache/universal/rules-browser-report.json` distingue las instalaciones
+reales en IndexedDB y ejecuciones WASM de las respuestas de red simuladas. Un 404
+del canal de reglas se informa como canal todavía no publicado; no se presenta
+como una actualización instalada. La reversión conserva el límite de secuencia
+alcanzado y una pestaña obsoleta no puede pisar las versiones de otra pestaña.
 Chromium gestionado bloqueó `file://`; se prueba mediante HTTP local con solicitudes
 externas bloqueadas, sin cambiar la política del navegador. La apertura directa
 como archivo sigue pendiente de verificación en un navegador que la permita.

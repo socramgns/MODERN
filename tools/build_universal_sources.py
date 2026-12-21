@@ -38,6 +38,9 @@ LOCAL_SOURCES = (
     "src/app/universal-workbench.js",
     "src/app/reference-view.js", "src/app/advanced-workbench.js",
     "tools/build_universal_html.py",
+    "tools/build_universal_rules_release.py", "src/app/update-store.js",
+    "src/app/universal-rules-validation.js", "src/app/universal-rules-transport.js",
+    "src/app/universal-rules-updater.js", "src/app/universal-core-probe.js",
 )
 
 

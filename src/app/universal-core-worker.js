@@ -24,12 +24,17 @@
   if (assets) return {binding:assets.binding, cardCount:Object.keys(assets.cards).length};
   const wasm = await checked(decode64(input.wasmBase64),input.wasm,'core.sync.wasm');
   if (input.binding.coreHash !== input.wasm.sha256 || input.binding.cardDataHash !== input.manifest.cardDataHash || input.binding.scriptsCommit !== input.manifest.scriptsCommit || input.binding.scriptsManifestHash !== input.manifest.scriptsManifestHash) fail('NATIVE_BINDING_MISMATCH');
-  const [cards,scripts] = await Promise.all([unpack(input.cardDataGzipBase64,'card-data.json',input.manifest),unpack(input.scriptsGzipBase64,'scripts.json',input.manifest)]);
+  let cards,scripts;
+  if(input.release){
+   const packet={release:input.release,files:Object.fromEntries(YGOUniversalRulesValidation.names.map(name=>[name,decode64(input.rulesFiles[name])]))};
+   const validated=await YGOUniversalRulesValidation.unpack(packet,{currentBinding:input.requiredBinding});
+   cards=validated.cardDataPack;scripts=validated.scriptsPack;
+  }else [cards,scripts] = await Promise.all([unpack(input.cardDataGzipBase64,'card-data.json',input.manifest),unpack(input.scriptsGzipBase64,'scripts.json',input.manifest)]);
   for (const [alias,path] of Object.entries(scripts.aliases)) {
    if (typeof scripts.scriptsMap[path] !== 'string' || (Object.hasOwn(scripts.scriptsMap,alias) && scripts.scriptsMap[alias] !== scripts.scriptsMap[path])) fail('NATIVE_SCRIPT_ALIAS_COLLISION',alias);
    scripts.scriptsMap[alias] = scripts.scriptsMap[path];
   }
-  assets = {binding:input.binding, wasmBinary:wasm.buffer, cards:cards.cardDataMap, scripts:scripts.scriptsMap, primaryCards:cards.recordsBySource['cards.cdb']};
+  assets = {binding:input.binding, wasmBinary:wasm.buffer, cards:cards.cardDataMap, scripts:scripts.scriptsMap, primaryCards:cards.recordsBySource['cards.cdb'],updated:!!input.release};
   return {binding:assets.binding,cardCount:Object.keys(assets.cards).length,scriptCount:Object.keys(assets.scripts).length,networkUsed:false};
  }
  function physical(deck,zone) {
@@ -76,10 +81,11 @@
   if (kind === 'init') return initialize(payload);
   if (!assets) fail('NATIVE_WORKER_NOT_INITIALIZED');
   if (cancelled.has(id)) fail('CANCELLED');
+  if(kind==='probe')return YGOUniversalCoreProbe.run({sdk:YGOOCGCoreSDK,wasmBinary:assets.wasmBinary,cardDataMap:assets.cards,scriptsMap:assets.scripts,binding:assets.binding},dependencies);
   if (kind === 'search') {
    const result = await YGOUniversalCoreSearch.search({runtimeOptions:optionsFor(payload.spec),context:payload.spec.context,perspective:0,goal:payload.options.goal || 'resources',opponentPolicy:'pass-optional',limits:payload.options.limits,shouldCancel:()=>cancelled.has(id),onProgress:progress=>self.postMessage({id,kind:'progress',progress})},dependencies);
    for (const line of result.lines || []) { line.sourceSpec = payload.spec; line.backend='ocgcore';line.engineBinding=assets.binding; }
-   return {...result,backend:'ocgcore',engineBinding:assets.binding,scope:{...result.scope,format:'tcg',firstTurnOnly:true,opponent:'EMPTY_HAND_FIELD_AND_DECK_PASS_OPTIONAL',opponentDrawPerTurn:0,opponentDrawSuppression:'No opponent turn is part of the claimed first-turn scope',openingOrder:'EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT',officialPoolVerified:false,competitiveScore:'PROVISIONAL',automaticallyUpdatedRules:false}};
+   return {...result,backend:'ocgcore',engineBinding:assets.binding,scope:{...result.scope,format:'tcg',firstTurnOnly:true,opponent:'EMPTY_HAND_FIELD_AND_DECK_PASS_OPTIONAL',opponentDrawPerTurn:0,opponentDrawSuppression:'No opponent turn is part of the claimed first-turn scope',openingOrder:'EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT',officialPoolVerified:false,competitiveScore:'PROVISIONAL',automaticallyUpdatedRules:!!assets.updated}};
   }
   if (kind === 'replay') {
    const line=payload.line;
