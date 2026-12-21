@@ -1,0 +1,352 @@
+{
+  "schema": "ygo-universal-html-browser/v1",
+  "pass": true,
+  "html": "/workspace/MODERN-universal/dist/Analizador_YuGiOh_Desarrollo.html",
+  "htmlSha256": "39b6a93102684f1a044fa1d0bb32e457e2251c3b10ea55c35e10eb0a29f67bde",
+  "checks": [
+    {
+      "name": "Alpha1285 geometry unchanged at 1366",
+      "pass": true,
+      "detail": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0.0
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        ".top": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0.0
+        },
+        "#name": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        ".formats": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "#archetypeDropdown": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "#date": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        ".scoreHead": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "#composition": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "#catalog": {
+          "x": 0,
+          "y": 0.0,
+          "w": 0,
+          "h": 0
+        },
+        "#deckList": {
+          "x": 0,
+          "y": 0.0,
+          "w": 0,
+          "h": 0
+        },
+        "#comboWorkbench": {
+          "x": 0,
+          "y": 0.0,
+          "w": 0,
+          "h": 0.0
+        },
+        "#comboVisualTop5": {
+          "x": 0,
+          "y": 0.0,
+          "w": 0,
+          "h": 0.0
+        },
+        "#comboEndBoard": {
+          "x": 0,
+          "y": 0.0,
+          "w": 0,
+          "h": 0.0
+        }
+      }
+    },
+    {
+      "name": "Alpha1285 geometry unchanged at 390",
+      "pass": true,
+      "detail": {
+        ".app": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0.0
+        },
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        ".top": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0.0
+        },
+        "#name": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        ".formats": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "#archetypeDropdown": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "#date": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        ".scoreHead": {
+          "x": 0,
+          "y": 0,
+          "w": 0.0,
+          "h": 0
+        },
+        "#composition": {
+          "x": 0,
+          "y": 0,
+          "w": 0.0,
+          "h": 0
+        },
+        "#catalog": {
+          "x": 0,
+          "y": 0.0,
+          "w": 0,
+          "h": 0
+        },
+        "#deckList": {
+          "x": 0,
+          "y": 0.0,
+          "w": 0,
+          "h": 0
+        },
+        "#comboWorkbench": {
+          "x": 0,
+          "y": 0.0,
+          "w": 0,
+          "h": 0.0
+        },
+        "#comboVisualTop5": {
+          "x": 0,
+          "y": 0.0,
+          "w": 0,
+          "h": 0.0
+        },
+        "#comboEndBoard": {
+          "x": 0,
+          "y": 0.0,
+          "w": 0,
+          "h": 0.0
+        }
+      }
+    },
+    {
+      "name": "Embedded native worker loads without external network",
+      "pass": true,
+      "detail": {
+        "networkUsed": false,
+        "cardCount": 24563,
+        "scriptCount": 46091
+      }
+    },
+    {
+      "name": "Development controls stay under closed tools",
+      "pass": true
+    },
+    {
+      "name": "Existing deck importer remains functional",
+      "pass": true
+    },
+    {
+      "name": "Actual native search returns replayed lines in full HTML",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "status": "VERIFIED_LIMITED_LINES",
+        "candidateCount": 5,
+        "stats": {
+          "nodes": 171,
+          "enqueued": 201,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 17,
+          "skippedNoPlayOutcomes": 2,
+          "presentationDuplicates": 10,
+          "verifiedLines": 5,
+          "replayRejectedLines": 0,
+          "elapsedMs": 10372,
+          "verificationMs": 353
+        },
+        "issues": [],
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": false,
+          "exploredFrontierExhausted": false,
+          "stopReasons": [
+            "max-ms-search"
+          ],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        }
+      }
+    },
+    {
+      "name": "Freshly replayed native lines appear in original video containers",
+      "pass": true,
+      "detail": {
+        "count": 5,
+        "frames": [
+          {
+            "buttons": 4,
+            "hasFakeUid": false
+          },
+          {
+            "buttons": 4,
+            "hasFakeUid": false
+          },
+          {
+            "buttons": 4,
+            "hasFakeUid": false
+          },
+          {
+            "buttons": 4,
+            "hasFakeUid": false
+          },
+          {
+            "buttons": 4,
+            "hasFakeUid": false
+          }
+        ],
+        "native": "ocgcore"
+      }
+    },
+    {
+      "name": "Stored pass flag cannot hide forged metrics",
+      "pass": true,
+      "detail": "SEARCH_OUTCOME_MISMATCH"
+    },
+    {
+      "name": "Registered laboratory never executes a native line through the old engine",
+      "pass": true
+    },
+    {
+      "name": "Same-date restriction changes invalidate native results",
+      "pass": true
+    },
+    {
+      "name": "Included corresponding sources download with the advertised hash",
+      "pass": true
+    },
+    {
+      "name": "Existing Invoked search and replay remain functional",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "count": 2,
+        "proof": true
+      }
+    },
+    {
+      "name": "No uncaught page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "pageErrors": [],
+  "nativeSearch": {
+    "pass": true,
+    "status": "VERIFIED_LIMITED_LINES",
+    "candidateCount": 5,
+    "stats": {
+      "nodes": 171,
+      "enqueued": 201,
+      "rejectedNativeResponses": 0,
+      "terminalCandidates": 17,
+      "skippedNoPlayOutcomes": 2,
+      "presentationDuplicates": 10,
+      "verifiedLines": 5,
+      "replayRejectedLines": 0,
+      "elapsedMs": 10372,
+      "verificationMs": 353
+    },
+    "issues": [],
+    "coverage": {
+      "globalOptimalityProven": false,
+      "universalCoverageProven": false,
+      "exhaustiveNativeCertificate": false,
+      "candidateEnumerationComplete": false,
+      "exploredFrontierExhausted": false,
+      "stopReasons": [
+        "max-ms-search"
+      ],
+      "gaps": [],
+      "gapCount": 0,
+      "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+      "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+      "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+      "presentationGroupingExclusions": [
+        "Hand/deck order; remaining card multisets are retained.",
+        "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+      ],
+      "internalStateFullyObservable": false
+    }
+  },
+  "deliveryMode": "LOCALHOST_HTTP_WITH_EXTERNAL_REQUESTS_BLOCKED",
+  "fileModeVerified": false,
+  "fileModeLimitation": "Managed Chromium rejected file URLs with ERR_BLOCKED_BY_ADMINISTRATOR; no browser policy was changed.",
+  "physicalDeviceTest": false,
+  "screenReaderTest": false
+}

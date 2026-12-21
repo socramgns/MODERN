@@ -1,0 +1,70 @@
+{
+  "schema": "ygo-general-core-sdk-v1",
+  "status": "LOCAL_PROTOTYPE_NOT_DISTRIBUTION_APPROVAL",
+  "wrapperPackage": "ocgcore-wasm",
+  "wrapperVersion": "0.1.7",
+  "wrapperSourceCommit": "70003ac4ffc55c32f4061d405a926a693ee2cc6a",
+  "coreSourceCommit": "1e3bcfd95560eea7bddd00ef79a13b247d9a6585",
+  "coreApi": [
+    11,
+    0
+  ],
+  "wrapperLicense": "MIT",
+  "coreLicense": "AGPL-3.0-or-later",
+  "cardScriptsLicense": "AGPL-3.0-or-later",
+  "applicationLicenseChanged": false,
+  "wasmSha256": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+  "patches": [
+    {
+      "path": "sdk/src/index.ts",
+      "originalSha256": "1221d054fc1d2a84fad62fe3bfedcea31d7d0db9a6a6dbae5d1cc6000e4b3a75",
+      "patchedSha256": "0de7c8cf2e171f8e8a0b5f383361415f175ac04f52f7876ad2f2ab6bbaa455d0"
+    },
+    {
+      "path": "sdk/src/opcodes.ts",
+      "originalSha256": "682d366bebcc0a12b78ea3c1a9738a87fa5647c868a893c6fdddce7c12490aaa",
+      "patchedSha256": "a9a1f8d87698f4173a325a27e5112cbf06e8ccae990d3cf8469555641774e6aa"
+    },
+    {
+      "path": "sdk/src/responses.ts",
+      "originalSha256": "c86eba1b103ba1aaca4b08b5e8f7205d2440a2bb868a0641006eea8ec7365fe2",
+      "patchedSha256": "629d4651d301df0844be4a043a55d773f015c45f9e24c57ce2ae18b55c818b56"
+    },
+    {
+      "path": "sdk/src/queries.ts",
+      "originalSha256": "44f102cb6d44d894a00bbe68b53f32b8cbb5350badf5122c218139a3fbf1f4de",
+      "patchedSha256": "747aa925ba4b68c3100196dd324cd04952e26b34c6fada5a24b1796e95a8abc9"
+    }
+  ],
+  "patchSummary": [
+    "Require embedded synchronous WASM",
+    "Reject unknown and partially decoded engine messages",
+    "Disable unsafe Lua libraries",
+    "Release callback references after duel destruction",
+    "Fix native sort-response layout",
+    "Match native bitmask opcode semantics for type/race/attribute",
+    "Restore stack and release callbacks on failed duel creation",
+    "Restore stack on new-card and script-load failures",
+    "Make duel destruction idempotent",
+    "Resolve embedded browser IIFE WASM without external URL lookup",
+    "Preserve native ownership of setcode pointers (wrapper cardReaderDone frees after native copy)",
+    "Strict native query TLV parsing, signed values, query type and counter fields"
+  ],
+  "sdkArtifacts": {
+    "sdk.node.mjs": {
+      "bytes": 141035,
+      "sha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+    },
+    "sdk.browser.js": {
+      "bytes": 148557,
+      "sha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+    }
+  },
+  "setcodeOwnershipEvidence": {
+    "wrapperSource": "cpp/wasm.cpp:84-88",
+    "wrapperCommit": "70003ac4ffc55c32f4061d405a926a693ee2cc6a",
+    "coreSource": "duel.cpp:148-154",
+    "coreCommit": "1e3bcfd95560eea7bddd00ef79a13b247d9a6585",
+    "owner": "Wrapper cardReaderDone frees malloc buffer after native copies setcodes into per-duel card_data; pointers must not be cached"
+  }
+}

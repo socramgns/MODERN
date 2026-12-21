@@ -1,0 +1,105 @@
+/* General native-core controls share the existing, normally closed tools panel.
+ * A result belongs to the exact declared hand, order, format and engine assets.
+ * No stored replay boolean is sufficient for displaying a native video. */
+(()=>{'use strict';
+const W=window,D=document,$=id=>D.getElementById(id),copy=value=>structuredClone(value);
+const state={busy:false,controller:null,search:null,inputKey:null,bindingKey:null,activeInputKey:null,activeBindingKey:null,generation:0};
+let resolveReady;const ready=new Promise(resolve=>resolveReady=resolve);
+const json=value=>JSON.stringify(value,(_,item)=>typeof item==='bigint'?{$bigint:String(item)}:item&&typeof item==='object'&&!Array.isArray(item)?Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])):item);
+const node=(tag,text)=>{const value=D.createElement(tag);if(text!==undefined)value.textContent=String(text);return value;};
+const emit=()=>W.dispatchEvent(new CustomEvent('ygo-universal-workbench-updated'));
+function message(value){const target=$('ygoUniversalStatus');if(target)target.textContent=value;}
+function backend(){if(!W.YGOUniversalBackend)throw Error('El motor general no está disponible en este archivo.');return W.YGOUniversalBackend;}
+function input(){return W.YGOComboWorkbench.input();}
+function inputKey(){return json(input());}
+function bindingKey(){return json(backend().binding());}
+function current(){
+ if(!state.search||W.YGOUpdates?.isPublishing===true)return false;
+ try{return state.inputKey===inputKey()&&state.bindingKey===bindingKey();}catch(_){return false;}
+}
+function invalidate(text){
+ state.generation++;state.controller?.abort();const had=state.search!==null;
+ state.search=null;state.inputKey=null;state.bindingKey=null;
+ $('ygoUniversalResults')?.replaceChildren();if(text)message(text);if(had)emit();
+}
+function cancel(){state.controller?.abort();state.generation++;message('Cancelación solicitada; se descartan los resultados pendientes.');}
+function trace(parent,line,index){
+ const details=node('details'),summary=node('summary','Jugada '+(index+1)+' · decisiones y mensajes del motor'),pre=node('pre',JSON.stringify(line,(_,value)=>typeof value==='bigint'?String(value):value,2));
+ pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font-size:11px';details.append(summary,pre);parent.append(details);
+}
+function installSources(section){
+ const build=W.YGO_UNIVERSAL_BUILD,assets=W.YGO_UNIVERSAL_ASSETS;if(!build||!assets)return;
+ const details=node('details');details.append(node('summary','Versiones, licencias y fuentes del motor'),node('p','Motor y scripts de terceros: AGPL-3.0-or-later; wrapper: MIT. Esta copia está en desarrollo y conserva la licencia previa de la aplicación. La distribución conjunta requiere revisión; los datos técnicos no incluyen una licencia identificada en la captura.'));
+ details.append(node('p','Estos archivos contienen las fuentes del motor y los efectos usados en esta copia. No acreditan cobertura universal ni una actualización automática de reglas.'));
+ const download=async (asset,name)=>{
+  try{
+   const bytes=Uint8Array.from(atob(asset.base64),c=>c.charCodeAt(0));
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+   if(bytes.length!==asset.bytes||hash!==asset.sha256)throw Error('El archivo de fuentes no coincide con su recibo.');
+   const url=URL.createObjectURL(new Blob([bytes],{type:'application/gzip'})),link=node('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch(error){message('No se pudo descargar: '+String(error.message||error));}
+ };
+ for(const [asset,label]of [[assets.correspondingSource,'Descargar fuentes del motor'],[{filename:'scripts.json.gz',...assets.manifest.files['scripts.json.gz'],base64:assets.scriptsGzipBase64},'Descargar scripts de efectos'],[assets.scriptSources,'Descargar índice de scripts']]){
+  if(!asset)continue;const button=node('button',label);button.type='button';button.onclick=()=>download(asset,asset.filename||asset.file);details.append(button);
+ }
+ const licenses=node('details');licenses.append(node('summary','Textos originales de licencia'));
+ for(const [filename,text]of Object.entries(build.notices||{})){const pre=node('pre',filename+'\n'+text);pre.style.cssText='white-space:pre-wrap;max-height:200px;overflow:auto';licenses.append(pre);}details.append(licenses);section.append(details);
+}
+function render(result){
+ const host=$('ygoUniversalResults');if(!host)return;host.replaceChildren();
+ const lines=Array.isArray(result.lines)?result.lines:[];
+ host.append(node('p',lines.length+' jugadas verificadas dentro del presupuesto. La clasificación compara los resultados explorados; no acredita la mejor jugada global ni una tasa de victoria.'));
+ const scope=result.scope||{};
+ host.append(node('p','Escenario de práctica: primer turno propio, sin mano ni campo rival y sin respuestas rivales. El orden inicial declarado es una muestra concreta; otros órdenes pueden producir resultados distintos.'));
+ host.append(node('p','Esta edición usa versiones fijas de datos y efectos para el motor general. Las actualizaciones del catálogo todavía no actualizan estos scripts de reglas.'));
+ if(!lines.length)host.append(node('p','No se obtuvo una jugada completa y reproducible con estos límites. Esto no demuestra que la baraja carezca de jugadas legales.'));
+ if(result.coverage){const details=node('details');details.append(node('summary','Alcance y límites de la exploración'),node('pre',JSON.stringify({scope,coverage:result.coverage,stats:result.stats},null,2)));host.append(details);}
+ lines.slice(0,5).forEach((line,index)=>trace(host,line,index));
+}
+async function run(options={}){
+ if(await ready===false)throw Error('El panel de exploración no está disponible.');if(state.busy||W.YGOComboWorkbench.isBusy)throw Error('Termina o cancela la exploración actual antes de iniciar otra.');
+ if(W.YGOUpdates?.isPublishing===true)throw Error('Espera a que termine la revisión de datos.');
+ const engine=backend(),spec=copy(input());
+ if(options.spec!==undefined&&json(options.spec)!==json(spec))throw Error('Importa primero el escenario para que la mano y el orden visibles coincidan con la búsqueda.');
+ const startInput=inputKey();invalidate();
+ const generation=state.generation,controller=new AbortController();state.controller=controller;state.busy=true;state.activeInputKey=startInput;
+ const controls=[...$('ygoCausalWorkbench').querySelectorAll('button,input,select,textarea')].filter(element=>element.id!=='ygoUniversalStop');
+ const disabled=controls.map(element=>[element,element.disabled]);for(const element of controls)element.disabled=true;$('ygoUniversalStop').disabled=false;
+ message('Preparando el motor y comprobando los datos de reglas…');
+ try{
+  await engine.ready;
+  if(controller.signal.aborted||generation!==state.generation||inputKey()!==startInput)throw Error('CANCELLED_OR_STALE');
+  const startBinding=bindingKey();state.activeBindingKey=startBinding;
+  const result=await engine.search(spec,{...options,goal:options.goal||$('ygoUniversalGoal').value,signal:controller.signal,onProgress:value=>{if(generation===state.generation)message('Explorando jugadas: '+String(value.expanded??value.nodes??value.stats?.nodes??0)+' estados.');}});
+  if(controller.signal.aborted||generation!==state.generation||inputKey()!==startInput||bindingKey()!==startBinding||W.YGOUpdates?.isPublishing===true)throw Error('CANCELLED_OR_STALE');
+  if(result?.pass!==true){message('No completado: '+String(result?.status||'El motor rechazó la exploración.'));return result;}
+  state.inputKey=startInput;state.bindingKey=startBinding;state.search=copy(result);render(result);emit();
+  message('Exploración terminada: '+Math.min(5,Array.isArray(result.lines)?result.lines.length:0)+' jugadas verificadas. Las reproducciones se comprueban de nuevo antes de mostrarse.');return copy(result);
+ }catch(error){
+  const text=String(error?.message||error);if(generation===state.generation||controller.signal.aborted)message(text==='CANCELLED_OR_STALE'?'Resultado descartado por cancelación o cambio de escenario.':'No completado: '+text);
+  return{pass:false,status:controller.signal.aborted?'CANCELLED_OR_STALE':String(error?.code||text),lines:[]};
+ }finally{
+  for(const [element,value]of disabled)if(element.isConnected)element.disabled=value;
+  $('ygoUniversalStop').disabled=true;state.busy=false;state.activeInputKey=null;state.activeBindingKey=null;if(state.controller===controller)state.controller=null;
+ }
+}
+function install(){
+ const host=$('ygoCausalWorkbench');if(!host)throw Error('CAUSAL_PANEL_REQUIRED');
+ const section=node('section');section.id='ygoUniversalWorkbench';section.setAttribute('aria-label','Exploración con motor general');
+ section.append(node('h4','Exploración con motor general · en desarrollo'),node('p','Usa la baraja y la mano de los controles anteriores. Primero muestrea una mano y un orden inicial reproducibles. Se ejecutan los efectos mediante el motor de reglas; el alcance disponible se comprueba al iniciar.'));
+ const controls=node('div');controls.className='ygo-causal-inputs';
+ const label=node('label','Priorizar '),goal=node('select');goal.id='ygoUniversalGoal';
+ for(const [value,text]of [['resources','Campo y recursos observados'],['damage','Daño observado']]){const option=node('option',text);option.value=value;goal.append(option);}label.append(goal);
+ const start=node('button','Explorar con motor general'),stop=node('button','Detener motor general');start.id='ygoUniversalStart';stop.id='ygoUniversalStop';start.type=stop.type='button';stop.disabled=true;controls.append(label,start,stop);section.append(controls);
+ const status=node('p'),results=node('div');status.id='ygoUniversalStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');results.id='ygoUniversalResults';section.append(status,results);host.append(section);
+ installSources(section);
+ start.onclick=()=>{run().catch(error=>message('No completado: '+String(error?.message||error)));};stop.onclick=cancel;goal.onchange=()=>invalidate('Prioridad modificada. Vuelve a explorar.');
+ const check=()=>{if(state.search&&!current())invalidate('La baraja, la mano, el formato o las reglas cambiaron. Vuelve a explorar.');else if(state.busy){try{if(W.YGOUpdates?.isPublishing===true||state.activeInputKey!==inputKey()||state.activeBindingKey!==null&&state.activeBindingKey!==bindingKey())invalidate('El escenario cambió durante la exploración.');}catch(_){invalidate('El escenario cambió durante la exploración.');}}};
+ for(const event of ['ygo-ui-state-updated','ygo-catalog-updated','ygo-format-snapshot-updated','ygo-updates-status','ygo-universal-binding-updated'])W.addEventListener(event,check);
+ for(const event of ['ygo-combo-results-invalidated','ygo-combo-scenario-updated','ygo-combo-goal-updated','ygo-combo-workbench-updated'])W.addEventListener(event,()=>invalidate());
+ message(W.YGOUniversalBackend?'Listo para explorar una mano y un orden declarados.':'Este archivo no incorpora todavía el motor general.');resolveReady(true);
+}
+W.YGOUniversalWorkbench=Object.freeze({ready,run,cancel,get isBusy(){return state.busy;},get lastSearch(){return current()?copy(state.search):null;},report:()=>({schema:'ygo-universal-workbench/v1',search:current()?copy(state.search):null,competitiveScore:null,certified:false,globalOptimalityProven:false})});
+async function init(){try{if(await W.YGOComboWorkbench.ready===false)throw Error('CAUSAL_WORKBENCH_UNAVAILABLE');install();}catch(error){console.error('UNIVERSAL_WORKBENCH_INIT',error);resolveReady(false);}}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();

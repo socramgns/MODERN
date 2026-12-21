@@ -1,0 +1,44 @@
+{
+  "schema": "ygo-native-development-html/v1",
+  "buildId": "5c875f35047ca9401a858dca538560a389cfee7a1b113364eb6ad092ff883454",
+  "status": "LOCAL_DEVELOPMENT_NOT_A_STABLE_OR_UNIVERSAL_RELEASE",
+  "applicationLicenseChanged": false,
+  "published": false,
+  "baseRevision": "2026.12-stable.37",
+  "competitiveScore": "PROVISIONAL",
+  "automaticRuleUpdates": false,
+  "officialPoolVerified": false,
+  "notices": [
+    "LICENSE.wrapper.MIT.md",
+    "COPYING.core.AGPL-3.0",
+    "COPYING.scripts.AGPL-3.0"
+  ],
+  "correspondingSourceIncluded": true,
+  "baseHtmlSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+  "sources": {
+    "src/vendor/ocgcore/sdk.browser.js": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a",
+    "src/app/universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+    "src/app/universal-core-decisions.js": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+    "src/app/universal-core-search.js": "c9383e72bffa835a57cfdb960ab98ad626cce2c4028191e13f142f29e4558560",
+    "src/app/universal-core-worker.js": "13c69060e867f2b4377a162d42bd7d056c0e75abc5cb73b3d0b3a2040c71973d",
+    "src/app/engine-router.js": "61a00f7715f81c7cfbe619ff6de567ce1d95a21d392705c299f527b7bd50b394",
+    "src/app/universal-backend.js": "21237d4153f02cd46e01e9fa199051bc9039a02fea19f3cc49aafa35d934d4b7",
+    "src/app/universal-workbench.js": "e25cf6c9909620166353a939b9986ce76a91cc3f7110dad4baaabab774f0d575",
+    "src/app/reference-view.js": "1b9d378fb2f737eb98e858df7bb492f217a73d96d67fa72eab66c333ec3385fc",
+    "src/app/advanced-workbench.js": "ab56019e93210d71a41867d31b1727f5a090edc844e35285bbc6d69554d63bff"
+  },
+  "assetsManifestSha256": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+  "binding": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+    "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+  },
+  "builderSha256": "077de75b37e5d36f54f98a9e9f9ff9f50c366999f023d017f635064fc527de34",
+  "correspondingSourceSha256": "a24bbea5c003618aabd19dfb3d213112d9a3c37e4269a65a346e4b6552cad51f",
+  "htmlSha256": "39b6a93102684f1a044fa1d0bb32e457e2251c3b10ea55c35e10eb0a29f67bde",
+  "bytes": 31890775,
+  "output": "/workspace/MODERN-universal/dist/Analizador_YuGiOh_Desarrollo.html"
+}
