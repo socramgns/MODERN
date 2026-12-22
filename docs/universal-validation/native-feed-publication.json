@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-native-feed-publication/v1",
+  "published": true,
+  "repository": "socramgns/MODERN",
+  "branch": "actualizaciones/analizador-yugioh",
+  "commit": "ebdd32ca55c5345c7e1106478b4b2843e38c7c6d",
+  "sequence": 1000,
+  "baseCommit": "9f7aca57f3cff92786a0377397134c7fff581f98",
+  "applicationFilesPreserved": true,
+  "protectedApplicationBlobs": {
+    "Analizador_YuGiOh.html": "a8f3b398eaf36c799c18c5212f53cb88a704f0b0",
+    "app-version.json": "71effe47504621b353631dee93de698257ebe547"
+  },
+  "manifestSha256": "f2cbc4284431d118d8f1a0d2a8c0b167eb64f291eda65c75d0f7a82654a434e5",
+  "publishedPathsScope": "native-rules/ ONLY",
+  "liveBrowserCheckCount": 8,
+  "providerResponsesMocked": false,
+  "htmlSha256": "a9db5092923577bdb6e41d921779ebf00e02551f214b7b3d75bc117711320b70",
+  "publishedAfterHTMLBuild": true,
+  "universalCertified": false,
+  "competitiveScore": "PROVISIONAL"
+}

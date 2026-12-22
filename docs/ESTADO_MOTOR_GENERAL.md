@@ -1,8 +1,10 @@
 # Estado del motor general
 
 La base aceptada sigue siendo R37. La rama local `desarrollo/analizador-universal`
-añade un motor nativo dentro de un único HTML de desarrollo. No se ha publicado
-esta integración ni se ha modificado la licencia global de la aplicación.
+añade un motor nativo dentro de un único HTML de desarrollo. El HTML nuevo se
+entrega como archivo de desarrollo; su código no sustituye la publicación estable.
+El canal compatible de datos y Lua sí está publicado, con su fuente completa y
+avisos, sin cambiar la licencia global de la aplicación.
 
 ## Avance verificable
 
@@ -47,12 +49,14 @@ pool oficial ni una fecha de legalidad.
 
 ## Trabajo que sigue abierto para el objetivo completo
 
-1. **Publicación y mantenimiento del canal de reglas.** El generador de paquetes
-   y su consumidor están implementados. Todavía no se ha publicado un feed nativo
-   de producción: las pruebas del proveedor usan respuestas HTTP identificadas
-   expresamente como fixtures locales. Falta automatizar su producción, revisión
-   y publicación con fuentes nuevas, ampliar sus regresiones y coordinar la
-   versión del catálogo de interfaz con la de los datos del motor. Una revisión
+1. **Mantenimiento del canal de reglas.** El generador y el consumidor están
+   implementados, y el paquete inicial del canal real está publicado. Una prueba de navegador descargó
+   bytes reales por HTTPS, ejecutó las regresiones nativas, instaló el par completo
+   y lo restauró con las conexiones externas bloqueadas. Los tests de errores
+   siguen utilizando fixtures locales identificados como tales. Falta automatizar
+   la producción, revisión y publicación de nuevas revisiones upstream, ampliar
+   sus regresiones y coordinar la versión del catálogo de interfaz con la de los
+   datos del motor. Una revisión
    del catálogo por sí sola no instala efectos. El actualizador de reglas admite
    datos y Lua compatibles con el mismo core/SDK; cambiar el núcleo exige otro
    HTML revisado, descargado y abierto por el usuario.
@@ -73,7 +77,8 @@ pool oficial ni una fecha de legalidad.
    dispositivos físicos representativos, además de lectores de pantalla reales.
    Las pruebas virtuales no sustituyen estas últimas evidencias.
 6. **Distribución revisada.** Conservar fuentes y avisos AGPL del core/scripts y
-   resolver la situación de los datos técnicos antes de una publicación conjunta.
+   resolver la situación de los datos técnicos antes de publicar conjuntamente
+   el nuevo programa completo.
    El archivo incluye recursos de fuentes para facilitar esa revisión; prepararlos
    no constituye una aprobación de distribución ni relicencia toda la aplicación.
 
@@ -100,6 +105,7 @@ python tools/build_universal_html.py --base /workspace/Analizador_YuGiOh_R37.htm
 python tests/universal_html_browser.py
 python tests/universal_rules_browser.py
 python tests/universal_turn_browser.py
+python tests/universal_rules_live.py --commit ebdd32ca55c5345c7e1106478b4b2843e38c7c6d --sequence 1000
 ```
 
 El recibo `.receipt.json` acompaña al HTML y vincula su hash con el SDK, el core,
@@ -108,13 +114,22 @@ indica el resultado de la integración, el HTML exacto probado y su modo de acce
 El informe `.cache/universal/rules-browser-report.json` distingue las instalaciones
 reales en IndexedDB y ejecuciones WASM de las respuestas de red simuladas. Un 404
 del canal de reglas se informa como canal todavía no publicado; no se presenta
-como una actualización instalada. La reversión conserva el límite de secuencia
-alcanzado y una pestaña obsoleta no puede pisar las versiones de otra pestaña.
-Chromium gestionado bloqueó `file://`; se prueba mediante HTTP local con solicitudes
-externas bloqueadas, sin cambiar la política del navegador. La apertura directa
+como una actualización instalada. `.cache/universal/rules-live-report.json`
+comprueba el proveedor real, sin sustituir respuestas HTTP. La reversión conserva
+el límite de secuencia alcanzado y una pestaña obsoleta no puede pisar las versiones
+de otra pestaña. Chromium gestionado bloqueó `file://`; se prueba mediante HTTP
+local sin cambiar la política del navegador. Las pruebas de integración bloquean
+las conexiones externas; la prueba del canal real permite únicamente su API y
+los recursos del commit esperado. La apertura directa
 como archivo sigue pendiente de verificación en un navegador que la permita.
 
 El 90,625 % histórico significaba 29/32 criterios de una lista limitada de R37.
 No es un porcentaje del analizador universal. El porcentaje global sigue sin
 asignarse: falta un corpus representativo y criterios de aceptación globales que
 permitan medirlo sin mezclar registros de datos, efectos y pruebas manuales.
+
+La publicación inicial del canal ocurrió después de construir el HTML probado.
+Por eso su recibo conserva `nativeRulesFeedPublished:false` como estado al crear
+ese archivo; el evento posterior y su comprobación HTTPS están registrados en
+`docs/universal-validation/native-feed-publication.json` y `rules-live-report.json`.
+El cliente consulta el canal real en ejecución, sin depender de ese dato histórico.

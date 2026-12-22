@@ -1,0 +1,161 @@
+{
+  "schema": "ygo-native-rules-live-browser/v1",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Fresh client starts from embedded rules",
+      "pass": true
+    },
+    {
+      "name": "Real fixed provider downloads and installs the published packet",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "status": "RULES_INSTALLED",
+        "sequence": 1000,
+        "probe": {
+          "pass": true,
+          "checks": [
+            "DRAW_AND_RECOVERY",
+            "EMPTY_DECK_RESTRICTION",
+            "XYZ_MATERIALS"
+          ],
+          "freshReplays": 3,
+          "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+          "universalCertified": false
+        },
+        "durable": true
+      }
+    },
+    {
+      "name": "Real provider reference is pinned to the expected immutable commit",
+      "pass": true,
+      "detail": {
+        "repository": "socramgns/MODERN",
+        "commit": "ebdd32ca55c5345c7e1106478b4b2843e38c7c6d",
+        "immutable": true
+      }
+    },
+    {
+      "name": "Published bytes pass three actual native regressions and fresh replays",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "checks": [
+          "DRAW_AND_RECOVERY",
+          "EMPTY_DECK_RESTRICTION",
+          "XYZ_MATERIALS"
+        ],
+        "freshReplays": 3,
+        "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+        "universalCertified": false
+      }
+    },
+    {
+      "name": "Stored and active data and Lua bindings agree",
+      "pass": true
+    },
+    {
+      "name": "Installed production packet restores with all external requests blocked",
+      "pass": true,
+      "detail": {
+        "schema": "ygo-native-rules-status/v1",
+        "busy": false,
+        "isPublishing": false,
+        "automatic": false,
+        "status": "RULES_RESTORED",
+        "lastError": null,
+        "sequence": 1000,
+        "highWaterSequence": 1000,
+        "candidateSequence": null,
+        "revision": 3,
+        "coreUpdatesRequireNewHTML": true,
+        "officialPoolVerified": false
+      }
+    },
+    {
+      "name": "Actual provider resources were fetched without response fixtures",
+      "pass": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "htmlSha256": "a9db5092923577bdb6e41d921779ebf00e02551f214b7b3d75bc117711320b70",
+  "publicationCommit": "ebdd32ca55c5345c7e1106478b4b2843e38c7c6d",
+  "sequence": 1000,
+  "providerResponsesMocked": false,
+  "nativeEngineMocked": false,
+  "tlsVerificationDisabled": false,
+  "providerRequests": [
+    "https://api.github.com/repos/socramgns/MODERN/git/ref/heads/actualizaciones/analizador-yugioh",
+    "https://raw.githubusercontent.com/socramgns/MODERN/ebdd32ca55c5345c7e1106478b4b2843e38c7c6d/native-rules/manifest.json",
+    "https://raw.githubusercontent.com/socramgns/MODERN/ebdd32ca55c5345c7e1106478b4b2843e38c7c6d/native-rules/manifest.json",
+    "https://raw.githubusercontent.com/socramgns/MODERN/ebdd32ca55c5345c7e1106478b4b2843e38c7c6d/native-rules/card-data.json.gz",
+    "https://raw.githubusercontent.com/socramgns/MODERN/ebdd32ca55c5345c7e1106478b4b2843e38c7c6d/native-rules/scripts.json.gz",
+    "https://raw.githubusercontent.com/socramgns/MODERN/ebdd32ca55c5345c7e1106478b4b2843e38c7c6d/native-rules/script-sources.json.gz"
+  ],
+  "pageErrors": [],
+  "installation": {
+    "result": {
+      "pass": true,
+      "status": "RULES_INSTALLED",
+      "sequence": 1000,
+      "probe": {
+        "pass": true,
+        "checks": [
+          "DRAW_AND_RECOVERY",
+          "EMPTY_DECK_RESTRICTION",
+          "XYZ_MATERIALS"
+        ],
+        "freshReplays": 3,
+        "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+        "universalCertified": false
+      },
+      "durable": true
+    },
+    "status": {
+      "schema": "ygo-native-rules-status/v1",
+      "busy": false,
+      "isPublishing": false,
+      "automatic": true,
+      "status": "RULES_INSTALLED",
+      "lastError": null,
+      "sequence": 1000,
+      "highWaterSequence": 1000,
+      "candidateSequence": null,
+      "revision": 2,
+      "coreUpdatesRequireNewHTML": true,
+      "officialPoolVerified": false
+    },
+    "source": {
+      "repository": "socramgns/MODERN",
+      "commit": "ebdd32ca55c5345c7e1106478b4b2843e38c7c6d",
+      "immutable": true
+    },
+    "binding": {
+      "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+      "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+      "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+      "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+      "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+      "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+    },
+    "sequence": 1000,
+    "active": {
+      "sequence": 1000,
+      "binding": {
+        "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+        "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+        "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+        "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+        "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+        "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+      }
+    }
+  },
+  "deliveryMode": "LOCALHOST_HTML_AND_REAL_HTTPS_PROVIDER",
+  "fileModeVerified": false
+}
