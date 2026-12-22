@@ -65,6 +65,112 @@ def integer(value: object, field: str, low: int, high: int) -> int:
     return value
 
 
+def _keys(value: object, expected: set[str], field: str) -> dict:
+    if not isinstance(value, dict) or set(value) != expected:
+        raise ValueError(f"Invalid {field} fields")
+    return value
+
+
+def _hex(value: object, length: int, field: str) -> str:
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{" + str(length) + r"}", value):
+        raise ValueError(f"Invalid {field}")
+    return value
+
+
+def _script_path(value: object) -> str:
+    if not isinstance(value, str) or not re.fullmatch(r"(?:[A-Za-z0-9_-]+/)?[A-Za-z0-9_-]+\.lua", value):
+        raise ValueError(f"Invalid script source path: {value!r}")
+    pieces = value.split("/")
+    if len(pieces) == 2 and pieces[0] not in SCRIPT_DIRECTORIES:
+        raise ValueError(f"Unknown script source directory: {value}")
+    return value
+
+
+def _collision_policy(value: object) -> dict[str, tuple[str, ...]]:
+    if not isinstance(value, dict):
+        raise ValueError("Invalid script collision policy")
+    collisions = {}
+    for name, paths in value.items():
+        if _script_path(name) != name or "/" in name:
+            raise ValueError("Invalid script collision basename")
+        if not isinstance(paths, (list, tuple)) or len(paths) < 2:
+            raise ValueError("A collision must identify at least two paths")
+        checked = [_script_path(path) for path in paths]
+        if len(set(checked)) != len(checked) or any(path.split("/")[-1] != name for path in checked):
+            raise ValueError("Invalid paths in script collision policy")
+        collisions[name] = tuple(sorted(checked))
+    return {name: collisions[name] for name in sorted(collisions)}
+
+
+def default_source_lock() -> dict:
+    """Return fresh pin metadata; callers never receive the module's mutable maps."""
+    return {
+        "schema": "ygo-native-rules-source-lock/v1",
+        "databases": {
+            "repository": "https://github.com/ProjectIgnis/BabelCDB", "commit": DB_COMMIT,
+            "files": {name: {"bytes": size, "sha256": digest}
+                      for name, (size, digest) in DB_SOURCES.items()},
+        },
+        "scripts": {
+            "repository": "https://github.com/ProjectIgnis/CardScripts", "commit": SCRIPTS_COMMIT,
+            "aliasPolicy": ["ROOT_HELPERS", *SCRIPT_DIRECTORIES],
+            "duplicateBasenames": {name: list(paths) for name, paths in EXPECTED_SCRIPT_COLLISIONS.items()},
+        },
+    }
+
+
+def validate_source_lock(value: object) -> dict:
+    """Validate and detach an explicit source lock without changing default pins."""
+    _keys(value, {"schema", "databases", "scripts"}, "source lock")
+    if value["schema"] != "ygo-native-rules-source-lock/v1":
+        raise ValueError("Unsupported source lock schema")
+    databases = _keys(value["databases"], {"repository", "commit", "files"}, "database source")
+    scripts = _keys(value["scripts"], {"repository", "commit", "aliasPolicy", "duplicateBasenames"}, "script source")
+    if databases["repository"] != "https://github.com/ProjectIgnis/BabelCDB":
+        raise ValueError("Unapproved database repository")
+    if scripts["repository"] != "https://github.com/ProjectIgnis/CardScripts":
+        raise ValueError("Unapproved script repository")
+    db_commit = _hex(databases["commit"], 40, "database commit")
+    script_commit = _hex(scripts["commit"], 40, "script commit")
+    files = _keys(databases["files"], set(DB_SOURCES), "database file set")
+    checked_files = {}
+    for name in DB_SOURCES:
+        descriptor = _keys(files[name], {"bytes", "sha256"}, "database descriptor")
+        checked_files[name] = {
+            "bytes": integer(descriptor["bytes"], "database bytes", 1, 0x7fffffff),
+            "sha256": _hex(descriptor["sha256"], 64, "database SHA-256"),
+        }
+    policy = ["ROOT_HELPERS", *SCRIPT_DIRECTORIES]
+    if scripts["aliasPolicy"] != policy:
+        raise ValueError("Unapproved script alias priority")
+    collisions = _collision_policy(scripts["duplicateBasenames"])
+    return {
+        "schema": value["schema"],
+        "databases": {"repository": databases["repository"], "commit": db_commit, "files": checked_files},
+        "scripts": {"repository": scripts["repository"], "commit": script_commit,
+                    "aliasPolicy": policy, "duplicateBasenames": {name: list(paths) for name, paths in collisions.items()}},
+    }
+
+
+def load_source_lock(path: Path) -> dict:
+    def unique_object(pairs):
+        result = {}
+        for name, value in pairs:
+            if name in result:
+                raise ValueError("Duplicate source-lock JSON key: " + name)
+            result[name] = value
+        return result
+    return validate_source_lock(json.loads(Path(path).read_bytes(), object_pairs_hook=unique_object))
+
+
+def _source_lock(value: object = None) -> dict:
+    if value is None:
+        return default_source_lock()
+    if isinstance(value, (str, Path)):
+        return load_source_lock(Path(value))
+    return validate_source_lock(value)
+
+
 def unsigned_sqlite_word(value: object, field: str) -> int:
     """Interpret a SQLite signed 64-bit storage word without floating point."""
     return integer(value, field, -(1 << 63), U64) & U64
@@ -129,12 +235,16 @@ def select_cards(records_by_source: dict[str, dict]) -> tuple[dict, dict, list]:
     return selected, selected_source, resolutions
 
 
-def read_databases(directory: Path) -> tuple[dict, list]:
+def read_databases(directory: Path, source_lock=None) -> tuple[dict, list]:
+    lock = _source_lock(source_lock)["databases"]
+    db_commit = lock["commit"]
+    db_sources = lock["files"]
     present = {path.name for path in directory.glob("*.cdb")}
-    if present != set(DB_SOURCES):
-        raise ValueError(f"Pinned CDB file set differs: {sorted(present ^ set(DB_SOURCES))}")
+    if present != set(db_sources):
+        raise ValueError(f"Pinned CDB file set differs: {sorted(present ^ set(db_sources))}")
     records, sources = {}, []
-    for filename, (expected_bytes, expected_hash) in DB_SOURCES.items():
+    for filename, descriptor in db_sources.items():
+        expected_bytes, expected_hash = descriptor["bytes"], descriptor["sha256"]
         path = directory / filename
         if path.is_symlink():
             raise ValueError(f"Symlink CDB source: {filename}")
@@ -160,8 +270,8 @@ def read_databases(directory: Path) -> tuple[dict, list]:
             normalized[key] = record
         records[filename] = normalized
         sources.append({"file": filename, "bytes": len(content), "sha256": expected_hash,
-                        "records": len(rows), "commit": DB_COMMIT,
-                        "url": f"https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/{DB_COMMIT}/{filename}"})
+                        "records": len(rows), "commit": db_commit,
+                        "url": f"https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/{db_commit}/{filename}"})
     selected, selected_source, resolutions = select_cards(records)
     exclusions = [{"code": int(code), "source": selected_source[code],
                    "reason": "ZERO_CARD_TYPE", "runtimeUsable": False}
@@ -169,7 +279,7 @@ def read_databases(directory: Path) -> tuple[dict, list]:
                   if data["type"] == 0]
     runtime_cards = {code: data for code, data in selected.items() if data["type"] != 0}
     return {
-        "schema": "ygo-universal-card-data/v1", "sourceCommit": DB_COMMIT,
+        "schema": "ygo-universal-card-data/v1", "sourceCommit": db_commit,
         "authority": "SECONDARY_TECHNICAL_PROJECT_IGNIS",
         "cardDataMap": runtime_cards, "recordsBySource": records,
         "selectedSource": selected_source, "duplicateResolutions": resolutions,
@@ -185,15 +295,17 @@ def git(directory: Path, *args: str) -> bytes:
                           check=True, capture_output=True).stdout
 
 
-def script_aliases(paths: list[str]) -> tuple[dict, list]:
+def script_aliases(paths: list[str], expected_collisions=None) -> tuple[dict, list]:
+    reviewed = _collision_policy(EXPECTED_SCRIPT_COLLISIONS if expected_collisions is None else expected_collisions)
     candidates = {}
     for path in sorted(paths):
+        _script_path(path)
         pieces = path.split("/")
         if len(pieces) > 2 or (len(pieces) == 2 and pieces[0] not in SCRIPT_DIRECTORIES):
             raise ValueError(f"Unknown script source directory: {path}")
         candidates.setdefault(pieces[-1], []).append(path)
     found_collisions = {name: tuple(sorted(items)) for name, items in candidates.items() if len(items) > 1}
-    if found_collisions != EXPECTED_SCRIPT_COLLISIONS:
+    if found_collisions != reviewed:
         raise ValueError("Pinned script basename collisions differ from the reviewed policy")
     aliases, resolutions = {}, []
     def priority(path: str) -> int:
@@ -208,10 +320,12 @@ def script_aliases(paths: list[str]) -> tuple[dict, list]:
     return aliases, resolutions
 
 
-def read_scripts(directory: Path) -> tuple[dict, dict]:
+def read_scripts(directory: Path, source_lock=None) -> tuple[dict, dict]:
+    lock = _source_lock(source_lock)["scripts"]
+    scripts_commit = lock["commit"]
     if git(directory, "rev-parse", "--show-object-format").decode().strip() != "sha1":
         raise ValueError("Unexpected CardScripts git object format")
-    if git(directory, "rev-parse", "HEAD").decode().strip() != SCRIPTS_COMMIT:
+    if git(directory, "rev-parse", "HEAD").decode().strip() != scripts_commit:
         raise ValueError("CardScripts HEAD differs from the reviewed pin")
     if git(directory, "status", "--porcelain", "--untracked-files=all", "--", "*.lua", "COPYING", "README.md"):
         raise ValueError("CardScripts Lua, notice or licence has uncommitted changes")
@@ -246,14 +360,14 @@ def read_scripts(directory: Path) -> tuple[dict, dict]:
                       "gitBlob": entries[path]})
         if path.endswith(".lua"):
             scripts[path] = content.decode("utf-8", errors="strict")
-    aliases, resolutions = script_aliases(lua_paths)
+    aliases, resolutions = script_aliases(lua_paths, lock["duplicateBasenames"])
     # Keep each source exactly once. Consumers expand aliases into the same string references.
-    pack = {"schema": "ygo-universal-script-data/v1", "sourceCommit": SCRIPTS_COMMIT,
+    pack = {"schema": "ygo-universal-script-data/v1", "sourceCommit": scripts_commit,
             "scriptsMap": scripts, "aliases": aliases,
             "duplicateResolutions": resolutions,
             "aliasPolicy": ["ROOT_HELPERS", *SCRIPT_DIRECTORIES],
             "license": "AGPL-3.0-or-later"}
-    source_manifest = {"schema": "ygo-universal-script-sources/v1", "commit": SCRIPTS_COMMIT,
+    source_manifest = {"schema": "ygo-universal-script-sources/v1", "commit": scripts_commit,
                        "repository": "https://github.com/ProjectIgnis/CardScripts",
                        "files": files, "luaFiles": len(lua_paths),
                        "luaBytes": sum(item["bytes"] for item in files if item["path"].endswith(".lua")),
@@ -265,9 +379,11 @@ def artifact(name: str, data: bytes) -> dict:
     return {"file": name, "bytes": len(data), "sha256": sha256(data)}
 
 
-def build(db_directory: Path, scripts_directory: Path, output: Path) -> dict:
-    card_pack, db_sources = read_databases(db_directory)
-    script_pack, script_sources = read_scripts(scripts_directory)
+def build(db_directory: Path, scripts_directory: Path, output: Path, source_lock=None) -> dict:
+    lock = _source_lock(source_lock)
+    db_commit, scripts_commit = lock["databases"]["commit"], lock["scripts"]["commit"]
+    card_pack, db_sources = read_databases(db_directory, lock)
+    script_pack, script_sources = read_scripts(scripts_directory, lock)
     payloads = {"card-data.json": json_bytes(card_pack), "scripts.json": json_bytes(script_pack),
                 "script-sources.json": json_bytes(script_sources),
                 "COPYING.scripts.AGPL-3.0": (scripts_directory / "COPYING").read_bytes(),
@@ -277,11 +393,11 @@ def build(db_directory: Path, scripts_directory: Path, output: Path) -> dict:
     manifest = {
         "schema": "ygo-universal-assets/v1", "status": "LOCAL_PROTOTYPE_NOT_DISTRIBUTION_APPROVAL",
         "applicationLicenseChanged": False,
-        "cardDataCommit": DB_COMMIT, "scriptsCommit": SCRIPTS_COMMIT,
+        "cardDataCommit": db_commit, "scriptsCommit": scripts_commit,
         "cardDataHash": sha256(payloads["card-data.json"]),
         "scriptsManifestHash": sha256(payloads["script-sources.json"]),
         "sources": {"databases": db_sources,
-                    "scripts": {"repository": script_sources["repository"], "commit": SCRIPTS_COMMIT,
+                    "scripts": {"repository": script_sources["repository"], "commit": scripts_commit,
                                 "manifest": artifact("script-sources.json", payloads["script-sources.json"]) }},
         "counts": {"cardRecords": sum(item["records"] for item in db_sources),
                    "uniquePasscodes": len(card_pack["selectedSource"]),
@@ -294,10 +410,10 @@ def build(db_directory: Path, scripts_directory: Path, output: Path) -> dict:
         "files": {name: artifact(name, data) for name, data in sorted(payloads.items())},
         "licenses": {
             "scripts": {"spdx": "AGPL-3.0-or-later", "notice": "README.CardScripts.md",
-                        "text": "COPYING.scripts.AGPL-3.0", "sourceCommit": SCRIPTS_COMMIT},
+                        "text": "COPYING.scripts.AGPL-3.0", "sourceCommit": scripts_commit},
             "databases": {"status": "UNSPECIFIED_IN_REPOSITORY_SNAPSHOT",
                           "applicationLicenseInferred": False,
-                          "repository": "https://github.com/ProjectIgnis/BabelCDB", "sourceCommit": DB_COMMIT},
+                          "repository": "https://github.com/ProjectIgnis/BabelCDB", "sourceCommit": db_commit},
         },
         "limitations": ["No dated official card-pool or legality proof", "No competitive score calibration",
                         "Data/script source hashes do not establish all effects execute successfully",
@@ -324,8 +440,10 @@ def main() -> None:
     parser.add_argument("--db-dir", type=Path, required=True)
     parser.add_argument("--scripts-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=ROOT / ".cache" / "universal")
+    parser.add_argument("--source-lock", type=Path,
+                        help="Explicit immutable source pins; defaults to the original reviewed capture")
     args = parser.parse_args()
-    manifest = build(args.db_dir.resolve(), args.scripts_dir.resolve(), args.output.resolve())
+    manifest = build(args.db_dir.resolve(), args.scripts_dir.resolve(), args.output.resolve(), args.source_lock)
     print(json.dumps({"output": str(args.output.resolve()), "counts": manifest["counts"],
                       "cardDataHash": manifest["cardDataHash"],
                       "scriptsManifestHash": manifest["scriptsManifestHash"]}, ensure_ascii=False))

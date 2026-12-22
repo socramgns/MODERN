@@ -9,10 +9,22 @@ import zlib from 'node:zlib';
 import {createRequire} from 'node:module';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const require=createRequire(import.meta.url),R=require('../src/app/universal-core-runtime.js'),D=require('../src/app/universal-core-decisions.js'),S=require('../src/app/universal-core-search.js');
-const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),pack=path.join(root,'.cache/universal'),vendor=path.join(root,'src/vendor/ocgcore');
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),vendor=path.join(root,'src/vendor/ocgcore');
+const cli={};
+for(let i=2;i<process.argv.length;i++){
+ const flag=process.argv[i];
+ if(flag==='--help'||flag==='-h'){console.log('Usage: node tests/universal_core_perspective_native.mjs [--packs ASSET_DIRECTORY] [--report REPORT_JSON]');process.exit(0);}
+ assert(['--packs','--report'].includes(flag),'Unknown argument: '+flag);
+ const key=flag.slice(2),value=process.argv[++i];
+ assert(!Object.hasOwn(cli,key)&&value&&!value.startsWith('--'),'Expected one path for '+flag);
+ cli[key]=path.resolve(value);
+}
+const pack=cli.packs||path.join(root,'.cache/universal'),reportPath=cli.report||path.join(pack,'perspective-native-report.json');
+assert(fs.statSync(pack).isDirectory(),'Asset directory required');
+assert(!['manifest.json','manifest.sha256','card-data.json','scripts.json','script-sources.json','card-data.json.gz','scripts.json.gz','script-sources.json.gz'].some(name=>reportPath===path.join(pack,name))&&!reportPath.startsWith(vendor+path.sep),'Report must not overwrite engine inputs');
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const json=name=>JSON.parse(fs.readFileSync(path.join(pack,name)));
-const manifest=json('manifest.json'),cards=json('card-data.json'),scripts=json('scripts.json');
+const manifestBytes=fs.readFileSync(path.join(pack,'manifest.json')),manifest=JSON.parse(manifestBytes),cards=json('card-data.json'),scripts=json('scripts.json');
 assert.equal(sha(fs.readFileSync(path.join(pack,'card-data.json'))),manifest.cardDataHash);
 assert.equal(sha(fs.readFileSync(path.join(pack,'scripts.json'))),manifest.files['scripts.json'].sha256);
 const scriptMap={...scripts.scriptsMap};for(const [alias,target]of Object.entries(scripts.aliases))scriptMap[alias]=scriptMap[target];
@@ -93,5 +105,5 @@ await check('Real Ash Blossom choices pay their cost and branch into conditional
  const optional=await S.search({...request,opponentPolicy:'pass-optional'},{runtime:R,decisions:D,yieldControl:async()=>{}});
  assert(optional.pass);assert(optional.lines.every(line=>!line.decisions.some(d=>d.player===1&&d.response.type===8&&d.response.index!==null)));
 });
-const report={schema:'ygo-native-perspective-tests/v1',pass:true,checks,binding,freshFactories,nativeEngineMocked:false,protocolFixturesAreTournamentDecks:false};
-fs.writeFileSync(path.join(pack,'perspective-native-report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({pass:true,checks:checks.length,freshFactories}));
+const report={schema:'ygo-native-perspective-tests/v1',pass:true,checks,binding,assetManifestSha256:sha(manifestBytes),cardDataCommit:manifest.cardDataCommit,freshFactories,nativeEngineMocked:false,protocolFixturesAreTournamentDecks:false};
+fs.mkdirSync(path.dirname(reportPath),{recursive:true});fs.writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({pass:true,checks:checks.length,freshFactories,report:reportPath}));

@@ -217,13 +217,16 @@ def remote_commit(git):
 def previous_release(git, commit):
     git.run("fetch", "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules", "--no-auto-maintenance", "origin", commit, code="FEED_FETCH_FAILED")
     entries = {}
-    for record in git.run("ls-tree", "-rz", "--full-tree", commit).stdout.split(b"\0"):
+    # Inspect only the two paths owned by this publisher. Other channels may
+    # share this branch; their blobs, modes, trees and submodule references must
+    # survive untouched, without being interpreted as application files.
+    for record in git.run("ls-tree", "-z", "--full-tree", commit, "--", "app-version.json", HTML_PATH).stdout.split(b"\0"):
         if not record:
             continue
         header, name = record.split(b"\t", 1)
         mode, kind, digest = header.decode().split()
         name = name.decode("utf-8")
-        require(name in {"app-version.json", HTML_PATH, "README.md"} and mode == "100644" and kind == "blob", "UNEXPECTED_FEED_PATH")
+        require(name in {"app-version.json", HTML_PATH} and mode == "100644" and kind == "blob", "UNEXPECTED_FEED_PATH")
         entries[name] = digest
     require({"app-version.json", HTML_PATH} <= set(entries), "INCOMPLETE_FEED")
     require(int(git.text("cat-file", "-s", entries["app-version.json"])) <= 16384, "MANIFEST_TOO_LARGE")
@@ -256,9 +259,8 @@ def publish(root, source_commit, source_branch, dry_run=False, *, _transport_url
         git.run("init", "--bare", "--quiet")
         git.run("remote", "add", "origin", _transport_url or source_git.text("config", "--get", "remote.origin.url"))
         old_commit = remote_commit(git)
-        entries = {}
         if old_commit:
-            old, entries = previous_release(git, old_commit)
+            old, _entries = previous_release(git, old_commit)
             comparison = compare_revision(manifest["revision"], old["revision"])
             require(comparison >= 0, "OLDER_RELEASE")
             if comparison == 0:
@@ -266,21 +268,26 @@ def publish(root, source_commit, source_branch, dry_run=False, *, _transport_url
                 return {"pass": True, "status": "UP_TO_DATE", "dryRun": dry_run, "commit": old_commit,
                         "branch": FEED_BRANCH, "sourceCommit": source_commit, "revision": manifest["revision"]}
             require(manifest["buildId"] != old["buildId"], "BUILD_REVISION_MISMATCH")
-        git.run("read-tree", "--empty")
+        if old_commit:
+            git.run("read-tree", old_commit)
+        else:
+            git.run("read-tree", "--empty")
         published_manifest = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
         for name, data in [("app-version.json", published_manifest), (HTML_PATH, html)]:
             digest = git.text("hash-object", "-w", "--stdin", data=data)
             git.run("update-index", "--add", "--cacheinfo", "100644," + digest + "," + name)
-        if "README.md" in entries:
-            git.run("update-index", "--add", "--cacheinfo", "100644," + entries["README.md"] + ",README.md")
         tree = git.text("write-tree")
+        if old_commit:
+            changed = git.run("diff-tree", "--no-commit-id", "--no-renames", "--name-only", "-r", "-z", old_commit, tree).stdout.split(b"\0")
+            require(set(filter(None, changed)) <= {b"app-version.json", HTML_PATH.encode("utf-8")}, "UNRELATED_FEED_PATH_CHANGED")
         parents = ["-p", old_commit] if old_commit else []
         message = f"Publicar analizador {manifest['revision']}\n\nsourceCommit: {source_commit}\nsourceBranch: {source_branch}\n".encode()
         commit = git.text("commit-tree", tree, *parents, data=message)
         result = {"pass": True, "status": "DRY_RUN" if dry_run else "PUBLISHED", "dryRun": dry_run,
                   "commit": commit, "previousCommit": old_commit, "branch": FEED_BRANCH,
                   "sourceCommit": source_commit, "revision": manifest["revision"],
-                  "htmlSha256": manifest["htmlSha256"], "bytes": len(html), "files": sorted({"app-version.json", HTML_PATH} | ({"README.md"} & set(entries)))}
+                  "htmlSha256": manifest["htmlSha256"], "bytes": len(html),
+                  "files": sorted({"app-version.json", HTML_PATH}), "otherFeedPathsPreserved": True}
         if dry_run:
             return result
         if _before_push:

@@ -1,0 +1,61 @@
+{
+  "schema": "ygo-native-rules-source-lock/v1",
+  "databases": {
+    "repository": "https://github.com/ProjectIgnis/BabelCDB",
+    "commit": "b8268f3d719c358f7151892afddce82fb24a86a7",
+    "files": {
+      "cards.cdb": {
+        "bytes": 7995392,
+        "sha256": "5f140d33a3bdab654b7c8e9764d9c05e4eeba2aa51a692f823655e467edac5c8"
+      },
+      "cards-rush.cdb": {
+        "bytes": 1527808,
+        "sha256": "75ff2b3c2f2709a9bae88dd3507a9cbf59555c2bb568c1d347f3b40a96603419"
+      },
+      "cards-skills.cdb": {
+        "bytes": 136192,
+        "sha256": "4bb2e1ad111d780a9dc217e865c3a915c4a8ea6606ea60c7141646c0ed443009"
+      },
+      "cards-unofficial.cdb": {
+        "bytes": 2228224,
+        "sha256": "07293beb6d91706b9936d873769af97e668c38f53ec863eab1754bbdf388f47f"
+      },
+      "cards-skills-unofficial.cdb": {
+        "bytes": 13312,
+        "sha256": "d64bd027d347e3aa0bad2ab00af3d4749623542ab4323f5c1ce43593e674d933"
+      }
+    }
+  },
+  "scripts": {
+    "repository": "https://github.com/ProjectIgnis/CardScripts",
+    "commit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "aliasPolicy": [
+      "ROOT_HELPERS",
+      "official",
+      "pre-release",
+      "rush",
+      "skill",
+      "goat",
+      "pre-errata",
+      "unofficial"
+    ],
+    "duplicateBasenames": {
+      "c95200011.lua": [
+        "official/c95200011.lua",
+        "unofficial/c95200011.lua"
+      ],
+      "c95200012.lua": [
+        "official/c95200012.lua",
+        "unofficial/c95200012.lua"
+      ],
+      "c95200013.lua": [
+        "official/c95200013.lua",
+        "unofficial/c95200013.lua"
+      ],
+      "c95200102.lua": [
+        "official/c95200102.lua",
+        "unofficial/c95200102.lua"
+      ]
+    }
+  }
+}

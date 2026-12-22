@@ -1,0 +1,49 @@
+{
+  "applicationFilesPreserved": true,
+  "binding": {
+    "cardDataHash": "a89ab82a293981d6351de139c6a6f8f582f3a3438ef8cc5af96c49d554f25870",
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+    "scriptsCommit": "b6451e3ea8f8341b3518f622a77ed2799842b88c",
+    "scriptsManifestHash": "2d037962037037bff69cdd73cda2d51853addb7a7889050a53bec412fead89b6",
+    "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+  },
+  "branch": "actualizaciones/analizador-yugioh",
+  "commit": "32701e96952ce3d71e222409c8b57b58001aab88",
+  "dryRun": false,
+  "files": [
+    "native-rules/COPYING",
+    "native-rules/CardScripts-README.md",
+    "native-rules/README.md",
+    "native-rules/card-data.json.gz",
+    "native-rules/manifest.json",
+    "native-rules/script-sources.json.gz",
+    "native-rules/scripts.json.gz",
+    "native-rules/source-validation.json"
+  ],
+  "manifestSha256": "f1357a3ca66eb18d135b1bdb27a9f8c198b880fa0e993a2fe24b1d1f05b9fb2f",
+  "pass": true,
+  "previousCommit": "ebdd32ca55c5345c7e1106478b4b2843e38c7c6d",
+  "published": true,
+  "repository": "socramgns/MODERN",
+  "schema": "ygo-native-rules-publication/v1",
+  "sequence": 1001,
+  "status": "PUBLISHED",
+  "protectedApplicationBlobs": {
+    "Analizador_YuGiOh.html": "a8f3b398eaf36c799c18c5212f53cb88a704f0b0",
+    "app-version.json": "71effe47504621b353631dee93de698257ebe547"
+  },
+  "allObjectsOutsideNativePrefixPreserved": true,
+  "changedPaths": [
+    "native-rules/README.md",
+    "native-rules/card-data.json.gz",
+    "native-rules/manifest.json",
+    "native-rules/script-sources.json.gz",
+    "native-rules/scripts.json.gz",
+    "native-rules/source-validation.json"
+  ],
+  "automatedPublisherUsed": true,
+  "githubScheduledRunVerified": false,
+  "competitiveScore": "PROVISIONAL",
+  "universalCertified": false
+}

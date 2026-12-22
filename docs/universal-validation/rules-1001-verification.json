@@ -1,0 +1,87 @@
+{
+  "schema": "ygo-native-rules-verification/v1",
+  "pass": true,
+  "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+  "universalCertified": false,
+  "nativeEngineMocked": false,
+  "networkUsed": false,
+  "directory": ".cache/universal/automation-candidate/release",
+  "checks": [
+    {
+      "name": "Shipped WASM and Node/browser SDK artifacts match their source receipt",
+      "pass": true
+    },
+    {
+      "name": "Manifest requires the same embedded core, browser SDK and protocol",
+      "pass": true
+    },
+    {
+      "name": "All compressed bytes, complete source index, card records, aliases and notices validate",
+      "pass": true
+    },
+    {
+      "name": "Three actual native regressions and three independently created replays pass",
+      "pass": true
+    }
+  ],
+  "executedArtifacts": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdk.node.mjs": {
+      "bytes": 141035,
+      "sha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+    },
+    "sdk.browser.js": {
+      "bytes": 148557,
+      "sha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+    }
+  },
+  "manifestSha256": "f1357a3ca66eb18d135b1bdb27a9f8c198b880fa0e993a2fe24b1d1f05b9fb2f",
+  "binding": {
+    "cardDataHash": "a89ab82a293981d6351de139c6a6f8f582f3a3438ef8cc5af96c49d554f25870",
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+    "scriptsCommit": "b6451e3ea8f8341b3518f622a77ed2799842b88c",
+    "scriptsManifestHash": "2d037962037037bff69cdd73cda2d51853addb7a7889050a53bec412fead89b6",
+    "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+  },
+  "sequence": 1001,
+  "cardDataCommit": "816ab2181db0648482e90901ed74c1a5e43c30d6",
+  "files": {
+    "card-data.json.gz": {
+      "bytes": 2837558,
+      "sha256": "48fdbb922172084722e10f3587c63d73752fe8b24ed9581fd7725028d05b26f9"
+    },
+    "scripts.json.gz": {
+      "bytes": 7657365,
+      "sha256": "6647cd33dae3237896f2b95dae2782d344d822fb31fc21702913e0a249edba7d"
+    },
+    "script-sources.json.gz": {
+      "bytes": 1678552,
+      "sha256": "92c4ee6d2cb50490a1dc34857ddd3c8b7baec5c4f3f37c61f0f5438419cd7186"
+    }
+  },
+  "counts": {
+    "cardRecords": 24576,
+    "cardSourceCollisions": 0,
+    "luaBytes": 48057367,
+    "luaFiles": 23064,
+    "runtimeDataEntries": 24564,
+    "runtimeExclusions": 12,
+    "scriptAliases": 23035,
+    "scriptBasenameCollisions": 4,
+    "uniquePasscodes": 24576
+  },
+  "nativeProbe": {
+    "pass": true,
+    "checks": 3,
+    "checkNames": [
+      "DRAW_AND_RECOVERY",
+      "EMPTY_DECK_RESTRICTION",
+      "XYZ_MATERIALS"
+    ],
+    "freshReplays": 3,
+    "freshFactories": 6,
+    "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+    "universalCertified": false
+  }
+}

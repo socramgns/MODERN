@@ -94,7 +94,7 @@ class PublisherTests(unittest.TestCase):
         command(self.root, "switch", "--quiet", "-c", self.branch)
         self.write_release("2026.11-stable." + str(number))
 
-    def append_remote_commit(self, files):
+    def append_remote_commit(self, files, modes=None, gitlinks=None):
         # A separate writer uses plumbing, without touching the source checkout.
         git = publisher.Git(self.remote, {
             "GIT_INDEX_FILE": str(self.directory / "competitor.index"),
@@ -104,7 +104,9 @@ class PublisherTests(unittest.TestCase):
         git.run("read-tree", previous)
         for name, data in files.items():
             digest = git.text("hash-object", "-w", "--stdin", data=data)
-            git.run("update-index", "--add", "--cacheinfo", "100644," + digest + "," + name)
+            git.run("update-index", "--add", "--cacheinfo", (modes or {}).get(name, "100644") + "," + digest + "," + name)
+        for name, commit in (gitlinks or {}).items():
+            git.run("update-index", "--add", "--cacheinfo", "160000," + commit + "," + name)
         tree = git.text("write-tree")
         commit = git.text("commit-tree", tree, "-p", previous, data=b"Synthetic concurrent writer\n")
         git.run("update-ref", publisher.FEED_REF, commit, previous)
@@ -263,12 +265,51 @@ class PublisherTests(unittest.TestCase):
         hook.chmod(0o700)
         self.expect_error("FEED_PUSH_REJECTED")
 
-    def test_unknown_feed_files_are_refused_instead_of_deleted(self):
+    def test_native_rules_and_unrelated_git_objects_survive_application_publication(self):
         self.publish()
-        self.append_remote_commit({"unexpected.txt": b"Must not be deleted\n"})
+        other_files = {
+            "native-rules/manifest.json": b'{"schema":"synthetic-native-rule-fixture","sequence":1000}\n',
+            "native-rules/scripts.json.gz": b"\x1f\x8b\x00Synthetic compressed bytes\x00\xff",
+            "native-rules/COPYING": b"Synthetic licence notice must survive exactly\n",
+            "native-rules/nested/source-index.json": b"[1,2,3]\n",
+            "native-rules/source-link": b"nested/source-index.json",
+            "README.md": b"Shared feed documentation\n",
+            "unexpected.txt": b"Another publisher owns this file\n",
+            "tools/check.sh": b"#!/bin/sh\nexit 0\n",
+            "notes/line\nbreak.txt": b"Git paths need not fit a printed line\n",
+        }
+        self.append_remote_commit(other_files, modes={"tools/check.sh": "100755", "native-rules/source-link": "120000"},
+                                  gitlinks={"other-component": self.remote_commit()})
+        old = self.remote_commit()
+        old_native_tree = command(self.remote, "rev-parse", old + ":native-rules")
+        def unrelated_records(commit):
+            records = command(self.remote, "ls-tree", "-rz", "--full-tree", commit).split(b"\0")
+            return [record for record in records if record and record.split(b"\t", 1)[1]
+                    not in {publisher.HTML_PATH.encode(), b"app-version.json"}]
+        old_records = unrelated_records(old)
+        self.next_release(27)
+        before = self.snapshot()
+        dry = self.publish(dry_run=True)
+        self.assertEqual(dry["status"], "DRY_RUN")
+        self.assertTrue(dry["otherFeedPathsPreserved"])
+        self.assertEqual(self.remote_commit(), old)
+        self.assertEqual(self.snapshot(), before)
+        result = self.publish()
+        self.assertEqual(result["status"], "PUBLISHED")
+        self.assertEqual(unrelated_records(result["commit"]), old_records)
+        self.assertEqual(command(self.remote, "rev-parse", result["commit"] + ":native-rules"), old_native_tree)
+        for name, data in other_files.items():
+            self.assertEqual(self.remote_file(name), data)
+        self.assertEqual(command(self.remote, "diff-tree", "--no-commit-id", "--name-only", "-r", old, result["commit"]).decode().splitlines(),
+                         [publisher.HTML_PATH, "app-version.json"])
+        self.assertEqual(self.snapshot(), before)
+
+    def test_application_files_still_require_regular_blob_modes(self):
+        self.publish()
+        self.append_remote_commit({publisher.HTML_PATH: self.remote_file(publisher.HTML_PATH)},
+                                  modes={publisher.HTML_PATH: "120000"})
         self.next_release(27)
         self.expect_error("UNEXPECTED_FEED_PATH")
-        self.assertEqual(self.remote_file("unexpected.txt"), b"Must not be deleted\n")
 
     def test_corrupt_published_feed_is_rejected(self):
         self.publish()

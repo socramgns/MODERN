@@ -1,15 +1,19 @@
 # Estado del motor general
 
-La base aceptada sigue siendo R37. La rama local `desarrollo/analizador-universal`
+La base aceptada sigue siendo R37. La rama `desarrollo/analizador-universal`
 añade un motor nativo dentro de un único HTML de desarrollo. El HTML nuevo se
 entrega como archivo de desarrollo; su código no sustituye la publicación estable.
 El canal compatible de datos y Lua sí está publicado, con su fuente completa y
 avisos, sin cambiar la licencia global de la aplicación.
 
+El cierre del **proyecto completo** se controla en
+[OBJETIVO_UNIVERSAL.md](OBJETIVO_UNIVERSAL.md). Los avances de una revisión o
+suite no sustituyen esa aceptación global.
+
 ## Avance verificable
 
 - Motor WASM API 11.0, SDK corregido y fuentes de efectos Lua fijadas por commit.
-- 24.575 registros conservados con procedencia; 24.563 entradas tienen datos
+- Captura incorporada al HTML: 24.575 registros conservados con procedencia; 24.563 entradas tienen datos
   estructurales utilizables y 12 quedan excluidas por carecer de tipo de carta.
   Esas cifras **no son una medición de efectos comprobados**.
 - 23.060 archivos Lua con hashes y resolución explícita de nombres duplicados.
@@ -37,6 +41,11 @@ avisos, sin cambiar la licencia global de la aplicación.
   Incluye importación de paquetes, restauración al reabrir, revisión automática
   cada seis horas mientras la página está abierta y reversión de versión.
 - La puntuación competitiva permanece provisional.
+- Paquete real posterior **1001** publicado mediante el nuevo publicador:
+  24.564 entradas utilizables y 23.064 fuentes Lua. Los hashes y las pruebas están
+  en [el informe de publicación](universal-validation/native-feed-1001-publication.json).
+  El mismo HTML lo descargó y realizó análisis y reproducciones con ese paquete:
+  [20 comprobaciones reales](universal-validation/rules-live-1001-report.json).
 
 El modo nuevo explora el primer turno propio de un escenario TCG moderno,
 comenzando primero o segundo, con cinco cartas físicas y orden restante explícito.
@@ -49,14 +58,15 @@ pool oficial ni una fecha de legalidad.
 
 ## Trabajo que sigue abierto para el objetivo completo
 
-1. **Mantenimiento del canal de reglas.** El generador y el consumidor están
-   implementados, y el paquete inicial del canal real está publicado. Una prueba de navegador descargó
-   bytes reales por HTTPS, ejecutó las regresiones nativas, instaló el par completo
-   y lo restauró con las conexiones externas bloqueadas. Los tests de errores
-   siguen utilizando fixtures locales identificados como tales. Falta automatizar
-   la producción, revisión y publicación de nuevas revisiones upstream, ampliar
-   sus regresiones y coordinar la versión del catálogo de interfaz con la de los
-   datos del motor. Una revisión
+1. **Mantenimiento del canal de reglas.** La cadena de obtención de fuentes
+   inmutables, generación, validación y publicación está implementada y publicó
+   realmente la revisión 1001. El workflow programado está preparado, pero su
+   integración y ejecución en la rama predeterminada de GitHub siguen pendientes;
+   no se declara activo por existir el YAML. Los publicadores de aplicación y
+   reglas preservan ahora el canal ajeno en el código corregido. Ver
+   [automatización y evidencias](AUTOMATIZACION_REGLAS_NATIVAS.md).
+   Falta acreditar la ejecución programada, ampliar las regresiones y coordinar
+   la versión del catálogo de interfaz con la de los datos del motor. Una revisión
    del catálogo por sí sola no instala efectos. El actualizador de reglas admite
    datos y Lua compatibles con el mismo core/SDK; cambiar el núcleo exige otro
    HTML revisado, descargado y abierto por el usuario.
@@ -105,7 +115,7 @@ python tools/build_universal_html.py --base /workspace/Analizador_YuGiOh_R37.htm
 python tests/universal_html_browser.py
 python tests/universal_rules_browser.py
 python tests/universal_turn_browser.py
-python tests/universal_rules_live.py --commit ebdd32ca55c5345c7e1106478b4b2843e38c7c6d --sequence 1000
+python tests/universal_rules_live.py --commit 32701e96952ce3d71e222409c8b57b58001aab88 --sequence 1001
 ```
 
 El recibo `.receipt.json` acompaña al HTML y vincula su hash con el SDK, el core,

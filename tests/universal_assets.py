@@ -8,6 +8,7 @@ import importlib.util
 import json
 from pathlib import Path
 import sqlite3
+import subprocess
 import tempfile
 import unittest
 
@@ -132,6 +133,139 @@ class ConversionTests(unittest.TestCase):
             self.assertEqual([file.name for file in output.iterdir()], ["manifest.json"])
 
 
+class SourceLockTests(unittest.TestCase):
+    def test_checked_in_lock_matches_original_pins_and_is_detached(self):
+        original = assets.default_source_lock()
+        loaded = assets.load_source_lock(ROOT / "config/native-rules-sources.json")
+        self.assertEqual(loaded, original)
+        checked = assets.validate_source_lock(original)
+        checked["databases"]["files"]["cards.cdb"]["bytes"] = 1
+        checked["scripts"]["duplicateBasenames"]["c95200011.lua"].clear()
+        original["scripts"]["aliasPolicy"].clear()
+        self.assertEqual(assets.default_source_lock(), loaded)
+        self.assertEqual(assets.DB_SOURCES["cards.cdb"][0], loaded["databases"]["files"]["cards.cdb"]["bytes"])
+
+    def test_invalid_source_locks_fail_closed(self):
+        baseline = assets.default_source_lock()
+        changes = [
+            lambda x: x.update(schema="other/v1"),
+            lambda x: x.update(extra=True),
+            lambda x: x["databases"].update(repository="https://example.com/BabelCDB"),
+            lambda x: x["scripts"].update(repository="https://github.com/Other/CardScripts"),
+            lambda x: x["databases"].update(commit="A" * 40),
+            lambda x: x["scripts"].update(commit="f" * 39),
+            lambda x: x["databases"]["files"].pop("cards.cdb"),
+            lambda x: x["databases"]["files"].update({"../cards.cdb": {"bytes": 10, "sha256": "f" * 64}}),
+            lambda x: x["databases"]["files"]["cards.cdb"].update(bytes=True),
+            lambda x: x["databases"]["files"]["cards.cdb"].update(bytes=0),
+            lambda x: x["databases"]["files"]["cards.cdb"].update(sha256="z" * 64),
+            lambda x: x["databases"]["files"]["cards.cdb"].update(url="https://example.com/db"),
+            lambda x: x["scripts"].update(aliasPolicy=["ROOT_HELPERS", "unofficial", "official"]),
+            lambda x: x["scripts"].update(duplicateBasenames=[]),
+            lambda x: x["scripts"].update(duplicateBasenames={"c1.lua": ["official/c1.lua"]}),
+            lambda x: x["scripts"].update(duplicateBasenames={"c1.lua": ["official/c1.lua", "unknown/c1.lua"]}),
+            lambda x: x["scripts"].update(duplicateBasenames={"c1.lua": ["official/c1.lua", "../c1.lua"]}),
+            lambda x: x["scripts"].update(duplicateBasenames={"c1.lua": ["official/c1.lua", "unofficial/c2.lua"]}),
+            lambda x: x["scripts"].update(duplicateBasenames={"c1.lua": ["official/c1.lua", "official/c1.lua"]}),
+            lambda x: x["scripts"].update(duplicateBasenames={"official/c1.lua": ["official/c1.lua", "unofficial/c1.lua"]}),
+        ]
+        for index, change in enumerate(changes):
+            candidate = copy.deepcopy(baseline)
+            change(candidate)
+            with self.subTest(case=index), self.assertRaises(ValueError):
+                assets.validate_source_lock(candidate)
+        self.assertEqual(assets.default_source_lock(), baseline)
+
+    def test_duplicate_json_keys_are_rejected_at_every_depth(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lock.json"
+            for text in ['{"schema":"a","schema":"b"}', '{"databases":{"commit":"a","commit":"b"}}']:
+                path.write_text(text)
+                with self.assertRaisesRegex(ValueError, "Duplicate"):
+                    assets.load_source_lock(path)
+
+    def test_collision_policy_is_explicit_and_never_replaces_default(self):
+        paths = ["utility.lua", "official/c1.lua", "unofficial/c1.lua"]
+        policy = {"c1.lua": ["unofficial/c1.lua", "official/c1.lua"]}
+        original = copy.deepcopy(policy)
+        aliases, resolutions = assets.script_aliases(paths, policy)
+        self.assertEqual(aliases["c1.lua"], "official/c1.lua")
+        self.assertEqual(resolutions[0]["paths"], ["official/c1.lua", "unofficial/c1.lua"])
+        self.assertEqual(policy, original)
+        with self.assertRaisesRegex(ValueError, "collisions"):
+            assets.script_aliases(paths)
+        with self.assertRaises(ValueError):
+            assets.script_aliases(["utility.lua", "../escape.lua"], {})
+
+    def test_bad_lock_cannot_modify_previous_output(self):
+        lock = assets.default_source_lock()
+        lock["scripts"]["commit"] = "not a commit"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "output"
+            output.mkdir()
+            (output / "manifest.json").write_text("preserved")
+            with self.assertRaises(ValueError):
+                assets.build(root / "db", root / "scripts", output, lock)
+            self.assertEqual((output / "manifest.json").read_text(), "preserved")
+            self.assertEqual(len(list(output.iterdir())), 1)
+
+    def test_changed_pins_build_real_sqlite_and_git_sources_without_global_mutation(self):
+        baseline = assets.default_source_lock()
+        candidate = copy.deepcopy(baseline)
+        candidate["databases"]["commit"] = "a" * 40
+        candidate["scripts"]["duplicateBasenames"] = {}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            db, scripts, output = root / "db", root / "scripts", root / "output"
+            db.mkdir(); scripts.mkdir()
+            for index, name in enumerate(assets.DB_SOURCES):
+                path = db / name
+                with sqlite3.connect(path) as connection:
+                    connection.execute("CREATE TABLE datas (id INTEGER PRIMARY KEY,ot INTEGER,alias INTEGER,setcode INTEGER,type INTEGER,atk INTEGER,def INTEGER,level INTEGER,race INTEGER,attribute INTEGER,category INTEGER)")
+                    connection.execute("CREATE TABLE texts (id INTEGER PRIMARY KEY,name TEXT,desc TEXT)")
+                    record = row(code=100 + index)
+                    connection.execute("INSERT INTO datas VALUES (?,?,?,?,?,?,?,?,?,?,?)", record[:11])
+                    connection.execute("INSERT INTO texts VALUES (?,?,?)", (record[0], *record[11:]))
+                data = path.read_bytes()
+                candidate["databases"]["files"][name] = {"bytes": len(data), "sha256": assets.sha256(data)}
+            for name, text in {"constant.lua": "return 1\n", "utility.lua": "return 2\n",
+                               "unofficial/proc_unofficial.lua": "return 3\n",
+                               "COPYING": "Fixture licence text\n", "README.md": "Fixture source notice\n"}.items():
+                path = scripts / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text)
+            subprocess.run(["git", "init", "--quiet", "--template=", str(scripts)], check=True)
+            subprocess.run(["git", "-C", str(scripts), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(scripts), "-c", "user.name=Source fixture", "-c", "user.email=fixture@example.invalid",
+                            "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", "Source fixture"], check=True)
+            commit = subprocess.run(["git", "-C", str(scripts), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+            candidate["scripts"]["commit"] = commit
+            lock_path = root / "lock.json"
+            lock_path.write_bytes(assets.json_bytes(candidate))
+            manifest = assets.build(db, scripts, output, lock_path)
+            self.assertEqual(manifest["cardDataCommit"], "a" * 40)
+            self.assertEqual(manifest["scriptsCommit"], commit)
+            self.assertEqual(manifest["counts"]["runtimeDataEntries"], 5)
+            self.assertEqual(manifest["counts"]["luaFiles"], 3)
+            self.assertEqual(manifest["counts"]["scriptBasenameCollisions"], 0)
+            cards = json.loads((output / "card-data.json").read_bytes())
+            script_pack = json.loads((output / "scripts.json").read_bytes())
+            self.assertEqual(cards["sourceCommit"], "a" * 40)
+            self.assertEqual(script_pack["sourceCommit"], commit)
+            self.assertTrue(all(item["commit"] == "a" * 40 and "/" + "a" * 40 + "/" in item["url"]
+                                for item in manifest["sources"]["databases"]))
+            self.assertEqual(script_pack["aliases"]["proc_unofficial.lua"], "unofficial/proc_unofficial.lua")
+            self.assertEqual(assets.default_source_lock(), baseline)
+            # A correct size with a changed digest cannot reuse the accepted output.
+            damaged = copy.deepcopy(candidate)
+            damaged["databases"]["files"]["cards.cdb"]["sha256"] = "f" * 64
+            previous = (output / "manifest.json").read_bytes()
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                assets.build(db, scripts, output, damaged)
+            self.assertEqual((output / "manifest.json").read_bytes(), previous)
+
+
 def verify_built_pack(directory):
     manifest_bytes = (directory / "manifest.json").read_bytes()
     manifest = json.loads(manifest_bytes)
@@ -184,7 +318,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--pack-dir", type=Path)
     args, remaining = parser.parse_known_args()
-    suite = unittest.defaultTestLoader.loadTestsFromTestCase(ConversionTests)
+    suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(case)
+                               for case in (ConversionTests, SourceLockTests))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     if not result.wasSuccessful():
         raise SystemExit(1)

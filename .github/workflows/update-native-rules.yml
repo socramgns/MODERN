@@ -1,0 +1,113 @@
+name: Actualizar datos y efectos del motor
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: Consultar nuevas revisiones de las dos fuentes
+        type: boolean
+        default: true
+      publish:
+        description: Publicar el paquete después de todas las comprobaciones
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Comparte exclusión con el publicador de HTML; ambos conservan el otro canal.
+concurrency:
+  group: ygo-application-update-feed
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: >-
+      github.repository == 'socramgns/MODERN' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      YGO_REFRESH_SOURCES: ${{ github.event_name == 'schedule' || inputs.refresh }}
+      YGO_PUBLISH_PACKET: ${{ github.event_name == 'schedule' || inputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Comprobar construcción y preservación de ambos canales
+        run: |
+          python tests/universal_assets.py
+          python tests/native_rules_sources.py
+          python tests/publish_update_feed.py
+          python tests/native_rules_publish.py
+      - name: Fijar la revisión actual del canal
+        run: |
+          mkdir -p .cache/native-rules-job
+          git fetch --no-tags --depth=1 origin refs/heads/actualizaciones/analizador-yugioh
+          git show FETCH_HEAD:native-rules/manifest.json > .cache/native-rules-job/base-manifest.json
+      - name: Descargar fuentes inmutables y preparar el paquete
+        shell: bash
+        run: |
+          ygo_refresh_args=()
+          if [[ "$YGO_REFRESH_SOURCES" == 'true' ]]; then
+            ygo_refresh_args+=(--refresh)
+          fi
+          python tools/prepare_native_rules_update.py \
+            --work-dir .cache/native-rules-job/candidate \
+            --base-manifest .cache/native-rules-job/base-manifest.json \
+            "${ygo_refresh_args[@]}"
+      - name: Comprobar los bytes y ejecutar regresiones nativas y reproducciones
+        run: |
+          node tools/verify_universal_rules_release.mjs \
+            --directory .cache/native-rules-job/candidate/release \
+            --report .cache/native-rules-job/candidate/verification.json
+          node tests/universal_core_perspective_native.mjs \
+            --packs .cache/native-rules-job/candidate/assets \
+            --report .cache/native-rules-job/candidate/perspective-verification.json
+          python tests/universal_rules_release_verifier.py \
+            --directory .cache/native-rules-job/candidate/release
+      - name: Preparar la publicación y conservar el HTML estable
+        shell: bash
+        run: |
+          ygo_publish_args=()
+          if [[ "$YGO_PUBLISH_PACKET" == 'true' ]]; then
+            ygo_publish_args+=(--publish)
+          fi
+          python tools/publish_native_rules.py \
+            --directory .cache/native-rules-job/candidate/release \
+            --validation .cache/native-rules-job/candidate/verification.json \
+            --report .cache/native-rules-job/publication.json \
+            "${ygo_publish_args[@]}"
+      - name: Registrar lo ocurrido, sin presentar un plan como publicación
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path('.cache/native-rules-job')
+          rows = {}
+          for name, relative in [
+              ('preparacion', 'candidate/plan.json'),
+              ('regresiones', 'candidate/verification.json'),
+              ('segundo_turno_y_respuestas', 'candidate/perspective-verification.json'),
+              ('publicacion', 'publication.json'),
+          ]:
+              path = root / relative
+              rows[name] = json.loads(path.read_text()) if path.is_file() else {'pass': False, 'status': 'NOT_PRODUCED'}
+          summary = Path(os.environ['GITHUB_STEP_SUMMARY'])
+          summary.write_text('## Actualización de datos y efectos\n\n'
+              'La descarga cliente y la producción de paquetes se comprueban por separado. '
+              'Estas regresiones no certifican todas las cartas ni la cobertura universal.\n\n'
+              + '```json\n' + json.dumps(rows, ensure_ascii=False, indent=2) + '\n```\n')
+          PY
