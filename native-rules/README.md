@@ -1,11 +1,10 @@
-# Paquetes de datos y efectos del analizador
+# Datos y efectos compatibles del analizador
 
-Este canal contiene los datos y el texto fuente Lua de CardScripts para el motor nativo del HTML de desarrollo. El cliente obtiene un commit fijo, comprueba todos los recursos y ejecuta pruebas de reglas antes de guardar y activar el paquete completo.
+Este directorio contiene datos técnicos y fuentes Lua para el mismo núcleo y SDK del HTML.
+El cliente verifica los recursos completos y ejecuta tres regresiones nativas antes de instalarlos.
+Estas regresiones no certifican todos los efectos ni las cinco mejores jugadas posibles.
+La puntuación competitiva permanece provisional; no se certifica un pool oficial fechado.
 
-El paquete admite el mismo core y SDK indicados por su manifiesto. Actualizar JavaScript o WASM requiere un HTML nuevo; estos archivos no sustituyen el programa estable del directorio superior. La secuencia publicada es monotónica.
-
-`scripts.json.gz` contiene los archivos Lua completos en `scriptsMap`, con rutas originales y aliases explícitos. `script-sources.json.gz` identifica cada archivo y sus hashes. Los avisos originales están en `COPYING`, `CardScripts-README.md` y `manifest.json`. CardScripts se conserva bajo AGPL-3.0-or-later; esta publicación de componentes no modifica la licencia de la aplicación.
-
-Los datos proceden de BabelCDB y mantienen su procedencia en el recurso y manifiesto; la captura de ese repositorio no establece una licencia explícita de la base. Los registros técnicos y estos tests no certifican un pool oficial, legalidad fechada, todos los efectos ni puntuación competitiva.
-
-La revisión automática del cliente necesita la página abierta y conexión. Publicar este paquete no automatiza por sí solo la preparación y validación de nuevas revisiones upstream.
+`scripts.json.gz` contiene las fuentes Lua completas. `COPYING` y `CardScripts-README.md`
+conservan los avisos de origen. La licencia global de la aplicación no cambia.
+La procedencia y estado de los datos técnicos constan en el manifiesto de recursos.
