@@ -1,0 +1,64 @@
+{
+  "schema": "ygo-native-rules-publication-input/v1",
+  "sequence": 1000,
+  "applicationFilesChanged": false,
+  "applicationLicenseChanged": false,
+  "sourceApplicationCommit": "a8ef2c7c55822d73d024e5be59d44c0e3ca74e7f",
+  "sourceHTMLSha256": "a9db5092923577bdb6e41d921779ebf00e02551f214b7b3d75bc117711320b70",
+  "nativeBinding": {
+    "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+    "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+  },
+  "scope": "SAME_CORE_DATA_AND_COMPLETE_LUA_SOURCE_ONLY",
+  "validation": {
+    "htmlBrowserChecks": 13,
+    "rulesBrowserChecks": 20,
+    "turnBrowserChecks": 16,
+    "nativePerspectiveChecks": 4,
+    "liveFeedVerifiedAtPreparation": false,
+    "packetPrepublication": {
+      "schema": "ygo-native-feed-prepublication/v1",
+      "pass": true,
+      "sequence": 1000,
+      "probe": {
+        "pass": true,
+        "checks": [
+          "DRAW_AND_RECOVERY",
+          "EMPTY_DECK_RESTRICTION",
+          "XYZ_MATERIALS"
+        ],
+        "freshReplays": 3,
+        "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+        "universalCertified": false
+      },
+      "executedNodeSDKHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+      "requiredBrowserSDKHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a",
+      "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+      "browserPublicationNotYetPerformed": true
+    }
+  },
+  "assets": {
+    "card-data.json.gz": {
+      "bytes": 2837443,
+      "rawBytes": 19787310,
+      "rawSha256": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+      "sha256": "15743357fe1d8e5af3c935ce6d0e34ab82f3a112ed33f6f0c7a3766b1f4ef1d0"
+    },
+    "script-sources.json.gz": {
+      "bytes": 1678266,
+      "rawBytes": 4061499,
+      "rawSha256": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+      "sha256": "8acbc29cc4de7986374f07b5c96c3bd01d598ee5c23c744a1fac44aa721838e8"
+    },
+    "scripts.json.gz": {
+      "bytes": 7656301,
+      "rawBytes": 52253374,
+      "rawSha256": "975d2d8382fde566e4801a9df6700fb1f2730bbc96426ad8bd3b5eff3ddd4046",
+      "sha256": "8bd9cc2496a2f43ec6f73d01160cf0ba98b90d8f602e74ed76e16e9537dd08fa"
+    }
+  }
+}
