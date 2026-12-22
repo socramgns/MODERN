@@ -29,6 +29,13 @@ declarado, Ash ofrecida por el motor, reproducciones visuales y restauración
 posterior con conexiones externas bloqueadas. No utiliza fixtures del proveedor
 ni sustituye el motor. Sigue sin acreditar apertura mediante `file://`.
 
+Una copia limpia del commit `40726342379d6975c1d6e0c64283ded6e464c85b`, sin
+cachés previas, ejecutó los siete comandos de comprobación del workflow:
+73 pruebas Python aprobadas, el gate nativo y los cuatro escenarios adicionales.
+El [informe de ejecución local en frío](universal-validation/native-ci-cold-report.json)
+identifica los bytes copiados y cada código de salida. Esta evidencia local no
+equivale a una ejecución de GitHub Actions.
+
 ## Funcionamiento
 
 1. Reconstruye las revisiones actuales desde el manifiesto del canal. Un modo

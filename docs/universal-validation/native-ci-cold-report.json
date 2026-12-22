@@ -1,0 +1,135 @@
+{
+  "schema": "ygo-native-ci-cold-check/v1",
+  "localExecutionOnly": true,
+  "githubActionsExecuted": false,
+  "schedulerActiveVerified": false,
+  "cacheInitiallyAbsent": true,
+  "universalCacheInitiallyAbsent": true,
+  "sourceCommit": "40726342379d6975c1d6e0c64283ded6e464c85b",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "tests/universal_assets.py"
+      ],
+      "returncode": 0,
+      "pass": true,
+      "tests": 18,
+      "seconds": 0.117,
+      "log": ".cache/native-ci-check/1-universal_assets.log"
+    },
+    {
+      "command": [
+        "python",
+        "tests/native_rules_sources.py"
+      ],
+      "returncode": 0,
+      "pass": true,
+      "tests": 14,
+      "seconds": 0.482,
+      "log": ".cache/native-ci-check/2-native_rules_sources.log"
+    },
+    {
+      "command": [
+        "python",
+        "tests/publish_update_feed.py"
+      ],
+      "returncode": 0,
+      "pass": true,
+      "tests": 23,
+      "seconds": 2.723,
+      "log": ".cache/native-ci-check/3-publish_update_feed.log"
+    },
+    {
+      "command": [
+        "python",
+        "tests/native_rules_publish.py"
+      ],
+      "returncode": 0,
+      "pass": true,
+      "tests": 12,
+      "seconds": 1.622,
+      "log": ".cache/native-ci-check/4-native_rules_publish.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/verify_universal_rules_release.mjs",
+        "--directory",
+        ".cache/native-rules-job/candidate/release",
+        "--report",
+        ".cache/native-rules-job/candidate/verification.json"
+      ],
+      "returncode": 0,
+      "pass": true,
+      "tests": null,
+      "seconds": 3.806,
+      "log": ".cache/native-ci-check/5-verify_universal_rules_release.log",
+      "resultPass": true,
+      "resultChecks": 4,
+      "nativeProbe": {
+        "pass": true,
+        "checks": 3,
+        "checkNames": [
+          "DRAW_AND_RECOVERY",
+          "EMPTY_DECK_RESTRICTION",
+          "XYZ_MATERIALS"
+        ],
+        "freshReplays": 3,
+        "freshFactories": 6,
+        "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+        "universalCertified": false
+      }
+    },
+    {
+      "command": [
+        "node",
+        "tests/universal_core_perspective_native.mjs",
+        "--packs",
+        ".cache/native-rules-job/candidate/assets",
+        "--report",
+        ".cache/native-rules-job/candidate/perspective-verification.json"
+      ],
+      "returncode": 0,
+      "pass": true,
+      "tests": null,
+      "seconds": 14.562,
+      "log": ".cache/native-ci-check/6-universal_core_perspective_native.log",
+      "resultPass": true,
+      "resultChecks": 4
+    },
+    {
+      "command": [
+        "python",
+        "tests/universal_rules_release_verifier.py",
+        "--directory",
+        ".cache/native-rules-job/candidate/release"
+      ],
+      "returncode": 0,
+      "pass": true,
+      "tests": 6,
+      "seconds": 9.318,
+      "log": ".cache/native-ci-check/7-universal_rules_release_verifier.log"
+    }
+  ],
+  "copiedScopes": [
+    {
+      "source": "/workspace/MODERN-universal/.cache/universal/automation-candidate/release",
+      "destination": ".cache/native-rules-job/candidate/release",
+      "files": 5,
+      "bytes": 28493666
+    },
+    {
+      "source": "/workspace/MODERN-universal/.cache/universal/automation-candidate/assets",
+      "destination": ".cache/native-rules-job/candidate/assets",
+      "files": 9,
+      "bytes": 86646022
+    }
+  ],
+  "universalCacheAbsentBeforeNativeGates": true,
+  "pass": true,
+  "universalCacheCopied": false,
+  "universalCacheCreatedByVerifierTests": true,
+  "universalCacheFilesAfterTests": [],
+  "testsWithExplicitCounts": 73
+}

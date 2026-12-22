@@ -1,0 +1,18 @@
+{
+  "schema": "ygo-development-delivery-status/v1",
+  "htmlSha256": "a9db5092923577bdb6e41d921779ebf00e02551f214b7b3d75bc117711320b70",
+  "htmlBytes": 31979551,
+  "htmlGitBlob": "036453e691773d7d2f4e3e8f399dea730a05adca",
+  "downloadURL": "https://raw.githubusercontent.com/socramgns/MODERN/desarrollo/analizador-universal/Analizador_YuGiOh.html",
+  "developmentSourceCommit": "40726342379d6975c1d6e0c64283ded6e464c85b",
+  "nativeFeedSequence": 1001,
+  "nativeFeedCommit": "32701e96952ce3d71e222409c8b57b58001aab88",
+  "postInstallationBrowserChecks": 20,
+  "postInstallationBrowserPass": true,
+  "pipelineLocalColdCheckPass": true,
+  "githubScheduledRunVerified": false,
+  "competitiveScore": "PROVISIONAL",
+  "universalCertified": false,
+  "globalAcceptanceDocument": "docs/OBJETIVO_UNIVERSAL.md",
+  "originalBuildReceiptPreserved": true
+}
