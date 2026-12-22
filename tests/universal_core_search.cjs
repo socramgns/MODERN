@@ -67,6 +67,42 @@ function fixture(mode) {
 function request(more={}) { return {runtimeOptions:{binding,spec:initialSpec,cardDataMap:{}},context,perspective:0,goal:'resources',opponentPolicy:'pass-optional',limits:{maxNodes:50,maxMs:10000,maxResponses:8,maxQueue:50},...more}; }
 function deps(f,extra={}) { return {runtime:f.R,decisions,yieldControl:async()=>{},...extra}; }
 
+// Native-shaped turn progression: initial player0 passes, player1 draws from
+// the declared deck, acts on turn2, and ends at an observed turn3 player0 pause.
+function secondFixture(mode) {
+  const stats={created:0,destroyed:0,replayed:0,visited:[]};
+  const R={...runtimeTools};
+  R.create=async options=>{
+    stats.created++;let stage=0,option=0,dead=false;
+    const transcript={schema:runtimeTools.schema,binding:options.binding,spec:runtimeTools.encode(options.spec),responses:[],messages:[],snapshots:[],lastStatus:'READY',coreVersion:[11,0],scriptRequests:[],cardRequests:[],logs:[]};
+    function snap(status,pendingPrompt){
+      const turn=stage===0?{player:0,number:1}:stage<3?{player:1,number:2}:{player:0,number:3};
+      const value={status,turn,step:stage,phase:4,pendingPrompt,field:{players:[{lp:option===1?7900:8300},{lp:7300}]},zones:[
+        {controller:0,location:2,cards:[{code:1,position:8},{code:1,position:8}]},
+        {controller:1,location:2,cards:Array.from({length:stage>=1?6:5},()=>({code:1,position:8}))},
+        {controller:0,location:4,cards:[{code:3,position:1,attack:5500}]},
+        {controller:1,location:4,cards:stage>=2?[{code:2,position:1,attack:2000}]:[]}
+      ]};
+      transcript.snapshots.push(runtimeTools.encode(value));transcript.lastStatus=status;return value;
+    }
+    snap('READY',null);
+    return {
+      async start(){return snap('WAITING',mode==='forced-warmup'?{type:14,player:0,options:[10,20]}:idle());},
+      async respond(response){
+        transcript.responses.push(runtimeTools.encode(response));
+        if(stage===0){assert.deepEqual(response,{type:1,action:7,index:null});stage=1;transcript.messages.push({type:40,player:1},{type:90,player:1,drawn:[{code:1,position:8}]});return snap('WAITING',{type:14,player:1,options:[10,20]});}
+        if(stage===1){option=response.index;stats.visited.push(option);stage=2;if(option===1)transcript.messages.push({type:91,player:0,amount:400});return snap('WAITING',{...idle(),player:1});}
+        assert.deepEqual(response,{type:1,action:7,index:null});stage=3;transcript.messages.push({type:40,player:0});return snap('WAITING',idle());
+      },
+      getTranscript(){return structuredClone(transcript);},async destroy(){if(!dead){stats.destroyed++;dead=true;}}
+    };
+  };
+  R.replay=async(options,saved)=>{
+    stats.replayed++;assert.equal(options.readyCore,undefined);const duel=await R.create(options);try{let snapshot=await duel.start();for(const response of saved.responses)snapshot=await duel.respond(R.decode(response));assert.deepEqual(duel.getTranscript(),saved);return{matches:true,transcript:saved,snapshot};}finally{await duel.destroy();}
+  };
+  return{R,stats};
+}
+
 (async()=>{
   const f=fixture();
   const result=await search.search(request(),deps(f));
@@ -137,8 +173,36 @@ function deps(f,extra={}) { return {runtime:f.R,decisions,yieldControl:async()=>
   assert(unresolved.coverage.gaps.some(g=>g.code==='OPPONENT_DECISION_REQUIRED'));
   const undeclared=await search.search(request({opponentPolicy:undefined}),deps(f));
   assert.equal(undeclared.status,'OPPONENT_POLICY_REQUIRED');
-  const second=await search.search(request({perspective:1}),deps(f));
-  assert.equal(second.status,'SEARCH_PERSPECTIVE_UNSUPPORTED');
+  const invalidPerspective=await search.search(request({perspective:2}),deps(f));
+  assert.equal(invalidPerspective.status,'SEARCH_PERSPECTIVE_UNSUPPORTED');
+  const second=secondFixture();
+  const secondResult=await search.search(request({perspective:1,goal:'damage'}),deps(second));
+  assert.equal(secondResult.pass,true);
+  assert.equal(secondResult.lines.length,2);
+  assert.equal(secondResult.lines[0].perspective,1);
+  assert.equal(secondResult.lines[0].firstOwnTurn,2);
+  assert.equal(secondResult.lines[0].decisions[0].warmupPolicyApplied,true);
+  assert.deepEqual(secondResult.lines[0].decisions[0].response,{type:1,action:7,index:null});
+  assert.equal(secondResult.lines[0].metrics.handCards,6,'The selected player is player1, including the real-shaped initial draw');
+  assert.equal(secondResult.lines[0].metrics.ownLP,7300);
+  assert.equal(secondResult.lines[0].metrics.visibleAttack,2000,'Never rank the rival 5500 ATK as the selected player field');
+  assert.equal(secondResult.lines[0].metrics.damageToOpponent,400,'Player1 damage must target native player0');
+  assert.equal(secondResult.lines[0].snapshots.at(-1).turn.number,3);
+  assert.equal(secondResult.scope.adversarialRobustnessProven,false);
+  assert.equal(second.stats.created,second.stats.destroyed);
+  const changedWarmup=structuredClone(secondResult.lines[0]);delete changedWarmup.decisions[0].warmupPolicyApplied;
+  await assert.rejects(()=>search.replay(changedWarmup,{runtimeOptions:request().runtimeOptions},deps(second)),e=>e.code==='SEARCH_DECISIONS_MISMATCH');
+  const changedPerspective=structuredClone(secondResult.lines[0]);changedPerspective.perspective=0;
+  await assert.rejects(()=>search.replay(changedPerspective,{runtimeOptions:request().runtimeOptions},deps(second)),e=>e.code==='SEARCH_DECLARATION_MISMATCH');
+  const forcedWarmup=await search.search(request({perspective:1}),deps(secondFixture('forced-warmup')));
+  assert.equal(forcedWarmup.pass,false);
+  assert(forcedWarmup.coverage.gaps.some(g=>g.code==='WARMUP_DECISION_REQUIRED'),'Never guess a forced warmup decision');
+  const explored=await search.search(request({opponentPolicy:'explore-declared'}),deps(fixture('opponent-forced')));
+  assert.equal(explored.pass,true,'Declared exploration can follow a forced native rival choice');
+  assert.equal(explored.lines[0].decisions[1].opponentExplorationApplied,true);
+  assert.equal(explored.lines[0].decisions[1].response.index,0);
+  assert.equal(explored.scope.conditionalOnOpponentChoices,true);
+  assert.equal(explored.scope.adversarialRobustnessProven,false,'Enumerating scenarios is not minimax');
 
   const limited=await search.search(request({limits:{maxNodes:1,maxMs:1000}}),deps(f));
   assert.equal(limited.pass,false);assert(limited.coverage.stopReasons.includes('max-nodes'));

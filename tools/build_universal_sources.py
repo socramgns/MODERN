@@ -41,6 +41,7 @@ LOCAL_SOURCES = (
     "tools/build_universal_rules_release.py", "src/app/update-store.js",
     "src/app/universal-rules-validation.js", "src/app/universal-rules-transport.js",
     "src/app/universal-rules-updater.js", "src/app/universal-core-probe.js",
+    "src/app/universal-core-scenario.js",
 )
 
 

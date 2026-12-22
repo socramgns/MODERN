@@ -1,4 +1,4 @@
-/* Bounded first-turn exploration of the injected native runtime.
+/* Bounded first-own-turn exploration of the injected native runtime.
  * Every branch replays its complete response prefix from a new duel. Native
  * snapshots do not expose all usage/history/hidden state, so they are never
  * used as a transposition key. Published lines receive a fresh native replay.
@@ -30,12 +30,13 @@
     return out;
   }
   function declarationOf(request) {
-    if (request.perspective !== undefined && request.perspective !== 0) throw error('SEARCH_PERSPECTIVE_UNSUPPORTED', 'This search supports the first player’s first turn only.');
+    var perspective = request.perspective === undefined ? 0 : request.perspective;
+    if (perspective !== 0 && perspective !== 1) throw error('SEARCH_PERSPECTIVE_UNSUPPORTED', 'Declare native player zero or one explicitly.');
     var goal = request.goal === undefined ? 'resources' : request.goal;
     if (goal !== 'resources' && goal !== 'damage') throw error('SEARCH_GOAL_UNSUPPORTED');
-    if (request.opponentPolicy !== 'pass-optional') throw error('OPPONENT_POLICY_REQUIRED', 'Declare pass-optional explicitly; no opponent decision is inferred.');
+    if (!['pass-optional','explore-declared'].includes(request.opponentPolicy)) throw error('OPPONENT_POLICY_REQUIRED', 'Declare optional passes or exploration of the declared opponent explicitly.');
     if (!object(request.context)) throw error('SEARCH_CONTEXT_REQUIRED');
-    return { schema: VERSION, perspective: 0, horizon: HORIZON, goal: goal, opponentPolicy: 'pass-optional', context: request.context };
+    return { schema: VERSION, perspective: perspective, horizon: HORIZON, goal: goal, opponentPolicy: request.opponentPolicy, context: request.context };
   }
   function optionsFor(runtimeOptions, declaration, runtime) {
     if (!object(runtimeOptions) || !object(runtimeOptions.spec) || !object(runtimeOptions.binding)) throw error('SEARCH_RUNTIME_OPTIONS_REQUIRED');
@@ -46,21 +47,38 @@
     if (prompt.type === 12) return { response: { type: 2, yes: false }, label: 'Opponent declines optional effect (declared policy)', selectionRefs: [], player: prompt.player, opponentPolicyApplied: true };
     throw error('OPPONENT_DECISION_REQUIRED', 'The opponent must make a decision outside the declared optional-pass policy.');
   }
+  function isWarmup(snapshot, declaration) {
+    return declaration.perspective === 1 && snapshot.turn && snapshot.turn.number < 2;
+  }
+  function warmupChoice(snapshot) {
+    var prompt = snapshot.pendingPrompt, choice;
+    if (prompt.type === 11 && prompt.player === 0 && snapshot.turn.player === 0 && prompt.to_ep === true) choice = { response: { type: 1, action: 7, index: null }, label: 'Opponent passes the first turn (declared warmup)', selectionRefs: [], player: 0, opponentPolicyApplied: true };
+    else if (prompt.type === 10 && prompt.player === 0 && snapshot.turn.player === 0 && prompt.to_ep === true) choice = { response: { type: 0, action: 3, index: null }, label: 'Opponent ends the battle phase (declared warmup)', selectionRefs: [], player: 0, opponentPolicyApplied: true };
+    else {
+      try { choice = opponentChoice(prompt); }
+      catch (_) { throw error('WARMUP_DECISION_REQUIRED', 'Before the second player’s turn, only phase passes and optional declines are declared.'); }
+    }
+    if (prompt.type === 12 || prompt.type === 16) choice = Object.assign({}, choice, { label: 'Optional response declined during the recorded first-turn warmup', opponentPolicyApplied: prompt.player === 0 });
+    return Object.assign({}, choice, { warmupPolicyApplied: true });
+  }
   function enumerationOptions(limits, runtimeOptions) {
     var map = runtimeOptions.cardDataMap;
     var pool = map instanceof Map ? Array.from(map.keys()) : Object.keys(map || {});
     return { maxChoices: limits.maxChoices, maxWork: limits.maxWork, cardPool: pool.map(Number).sort(function (a,b) { return a-b; }), cardPoolComplete: true };
   }
   function decisionOf(prompt, choice, index, runtime) {
-    return runtime.encode({ type: 'NATIVE_RESPONSE', index: index, player: prompt.player, promptType: prompt.type, prompt: prompt, response: choice.response, label: choice.label, selectionRefs: choice.selectionRefs || [], opponentPolicyApplied: choice.opponentPolicyApplied === true });
+    var decision = { type: 'NATIVE_RESPONSE', index: index, player: prompt.player, promptType: prompt.type, prompt: prompt, response: choice.response, label: choice.label, selectionRefs: choice.selectionRefs || [], opponentPolicyApplied: choice.opponentPolicyApplied === true };
+    if (choice.warmupPolicyApplied === true) decision.warmupPolicyApplied = true;
+    if (choice.opponentExplorationApplied === true) decision.opponentExplorationApplied = true;
+    return runtime.encode(decision);
   }
-  function terminalOf(snapshot) {
+  function terminalOf(snapshot, declaration) {
     if (snapshot.status === 'ENDED') return 'DUEL_ENDED';
-    if (snapshot.turn && snapshot.turn.number > 1 && snapshot.turn.player !== 0) return HORIZON;
+    if (snapshot.turn && snapshot.turn.number > declaration.perspective + 1) return HORIZON;
     return null;
   }
-  function meaningfulDecision(decision) {
-    if (decision.player !== 0) return false;
+  function meaningfulDecision(decision, perspective) {
+    if (decision.player !== perspective || decision.warmupPolicyApplied === true) return false;
     var response = decision.response || {};
     if (decision.promptType === 11) return response.type === 1 && Number.isInteger(response.action) && response.action >= 0 && response.action <= 5;
     if (decision.promptType === 10) return response.type === 0 && Number.isInteger(response.action) && response.action >= 0 && response.action <= 1;
@@ -69,6 +87,32 @@
     if (decision.promptType === 18 || decision.promptType === 19 || decision.promptType === 24) return false;
     if (response.yes === false || response.index === null || response.indicies === null || response.codes === null || response.order === null) return false;
     return true;
+  }
+  function continuationPriority(snapshot, choice, prefix, parent, declaration) {
+    var prompt=snapshot.pendingPrompt,response=choice.response,own=prompt.player===declaration.perspective;
+    var played=prefix.some(function(decision){return meaningfulDecision(decision,declaration.perspective);});
+    if(own&&prompt.type===11){
+      if(response.action===7&&played)return 1;
+      if(response.action===6&&declaration.goal==='damage'&&snapshot.zones.some(function(zone){return zone.controller===declaration.perspective&&zone.location===4&&zone.cards.some(function(card){return card&&(card.position&1);});}))return 2;
+      return 0;
+    }
+    if(own&&prompt.type===10){
+      if(response.action===1&&declaration.goal==='damage')return 3;
+      if(response.action===3&&played)return 1;
+      return 0;
+    }
+    return parent.priority>0?1:0;
+  }
+  function choicesFor(snapshot, declaration, enumerateOptions, deps) {
+    var prompt = snapshot.pendingPrompt;
+    if (!prompt) throw error('UNSUPPORTED_PROMPT');
+    if (isWarmup(snapshot, declaration)) return { choices: [warmupChoice(snapshot)], complete: true };
+    if (prompt.player !== declaration.perspective && declaration.opponentPolicy === 'pass-optional') return { choices: [opponentChoice(prompt)], complete: true };
+    var enumeration = deps.decisions.enumerate(prompt, enumerateOptions);
+    if (enumeration.unsupportedPrompt) throw error('UNSUPPORTED_PROMPT', JSON.stringify(enumeration.unsupportedPrompt));
+    if (!enumeration.choices.length) throw error('NO_PROTOCOL_CANDIDATES');
+    if (prompt.player !== declaration.perspective) enumeration = Object.assign({}, enumeration, { choices: enumeration.choices.map(function (choice) { return Object.assign({}, choice, { opponentExplorationApplied: true }); }) });
+    return enumeration;
   }
   function observedMetrics(snapshot, transcript, perspective) {
     perspective = perspective === undefined ? 0 : perspective;
@@ -113,16 +157,13 @@
     if (options.context !== undefined && R.stableStringify(options.context) !== R.stableStringify(line.context)) throw error('SEARCH_CONTEXT_MISMATCH');
     if (R.stableStringify(line.binding) !== R.stableStringify(configured.binding) || R.stableStringify(line.transcript.spec.searchDeclaration) !== R.stableStringify(R.encode(declaration))) throw error('SEARCH_DECLARATION_MISMATCH');
     if (line.decisions.length !== line.transcript.responses.length || line.transcript.snapshots.length !== line.decisions.length + 2) throw error('SEARCH_DECISIONS_MISMATCH');
-    if (!line.decisions.some(meaningfulDecision)) throw error('NO_GAMEPLAY_IN_LINE', 'Phase advances, shuffles and declines alone are not displayed plays.');
+    if (!line.decisions.some(function (decision) { return meaningfulDecision(decision, declaration.perspective); })) throw error('NO_GAMEPLAY_IN_LINE', 'Phase advances, shuffles and declines alone are not displayed plays.');
     var enumerateOptions = enumerationOptions(config, configured);
     for (var i = 0; i < line.decisions.length; i++) {
-      var prompt = R.decode(line.transcript.snapshots[i + 1].pendingPrompt), response = line.transcript.responses[i], choice;
+      var before = R.decode(line.transcript.snapshots[i + 1]), prompt = before.pendingPrompt, response = line.transcript.responses[i], choice;
       if (!prompt) throw error('SEARCH_DECISIONS_MISMATCH');
-      if (prompt.player !== 0) choice = opponentChoice(prompt);
-      else {
-        var enumeration = deps.decisions.enumerate(prompt, enumerateOptions);
-        choice = enumeration.choices.find(function (candidate) { return R.stableStringify(R.encode(candidate.response)) === R.stableStringify(response); });
-      }
+      var enumeration = choicesFor(before, declaration, enumerateOptions, deps);
+      choice = enumeration.choices.find(function (candidate) { return R.stableStringify(R.encode(candidate.response)) === R.stableStringify(response); });
       if (!choice || R.stableStringify(decisionOf(prompt, choice, i, R)) !== R.stableStringify(line.decisions[i]) || R.stableStringify(R.encode(choice.response)) !== R.stableStringify(response)) throw error('SEARCH_DECISIONS_MISMATCH');
     }
     if (R.stableStringify(line.actions) !== R.stableStringify(line.decisions)) throw error('SEARCH_ACTIONS_MISMATCH');
@@ -130,8 +171,8 @@
     delete replayOptions.readyCore;
     var proof = await R.replay(replayOptions, line.transcript);
     if (proof.matches !== true) throw error('FINAL_REPLAY_REJECTED');
-    var snapshot = proof.snapshot, terminal = terminalOf(snapshot), metrics = observedMetrics(snapshot, R.decode(proof.transcript), 0);
-    if (!terminal || terminal !== line.terminalReason || line.horizon !== HORIZON || line.perspective !== 0 || R.stableStringify(metrics) !== R.stableStringify(line.metrics) || R.stableStringify(line.snapshots) !== R.stableStringify(proof.transcript.snapshots)) throw error('SEARCH_OUTCOME_MISMATCH');
+    var snapshot = proof.snapshot, terminal = terminalOf(snapshot, declaration), metrics = observedMetrics(snapshot, R.decode(proof.transcript), declaration.perspective);
+    if (!terminal || terminal !== line.terminalReason || line.horizon !== HORIZON || line.perspective !== declaration.perspective || line.firstOwnTurn !== undefined && line.firstOwnTurn !== declaration.perspective + 1 || R.stableStringify(metrics) !== R.stableStringify(line.metrics) || R.stableStringify(line.snapshots) !== R.stableStringify(proof.transcript.snapshots)) throw error('SEARCH_OUTCOME_MISMATCH');
     return { pass: true, status: 'NATIVE_REPLAY_MATCHED', matches: true, binding: configured.binding, terminalReason: terminal, metrics: metrics, snapshot: R.encode(snapshot), snapshots: proof.transcript.snapshots, transcript: proof.transcript };
   }
   async function search(request, deps) {
@@ -148,13 +189,13 @@
       declaration = R.decode(R.encode(declarationOf(request)));
       limits = limitsOf(request.limits);
       configured = optionsFor(request.runtimeOptions, declaration, R);
-      var queue = [[]], candidates = [], presentationKeys = new WeakMap(), enumerateOptions = enumerationOptions(limits, configured);
+      var queue = [{decisions:[],priority:0}], candidates = [], presentationKeys = new WeakMap(), enumerateOptions = enumerationOptions(limits, configured);
       var yieldControl = deps.yieldControl || function () { return new Promise(function (resolve) { setTimeout(resolve, 0); }); };
       while (queue.length) {
         cancelled();
         if (stats.nodes >= limits.maxNodes) { stop('max-nodes'); break; }
         if (now() - started >= limits.maxMs) { stop('max-ms-search'); break; }
-        var prefix = queue.shift(), instance, snapshot;
+        var node=queue.shift(),prefix=node.decisions, instance, snapshot;
         stats.nodes++;
         try {
           instance = await R.create(configured);
@@ -166,13 +207,13 @@
             snapshot = await instance.respond(R.decode(decision.response));
           }
           cancelled();
-          var terminal = terminalOf(snapshot);
+          var terminal = terminalOf(snapshot, declaration);
           if (terminal) {
             var transcript = instance.getTranscript();
             var discoveryIndex = stats.terminalCandidates++;
-            if (!prefix.some(meaningfulDecision)) stats.skippedNoPlayOutcomes++;
+            if (!prefix.some(function (decision) { return meaningfulDecision(decision, declaration.perspective); })) stats.skippedNoPlayOutcomes++;
             else {
-              var line = { schema: VERSION, binding: R.encode(configured.binding), context: declaration.context, perspective: 0, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, horizon: HORIZON, searchLimits: limits, terminalReason: terminal, transcript: transcript, snapshots: transcript.snapshots, decisions: prefix, actions: prefix, metrics: observedMetrics(snapshot, R.decode(transcript), 0), discoveryIndex: discoveryIndex };
+              var line = { schema: VERSION, binding: R.encode(configured.binding), context: declaration.context, perspective: declaration.perspective, firstOwnTurn: declaration.perspective + 1, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, horizon: HORIZON, searchLimits: limits, terminalReason: terminal, transcript: transcript, snapshots: transcript.snapshots, decisions: prefix, actions: prefix, metrics: observedMetrics(snapshot, R.decode(transcript), declaration.perspective), discoveryIndex: discoveryIndex };
               var key = presentationKey(snapshot, line.metrics, R), equivalent = candidates.findIndex(function (candidate) { return presentationKeys.get(candidate) === key; });
               if (equivalent >= 0) {
                 stats.presentationDuplicates++;
@@ -183,23 +224,20 @@
             }
           } else if (prefix.length >= limits.maxResponses) stop('max-responses');
           else {
-            var prompt = snapshot.pendingPrompt, choices;
-            if (!prompt) throw error('UNSUPPORTED_PROMPT');
-            if (prompt.player !== 0) choices = [opponentChoice(prompt)];
-            else {
-              var enumeration = deps.decisions.enumerate(prompt, enumerateOptions);
-              if (!enumeration.complete) {
-                coverage.candidateEnumerationComplete = false;
-                (enumeration.stopReasons || []).forEach(function (reason) { stop('enumeration:' + reason); });
-              }
-              if (enumeration.unsupportedPrompt) throw error('UNSUPPORTED_PROMPT', JSON.stringify(enumeration.unsupportedPrompt));
-              choices = enumeration.choices;
-              if (!choices.length) throw error('NO_PROTOCOL_CANDIDATES');
+            var prompt = snapshot.pendingPrompt, enumeration = choicesFor(snapshot, declaration, enumerateOptions, deps), choices = enumeration.choices;
+            if (!enumeration.complete) {
+              coverage.candidateEnumerationComplete = false;
+              (enumeration.stopReasons || []).forEach(function (reason) { stop('enumeration:' + reason); });
             }
-            for (var choice of choices) {
-              if (queue.length >= limits.maxQueue) { stop('max-queue'); break; }
-              queue.push(prefix.concat([decisionOf(prompt, choice, prefix.length, R)])); stats.enqueued++;
+            var children=choices.map(function(choice){return{decisions:prefix.concat([decisionOf(prompt,choice,prefix.length,R)]),priority:continuationPriority(snapshot,choice,prefix,node,declaration)};});
+            children.sort(function(a,b){return b.priority-a.priority;});
+            var prioritized=[];
+            for (var child of children) {
+              if (queue.length+prioritized.length >= limits.maxQueue) { stop('max-queue'); break; }
+              if(child.priority>0)prioritized.push(child);else queue.push(child);
+              stats.enqueued++;
             }
+            queue=prioritized.concat(queue);
           }
         } catch (cause) {
           if (cause.code === 'CANCELLED') throw cause;
@@ -225,7 +263,9 @@
       }
       cancelled();
       stats.verificationMs = Math.max(0, now() - verificationStart); stats.elapsedMs = Math.max(0, now() - started);
-      var scope = { schema: VERSION, perspective: 0, horizon: HORIZON, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, assumptions: ['Opponent declines only optional chains/effects while the first player acts.', 'A turn boundary is observed at the first native pause after the turn changes; automatic native actions may already have occurred.', 'Ranking compares observed resources or damage among discovered verified lines only.', 'Phase advances, shuffles and optional declines alone are excluded from displayed plays.'], meaningfulPlayRequired: true, maxResults: limits.maxLines, competitiveProvisional: true, timing: 'maxMs bounds exploration; fresh replay of up to five selected lines is additional.' };
+      var assumptions = [declaration.opponentPolicy === 'pass-optional' ? 'Opponent declines only optional chains/effects while the selected player acts.' : 'Each line is conditional on the shown decisions of the declared opponent; exploration is not adversarial minimax.', 'A turn boundary is observed at the first native pause after the selected player’s first turn ends; automatic native actions may already have occurred.', 'Ranking compares observed resources or damage among discovered verified lines only.', 'Phase advances, shuffles and optional declines alone are excluded from displayed plays.'];
+      if (declaration.perspective === 1) assumptions.push('The native first player passes phases and both players decline optional effects during the recorded first-turn warmup; forced choices remain unsupported. The second-player draw is performed by the native core.');
+      var scope = { schema: VERSION, perspective: declaration.perspective, firstOwnTurn: declaration.perspective + 1, horizon: HORIZON, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, traversal:'BREADTH_FIRST_WITH_NATIVE_COMPLETION_AND_DAMAGE_CONTINUATION_PRIORITY',conditionalOnOpponentChoices: declaration.opponentPolicy === 'explore-declared', adversarialRobustnessProven: false, assumptions: assumptions, meaningfulPlayRequired: true, maxResults: limits.maxLines, competitiveProvisional: true, timing: 'maxMs bounds exploration; fresh replay of up to five selected lines is additional.' };
       return { pass: lines.length > 0, status: lines.length ? coverage.stopReasons.length || coverage.gapCount ? 'VERIFIED_LIMITED_LINES' : 'VERIFIED_SCOPED_LINES' : 'NO_VERIFIED_TERMINAL_LINES', issues: coverage.gaps.map(function (item) { return item.code + ': ' + item.detail; }), lines: lines, candidateCount: lines.length, stats: stats, coverage: coverage, scope: scope };
     } catch (cause) { return failure(cause); }
   }

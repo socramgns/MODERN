@@ -13,7 +13,7 @@
   if(!embedded)throw fail('NATIVE_ASSETS_UNAVAILABLE');
   return structuredClone({...active.config.binding,environment:{rulesGeneration:generation,rulesSequence:active.payload?.release.sequence || 0,catalogue:W.YGO_CATALOG_MANIFEST?.cardsSha256 || W.YGO_BUILD_MANIFEST?.catalogSha256 || null,baseCatalogue:W.YGO_BUILD_MANIFEST?.catalogSha256 || null,modelBuild:W.YGO_BUILD_MANIFEST?.buildId || null,contextVersion:W.YGOUIState?.contextVersion ?? null,restrictionSnapshot:JSON.stringify(W.BANLIST_PROFILES?.tcg || null),formatSnapshot:W.YGOUIState?.getFormatContext?.().snapshot?.identity || null}});
  }
- function capabilities(){return{available:supported(),general:true,formats:['tcg'],version:'native-first-turn-development/v2',universalCertified:false,automaticRuleUpdates:'COMPATIBLE_DATA_AND_LUA_PACKAGES',coreUpdatesRequireNewHTML:true};}
+ function capabilities(){return{available:supported(),general:true,formats:['tcg'],version:'native-declared-scenario-development/v3',perspectives:[0,1],opponentPolicies:['pass-optional','explore-declared'],universalCertified:false,adversarialRobustnessProven:false,automaticRuleUpdates:'COMPATIBLE_DATA_AND_LUA_PACKAGES',coreUpdatesRequireNewHTML:true};}
  function dispose(s,code='NATIVE_WORKER_REPLACED'){
   for(const item of s.pending.values()){item.cleanup();item.reject(fail(code));}s.pending.clear();s.worker?.terminate();s.worker=null;s.initialization=null;
  }
@@ -44,7 +44,9 @@
  function construction(spec){
   const audit=W.YGOFormats?.validateDeck?.(spec.deck,W.YGOUIState?.getFormatContext?.() || {format:'tcg'});
   if(audit&&audit.constructionValid!==true)throw fail('NATIVE_DECK_CONSTRUCTION_REJECTED',(audit.errors || []).slice(0,3).map(x=>x.reason).join(' · '));
-  return audit?{constructionValid:audit.constructionValid,pending:audit.pending,scope:audit.scope,officialLegalityCertified:false}:{constructionValid:null,officialLegalityCertified:false};
+  const opponent=spec.opponentDeck?W.YGOFormats?.validateDeck?.(spec.opponentDeck,W.YGOUIState?.getFormatContext?.() || {format:'tcg'}):null;
+  if(opponent&&opponent.constructionValid!==true)throw fail('NATIVE_OPPONENT_CONSTRUCTION_REJECTED',(opponent.errors || []).slice(0,3).map(x=>x.reason).join(' · '));
+  return audit?{constructionValid:audit.constructionValid,pending:audit.pending,scope:audit.scope,opponent:opponent?{constructionValid:opponent.constructionValid,pending:opponent.pending}:null,officialLegalityCertified:false}:{constructionValid:null,officialLegalityCertified:false};
  }
  const encode64=bytes=>{let text='';for(let at=0;at<bytes.length;at+=32768)text+=String.fromCharCode(...bytes.subarray(at,at+32768));return btoa(text);};
  function serialize(packet){return{schema:'ygo-native-rules-stored/v1',release:structuredClone(packet.release),source:structuredClone(packet.source || {kind:'EXPLICIT_LOCAL_IMPORT'}),files:Object.fromEntries(W.YGOUniversalRulesValidation.names.map(name=>[name,encode64(packet.files[name])]))};}

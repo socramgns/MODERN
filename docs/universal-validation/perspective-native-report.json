@@ -1,0 +1,21 @@
+{
+  "schema": "ygo-native-perspective-tests/v1",
+  "pass": true,
+  "checks": [
+    "Native turn one precedes player one; the actual sixth card comes from the declared deck",
+    "A forged second-player draw is rejected by a new native replay",
+    "Bounded search records and replays the full first-turn warmup for perspective one",
+    "Real Ash Blossom choices pay their cost and branch into conditional outcomes"
+  ],
+  "binding": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+    "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+  },
+  "freshFactories": 13,
+  "nativeEngineMocked": false,
+  "protocolFixturesAreTournamentDecks": false
+}

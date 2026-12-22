@@ -106,6 +106,9 @@ function nativeCard(code){
  try{return W.YGODataCatalog?.lookup?.(Number(code))||{id:Number(code),name:'Carta '+String(code)};}catch(_){return{id:Number(code),name:'Carta '+String(code)};}
 }
 function nativeName(code){return String(nativeCard(code).name||'Carta '+String(code));}
+function nativeDrawCaption(snapshot,perspective){
+ return arr(snapshot?.messages).filter(message=>message.type===90&&arr(message.drawn).length).map(message=>message.player===perspective?'Robo: '+message.drawn.map(card=>nativeName(card.code)).join(' · '):'Rival roba '+message.drawn.length+' carta(s)').join(' · ');
+}
 function nativeDecisionLabel(decision){
  const response=decision?.response||decision?.choice?.response||{},type=response.type;
  const idle=['Invocación Normal','Invocación Especial','Cambiar posición','Colocar monstruo','Colocar Mágica o Trampa','Activar efecto','Entrar en Battle Phase','Ir a End Phase','Barajar la mano'];
@@ -113,6 +116,7 @@ function nativeDecisionLabel(decision){
  let label=type===1?idle[response.action]:type===0?battle[response.action]:({2:response.yes?'Activar el efecto opcional':'Declinar el efecto opcional',3:response.yes?'Aceptar la opción del efecto':'Declinar la opción del efecto',4:'Elegir una opción',5:'Seleccionar cartas',6:'Seleccionar cartas',7:'Actualizar selección',8:response.index===null?'Pasar sin encadenar':'Encadenar efecto',9:'Elegir zonas',10:'Elegir zona de invocación',11:'Elegir posición',12:'Seleccionar tributos',13:'Retirar contadores',14:'Seleccionar materiales',15:'Ordenar cartas',16:'Declarar tipo de monstruo',17:'Declarar atributo',18:'Declarar carta',19:'Elegir número',20:'Elegir piedra, papel o tijeras'})[type];
  const selected=arr(decision?.selectionRefs||decision?.choice?.selectionRefs).map(ref=>ref?.code).filter(code=>Number.isSafeInteger(code)&&code>0);
  if(selected.length)label=(label||'Decisión del motor')+' · '+selected.map(nativeName).join(' · ');
+ if(type===8&&response.index===null&&arr(decision?.offeredResponses).length)label+=' · podía responder con '+decision.offeredResponses.map(nativeName).join(' · ');
  return label||String(decision?.label||decision?.choice?.label||'Decisión del motor');
 }
 function nativeDecision(response,prompt){
@@ -125,7 +129,7 @@ function nativeDecision(response,prompt){
  else if(response.type===8&&response.index!==null)selected=[arr(prompt?.selects)[response.index]];
  else if([2,11].includes(response.type))selected=[{code:prompt?.code}];
  else if(response.type===18)selected=[{code:response.card}];
- return{response,selectionRefs:selected.filter(Boolean)};
+ return{response,player:prompt?.player,selectionRefs:selected.filter(Boolean),offeredResponses:response.type===8?arr(prompt?.selects).map(item=>item.code).filter(code=>Number.isSafeInteger(code)&&code>0):[]};
 }
 function nativeCell(item,empty,controller,location,sequence){
  const cell=node('div');cell.className='ygo449-zone';cell.dataset.controller=String(controller);cell.dataset.location=String(location);cell.dataset.sequence=String(sequence);
@@ -141,11 +145,11 @@ function nativeCell(item,empty,controller,location,sequence){
  }
  return cell;
 }
-function renderNativeField(target,snapshot){
- target.replaceChildren();const zones=arr(snapshot?.zones),players=arr(snapshot?.field?.players);
+function renderNativeField(target,snapshot,perspective=0){
+ target.replaceChildren();target.dataset.perspective=String(perspective);const zones=arr(snapshot?.zones),players=arr(snapshot?.field?.players);
  const cards=(controller,location)=>arr(zones.find(zone=>zone.controller===controller&&zone.location===location)?.cards);
- for(const controller of [1,0]){
-  const label=node('div',controller?'Rival':'Tu campo');label.className='ygo449-opponent';target.append(label);
+ for(const controller of [1-perspective,perspective]){
+  const label=node('div',controller===perspective?'Tu campo':'Rival');label.className='ygo449-opponent';label.dataset.role=controller===perspective?'own':'opponent';label.dataset.controller=String(controller);target.append(label);
   for(const [location,empty]of [[4,'Monstruo'],[8,'Mágica / Trampa']]){
    const row=node('div');row.className='ygo449-row';const items=cards(controller,location);
    for(let sequence=0;sequence<5;sequence++)row.append(nativeCell(items[sequence],empty,controller,location,sequence));target.append(row);
@@ -156,12 +160,12 @@ function renderNativeField(target,snapshot){
    const wrapper=node('div');wrapper.append(node('span',title),nativeCell(item,title,controller,location,sequence));special.append(wrapper);
   }
   if(special.children.length)target.append(special);
-  target.append(node('p','Mano: '+cards(controller,2).length+' · Cementerio: '+cards(controller,16).length+' · Destierro: '+cards(controller,32).length));
+  const resources=node('p','Mano: '+cards(controller,2).length+' · Cementerio: '+cards(controller,16).length+' · Destierro: '+cards(controller,32).length);resources.dataset.role=controller===perspective?'own-resources':'opponent-resources';resources.dataset.controller=String(controller);target.append(resources);
  }
- target.append(node('p','LP: '+[players[0]?.lp,players[1]?.lp].map(value=>Number.isFinite(value)?String(value):'—').join(' / ')));
+ target.append(node('p','LP: '+[players[perspective]?.lp,players[1-perspective]?.lp].map(value=>Number.isFinite(value)?String(value):'—').join(' / ')));
 }
 const activeSearch=()=>W.YGOUniversalWorkbench?.lastSearch||W.YGOComboWorkbench?.lastSearch||null;
-function searchSignature(search){return JSON.stringify({backend:search.backend||search.lines?.[0]?.backend||'registered-tcg',context:search.lines?.[0]?.context,binding:search.engineBinding||search.lines?.[0]?.binding,lines:arr(search.lines).map(line=>({actions:line.actions,decisions:line.decisions,transcript:line.backend==='ocgcore'||search.backend==='ocgcore'?line.transcript:undefined,deck:line.deckFingerprint}))});}
+function searchSignature(search){return JSON.stringify({backend:search.backend||search.lines?.[0]?.backend||'registered-tcg',context:search.lines?.[0]?.context,perspective:search.scope?.perspective,binding:search.engineBinding||search.lines?.[0]?.binding,lines:arr(search.lines).map(line=>({perspective:line.perspective,actions:line.actions,decisions:line.decisions,transcript:line.backend==='ocgcore'||search.backend==='ocgcore'?line.transcript:undefined,deck:line.deckFingerprint}))});}
 async function paintReplays(){
  const target=$('comboVisualTop5'),end=$('comboEndBoard');if(!target||!end)return;
  const search=activeSearch();
@@ -178,18 +182,20 @@ async function paintReplays(){
   // Native frames always come from the newly computed proof, never cached
   // snapshots or a saved `pass` field supplied by an imported report.
   const verifiedSnapshots=native?arr(proof.transcript?.snapshots):[],responses=native?arr(proof.transcript?.responses):[];
+  const proofPerspective=proof.transcript?.spec?.searchDeclaration?.perspective,perspective=native?(proofPerspective===0||proofPerspective===1?proofPerspective:line.perspective===1?1:0):0;
+  if(native&&line.perspective!==undefined&&line.perspective!==perspective)continue;
   const nativeFrames=native?verifiedSnapshots.filter(snapshot=>snapshot.status!=='READY'):[];
   const actions=native?responses.map((response,index)=>nativeDecision(response,nativeFrames[index]?.pendingPrompt)):arr(line.actions);
   if(!actions.length||native&&nativeFrames.length!==actions.length+1)continue;
-  if(native&&!actions.some(action=>action.response.type===1&&action.response.action<6||action.response.type===0&&action.response.action<2||action.response.type===2&&action.response.yes||action.response.type===8&&action.response.index!==null))continue;
-  const render=native?renderNativeField:renderField,initial=native?nativeFrames[0]:line.before,final=native?nativeFrames[nativeFrames.length-1]:line.state;
+  if(native&&!actions.some(action=>action.player===perspective&&(action.response.type===1&&action.response.action<6||action.response.type===0&&action.response.action<2||action.response.type===2&&action.response.yes||action.response.type===8&&action.response.index!==null)))continue;
+  const render=native?(target,state)=>renderNativeField(target,state,perspective):renderField,initial=native?nativeFrames[0]:line.before,final=native?nativeFrames[nativeFrames.length-1]:line.state;
   const article=node('article');article.className='combo-video combo-video-card ygo-reference-replay';
   article.append(node('h4','Jugada '+(index+1)+' · '+actions.length+' pasos verificados'));
   const field=node('div');field.className='ygo449-field';field.setAttribute('aria-label','Reproducción visual del campo');
   const caption=node('p'),controls=node('div'),back=node('button','Anterior'),play=node('button','Reproducir'),next=node('button','Siguiente'),details=node('button','Ver costes y traza');
   controls.className='ygo-reference-replay-controls';for(const b of [back,play,next,details])b.type='button';
   let at=0,timer=null;const stop=()=>{if(timer!==null)clearInterval(timer);timer=null;play.textContent='Reproducir';};players.push(stop);
-  const paint=()=>{const state=native?nativeFrames[at]:at?actions[at-1].after:initial;render(field,state);caption.textContent=at?'Paso '+at+'/'+actions.length+' · '+(native?nativeDecisionLabel(actions[at-1]):actions[at-1].type):'Estado inicial declarado · 0/'+actions.length;back.disabled=at===0;next.disabled=at===actions.length;};
+  const paint=()=>{const state=native?nativeFrames[at]:at?actions[at-1].after:initial;render(field,state);const turn=native&&state.turn?' · turno '+state.turn.number+' · '+(state.turn.player===perspective?'Tu turno':'Turno rival'):'',draw=native?nativeDrawCaption(state,perspective):'';caption.textContent=(at?'Paso '+at+'/'+actions.length+' · '+(native?(actions[at-1].player===perspective?'Tú: ':'Rival: ')+nativeDecisionLabel(actions[at-1]):actions[at-1].type):'Estado inicial declarado · 0/'+actions.length)+turn+(draw?' · '+draw:'');back.disabled=at===0;next.disabled=at===actions.length;};
   back.onclick=()=>{stop();at=Math.max(0,at-1);paint();};next.onclick=()=>{stop();at=Math.min(actions.length,at+1);paint();};
   play.onclick=()=>{if(timer!==null){stop();return;}if(at===actions.length)at=0;play.textContent='Pausar';paint();timer=setInterval(()=>{if(!current()){stop();return;}at++;paint();if(at===actions.length)stop();},1200);};
   details.onclick=()=>openTools(native?'ygoUniversalResults':'ygoCausalResults');controls.append(back,play,next,details);article.append(field,caption,controls);paint();target.append(article);

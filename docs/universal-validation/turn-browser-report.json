@@ -1,0 +1,245 @@
+{
+  "schema": "ygo-native-turn-browser/v1",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Native capabilities explicitly offer first and second perspectives",
+      "pass": true
+    },
+    {
+      "name": "New turn controls stay under the closed tools panel",
+      "pass": true
+    },
+    {
+      "name": "The visible starting hand stays at five when choosing second",
+      "pass": true
+    },
+    {
+      "name": "Second-player search returns fresh verified native plays",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "status": "VERIFIED_LIMITED_LINES",
+        "count": 5,
+        "issues": [],
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": false,
+          "exploredFrontierExhausted": false,
+          "stopReasons": [
+            "max-ms-search"
+          ],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        },
+        "scope": {
+          "schema": "ygo-native-scenario/v1",
+          "perspective": 1,
+          "firstOwnTurn": 2,
+          "horizon": "FIRST_OWN_TURN_BOUNDARY_OBSERVATION",
+          "goal": "damage",
+          "opponentPolicy": "pass-optional",
+          "traversal": "BREADTH_FIRST_WITH_NATIVE_COMPLETION_AND_DAMAGE_CONTINUATION_PRIORITY",
+          "conditionalOnOpponentChoices": false,
+          "adversarialRobustnessProven": false,
+          "assumptions": [
+            "Opponent declines only optional chains/effects while the selected player acts.",
+            "A turn boundary is observed at the first native pause after the selected player’s first turn ends; automatic native actions may already have occurred.",
+            "Ranking compares observed resources or damage among discovered verified lines only.",
+            "Phase advances, shuffles and optional declines alone are excluded from displayed plays.",
+            "The native first player passes phases and both players decline optional effects during the recorded first-turn warmup; forced choices remain unsupported. The second-player draw is performed by the native core."
+          ],
+          "meaningfulPlayRequired": true,
+          "maxResults": 5,
+          "competitiveProvisional": true,
+          "timing": "maxMs bounds exploration; fresh replay of up to five selected lines is additional.",
+          "format": "tcg",
+          "goingSecond": true,
+          "firstOwnTurnOnly": true,
+          "firstOwnTurnNumber": 2,
+          "opponent": "EMPTY_HAND_FIELD_AND_DECK",
+          "opponentInformation": "EXPLICIT_EMPTY_PRACTICE_OPPONENT",
+          "opponentDrawPerTurn": 0,
+          "opponentDrawSuppression": "EMPTY_PRACTICE_OPPONENT_ONLY",
+          "openingHandSize": 5,
+          "ownFirstTurnDrawExpected": 1,
+          "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+          "warmupPolicy": "PASS_FIRST_OPPONENT_TURN_THROUGH_NATIVE_TRANSITIONS",
+          "opponentChoicesConditionResults": false,
+          "legacyOpponentPolicy": "PASS",
+          "explicitNativePolicyOverridesLegacy": false,
+          "officialPoolVerified": false,
+          "competitiveScore": "PROVISIONAL",
+          "automaticallyUpdatedRules": false
+        },
+        "stats": {
+          "nodes": 220,
+          "enqueued": 409,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 22,
+          "skippedNoPlayOutcomes": 2,
+          "presentationDuplicates": 5,
+          "verifiedLines": 5,
+          "replayRejectedLines": 0,
+          "elapsedMs": 14490,
+          "verificationMs": 476
+        }
+      }
+    },
+    {
+      "name": "Recorded native warmup draws Gemini Elf from the real remaining deck",
+      "pass": true,
+      "detail": {
+        "perspective": 1,
+        "firstOwnTurn": 2,
+        "warmup": true,
+        "draw": true,
+        "frame": 2,
+        "lastTurn": 3
+      }
+    },
+    {
+      "name": "Replay shows native player one as the user with six cards",
+      "pass": true,
+      "detail": {
+        "perspective": "1",
+        "own": "Mano: 6 · Cementerio: 0 · Destierro: 0",
+        "ownController": "1",
+        "rivalController": "0",
+        "caption": "Paso 2/10 · Tú: Pasar sin encadenar · turno 2 · Tu turno · Robo: Gemini Elf",
+        "fakeUid": false
+      }
+    },
+    {
+      "name": "Replay captions identify the real draw and turn",
+      "pass": true,
+      "detail": "Paso 2/10 · Tú: Pasar sin encadenar · turno 2 · Tu turno · Robo: Gemini Elf"
+    },
+    {
+      "name": "The whole second-player line receives another fresh native replay",
+      "pass": true
+    },
+    {
+      "name": "Changing the turn selection immediately clears old videos and results",
+      "pass": true
+    },
+    {
+      "name": "Opponent exploration refuses an undeclared rival",
+      "pass": true
+    },
+    {
+      "name": "Both complete physical deck and hand declarations reach the native input",
+      "pass": true
+    },
+    {
+      "name": "Declared-rival scenarios are verified and explicitly conditional",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "status": "VERIFIED_LIMITED_LINES",
+        "count": 5,
+        "scope": {
+          "schema": "ygo-native-scenario/v1",
+          "perspective": 0,
+          "firstOwnTurn": 1,
+          "horizon": "FIRST_OWN_TURN_BOUNDARY_OBSERVATION",
+          "goal": "resources",
+          "opponentPolicy": "explore-declared",
+          "traversal": "BREADTH_FIRST_WITH_NATIVE_COMPLETION_AND_DAMAGE_CONTINUATION_PRIORITY",
+          "conditionalOnOpponentChoices": true,
+          "adversarialRobustnessProven": false,
+          "assumptions": [
+            "Each line is conditional on the shown decisions of the declared opponent; exploration is not adversarial minimax.",
+            "A turn boundary is observed at the first native pause after the selected player’s first turn ends; automatic native actions may already have occurred.",
+            "Ranking compares observed resources or damage among discovered verified lines only.",
+            "Phase advances, shuffles and optional declines alone are excluded from displayed plays."
+          ],
+          "meaningfulPlayRequired": true,
+          "maxResults": 5,
+          "competitiveProvisional": true,
+          "timing": "maxMs bounds exploration; fresh replay of up to five selected lines is additional.",
+          "format": "tcg",
+          "goingSecond": false,
+          "firstOwnTurnOnly": true,
+          "firstOwnTurnNumber": 1,
+          "opponent": "DECLARED_DECK_HAND_AND_ORDER",
+          "opponentInformation": "EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION",
+          "opponentDrawPerTurn": 1,
+          "opponentDrawSuppression": null,
+          "openingHandSize": 5,
+          "ownFirstTurnDrawExpected": 0,
+          "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+          "warmupPolicy": "NOT_REQUIRED",
+          "opponentChoicesConditionResults": true,
+          "legacyOpponentPolicy": "ASH_EXPLICIT",
+          "explicitNativePolicyOverridesLegacy": true,
+          "officialPoolVerified": false,
+          "competitiveScore": "PROVISIONAL",
+          "automaticallyUpdatedRules": false
+        },
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": false,
+          "exploredFrontierExhausted": false,
+          "stopReasons": [
+            "max-ms-search"
+          ],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        }
+      }
+    },
+    {
+      "name": "Native core actually offers Ash Blossom in the shown opponent hand",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "index": 0,
+        "step": 3
+      }
+    },
+    {
+      "name": "Video warns when the declared rival passed an available Ash response",
+      "pass": true,
+      "detail": "Paso 3/8 · Rival: Pasar sin encadenar · podía responder con Ash Blossom & Joyous Spring · turno 1 · Tu turno"
+    },
+    {
+      "name": "Changing rival policy clears conditional results",
+      "pass": true
+    },
+    {
+      "name": "No uncaught page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "pageErrors": [],
+  "html": "/workspace/MODERN-universal/dist/Analizador_YuGiOh_Desarrollo.html",
+  "htmlSha256": "a9db5092923577bdb6e41d921779ebf00e02551f214b7b3d75bc117711320b70",
+  "nativeEngineMocked": false,
+  "externalNetworkAllowed": false,
+  "fileModeVerified": false,
+  "deliveryMode": "LOCALHOST_HTTP",
+  "physicalDeviceTest": false,
+  "screenReaderTest": false
+}

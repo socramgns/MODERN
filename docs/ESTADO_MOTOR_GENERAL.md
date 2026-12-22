@@ -19,6 +19,14 @@ esta integración ni se ha modificado la licencia global de la aplicación.
   que podrían tener costes, límites de uso o historia diferentes.
 - Agrupación de resultados visibles repetidos al presentar hasta cinco jugadas.
   Una búsqueda sin resultados conserva su incertidumbre.
+- Inicio primero o segundo con el motor nativo. Al empezar segundo se graba el
+  primer turno rival bajo una política explícita de pase y el motor roba la sexta
+  carta de la secuencia física declarada. Campo, LP y métricas se muestran desde
+  el punto de vista del jugador elegido.
+- Importación de baraja, mano y orden rivales completos. Las respuestas nativas
+  pueden explorarse como ramas condicionadas, incluidas negaciones reales de Ash
+  Blossom con su coste. Esto no es búsqueda minimax ni garantía frente a todas
+  las respuestas. Los vídeos avisan cuando el rival pasa una respuesta ofrecida.
 - Reproductores en los contenedores originales Alpha1285, con comprobación nueva
   antes de mostrar cada vídeo y descarte de contexto obsoleto.
 - Actualización conjunta de datos y Lua del motor: descarga desde un commit fijo,
@@ -28,10 +36,13 @@ esta integración ni se ha modificado la licencia global de la aplicación.
   cada seis horas mientras la página está abierta y reversión de versión.
 - La puntuación competitiva permanece provisional.
 
-El modo nuevo es un escenario de práctica: primer turno TCG moderno, cinco cartas
-físicas y orden restante explícito, campo/mano/mazo rivales vacíos y sin respuestas
-opcionales rivales. No implementa todavía iniciar segundo ni continuar escenarios
-avanzados del motor anterior. La pertenencia técnica a una base no certifica un
+El modo nuevo explora el primer turno propio de un escenario TCG moderno,
+comenzando primero o segundo, con cinco cartas físicas y orden restante explícito.
+El rival puede estar vacío para practicar o tener una baraja, mano y orden
+completamente declarados. Al empezar segundo el turno previo se reproduce con
+pases de fase y declinaciones opcionales; no se inventa una jugada previa rival.
+Los campos previos e historias de invocación de escenarios avanzados siguen sin
+convertirse al motor general. La pertenencia técnica a una base no certifica un
 pool oficial ni una fecha de legalidad.
 
 ## Trabajo que sigue abierto para el objetivo completo
@@ -45,10 +56,12 @@ pool oficial ni una fecha de legalidad.
    del catálogo por sí sola no instala efectos. El actualizador de reglas admite
    datos y Lua compatibles con el mismo core/SDK; cambiar el núcleo exige otro
    HTML revisado, descargado y abierto por el usuario.
-2. **Escenarios generales.** Inicio segundo, campos declarados con historia
-   acreditada, decisiones rivales obligatorias, búsqueda adversarial y varios
-   turnos. El core debe seguir decidiendo legalidad; el buscador debe explorar y
-   declarar correctamente las alternativas y los límites.
+2. **Escenarios generales.** Campos previos con historia acreditada, generación
+   de un primer turno rival distinto del pase, búsqueda adversarial y varios
+   turnos propios. Las decisiones obligatorias se pueden explorar en escenarios
+   rivales declarados, pero permanecen como huecos si sólo se autorizaron pases.
+   El core decide legalidad; las ramas observadas no prueban una estrategia que
+   gane contra todas las respuestas.
 3. **Calidad y alcance de las recomendaciones.** Ampliar objetivos y casos reales
    de barajas, presupuestos y criterios de interacción. Los recursos, ATK y daño
    observados no prueban las cinco mejores jugadas globales ni una tasa de victoria.
@@ -78,12 +91,15 @@ python tools/build_universal_assets.py --db-dir /workspace/universal-research/ba
 python tests/universal_assets.py --pack-dir .cache/universal
 node tests/universal_core_native.mjs
 node tests/universal_core_search_native.mjs
+node tests/universal_core_scenario.cjs
+node tests/universal_core_perspective_native.mjs
 python tools/build_universal_rules_release.py --sequence 2
 node tests/universal_rules.cjs
 python tools/build_universal_sources.py
 python tools/build_universal_html.py --base /workspace/Analizador_YuGiOh_R37.html --source-archive .cache/universal/corresponding-source.tar.gz
 python tests/universal_html_browser.py
 python tests/universal_rules_browser.py
+python tests/universal_turn_browser.py
 ```
 
 El recibo `.receipt.json` acompaña al HTML y vincula su hash con el SDK, el core,

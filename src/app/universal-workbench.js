@@ -10,7 +10,11 @@ const node=(tag,text)=>{const value=D.createElement(tag);if(text!==undefined)val
 const emit=()=>W.dispatchEvent(new CustomEvent('ygo-universal-workbench-updated'));
 function message(value){const target=$('ygoUniversalStatus');if(target)target.textContent=value;}
 function backend(){if(!W.YGOUniversalBackend)throw Error('El motor general no está disponible en este archivo.');return W.YGOUniversalBackend;}
-function input(){return W.YGOComboWorkbench.input();}
+function input(){
+ const spec=copy(W.YGOComboWorkbench.input());
+ spec.context={...spec.context,goingSecond:$('ygoUniversalOrder')?.value==='second',nativeOpponentPolicy:$('ygoUniversalOpponentPolicy')?.value||'pass-optional'};
+ return spec;
+}
 function inputKey(){return json(input());}
 function bindingKey(){return json(backend().binding());}
 function current(){
@@ -50,7 +54,11 @@ function render(result){
  const lines=Array.isArray(result.lines)?result.lines:[];
  host.append(node('p',lines.length+' jugadas verificadas dentro del presupuesto. La clasificación compara los resultados explorados; no acredita la mejor jugada global ni una tasa de victoria.'));
  const scope=result.scope||{};
- host.append(node('p','Escenario de práctica: primer turno propio, sin mano ni campo rival y sin respuestas rivales. El orden inicial declarado es una muestra concreta; otros órdenes pueden producir resultados distintos.'));
+ const first=lines[0],source=first?.sourceSpec||input(),perspective=first?.perspective??scope.perspective??(source.context?.goingSecond?1:0),policy=first?.opponentPolicy||source.context?.nativeOpponentPolicy||'pass-optional';
+ host.append(node('p',perspective===1?'Empiezas segundo: la traza incluye el primer turno rival bajo la política de pase declarada y el robo real que inicia tu turno. Las cinco cartas de partida no incluyen ese robo.':'Empiezas primero: la traza explora tu primer turno desde las cinco cartas de partida.'));
+ host.append(node('p',source.opponentDeck?'El rival usa la baraja, la mano y el orden inicial importados; esa información es un supuesto explícito del escenario.':'Escenario de práctica: el rival tiene mano, campo y mazo vacíos; no se inventan cartas ocultas.'));
+ host.append(node('p',policy==='explore-declared'?'Se exploran respuestas legales del rival declarado. Cada línea depende de las decisiones rivales que muestra su traza; no garantiza el resultado frente a todas las respuestas.':'La política rival declina las respuestas opcionales; otras decisiones obligatorias pueden dejar ramas sin resultado.'));
+ host.append(node('p','El orden inicial declarado es una muestra concreta; otros órdenes pueden producir resultados distintos.'));
  host.append(node('p','El motor general actualiza sus datos y efectos como un paquete compatible. Una revisión del catálogo de búsqueda por sí sola no instala reglas nuevas.'));
  if(!lines.length)host.append(node('p','No se obtuvo una jugada completa y reproducible con estos límites. Esto no demuestra que la baraja carezca de jugadas legales.'));
  if(result.coverage){const details=node('details');details.append(node('summary','Alcance y límites de la exploración'),node('pre',JSON.stringify({scope,coverage:result.coverage,stats:result.stats},null,2)));host.append(details);}
@@ -61,6 +69,7 @@ async function run(options={}){
  if(W.YGOUpdates?.isPublishing===true||W.YGOUniversalRulesUpdater?.isPublishing===true)throw Error('Espera a que termine la revisión de datos y reglas.');
  const engine=backend(),spec=copy(input());
  if(options.spec!==undefined&&json(options.spec)!==json(spec))throw Error('Importa primero el escenario para que la mano y el orden visibles coincidan con la búsqueda.');
+ if(spec.context.nativeOpponentPolicy==='explore-declared'&&!spec.opponentDeck)throw Error('Importa primero la baraja, la mano y el orden completo del rival para explorar sus respuestas.');
  const startInput=inputKey();invalidate();
  const generation=state.generation,controller=new AbortController();state.controller=controller;state.busy=true;state.activeInputKey=startInput;
  const controls=[...$('ygoCausalWorkbench').querySelectorAll('button,input,select,textarea')].filter(element=>element.id!=='ygoUniversalStop');
@@ -72,7 +81,7 @@ async function run(options={}){
   const startBinding=bindingKey();state.activeBindingKey=startBinding;
   const result=await engine.search(spec,{...options,goal:options.goal||$('ygoUniversalGoal').value,signal:controller.signal,onProgress:value=>{if(generation===state.generation)message('Explorando jugadas: '+String(value.expanded??value.nodes??value.stats?.nodes??0)+' estados.');}});
   if(controller.signal.aborted||generation!==state.generation||inputKey()!==startInput||bindingKey()!==startBinding||W.YGOUpdates?.isPublishing===true)throw Error('CANCELLED_OR_STALE');
-  if(result?.pass!==true){message('No completado: '+String(result?.status||'El motor rechazó la exploración.'));return result;}
+  if(result?.pass!==true){if(result?.coverage||result?.stats)render({...result,lines:[]});message('No completado: '+String(result?.status||'El motor rechazó la exploración.'));return result;}
   state.inputKey=startInput;state.bindingKey=startBinding;state.search=copy(result);render(result);emit();
   message('Exploración terminada: '+Math.min(5,Array.isArray(result.lines)?result.lines.length:0)+' jugadas verificadas. Las reproducciones se comprueban de nuevo antes de mostrarse.');return copy(result);
  }catch(error){
@@ -86,15 +95,20 @@ async function run(options={}){
 function install(){
  const host=$('ygoCausalWorkbench');if(!host)throw Error('CAUSAL_PANEL_REQUIRED');
  const section=node('section');section.id='ygoUniversalWorkbench';section.setAttribute('aria-label','Exploración con motor general');
- section.append(node('h4','Exploración con motor general · en desarrollo'),node('p','Usa la baraja y la mano de los controles anteriores. Primero muestrea una mano y un orden inicial reproducibles. Se ejecutan los efectos mediante el motor de reglas; el alcance disponible se comprueba al iniciar.'));
+ section.append(node('h4','Exploración con motor general · en desarrollo'),node('p','Usa la baraja y las cinco cartas de partida de los controles anteriores. Primero muestrea una mano y un orden inicial reproducibles. Si empiezas segundo, el motor ejecuta el turno rival y roba la siguiente carta de tu mazo al llegar tu turno.'));
  const controls=node('div');controls.className='ygo-causal-inputs';
+ const orderLabel=node('label','Orden de turno '),order=node('select');order.id='ygoUniversalOrder';
+ for(const [value,text]of [['first','Empezar primero'],['second','Empezar segundo']]){const option=node('option',text);option.value=value;order.append(option);}orderLabel.append(order);
+ const opponentLabel=node('label','Decisiones del rival '),opponent=node('select');opponent.id='ygoUniversalOpponentPolicy';
+ for(const [value,text]of [['pass-optional','Pasa respuestas opcionales'],['explore-declared','Explorar respuestas del rival importado']]){const option=node('option',text);option.value=value;opponent.append(option);}opponentLabel.append(opponent);
  const label=node('label','Priorizar '),goal=node('select');goal.id='ygoUniversalGoal';
  for(const [value,text]of [['resources','Campo y recursos observados'],['damage','Daño observado']]){const option=node('option',text);option.value=value;goal.append(option);}label.append(goal);
- const start=node('button','Explorar con motor general'),stop=node('button','Detener motor general');start.id='ygoUniversalStart';stop.id='ygoUniversalStop';start.type=stop.type='button';stop.disabled=true;controls.append(label,start,stop);section.append(controls);
+ const start=node('button','Explorar con motor general'),stop=node('button','Detener motor general');start.id='ygoUniversalStart';stop.id='ygoUniversalStop';start.type=stop.type='button';stop.disabled=true;controls.append(orderLabel,opponentLabel,label,start,stop);section.append(controls);
  const status=node('p'),results=node('div');status.id='ygoUniversalStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');results.id='ygoUniversalResults';section.append(status,results);host.append(section);
  installSources(section);
  installRulesUpdates(section);
  start.onclick=()=>{run().catch(error=>message('No completado: '+String(error?.message||error)));};stop.onclick=cancel;goal.onchange=()=>invalidate('Prioridad modificada. Vuelve a explorar.');
+ order.onchange=()=>invalidate('Orden de turno modificado. Vuelve a explorar; el robo del segundo turno lo ejecuta el motor.');opponent.onchange=()=>invalidate(opponent.value==='explore-declared'?'Importa el escenario rival completo y vuelve a explorar. Las líneas dependerán de las decisiones rivales mostradas.':'La política rival pasa las respuestas opcionales. Vuelve a explorar.');
  const check=()=>{if(state.search&&!current())invalidate('La baraja, la mano, el formato o las reglas cambiaron. Vuelve a explorar.');else if(state.busy){try{if(W.YGOUpdates?.isPublishing===true||state.activeInputKey!==inputKey()||state.activeBindingKey!==null&&state.activeBindingKey!==bindingKey())invalidate('El escenario cambió durante la exploración.');}catch(_){invalidate('El escenario cambió durante la exploración.');}}};
  for(const event of ['ygo-ui-state-updated','ygo-catalog-updated','ygo-format-snapshot-updated','ygo-updates-status','ygo-universal-binding-updated'])W.addEventListener(event,check);
  for(const event of ['ygo-combo-results-invalidated','ygo-combo-scenario-updated','ygo-combo-goal-updated','ygo-combo-workbench-updated'])W.addEventListener(event,()=>invalidate());
@@ -115,7 +129,7 @@ function installRulesUpdates(section){
  file.onchange=()=>run(async()=>{const chosen=file.files[0];if(!chosen)return;try{if(chosen.size>32*1024*1024)throw Error('El paquete supera 32 MB.');const bytes=new Uint8Array(await chosen.arrayBuffer()),packet=W.YGOUniversalRulesValidation.parse(bytes);await updater.apply({packet});}finally{file.value='';}});
  W.addEventListener('ygo-native-rules-status',paint);updater.ready.then(paint);paint();
 }
-W.YGOUniversalWorkbench=Object.freeze({ready,run,cancel,get isBusy(){return state.busy;},get lastSearch(){return current()?copy(state.search):null;},report:()=>({schema:'ygo-universal-workbench/v1',search:current()?copy(state.search):null,competitiveScore:null,certified:false,globalOptimalityProven:false})});
+W.YGOUniversalWorkbench=Object.freeze({ready,run,cancel,input:()=>copy(input()),get isBusy(){return state.busy;},get lastSearch(){return current()?copy(state.search):null;},report:()=>({schema:'ygo-universal-workbench/v1',input:copy(input()),search:current()?copy(state.search):null,competitiveScore:null,certified:false,globalOptimalityProven:false})});
 async function init(){try{if(await W.YGOComboWorkbench.ready===false)throw Error('CAUSAL_WORKBENCH_UNAVAILABLE');install();}catch(error){console.error('UNIVERSAL_WORKBENCH_INIT',error);resolveReady(false);}}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

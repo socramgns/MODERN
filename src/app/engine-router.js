@@ -101,7 +101,7 @@
    chosen=choose(request);const check=capture(chosen,request),spec=freeze(clone(request.spec));
    const input={...request,backend:chosen.id,spec,options:{...request.options}};
    const result=await chosen.adapter.search(input);check();
-   if(result?.pass!==true)return failure(result?.status||'ENGINE_SEARCH_REJECTED',result?.issues,{backend:chosen.id,engineBinding:chosen.binding});
+   if(result?.pass!==true){const diagnostics={};for(const key of ['coverage','stats','scope'])if(result?.[key]!==undefined)diagnostics[key]=jsonBinding(result[key]);return failure(result?.status||'ENGINE_SEARCH_REJECTED',result?.issues,{backend:chosen.id,engineBinding:chosen.binding,...diagnostics});}
    if(!Array.isArray(result.lines))throw error('ENGINE_SEARCH_RESULT_INVALID');
    if(result.backend!==undefined&&result.backend!==chosen.id)throw error('ENGINE_LINE_BACKEND_MISMATCH');
    if(result.engineBinding!==undefined&&signature(result.engineBinding)!==signature(chosen.binding))throw error('ENGINE_LINE_BINDING_MISMATCH');

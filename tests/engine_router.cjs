@@ -96,8 +96,9 @@ function emptyFailure(result,status){assert.equal(result.pass,false);assert.equa
  await test('Action descriptions delegate safely and return plain labels without evaluating text',()=>{
   const {R}=environment(),state=general(R);assert.equal(R.describeAction({index:3},{backend:'ocgcore'}),'Core choice 3');state.describeAction=()=>{throw Error('No description');};assert.equal(R.describeAction({type:'NORMAL_SUMMON'},{backend:'ocgcore'}),'Invocación Normal');assert.equal(R.describeAction({type:'UNKNOWN'}),'Acción del motor · UNKNOWN');
  });
- await test('Rejected provider results never leak their supplied attractive candidates',async()=>{
-  const {R}=environment(),state=general(R,{search:input=>({pass:false,status:'CORE_NOT_READY',lines:[line(input.spec)],candidates:[line(input.spec)],candidateCount:1})});emptyFailure(await R.search(request({general:true})),'CORE_NOT_READY');assert.equal(state.replayCalls.length,0);
+ await test('Rejected provider results retain bounded diagnostics without leaking candidates',async()=>{
+  const diagnostics={coverage:{stopReasons:['max-ms-search']},stats:{nodes:2},scope:{bounded:true}};
+  const {R}=environment(),state=general(R,{search:input=>({pass:false,status:'CORE_NOT_READY',lines:[line(input.spec)],candidates:[line(input.spec)],candidateCount:1,...diagnostics})}),result=await R.search(request({general:true}));emptyFailure(result,'CORE_NOT_READY');assert.equal(state.replayCalls.length,0);assert.equal(result.stats.nodes,2);assert.equal(result.coverage.stopReasons[0],'max-ms-search');diagnostics.stats.nodes=99;assert.equal(result.stats.nodes,2);
  });
  const report={schema:'ygo-engine-router-tests/v1',pass:tests.every(value=>value.pass),total:tests.length,tests};console.log(JSON.stringify(report,null,2));if(!report.pass)process.exitCode=1;
 })().catch(cause=>{console.error(cause);process.exitCode=1;});

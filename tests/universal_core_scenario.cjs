@@ -1,0 +1,117 @@
+'use strict';
+const assert=require('node:assert/strict');
+const S=require('../src/app/universal-core-scenario.js');
+const cardDataMap={},primaryCards={};
+for(let id=1000;id<1040;id++){cardDataMap[id]={code:id,type:17,alias:0};primaryCards[id]={sourceTags:{ot:3}};}
+for(const [id,type,alias,ot]of [[2000,0x40|1,0,3],[2001,0x4000|1,0,3],[2002,0x8000000,0,3],[2003,17,0,1],[2004,17,1000,3]]){cardDataMap[id]={code:id,type,alias};primaryCards[id]={sourceTags:{ot}};}
+const resources={cardDataMap,primaryCards,sdk:{OcgDuelMode:{MODE_MR5:1n,TCG_SEGOC_NONPUBLIC:1n<<32n,TCG_SEGOC_FIRSTTRIGGER:1n<<33n}}};
+const clone=value=>structuredClone(value);
+function deck(){return{main:Array.from({length:14},(_,i)=>({id:1000+i,qty:i===13?1:3})),extra:[{id:2000,qty:1}],side:[]};}
+function physical(d){return d.main.flatMap(row=>Array(row.qty??1).fill(Number(row.id??row.cardId)));}
+function specification(){const d=deck(),all=physical(d);return{deck:d,openingIds:all.slice(0,5),remainingDeckIds:all.slice(5),context:{format:'tcg',opponentPolicy:'PASS',seed:'ygo-2026-1'}};}
+function opponent(spec){const d=deck(),all=physical(d);return Object.assign(spec,{opponentDeck:d,opponentOpeningIds:all.slice(0,5),opponentRemainingDeckIds:all.slice(5)});}
+function rejects(code,change,source=specification(),deps=resources){change(source);assert.throws(()=>S.create(source,deps),error=>error.code===code,errorLabel(code));}
+function errorLabel(code){return'Expected '+code;}
+const checks=[];
+function test(name,work){work();checks.push(name);console.log('PASS '+name);}
+
+test('Default first-player mapping preserves explicit copies, old flags and deterministic seed',()=>{
+ const spec=specification(),saved=JSON.stringify(spec),actual=S.create(spec,resources);
+ assert.equal(actual.perspective,0);assert.equal(actual.opponentPolicy,'pass-optional');
+ assert.deepEqual(actual.runtimeSpec.players[0],{initialHand:spec.openingIds,remainingDeck:spec.remainingDeckIds,extraDeck:[2000]});
+ assert.deepEqual(actual.runtimeSpec.players[1],{initialHand:[],remainingDeck:[],extraDeck:[]});
+ assert.equal(actual.runtimeSpec.flags,'12884901889');
+ let n=2166136261;for(const c of spec.context.seed){n^=c.charCodeAt(0);n=Math.imul(n,16777619);}const expected=Array.from({length:4},()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return String(n);});
+ assert.deepEqual(actual.runtimeSpec.seed,expected);assert.equal(JSON.stringify(spec),saved);
+ assert.notEqual(actual.runtimeSpec.players[0].initialHand,spec.openingIds);
+ actual.runtimeSpec.players[0].initialHand.pop();assert.equal(spec.openingIds.length,5);
+});
+test('Starting second maps the owner to native player one and leaves native turn state absent',()=>{
+ const spec=specification();spec.context.goingSecond=true;const actual=S.create(spec,resources);
+ assert.equal(actual.perspective,1);assert.deepEqual(actual.runtimeSpec.players[1].initialHand,spec.openingIds);
+ assert.equal(actual.runtimeSpec.players[1].initialHand.length,5);assert.equal(actual.runtimeSpec.players[1].remainingDeck.length,35);
+ assert.equal(actual.runtimeSpec.team1.drawCountPerTurn,0);assert.equal(actual.runtimeSpec.team2.drawCountPerTurn,1);
+ assert.equal(actual.runtimeSpec.team1.startingDrawCount,0);assert.equal(actual.runtimeSpec.team2.startingDrawCount,0);
+ assert.equal(actual.scope.ownFirstTurnDrawExpected,1);assert.equal(actual.scope.firstOwnTurnNumber,2);
+ assert.equal('turn' in actual.runtimeSpec,false);assert.equal('activePlayer' in actual.runtimeSpec,false);assert.equal('phase' in actual.runtimeSpec,false);
+});
+test('The empty practice opponent has explicit draw suppression and no claimed hidden information',()=>{
+ const actual=S.create(specification(),resources);assert.equal(actual.runtimeSpec.team2.drawCountPerTurn,0);
+ assert.equal(actual.scope.opponent,'EMPTY_HAND_FIELD_AND_DECK');assert.equal(actual.scope.opponentDrawSuppression,'EMPTY_PRACTICE_OPPONENT_ONLY');
+ assert.equal(actual.scope.officialPoolVerified,false);assert.equal(actual.scope.adversarialRobustnessProven,false);
+});
+test('Both fully declared physical decks remain separate even with identical passcodes and hands',()=>{
+ for(const second of [false,true]){const spec=opponent(specification());spec.context.goingSecond=second;const actual=S.create(spec,resources),owner=second?1:0;
+  assert.deepEqual(actual.runtimeSpec.players[owner].initialHand,spec.openingIds);assert.deepEqual(actual.runtimeSpec.players[1-owner].initialHand,spec.opponentOpeningIds);
+  assert.notEqual(actual.runtimeSpec.players[0],actual.runtimeSpec.players[1]);assert.equal(actual.runtimeSpec.team1.drawCountPerTurn,1);assert.equal(actual.runtimeSpec.team2.drawCountPerTurn,1);
+  assert.equal(actual.scope.opponent,'DECLARED_DECK_HAND_AND_ORDER');assert.equal(actual.scope.opponentDrawSuppression,null);
+ }
+});
+test('Exploration of rival choices requires a complete declared opponent',()=>{
+ rejects('NATIVE_DECLARED_OPPONENT_REQUIRED',s=>{s.context.nativeOpponentPolicy='explore-declared';});
+ const spec=opponent(specification());spec.context.nativeOpponentPolicy='explore-declared';const actual=S.create(spec,resources);
+ assert.equal(actual.opponentPolicy,'explore-declared');assert.equal(actual.scope.opponentChoicesConditionResults,true);assert.equal(actual.scope.adversarialRobustnessProven,false);
+});
+test('Legacy response presets never silently become a native policy',()=>{
+ rejects('NATIVE_OPPONENT_POLICY_REQUIRED',s=>{s.context.opponentPolicy='ASH_EXPLICIT';});
+ rejects('NATIVE_OPPONENT_POLICY_UNSUPPORTED',s=>{s.context.nativeOpponentPolicy='ASH_EXPLICIT';});
+ const spec=opponent(specification());spec.context.opponentPolicy='ASH_EXPLICIT';spec.context.nativeOpponentPolicy='explore-declared';const result=S.create(spec,resources);
+ assert.equal(result.scope.legacyOpponentPolicy,'ASH_EXPLICIT');assert.equal(result.scope.explicitNativePolicyOverridesLegacy,true);
+ spec.context.nativeOpponentPolicy='pass-optional';assert.equal(S.create(spec,resources).opponentPolicy,'pass-optional');
+});
+test('A partial opponent declaration is rejected instead of becoming an invented empty deck',()=>{
+ rejects('NATIVE_DECK_REQUIRED',s=>{s.opponentOpeningIds=[];});
+ rejects('NATIVE_DECK_REQUIRED',s=>{s.opponentDeck=null;});
+ rejects('NATIVE_FIVE_PHYSICAL_OPENING_CARDS_REQUIRED',s=>{s.opponentDeck=deck();s.opponentRemainingDeckIds=[];});
+ rejects('NATIVE_EXPLICIT_ORDER_REQUIRED',s=>{s.opponentDeck=deck();s.opponentOpeningIds=[1000,1000,1000,1001,1001];});
+});
+test('Physical opening and deck order cannot reuse or invent copies',()=>{
+ rejects('NATIVE_PHYSICAL_COPY_MISMATCH',s=>{s.openingIds=[1000,1000,1000,1000,1000];});
+ rejects('NATIVE_PHYSICAL_COPY_MISMATCH',s=>{s.remainingDeckIds.push(1039);});
+ rejects('NATIVE_PHYSICAL_COPY_MISMATCH',s=>{s.remainingDeckIds[0]='1001';});
+ rejects('NATIVE_EXPLICIT_ORDER_INCOMPLETE',s=>{s.remainingDeckIds.pop();});
+ rejects('NATIVE_EXPLICIT_ORDER_REQUIRED',s=>{delete s.remainingDeckIds;});
+ rejects('NATIVE_FIVE_PHYSICAL_OPENING_CARDS_REQUIRED',s=>{s.context.goingSecond=true;s.openingIds.push(s.remainingDeckIds.shift());});
+});
+test('Rival opening or order errors are attributed to the rival',()=>{
+ const spec=opponent(specification());spec.opponentOpeningIds=[1000,1000,1000,1000,1000];
+ assert.throws(()=>S.create(spec,resources),error=>error.code==='NATIVE_PHYSICAL_COPY_MISMATCH'&&error.context.player==='opponent');
+});
+test('Normal construction counts apply to each declared deck',()=>{
+ rejects('NATIVE_DECK_SIZE',s=>{s.deck.main.pop();});
+ rejects('NATIVE_DECK_SIZE',s=>{s.deck.extra=[{id:2000,qty:16}];});
+ rejects('NATIVE_DECK_SIZE',s=>{s.deck.side=[{id:1020,qty:16}];});
+ rejects('NATIVE_DECK_SIZE',s=>{s.opponentDeck={main:[],extra:[],side:[]};s.opponentOpeningIds=[];s.opponentRemainingDeckIds=[];});
+});
+test('Copy limits include aliases and all three zones without sharing limits across players',()=>{
+ rejects('NATIVE_COPY_LIMIT',s=>{s.deck.side=[{id:1000,qty:1}];});
+ rejects('NATIVE_COPY_LIMIT',s=>{s.deck.side=[{id:2004,qty:1}];});
+ assert.equal(S.create(opponent(specification()),resources).runtimeSpec.players.length,2);
+});
+test('Tokens, Skills, Extra-deck types and technical-source restrictions are enforced',()=>{
+ for(const id of [2000,2001,2002])rejects('NATIVE_CARD_IN_WRONG_DECK_ZONE',s=>{s.deck.main[0].id=id;});
+ rejects('NATIVE_CARD_IN_WRONG_DECK_ZONE',s=>{s.deck.extra[0].id=1000;});
+ rejects('NATIVE_NOT_IN_PINNED_TCG_TECHNICAL_SOURCE',s=>{s.deck.main[0].id=2003;});
+ rejects('NATIVE_CARD_DATA_MISSING',s=>{s.deck.main[0].id=999999;});
+ const dep=clone(resources);delete dep.primaryCards[1000];rejects('NATIVE_NOT_IN_PINNED_TCG_TECHNICAL_SOURCE',()=>{},specification(),dep);
+});
+test('Previous fields or history and malformed flags are rejected clearly',()=>{
+ rejects('NATIVE_INITIAL_SCENARIO_NOT_IMPLEMENTED',s=>{s.setup={placements:[]};});
+ rejects('NATIVE_INITIAL_SCENARIO_NOT_IMPLEMENTED',s=>{s.context.duelMode=true;});
+ rejects('NATIVE_INVALID_SCENARIO_FLAG',s=>{s.context.goingSecond='false';});
+ rejects('NATIVE_INVALID_SCENARIO_FLAG',s=>{s.context.duelMode=0;});
+ rejects('NATIVE_FORMAT_NOT_IMPLEMENTED',s=>{s.context.format='rush';});
+});
+test('Malformed dependency bindings and nonnumeric quantities fail without invoking any core',()=>{
+ rejects('NATIVE_INVALID_DECK_COPY',s=>{s.deck.main[0].qty='3';});
+ rejects('NATIVE_INVALID_DECK_COPY',s=>{s.deck.main[0].id={valueOf(){throw Error('must not execute');}};});
+ rejects('NATIVE_CORE_RULESET_UNAVAILABLE',()=>{},specification(),{...resources,sdk:{OcgDuelMode:{MODE_MR5:1,TCG_SEGOC_NONPUBLIC:2,TCG_SEGOC_FIRSTTRIGGER:3}}});
+ rejects('NATIVE_INVALID_SEED',s=>{s.context.seed={toString(){throw Error('must not execute');}};});
+ assert.throws(()=>S.create(specification(),{}),e=>e.code==='NATIVE_SCENARIO_RESOURCES_REQUIRED');
+});
+test('String deck passcodes, cardId and Map resources keep the same physical mapping',()=>{
+ const original=specification(),spec=clone(original);spec.deck.main=spec.deck.main.map(row=>({cardId:String(row.id),qty:row.qty}));
+ const mapResources={...resources,cardDataMap:new Map(Object.entries(cardDataMap).map(([id,data])=>[Number(id),data])),primaryCards:new Map(Object.entries(primaryCards))};
+ assert.deepEqual(S.create(spec,mapResources).runtimeSpec,S.create(original,resources).runtimeSpec);
+});
+console.log(JSON.stringify({schema:'ygo-native-scenario-tests/v1',pass:true,count:checks.length,checks,nativeExecutionPerformed:false}));
