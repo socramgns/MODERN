@@ -4,8 +4,6 @@ name: Actualizar datos y efectos del motor
 on:
   schedule:
     - cron: '23 */6 * * *'
-    # One initial scheduled validation; remove after observing the first run.
-    - cron: '52 02 26 12 *'
   workflow_dispatch:
     inputs:
       refresh:
