@@ -11,8 +11,10 @@ const emit=()=>W.dispatchEvent(new CustomEvent('ygo-universal-workbench-updated'
 function message(value){const target=$('ygoUniversalStatus');if(target)target.textContent=value;}
 function backend(){if(!W.YGOUniversalBackend)throw Error('El motor general no está disponible en este archivo.');return W.YGOUniversalBackend;}
 function input(){
- const spec=copy(W.YGOComboWorkbench.input());
+ const source=W.YGOComboWorkbench.nativeInput||W.YGOComboWorkbench.input;
+ const spec=copy(source());
  spec.context={...spec.context,goingSecond:$('ygoUniversalOrder')?.value==='second',nativeOpponentPolicy:$('ygoUniversalOpponentPolicy')?.value||'pass-optional',nativeOwnTurns:Number($('ygoUniversalHorizon')?.value||1)};
+ const history=W.YGOUniversalHistoryWorkbench?.currentHistory?.();if(history)spec.nativeHistory=history;
  return spec;
 }
 function inputKey(){return json(input());}
@@ -26,10 +28,14 @@ function invalidate(text){
  state.search=null;state.inputKey=null;state.bindingKey=null;
  $('ygoUniversalResults')?.replaceChildren();if(text)message(text);if(had)emit();
 }
-function cancel(){state.controller?.abort();state.generation++;message('Cancelación solicitada; se descartan los resultados pendientes.');}
+function cancel(){state.controller?.abort();state.generation++;if(W.YGOUniversalSamplesWorkbench?.isBusy)W.YGOUniversalSamplesWorkbench.cancel();message('Cancelación solicitada; se descartan los resultados pendientes.');}
 function trace(parent,line,index){
  const details=node('details'),summary=node('summary','Jugada '+(index+1)+' · decisiones y mensajes del motor'),pre=node('pre',JSON.stringify(line,(_,value)=>typeof value==='bigint'?String(value):value,2));
- pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font-size:11px';details.append(summary,pre);parent.append(details);
+ pre.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;font-size:11px';details.append(summary,pre);
+ for(const[label,method]of [['Continuar desde este campo verificado','useLine'],['Guardar historia nativa','exportLine']]){
+  const button=node('button',label);button.type='button';button.onclick=()=>Promise.resolve(W.YGOUniversalHistoryWorkbench?.[method]?.(line)).catch(error=>message('No completado: '+String(error.message||error)));details.append(button);
+ }
+ parent.append(details);
 }
 function installSources(section){
  const build=W.YGO_UNIVERSAL_BUILD,assets=W.YGO_UNIVERSAL_ASSETS;if(!build||!assets)return;
@@ -55,7 +61,8 @@ function render(result){
  host.append(node('p',lines.length+' jugadas verificadas dentro del presupuesto. La clasificación compara los resultados explorados; no acredita la mejor jugada global ni una tasa de victoria.'));
  const scope=result.scope||{};
  const first=lines[0],source=first?.sourceSpec||input(),perspective=first?.perspective??scope.perspective??(source.context?.goingSecond?1:0),policy=first?.opponentPolicy||source.context?.nativeOpponentPolicy||'pass-optional';
- host.append(node('p',perspective===1?'Empiezas segundo: la traza incluye el primer turno rival bajo la política de pase declarada y el robo real que inicia tu turno. Las cinco cartas de partida no incluyen ese robo.':'Empiezas primero: la traza explora tu primer turno desde las cinco cartas de partida.'));
+ if(scope.startsFromVerifiedNativeHistory)host.append(node('p','La búsqueda continúa desde una historia nativa verificada de '+scope.historyResponseCount+' decisiones. Se conservan el campo, usos y efectos pendientes de ese recorrido; sus daños previos no se atribuyen a la continuación.'));
+ else host.append(node('p',perspective===1?'Empiezas segundo: la traza incluye el primer turno rival bajo la política de pase declarada y el robo real que inicia tu turno. Las cinco cartas de partida no incluyen ese robo.':'Empiezas primero: la traza explora tu primer turno desde las cinco cartas de partida.'));
  const ownTurns=Number(source.context?.nativeOwnTurns||1);if(ownTurns>1)host.append(node('p','Horizonte: '+ownTurns+' turnos propios. Los turnos rivales intermedios siguen la política declarada y se conservan sus decisiones en la reproducción.'));
  host.append(node('p',source.opponentDeck?'El rival usa la baraja, la mano y el orden inicial importados; esa información es un supuesto explícito del escenario.':'Escenario de práctica: el rival tiene mano, campo y mazo vacíos; no se inventan cartas ocultas.'));
  host.append(node('p',policy==='explore-declared'?'Se exploran respuestas legales del rival declarado. Cada línea depende de las decisiones rivales que muestra su traza; no garantiza el resultado frente a todas las respuestas.':'La política rival declina las respuestas opcionales; otras decisiones obligatorias pueden dejar ramas sin resultado.'));
@@ -66,13 +73,16 @@ function render(result){
  lines.slice(0,5).forEach((line,index)=>trace(host,line,index));
 }
 async function run(options={}){
- if(await ready===false)throw Error('El panel de exploración no está disponible.');if(state.busy||W.YGOComboWorkbench.isBusy)throw Error('Termina o cancela la exploración actual antes de iniciar otra.');
+ if(await ready===false)throw Error('El panel de exploración no está disponible.');if(state.busy||W.YGOComboWorkbench.isBusy||W.YGOUniversalSamplesWorkbench?.isBusy||W.YGOUniversalHistoryWorkbench?.isBusy)throw Error('Termina o cancela la exploración actual antes de iniciar otra.');
  if(W.YGOUpdates?.isPublishing===true||W.YGOUniversalRulesUpdater?.isPublishing===true)throw Error('Espera a que termine la revisión de datos y reglas.');
+ W.YGOUniversalSamplesWorkbench?.invalidate?.();
+ W.YGOComboWorkbench.clearResults?.();
  const engine=backend(),spec=copy(input());
  if(options.spec!==undefined&&json(options.spec)!==json(spec))throw Error('Importa primero el escenario para que la mano y el orden visibles coincidan con la búsqueda.');
  if(spec.context.nativeOpponentPolicy==='explore-declared'&&!spec.opponentDeck)throw Error('Importa primero la baraja, la mano y el orden completo del rival para explorar sus respuestas.');
  const startInput=inputKey();invalidate();
  const generation=state.generation,controller=new AbortController();state.controller=controller;state.busy=true;state.activeInputKey=startInput;
+ W.YGOReferenceView?.refresh?.();
  const controls=[...$('ygoCausalWorkbench').querySelectorAll('button,input,select,textarea')].filter(element=>element.id!=='ygoUniversalStop');
  const disabled=controls.map(element=>[element,element.disabled]);for(const element of controls)element.disabled=true;$('ygoUniversalStop').disabled=false;
  message('Preparando el motor y comprobando los datos de reglas…');
@@ -90,7 +100,7 @@ async function run(options={}){
   return{pass:false,status:controller.signal.aborted?'CANCELLED_OR_STALE':String(error?.code||text),lines:[]};
  }finally{
   for(const [element,value]of disabled)if(element.isConnected)element.disabled=value;
-  $('ygoUniversalStop').disabled=true;state.busy=false;state.activeInputKey=null;state.activeBindingKey=null;if(state.controller===controller)state.controller=null;
+  $('ygoUniversalStop').disabled=true;state.busy=false;state.activeInputKey=null;state.activeBindingKey=null;if(state.controller===controller)state.controller=null;emit();
  }
 }
 function install(){
@@ -136,7 +146,7 @@ function installRulesUpdates(section){
  file.onchange=()=>run(async()=>{const chosen=file.files[0];if(!chosen)return;try{if(chosen.size>32*1024*1024)throw Error('El paquete supera 32 MB.');const bytes=new Uint8Array(await chosen.arrayBuffer()),packet=W.YGOUniversalRulesValidation.parse(bytes);await updater.apply({packet});}finally{file.value='';}});
  W.addEventListener('ygo-native-rules-status',paint);W.addEventListener('ygo-catalog-updated',paint);updater.ready.then(paint);paint();
 }
-W.YGOUniversalWorkbench=Object.freeze({ready,run,cancel,input:()=>copy(input()),get isBusy(){return state.busy;},get lastSearch(){return current()?copy(state.search):null;},report:()=>({schema:'ygo-universal-workbench/v1',input:copy(input()),search:current()?copy(state.search):null,competitiveScore:null,certified:false,globalOptimalityProven:false})});
+W.YGOUniversalWorkbench=Object.freeze({ready,run,cancel,invalidate,renderDiagnostics:render,input:()=>copy(input()),get isBusy(){return state.busy;},get lastSearch(){return current()?copy(state.search):null;},report:()=>({schema:'ygo-universal-workbench/v1',input:copy(input()),search:current()?copy(state.search):null,competitiveScore:null,certified:false,globalOptimalityProven:false})});
 async function init(){try{if(await W.YGOComboWorkbench.ready===false)throw Error('CAUSAL_WORKBENCH_UNAVAILABLE');install();}catch(error){console.error('UNIVERSAL_WORKBENCH_INIT',error);resolveReady(false);}}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

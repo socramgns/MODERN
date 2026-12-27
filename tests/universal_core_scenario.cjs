@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const S=require('../src/app/universal-core-scenario.js');
 const cardDataMap={},primaryCards={};
 for(let id=1000;id<1040;id++){cardDataMap[id]={code:id,type:17,alias:0};primaryCards[id]={sourceTags:{ot:3}};}
-for(const [id,type,alias,ot]of [[2000,0x40|1,0,3],[2001,0x4000|1,0,3],[2002,0x8000000,0,3],[2003,17,0,1],[2004,17,1000,3]]){cardDataMap[id]={code:id,type,alias};primaryCards[id]={sourceTags:{ot}};}
+for(const [id,type,alias,ot]of [[2000,0x40|1,0,3],[2001,0x4000|1,0,3],[2002,0x8000000,0,3],[2003,17,0,1],[2004,17,1000,3],[2005,17,0,2]]){cardDataMap[id]={code:id,type,alias};primaryCards[id]={sourceTags:{ot}};}
 const resources={cardDataMap,primaryCards,sdk:{OcgDuelMode:{MODE_MR5:1n,TCG_SEGOC_NONPUBLIC:1n<<32n,TCG_SEGOC_FIRSTTRIGGER:1n<<33n}}};
 const clone=value=>structuredClone(value);
 function deck(){return{main:Array.from({length:14},(_,i)=>({id:1000+i,qty:i===13?1:3})),extra:[{id:2000,qty:1}],side:[]};}
@@ -113,5 +113,39 @@ test('String deck passcodes, cardId and Map resources keep the same physical map
  const original=specification(),spec=clone(original);spec.deck.main=spec.deck.main.map(row=>({cardId:String(row.id),qty:row.qty}));
  const mapResources={...resources,cardDataMap:new Map(Object.entries(cardDataMap).map(([id,data])=>[Number(id),data])),primaryCards:new Map(Object.entries(primaryCards))};
  assert.deepEqual(S.create(spec,mapResources).runtimeSpec,S.create(original,resources).runtimeSpec);
+});
+test('OCG modern uses MR5 without either TCG SEGOC switch and declares only technical availability',()=>{
+ const spec=specification();spec.context.format='ocg';const result=S.create(spec,resources);
+ assert.equal(result.format,'ocg');assert.equal(result.scope.format,'ocg');assert.equal(result.runtimeSpec.flags,'1');
+ assert.equal(result.scope.nativeRuleset,'MODERN_MR5_OCG_SEGOC');assert.deepEqual(result.scope.nativeRuleFlags,['MODE_MR5']);
+ assert.equal(result.scope.technicalPoolMask,1);assert.equal(result.scope.officialPoolVerified,false);assert.equal(result.scope.officialLegalityCertified,false);
+ const tcg=S.create(specification(),resources);assert.equal(tcg.scope.nativeRuleset,'MODERN_MR5_TCG_SEGOC');assert.equal(tcg.scope.technicalPoolMask,2);assert.equal(tcg.runtimeSpec.flags,'12884901889');
+ assert.deepEqual(S.supportedFormats,['tcg','ocg']);
+});
+test('OCG and TCG require their own primary technical source tag for both players and all zones',()=>{
+ const ocg=specification();ocg.context.format='ocg';
+ ocg.deck.main[0].id=2003;ocg.openingIds=ocg.openingIds.map(id=>id===1000?2003:id);ocg.remainingDeckIds=ocg.remainingDeckIds.map(id=>id===1000?2003:id);
+ assert.equal(S.create(ocg,resources).runtimeSpec.players[0].initialHand[0],2003);
+ rejects('NATIVE_NOT_IN_PINNED_OCG_TECHNICAL_SOURCE',s=>{s.context.format='ocg';s.deck.side.push({id:2005,qty:1});});
+ rejects('NATIVE_NOT_IN_PINNED_TCG_TECHNICAL_SOURCE',s=>{s.deck.side.push({id:2003,qty:1});});
+ const both=opponent(specification());both.context.format='ocg';both.opponentDeck.side.push({id:2005,qty:1});
+ assert.throws(()=>S.create(both,resources),e=>e.code==='NATIVE_NOT_IN_PINNED_OCG_TECHNICAL_SOURCE'&&e.context.player==='opponent'&&e.context.format==='ocg');
+});
+test('OCG keeps physical five-card hands, perspectives, explicit orders and bounded horizons',()=>{
+ for(const second of [false,true])for(const turns of [1,2,3]){
+  const spec=opponent(specification());spec.context={...spec.context,format:' OCG ',goingSecond:second,nativeOwnTurns:turns};
+  const result=S.create(spec,resources),owner=second?1:0;
+  assert.equal(result.perspective,owner);assert.equal(result.ownTurns,turns);assert.equal(result.runtimeSpec.flags,'1');
+  assert.deepEqual(result.runtimeSpec.players[owner].initialHand,spec.openingIds);assert.deepEqual(result.runtimeSpec.players[owner].remainingDeck,spec.remainingDeckIds);
+  assert.equal(result.runtimeSpec.players[owner].initialHand.length,5);assert.equal(result.runtimeSpec.players[owner].remainingDeck.length,35);assert.equal(result.scope.firstOwnTurnOnly,turns===1);
+  assert.equal('turn' in result.runtimeSpec,false);assert.equal(result.runtimeSpec.team1.drawCountPerTurn,1);assert.equal(result.runtimeSpec.team2.drawCountPerTurn,1);
+ }
+});
+test('OCG requires only its supported flags and cannot enable unrelated formats',()=>{
+ const ocg=specification();ocg.context.format='ocg';
+ const mr5Only={...resources,sdk:{OcgDuelMode:{MODE_MR5:1n}}};assert.equal(S.create(ocg,mr5Only).runtimeSpec.flags,'1');
+ rejects('NATIVE_CORE_RULESET_UNAVAILABLE',()=>{},specification(),mr5Only);
+ rejects('NATIVE_CORE_RULESET_UNAVAILABLE',()=>{},ocg,{...resources,sdk:{OcgDuelMode:{MODE_MR5:1}}});
+ for(const format of ['master_duel','rush','goat','tcg_traditional','duel_links','__proto__','constructor'])rejects('NATIVE_FORMAT_NOT_IMPLEMENTED',s=>{s.context.format=format;});
 });
 console.log(JSON.stringify({schema:'ygo-native-scenario-tests/v1',pass:true,count:checks.length,checks,nativeExecutionPerformed:false}));

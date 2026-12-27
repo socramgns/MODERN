@@ -5,6 +5,10 @@
  'use strict';
  const EXTRA_TYPES=0x40|0x2000|0x800000|0x4000000;
  const POLICIES=new Set(['pass-optional','explore-declared']);
+ const RULESETS={
+  tcg:{poolMask:2,name:'MODERN_MR5_TCG_SEGOC',flags:['MODE_MR5','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']},
+  ocg:{poolMask:1,name:'MODERN_MR5_OCG_SEGOC',flags:['MODE_MR5']}
+ };
  const own=(value,key)=>Object.prototype.hasOwnProperty.call(value,key);
  const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
  const integer=(value,min=0,max=0xffffffff)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
@@ -16,7 +20,7 @@
   if(!integer(code,1))fail('NATIVE_INVALID_DECK_COPY','Invalid passcode',{player});
   return code;
  }
- function physical(deck,zone,player,resources){
+ function physical(deck,zone,player,resources,rules,format){
   if(!object(deck)||!Array.isArray(deck[zone]))fail('NATIVE_DECK_REQUIRED',zone,{player,zone});
   const result=[];
   for(const row of deck[zone]){
@@ -25,7 +29,7 @@
    if(!integer(qty,1,60))fail('NATIVE_INVALID_DECK_COPY','Invalid quantity',{player,zone,id});
    const data=lookup(resources.cardDataMap,id),source=lookup(resources.primaryCards,id);
    if(!object(data)||data.code!==id||!integer(data.type,1)||!integer(data.alias))fail('NATIVE_CARD_DATA_MISSING',String(id),{player,zone,id});
-   if(!object(source)||!integer(source.sourceTags?.ot)||!(source.sourceTags.ot&2))fail('NATIVE_NOT_IN_PINNED_TCG_TECHNICAL_SOURCE',String(id),{player,zone,id});
+   if(!object(source)||!integer(source.sourceTags?.ot)||!(source.sourceTags.ot&rules.poolMask))fail('NATIVE_NOT_IN_PINNED_'+format.toUpperCase()+'_TECHNICAL_SOURCE',String(id),{player,zone,id,format});
    if((data.type&0x4000)||(data.type&0x8000000)||(zone==='main'&&(data.type&EXTRA_TYPES))||(zone==='extra'&&!(data.type&EXTRA_TYPES)))fail('NATIVE_CARD_IN_WRONG_DECK_ZONE',String(id),{player,zone,id});
    for(let i=0;i<qty;i++)result.push(id);
   }
@@ -40,8 +44,8 @@
    available.splice(at,1);
   }
  }
- function playerSpec(deck,opening,remaining,player,resources){
-  const main=physical(deck,'main',player,resources),extra=physical(deck,'extra',player,resources),side=physical(deck,'side',player,resources);
+ function playerSpec(deck,opening,remaining,player,resources,rules,format){
+  const main=physical(deck,'main',player,resources,rules,format),extra=physical(deck,'extra',player,resources,rules,format),side=physical(deck,'side',player,resources,rules,format);
   if(main.length<40||main.length>60||extra.length>15||side.length>15)fail('NATIVE_DECK_SIZE','Main 40–60; Extra and Side at most 15',{player});
   const counts=new Map();
   for(const id of [...main,...extra,...side]){
@@ -65,7 +69,9 @@
   const context=spec.context;
   const ownTurns=context.nativeOwnTurns===undefined?1:context.nativeOwnTurns;
   if(!integer(ownTurns,1,3))fail('NATIVE_OWN_TURNS_UNSUPPORTED','Declare one to three own turns');
-  if(String(context.format).trim().toLowerCase()!=='tcg')fail('NATIVE_FORMAT_NOT_IMPLEMENTED');
+  const format=String(context.format).trim().toLowerCase();
+  if(!own(RULESETS,format))fail('NATIVE_FORMAT_NOT_IMPLEMENTED');
+  const rules=RULESETS[format];
   for(const key of ['goingSecond','duelMode'])if(context[key]!==undefined&&typeof context[key]!=='boolean')fail('NATIVE_INVALID_SCENARIO_FLAG',key);
   if(spec.setup||context.duelMode)fail('NATIVE_INITIAL_SCENARIO_NOT_IMPLEMENTED','Previous fields and summon history require a separate verified scenario');
   const explicitPolicy=context.nativeOpponentPolicy!==undefined;
@@ -74,15 +80,20 @@
   if(!POLICIES.has(opponentPolicy))fail('NATIVE_OPPONENT_POLICY_UNSUPPORTED',String(opponentPolicy));
   const hasOpponent=['opponentDeck','opponentOpeningIds','opponentRemainingDeckIds'].some(key=>own(spec,key)&&spec[key]!==undefined);
   if(opponentPolicy==='explore-declared'&&!hasOpponent)fail('NATIVE_DECLARED_OPPONENT_REQUIRED');
-  const ownPlayer=playerSpec(spec.deck,spec.openingIds,spec.remainingDeckIds,'own',resources);
-  const opponent=hasOpponent?playerSpec(spec.opponentDeck,spec.opponentOpeningIds,spec.opponentRemainingDeckIds,'opponent',resources):{initialHand:[],remainingDeck:[],extraDeck:[]};
+  const ownPlayer=playerSpec(spec.deck,spec.openingIds,spec.remainingDeckIds,'own',resources,rules,format);
+  const opponent=hasOpponent?playerSpec(spec.opponentDeck,spec.opponentOpeningIds,spec.opponentRemainingDeckIds,'opponent',resources,rules,format):{initialHand:[],remainingDeck:[],extraDeck:[]};
   const perspective=context.goingSecond===true?1:0,players=perspective===0?[ownPlayer,opponent]:[opponent,ownPlayer];
-  const mode=resources.sdk?.OcgDuelMode,flagNames=['MODE_MR5','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER'];
+  // The pinned core's MR5 mode is the April-2020 ruleset. OCG retains its
+  // default simultaneous/private-trigger handling; the two explicit SEGOC
+  // switches belong only to TCG (processor.cpp and field.cpp in core sources).
+  const mode=resources.sdk?.OcgDuelMode,flagNames=rules.flags;
   if(!object(mode)||flagNames.some(key=>typeof mode[key]!=='bigint'||mode[key]<0n))fail('NATIVE_CORE_RULESET_UNAVAILABLE');
   const flags=flagNames.reduce((value,key)=>value|mode[key],0n);
   const teams=players.map((_,index)=>({startingLP:8000,startingDrawCount:0,drawCountPerTurn:index===perspective||hasOpponent?1:0}));
   const runtimeSpec={seed:seedOf(context.seed),flags:String(flags),team1:teams[0],team2:teams[1],players};
-  const scope={schema:'ygo-native-scenario/v1',format:'tcg',perspective,goingSecond:perspective===1,ownTurns,...(ownTurns===1?{lastOwnTurnNumber:perspective+1}:{nominalLastOwnTurnNumber:perspective+1+2*(ownTurns-1)}),firstOwnTurnOnly:ownTurns===1,firstOwnTurnNumber:perspective+1,
+  const scope={schema:'ygo-native-scenario/v1',format,nativeRuleset:rules.name,nativeRuleFlags:flagNames.slice(),technicalPoolMask:rules.poolMask,
+   technicalPoolSource:'PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY',
+   perspective,goingSecond:perspective===1,ownTurns,...(ownTurns===1?{lastOwnTurnNumber:perspective+1}:{nominalLastOwnTurnNumber:perspective+1+2*(ownTurns-1)}),firstOwnTurnOnly:ownTurns===1,firstOwnTurnNumber:perspective+1,
    opponent:hasOpponent?'DECLARED_DECK_HAND_AND_ORDER':'EMPTY_HAND_FIELD_AND_DECK',opponentPolicy,
    opponentInformation:hasOpponent?'EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION':'EXPLICIT_EMPTY_PRACTICE_OPPONENT',
    opponentDrawPerTurn:hasOpponent?1:0,opponentDrawSuppression:hasOpponent?null:'EMPTY_PRACTICE_OPPONENT_ONLY',
@@ -91,8 +102,8 @@
    opponentChoicesConditionResults:opponentPolicy==='explore-declared',adversarialRobustnessProven:false,
    legacyOpponentPolicy:typeof context.opponentPolicy==='string'?context.opponentPolicy:null,
    explicitNativePolicyOverridesLegacy:explicitPolicy&&context.opponentPolicy!==undefined&&context.opponentPolicy!=='PASS',
-   officialPoolVerified:false,competitiveScore:'PROVISIONAL'};
-  return{runtimeSpec,perspective,opponentPolicy,ownTurns,scope};
+   officialPoolVerified:false,officialLegalityCertified:false,competitiveScore:'PROVISIONAL'};
+  return{runtimeSpec,perspective,opponentPolicy,ownTurns,format,scope};
  }
- return Object.freeze({create,version:'ygo-native-scenario/v1'});
+ return Object.freeze({create,supportedFormats:Object.freeze(['tcg','ocg']),version:'ygo-native-scenario/v1'});
 });

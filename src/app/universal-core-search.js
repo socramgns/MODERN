@@ -13,12 +13,19 @@
   var VERSION = 'ygo-universal-core-search/v1';
   var HORIZON = 'FIRST_OWN_TURN_BOUNDARY_OBSERVATION';
   var MULTI_HORIZON = 'OWN_TURNS_BOUNDARY_OBSERVATION';
+  var HISTORY_HORIZON = 'OWN_TURNS_AFTER_VERIFIED_HISTORY';
   var DEFAULTS = { maxNodes: 160, maxResponses: 32, maxMs: 4000, maxChoices: 256, maxWork: 10000, maxQueue: 512, maxLines: 5 };
   function error(code, message) { return Object.assign(new Error(message || code), { code: code }); }
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value); }
   function dependencies(value) {
     if (!value || !value.runtime || ['create','replay','encode','decode','stableStringify'].some(function (key) { return typeof value.runtime[key] !== 'function'; }) || typeof value.decisions?.enumerate !== 'function') throw error('SEARCH_DEPENDENCIES_REQUIRED');
     return value;
+  }
+  function historyApi(deps) {
+    var api=deps.history || (typeof globalThis!=='undefined'&&globalThis.YGOUniversalCoreHistory);
+    if(!api&&typeof require==='function')api=require('./universal-core-history.js');
+    if(!api||['prepare','apply','decisions'].some(function(key){return typeof api[key]!=='function';}))throw error('SEARCH_HISTORY_DEPENDENCY_REQUIRED');
+    return api;
   }
   function limitsOf(value, ownTurns) {
     value = value || {};
@@ -31,7 +38,7 @@
     });
     return out;
   }
-  function declarationOf(request) {
+  function declarationOf(request, history) {
     var perspective = request.perspective === undefined ? 0 : request.perspective;
     if (perspective !== 0 && perspective !== 1) throw error('SEARCH_PERSPECTIVE_UNSUPPORTED', 'Declare native player zero or one explicitly.');
     var goal = request.goal === undefined ? 'resources' : request.goal;
@@ -45,6 +52,7 @@
     // previously recorded traces remain replayable with the same declaration.
     var declaration = { schema: VERSION, perspective: perspective, horizon: HORIZON, goal: goal, opponentPolicy: request.opponentPolicy, context: request.context };
     if (ownTurns > 1) Object.assign(declaration, { horizon: MULTI_HORIZON, ownTurns: ownTurns, turnCounting: 'NATIVE_NEW_TURN_MESSAGES_PER_PLAYER' });
+    if(history)Object.assign(declaration,{horizon:HISTORY_HORIZON,ownTurns:ownTurns,turnCounting:'NATIVE_NEW_TURN_MESSAGES_PER_PLAYER',verifiedHistory:history});
     return declaration;
   }
   function optionsFor(runtimeOptions, declaration, runtime) {
@@ -65,7 +73,7 @@
     return opponentChoice(prompt);
   }
   function isWarmup(snapshot, declaration) {
-    return declaration.perspective === 1 && snapshot.turn && snapshot.turn.number < 2;
+    return !declaration.verifiedHistory && declaration.perspective === 1 && snapshot.turn && snapshot.turn.number < 2;
   }
   function warmupChoice(snapshot) {
     var prompt = snapshot.pendingPrompt, choice;
@@ -96,7 +104,7 @@
     var entries = transcript.messages.filter(function (message) { return message.type === 40; });
     if (!entries.length || entries.some(function (message) { return message.player !== 0 && message.player !== 1; }) || !snapshot.turn || snapshot.turn.number !== entries.length || snapshot.turn.player !== entries[entries.length - 1].player) throw error('SEARCH_TURN_CLOCK_MISSING', 'Native NEW_TURN messages must agree with the observed turn.');
     var ownEntries = [];
-    entries.forEach(function (entry, index) { if (entry.player === declaration.perspective) ownEntries.push(index + 1); });
+    entries.forEach(function (entry, index) { if (entry.player === declaration.perspective && (!declaration.verifiedHistory || index+1>=declaration.verifiedHistory.resumeTurnNumber)) ownEntries.push(index + 1); });
     var nth = ownEntries[declaration.ownTurns - 1];
     return { firstOwnTurnNumber: ownEntries[0] || null, lastOwnTurnNumber: nth || ownEntries[ownEntries.length - 1] || null, observedOwnTurnsStarted: ownEntries.length, boundaryReached: nth !== undefined && entries.length > nth };
   }
@@ -107,11 +115,12 @@
     return null;
   }
   function meaningfulDecision(decision, perspective) {
-    if (decision.player !== perspective || decision.warmupPolicyApplied === true) return false;
+    if (decision.player !== perspective || decision.warmupPolicyApplied === true || decision.historyApplied === true) return false;
     var response = decision.response || {};
     if (decision.promptType === 11) return response.type === 1 && Number.isInteger(response.action) && response.action >= 0 && response.action <= 5;
     if (decision.promptType === 10) return response.type === 0 && Number.isInteger(response.action) && response.action >= 0 && response.action <= 1;
-    if (decision.promptType === 12 || decision.promptType === 13) return response.type === 2 && response.yes === true;
+    if (decision.promptType === 12) return response.type === 2 && response.yes === true;
+    if (decision.promptType === 13) return response.type === 3 && response.yes === true;
     if (decision.promptType === 16) return response.type === 8 && Number.isInteger(response.index) && response.index >= 0;
     // Only an explicit gameplay action or accepted effect initiates a shown
     // play. Costs, targets, placements, sorting and mandatory end-turn discards
@@ -151,15 +160,17 @@
     if (prompt.player !== declaration.perspective) enumeration = Object.assign({}, enumeration, { choices: enumeration.choices.map(function (choice) { return Object.assign({}, choice, { opponentExplorationApplied: true }); }) });
     return enumeration;
   }
-  function observedMetrics(snapshot, transcript, perspective) {
+  function observedMetrics(snapshot, transcript, perspective, history) {
     perspective = perspective === undefined ? 0 : perspective;
     var zones = snapshot.zones || [], own = function (location) { return zones.filter(function (zone) { return zone.controller === perspective && zone.location === location; }).flatMap(function (zone) { return (zone.cards || []).filter(Boolean); }); };
     var monsters = own(4), spells = own(8), hand = own(2);
     var faceup = monsters.filter(function (card) { return typeof card.position === 'number' && (card.position & 5) !== 0; });
     var players = snapshot.field?.players || [], initial = transcript.spec || {}, ownLP = players[perspective]?.lp, opponentLP = players[1-perspective]?.lp;
-    var win = (transcript.messages || []).some(function (message) { return message.type === 5 && message.player === perspective; });
-    var damage = (transcript.messages || []).filter(function (message) { return message.type === 91 && message.player === 1-perspective && Number.isFinite(message.amount); }).reduce(function (sum, message) { return sum + message.amount; }, 0);
-    return { won: win, handCards: hand.length, fieldCards: monsters.length + spells.length, handAndFieldCards: hand.length + monsters.length + spells.length, faceupMonsters: faceup.length, visibleAttack: faceup.reduce(function (sum, card) { return sum + (Number.isFinite(card.attack) ? Math.max(0, card.attack) : 0); }, 0), damageToOpponent: damage, ownLP: Number.isFinite(ownLP) ? ownLP : null, opponentLP: Number.isFinite(opponentLP) ? opponentLP : null, opponentLPReduction: Number.isFinite(opponentLP) && Number.isFinite(initial[perspective === 0 ? 'team2' : 'team1']?.startingLP) ? Math.max(0, initial[perspective === 0 ? 'team2' : 'team1'].startingLP - opponentLP) : null, responses: (transcript.responses || []).length, basis: 'OBSERVED_NATIVE_QUERY_AND_MESSAGES', interruptionsEstimated: false, winRateEstimated: false };
+    var observedMessages=(transcript.messages || []).slice(history?.descriptor.messageCount||0);
+    var win = observedMessages.some(function (message) { return message.type === 5 && message.player === perspective; });
+    var damage = observedMessages.filter(function (message) { return message.type === 91 && message.player === 1-perspective && Number.isFinite(message.amount); }).reduce(function (sum, message) { return sum + message.amount; }, 0);
+    var opponentLPBaseline=history?history.snapshot.field?.players?.[1-perspective]?.lp:initial[perspective===0?'team2':'team1']?.startingLP;
+    return { won: win, handCards: hand.length, fieldCards: monsters.length + spells.length, handAndFieldCards: hand.length + monsters.length + spells.length, faceupMonsters: faceup.length, visibleAttack: faceup.reduce(function (sum, card) { return sum + (Number.isFinite(card.attack) ? Math.max(0, card.attack) : 0); }, 0), damageToOpponent: damage, ownLP: Number.isFinite(ownLP) ? ownLP : null, opponentLP: Number.isFinite(opponentLP) ? opponentLP : null, opponentLPReduction: Number.isFinite(opponentLP) && Number.isFinite(opponentLPBaseline) ? Math.max(0, opponentLPBaseline - opponentLP) : null, responses: (transcript.responses || []).length, basis: 'OBSERVED_NATIVE_QUERY_AND_MESSAGES', interruptionsEstimated: false, winRateEstimated: false };
   }
   function rank(line, goal) {
     var m = line.metrics;
@@ -192,14 +203,20 @@
     options = options || {};
     var R = deps.runtime;
     if (!object(line) || line.schema !== VERSION || !Array.isArray(line.decisions) || !object(line.transcript)) throw error('INVALID_SEARCH_LINE');
-    var declaration = declarationOf({ perspective: line.perspective, goal: line.goal, opponentPolicy: line.opponentPolicy, context: line.context, ownTurns: line.ownTurns });
+    var H,history=null;
+    if(options.history!==undefined&&options.history!==null){H=historyApi(deps);history=await H.prepare(options.history,{runtimeOptions:options.runtimeOptions,signal:options.signal,shouldCancel:options.shouldCancel},deps);}
+    if(Boolean(line.verifiedHistory)!==Boolean(history))throw error('SEARCH_HISTORY_REQUIRED');
+    if(!history&&line.historyResponseCount!==undefined)throw error('SEARCH_HISTORY_MISMATCH');
+    if(history&&(!R.stableStringify(line.verifiedHistory)||R.stableStringify(line.verifiedHistory)!==R.stableStringify(history.descriptor)||line.historyResponseCount!==history.responseCount))throw error('SEARCH_HISTORY_MISMATCH');
+    var declaration = declarationOf({ perspective: line.perspective, goal: line.goal, opponentPolicy: line.opponentPolicy, context: line.context, ownTurns: line.ownTurns },history?.descriptor);
     var config = limitsOf(line.searchLimits), configured = optionsFor(options.runtimeOptions, declaration, R);
     if (options.context !== undefined && R.stableStringify(options.context) !== R.stableStringify(line.context)) throw error('SEARCH_CONTEXT_MISMATCH');
     if (R.stableStringify(line.binding) !== R.stableStringify(configured.binding) || R.stableStringify(line.transcript.spec.searchDeclaration) !== R.stableStringify(R.encode(declaration))) throw error('SEARCH_DECLARATION_MISMATCH');
     if (line.decisions.length !== line.transcript.responses.length || line.transcript.snapshots.length !== line.decisions.length + 2) throw error('SEARCH_DECISIONS_MISMATCH');
     if (!line.decisions.some(function (decision) { return meaningfulDecision(decision, declaration.perspective); })) throw error('NO_GAMEPLAY_IN_LINE', 'Phase advances, shuffles and declines alone are not displayed plays.');
-    var enumerateOptions = enumerationOptions(config, configured);
-    for (var i = 0; i < line.decisions.length; i++) {
+    var enumerateOptions = enumerationOptions(config, configured),historyCount=history?.responseCount||0;
+    if(history){var recorded=H.decisions(history);for(var at=0;at<historyCount;at++)if(R.stableStringify(recorded[at])!==R.stableStringify(line.decisions[at])||R.stableStringify(recorded[at].response)!==R.stableStringify(line.transcript.responses[at]))throw error('SEARCH_HISTORY_MISMATCH');}
+    for (var i = historyCount; i < line.decisions.length; i++) {
       var before = R.decode(line.transcript.snapshots[i + 1]), prompt = before.pendingPrompt, response = line.transcript.responses[i], choice;
       if (!prompt) throw error('SEARCH_DECISIONS_MISMATCH');
       var enumeration = choicesFor(before, declaration, enumerateOptions, deps);
@@ -211,7 +228,7 @@
     delete replayOptions.readyCore;
     var proof = await R.replay(replayOptions, line.transcript);
     if (proof.matches !== true) throw error('FINAL_REPLAY_REJECTED');
-    var snapshot = proof.snapshot, clock = turnClock(snapshot, declaration, proof.transcript), terminal = terminalOf(snapshot, declaration, clock), metrics = observedMetrics(snapshot, R.decode(proof.transcript), declaration.perspective);
+    var snapshot = proof.snapshot, clock = turnClock(snapshot, declaration, proof.transcript), terminal = terminalOf(snapshot, declaration, clock), metrics = observedMetrics(snapshot, R.decode(proof.transcript), declaration.perspective,history);
     if (!terminal || terminal !== line.terminalReason || line.horizon !== declaration.horizon || line.perspective !== declaration.perspective || line.firstOwnTurn !== undefined && line.firstOwnTurn !== (clock ? clock.firstOwnTurnNumber : declaration.perspective + 1) || declaration.ownTurns && (line.turnCounting !== declaration.turnCounting || line.lastOwnTurnNumber !== clock.lastOwnTurnNumber || line.observedOwnTurnsStarted !== clock.observedOwnTurnsStarted) || R.stableStringify(metrics) !== R.stableStringify(line.metrics) || R.stableStringify(line.snapshots) !== R.stableStringify(proof.transcript.snapshots)) throw error('SEARCH_OUTCOME_MISMATCH');
     return { pass: true, status: 'NATIVE_REPLAY_MATCHED', matches: true, binding: configured.binding, terminalReason: terminal, metrics: metrics, snapshot: R.encode(snapshot), snapshots: proof.transcript.snapshots, transcript: proof.transcript };
   }
@@ -219,16 +236,18 @@
     request = request || {};
     var stats = { nodes: 0, enqueued: 1, rejectedNativeResponses: 0, terminalCandidates: 0, skippedNoPlayOutcomes: 0, presentationDuplicates: 0, verifiedLines: 0, replayRejectedLines: 0, elapsedMs: 0, verificationMs: 0 };
     var coverage = { globalOptimalityProven: false, universalCoverageProven: false, exhaustiveNativeCertificate: false, candidateEnumerationComplete: true, exploredFrontierExhausted: false, stopReasons: [], gaps: [], gapCount: 0, stateDeduplication: 'NONE_PREFIX_HISTORY_PRESERVED', presentationRequires: 'AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION', presentationDeduplication: 'OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE', presentationGroupingExclusions: ['Hand/deck order; remaining card multisets are retained.', 'Field placement variants are grouped only for display; column interactions and later continuations may differ.', 'Hidden usage/history may differ; final display grouping does not certify internal-state equivalence.'], internalStateFullyObservable: false };
-    var R, now = deps?.now || Date.now, started = now(), declaration, limits, configured;
+    var R,H,history=null,historyDecisions=[], now = deps?.now || Date.now, started = now(),explorationStarted=started, declaration, limits, configured;
     function stop(reason) { coverage.candidateEnumerationComplete = false; if (!coverage.stopReasons.includes(reason)) coverage.stopReasons.push(reason); }
     function gap(code, detail) { coverage.gapCount++; coverage.candidateEnumerationComplete = false; if (coverage.gaps.length < 64) coverage.gaps.push({ code: code, detail: detail }); }
     function cancelled() { if (request.signal?.aborted || request.shouldCancel?.()) throw error('CANCELLED'); }
     function failure(cause) { stats.elapsedMs = Math.max(0, now() - started); return { pass: false, status: cause.code || 'NATIVE_SEARCH_FAILED', issues: [String(cause.message || cause)], lines: [], stats: stats, coverage: coverage }; }
     try {
       deps = dependencies(deps); R = deps.runtime;
-      declaration = R.decode(R.encode(declarationOf(request)));
+      if(request.history!==undefined&&request.history!==null){H=historyApi(deps);history=await H.prepare(request.history,{runtimeOptions:request.runtimeOptions,signal:request.signal,shouldCancel:request.shouldCancel},deps);historyDecisions=H.decisions(history);stats.historyPreparationMs=Math.max(0,now()-started);stats.historyResponseCount=history.responseCount;}
+      declaration = R.decode(R.encode(declarationOf(request,history?.descriptor)));
       limits = limitsOf(request.limits, declaration.ownTurns || 1);
       configured = optionsFor(request.runtimeOptions, declaration, R);
+      explorationStarted=now();
       var queue = [{decisions:[],priority:0,strategyGroup:'opening'}], groupOrder=['opening'],groupCursor=0,candidates = [], presentationKeys = new WeakMap(), enumerateOptions = enumerationOptions(limits, configured);
       function takeNode(){
         // Share work across initiating actions. Complete native procedures
@@ -251,13 +270,14 @@
       while (queue.length) {
         cancelled();
         if (stats.nodes >= limits.maxNodes) { stop('max-nodes'); break; }
-        if (now() - started >= limits.maxMs) { stop('max-ms-search'); break; }
+        if (now() - explorationStarted >= limits.maxMs) { stop('max-ms-search'); break; }
         var node=takeNode(),prefix=node.decisions, instance, snapshot;
         stats.nodes++;
         try {
           instance = await R.create(configured);
           cancelled(); snapshot = await instance.start();
           if (snapshot.turn?.player !== 0 || snapshot.turn?.number !== 1) throw error('FIRST_PLAYER_TURN_REQUIRED');
+          if(history)snapshot=await H.apply(history,instance,{snapshot:snapshot,signal:request.signal,shouldCancel:request.shouldCancel});
           for (var decision of prefix) {
             cancelled();
             if (R.stableStringify(R.encode(snapshot.pendingPrompt)) !== R.stableStringify(decision.prompt)) throw error('PREFIX_REPLAY_MISMATCH');
@@ -272,7 +292,8 @@
             var discoveryIndex = stats.terminalCandidates++;
             if (!prefix.some(function (decision) { return meaningfulDecision(decision, declaration.perspective); })) stats.skippedNoPlayOutcomes++;
             else {
-              var line = { schema: VERSION, binding: R.encode(configured.binding), context: declaration.context, perspective: declaration.perspective, firstOwnTurn: declaration.perspective + 1, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, horizon: declaration.horizon, searchLimits: limits, terminalReason: terminal, transcript: transcript, snapshots: transcript.snapshots, decisions: prefix, actions: prefix, metrics: observedMetrics(snapshot, R.decode(transcript), declaration.perspective), discoveryIndex: discoveryIndex };
+              var line = { schema: VERSION, binding: R.encode(configured.binding), context: declaration.context, perspective: declaration.perspective, firstOwnTurn: declaration.perspective + 1, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, horizon: declaration.horizon, searchLimits: limits, terminalReason: terminal, transcript: transcript, snapshots: transcript.snapshots, decisions: historyDecisions.concat(prefix), actions: historyDecisions.concat(prefix), metrics: observedMetrics(snapshot, R.decode(transcript), declaration.perspective,history), discoveryIndex: discoveryIndex };
+              if(history)Object.assign(line,{verifiedHistory:history.descriptor,historyResponseCount:history.responseCount});
               if (declaration.ownTurns) Object.assign(line, { ownTurns: declaration.ownTurns, turnCounting: declaration.turnCounting, firstOwnTurn: clock.firstOwnTurnNumber, lastOwnTurnNumber: clock.lastOwnTurnNumber, observedOwnTurnsStarted: clock.observedOwnTurnsStarted });
               var key = presentationKey(snapshot, line.metrics, R), equivalent = candidates.findIndex(function (candidate) { return presentationKeys.get(candidate) === key; });
               if (equivalent >= 0) {
@@ -289,7 +310,7 @@
               coverage.candidateEnumerationComplete = false;
               (enumeration.stopReasons || []).forEach(function (reason) { stop('enumeration:' + reason); });
             }
-            var children=choices.map(function(choice){var decision=decisionOf(prompt,choice,prefix.length,R);return{decisions:prefix.concat([decision]),priority:continuationPriority(snapshot,choice,prefix,node,declaration),strategyGroup:strategyGroup(node,decision)};});
+            var children=choices.map(function(choice){var decision=decisionOf(prompt,choice,prefix.length+historyDecisions.length,R);return{decisions:prefix.concat([decision]),priority:continuationPriority(snapshot,choice,prefix,node,declaration),strategyGroup:strategyGroup(node,decision)};});
             children.sort(function(a,b){return b.priority-a.priority;});
             var prioritized=[];
             for (var child of children) {
@@ -314,7 +335,7 @@
       for (var candidate of candidates) {
         cancelled();
         try {
-          var verified = await replay(candidate, { runtimeOptions: request.runtimeOptions, context: declaration.context }, deps);
+          var verified = await replay(candidate, { runtimeOptions: request.runtimeOptions, context: declaration.context,history:request.history }, deps);
           cancelled(); candidate.replay = verified; lines.push(candidate); stats.verifiedLines++;
         } catch (cause) {
           if (cause.code === 'CANCELLED') throw cause;
@@ -325,12 +346,15 @@
       cancelled();
       stats.verificationMs = Math.max(0, now() - verificationStart); stats.elapsedMs = Math.max(0, now() - started);
       var assumptions = [declaration.opponentPolicy === 'pass-optional' ? 'Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.' : 'Each line is conditional on the shown decisions of the declared opponent; exploration is not adversarial minimax.', 'A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.', 'Ranking compares observed resources or damage among discovered verified lines only.', 'Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays.'];
-      if (declaration.perspective === 1) assumptions.push('The native first player passes phases and both players decline optional effects during the recorded first-turn warmup; forced choices remain unsupported. The second-player draw is performed by the native core.');
+      if(history)assumptions.push('The complete prior native response history is replayed from the original physical decks before each continuation; new policy and metrics apply only after its final pause.');
+      if (declaration.perspective === 1&&!history) assumptions.push('The native first player passes phases and both players decline optional effects during the recorded first-turn warmup; forced choices remain unsupported. The second-player draw is performed by the native core.');
       var scope = { schema: VERSION, perspective: declaration.perspective, firstOwnTurn: declaration.perspective + 1, ownTurns: declaration.ownTurns || 1, lastOwnTurnNumber: declaration.perspective + 1, firstOwnTurnOnly: !declaration.ownTurns, horizon: declaration.horizon, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, traversal:'BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION',conditionalOnOpponentChoices: declaration.opponentPolicy === 'explore-declared', adversarialRobustnessProven: false, assumptions: assumptions, meaningfulPlayRequired: true, maxResults: limits.maxLines, competitiveProvisional: true, timing: 'maxMs bounds exploration; fresh replay of up to five selected lines is additional.' };
+      if(history)Object.assign(scope,{verifiedHistory:history.descriptor,historyResponseCount:history.responseCount,startsFromVerifiedNativeHistory:true,firstOwnTurnOnly:false,historyPreservesNativeUsageAndPendingEffects:true,damageIncludesPriorHistory:false,timing:'maxMs bounds continuation exploration; prior native-history validation and fresh replays are additional.'});
       if (declaration.ownTurns) {
         var firstTurns = Array.from(new Set(lines.map(function(line){return line.firstOwnTurn;}).filter(Number.isInteger))).sort(function(a,b){return a-b;}), lastTurns = Array.from(new Set(lines.map(function(line){return line.lastOwnTurnNumber;}).filter(Number.isInteger))).sort(function(a,b){return a-b;});
-        Object.assign(scope,{turnCounting:declaration.turnCounting,firstOwnTurn:firstTurns.length===1?firstTurns[0]:null,lastOwnTurnNumber:lastTurns.length===1?lastTurns[0]:null,observedLastOwnTurnNumbers:lastTurns,nominalLastOwnTurnNumber:declaration.perspective+1+2*(declaration.ownTurns-1)});
+        Object.assign(scope,{turnCounting:declaration.turnCounting,firstOwnTurn:firstTurns.length===1?firstTurns[0]:null,lastOwnTurnNumber:lastTurns.length===1?lastTurns[0]:null,observedLastOwnTurnNumbers:lastTurns,nominalLastOwnTurnNumber:(history?history.descriptor.resumeTurnNumber+(history.descriptor.resumeTurnPlayer===declaration.perspective?0:1):declaration.perspective+1)+2*(declaration.ownTurns-1)});
       }
+      if(history)Object.assign(scope,{firstOwnTurnNumber:scope.firstOwnTurn,initialFirstOwnTurnNumber:declaration.perspective+1});
       return { pass: lines.length > 0, status: lines.length ? coverage.stopReasons.length || coverage.gapCount ? 'VERIFIED_LIMITED_LINES' : 'VERIFIED_SCOPED_LINES' : 'NO_VERIFIED_TERMINAL_LINES', issues: coverage.gaps.map(function (item) { return item.code + ': ' + item.detail; }), lines: lines, candidateCount: lines.length, stats: stats, coverage: coverage, scope: scope };
     } catch (cause) { return failure(cause); }
   }

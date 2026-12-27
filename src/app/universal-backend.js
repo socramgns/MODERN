@@ -9,11 +9,12 @@
  function freeze(value){const stack=[value],seen=new Set();while(stack.length){const item=stack.pop();if(!item||typeof item!=='object'||seen.has(item))continue;seen.add(item);for(const child of Object.values(item))if(child&&typeof child==='object')stack.push(child);Object.freeze(item);}return value;}
  const session=(config,payload=null)=>({config,payload,worker:null,pending:new Map(),initialization:null,nextId:0,catalogueSignature:null});
  let active=session(embedded),generation=0;
+ function selectedFormat(){try{return String(W.YGOUIState?.getFormatContext?.().format||'tcg');}catch(_){return'tcg';}}
  function binding(){
   if(!embedded)throw fail('NATIVE_ASSETS_UNAVAILABLE');
-  return structuredClone({...active.config.binding,environment:{rulesGeneration:generation,rulesSequence:active.payload?.release.sequence || 0,catalogue:W.YGO_CATALOG_MANIFEST?.cardsSha256 || W.YGO_BUILD_MANIFEST?.catalogSha256 || null,baseCatalogue:W.YGO_BUILD_MANIFEST?.catalogSha256 || null,modelBuild:W.YGO_BUILD_MANIFEST?.buildId || null,contextVersion:W.YGOUIState?.contextVersion ?? null,restrictionSnapshot:JSON.stringify(W.BANLIST_PROFILES?.tcg || null),formatSnapshot:W.YGOUIState?.getFormatContext?.().snapshot?.identity || null}});
+  return structuredClone({...active.config.binding,environment:{rulesGeneration:generation,rulesSequence:active.payload?.release.sequence || 0,catalogue:W.YGO_CATALOG_MANIFEST?.cardsSha256 || W.YGO_BUILD_MANIFEST?.catalogSha256 || null,baseCatalogue:W.YGO_BUILD_MANIFEST?.catalogSha256 || null,modelBuild:W.YGO_BUILD_MANIFEST?.buildId || null,contextVersion:W.YGOUIState?.contextVersion ?? null,restrictionSnapshot:JSON.stringify(W.BANLIST_PROFILES?.[selectedFormat()] || W.BANLIST_PROFILES?.tcg || null),formatSnapshot:W.YGOUIState?.getFormatContext?.().snapshot?.identity || null}});
  }
- function capabilities(){return{available:supported(),general:true,formats:['tcg'],version:'native-coordinated-catalogue-development/v4',perspectives:[0,1],ownTurns:[1,2,3],opponentPolicies:['pass-optional','explore-declared'],coordinatedCatalogueRules:true,universalCertified:false,adversarialRobustnessProven:false,automaticRuleUpdates:'COMPATIBLE_CATALOGUE_DATA_AND_LUA_PACKAGES',coreUpdatesRequireNewHTML:true};}
+ function capabilities(){return{available:supported(),general:true,formats:['tcg','ocg'],version:'native-history-and-openings-development/v5',perspectives:[0,1],ownTurns:[1,2,3],opponentPolicies:['pass-optional','explore-declared'],verifiedNativeHistory:true,coordinatedCatalogueRules:true,universalCertified:false,adversarialRobustnessProven:false,automaticRuleUpdates:'COMPATIBLE_CATALOGUE_DATA_AND_LUA_PACKAGES',coreUpdatesRequireNewHTML:true};}
  const catalogueSignature=()=>stable([W.YGO_CATALOG_MANIFEST?.cardsSha256,W.YGO_CATALOG_MANIFEST?.sourceCommit,W.YGODataCatalog?.runtimeNativeBinding?.()]);
  const catalogueNeedsSynchronization=()=>active.catalogueSignature===null||active.catalogueSignature!==catalogueSignature();
  function requireCatalogue(){if(catalogueNeedsSynchronization())throw fail('NATIVE_CATALOGUE_SYNC_REQUIRED','Sincroniza el catálogo con las reglas activas desde Actualización de datos y efectos.');}
@@ -44,10 +45,13 @@
   if(!s.initialization)s.initialization=rpc(s,'init',{binding:a.binding,manifest:a.manifest,wasm:embedded.wasm,wasmBase64:embedded.wasmBase64,cardDataGzipBase64:a.cardDataGzipBase64,scriptsGzipBase64:a.scriptsGzipBase64,release:s.payload?.release,requiredBinding:embedded.binding,rulesFiles:s.payload?.files},options).catch(error=>{s.initialization=null;throw error;});
   return s.initialization;
  }
- function construction(spec){
-  const audit=W.YGOFormats?.validateDeck?.(spec.deck,W.YGOUIState?.getFormatContext?.() || {format:'tcg'});
+ function construction(spec,detached=false){
+  const current=W.YGOUIState?.getFormatContext?.()||{format:'tcg'},format=String(spec.context?.format||'').trim().toLowerCase();
+  if(!detached&&current.format&&String(current.format).toLowerCase()!==format)throw fail('NATIVE_ACTIVE_FORMAT_MISMATCH','El escenario debe usar el formato activo. Importa o selecciona primero ese formato.');
+  const context=detached&&String(current.format).toLowerCase()!==format?{format}:current;
+  const audit=W.YGOFormats?.validateDeck?.(spec.deck,context);
   if(audit&&audit.constructionValid!==true)throw fail('NATIVE_DECK_CONSTRUCTION_REJECTED',(audit.errors || []).slice(0,3).map(x=>x.reason).join(' · '));
-  const opponent=spec.opponentDeck?W.YGOFormats?.validateDeck?.(spec.opponentDeck,W.YGOUIState?.getFormatContext?.() || {format:'tcg'}):null;
+  const opponent=spec.opponentDeck?W.YGOFormats?.validateDeck?.(spec.opponentDeck,context):null;
   if(opponent&&opponent.constructionValid!==true)throw fail('NATIVE_OPPONENT_CONSTRUCTION_REJECTED',(opponent.errors || []).slice(0,3).map(x=>x.reason).join(' · '));
   return audit?{constructionValid:audit.constructionValid,pending:audit.pending,scope:audit.scope,opponent:opponent?{constructionValid:opponent.constructionValid,pending:opponent.pending}:null,officialLegalityCertified:false}:{constructionValid:null,officialLegalityCertified:false};
  }
@@ -104,6 +108,9 @@
   nativeBinding:()=>structuredClone(active.config.binding),sourceAssets:()=>structuredClone({manifest:active.config.manifest,scriptsGzipBase64:active.config.scriptsGzipBase64,scriptSources:active.config.scriptSources,correspondingSource:embedded.correspondingSource}),
   activeRules:()=>({sequence:active.payload?.release.sequence || 0,binding:structuredClone(active.config.binding)}),
   initialize:async()=>{await W.YGOUniversalRulesUpdater?.ready;return initialize();},
+  validateScenario:async(spec,options={})=>{requireCatalogue();const s=active;construction(spec,options.detached===true);await initialize(s);return rpc(s,'scenario',{spec},options);},
+  inspectHistory:async(spec,history,options={})=>{requireCatalogue();const s=active,bound=binding();construction(spec,options.detached===true);await initialize(s);return{...await rpc(s,'history',{spec,history},options),engineBinding:bound};},
+  prepareOpponentTurn:async(spec,options={})=>{requireCatalogue();const s=active,bound=binding();construction(spec);await initialize(s);return{...await rpc(s,'opponent-history',{spec,options:{goal:options.goal||'resources',limits:options.limits}},options),engineBinding:bound};},
   search:(spec,options={})=>W.YGOEngineRouter.search({backend:'ocgcore',general:true,spec,options,signal:options.signal,shouldCancel:options.shouldCancel,onProgress:options.onProgress}),
   replay:(line,options={})=>W.YGOEngineRouter.replay(line,options)});
 })();

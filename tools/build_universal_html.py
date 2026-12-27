@@ -17,15 +17,17 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_SHA = '48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53'
 WORKER_SOURCES = [
     'src/vendor/ocgcore/sdk.browser.js', 'src/app/universal-core-runtime.js',
-    'src/app/universal-core-decisions.js', 'src/app/universal-core-search.js',
-    'src/app/universal-rules-validation.js', 'src/app/universal-core-probe.js',
+    'src/app/universal-core-decisions.js', 'src/app/universal-core-history.js', 'src/app/universal-core-search.js',
+    'src/app/universal-rules-validation.js', 'src/app/universal-core-probe.js', 'src/app/universal-core-format-probe.js',
     'src/app/universal-core-scenario.js', 'src/app/universal-core-worker.js',
 ]
-EXTENSIONS = ['src/app/engine-router.js', 'src/app/universal-rules-validation.js',
+EXTENSIONS = ['src/app/engine-router.js', 'src/app/universal-core-history.js', 'src/app/universal-rules-validation.js',
               'src/app/universal-rules-transport.js', 'src/app/native-catalog-projection.js', 'src/app/universal-backend.js',
               'src/app/universal-rules-updater.js',
-              'src/app/universal-workbench.js', 'src/app/reference-view.js', 'src/app/universal-deck-entry.js']
-REPLACEMENTS = ['src/app/update-store.js', 'src/app/advanced-workbench.js', 'src/app/catalog.js', 'src/app/updates.js']
+              'src/app/universal-workbench.js', 'src/app/universal-history-workbench.js',
+              'src/app/universal-deck-samples.js', 'src/app/universal-samples-workbench.js',
+              'src/app/reference-view.js', 'src/app/universal-deck-entry.js']
+REPLACEMENTS = ['src/app/update-store.js', 'src/app/advanced-workbench.js', 'src/app/catalog.js', 'src/app/updates.js', 'src/app/combo-workbench.js']
 
 
 def digest(data):
@@ -123,10 +125,10 @@ def build(base, packs, output, source_archive=None):
     if not match:
         raise ValueError('Stable manifest marker not found')
     active_manifest = json.loads(match.group(1))
-    active_manifest.update({'revision': '2026.12-stable.37.4', 'buildId': build_id,
+    active_manifest.update({'revision': '2026.12-stable.37.5', 'buildId': build_id,
                             'development': True, 'baseRevision': '2026.12-stable.37',
                             'version': 'Alpha 1263 · motor general en desarrollo'})
-    active_manifest['scope'].update({'search': 'NATIVE_DECLARED_SCENARIO_TURNS_DEVELOPMENT', 'universalCertified': False})
+    active_manifest['scope'].update({'search': 'NATIVE_TCG_OCG_HISTORY_AND_SAMPLED_OPENINGS_DEVELOPMENT', 'universalCertified': False})
     html = html[:match.start(1)] + js_json(active_manifest) + html[match.end(1):]
     for name in REPLACEMENTS:
         replacement_pattern = r'<script data-ygo-stable-module="' + re.escape(Path(name).stem) + r'">\n.*?\n</script>'

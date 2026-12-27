@@ -45,6 +45,10 @@ LOCAL_SOURCES = (
     "src/app/catalog.js", "src/app/updates.js", "src/app/native-catalog-projection.js",
     "docs/universal-validation/native-feed-1001-publication.json",
     "docs/universal-validation/native-feed-current-publication.json", "src/app/universal-deck-entry.js",
+    "src/app/universal-core-history.js", "src/app/universal-history-workbench.js",
+    "src/app/universal-deck-samples.js", "src/app/universal-samples-workbench.js",
+    "src/app/combo-workbench.js",
+    "src/app/universal-core-format-probe.js",
 )
 
 

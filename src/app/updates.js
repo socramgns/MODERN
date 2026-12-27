@@ -7,7 +7,7 @@ const policy={automatic:true,initialDelayMs:15000,pollIntervalMs:60000,catalogue
 const S={ready:false,busy:false,publishing:false,settings:{automatic:policy.automatic===true},last:null,lastError:null,catalogueCheck:null,applicationCheck:null,pendingCatalogue:null,controller:null,timer:null};
 let resolveReady;const ready=new Promise(r=>resolveReady=r);
 const online=()=>W.navigator?.onLine!==false;
-const busyAnalysis=()=>W.YGOComboWorkbench?.isBusy===true||W.YGOAdvancedWorkbench?.isBusy===true||W.YGOUniversalWorkbench?.isBusy===true||W.YGOUniversalDeckEntry?.isBusy===true;
+const busyAnalysis=()=>W.YGOComboWorkbench?.isBusy===true||W.YGOAdvancedWorkbench?.isBusy===true||W.YGOUniversalWorkbench?.isBusy===true||W.YGOUniversalDeckEntry?.isBusy===true||W.YGOUniversalHistoryWorkbench?.isBusy===true||W.YGOUniversalSamplesWorkbench?.isBusy===true;
 const code=e=>String(e?.code||e?.message||e||'UPDATE_FAILED');
 const requireActive=signal=>{if(signal?.aborted)throw Error('UPDATE_CANCELLED')};
 const dataHash=()=>W.YGO_CATALOG_MANIFEST?.cardsSha256||W.YGO_BUILD_MANIFEST?.catalogSha256||null;

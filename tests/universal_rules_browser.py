@@ -73,7 +73,7 @@ def fixture_database_receipts(pack, commit):
     return receipts
 
 
-def changed_fixture(original, sequence, recovery=1000):
+def changed_fixture(original, sequence, recovery=1000, broken_ocg_trigger=False):
     """Make coherent local byte changes in BOTH data and Lua, not a live release."""
     packet = copy.deepcopy(original)
     release = packet['release']
@@ -104,6 +104,20 @@ def changed_fixture(original, sequence, recovery=1000):
                gitBlob=hashlib.sha1(b'blob ' + str(len(effect_bytes)).encode() + b'\0' + effect_bytes).hexdigest())
     index['luaBytes'] += delta
     assets['counts']['luaBytes'] += delta
+    if broken_ocg_trigger:
+        tin_path = scripts['aliases']['c18063928.lua']
+        tin_before = scripts['scriptsMap'][tin_path]
+        tin_after, changed = re.subn(r'SetCode\(EVENT_SUMMON_SUCCESS\)',
+                                    'SetCode(EVENT_SPSUMMON_SUCCESS)', tin_before)
+        assert changed == 1, 'The fixed OCG fixture must alter the real Tin Goldfish trigger'
+        scripts['scriptsMap'][tin_path] = tin_after
+        tin_bytes = tin_after.encode()
+        delta = len(tin_bytes) - len(tin_before.encode())
+        row = next(row for row in index['files'] if row['path'] == tin_path)
+        row.update(bytes=len(tin_bytes), sha256=sha(tin_bytes),
+                   gitBlob=hashlib.sha1(b'blob ' + str(len(tin_bytes)).encode() + b'\0' + tin_bytes).hexdigest())
+        index['luaBytes'] += delta
+        assets['counts']['luaBytes'] += delta
     bodies = {'card-data.json': encode_json(data), 'scripts.json': encode_json(scripts),
               'script-sources.json': encode_json(index)}
     for name, raw in bodies.items():
@@ -194,11 +208,12 @@ def main(html, packet_file, report_path):
     assert baseline['release']['sequence'] == 2
     fixture3 = changed_fixture(baseline, 3)
     fixture4_bad_effect = changed_fixture(baseline, 4, recovery=999)
+    fixture4_bad_ocg = changed_fixture(baseline, 4, broken_ocg_trigger=True)
     inputs = opening_fixture()
     report_details = {}
     work = ROOT / '.cache/universal/rules-browser-fixtures'
     work.mkdir(parents=True, exist_ok=True)
-    for filename, value in [('fixture3.json', fixture3), ('bad-effect4.json', fixture4_bad_effect)]:
+    for filename, value in [('fixture3.json', fixture3), ('bad-effect4.json', fixture4_bad_effect), ('bad-ocg4.json', fixture4_bad_ocg)]:
         (work / filename).write_bytes(encode_json(value))
     corrupted = copy.deepcopy(fixture3)
     corrupted['release']['sequence'] = 4
@@ -222,7 +237,8 @@ def main(html, packet_file, report_path):
 
     served = {'/development.html': html, '/packet.json': packet_file,
               '/fixture3.json': work / 'fixture3.json', '/bad-effect4.json': work / 'bad-effect4.json',
-              '/corrupt4.json': work / 'corrupt4.json', '/new-sdk4.json': work / 'new-sdk4.json'}
+              '/corrupt4.json': work / 'corrupt4.json', '/new-sdk4.json': work / 'new-sdk4.json',
+              '/bad-ocg4.json': work / 'bad-ocg4.json'}
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             path = served.get(self.path)
@@ -280,6 +296,8 @@ def main(html, packet_file, report_path):
                   YGOUniversalBackend.discardRules(candidate);return proof;}''')
                 report_details['candidateProbe'] = probe
                 check('Independent candidate passes three real native regressions and fresh replays', probe.get('pass') is True and probe.get('checks') == PROBE_CHECKS and probe.get('freshReplays') == 3, probe)
+                ocg = probe.get('additionalFormats', {}).get('ocg', {})
+                check('Candidate also passes actual OCG draw and public/private trigger replays', ocg.get('pass') is True and ocg.get('checks') == ['OCG_DRAW_AND_RECOVERY', 'OCG_PUBLIC_TRIGGER_BEFORE_PRIVATE_HAND_TRIGGER'] and ocg.get('freshReplays') == 2 and probe.get('totalFreshReplays') == 5, ocg)
                 after_prepare = snapshot(page)
                 check('Preparation leaves active rules and durable history unchanged', before['active'] == after_prepare['active'] and before['binding'] == after_prepare['binding'] and before['store'] == after_prepare['store'])
                 old_line = native_line(page, inputs)
@@ -316,7 +334,7 @@ def main(html, packet_file, report_path):
                 changed_line = native_line(page, inputs)
                 check('A fresh real native query observes the updated card statistics', changed_line['cardBaseAttack'] == 3001 and changed_line['lineBinding'] == fixture3['release']['binding'], changed_line)
                 stable = snapshot(page)
-                for endpoint, expected, label in [('/corrupt4.json','RULES_COMPRESSED_HASH','Corrupt compressed data'),('/new-sdk4.json','RULES_NEW_HTML_REQUIRED','Incompatible executable SDK'),('/bad-effect4.json','RULES_NATIVE_PROBE_FAILED','Coherent bytes with a changed effect')]:
+                for endpoint, expected, label in [('/corrupt4.json','RULES_COMPRESSED_HASH','Corrupt compressed data'),('/new-sdk4.json','RULES_NEW_HTML_REQUIRED','Incompatible executable SDK'),('/bad-effect4.json','RULES_NATIVE_PROBE_FAILED','Coherent bytes with a changed effect'),('/bad-ocg4.json','RULES_NATIVE_PROBE_FAILED','Coherent bytes with an incorrect OCG public trigger')]:
                     result = page.evaluate('''async endpoint=>YGOUniversalRulesUpdater.apply({packet:await(await fetch(endpoint)).json()})''',endpoint)
                     after = snapshot(page)
                     check(label + ' preserves the working pair and exact durable history', result.get('pass') is False and result.get('status') == expected and after['active'] == stable['active'] and after['binding'] == stable['binding'] and after['store'] == stable['store'], result)
