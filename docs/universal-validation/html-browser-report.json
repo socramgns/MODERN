@@ -1,8 +1,8 @@
 {
   "schema": "ygo-universal-html-browser/v1",
   "pass": true,
-  "html": "/workspace/MODERN-universal/dist/Analizador_YuGiOh_Desarrollo.html",
-  "htmlSha256": "a788a9ed28dffbf047d065f97a7b4de87f872bc978c2fe3e7efc9e4bbed784eb",
+  "html": "dist/Analizador_YuGiOh_Desarrollo_375_final.html",
+  "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
   "checks": [
     {
       "name": "Alpha1285 geometry unchanged at 1366",
@@ -209,16 +209,16 @@
         "status": "VERIFIED_LIMITED_LINES",
         "candidateCount": 3,
         "stats": {
-          "nodes": 124,
-          "enqueued": 143,
+          "nodes": 122,
+          "enqueued": 140,
           "rejectedNativeResponses": 0,
           "terminalCandidates": 19,
           "skippedNoPlayOutcomes": 2,
           "presentationDuplicates": 14,
           "verifiedLines": 3,
           "replayRejectedLines": 0,
-          "elapsedMs": 10485,
-          "verificationMs": 456
+          "elapsedMs": 11129,
+          "verificationMs": 774
         },
         "issues": [],
         "coverage": {
@@ -304,16 +304,16 @@
     "status": "VERIFIED_LIMITED_LINES",
     "candidateCount": 3,
     "stats": {
-      "nodes": 124,
-      "enqueued": 143,
+      "nodes": 122,
+      "enqueued": 140,
       "rejectedNativeResponses": 0,
       "terminalCandidates": 19,
       "skippedNoPlayOutcomes": 2,
       "presentationDuplicates": 14,
       "verifiedLines": 3,
       "replayRejectedLines": 0,
-      "elapsedMs": 10485,
-      "verificationMs": 456
+      "elapsedMs": 11129,
+      "verificationMs": 774
     },
     "issues": [],
     "coverage": {

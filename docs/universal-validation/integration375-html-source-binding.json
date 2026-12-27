@@ -1,0 +1,142 @@
+{
+  "schema": "ygo-source-receipt-binding/v1",
+  "scope": "SOURCE_BYTES_MATCH_BUILT_HTML_RECEIPT_NOT_BROWSER_EXECUTION",
+  "pass": true,
+  "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+  "buildId": "b8f0adae8a84d3704bf0ab24ad58a2f24a97e89ee70db0fece6ca4e3c81f92b2",
+  "receiptSha256": "914b9dd21fb518dee85bc456c6598a3fa2e24bd6c25e5e5b8f65fb60805b557a",
+  "sourceChecks": [
+    {
+      "source": "src/vendor/ocgcore/sdk.browser.js",
+      "sha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-runtime.js",
+      "sha256": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-decisions.js",
+      "sha256": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-history.js",
+      "sha256": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-search.js",
+      "sha256": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-rules-validation.js",
+      "sha256": "cdf6cb555be587edbe0615fde0049d36b0517d379b516c24ba7aabe0c14d08a5",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-probe.js",
+      "sha256": "91cfbc07014e27964e16e4b614f80210cb87711cc62971f2fdff722165fcd8af",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-format-probe.js",
+      "sha256": "1814f8366b5e72cfd7b7b489309c1d1ded3f44726f050f7ec18404480445e112",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-scenario.js",
+      "sha256": "c1bd692342b19143c7eb1c8d91ec979f002e60840edaa2b03bb4d57863e30dda",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-worker.js",
+      "sha256": "89f75a7f8f1bc604529f9a2289ae6f9b2fffca14b8e866863acefc1d82758b5b",
+      "pass": true
+    },
+    {
+      "source": "src/app/engine-router.js",
+      "sha256": "e641524392cbf52eed4b5358452c9c4aeae9f430c6c77a25b0088641c6f58019",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-rules-transport.js",
+      "sha256": "98fdb38d4390d521b467f7b2791d4782793156e0913b5cb35c09e66d4ccbd6f5",
+      "pass": true
+    },
+    {
+      "source": "src/app/native-catalog-projection.js",
+      "sha256": "435a7b519f504d2d1a06c2445a5433afb1d4e44602f269a352d4689fa68a90ab",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-backend.js",
+      "sha256": "a826fdaa8c230e4ebcce64094a74a892611f7ba1982fca780cce27c6f9042c27",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-rules-updater.js",
+      "sha256": "496e488bcf4d01853719686f0e578795c8bed0d94e952dee5c02487a2fe6ba7c",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-workbench.js",
+      "sha256": "7c34c45497f585e0ba3d7daa98eb808b8138abd353041f851502f43a73ad4f4f",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-history-workbench.js",
+      "sha256": "445c881dc55fc763fe119b1b975594fd0be4cca0760d51398ffa16ce8f72e3ee",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-deck-samples.js",
+      "sha256": "70dd24e3b7b425f7592cbbb8c8581734628506f2c0e2da55f54bf03a0558b5d5",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-samples-workbench.js",
+      "sha256": "f803afc74a34efea80e0c04518031a6e9874463db9320bb4909e3e3ec3ec93d6",
+      "pass": true
+    },
+    {
+      "source": "src/app/reference-view.js",
+      "sha256": "fb4a2d8263785ad7f1a1c13b6e49e55d8d603ac2ac254dee06d5d7417ad61382",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-deck-entry.js",
+      "sha256": "8e12706a61e38ee101f8e15671f4f8d9f4e49805e1a69cb3e810b117524dde39",
+      "pass": true
+    },
+    {
+      "source": "src/app/update-store.js",
+      "sha256": "a5dee3d915ac27c2b7f42f4af8260c5c01acff3401b44004709f5ce902df5647",
+      "pass": true
+    },
+    {
+      "source": "src/app/advanced-workbench.js",
+      "sha256": "ab56019e93210d71a41867d31b1727f5a090edc844e35285bbc6d69554d63bff",
+      "pass": true
+    },
+    {
+      "source": "src/app/catalog.js",
+      "sha256": "3234fdb86cb6f8549eb0c9f1e751f13cc6c93374c3ae9452f79597b3528adc31",
+      "pass": true
+    },
+    {
+      "source": "src/app/updates.js",
+      "sha256": "ac4669ebedc05458e9b816903ffb3f29ebaa86c24e91107e78aa76d71657d6c1",
+      "pass": true
+    },
+    {
+      "source": "src/app/combo-workbench.js",
+      "sha256": "c0351b8b259924c8771d7554c636d60e6187d2a89b92ba16c31554fef5d8eabc",
+      "pass": true
+    }
+  ],
+  "htmlVerified": false,
+  "universalCertified": false
+}

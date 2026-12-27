@@ -15,13 +15,13 @@ usuario; no se exige un nuevo conjunto de resultados de torneo para continuar.
 
 ## Archivo identificado y alcance de las pruebas
 
-El HTML construido en esta tanda tiene SHA-256
-`a788a9ed28dffbf047d065f97a7b4de87f872bc978c2fe3e7efc9e4bbed784eb`
-y build `28034500ac9727a10fa5e953f10e03e7ed578f70fc93497f73a00e83bd22e117`.
-Se completaron seis suites de navegador con 108 comprobaciones aprobadas sobre
-estos mismos bytes. Cada informe de navegador sólo acredita el
-archivo de su campo `htmlSha256`; las pruebas de los archivos anteriores
-`a9db5092…` y `3e9fca50…` no se atribuyen al nuevo por compartir módulos.
+El HTML de desarrollo 37.5 de esta entrega tiene SHA-256
+`ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac`,
+build `b8f0adae8a84d3704bf0ab24ad58a2f24a97e89ee70db0fece6ca4e3c81f92b2` y 32.210.212 bytes.
+Se completaron nueve suites de navegador con 184 comprobaciones aprobadas
+sobre estos mismos bytes. Cada informe de navegador sólo acredita el archivo
+de su campo `htmlSha256`; las comprobaciones de la entrega anterior `a788a9ed…`
+no se trasladan automáticamente a este HTML.
 
 Las pruebas de módulos y las ejecuciones nativas independientes acreditan sus
 escenarios declarados. Las pruebas de navegador comprueban además la integración
@@ -34,16 +34,28 @@ simuladas se distinguen de la prueba HTTPS del proveedor real.
 | [Catálogo coordinado](universal-validation/catalogue-browser-report.json) | 16 | ID físico alternativo, costes y dos búsquedas de Melody, instalación de bytes reales 1001, restauración, reparación y reversión. |
 | [Botón CALCULAR](universal-validation/main-entry-browser-report.json) | 14 | Importador y botón reales, una mano muestreada o declarada, preservación de baraja y posiciones, rechazo de declaraciones incompletas. |
 | [Perspectiva, rival y horizonte](universal-validation/turn-browser-report.json) | 24 | Robo real al comenzar segundo, rival declarado, avisos de respuesta, dos turnos propios y vídeos completos. |
-| [Fallos de actualización](universal-validation/rules-browser-report.json) | 20 | Motor e IndexedDB reales con respuestas HTTP artificiales explícitas; integridad, efecto incorrecto, pestaña obsoleta y recuperación. |
-| [Canal HTTPS real](universal-validation/rules-live-report.json) | 21 | Instalación 1003, análisis y vídeos con esas reglas, restauración sin red y respeto de la opción general automática. |
+| [Fallos de actualización](universal-validation/rules-browser-report.json) | 22 | Core e IndexedDB reales con respuestas HTTP artificiales explícitas; integridad, efecto incorrecto, rechazo por el gate OCG adicional, pestaña obsoleta y recuperación. |
+| [Canal HTTPS real](universal-validation/rules-live-report.json) | 21 | Instalación real 1005, análisis y vídeos con esas reglas, restauración sin red y respeto de la opción general automática. |
+| [Varias manos](universal-validation/samples-browser-report.json) | 25 | CALCULAR con muestras físicas propias, mano visible conservada, vídeos correctos, cancelación, semilla reproducible y alternancia con el motor anterior. |
+| [Historia y turno rival previo](universal-validation/history-browser-report.json) | 26 | Preparación rival con invocación real, reconstrucción, exportación/importación, horizonte relativo, vídeos y rechazo de alteraciones. |
+| [OCG moderno](universal-validation/ocg-browser-report.json) | 23 | Importación de 40 cartas, flags y pool técnicos OCG, comienzos primero/segundo, CALCULAR, vídeos y rechazo TCG antes de mutar la entrada. |
 
-También se comprobaron [13 suites de módulos y modelos](universal-validation/integration-unit-report.json),
-[ocho escenarios nativos de horizonte y barajas declaradas](universal-validation/horizon-native-report.json),
-[cinco comprobaciones de búsqueda nativa](universal-validation/search-native-report.json)
-y [18 del oráculo limitado](universal-validation/recommendation-oracle-native-report.json).
-Estos últimos informes acreditan el código y los escenarios indicados; no son
-108 pruebas adicionales del HTML ni una certificación universal. No se utilizaron
-dispositivos físicos o lectores de pantalla, y la apertura directa sigue pendiente.
+También se completaron [17 suites de módulos y modelos y ocho suites nativas](universal-validation/integration375-unit-report.json).
+Las ocho suites nativas reúnen 60 comprobaciones de escenarios de historia,
+OCG, manos, gate adicional, búsqueda, horizonte, oráculo limitado y perspectiva.
+La [comprobación de fuentes del HTML](universal-validation/integration375-html-source-binding.json)
+vincula los 26 módulos incluidos con el recibo y los bytes finales. Los informes
+nativos acreditan su código y escenarios declarados; sus 60 comprobaciones no
+son pruebas adicionales del HTML ni una certificación universal. La
+[regresión controlada de módulos de interfaz](universal-validation/ui-fixtures375-report.json)
+contiene 11 comprobaciones con inyección declarada de fuentes; tampoco se
+confunde con una ejecución nativa del HTML empaquetado.
+
+El archivo incluye las fuentes correspondientes y sus avisos. El archivo de
+fuentes incorporado tiene SHA-256
+`827efde8ef744a58bb1fcd4932fe393ee6f9cca5682103f4a681efe6d3320ba3`.
+No se utilizaron dispositivos físicos o lectores de pantalla, y la apertura
+directa sigue pendiente.
 
 ## Avance implementado y comprobaciones disponibles
 
@@ -54,12 +66,12 @@ dispositivos físicos o lectores de pantalla, y la apertura directa sigue pendie
 - Ejecución nativa comprobada para robo y recuperación de LP de Upstart Goblin,
   materiales Xyz de Utopia, ordenaciones de Fruits of Kozaky's Studies y coste y
   negación de Ash Blossom. La falta de scripts y las trazas alteradas se rechazan.
-- CALCULAR se integra con el motor general TCG usando el botón existente. Cuando
-  la mano está vacía, reutiliza el muestreador físico con semilla para declarar
+- CALCULAR se integra con el motor general TCG y OCG moderno usando el botón
+  existente. Cuando la mano está vacía, reutiliza el muestreador físico con semilla para declarar
   cinco cartas y el orden restante; conserva una mano y un orden ya completos.
   Rechaza declaraciones parciales o incompletas y protege cancelaciones, doble
   clic y cambios de contexto. No cambia nombre, fecha, arquetipo, nodos ni
-  posiciones. Los otros formatos conservan su ruta existente. Véanse la
+  posiciones. Las otras ocho variantes conservan su ruta existente. Véanse la
   [integración](../src/app/universal-deck-entry.js), sus
   [pruebas de modelo](../tests/universal_deck_entry.cjs) y el
   [flujo real en navegador](../tests/universal_deck_entry_browser.py).
@@ -82,13 +94,27 @@ dispositivos físicos o lectores de pantalla, y la apertura directa sigue pendie
   no produce una jugada artificial. El dominio excluye barajados repetibles y no
   constituye una prueba de optimalidad general. Véase el
   [oráculo limitado](../tests/universal_recommendation_oracle_native.mjs).
-- Inicio primero o segundo. Al empezar segundo se graba el primer turno rival
-  bajo una política explícita de pase y el core roba la sexta carta de la
-  secuencia física declarada. Campo, LP y métricas siguen la perspectiva elegida.
+- Inicio primero o segundo, con robo nativo de la sexta carta según el orden
+  físico declarado. Con ambas barajas, manos y órdenes se puede preparar un
+  primer turno rival con acciones reales, elegir una de sus historias verificadas
+  y analizar desde el campo alcanzado. Durante esa preparación se declinan las
+  respuestas opcionales propias. Se conserva la alternativa explícita de pase;
+  la preparación no demuestra un turno rival óptimo ni una defensa representativa.
+- Historia nativa importable y exportable, comprobada desde las barajas físicas
+  iniciales antes de cada continuación. Se validan bindings, respuestas, mensajes,
+  snapshots, solicitudes y registros; se preservan la invocación normal consumida,
+  restricciones por turno y efectos pendientes. El contrato exige una pausa nativa
+  válida, hasta 256 respuestas y 8 MiB; rechaza duelos terminados, trazas alteradas,
+  bindings incompatibles y colocaciones arbitrarias. La exportación exige otra
+  ejecución nueva. Véanse [motor de historia](../src/app/universal-core-history.js),
+  [pruebas nativas](../tests/universal_core_history_native.mjs) y
+  [flujo en el HTML](../tests/universal_history_browser.py).
 - Horizonte configurable de uno a tres turnos propios. Se cuentan los mensajes
   nativos de inicio de turno por jugador, incluidos saltos o repeticiones, sin
   asumir alternancia para certificar el final. La reproducción comprueba otra
-  vez el horizonte y las decisiones intermedias. Las
+  vez el horizonte y las decisiones intermedias. Al reanudar una historia, se
+  cuentan uno a tres turnos propios desde la pausa alcanzada, sin reiniciar el
+  duelo. Las métricas nuevas no vuelven a atribuir daño del prefijo previo. Las
   [pruebas nativas](../tests/universal_core_horizon_native.mjs) comprueban robos,
   reinicio del uso de invocación normal, mantenimiento de Messenger of Peace,
   recuperación diferida de Gold Sarcophagus y una invocación rival intermedia.
@@ -100,11 +126,33 @@ dispositivos físicos o lectores de pantalla, y la apertura directa sigue pendie
 - Importación de baraja, mano y orden rivales completos. `explore-declared`
   explora decisiones reales como ramas condicionadas. No es minimax ni garantía
   frente a todas las respuestas; los vídeos avisan si el rival pasa una respuesta
-  ofrecida. El turno rival previo al comenzar segundo sigue siendo de pase.
+  ofrecida. El historial rival preparado sigue siendo un escenario totalmente
+  declarado y condicionado; no incorpora una política de información oculta.
+- Varias manos opcionales: el panel cerrado permite elegir 2, 3, 5 o 10
+  permutaciones físicas con la semilla visible. Se conservan la mano y el orden
+  introducidos por el usuario; cada muestra declara sus cinco cartas y el resto
+  completo de la baraja. El agregado selecciona como máximo cinco líneas
+  descubiertas y las reproduce de nuevo desde su propia muestra. Una cancelación
+  o cambio de contexto retira toda la tanda, incluida una respuesta nativa tardía.
+  No se estima probabilidad, distribución de manos, tasa de victoria ni las cinco
+  mejores jugadas de la baraja. Véanse [muestreador](../src/app/universal-deck-samples.js),
+  [integración](../src/app/universal-samples-workbench.js) y
+  [prueba del HTML](../tests/universal_samples_browser.py).
+- TCG y OCG modernos usan reglas nativas diferenciadas: TCG añade
+  `TCG_SEGOC_NONPUBLIC` y `TCG_SEGOC_FIRSTTRIGGER` a `MODE_MR5`; OCG usa
+  `MODE_MR5` sin esos flags. Los prompts de Tin Goldfish y Kagetokage muestran
+  una diferencia real de orden público/privado. Los pools técnicos primarios
+  usan máscaras 2/1; una carta sólo OCG se invoca y se rechaza en TCG. Se conserva
+  `officialPoolVerified:false`: la captura técnica no acredita disponibilidad
+  oficial fechada. Véanse [mapeador](../src/app/universal-core-scenario.js),
+  [prueba nativa](../tests/universal_core_ocg_native.mjs) y
+  [prueba del HTML](../tests/universal_ocg_browser.py).
 - Reproductores en los contenedores originales Alpha1285, con ejecución nueva
   antes de mostrar cada vídeo e invalidación al cambiar mano, baraja, reglas,
   horizonte o política rival. Los controles secundarios permanecen en el panel
   cerrado; se verifican puntos de geometría de escritorio y móvil emulado.
+  Las continuaciones empiezan en el estado de su historia y permiten retroceder
+  por el prefijo completo. Cada vídeo de una muestra identifica su mano física.
 - Actualización coordinada del catálogo de interfaz, los datos del core y Lua.
   Se prepara y valida todo antes de un commit atómico de ambos canales, con
   revisiones esperadas, activación conjunta y compensación ante fallos. La
@@ -122,7 +170,12 @@ dispositivos físicos o lectores de pantalla, y la apertura directa sigue pendie
   carta TCG por pertenecer a otra base; las identidades históricas o desconocidas
   tampoco se promueven por nombre.
 - El consumidor descarga desde un commit fijo y comprueba el paquete completo,
-  tres escenarios nativos y tres reproducciones nuevas antes de instalarlo.
+  los tres escenarios originales y dos adicionales OCG, con cinco reproducciones
+  nuevas antes de instalarlo. El gate OCG comprueba robo/LP y orden de activación
+  de un efecto público frente a uno privado. Un fallo Lua coherente con sus hashes,
+  no ejercitado por los tres casos originales, se rechaza mediante ese gate:
+  [prueba adicional](../src/app/universal-core-format-probe.js) y
+  [regresión nativa](../tests/universal_core_format_probe_native.mjs).
   Incluye importación de paquetes, restauración al reabrir y reversión. El límite
   de secuencia alcanzado se conserva y una pestaña obsoleta no puede pisar otra.
   Las comprobaciones automáticas respetan las opciones general y nativa; requieren
@@ -135,7 +188,10 @@ El workflow de reglas está activado en `master`; el commit de limpieza
 `76c63ed1fdf0321403c013b4ddac30b12cbdcefe` conserva sólo el cron regular
 `23 */6 * * *`. El productor se obtiene del commit probado e inmutable
 `6eb628b11d342ef36207ba41d308109203141574`. La activación cambió únicamente el
-workflow, preservando los demás objetos de `master`.
+workflow, preservando los demás objetos de `master`. Ese productor fijado
+mantiene tres escenarios genéricos y cuatro de perspectiva; los dos escenarios
+OCG nuevos están en el consumidor de este HTML. No se atribuye esa ampliación
+al workflow remoto ni se presenta su corpus fijo como certificación TCG/OCG.
 
 Existe evidencia de estas ejecuciones completadas correctamente:
 
@@ -144,6 +200,9 @@ Existe evidencia de estas ejecuciones completadas correctamente:
 - [Programada 51954420494](https://github.com/socramgns/MODERN/actions/runs/51954420494).
 - [Programada 52015614229](https://github.com/socramgns/MODERN/actions/runs/52015614229),
   ya desde el workflow regular después de retirar la programación de arranque.
+- [Programada 52066357076](https://github.com/socramgns/MODERN/actions/runs/52066357076).
+- [Programada 52117039256](https://github.com/socramgns/MODERN/actions/runs/52117039256),
+  ambas con conclusión `success` desde el commit regular `76c63ed…`.
 
 La referencia conocida y registrada en el recibo al construir el HTML es **1002**, commit
 `eb9974022b5cdee82ea92a86cf1c6c1251ce02b8` del canal
@@ -154,13 +213,22 @@ nativas y los metadatos reales de GitHub están en la
 [evidencia usada al construir](universal-validation/native-feed-current-publication.json).
 Después se verificó la revisión **1003**, commit
 `047fb8e0fd5da62bf447aecba235d9d8e76cd515`, con otra revisión real de CardScripts
-y el mismo core/SDK. El HTML final la instaló por HTTPS y volvió a analizar y
-reproducir jugadas sin reconstruir sus bytes. La
+y el mismo core/SDK. La entrega anterior `a788a9ed…` la instaló por HTTPS y
+volvió a analizar y reproducir jugadas sin reconstruir sus bytes. La
 [evidencia posterior](universal-validation/native-feed-postbuild-publication.json)
 comprueba todos los objetos del canal ajenos a `native-rules/` sin cambios.
 La [secuencia 1001](universal-validation/native-feed-1001-publication.json) se
 conserva como evidencia histórica, sin sustituir la identificación del paquete
 actual. Estos recuentos tampoco miden cobertura de efectos.
+
+Para la entrega 37.5 se observó la revisión remota **1005**, commit
+`a99a368b1db5100a1afd31924bd9b50e54fe2379`, con BabelCDB
+`9dca79decba18fb0cdd1fa036867945b6a5c915e` y CardScripts
+`247f3ba97eb1e163a64d8cb7c45262254b7db6a2`.
+La [evidencia de 1005](universal-validation/native-feed-1005-publication.json)
+se conserva separada de las capturas históricas de 1002 y 1003. La prueba HTTPS
+sobre los bytes finales 37.5 instaló 1005 y completó sus 21 comprobaciones, con
+TLS y proveedor reales, sin reconstruir el HTML para recibir ese paquete.
 
 El servidor puede producir paquetes con el HTML cerrado. El cliente necesita
 abrirse para recibirlos. GitHub puede retrasar una ejecución programada y no
@@ -169,24 +237,24 @@ incorporados; sustituir el núcleo requiere construir y entregar otro HTML.
 
 ## Trabajo que sigue abierto para el objetivo completo
 
-1. **Historia y rival inicial.** Convertir campos previos e historiales al motor
-   general sin inventar invocaciones, usos, restricciones ni efectos pendientes.
-   Generar o aceptar un primer turno rival con jugadas acreditadas. El mapeador
-   sigue rechazando `setup` y `duelMode`; el campo vacío de práctica y un rival que
-   pasa no representan una defensa general.
+1. **Historia y rival inicial.** Ampliar las historias y barajas verificadas y
+   medir reconstrucciones más largas, dentro del contrato de 256 respuestas y
+   8 MiB. La preparación rival y la reanudación ya ejecutan jugadas reales;
+   falta justificar su calidad estratégica y ampliar interacciones. `setup` y
+   `duelMode` siguen rechazados: un campo sin historia no acredita usos previos.
 2. **Evaluación estratégica.** Análisis adversarial con objetivos explícitos,
    política de información oculta y muestras justificadas. Las ramas observadas
    de un rival declarado no prueban una estrategia robusta ante todas sus
    respuestas.
-3. **Recomendaciones de la baraja completa.** CALCULAR analiza una mano declarada
-   o una muestra reproducible, no la distribución completa de manos de la baraja.
-   Ampliar corpus de barajas reales, manos, objetivos y referencias de calidad;
+3. **Recomendaciones de la baraja completa.** CALCULAR analiza una mano o una
+   tanda opcional de permutaciones explícitas. Falta justificar su distribución
+   y representatividad. Ampliar corpus de barajas reales, objetivos y referencias;
    medir los presupuestos. Recursos, ATK y daño observados no prueban las cinco
    mejores jugadas globales ni tasas de victoria.
-4. **Formatos completos.** El motor general acepta TCG moderno. Los otros
-   formatos ofrecidos necesitan reglas, pools fechados y procedencia por región
-   o plataforma; Skills, desbloqueos, Legend y reglas históricas cuando
-   correspondan. Sus rutas existentes no acreditan simulación nativa universal.
+4. **Formatos completos.** El motor general ejecuta TCG y OCG modernos con sus
+   flags técnicos. Faltan pools oficiales fechados y procedencia por región,
+   más regresiones y simulación nativa para las otras ocho variantes, con Skills,
+   desbloqueos, Legend y reglas históricas donde correspondan. Sus rutas existentes no acreditan simulación nativa universal.
 5. **Regresiones y mantenimiento.** Ampliar casos de costes, cadenas, restricciones,
    límites por turno, historia y efectos nuevos, incluidos turnos especiales y
    actualizaciones posteriores. Mantener el productor y las fuentes fijadas;
@@ -214,6 +282,12 @@ python tests/universal_assets.py --pack-dir .cache/universal
 node tests/universal_core_native.mjs
 node tests/universal_core_search_native.mjs
 node tests/universal_core_scenario.cjs
+node tests/universal_core_history.cjs
+node tests/universal_core_history_native.mjs
+node tests/universal_core_ocg_native.mjs
+node tests/universal_core_format_probe_native.mjs
+node tests/universal_deck_samples.cjs
+node tests/universal_deck_samples_native.mjs
 node tests/universal_core_perspective_native.mjs
 node tests/universal_core_horizon.cjs
 node tests/universal_core_horizon_native.mjs
@@ -233,7 +307,10 @@ python tests/universal_catalogue_browser.py
 python tests/universal_deck_entry_browser.py
 python tests/universal_rules_browser.py
 python tests/universal_turn_browser.py
-python tests/universal_rules_live.py --commit 047fb8e0fd5da62bf447aecba235d9d8e76cd515 --sequence 1003 --report .cache/universal/rules-live-final-report.json
+python tests/universal_history_browser.py --html dist/Analizador_YuGiOh_Desarrollo_375_final.html
+python tests/universal_ocg_browser.py --html dist/Analizador_YuGiOh_Desarrollo_375_final.html --fixtures .cache/universal/ocg-native-report.json
+python tests/universal_samples_browser.py --html dist/Analizador_YuGiOh_Desarrollo_375_final.html
+python tests/universal_rules_live.py --html dist/Analizador_YuGiOh_Desarrollo_375_final.html --commit a99a368b1db5100a1afd31924bd9b50e54fe2379 --sequence 1005 --report .cache/universal/rules-live-final-report.json
 ```
 
 El recibo `.receipt.json` acompaña al HTML y vincula su hash con el SDK, el core,

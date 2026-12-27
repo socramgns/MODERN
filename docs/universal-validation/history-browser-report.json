@@ -1,0 +1,978 @@
+{
+  "schema": "ygo-native-history-browser/v1",
+  "pass": true,
+  "checks": [
+    {
+      "name": "The packaged history workbench starts ready without a fabricated previous field",
+      "pass": true,
+      "detail": {
+        "history": true,
+        "selected": false,
+        "native": {
+          "available": true,
+          "general": true,
+          "formats": [
+            "tcg",
+            "ocg"
+          ],
+          "version": "native-history-and-openings-development/v5",
+          "perspectives": [
+            0,
+            1
+          ],
+          "ownTurns": [
+            1,
+            2,
+            3
+          ],
+          "opponentPolicies": [
+            "pass-optional",
+            "explore-declared"
+          ],
+          "verifiedNativeHistory": true,
+          "coordinatedCatalogueRules": true,
+          "universalCertified": false,
+          "adversarialRobustnessProven": false,
+          "automaticRuleUpdates": "COMPATIBLE_CATALOGUE_DATA_AND_LUA_PACKAGES",
+          "coreUpdatesRequireNewHTML": true
+        },
+        "loader": "function"
+      }
+    },
+    {
+      "name": "New history controls stay inside the initially closed tools panel",
+      "pass": true
+    },
+    {
+      "name": "Both complete physical decks and initial five-card hands load through the real importer",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "format": "tcg",
+        "openingIds": [
+          70368879,
+          10949074,
+          13140300,
+          24311372,
+          28103028
+        ]
+      }
+    },
+    {
+      "name": "The actual preparation button selects a newly replayed native opponent history",
+      "pass": true,
+      "detail": {
+        "selected": true,
+        "choices": 2,
+        "historyResponses": 8,
+        "status": "Historia verificada. La próxima búsqueda conserva el campo y los usos alcanzados por estas respuestas."
+      }
+    },
+    {
+      "name": "The prior board comes from an actual rival Gemini normal summon and a native sixth-card draw",
+      "pass": true,
+      "detail": {
+        "turn": {
+          "number": 2,
+          "player": 1
+        },
+        "rivalCards": [
+          {
+            "code": 69140098,
+            "attack": 1900
+          }
+        ],
+        "ownHandSize": 6
+      }
+    },
+    {
+      "name": "The prepared rival turn stays an explicit conditional scenario without an optimal-strategy claim",
+      "pass": true,
+      "detail": {
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "3cba53466c26934aa5c6b65a6bd424fff7ce374223e20f39252121b39d53090c",
+        "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+        "responseCount": 8,
+        "messageCount": 24,
+        "resumeTurnNumber": 2,
+        "resumeTurnPlayer": 1
+      }
+    },
+    {
+      "name": "General search continues from the reconstructed opponent board with fresh native proofs",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "status": "VERIFIED_LIMITED_LINES",
+        "count": 4,
+        "scope": {
+          "schema": "ygo-universal-core-search/v1",
+          "format": "tcg",
+          "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+          "nativeRuleFlags": [
+            "MODE_MR5",
+            "TCG_SEGOC_NONPUBLIC",
+            "TCG_SEGOC_FIRSTTRIGGER"
+          ],
+          "technicalPoolMask": 2,
+          "technicalPoolSource": "PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+          "perspective": 1,
+          "goingSecond": true,
+          "ownTurns": 1,
+          "lastOwnTurnNumber": 2,
+          "firstOwnTurnOnly": false,
+          "firstOwnTurnNumber": 2,
+          "opponent": "DECLARED_DECK_HAND_AND_ORDER",
+          "opponentPolicy": "pass-optional",
+          "opponentInformation": "EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION",
+          "opponentDrawPerTurn": 1,
+          "opponentDrawSuppression": null,
+          "openingHandSize": 5,
+          "ownFirstTurnDrawExpected": 1,
+          "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+          "warmupPolicy": "PASS_FIRST_OPPONENT_TURN_THROUGH_NATIVE_TRANSITIONS",
+          "opponentChoicesConditionResults": false,
+          "adversarialRobustnessProven": false,
+          "legacyOpponentPolicy": "PASS",
+          "explicitNativePolicyOverridesLegacy": false,
+          "officialPoolVerified": false,
+          "officialLegalityCertified": false,
+          "competitiveScore": "PROVISIONAL",
+          "firstOwnTurn": 2,
+          "horizon": "OWN_TURNS_AFTER_VERIFIED_HISTORY",
+          "goal": "resources",
+          "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+          "conditionalOnOpponentChoices": false,
+          "assumptions": [
+            "Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.",
+            "A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.",
+            "Ranking compares observed resources or damage among discovered verified lines only.",
+            "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays.",
+            "The complete prior native response history is replayed from the original physical decks before each continuation; new policy and metrics apply only after its final pause."
+          ],
+          "meaningfulPlayRequired": true,
+          "maxResults": 5,
+          "competitiveProvisional": true,
+          "timing": "maxMs bounds continuation exploration; prior native-history validation and fresh replays are additional.",
+          "verifiedHistory": {
+            "schema": "ygo-native-history-descriptor/v1",
+            "transcriptSha256": "3cba53466c26934aa5c6b65a6bd424fff7ce374223e20f39252121b39d53090c",
+            "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+            "responseCount": 8,
+            "messageCount": 24,
+            "resumeTurnNumber": 2,
+            "resumeTurnPlayer": 1
+          },
+          "historyResponseCount": 8,
+          "startsFromVerifiedNativeHistory": true,
+          "historyPreservesNativeUsageAndPendingEffects": true,
+          "damageIncludesPriorHistory": false,
+          "turnCounting": "NATIVE_NEW_TURN_MESSAGES_PER_PLAYER",
+          "observedLastOwnTurnNumbers": [
+            2
+          ],
+          "nominalLastOwnTurnNumber": 2,
+          "initialFirstOwnTurnNumber": 2,
+          "automaticallyUpdatedRules": false
+        },
+        "stats": {
+          "nodes": 74,
+          "enqueued": 144,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 10,
+          "skippedNoPlayOutcomes": 4,
+          "presentationDuplicates": 2,
+          "verifiedLines": 4,
+          "replayRejectedLines": 0,
+          "elapsedMs": 18286,
+          "verificationMs": 1987,
+          "historyPreparationMs": 264,
+          "historyResponseCount": 8
+        },
+        "lines": [
+          {
+            "first": 2,
+            "last": 2,
+            "history": 8,
+            "sourceHistory": 8,
+            "marked": true,
+            "fresh": true
+          },
+          {
+            "first": 2,
+            "last": 2,
+            "history": 8,
+            "sourceHistory": 8,
+            "marked": true,
+            "fresh": true
+          },
+          {
+            "first": 2,
+            "last": 2,
+            "history": 8,
+            "sourceHistory": 8,
+            "marked": true,
+            "fresh": true
+          },
+          {
+            "first": 2,
+            "last": 2,
+            "history": 8,
+            "sourceHistory": 8,
+            "marked": true,
+            "fresh": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Every displayed continuation retains its original history and counts the correct own turn",
+      "pass": true,
+      "detail": [
+        {
+          "first": 2,
+          "last": 2,
+          "history": 8,
+          "sourceHistory": 8,
+          "marked": true,
+          "fresh": true
+        },
+        {
+          "first": 2,
+          "last": 2,
+          "history": 8,
+          "sourceHistory": 8,
+          "marked": true,
+          "fresh": true
+        },
+        {
+          "first": 2,
+          "last": 2,
+          "history": 8,
+          "sourceHistory": 8,
+          "marked": true,
+          "fresh": true
+        },
+        {
+          "first": 2,
+          "last": 2,
+          "history": 8,
+          "sourceHistory": 8,
+          "marked": true,
+          "fresh": true
+        }
+      ]
+    },
+    {
+      "name": "The actual video starts at the verified prior board rather than an invented empty field",
+      "pass": true,
+      "detail": {
+        "historyResponses": "8",
+        "own": "Mano: 6 · Cementerio: 0 · Destierro: 0",
+        "perspective": "1",
+        "rival": [
+          "Gemini Elf",
+          "Monstruo",
+          "Monstruo",
+          "Monstruo",
+          "Monstruo"
+        ],
+        "caption": "Estado reconstruido tras 8 decisiones · 0/10 · turno 2 · Tu turno · Robo: Gemini Elf",
+        "initialHand": "Mano al comenzar esta jugada: Upstart Goblin · Anotherverse Stratios · Hieratic Seal of the Sun Dragon Overlord · Zoa · Ignihorse Dragonis · Gemini Elf",
+        "previousEnabled": true,
+        "fakeUid": false
+      }
+    },
+    {
+      "name": "Previous can inspect the actual earlier rival-turn frame",
+      "pass": true,
+      "detail": {
+        "caption": "Historia 7/8 · Rival: Ir a End Phase · turno 1 · Turno rival",
+        "own": "Mano: 5 · Cementerio: 0 · Destierro: 0"
+      }
+    },
+    {
+      "name": "The full recorded prefix can be rewound to its real origin without a caption exception",
+      "pass": true,
+      "detail": {
+        "origin": {
+          "caption": "Inicio de historia verificada · 0/8 · turno 1 · Turno rival",
+          "own": "Mano: 5 · Cementerio: 0 · Destierro: 0",
+          "rival": [
+            "Monstruo",
+            "Monstruo",
+            "Monstruo",
+            "Monstruo",
+            "Monstruo"
+          ]
+        },
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "Forward returns to the native six-card starting point of the continuation",
+      "pass": true
+    },
+    {
+      "name": "A real JSON download exports the complete history only after another native replay",
+      "pass": true,
+      "detail": {
+        "bytes": 718300,
+        "sha256": "549b7f36fc66a4e31b79d7d934f4837085f6f724ec7d8502b54da547726f0c8e",
+        "responses": 18
+      }
+    },
+    {
+      "name": "Using a result as history preserves its whole native origin and clears old videos",
+      "pass": true,
+      "detail": {
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "5a1fc92fe906ecf33065603d939e1dc83306f8b52a0fe1ac016ca185eb57a143",
+        "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+        "responseCount": 18,
+        "messageCount": 52,
+        "resumeTurnNumber": 3,
+        "resumeTurnPlayer": 0
+      }
+    },
+    {
+      "name": "The actual file-input handler restores the exported native history",
+      "pass": true,
+      "detail": {
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "5a1fc92fe906ecf33065603d939e1dc83306f8b52a0fe1ac016ca185eb57a143",
+        "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+        "responseCount": 18,
+        "messageCount": 52,
+        "resumeTurnNumber": 3,
+        "resumeTurnPlayer": 0
+      }
+    },
+    {
+      "name": "An exported genuine default-seed history imports with omitted seed after another visible seed",
+      "pass": true,
+      "detail": {
+        "before": {
+          "seed": "different-visible-seed-omitted",
+          "inputSeed": "different-visible-seed-omitted",
+          "remaining": null
+        },
+        "seedAfter": "",
+        "selected": true,
+        "status": "Historia verificada. La próxima búsqueda conserva el campo y los usos alcanzados por estas respuestas.",
+        "descriptor": {
+          "schema": "ygo-native-history-descriptor/v1",
+          "transcriptSha256": "5a1fc92fe906ecf33065603d939e1dc83306f8b52a0fe1ac016ca185eb57a143",
+          "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+          "responseCount": 18,
+          "messageCount": 52,
+          "resumeTurnNumber": 3,
+          "resumeTurnPlayer": 0
+        }
+      }
+    },
+    {
+      "name": "An exported genuine default-seed history imports with zero seed after another visible seed",
+      "pass": true,
+      "detail": {
+        "before": {
+          "seed": "different-visible-seed-zero",
+          "inputSeed": "different-visible-seed-zero",
+          "remaining": null
+        },
+        "seedAfter": "",
+        "selected": true,
+        "status": "Historia verificada. La próxima búsqueda conserva el campo y los usos alcanzados por estas respuestas.",
+        "descriptor": {
+          "schema": "ygo-native-history-descriptor/v1",
+          "transcriptSha256": "5a1fc92fe906ecf33065603d939e1dc83306f8b52a0fe1ac016ca185eb57a143",
+          "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+          "responseCount": 18,
+          "messageCount": 52,
+          "resumeTurnNumber": 3,
+          "resumeTurnPlayer": 0
+        }
+      }
+    },
+    {
+      "name": "A further native continuation starts on own turn four instead of resetting the duel",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "status": "VERIFIED_LIMITED_LINES",
+        "count": 2,
+        "scope": {
+          "schema": "ygo-universal-core-search/v1",
+          "format": "tcg",
+          "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+          "nativeRuleFlags": [
+            "MODE_MR5",
+            "TCG_SEGOC_NONPUBLIC",
+            "TCG_SEGOC_FIRSTTRIGGER"
+          ],
+          "technicalPoolMask": 2,
+          "technicalPoolSource": "PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+          "perspective": 1,
+          "goingSecond": true,
+          "ownTurns": 1,
+          "lastOwnTurnNumber": 4,
+          "firstOwnTurnOnly": false,
+          "firstOwnTurnNumber": 4,
+          "opponent": "DECLARED_DECK_HAND_AND_ORDER",
+          "opponentPolicy": "pass-optional",
+          "opponentInformation": "EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION",
+          "opponentDrawPerTurn": 1,
+          "opponentDrawSuppression": null,
+          "openingHandSize": 5,
+          "ownFirstTurnDrawExpected": 1,
+          "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+          "warmupPolicy": "PASS_FIRST_OPPONENT_TURN_THROUGH_NATIVE_TRANSITIONS",
+          "opponentChoicesConditionResults": false,
+          "adversarialRobustnessProven": false,
+          "legacyOpponentPolicy": "PASS",
+          "explicitNativePolicyOverridesLegacy": false,
+          "officialPoolVerified": false,
+          "officialLegalityCertified": false,
+          "competitiveScore": "PROVISIONAL",
+          "firstOwnTurn": 4,
+          "horizon": "OWN_TURNS_AFTER_VERIFIED_HISTORY",
+          "goal": "resources",
+          "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+          "conditionalOnOpponentChoices": false,
+          "assumptions": [
+            "Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.",
+            "A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.",
+            "Ranking compares observed resources or damage among discovered verified lines only.",
+            "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays.",
+            "The complete prior native response history is replayed from the original physical decks before each continuation; new policy and metrics apply only after its final pause."
+          ],
+          "meaningfulPlayRequired": true,
+          "maxResults": 5,
+          "competitiveProvisional": true,
+          "timing": "maxMs bounds continuation exploration; prior native-history validation and fresh replays are additional.",
+          "verifiedHistory": {
+            "schema": "ygo-native-history-descriptor/v1",
+            "transcriptSha256": "5a1fc92fe906ecf33065603d939e1dc83306f8b52a0fe1ac016ca185eb57a143",
+            "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+            "responseCount": 18,
+            "messageCount": 52,
+            "resumeTurnNumber": 3,
+            "resumeTurnPlayer": 0
+          },
+          "historyResponseCount": 18,
+          "startsFromVerifiedNativeHistory": true,
+          "historyPreservesNativeUsageAndPendingEffects": true,
+          "damageIncludesPriorHistory": false,
+          "turnCounting": "NATIVE_NEW_TURN_MESSAGES_PER_PLAYER",
+          "observedLastOwnTurnNumbers": [
+            4
+          ],
+          "nominalLastOwnTurnNumber": 4,
+          "initialFirstOwnTurnNumber": 2,
+          "automaticallyUpdatedRules": false
+        },
+        "stats": {
+          "nodes": 43,
+          "enqueued": 71,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 9,
+          "skippedNoPlayOutcomes": 6,
+          "presentationDuplicates": 1,
+          "verifiedLines": 2,
+          "replayRejectedLines": 0,
+          "elapsedMs": 20182,
+          "verificationMs": 1886,
+          "historyPreparationMs": 249,
+          "historyResponseCount": 18
+        },
+        "lines": [
+          {
+            "first": 4,
+            "last": 4,
+            "history": 18,
+            "lastTurn": 5,
+            "fresh": true
+          },
+          {
+            "first": 4,
+            "last": 4,
+            "history": 18,
+            "lastTurn": 5,
+            "fresh": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "The further continuation is replayed again from both original physical decks",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "status": "FRESH_NATIVE_REPLAY",
+        "lastTurn": 5,
+        "responseCount": 32
+      }
+    },
+    {
+      "name": "Importing snapshot-lp cannot replace the working history, deck, hand or format",
+      "pass": true,
+      "detail": {
+        "rejection": {
+          "rejected": true,
+          "code": "HISTORY_REPLAY_MISMATCH",
+          "error": "Native history snapshot differs"
+        },
+        "statePreserved": true
+      }
+    },
+    {
+      "name": "Importing recorded-move cannot replace the working history, deck, hand or format",
+      "pass": true,
+      "detail": {
+        "rejection": {
+          "rejected": true,
+          "code": "HISTORY_REPLAY_MISMATCH",
+          "error": "Native history differs at messages"
+        },
+        "statePreserved": true
+      }
+    },
+    {
+      "name": "Importing different-binding cannot replace the working history, deck, hand or format",
+      "pass": true,
+      "detail": {
+        "rejection": {
+          "rejected": true,
+          "code": "HISTORY_BINDING_MISMATCH",
+          "error": "HISTORY_BINDING_MISMATCH"
+        },
+        "statePreserved": true
+      }
+    },
+    {
+      "name": "An overlong seed is rejected before scenario replacement or a contradictory history import",
+      "pass": true,
+      "detail": {
+        "source": {
+          "rejected": true,
+          "code": null,
+          "error": "NATIVE_SEED_NOT_REPRESENTABLE: La semilla debe caber en el control de 100 caracteres."
+        },
+        "file": {
+          "rejected": true,
+          "code": "HISTORY_INITIAL_SPEC_MISMATCH",
+          "error": "HISTORY_INITIAL_SPEC_MISMATCH"
+        },
+        "scenarioPreserved": true,
+        "historyPreserved": true
+      }
+    },
+    {
+      "name": "Rejected histories leave the current fresh native videos usable",
+      "pass": true
+    },
+    {
+      "name": "The real clear button removes prior history and invalidates every dependent video",
+      "pass": true,
+      "detail": {
+        "selected": false,
+        "history": null,
+        "inputHistory": null,
+        "result": null,
+        "videos": 0,
+        "current": "Sin historia previa: el escenario empieza desde las manos y órdenes declarados."
+      }
+    },
+    {
+      "name": "No uncaught browser errors occurred",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "pageErrors": [],
+  "html": "dist/Analizador_YuGiOh_Desarrollo_375_final.html",
+  "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+  "observations": {
+    "preparedDescriptor": {
+      "schema": "ygo-native-history-descriptor/v1",
+      "transcriptSha256": "3cba53466c26934aa5c6b65a6bd424fff7ce374223e20f39252121b39d53090c",
+      "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+      "responseCount": 8,
+      "messageCount": 24,
+      "resumeTurnNumber": 2,
+      "resumeTurnPlayer": 1
+    },
+    "first": {
+      "pass": true,
+      "status": "VERIFIED_LIMITED_LINES",
+      "count": 4,
+      "scope": {
+        "schema": "ygo-universal-core-search/v1",
+        "format": "tcg",
+        "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+        "nativeRuleFlags": [
+          "MODE_MR5",
+          "TCG_SEGOC_NONPUBLIC",
+          "TCG_SEGOC_FIRSTTRIGGER"
+        ],
+        "technicalPoolMask": 2,
+        "technicalPoolSource": "PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+        "perspective": 1,
+        "goingSecond": true,
+        "ownTurns": 1,
+        "lastOwnTurnNumber": 2,
+        "firstOwnTurnOnly": false,
+        "firstOwnTurnNumber": 2,
+        "opponent": "DECLARED_DECK_HAND_AND_ORDER",
+        "opponentPolicy": "pass-optional",
+        "opponentInformation": "EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION",
+        "opponentDrawPerTurn": 1,
+        "opponentDrawSuppression": null,
+        "openingHandSize": 5,
+        "ownFirstTurnDrawExpected": 1,
+        "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+        "warmupPolicy": "PASS_FIRST_OPPONENT_TURN_THROUGH_NATIVE_TRANSITIONS",
+        "opponentChoicesConditionResults": false,
+        "adversarialRobustnessProven": false,
+        "legacyOpponentPolicy": "PASS",
+        "explicitNativePolicyOverridesLegacy": false,
+        "officialPoolVerified": false,
+        "officialLegalityCertified": false,
+        "competitiveScore": "PROVISIONAL",
+        "firstOwnTurn": 2,
+        "horizon": "OWN_TURNS_AFTER_VERIFIED_HISTORY",
+        "goal": "resources",
+        "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+        "conditionalOnOpponentChoices": false,
+        "assumptions": [
+          "Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.",
+          "A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.",
+          "Ranking compares observed resources or damage among discovered verified lines only.",
+          "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays.",
+          "The complete prior native response history is replayed from the original physical decks before each continuation; new policy and metrics apply only after its final pause."
+        ],
+        "meaningfulPlayRequired": true,
+        "maxResults": 5,
+        "competitiveProvisional": true,
+        "timing": "maxMs bounds continuation exploration; prior native-history validation and fresh replays are additional.",
+        "verifiedHistory": {
+          "schema": "ygo-native-history-descriptor/v1",
+          "transcriptSha256": "3cba53466c26934aa5c6b65a6bd424fff7ce374223e20f39252121b39d53090c",
+          "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+          "responseCount": 8,
+          "messageCount": 24,
+          "resumeTurnNumber": 2,
+          "resumeTurnPlayer": 1
+        },
+        "historyResponseCount": 8,
+        "startsFromVerifiedNativeHistory": true,
+        "historyPreservesNativeUsageAndPendingEffects": true,
+        "damageIncludesPriorHistory": false,
+        "turnCounting": "NATIVE_NEW_TURN_MESSAGES_PER_PLAYER",
+        "observedLastOwnTurnNumbers": [
+          2
+        ],
+        "nominalLastOwnTurnNumber": 2,
+        "initialFirstOwnTurnNumber": 2,
+        "automaticallyUpdatedRules": false
+      },
+      "stats": {
+        "nodes": 74,
+        "enqueued": 144,
+        "rejectedNativeResponses": 0,
+        "terminalCandidates": 10,
+        "skippedNoPlayOutcomes": 4,
+        "presentationDuplicates": 2,
+        "verifiedLines": 4,
+        "replayRejectedLines": 0,
+        "elapsedMs": 18286,
+        "verificationMs": 1987,
+        "historyPreparationMs": 264,
+        "historyResponseCount": 8
+      },
+      "lines": [
+        {
+          "first": 2,
+          "last": 2,
+          "history": 8,
+          "sourceHistory": 8,
+          "marked": true,
+          "fresh": true
+        },
+        {
+          "first": 2,
+          "last": 2,
+          "history": 8,
+          "sourceHistory": 8,
+          "marked": true,
+          "fresh": true
+        },
+        {
+          "first": 2,
+          "last": 2,
+          "history": 8,
+          "sourceHistory": 8,
+          "marked": true,
+          "fresh": true
+        },
+        {
+          "first": 2,
+          "last": 2,
+          "history": 8,
+          "sourceHistory": 8,
+          "marked": true,
+          "fresh": true
+        }
+      ]
+    },
+    "initialVideo": {
+      "historyResponses": "8",
+      "own": "Mano: 6 · Cementerio: 0 · Destierro: 0",
+      "perspective": "1",
+      "rival": [
+        "Gemini Elf",
+        "Monstruo",
+        "Monstruo",
+        "Monstruo",
+        "Monstruo"
+      ],
+      "caption": "Estado reconstruido tras 8 decisiones · 0/10 · turno 2 · Tu turno · Robo: Gemini Elf",
+      "initialHand": "Mano al comenzar esta jugada: Upstart Goblin · Anotherverse Stratios · Hieratic Seal of the Sun Dragon Overlord · Zoa · Ignihorse Dragonis · Gemini Elf",
+      "previousEnabled": true,
+      "fakeUid": false
+    },
+    "previousVideo": {
+      "caption": "Historia 7/8 · Rival: Ir a End Phase · turno 1 · Turno rival",
+      "own": "Mano: 5 · Cementerio: 0 · Destierro: 0"
+    },
+    "originVideo": {
+      "caption": "Inicio de historia verificada · 0/8 · turno 1 · Turno rival",
+      "own": "Mano: 5 · Cementerio: 0 · Destierro: 0",
+      "rival": [
+        "Monstruo",
+        "Monstruo",
+        "Monstruo",
+        "Monstruo",
+        "Monstruo"
+      ]
+    },
+    "restoredVideo": {
+      "caption": "Estado reconstruido tras 8 decisiones · 0/10 · turno 2 · Tu turno · Robo: Gemini Elf",
+      "own": "Mano: 6 · Cementerio: 0 · Destierro: 0",
+      "rival": [
+        "Gemini Elf",
+        "Monstruo",
+        "Monstruo",
+        "Monstruo",
+        "Monstruo"
+      ]
+    },
+    "exportedHistory": {
+      "bytes": 718300,
+      "sha256": "549b7f36fc66a4e31b79d7d934f4837085f6f724ec7d8502b54da547726f0c8e"
+    },
+    "usedDescriptor": {
+      "schema": "ygo-native-history-descriptor/v1",
+      "transcriptSha256": "5a1fc92fe906ecf33065603d939e1dc83306f8b52a0fe1ac016ca185eb57a143",
+      "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+      "responseCount": 18,
+      "messageCount": 52,
+      "resumeTurnNumber": 3,
+      "resumeTurnPlayer": 0
+    },
+    "defaultSeedImports": [
+      {
+        "mode": "omitted",
+        "before": {
+          "seed": "different-visible-seed-omitted",
+          "inputSeed": "different-visible-seed-omitted",
+          "remaining": null
+        },
+        "descriptor": {
+          "schema": "ygo-native-history-descriptor/v1",
+          "transcriptSha256": "5a1fc92fe906ecf33065603d939e1dc83306f8b52a0fe1ac016ca185eb57a143",
+          "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+          "responseCount": 18,
+          "messageCount": 52,
+          "resumeTurnNumber": 3,
+          "resumeTurnPlayer": 0
+        }
+      },
+      {
+        "mode": "zero",
+        "before": {
+          "seed": "different-visible-seed-zero",
+          "inputSeed": "different-visible-seed-zero",
+          "remaining": null
+        },
+        "descriptor": {
+          "schema": "ygo-native-history-descriptor/v1",
+          "transcriptSha256": "5a1fc92fe906ecf33065603d939e1dc83306f8b52a0fe1ac016ca185eb57a143",
+          "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+          "responseCount": 18,
+          "messageCount": 52,
+          "resumeTurnNumber": 3,
+          "resumeTurnPlayer": 0
+        }
+      }
+    ],
+    "resumed": {
+      "pass": true,
+      "status": "VERIFIED_LIMITED_LINES",
+      "count": 2,
+      "scope": {
+        "schema": "ygo-universal-core-search/v1",
+        "format": "tcg",
+        "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+        "nativeRuleFlags": [
+          "MODE_MR5",
+          "TCG_SEGOC_NONPUBLIC",
+          "TCG_SEGOC_FIRSTTRIGGER"
+        ],
+        "technicalPoolMask": 2,
+        "technicalPoolSource": "PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+        "perspective": 1,
+        "goingSecond": true,
+        "ownTurns": 1,
+        "lastOwnTurnNumber": 4,
+        "firstOwnTurnOnly": false,
+        "firstOwnTurnNumber": 4,
+        "opponent": "DECLARED_DECK_HAND_AND_ORDER",
+        "opponentPolicy": "pass-optional",
+        "opponentInformation": "EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION",
+        "opponentDrawPerTurn": 1,
+        "opponentDrawSuppression": null,
+        "openingHandSize": 5,
+        "ownFirstTurnDrawExpected": 1,
+        "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+        "warmupPolicy": "PASS_FIRST_OPPONENT_TURN_THROUGH_NATIVE_TRANSITIONS",
+        "opponentChoicesConditionResults": false,
+        "adversarialRobustnessProven": false,
+        "legacyOpponentPolicy": "PASS",
+        "explicitNativePolicyOverridesLegacy": false,
+        "officialPoolVerified": false,
+        "officialLegalityCertified": false,
+        "competitiveScore": "PROVISIONAL",
+        "firstOwnTurn": 4,
+        "horizon": "OWN_TURNS_AFTER_VERIFIED_HISTORY",
+        "goal": "resources",
+        "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+        "conditionalOnOpponentChoices": false,
+        "assumptions": [
+          "Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.",
+          "A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.",
+          "Ranking compares observed resources or damage among discovered verified lines only.",
+          "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays.",
+          "The complete prior native response history is replayed from the original physical decks before each continuation; new policy and metrics apply only after its final pause."
+        ],
+        "meaningfulPlayRequired": true,
+        "maxResults": 5,
+        "competitiveProvisional": true,
+        "timing": "maxMs bounds continuation exploration; prior native-history validation and fresh replays are additional.",
+        "verifiedHistory": {
+          "schema": "ygo-native-history-descriptor/v1",
+          "transcriptSha256": "5a1fc92fe906ecf33065603d939e1dc83306f8b52a0fe1ac016ca185eb57a143",
+          "initialSpecSha256": "fb941d4657c46cb094780761cf25ee15ff3465567d4f90cc466c016bd4968efc",
+          "responseCount": 18,
+          "messageCount": 52,
+          "resumeTurnNumber": 3,
+          "resumeTurnPlayer": 0
+        },
+        "historyResponseCount": 18,
+        "startsFromVerifiedNativeHistory": true,
+        "historyPreservesNativeUsageAndPendingEffects": true,
+        "damageIncludesPriorHistory": false,
+        "turnCounting": "NATIVE_NEW_TURN_MESSAGES_PER_PLAYER",
+        "observedLastOwnTurnNumbers": [
+          4
+        ],
+        "nominalLastOwnTurnNumber": 4,
+        "initialFirstOwnTurnNumber": 2,
+        "automaticallyUpdatedRules": false
+      },
+      "stats": {
+        "nodes": 43,
+        "enqueued": 71,
+        "rejectedNativeResponses": 0,
+        "terminalCandidates": 9,
+        "skippedNoPlayOutcomes": 6,
+        "presentationDuplicates": 1,
+        "verifiedLines": 2,
+        "replayRejectedLines": 0,
+        "elapsedMs": 20182,
+        "verificationMs": 1886,
+        "historyPreparationMs": 249,
+        "historyResponseCount": 18
+      },
+      "lines": [
+        {
+          "first": 4,
+          "last": 4,
+          "history": 18,
+          "lastTurn": 5,
+          "fresh": true
+        },
+        {
+          "first": 4,
+          "last": 4,
+          "history": 18,
+          "lastTurn": 5,
+          "fresh": true
+        }
+      ]
+    },
+    "continuedReplay": {
+      "pass": true,
+      "status": "FRESH_NATIVE_REPLAY",
+      "lastTurn": 5,
+      "responseCount": 32
+    },
+    "tamperResults": [
+      {
+        "kind": "snapshot-lp",
+        "result": {
+          "rejected": true,
+          "code": "HISTORY_REPLAY_MISMATCH",
+          "error": "Native history snapshot differs"
+        },
+        "statePreserved": true
+      },
+      {
+        "kind": "recorded-move",
+        "result": {
+          "rejected": true,
+          "code": "HISTORY_REPLAY_MISMATCH",
+          "error": "Native history differs at messages"
+        },
+        "statePreserved": true
+      },
+      {
+        "kind": "different-binding",
+        "result": {
+          "rejected": true,
+          "code": "HISTORY_BINDING_MISMATCH",
+          "error": "HISTORY_BINDING_MISMATCH"
+        },
+        "statePreserved": true
+      }
+    ],
+    "clear": {
+      "selected": false,
+      "history": null,
+      "inputHistory": null,
+      "result": null,
+      "videos": 0,
+      "current": "Sin historia previa: el escenario empieza desde las manos y órdenes declarados."
+    }
+  },
+  "nativeEngineMocked": false,
+  "historyWorkbenchMocked": false,
+  "externalNetworkAllowed": false,
+  "fileModeVerified": false,
+  "deliveryMode": "LOCALHOST_HTTP",
+  "officialLegalityCertified": false,
+  "universalCertified": false,
+  "adversarialRobustnessProven": false,
+  "physicalDeviceTest": false,
+  "screenReaderTest": false
+}

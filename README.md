@@ -1,24 +1,31 @@
 # Analizador de barajas Yu-Gi-Oh
 
-Esta rama contiene el **HTML de desarrollo con motor general TCG**:
+Esta rama contiene el **HTML de desarrollo con motor general TCG y OCG moderno**:
 [descargar el archivo único sin comprimir](https://raw.githubusercontent.com/socramgns/MODERN/desarrollo/analizador-universal/Analizador_YuGiOh.html).
 
 El botón existente **CALCULAR** analiza una mano declarada o muestrea una mano
-física reproducible si está vacía. Muestra hasta cinco jugadas distintas con
-reproducción nativa verificada y permite explorar de uno a tres turnos propios
-desde las herramientas. Conserva la disposición Alpha1285 y las funciones
+física reproducible si está vacía. Desde las herramientas cerradas se puede
+analizar una tanda de 2, 3, 5 o 10 manos con semilla, conservando la mano visible.
+Se muestran hasta cinco líneas descubiertas, cada una con su mano y reproducción
+nativa nueva. También se puede preparar un turno rival declarado, importar o
+exportar su historia verificada y continuar de uno a tres turnos propios desde
+el estado reconstruido. Conserva la disposición Alpha1285 y las funciones
 anteriores. La puntuación competitiva sigue **provisional**.
 
 El catálogo, los datos y los efectos se actualizan conjuntamente; el productor
 programado de GitHub ya publicó paquetes reales. El HTML debe estar abierto y
 tener permitida la actualización automática para instalarlos. La búsqueda está
-acotada a esa mano, orden y política rival: todavía no acredita las cinco mejores
-jugadas de cualquier baraja ni la simulación general de todos los formatos.
+acotada a las manos, órdenes y política rival declarados. Las muestras no estiman
+probabilidades ni tasas de victoria y las líneas no se anuncian como las cinco
+mejores posibles. Los pools técnicos TCG/OCG no certifican disponibilidad oficial
+fechada; las otras ocho variantes aún requieren simulación y validación general.
 
-Archivo identificado: SHA-256
-`a788a9ed28dffbf047d065f97a7b4de87f872bc978c2fe3e7efc9e4bbed784eb`,
-32.080.118 bytes. La integración se verifica mediante HTTP local en Chromium;
-la apertura directa `file://` y los dispositivos físicos siguen pendientes.
+Archivo de desarrollo 37.5: SHA-256
+`ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac`,
+32.210.212 bytes. Nueve suites de navegador aprobaron 184 comprobaciones sobre
+ese archivo mediante HTTP local en Chromium. La prueba HTTPS instaló el paquete
+real 1005 sin reconstruir el HTML. La apertura directa `file://` y los dispositivos
+físicos siguen pendientes.
 Véanse el [estado del motor general](docs/ESTADO_MOTOR_GENERAL.md), la
 [aceptación del proyecto completo](docs/OBJETIVO_UNIVERSAL.md) y el
 [recibo de construcción](docs/universal-validation/html-development-receipt.json).

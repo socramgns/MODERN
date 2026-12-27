@@ -1,0 +1,85 @@
+{
+  "schema": "ygo-native-format-probe-tests/v1",
+  "pass": true,
+  "checks": [
+    "The additional format gate executes two fixed actual OCG scenarios and two fresh native replays",
+    "The local Lua fault has matching source-index bytes and leaves original resources unchanged",
+    "The original three generic native fixtures still pass a fault in a card they never execute",
+    "The added OCG gate rejects the same real Lua fault before a candidate can be activated"
+  ],
+  "binding": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+    "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+  },
+  "assetManifestSha256": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+  "probeSourceSha256": "1814f8366b5e72cfd7b7b489309c1d1ded3f44726f050f7ec18404480445e112",
+  "testSourceSha256": "5b6a761d9dff8862b106146953a40083e977d198fcb7de12915376ab2846bf92",
+  "nativeEngineMocked": false,
+  "networkUsed": false,
+  "upstreamSourcesModified": false,
+  "freshFactories": 13,
+  "scope": "FIXED_ADDITIONAL_OCG_REGRESSION_GATE_ONLY",
+  "officialLegalityCertified": false,
+  "universalCertified": false,
+  "observations": {
+    "baseline": {
+      "pass": true,
+      "format": "ocg",
+      "flags": "190464",
+      "nativeRuleFlags": [
+        "MODE_MR5"
+      ],
+      "checks": [
+        "OCG_DRAW_AND_RECOVERY",
+        "OCG_PUBLIC_TRIGGER_BEFORE_PRIVATE_HAND_TRIGGER"
+      ],
+      "freshReplays": 2,
+      "scope": "FIXED_OCG_REGRESSION_SCENARIOS_ONLY",
+      "officialLegalityCertified": false,
+      "universalCertified": false,
+      "freshFactories": 4
+    },
+    "localFault": {
+      "kind": "EXPLICIT_LOCAL_LUA_AND_SOURCE_INDEX_FIXTURE",
+      "published": false,
+      "upstreamAuthenticityClaimed": false,
+      "path": "official/c18063928.lua",
+      "originalSha256": "a234bee0832340b95eb90948d1c3da283aa340f2e3c1450b4217a9cd09efd298",
+      "changedSha256": "12022d9f926282212d8ff85e848266db18ddec47bbdcff3c24f9a1522d17b1da",
+      "changedSourceIndexSha256": "1525d151e62d1cc9c5c8cc946df84f525a7cd92ce606271f0af5a17d8efbb7a7",
+      "binding": {
+        "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+        "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+        "scriptsCommit": "00ac3144e86d02613cd5abf64a5a1ed569d2ee48",
+        "scriptsManifestHash": "1525d151e62d1cc9c5c8cc946df84f525a7cd92ce606271f0af5a17d8efbb7a7",
+        "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+        "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+      },
+      "change": "Tin Goldfish trigger event changed from normal summon to special summon"
+    },
+    "originalGenericGate": {
+      "pass": true,
+      "checks": [
+        "DRAW_AND_RECOVERY",
+        "EMPTY_DECK_RESTRICTION",
+        "XYZ_MATERIALS"
+      ],
+      "freshReplays": 3,
+      "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+      "universalCertified": false,
+      "freshFactories": 6,
+      "flags": "190480",
+      "tcgSegocFlagsIncluded": false
+    },
+    "rejectedCandidate": {
+      "code": "RULES_NATIVE_PROBE_FAILED",
+      "message": "RULES_NATIVE_OCG_PROBE: OCG public Tin Goldfish trigger must precede the private hand trigger",
+      "freshFactories": 3,
+      "scope": "ADDITIONAL_OCG_FIXTURE_GATE_NOT_A_PUBLICATION_OR_DURABLE_STORE_TEST"
+    }
+  }
+}

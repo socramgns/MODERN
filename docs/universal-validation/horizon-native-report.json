@@ -21,7 +21,7 @@
   },
   "assetManifestSha256": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
   "cardDataCommit": "b8268f3d719c358f7151892afddce82fb24a86a7",
-  "searchSourceSha256": "3e5311b52e0ee75ddb768886a33591f288c4e8d275ab68468f83b80ab3d37ae6",
+  "searchSourceSha256": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
   "testSourceSha256": "be2f1c04cfc26bb2e33ed1dae7942f20edefc8c662b1fea366dda8437424b3a6",
   "freshFactories": 42,
   "nativeEngineMocked": false,
@@ -32,7 +32,7 @@
       "searchStopReasons": [
         "max-ms-search"
       ],
-      "searchNodes": 363,
+      "searchNodes": 284,
       "explicitNativePathVerified": true
     },
     "mandatoryDiscardWithoutGameplay": {
@@ -40,7 +40,7 @@
       "nativeDiscardPrompts": 1,
       "handAfterDiscard": 6,
       "graveyardAfterDiscard": 1,
-      "searchSkippedOutcomes": 195,
+      "searchSkippedOutcomes": 115,
       "recommendedLines": 0,
       "explicitNativePathVerified": true
     },
@@ -58,7 +58,7 @@
         35
       ],
       "lines": 5,
-      "nodes": 174,
+      "nodes": 118,
       "stopReasons": [
         "max-ms-search"
       ],
@@ -70,7 +70,7 @@
       "discardCostVerified": true,
       "searchedPhysicalAlternativeCopies": 2,
       "lines": 5,
-      "nodes": 284,
+      "nodes": 213,
       "stopReasons": [
         "max-ms-search"
       ]

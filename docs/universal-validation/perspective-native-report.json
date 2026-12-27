@@ -15,7 +15,9 @@
     "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
     "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
   },
-  "freshFactories": 13,
+  "assetManifestSha256": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+  "cardDataCommit": "b8268f3d719c358f7151892afddce82fb24a86a7",
+  "freshFactories": 12,
   "nativeEngineMocked": false,
   "protocolFixturesAreTournamentDecks": false
 }

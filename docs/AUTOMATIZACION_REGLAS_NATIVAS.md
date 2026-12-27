@@ -6,28 +6,37 @@ de producción sin cambiar el núcleo ni las posiciones visuales.
 
 ## Evidencia actual
 
-El workflow ya está desplegado en `master`. Después de construir el HTML se
-comprobó la publicación **1003**, commit
+El workflow ya está desplegado en `master`. La revisión remota observada para
+la entrega 37.5 es **1005**, commit
+`a99a368b1db5100a1afd31924bd9b50e54fe2379`, con BabelCDB
+`9dca79decba18fb0cdd1fa036867945b6a5c915e` y CardScripts
+`247f3ba97eb1e163a64d8cb7c45262254b7db6a2`.
+La [evidencia de 1005](universal-validation/native-feed-1005-publication.json)
+registra manifiesto, fuentes, todos los objetos ajenos preservados y ejecuciones
+programadas reales. El HTML final 37.5 instaló 1005 por HTTPS y completó 21
+comprobaciones con proveedor, TLS y core reales, análisis, vídeos y restauración.
+Sus bytes no se reconstruyeron para recibir ese paquete.
+
+La publicación histórica **1003**, commit
 `047fb8e0fd5da62bf447aecba235d9d8e76cd515`, con CardScripts
-`f9c46a68b3ef03cf1c39bc5a6a8679e80ccacbf6` y la misma captura de BabelCDB de
-1002. El [recibo posterior](universal-validation/native-feed-postbuild-publication.json)
-verifica todos los objetos ajenos a `native-rules/`, el núcleo compatible y la
-ejecución programada desde el workflow regular. El HTML final instaló 1003 y
-pasó 21 comprobaciones HTTPS con análisis y reproducción nativos; sus bytes no
-se reconstruyeron para recibir ese paquete.
+`f9c46a68b3ef03cf1c39bc5a6a8679e80ccacbf6` y la captura de BabelCDB de 1002,
+conserva su [recibo posterior](universal-validation/native-feed-postbuild-publication.json).
+Su entrega HTML anterior instaló 1003 y pasó 21 comprobaciones HTTPS con análisis
+y reproducción nativos. Esa evidencia no se atribuye al nuevo HTML por compartir
+módulos o fuentes.
 
 La evidencia utilizada al construir el HTML conserva la revisión real **1002**,
 commit `eb9974022b5cdee82ea92a86cf1c6c1251ce02b8`, con BabelCDB
 `7511a6c94794fb69d437744ee98af42a852ce138` y CardScripts
 `3dd70f62b68c186db693a0e98f73f786abfd95f9`. El
-[recibo actual](universal-validation/native-feed-current-publication.json)
+[recibo de construcción](universal-validation/native-feed-current-publication.json)
 registra manifiesto, fuentes, cuatro verificaciones del productor, tres casos
 nativos y tres reproducciones nuevas, además de los objetos preservados del
 programa estable. El paquete tiene 24.574 entradas utilizables y 23.085 Lua;
 estos conteos no miden efectos comprobados.
 
 El [informe HTTPS del HTML final](universal-validation/rules-live-report.json)
-comprueba 1003 sobre el archivo identificado por su propio hash. Incluye
+identifica la secuencia y el archivo comprobados mediante su propio hash. Incluye
 el bloqueo de solicitudes automáticas cuando se desactiva la opción general,
 la instalación manual, el análisis nativo, las reproducciones y la restauración.
 
@@ -74,6 +83,10 @@ equivale a una ejecución de GitHub Actions.
 5. Comprueba core y ambos SDK fijados, recursos completos y comportamientos
    nativos con motores nuevos. Una alteración Lua con hashes coherentes que
    cambia la recuperación de Upstart es rechazada por la prueba funcional.
+   El productor desplegado conserva sus tres escenarios genéricos y cuatro
+   adicionales de perspectiva. El consumidor 37.5 añade dos escenarios OCG y
+   dos reproducciones nuevas a los tres originales antes de activar un paquete;
+   esa ampliación no cambia el productor fijado ni certifica todos los formatos.
 6. El publicador verifica el informe ligado a esos mismos bytes, conserva el
    árbol ajeno y hace un push normal. Un conflicto o carrera conserva el canal
    publicado y termina con error; no aplica un push forzado.
@@ -126,6 +139,10 @@ Ejecuciones reales con conclusión `success`:
 - [Programada 52015614229](https://github.com/socramgns/MODERN/actions/runs/52015614229),
   creada 2026-12-26 a las 22:06:17 UTC, terminada a las 22:07:30; usa el workflow
   regular del commit `76c63ed1fdf0321403c013b4ddac30b12cbdcefe`.
+- [Programada 52066357076](https://github.com/socramgns/MODERN/actions/runs/52066357076),
+  creada 2026-12-27 a las 06:03:22 UTC, terminada a las 06:04:36; mismo commit regular.
+- [Programada 52117039256](https://github.com/socramgns/MODERN/actions/runs/52117039256),
+  creada 2026-12-27 a las 13:40:13 UTC, terminada a las 13:41:15; mismo commit regular.
 
 El cron habitual es `23 */6 * * *`. El cron temporal de arranque se retiró en
 `76c63ed1fdf0321403c013b4ddac30b12cbdcefe`, ya publicado en `master`, sin cambiar

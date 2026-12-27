@@ -1,0 +1,201 @@
+{
+  "schema": "ygo-native-feed-postbuild-publication/v1",
+  "pass": true,
+  "published": true,
+  "repository": "socramgns/MODERN",
+  "branch": "actualizaciones/analizador-yugioh",
+  "commit": "a99a368b1db5100a1afd31924bd9b50e54fe2379",
+  "sequence": 1005,
+  "manifestSha256": "6fff59a19108439cd305359c0afe5ea44cc47904e55f4f7e049c85b3ab9ebc34",
+  "sourceValidationSha256": "56facbe48ea5d1b75ab76e552079799aa474c98fe51f0923885caa55543ff221",
+  "binding": {
+    "cardDataHash": "d814602953b3bd3e230c646a66c5c023f1132fb77baf4b8a7e982b6cf2d442e2",
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+    "scriptsCommit": "247f3ba97eb1e163a64d8cb7c45262254b7db6a2",
+    "scriptsManifestHash": "fd057454b217de743cb2d760aef0e48808cd7bab31bae91fad7473e2c7702283",
+    "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+  },
+  "cardDataCommit": "9dca79decba18fb0cdd1fa036867945b6a5c915e",
+  "counts": {
+    "cardRecords": 24586,
+    "cardSourceCollisions": 0,
+    "luaBytes": 48170418,
+    "luaFiles": 23095,
+    "runtimeDataEntries": 24574,
+    "runtimeExclusions": 12,
+    "scriptAliases": 23066,
+    "scriptBasenameCollisions": 4,
+    "uniquePasscodes": 24586
+  },
+  "atBuild": {
+    "sequence": 1002,
+    "commit": "eb9974022b5cdee82ea92a86cf1c6c1251ce02b8",
+    "evidence": "native-feed-current-publication.json"
+  },
+  "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+  "htmlRebuiltForFeedChange": false,
+  "coreSdkProtocolUnchanged": true,
+  "comparedWithCommit": "047fb8e0fd5da62bf447aecba235d9d8e76cd515",
+  "allOtherFeedObjectsPreserved": true,
+  "preservedObjectsOutsideNativeRules": 2,
+  "protectedApplicationBlobs": {
+    "Analizador_YuGiOh.html": "a8f3b398eaf36c799c18c5212f53cb88a704f0b0",
+    "app-version.json": "71effe47504621b353631dee93de698257ebe547"
+  },
+  "runs": [
+    {
+      "id": 52117039256,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/52117039256",
+      "created_at": "2026-12-27T13:40:13Z",
+      "updated_at": "2026-12-27T13:41:15Z"
+    },
+    {
+      "id": 52066357076,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/52066357076",
+      "created_at": "2026-12-27T06:03:22Z",
+      "updated_at": "2026-12-27T06:04:36Z"
+    },
+    {
+      "id": 52015614229,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/52015614229",
+      "created_at": "2026-12-26T22:06:17Z",
+      "updated_at": "2026-12-26T22:07:30Z"
+    },
+    {
+      "id": 51954420494,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6c52aed74ab3f3b714c3031a6feb1f1319170b50",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/51954420494",
+      "created_at": "2026-12-26T13:28:19Z",
+      "updated_at": "2026-12-26T13:29:35Z"
+    },
+    {
+      "id": 51926027667,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6c52aed74ab3f3b714c3031a6feb1f1319170b50",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/51926027667",
+      "created_at": "2026-12-26T09:07:51Z",
+      "updated_at": "2026-12-26T09:08:56Z"
+    },
+    {
+      "id": 51885599584,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6c52aed74ab3f3b714c3031a6feb1f1319170b50",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/51885599584",
+      "created_at": "2026-12-26T02:42:55Z",
+      "updated_at": "2026-12-26T02:44:08Z"
+    }
+  ],
+  "githubScheduledRunVerified": true,
+  "nativeProducerSourceCommit": "6eb628b11d342ef36207ba41d308109203141574",
+  "nativeValidation": {
+    "binding": {
+      "cardDataHash": "d814602953b3bd3e230c646a66c5c023f1132fb77baf4b8a7e982b6cf2d442e2",
+      "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+      "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+      "scriptsCommit": "247f3ba97eb1e163a64d8cb7c45262254b7db6a2",
+      "scriptsManifestHash": "fd057454b217de743cb2d760aef0e48808cd7bab31bae91fad7473e2c7702283",
+      "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+    },
+    "cardDataCommit": "9dca79decba18fb0cdd1fa036867945b6a5c915e",
+    "checks": [
+      {
+        "name": "Shipped WASM and Node/browser SDK artifacts match their source receipt",
+        "pass": true
+      },
+      {
+        "name": "Manifest requires the same embedded core, browser SDK and protocol",
+        "pass": true
+      },
+      {
+        "name": "All compressed bytes, complete source index, card records, aliases and notices validate",
+        "pass": true
+      },
+      {
+        "name": "Three actual native regressions and three independently created replays pass",
+        "pass": true
+      }
+    ],
+    "counts": {
+      "cardRecords": 24586,
+      "cardSourceCollisions": 0,
+      "luaBytes": 48170418,
+      "luaFiles": 23095,
+      "runtimeDataEntries": 24574,
+      "runtimeExclusions": 12,
+      "scriptAliases": 23066,
+      "scriptBasenameCollisions": 4,
+      "uniquePasscodes": 24586
+    },
+    "directory": ".cache/native-rules-job/candidate/release",
+    "executedArtifacts": {
+      "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+      "sdk.browser.js": {
+        "bytes": 148557,
+        "sha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+      },
+      "sdk.node.mjs": {
+        "bytes": 141035,
+        "sha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+      }
+    },
+    "files": {
+      "card-data.json.gz": {
+        "bytes": 2838099,
+        "sha256": "b53c76b61e2a4edebf866cf44ba7259abb9a795d460e177b8038a293a41af257"
+      },
+      "script-sources.json.gz": {
+        "bytes": 1680799,
+        "sha256": "dab1068c21d1b5dec4f32566700e4828a8d1f47cba45cc348914a34e8f1cc7fd"
+      },
+      "scripts.json.gz": {
+        "bytes": 7677199,
+        "sha256": "1a358ae28e40bfdca4392a4f906d4e54ceb21805a0ad398a369d5ec80157acb2"
+      }
+    },
+    "manifestSha256": "6fff59a19108439cd305359c0afe5ea44cc47904e55f4f7e049c85b3ab9ebc34",
+    "nativeEngineMocked": false,
+    "nativeProbe": {
+      "checkNames": [
+        "DRAW_AND_RECOVERY",
+        "EMPTY_DECK_RESTRICTION",
+        "XYZ_MATERIALS"
+      ],
+      "checks": 3,
+      "freshFactories": 6,
+      "freshReplays": 3,
+      "pass": true,
+      "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+      "universalCertified": false
+    },
+    "networkUsed": false,
+    "pass": true,
+    "schema": "ygo-native-rules-verification/v1",
+    "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+    "sequence": 1005,
+    "universalCertified": false
+  },
+  "consumerBrowserReport": "rules-live-report.json",
+  "consumerBrowserChecks": 21,
+  "competitiveScore": "PROVISIONAL",
+  "universalCertified": false
+}

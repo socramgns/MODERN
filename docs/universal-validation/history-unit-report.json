@@ -1,0 +1,30 @@
+{
+  "schema": "ygo-native-history-model-tests/v1",
+  "pass": true,
+  "checks": [
+    "Exported histories contain the original initial decks and native responses, without synthetic placements",
+    "Preparation independently replays the whole prefix and returns an immutable descriptor",
+    "No transcript success boolean can hide a changed prior field",
+    "Changed prefix responses and forged prior LP are rejected natively",
+    "Different resources or initial physical IDs cannot reuse a native history",
+    "Ended games, artificial placements and malformed clocks are not resumable histories",
+    "Unsafe object keys, cycles and overlarge histories fail before a native instance is created",
+    "A real-shaped rival turn is retained before the selected second-player continuation",
+    "Fresh replay validates the prefix plus every continuation decision",
+    "A history descriptor or prior-decision marker cannot be relabelled after search",
+    "A line without native history cannot be relabelled with a prior-response display offset",
+    "Current-context and final-metric tampering are rejected even with genuine prior evidence",
+    "A prior normal summon remains spent and is not itself a new recommended play",
+    "Continuing from a later rival turn counts the next native own turn instead of the first turn of the game",
+    "Cancellation before history validation creates no native instance"
+  ],
+  "modelRuntime": true,
+  "nativeEngineMocked": true,
+  "nativeExecutionPerformed": false,
+  "stats": {
+    "created": 42,
+    "destroyed": 42,
+    "replayed": 6,
+    "fresh": 23
+  }
+}

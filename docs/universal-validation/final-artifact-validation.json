@@ -1,41 +1,78 @@
 {
   "schema": "ygo-development-artifact-validation/v1",
   "pass": true,
-  "htmlSha256": "a788a9ed28dffbf047d065f97a7b4de87f872bc978c2fe3e7efc9e4bbed784eb",
-  "htmlBytes": 32080118,
+  "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+  "htmlBytes": 32210212,
   "browserSuites": [
     {
-      "file": "html-browser-report.json",
+      "report": "html-browser-report.json",
+      "pass": true,
       "checks": 13,
-      "sha256": "1e885966a396409796441801bd5b780d0d829586b82c7ed24906688083880120"
+      "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+      "reportSha256": "748414c7689dd6d16cfd3dfc8c669df52db455b8ef0e6af83472cb317cd2ed88"
     },
     {
-      "file": "catalogue-browser-report.json",
+      "report": "catalogue-browser-report.json",
+      "pass": true,
       "checks": 16,
-      "sha256": "1b5b7932f81f952ccca47bdcd9cd3ba0489d6ab945deeb04e3bf86fc998126c6"
+      "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+      "reportSha256": "423ff62ca38a7cac70a1cd6a76032d1e6590aa03b430a017b7e9ab5a1b9c621f"
     },
     {
-      "file": "main-entry-browser-report.json",
+      "report": "main-entry-browser-report.json",
+      "pass": true,
       "checks": 14,
-      "sha256": "e80c0e93c731119b8bf985ee7396a7017e3015e57f0c08994245a107c7e46454"
+      "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+      "reportSha256": "58f564966b8703821bac268dfbb2a566c9ac4b8dc57504972a8754fa202deaec"
     },
     {
-      "file": "turn-browser-report.json",
+      "report": "turn-browser-report.json",
+      "pass": true,
       "checks": 24,
-      "sha256": "022dc6112b6d8a2f80536a3ad09a22ea83499d62d96f3eae74e2e664795b430b"
+      "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+      "reportSha256": "f190f828903f5c85c120addcf6a1efeff80f97a18ccbc4423fb32772c1a3a35e"
     },
     {
-      "file": "rules-browser-report.json",
-      "checks": 20,
-      "sha256": "db3857d75dc7b0136aaa188f58151bb6378bfbdd52aef7d9a9ce9f03f8127060"
+      "report": "rules-browser-report.json",
+      "pass": true,
+      "checks": 22,
+      "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+      "reportSha256": "85188edf7885fe8a3503b9dc0693db4b082af445739bce723cd7f0a005603138"
     },
     {
-      "file": "rules-live-report.json",
+      "report": "rules-live-report.json",
+      "pass": true,
       "checks": 21,
-      "sha256": "a04882015ad403b340d10472ad1a8eea9b21a4a9e239446a4fe5873d52a77282"
+      "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+      "reportSha256": "094ef263cefaee1c6bc54d1fd17ca24dfb38be162674e0779ffd873dbb042e4e"
+    },
+    {
+      "report": "samples-browser-report.json",
+      "pass": true,
+      "checks": 25,
+      "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+      "reportSha256": "7aeab957d0be4f3eebaeed2ee040ed491c948920525aa55d4c4d6577f7124b75"
+    },
+    {
+      "report": "history-browser-report.json",
+      "pass": true,
+      "checks": 26,
+      "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+      "reportSha256": "246c59d37f6e5e93c0cdfde1a6648db59b3ee2b4b44ebfc92371dd56121fb3d4"
+    },
+    {
+      "report": "ocg-browser-report.json",
+      "pass": true,
+      "checks": 23,
+      "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
+      "reportSha256": "2262013cf106977bcf95845baf53c78715a0b0eacfc85ce70d6bc124f2e3f55f"
     }
   ],
-  "browserChecks": 108,
+  "browserChecks": 184,
+  "sourceUnitAndModelSuites": 17,
+  "fixedNativeSuites": 8,
+  "controlledUiChecks": 11,
+  "controlledUiReport": "ui-fixtures375-report.json",
   "stableBasePreserved": true,
   "moduleHashesMatch": true,
   "correspondingSourceMatches": true,

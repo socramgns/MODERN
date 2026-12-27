@@ -349,8 +349,8 @@
           "presentationDuplicates": 36,
           "verifiedLines": 4,
           "replayRejectedLines": 0,
-          "elapsedMs": 11904,
-          "verificationMs": 283
+          "elapsedMs": 13488,
+          "verificationMs": 340
         },
         "coverage": {
           "globalOptimalityProven": false,
@@ -533,7 +533,7 @@
           "presentationDuplicates": 0,
           "verifiedLines": 0,
           "replayRejectedLines": 0,
-          "elapsedMs": 155,
+          "elapsedMs": 133,
           "verificationMs": 0
         },
         "coverage": {
@@ -649,8 +649,8 @@
           "presentationDuplicates": 8,
           "verifiedLines": 2,
           "replayRejectedLines": 0,
-          "elapsedMs": 3034,
-          "verificationMs": 174
+          "elapsedMs": 3380,
+          "verificationMs": 214
         },
         "coverage": {
           "globalOptimalityProven": false,
