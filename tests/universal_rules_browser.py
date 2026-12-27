@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sqlite3
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -36,6 +37,42 @@ def encode_json(value):
                        separators=(',', ':'), allow_nan=False) + '\n').encode()
 
 
+def fixture_database_receipts(pack, commit):
+    """Describe actual synthetic SQLite bytes, never an upstream source claim.
+
+    The local packet changes card data, so its source metadata must describe
+    the same changed snapshot instead of retaining unrelated source receipts.
+    These bytes are generated locally and are not served as upstream files.
+    """
+    def signed_word(value):
+        number = int(value)
+        return number - (1 << 64) if number >= (1 << 63) else number
+    receipts = []
+    for filename, records in pack['recordsBySource'].items():
+        database = sqlite3.connect(':memory:')
+        try:
+            database.execute('CREATE TABLE datas (id INTEGER PRIMARY KEY, ot INTEGER, alias INTEGER, setcode INTEGER, type INTEGER, atk INTEGER, def INTEGER, level INTEGER, race INTEGER, attribute INTEGER, category INTEGER)')
+            database.execute('CREATE TABLE texts (id INTEGER PRIMARY KEY, name TEXT, desc TEXT' + ''.join(', str' + str(i) + ' TEXT' for i in range(1, 17)) + ')')
+            rows = []
+            texts = []
+            for code in sorted(records, key=int):
+                record = records[code]
+                data, raw, tags = record['data'], record['raw'], record['sourceTags']
+                rows.append((int(code), tags['ot'], data['alias'], signed_word(raw['setcode']), data['type'], data['attack'], raw['defense'], raw['level'], signed_word(raw['race']), data['attribute'], signed_word(tags['category'])))
+                texts.append((int(code), record['name'], record['description'], *([''] * 16)))
+            database.executemany('INSERT INTO datas VALUES (?,?,?,?,?,?,?,?,?,?,?)', rows)
+            database.executemany('INSERT INTO texts VALUES (' + ','.join(['?'] * 19) + ')', texts)
+            database.commit()
+            body = database.serialize()
+            receipts.append({'file': filename, 'records': len(records), 'bytes': len(body),
+                             'sha256': sha(body), 'commit': commit,
+                             'url': 'https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/' + commit + '/' + filename,
+                             'localTestFixture': True, 'upstreamAuthenticityClaimed': False})
+        finally:
+            database.close()
+    return receipts
+
+
 def changed_fixture(original, sequence, recovery=1000):
     """Make coherent local byte changes in BOTH data and Lua, not a live release."""
     packet = copy.deepcopy(original)
@@ -50,6 +87,7 @@ def changed_fixture(original, sequence, recovery=1000):
     source = data['selectedSource']['89631139']
     data['cardDataMap']['89631139']['attack'] = 3001
     data['recordsBySource'][source]['89631139']['data']['attack'] = 3001
+    assets['sources']['databases'] = fixture_database_receipts(data, data_commit)
     scripts['sourceCommit'] = scripts_commit
     index['commit'] = scripts_commit
     effect_path = scripts['aliases']['c70368879.lua']

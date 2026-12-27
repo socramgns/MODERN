@@ -34,7 +34,7 @@
    if (typeof scripts.scriptsMap[path] !== 'string' || (Object.hasOwn(scripts.scriptsMap,alias) && scripts.scriptsMap[alias] !== scripts.scriptsMap[path])) fail('NATIVE_SCRIPT_ALIAS_COLLISION',alias);
    scripts.scriptsMap[alias] = scripts.scriptsMap[path];
   }
-  assets = {binding:input.binding, wasmBinary:wasm.buffer, cards:cards.cardDataMap, scripts:scripts.scriptsMap, primaryCards:cards.recordsBySource['cards.cdb'],updated:!!input.release};
+  assets = {binding:input.binding, manifest:input.manifest, cardDataPack:cards, wasmBinary:wasm.buffer, cards:cards.cardDataMap, scripts:scripts.scriptsMap, primaryCards:cards.recordsBySource['cards.cdb'],updated:!!input.release};
   return {binding:assets.binding,cardCount:Object.keys(assets.cards).length,scriptCount:Object.keys(assets.scripts).length,networkUsed:false};
  }
  function scenarioFor(spec){return YGOUniversalCoreScenario.create(spec,{cardDataMap:assets.cards,primaryCards:assets.primaryCards,sdk:YGOOCGCoreSDK});}
@@ -44,18 +44,19 @@
   if (kind === 'init') return initialize(payload);
   if (!assets) fail('NATIVE_WORKER_NOT_INITIALIZED');
   if (cancelled.has(id)) fail('CANCELLED');
+  if(kind==='catalogue')return{schema:'ygo-native-catalogue-source/v1',binding:assets.binding,assetsManifest:assets.manifest,cardDataPack:assets.cardDataPack};
   if(kind==='probe')return YGOUniversalCoreProbe.run({sdk:YGOOCGCoreSDK,wasmBinary:assets.wasmBinary,cardDataMap:assets.cards,scriptsMap:assets.scripts,binding:assets.binding},dependencies);
   if (kind === 'search') {
    const scenario=scenarioFor(payload.spec);
-   const result = await YGOUniversalCoreSearch.search({runtimeOptions:optionsFor(payload.spec,scenario),context:payload.spec.context,perspective:scenario.perspective,goal:payload.options.goal || 'resources',opponentPolicy:scenario.opponentPolicy,limits:payload.options.limits,shouldCancel:()=>cancelled.has(id),onProgress:progress=>self.postMessage({id,kind:'progress',progress})},dependencies);
+   const result = await YGOUniversalCoreSearch.search({runtimeOptions:optionsFor(payload.spec,scenario),context:payload.spec.context,perspective:scenario.perspective,ownTurns:scenario.ownTurns,goal:payload.options.goal || 'resources',opponentPolicy:scenario.opponentPolicy,limits:payload.options.limits,shouldCancel:()=>cancelled.has(id),onProgress:progress=>self.postMessage({id,kind:'progress',progress})},dependencies);
    for (const line of result.lines || []) { line.sourceSpec = payload.spec; line.backend='ocgcore';line.engineBinding=assets.binding; }
-   return {...result,backend:'ocgcore',engineBinding:assets.binding,scope:{...result.scope,...scenario.scope,format:'tcg',firstOwnTurnOnly:true,perspective:scenario.perspective,openingOrder:'EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT',officialPoolVerified:false,competitiveScore:'PROVISIONAL',automaticallyUpdatedRules:!!assets.updated,adversarialRobustnessProven:false}};
+   return {...result,backend:'ocgcore',engineBinding:assets.binding,scope:{...result.scope,...scenario.scope,format:'tcg',firstOwnTurnOnly:(scenario.ownTurns||1)===1,perspective:scenario.perspective,openingOrder:'EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT',officialPoolVerified:false,competitiveScore:'PROVISIONAL',automaticallyUpdatedRules:!!assets.updated,adversarialRobustnessProven:false}};
   }
   if (kind === 'replay') {
    const line=payload.line;
    if (!line?.sourceSpec || !same(line.engineBinding,assets.binding) || (payload.options.deck && !same(line.sourceSpec.deck,payload.options.deck)) || (payload.options.context && !same(line.context,payload.options.context)) || !same(line.context,line.sourceSpec.context)) fail('NATIVE_REPLAY_INPUT_MISMATCH');
    const scenario=scenarioFor(line.sourceSpec);
-   if(line.perspective!==scenario.perspective||line.opponentPolicy!==scenario.opponentPolicy)fail('NATIVE_REPLAY_PERSPECTIVE_OR_POLICY_MISMATCH');
+   if(line.perspective!==scenario.perspective||line.opponentPolicy!==scenario.opponentPolicy||(line.ownTurns||1)!==(scenario.ownTurns||1))fail('NATIVE_REPLAY_PERSPECTIVE_OR_POLICY_MISMATCH');
    const proof=await YGOUniversalCoreSearch.replay(line,{runtimeOptions:optionsFor(line.sourceSpec,scenario),context:line.context},dependencies);
    if (cancelled.has(id)) fail('CANCELLED');
    return {pass:proof.matches===true,status:'FRESH_NATIVE_REPLAY',backend:'ocgcore',engineBinding:assets.binding,transcript:proof.transcript,snapshot:YGOUniversalCoreRuntime.encode(proof.snapshot)};

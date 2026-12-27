@@ -1,0 +1,21 @@
+{
+  "schema": "ygo-native-horizon-unit-tests/v1",
+  "pass": true,
+  "checks": [
+    "Default scenario keeps a single own turn without inventing native turn state",
+    "Scenario maps two and three own turns for both native player indices",
+    "Malformed or unbounded scenario horizons are rejected before native creation",
+    "Default v1 declarations and line shape remain replayable",
+    "Two own turns pass the intermediate native opponent turn explicitly",
+    "Multi-turn budgets scale only unspecified defaults and preserve explicit limits",
+    "Native per-player clocks handle a skipped rival turn and a skipped owner turn",
+    "Three own turns stop after the third selected-player turn",
+    "A selected procedure reaches its multi-turn continuation before exhausting sibling choices",
+    "Multi-turn horizon tampering and contradictory context are rejected",
+    "The intermediate phase-pass label is verified rather than trusted",
+    "Forced intermediate opponent choices remain explicit gaps under pass policy",
+    "Declared exploration enumerates mandatory opponent decisions conditionally"
+  ],
+  "modelRuntime": true,
+  "nativeExecutionPerformed": false
+}

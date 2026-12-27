@@ -7,6 +7,7 @@ const binding = Object.fromEntries(['coreHash','sdkHash','scriptsCommit','script
 const initialSpec = { seed:['1','2','3','4'],flags:'0',team1:{startingLP:8000,startingDrawCount:0,drawCountPerTurn:0},team2:{startingLP:8000,startingDrawCount:0,drawCountPerTurn:0},players:[{initialHand:[],remainingDeck:[],extraDeck:[]},{initialHand:[],remainingDeck:[],extraDeck:[]}] };
 const context = { format:'tcg',going:'first',banlist:'dated-fixture' };
 const idle = () => ({type:11,player:0,summons:[],special_summons:[],pos_changes:[],monster_sets:[],spell_sets:[],activates:[],to_bp:false,to_ep:true,shuffle:false});
+const activate = (player,count=2) => ({type:16,player,forced:true,selects:Array.from({length:count},(_,sequence)=>({code:10+sequence,controller:player,location:4,sequence}))});
 
 // This contract fixture deliberately exposes identical queries after two
 // different choices. Its unobservable branch flag changes the later result.
@@ -25,7 +26,7 @@ function fixture(mode) {
     }
     snap('READY',null);
     return {
-      async start(){return snap('WAITING',mode==='unsupported-root'?{type:255,player:0}:mode==='no-play'?{...idle(),shuffle:true}:{type:14,player:0,options:mode==='retry'?[10,20,30]:[10,20]});},
+      async start(){return snap('WAITING',mode==='unsupported-root'?{type:255,player:0}:mode==='no-play'?{...idle(),shuffle:true}:mode==='option-only'?{type:14,player:0,options:[10,20]}:activate(0,mode==='retry'?3:2));},
       async respond(response){
         transcript.responses.push(runtimeTools.encode(response));stage++;
         if(stage===1){
@@ -37,7 +38,7 @@ function fixture(mode) {
           if(mode==='missing-script'&&hidden===0)throw Object.assign(new Error('required.lua'),{code:'MISSING_SCRIPT'});
           if(mode==='opponent-chain')return snap('WAITING',{type:16,player:1,forced:false,selects:[]});
           if(mode==='opponent-forced')return snap('WAITING',{type:16,player:1,forced:true,selects:[{code:9,controller:1,location:4,sequence:0}]});
-          if(mode==='loop'){stage=0;return snap('WAITING',{type:14,player:0,options:[10,20]});}
+          if(mode==='loop'){stage=0;return snap('WAITING',activate(0));}
           return snap('WAITING',idle());
         }
         if(mode==='opponent-chain')assert.deepEqual(response,{type:8,index:null});
@@ -90,7 +91,7 @@ function secondFixture(mode) {
       async start(){return snap('WAITING',mode==='forced-warmup'?{type:14,player:0,options:[10,20]}:idle());},
       async respond(response){
         transcript.responses.push(runtimeTools.encode(response));
-        if(stage===0){assert.deepEqual(response,{type:1,action:7,index:null});stage=1;transcript.messages.push({type:40,player:1},{type:90,player:1,drawn:[{code:1,position:8}]});return snap('WAITING',{type:14,player:1,options:[10,20]});}
+        if(stage===0){assert.deepEqual(response,{type:1,action:7,index:null});stage=1;transcript.messages.push({type:40,player:1},{type:90,player:1,drawn:[{code:1,position:8}]});return snap('WAITING',activate(1));}
         if(stage===1){option=response.index;stats.visited.push(option);stage=2;if(option===1)transcript.messages.push({type:91,player:0,amount:400});return snap('WAITING',{...idle(),player:1});}
         assert.deepEqual(response,{type:1,action:7,index:null});stage=3;transcript.messages.push({type:40,player:0});return snap('WAITING',idle());
       },
@@ -138,6 +139,13 @@ function secondFixture(mode) {
   assert.equal(emptyPlays.stats.skippedNoPlayOutcomes,2);
   assert.equal(emptyPlays.scope.meaningfulPlayRequired,true);
   assert.equal(noPlay.stats.replayed,0,'A pass-only outcome must never be published as a verified play');
+  const optionOnly=fixture('option-only');
+  const procedure=await search.search(request(),deps(optionOnly));
+  assert.equal(procedure.pass,false,'An isolated procedural option is not an initiated play');
+  assert.equal(procedure.lines.length,0);
+  assert.equal(procedure.stats.terminalCandidates,2);
+  assert.equal(procedure.stats.skippedNoPlayOutcomes,2);
+  assert.equal(optionOnly.stats.replayed,0);
   const line=JSON.parse(JSON.stringify(result.lines[0]));
   const verified=await search.replay(line,{runtimeOptions:request().runtimeOptions,context},deps(f));
   assert.equal(verified.pass,true);

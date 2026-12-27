@@ -42,6 +42,9 @@ LOCAL_SOURCES = (
     "src/app/universal-rules-validation.js", "src/app/universal-rules-transport.js",
     "src/app/universal-rules-updater.js", "src/app/universal-core-probe.js",
     "src/app/universal-core-scenario.js",
+    "src/app/catalog.js", "src/app/updates.js", "src/app/native-catalog-projection.js",
+    "docs/universal-validation/native-feed-1001-publication.json",
+    "docs/universal-validation/native-feed-current-publication.json", "src/app/universal-deck-entry.js",
 )
 
 

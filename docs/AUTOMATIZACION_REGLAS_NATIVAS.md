@@ -6,7 +6,32 @@ de producción sin cambiar el núcleo ni las posiciones visuales.
 
 ## Evidencia actual
 
-Se ejecutó la cadena con fuentes reales nuevas: BabelCDB
+El workflow ya está desplegado en `master`. Después de construir el HTML se
+comprobó la publicación **1003**, commit
+`047fb8e0fd5da62bf447aecba235d9d8e76cd515`, con CardScripts
+`f9c46a68b3ef03cf1c39bc5a6a8679e80ccacbf6` y la misma captura de BabelCDB de
+1002. El [recibo posterior](universal-validation/native-feed-postbuild-publication.json)
+verifica todos los objetos ajenos a `native-rules/`, el núcleo compatible y la
+ejecución programada desde el workflow regular. El HTML final instaló 1003 y
+pasó 21 comprobaciones HTTPS con análisis y reproducción nativos; sus bytes no
+se reconstruyeron para recibir ese paquete.
+
+La evidencia utilizada al construir el HTML conserva la revisión real **1002**,
+commit `eb9974022b5cdee82ea92a86cf1c6c1251ce02b8`, con BabelCDB
+`7511a6c94794fb69d437744ee98af42a852ce138` y CardScripts
+`3dd70f62b68c186db693a0e98f73f786abfd95f9`. El
+[recibo actual](universal-validation/native-feed-current-publication.json)
+registra manifiesto, fuentes, cuatro verificaciones del productor, tres casos
+nativos y tres reproducciones nuevas, además de los objetos preservados del
+programa estable. El paquete tiene 24.574 entradas utilizables y 23.085 Lua;
+estos conteos no miden efectos comprobados.
+
+El [informe HTTPS del HTML final](universal-validation/rules-live-report.json)
+comprueba 1003 sobre el archivo identificado por su propio hash. Incluye
+el bloqueo de solicitudes automáticas cuando se desactiva la opción general,
+la instalación manual, el análisis nativo, las reproducciones y la restauración.
+
+Como evidencia histórica, se ejecutó la cadena con BabelCDB
 `816ab2181db0648482e90901ed74c1a5e43c30d6` y CardScripts
 `b6451e3ea8f8341b3518f622a77ed2799842b88c`. El publicador nuevo publicó la
 secuencia **1001**, commit `32701e96952ce3d71e222409c8b57b58001aab88`, después
@@ -16,7 +41,7 @@ negación de Ash también pasaron con las fuentes nuevas.
 
 El paquete pasa de 24.563 a 24.564 entradas estructurales utilizables y de
 23.060 a 23.064 fuentes Lua. Estos conteos no miden cobertura de efectos.
-El HTML de entrega conserva sus bytes: recibe el nuevo paquete por el canal.
+El HTML entonces entregado recibió ese paquete sin modificar sus bytes.
 
 El [recibo de publicación](universal-validation/native-feed-1001-publication.json)
 comprueba que **todos los objetos Git fuera de `native-rules/` se conservaron**,
@@ -77,21 +102,40 @@ Cada ejecución usa un directorio nuevo; un staging fallido no se reutiliza ni s
 confunde con una publicación. El consumidor del HTML conserva su restauración
 y reversión de paquetes compatibles.
 
-## Estado de GitHub Actions
+## GitHub Actions desplegado y verificado
 
 [update-native-rules.yml](../.github/workflows/update-native-rules.yml) prepara,
 verifica y publica cada seis horas para `socramgns/MODERN`. Comparte exclusión
 mutua con el publicador de HTML. La ejecución manual permite simulación; la
 programada publica sólo después de todos los pasos aprobados.
 
-**La ejecución programada todavía no está acreditada.** El workflow se preparó
-en la rama de desarrollo y no se ha integrado en `master`. GitHub requiere el
-workflow en la rama predeterminada para ejecutar su programación. No hay un
-ID de ejecución exitosa que permita declararlo activo. La integración debe
-conservar y verificar la aplicación de destino; no consiste en sobrescribir
-el HTML estable con el prototipo ni en ignorar su huella de construcción.
+Se añadió únicamente el workflow a `master` en
+`6c52aed74ab3f3b714c3031a6feb1f1319170b50`. El checkout del productor se fijó al
+commit probado `6eb628b11d342ef36207ba41d308109203141574`; por ello la rama
+predeterminada no necesita recibir el programa de desarrollo para mantener el
+canal. Los demás objetos de `master` se conservaron.
+
+Ejecuciones reales con conclusión `success`:
+
+- [Manual 51885599584](https://github.com/socramgns/MODERN/actions/runs/51885599584),
+  creada 2026-12-26 a las 02:42:55 UTC, terminada a las 02:44:08.
+- [Programada 51926027667](https://github.com/socramgns/MODERN/actions/runs/51926027667),
+  creada 2026-12-26 a las 09:07:51 UTC, terminada a las 09:08:56.
+- [Programada 51954420494](https://github.com/socramgns/MODERN/actions/runs/51954420494),
+  creada 2026-12-26 a las 13:28:19 UTC, terminada a las 13:29:35.
+- [Programada 52015614229](https://github.com/socramgns/MODERN/actions/runs/52015614229),
+  creada 2026-12-26 a las 22:06:17 UTC, terminada a las 22:07:30; usa el workflow
+  regular del commit `76c63ed1fdf0321403c013b4ddac30b12cbdcefe`.
+
+El cron habitual es `23 */6 * * *`. El cron temporal de arranque se retiró en
+`76c63ed1fdf0321403c013b4ddac30b12cbdcefe`, ya publicado en `master`, sin cambiar
+el productor fijado. GitHub puede retrasar las tareas programadas; no se promete
+una hora exacta de disponibilidad. Un error de obtención, validación o publicación
+no autoriza a sobrescribir el canal previo ni a forzar un push.
 
 Las regresiones actuales no certifican todas las cartas, partidas o formatos.
-La coordinación entre catálogo de interfaz y datos nativos, los escenarios
-generales y los restantes criterios de [aceptación global](OBJETIVO_UNIVERSAL.md)
-siguen abiertos. La puntuación competitiva continúa provisional.
+El HTML nuevo coordina catálogo de interfaz, datos y Lua en una transacción y
+comprueba su coherencia antes de analizar. Siguen abiertos el corpus amplio de
+regresiones, los escenarios generales y los restantes criterios de
+[aceptación global](OBJETIVO_UNIVERSAL.md). La puntuación competitiva continúa
+provisional.

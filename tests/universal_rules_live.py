@@ -78,7 +78,9 @@ def main(html,commit,sequence,report_path):
                 page.wait_for_function('window.YGOUniversalRulesUpdater && window.YGOUniversalBackend')
                 initial=page.evaluate('''async()=>{await YGOUpdates.ready;await YGOComboWorkbench.ready;await YGOUniversalWorkbench.ready;await YGOUniversalRulesUpdater.ready;await YGOUpdates.configure({automatic:false});await YGOUniversalRulesUpdater.configure({automatic:true});return YGOUniversalRulesUpdater.status();}''')
                 check('Fresh client starts from embedded rules',initial['sequence']==0)
-                installed=page.evaluate('''async()=>{const result=await YGOUniversalRulesUpdater.check({install:true,automaticRun:true});const saved=await YGOUpdateStore.load('native-rules');return{result,status:YGOUniversalRulesUpdater.status(),source:saved.current?.source,binding:saved.current?.release?.binding,sequence:saved.current?.release?.sequence,active:YGOUniversalBackend.activeRules()};}''')
+                blocked=page.evaluate('async()=>YGOUniversalRulesUpdater.check({install:true,automaticRun:true})')
+                check('Disabling general automatic updates blocks native automatic requests',blocked.get('status')=='RULES_AUTOMATIC_DISABLED' and not requests,blocked)
+                installed=page.evaluate('''async()=>{const result=await YGOUniversalRulesUpdater.check({install:true});const saved=await YGOUpdateStore.load('native-rules');return{result,status:YGOUniversalRulesUpdater.status(),source:saved.current?.source,binding:saved.current?.release?.binding,sequence:saved.current?.release?.sequence,active:YGOUniversalBackend.activeRules()};}''')
                 check('Real fixed provider downloads and installs the published packet',installed['result'].get('pass') is True and installed['result'].get('status')=='RULES_INSTALLED' and installed['sequence']==sequence,installed['result'])
                 check('Real provider reference is pinned to the expected immutable commit',installed['source'].get('commit')==commit and installed['source'].get('immutable') is True,installed['source'])
                 probe=installed['result'].get('probe') or {}

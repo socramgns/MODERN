@@ -1,0 +1,44 @@
+{
+  "schema": "ygo-development-artifact-validation/v1",
+  "pass": true,
+  "htmlSha256": "a788a9ed28dffbf047d065f97a7b4de87f872bc978c2fe3e7efc9e4bbed784eb",
+  "htmlBytes": 32080118,
+  "browserSuites": [
+    {
+      "file": "html-browser-report.json",
+      "checks": 13,
+      "sha256": "1e885966a396409796441801bd5b780d0d829586b82c7ed24906688083880120"
+    },
+    {
+      "file": "catalogue-browser-report.json",
+      "checks": 16,
+      "sha256": "1b5b7932f81f952ccca47bdcd9cd3ba0489d6ab945deeb04e3bf86fc998126c6"
+    },
+    {
+      "file": "main-entry-browser-report.json",
+      "checks": 14,
+      "sha256": "e80c0e93c731119b8bf985ee7396a7017e3015e57f0c08994245a107c7e46454"
+    },
+    {
+      "file": "turn-browser-report.json",
+      "checks": 24,
+      "sha256": "022dc6112b6d8a2f80536a3ad09a22ea83499d62d96f3eae74e2e664795b430b"
+    },
+    {
+      "file": "rules-browser-report.json",
+      "checks": 20,
+      "sha256": "db3857d75dc7b0136aaa188f58151bb6378bfbdd52aef7d9a9ce9f03f8127060"
+    },
+    {
+      "file": "rules-live-report.json",
+      "checks": 21,
+      "sha256": "a04882015ad403b340d10472ad1a8eea9b21a4a9e239446a4fe5873d52a77282"
+    }
+  ],
+  "browserChecks": 108,
+  "stableBasePreserved": true,
+  "moduleHashesMatch": true,
+  "correspondingSourceMatches": true,
+  "fileModeVerified": false,
+  "universalCertified": false
+}

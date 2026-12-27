@@ -1,4 +1,4 @@
-/* Bounded first-own-turn exploration of the injected native runtime.
+/* Bounded declared-own-turn exploration of the injected native runtime.
  * Every branch replays its complete response prefix from a new duel. Native
  * snapshots do not expose all usage/history/hidden state, so they are never
  * used as a transposition key. Published lines receive a fresh native replay.
@@ -12,6 +12,7 @@
   'use strict';
   var VERSION = 'ygo-universal-core-search/v1';
   var HORIZON = 'FIRST_OWN_TURN_BOUNDARY_OBSERVATION';
+  var MULTI_HORIZON = 'OWN_TURNS_BOUNDARY_OBSERVATION';
   var DEFAULTS = { maxNodes: 160, maxResponses: 32, maxMs: 4000, maxChoices: 256, maxWork: 10000, maxQueue: 512, maxLines: 5 };
   function error(code, message) { return Object.assign(new Error(message || code), { code: code }); }
   function object(value) { return value && typeof value === 'object' && !Array.isArray(value); }
@@ -19,11 +20,12 @@
     if (!value || !value.runtime || ['create','replay','encode','decode','stableStringify'].some(function (key) { return typeof value.runtime[key] !== 'function'; }) || typeof value.decisions?.enumerate !== 'function') throw error('SEARCH_DEPENDENCIES_REQUIRED');
     return value;
   }
-  function limitsOf(value) {
+  function limitsOf(value, ownTurns) {
     value = value || {};
+    ownTurns = ownTurns || 1;
     var out = {};
     Object.keys(DEFAULTS).forEach(function (key) {
-      var number = value[key] === undefined ? DEFAULTS[key] : value[key];
+      var number = value[key] === undefined ? DEFAULTS[key] * (['maxNodes','maxResponses','maxMs','maxQueue'].includes(key) ? ownTurns : 1) : value[key];
       if (!Number.isSafeInteger(number) || number < 1 || number > (key === 'maxMs' ? 120000 : key === 'maxNodes' || key === 'maxQueue' ? 10000 : key === 'maxResponses' ? 256 : key === 'maxLines' ? 5 : 100000)) throw error('INVALID_SEARCH_LIMIT', key);
       out[key] = number;
     });
@@ -36,7 +38,14 @@
     if (goal !== 'resources' && goal !== 'damage') throw error('SEARCH_GOAL_UNSUPPORTED');
     if (!['pass-optional','explore-declared'].includes(request.opponentPolicy)) throw error('OPPONENT_POLICY_REQUIRED', 'Declare optional passes or exploration of the declared opponent explicitly.');
     if (!object(request.context)) throw error('SEARCH_CONTEXT_REQUIRED');
-    return { schema: VERSION, perspective: perspective, horizon: HORIZON, goal: goal, opponentPolicy: request.opponentPolicy, context: request.context };
+    var ownTurns = request.ownTurns === undefined ? 1 : request.ownTurns;
+    if (!Number.isSafeInteger(ownTurns) || ownTurns < 1 || ownTurns > 3) throw error('SEARCH_OWN_TURNS_UNSUPPORTED');
+    if (request.context.nativeOwnTurns !== undefined && request.context.nativeOwnTurns !== ownTurns) throw error('SEARCH_HORIZON_CONTEXT_MISMATCH');
+    // Keep the exact v1 declaration for the default first-own-turn horizon so
+    // previously recorded traces remain replayable with the same declaration.
+    var declaration = { schema: VERSION, perspective: perspective, horizon: HORIZON, goal: goal, opponentPolicy: request.opponentPolicy, context: request.context };
+    if (ownTurns > 1) Object.assign(declaration, { horizon: MULTI_HORIZON, ownTurns: ownTurns, turnCounting: 'NATIVE_NEW_TURN_MESSAGES_PER_PLAYER' });
+    return declaration;
   }
   function optionsFor(runtimeOptions, declaration, runtime) {
     if (!object(runtimeOptions) || !object(runtimeOptions.spec) || !object(runtimeOptions.binding)) throw error('SEARCH_RUNTIME_OPTIONS_REQUIRED');
@@ -46,6 +55,14 @@
     if (prompt.type === 16 && prompt.forced === false) return { response: { type: 8, index: null }, label: 'Opponent does not chain (declared policy)', selectionRefs: [], player: prompt.player, opponentPolicyApplied: true };
     if (prompt.type === 12) return { response: { type: 2, yes: false }, label: 'Opponent declines optional effect (declared policy)', selectionRefs: [], player: prompt.player, opponentPolicyApplied: true };
     throw error('OPPONENT_DECISION_REQUIRED', 'The opponent must make a decision outside the declared optional-pass policy.');
+  }
+  function opponentTurnChoice(snapshot, declaration) {
+    var prompt = snapshot.pendingPrompt;
+    if (snapshot.turn && snapshot.turn.player !== declaration.perspective && prompt.player === snapshot.turn.player && prompt.to_ep === true) {
+      if (prompt.type === 11) return { response: { type: 1, action: 7, index: null }, label: 'Opponent passes the turn (declared intermediate-turn policy)', selectionRefs: [], player: prompt.player, opponentPolicyApplied: true, opponentTurnPassApplied: true };
+      if (prompt.type === 10) return { response: { type: 0, action: 3, index: null }, label: 'Opponent ends the battle phase (declared intermediate-turn policy)', selectionRefs: [], player: prompt.player, opponentPolicyApplied: true, opponentTurnPassApplied: true };
+    }
+    return opponentChoice(prompt);
   }
   function isWarmup(snapshot, declaration) {
     return declaration.perspective === 1 && snapshot.turn && snapshot.turn.number < 2;
@@ -70,11 +87,23 @@
     var decision = { type: 'NATIVE_RESPONSE', index: index, player: prompt.player, promptType: prompt.type, prompt: prompt, response: choice.response, label: choice.label, selectionRefs: choice.selectionRefs || [], opponentPolicyApplied: choice.opponentPolicyApplied === true };
     if (choice.warmupPolicyApplied === true) decision.warmupPolicyApplied = true;
     if (choice.opponentExplorationApplied === true) decision.opponentExplorationApplied = true;
+    if (choice.opponentTurnPassApplied === true) decision.opponentTurnPassApplied = true;
     return runtime.encode(decision);
   }
-  function terminalOf(snapshot, declaration) {
+  function turnClock(snapshot, declaration, transcript) {
+    if (!declaration.ownTurns) return null;
+    if (!object(transcript) || !Array.isArray(transcript.messages)) throw error('SEARCH_TURN_CLOCK_MISSING');
+    var entries = transcript.messages.filter(function (message) { return message.type === 40; });
+    if (!entries.length || entries.some(function (message) { return message.player !== 0 && message.player !== 1; }) || !snapshot.turn || snapshot.turn.number !== entries.length || snapshot.turn.player !== entries[entries.length - 1].player) throw error('SEARCH_TURN_CLOCK_MISSING', 'Native NEW_TURN messages must agree with the observed turn.');
+    var ownEntries = [];
+    entries.forEach(function (entry, index) { if (entry.player === declaration.perspective) ownEntries.push(index + 1); });
+    var nth = ownEntries[declaration.ownTurns - 1];
+    return { firstOwnTurnNumber: ownEntries[0] || null, lastOwnTurnNumber: nth || ownEntries[ownEntries.length - 1] || null, observedOwnTurnsStarted: ownEntries.length, boundaryReached: nth !== undefined && entries.length > nth };
+  }
+  function terminalOf(snapshot, declaration, clock) {
     if (snapshot.status === 'ENDED') return 'DUEL_ENDED';
-    if (snapshot.turn && snapshot.turn.number > declaration.perspective + 1) return HORIZON;
+    if (declaration.ownTurns) return clock?.boundaryReached ? declaration.horizon : null;
+    if (snapshot.turn && snapshot.turn.number > declaration.perspective + 1) return declaration.horizon;
     return null;
   }
   function meaningfulDecision(decision, perspective) {
@@ -82,32 +111,40 @@
     var response = decision.response || {};
     if (decision.promptType === 11) return response.type === 1 && Number.isInteger(response.action) && response.action >= 0 && response.action <= 5;
     if (decision.promptType === 10) return response.type === 0 && Number.isInteger(response.action) && response.action >= 0 && response.action <= 1;
-    // Placement/position choices alone do not initiate a play. Neither do
-    // optional declines, cancellations or keeping an existing sort order.
-    if (decision.promptType === 18 || decision.promptType === 19 || decision.promptType === 24) return false;
-    if (response.yes === false || response.index === null || response.indicies === null || response.codes === null || response.order === null) return false;
-    return true;
+    if (decision.promptType === 12 || decision.promptType === 13) return response.type === 2 && response.yes === true;
+    if (decision.promptType === 16) return response.type === 8 && Number.isInteger(response.index) && response.index >= 0;
+    // Only an explicit gameplay action or accepted effect initiates a shown
+    // play. Costs, targets, placements, sorting and mandatory end-turn discards
+    // can complete one, but never turn passing and drawing alone into a combo.
+    return false;
   }
   function continuationPriority(snapshot, choice, prefix, parent, declaration) {
     var prompt=snapshot.pendingPrompt,response=choice.response,own=prompt.player===declaration.perspective;
     var played=prefix.some(function(decision){return meaningfulDecision(decision,declaration.perspective);});
+    if(!own&&played&&snapshot.turn?.player===prompt.player&&((prompt.type===11&&response.action===7)||(prompt.type===10&&response.action===3)))return 2;
+    if(!own&&(prompt.type===11||prompt.type===10))return prompt.type===11&&response.action>=0&&response.action<=5||prompt.type===10&&(response.action===0||response.action===1)?1:0;
     if(own&&prompt.type===11){
-      if(response.action===7&&played)return 1;
+      if(response.action===7&&played)return Math.max(1,Math.min(parent.priority,2));
       if(response.action===6&&declaration.goal==='damage'&&snapshot.zones.some(function(zone){return zone.controller===declaration.perspective&&zone.location===4&&zone.cards.some(function(card){return card&&(card.position&1);});}))return 2;
+      if(response.action>=0&&response.action<=5)return 1;
       return 0;
     }
     if(own&&prompt.type===10){
       if(response.action===1&&declaration.goal==='damage')return 3;
-      if(response.action===3&&played)return 1;
+      if(response.action===3&&played)return Math.max(1,Math.min(parent.priority,2));
+      if(response.action===0)return 1;
       return 0;
     }
-    return parent.priority>0?1:0;
+    // Resolve a selected native procedure (costs, targets and chains) before
+    // scheduling further idle/battle actions. This is traversal priority only;
+    // ranking still compares the observed resources or damage.
+    return parent.priority>0?2:0;
   }
   function choicesFor(snapshot, declaration, enumerateOptions, deps) {
     var prompt = snapshot.pendingPrompt;
     if (!prompt) throw error('UNSUPPORTED_PROMPT');
     if (isWarmup(snapshot, declaration)) return { choices: [warmupChoice(snapshot)], complete: true };
-    if (prompt.player !== declaration.perspective && declaration.opponentPolicy === 'pass-optional') return { choices: [opponentChoice(prompt)], complete: true };
+    if (prompt.player !== declaration.perspective && declaration.opponentPolicy === 'pass-optional') return { choices: [opponentTurnChoice(snapshot, declaration)], complete: true };
     var enumeration = deps.decisions.enumerate(prompt, enumerateOptions);
     if (enumeration.unsupportedPrompt) throw error('UNSUPPORTED_PROMPT', JSON.stringify(enumeration.unsupportedPrompt));
     if (!enumeration.choices.length) throw error('NO_PROTOCOL_CANDIDATES');
@@ -135,24 +172,27 @@
   }
   function presentationKey(snapshot, metrics, runtime) {
     // This is only a final-result presentation grouping, never a search key.
-    // Keep the exact queried cards/resources, including the remaining deck
-    // multiset. Hand/deck ordering is omitted solely to avoid display variants.
+    // Keep queried cards/resources and remaining deck multisets. Hand/deck
+    // order and field placement variants are grouped only at presentation;
+    // their columns and later interactions are not certified equivalent.
     var zones = snapshot.zones.map(function (zone) {
       var cards = zone.cards;
-      if (zone.location === 1 || zone.location === 2) cards = cards.slice().sort(function (a,b) {
+      if (zone.location === 4 || zone.location === 8) cards = cards.filter(Boolean).map(function(card){var view=Object.assign({},card);delete view.sequence;return view;});
+      if (zone.location === 1 || zone.location === 2 || zone.location === 4 || zone.location === 8) cards = cards.slice().sort(function (a,b) {
         var x = runtime.stableStringify(a), y = runtime.stableStringify(b);
         return x < y ? -1 : x > y ? 1 : 0;
       });
       return Object.assign({}, zone, { cards: cards });
     });
-    return runtime.stableStringify({ field: snapshot.field, zones: zones, materials: snapshot.materials || [], pendingPrompt: snapshot.pendingPrompt, turn: snapshot.turn, phase: snapshot.phase, damageToOpponent: metrics.damageToOpponent });
+    var field=Object.assign({},snapshot.field,{players:(snapshot.field.players||[]).map(function(player){var view=Object.assign({},player);for(var key of ['monsters','spells'])if(Array.isArray(view[key]))view[key]=view[key].filter(Boolean).slice().sort(function(a,b){return runtime.stableStringify(a).localeCompare(runtime.stableStringify(b));});return view;})});
+    return runtime.stableStringify({ field: field, zones: zones, materials: snapshot.materials || [], pendingPrompt: snapshot.pendingPrompt, turn: snapshot.turn, phase: snapshot.phase, damageToOpponent: metrics.damageToOpponent });
   }
   async function replay(line, options, deps) {
     deps = dependencies(deps);
     options = options || {};
     var R = deps.runtime;
     if (!object(line) || line.schema !== VERSION || !Array.isArray(line.decisions) || !object(line.transcript)) throw error('INVALID_SEARCH_LINE');
-    var declaration = declarationOf({ perspective: line.perspective, goal: line.goal, opponentPolicy: line.opponentPolicy, context: line.context });
+    var declaration = declarationOf({ perspective: line.perspective, goal: line.goal, opponentPolicy: line.opponentPolicy, context: line.context, ownTurns: line.ownTurns });
     var config = limitsOf(line.searchLimits), configured = optionsFor(options.runtimeOptions, declaration, R);
     if (options.context !== undefined && R.stableStringify(options.context) !== R.stableStringify(line.context)) throw error('SEARCH_CONTEXT_MISMATCH');
     if (R.stableStringify(line.binding) !== R.stableStringify(configured.binding) || R.stableStringify(line.transcript.spec.searchDeclaration) !== R.stableStringify(R.encode(declaration))) throw error('SEARCH_DECLARATION_MISMATCH');
@@ -171,14 +211,14 @@
     delete replayOptions.readyCore;
     var proof = await R.replay(replayOptions, line.transcript);
     if (proof.matches !== true) throw error('FINAL_REPLAY_REJECTED');
-    var snapshot = proof.snapshot, terminal = terminalOf(snapshot, declaration), metrics = observedMetrics(snapshot, R.decode(proof.transcript), declaration.perspective);
-    if (!terminal || terminal !== line.terminalReason || line.horizon !== HORIZON || line.perspective !== declaration.perspective || line.firstOwnTurn !== undefined && line.firstOwnTurn !== declaration.perspective + 1 || R.stableStringify(metrics) !== R.stableStringify(line.metrics) || R.stableStringify(line.snapshots) !== R.stableStringify(proof.transcript.snapshots)) throw error('SEARCH_OUTCOME_MISMATCH');
+    var snapshot = proof.snapshot, clock = turnClock(snapshot, declaration, proof.transcript), terminal = terminalOf(snapshot, declaration, clock), metrics = observedMetrics(snapshot, R.decode(proof.transcript), declaration.perspective);
+    if (!terminal || terminal !== line.terminalReason || line.horizon !== declaration.horizon || line.perspective !== declaration.perspective || line.firstOwnTurn !== undefined && line.firstOwnTurn !== (clock ? clock.firstOwnTurnNumber : declaration.perspective + 1) || declaration.ownTurns && (line.turnCounting !== declaration.turnCounting || line.lastOwnTurnNumber !== clock.lastOwnTurnNumber || line.observedOwnTurnsStarted !== clock.observedOwnTurnsStarted) || R.stableStringify(metrics) !== R.stableStringify(line.metrics) || R.stableStringify(line.snapshots) !== R.stableStringify(proof.transcript.snapshots)) throw error('SEARCH_OUTCOME_MISMATCH');
     return { pass: true, status: 'NATIVE_REPLAY_MATCHED', matches: true, binding: configured.binding, terminalReason: terminal, metrics: metrics, snapshot: R.encode(snapshot), snapshots: proof.transcript.snapshots, transcript: proof.transcript };
   }
   async function search(request, deps) {
     request = request || {};
     var stats = { nodes: 0, enqueued: 1, rejectedNativeResponses: 0, terminalCandidates: 0, skippedNoPlayOutcomes: 0, presentationDuplicates: 0, verifiedLines: 0, replayRejectedLines: 0, elapsedMs: 0, verificationMs: 0 };
-    var coverage = { globalOptimalityProven: false, universalCoverageProven: false, exhaustiveNativeCertificate: false, candidateEnumerationComplete: true, exploredFrontierExhausted: false, stopReasons: [], gaps: [], gapCount: 0, stateDeduplication: 'NONE_PREFIX_HISTORY_PRESERVED', presentationRequires: 'AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION', presentationDeduplication: 'OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE', presentationGroupingExclusions: ['Hand/deck order; remaining card multisets are retained.', 'Hidden usage/history may differ; final display grouping does not certify internal-state equivalence.'], internalStateFullyObservable: false };
+    var coverage = { globalOptimalityProven: false, universalCoverageProven: false, exhaustiveNativeCertificate: false, candidateEnumerationComplete: true, exploredFrontierExhausted: false, stopReasons: [], gaps: [], gapCount: 0, stateDeduplication: 'NONE_PREFIX_HISTORY_PRESERVED', presentationRequires: 'AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION', presentationDeduplication: 'OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE', presentationGroupingExclusions: ['Hand/deck order; remaining card multisets are retained.', 'Field placement variants are grouped only for display; column interactions and later continuations may differ.', 'Hidden usage/history may differ; final display grouping does not certify internal-state equivalence.'], internalStateFullyObservable: false };
     var R, now = deps?.now || Date.now, started = now(), declaration, limits, configured;
     function stop(reason) { coverage.candidateEnumerationComplete = false; if (!coverage.stopReasons.includes(reason)) coverage.stopReasons.push(reason); }
     function gap(code, detail) { coverage.gapCount++; coverage.candidateEnumerationComplete = false; if (coverage.gaps.length < 64) coverage.gaps.push({ code: code, detail: detail }); }
@@ -187,15 +227,32 @@
     try {
       deps = dependencies(deps); R = deps.runtime;
       declaration = R.decode(R.encode(declarationOf(request)));
-      limits = limitsOf(request.limits);
+      limits = limitsOf(request.limits, declaration.ownTurns || 1);
       configured = optionsFor(request.runtimeOptions, declaration, R);
-      var queue = [{decisions:[],priority:0}], candidates = [], presentationKeys = new WeakMap(), enumerateOptions = enumerationOptions(limits, configured);
+      var queue = [{decisions:[],priority:0,strategyGroup:'opening'}], groupOrder=['opening'],groupCursor=0,candidates = [], presentationKeys = new WeakMap(), enumerateOptions = enumerationOptions(limits, configured);
+      function takeNode(){
+        // Share work across initiating actions. Complete native procedures
+        // before further actions; intermediate phase passes share their
+        // priority so deeper continuations cannot be starved by siblings.
+        // Every history remains separate: these buckets only schedule work.
+        for(var attempt=0;attempt<groupOrder.length;attempt++){
+          var group=groupOrder[groupCursor++%groupOrder.length],selected=-1;
+          for(var at=0;at<queue.length;at++)if(queue[at].strategyGroup===group&&(selected<0||queue[at].priority>queue[selected].priority||queue[at].priority===queue[selected].priority&&queue[at].decisions.length>queue[selected].decisions.length))selected=at;
+          if(selected>=0)return queue.splice(selected,1)[0];
+        }
+        return queue.shift();
+      }
+      function strategyGroup(node,decision){
+        if(node.strategyGroup!=='opening'||!meaningfulDecision(decision,declaration.perspective))return node.strategyGroup;
+        var response=decision.response||{},codes=(decision.selectionRefs||[]).map(function(ref){return ref.code;}).filter(Number.isInteger).sort(function(a,b){return a-b;});
+        return String(decision.promptType)+':'+String(response.action??response.type)+':'+codes.join(',');
+      }
       var yieldControl = deps.yieldControl || function () { return new Promise(function (resolve) { setTimeout(resolve, 0); }); };
       while (queue.length) {
         cancelled();
         if (stats.nodes >= limits.maxNodes) { stop('max-nodes'); break; }
         if (now() - started >= limits.maxMs) { stop('max-ms-search'); break; }
-        var node=queue.shift(),prefix=node.decisions, instance, snapshot;
+        var node=takeNode(),prefix=node.decisions, instance, snapshot;
         stats.nodes++;
         try {
           instance = await R.create(configured);
@@ -207,13 +264,16 @@
             snapshot = await instance.respond(R.decode(decision.response));
           }
           cancelled();
-          var terminal = terminalOf(snapshot, declaration);
+          var transcript = declaration.ownTurns ? instance.getTranscript() : null;
+          var clock = turnClock(snapshot, declaration, transcript);
+          var terminal = terminalOf(snapshot, declaration, clock);
           if (terminal) {
-            var transcript = instance.getTranscript();
+            if (!transcript) transcript = instance.getTranscript();
             var discoveryIndex = stats.terminalCandidates++;
             if (!prefix.some(function (decision) { return meaningfulDecision(decision, declaration.perspective); })) stats.skippedNoPlayOutcomes++;
             else {
-              var line = { schema: VERSION, binding: R.encode(configured.binding), context: declaration.context, perspective: declaration.perspective, firstOwnTurn: declaration.perspective + 1, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, horizon: HORIZON, searchLimits: limits, terminalReason: terminal, transcript: transcript, snapshots: transcript.snapshots, decisions: prefix, actions: prefix, metrics: observedMetrics(snapshot, R.decode(transcript), declaration.perspective), discoveryIndex: discoveryIndex };
+              var line = { schema: VERSION, binding: R.encode(configured.binding), context: declaration.context, perspective: declaration.perspective, firstOwnTurn: declaration.perspective + 1, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, horizon: declaration.horizon, searchLimits: limits, terminalReason: terminal, transcript: transcript, snapshots: transcript.snapshots, decisions: prefix, actions: prefix, metrics: observedMetrics(snapshot, R.decode(transcript), declaration.perspective), discoveryIndex: discoveryIndex };
+              if (declaration.ownTurns) Object.assign(line, { ownTurns: declaration.ownTurns, turnCounting: declaration.turnCounting, firstOwnTurn: clock.firstOwnTurnNumber, lastOwnTurnNumber: clock.lastOwnTurnNumber, observedOwnTurnsStarted: clock.observedOwnTurnsStarted });
               var key = presentationKey(snapshot, line.metrics, R), equivalent = candidates.findIndex(function (candidate) { return presentationKeys.get(candidate) === key; });
               if (equivalent >= 0) {
                 stats.presentationDuplicates++;
@@ -229,15 +289,16 @@
               coverage.candidateEnumerationComplete = false;
               (enumeration.stopReasons || []).forEach(function (reason) { stop('enumeration:' + reason); });
             }
-            var children=choices.map(function(choice){return{decisions:prefix.concat([decisionOf(prompt,choice,prefix.length,R)]),priority:continuationPriority(snapshot,choice,prefix,node,declaration)};});
+            var children=choices.map(function(choice){var decision=decisionOf(prompt,choice,prefix.length,R);return{decisions:prefix.concat([decision]),priority:continuationPriority(snapshot,choice,prefix,node,declaration),strategyGroup:strategyGroup(node,decision)};});
             children.sort(function(a,b){return b.priority-a.priority;});
             var prioritized=[];
             for (var child of children) {
               if (queue.length+prioritized.length >= limits.maxQueue) { stop('max-queue'); break; }
+              if(!groupOrder.includes(child.strategyGroup))groupOrder.push(child.strategyGroup);
               if(child.priority>0)prioritized.push(child);else queue.push(child);
               stats.enqueued++;
             }
-            queue=prioritized.concat(queue);
+            queue=queue.concat(prioritized);
           }
         } catch (cause) {
           if (cause.code === 'CANCELLED') throw cause;
@@ -263,9 +324,13 @@
       }
       cancelled();
       stats.verificationMs = Math.max(0, now() - verificationStart); stats.elapsedMs = Math.max(0, now() - started);
-      var assumptions = [declaration.opponentPolicy === 'pass-optional' ? 'Opponent declines only optional chains/effects while the selected player acts.' : 'Each line is conditional on the shown decisions of the declared opponent; exploration is not adversarial minimax.', 'A turn boundary is observed at the first native pause after the selected player’s first turn ends; automatic native actions may already have occurred.', 'Ranking compares observed resources or damage among discovered verified lines only.', 'Phase advances, shuffles and optional declines alone are excluded from displayed plays.'];
+      var assumptions = [declaration.opponentPolicy === 'pass-optional' ? 'Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.' : 'Each line is conditional on the shown decisions of the declared opponent; exploration is not adversarial minimax.', 'A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.', 'Ranking compares observed resources or damage among discovered verified lines only.', 'Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays.'];
       if (declaration.perspective === 1) assumptions.push('The native first player passes phases and both players decline optional effects during the recorded first-turn warmup; forced choices remain unsupported. The second-player draw is performed by the native core.');
-      var scope = { schema: VERSION, perspective: declaration.perspective, firstOwnTurn: declaration.perspective + 1, horizon: HORIZON, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, traversal:'BREADTH_FIRST_WITH_NATIVE_COMPLETION_AND_DAMAGE_CONTINUATION_PRIORITY',conditionalOnOpponentChoices: declaration.opponentPolicy === 'explore-declared', adversarialRobustnessProven: false, assumptions: assumptions, meaningfulPlayRequired: true, maxResults: limits.maxLines, competitiveProvisional: true, timing: 'maxMs bounds exploration; fresh replay of up to five selected lines is additional.' };
+      var scope = { schema: VERSION, perspective: declaration.perspective, firstOwnTurn: declaration.perspective + 1, ownTurns: declaration.ownTurns || 1, lastOwnTurnNumber: declaration.perspective + 1, firstOwnTurnOnly: !declaration.ownTurns, horizon: declaration.horizon, goal: declaration.goal, opponentPolicy: declaration.opponentPolicy, traversal:'BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION',conditionalOnOpponentChoices: declaration.opponentPolicy === 'explore-declared', adversarialRobustnessProven: false, assumptions: assumptions, meaningfulPlayRequired: true, maxResults: limits.maxLines, competitiveProvisional: true, timing: 'maxMs bounds exploration; fresh replay of up to five selected lines is additional.' };
+      if (declaration.ownTurns) {
+        var firstTurns = Array.from(new Set(lines.map(function(line){return line.firstOwnTurn;}).filter(Number.isInteger))).sort(function(a,b){return a-b;}), lastTurns = Array.from(new Set(lines.map(function(line){return line.lastOwnTurnNumber;}).filter(Number.isInteger))).sort(function(a,b){return a-b;});
+        Object.assign(scope,{turnCounting:declaration.turnCounting,firstOwnTurn:firstTurns.length===1?firstTurns[0]:null,lastOwnTurnNumber:lastTurns.length===1?lastTurns[0]:null,observedLastOwnTurnNumbers:lastTurns,nominalLastOwnTurnNumber:declaration.perspective+1+2*(declaration.ownTurns-1)});
+      }
       return { pass: lines.length > 0, status: lines.length ? coverage.stopReasons.length || coverage.gapCount ? 'VERIFIED_LIMITED_LINES' : 'VERIFIED_SCOPED_LINES' : 'NO_VERIFIED_TERMINAL_LINES', issues: coverage.gaps.map(function (item) { return item.code + ': ' + item.detail; }), lines: lines, candidateCount: lines.length, stats: stats, coverage: coverage, scope: scope };
     } catch (cause) { return failure(cause); }
   }

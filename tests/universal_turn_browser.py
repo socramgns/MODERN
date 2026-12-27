@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real packaged HTML: second-player draw, relative replay and declared rival.
+"""Real packaged HTML: second-player draw, declared rival and own-turn horizon.
 
 No core, search, replay or backend APIs are replaced. Requests outside the
 temporary local HTML server are blocked. Physical desktops/AT remain separate.
@@ -19,6 +19,8 @@ ROOT=Path(__file__).resolve().parents[1]
 def main(html,report_path):
     checks,errors=[],[]
     completed=False
+    html_bytes=html.read_bytes()
+    html_sha256=hashlib.sha256(html_bytes).hexdigest()
     def check(name,value,detail=None):
         row={'name':name,'pass':bool(value)}
         if detail is not None:row['detail']=detail
@@ -39,7 +41,7 @@ def main(html,report_path):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path!='/analyzer.html':self.send_error(404);return
-            data=html.read_bytes();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
+            data=html_bytes;self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
         def log_message(self,*_args):pass
     server=ThreadingHTTPServer(('127.0.0.1',0),Handler);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
     origin='http://127.0.0.1:'+str(server.server_port)
@@ -91,12 +93,32 @@ def main(html,report_path):
                 check('Video warns when the declared rival passed an available Ash response','Rival:' in caption and 'podía responder con' in caption and 'Ash' in caption,caption)
                 page.locator('#ygoUniversalOpponentPolicy').select_option('pass-optional')
                 check('Changing rival policy clears conditional results',page.evaluate('()=>YGOUniversalWorkbench.lastSearch===null&&document.querySelectorAll("#comboVisualTop5 .ygo-reference-replay").length===0'))
+                check('Native capabilities expose the tested one-to-three-own-turn range',ready.get('ownTurns')==[1,2,3])
+                check('The horizon selector stays inside the tools panel',page.locator('#ygoUniversalHorizon').evaluate('(e)=>e.closest("#ygoToolsPanel")!==null'))
+                page.locator('#ygoUniversalOrder').select_option('second')
+                page.locator('#ygoUniversalHorizon').select_option('2')
+                horizon_input=page.evaluate('()=>YGOUniversalWorkbench.input()')
+                check('The actual two-own-turn selector reaches native scenario input',horizon_input['context'].get('nativeOwnTurns')==2 and horizon_input['context'].get('goingSecond') is True)
+                multi=page.evaluate('''async()=>{const r=await YGOUniversalWorkbench.run({goal:'resources',limits:{maxNodes:500,maxResponses:80,maxMs:20000,maxQueue:2400,maxChoices:128,maxWork:10000,maxLines:5}});window.multiTurnResult=r;return{pass:r.pass,status:r.status,count:r.lines?.length,scope:r.scope,coverage:r.coverage,stats:r.stats};}''')
+                check('The packaged HTML finds fresh verified plays over two own turns',multi.get('pass') is True and 1<=multi.get('count',0)<=5 and multi['scope'].get('ownTurns')==2 and multi['scope'].get('firstOwnTurnOnly') is False,multi)
+                multi_evidence=page.evaluate('''()=>{const line=multiTurnResult.lines[0],newTurns=line.transcript.messages.filter(m=>m.type===40),own=newTurns.map((m,i)=>({player:m.player,number:i+1})).filter(t=>t.player===line.perspective),draws=line.transcript.messages.filter(m=>m.type===90&&m.player===line.perspective);return{perspective:line.perspective,ownTurns:line.ownTurns,clock:line.turnCounting,first:line.firstOwnTurn,last:line.lastOwnTurnNumber,observed:line.observedOwnTurnsStarted,ownStarts:own,drawCount:draws.length,lastTurn:line.snapshots.at(-1).turn.number,lastController:line.snapshots.at(-1).turn.player,terminal:line.terminalReason,lineDiagnostics:multiTurnResult.lines.map(l=>({responses:l.transcript.responses.length,frames:l.transcript.snapshots.filter(s=>s.status!=='READY').length,ownResponses:l.decisions.filter(d=>d.player===l.perspective).map(d=>({prompt:d.promptType,response:d.response})),rendererGameplayActions:l.decisions.filter(d=>d.player===l.perspective&&(d.response.type===1&&d.response.action<6||d.response.type===0&&d.response.action<2||d.response.type===2&&d.response.yes||d.response.type===8&&d.response.index!==null)).length}))};}''')
+                check('The two-own-turn horizon follows actual native NEW_TURN messages',multi_evidence['perspective']==1 and multi_evidence['ownTurns']==2 and multi_evidence['clock']=='NATIVE_NEW_TURN_MESSAGES_PER_PLAYER' and multi_evidence['first']==2 and multi_evidence['last']==4 and multi_evidence['observed']==2 and multi_evidence['ownStarts']==[{'player':1,'number':2},{'player':1,'number':4}] and multi_evidence['lastTurn']==5 and multi_evidence['lastController']==0 and multi_evidence['drawCount']>=2 and multi_evidence['terminal']=='OWN_TURNS_BOUNDARY_OBSERVATION',multi_evidence)
+                multi_fresh=page.evaluate('''async()=>{const line=multiTurnResult.lines[0];return YGOUniversalBackend.replay(line,{deck:line.sourceSpec.deck,context:line.context});}''')
+                check('The two-own-turn line receives another fresh native replay',multi_fresh.get('pass') is True)
+                try:
+                    page.wait_for_function('n=>document.querySelectorAll("#comboVisualTop5 .ygo-reference-replay").length===n',arg=multi['count'])
+                except Exception:
+                    diagnostic=page.evaluate('''()=>({videos:document.querySelectorAll('#comboVisualTop5 .ygo-reference-replay').length,fields:document.querySelectorAll('#comboEndBoard .ygo-reference-replay').length,currentCount:YGOUniversalWorkbench.lastSearch?.lines?.length,status:document.querySelector('#ygoUniversalStatus').textContent})''')
+                    check('Every selected multi-turn line has a visible freshly verified replay',False,diagnostic)
+                check('Two-own-turn videos render in the original combo container',page.locator('#comboVisualTop5 .ygo-reference-replay').count()==multi['count'])
+                page.locator('#ygoUniversalHorizon').select_option('1')
+                check('Changing the horizon clears all old native results and videos',page.evaluate('()=>YGOUniversalWorkbench.lastSearch===null&&document.querySelectorAll("#comboVisualTop5 .ygo-reference-replay").length===0'))
                 check('No uncaught page errors',not errors,errors)
                 context.close();completed=True
             finally:browser.close()
     finally:
         server.shutdown();server.server_close()
-        report={'schema':'ygo-native-turn-browser/v1','pass':completed and all(row['pass'] for row in checks),'checks':checks,'pageErrors':errors,'html':str(html),'htmlSha256':sha_file(html),'nativeEngineMocked':False,'externalNetworkAllowed':False,'fileModeVerified':False,'deliveryMode':'LOCALHOST_HTTP','physicalDeviceTest':False,'screenReaderTest':False}
+        report={'schema':'ygo-native-turn-browser/v1','pass':completed and all(row['pass'] for row in checks),'checks':checks,'pageErrors':errors,'html':str(html),'htmlSha256':html_sha256,'nativeEngineMocked':False,'externalNetworkAllowed':False,'fileModeVerified':False,'deliveryMode':'LOCALHOST_HTTP','physicalDeviceTest':False,'screenReaderTest':False}
         report_path.parent.mkdir(parents=True,exist_ok=True);report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'pass':report['pass'],'checks':len(checks),'report':str(report_path)}))
 

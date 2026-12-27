@@ -94,7 +94,7 @@ const noNetwork=h=>assert.equal(h.log.filter(row=>['catalogue-check','catalogue-
 const component=(result,name)=>result.results.find(row=>row.component===name);
 const resign=backup=>{const value=copy(backup);delete value.integrity;return{...value,integrity:{algorithm:'SHA-256',encoding:'JSON.stringify/UTF-8',sha256:hash(value)}}};
 
-(async()=>{
+async function run(){
  await test('Ready waits for child initialization and restores preferences without DOM or source calls',async()=>{
   const gate=deferred(),h=await environment({awaitReady:false,catalogReady:gate.promise,initial:{settings:{current:{automatic:false}},catalogue:{meta:{lastSuccessAt:new Date(NOW-100).toISOString(),lastStatus:'UNCHANGED'}}}});
   assert.equal(h.U.status().ready,false);noNetwork(h);gate.resolve();assert.equal(await h.U.ready,true);assert.equal(h.U.status().automatic,false);assert.equal(h.U.status().catalogue.lastCheck.status,'UNCHANGED');noNetwork(h);
@@ -257,4 +257,6 @@ const resign=backup=>{const value=copy(backup);delete value.integrity;return{...
   assert.equal(result.pass,false);assert.equal(result.status,'UPDATE_CANCELLED');assert.equal(result.previousPreserved,undefined);assert.equal(component(result,'application').cancellationRequestedAfterCommit,true);assert.equal(h.U.status().application,null);
  });
  const report={schema:'ygo-updates-manager-tests/v1',pass:tests.every(row=>row.pass),total:tests.length,fixture:'Synthetic child APIs and atomic in-memory store; actual transport/SQLite/IDB tested elsewhere',tests};console.log(JSON.stringify(report,null,2));if(!report.pass)process.exitCode=1;
-})().catch(error=>{console.error(error);process.exitCode=1});
+}
+module.exports={environment,deferred,waitFor,component,copy,NOW,hash};
+if(require.main===module)run().catch(error=>{console.error(error);process.exitCode=1});

@@ -1,49 +1,67 @@
-# Canal real de datos y efectos
+# Canal real de catálogo, datos y efectos
 
-El paquete inicial compatible está en la rama
-[`actualizaciones/analizador-yugioh`](https://github.com/socramgns/MODERN/tree/actualizaciones/analizador-yugioh/native-rules),
-commit `ebdd32ca55c5345c7e1106478b4b2843e38c7c6d`, secuencia **1000**.
-El contador de secuencia identifica paquetes; no representa avance del proyecto.
+El canal compatible está en la rama
+[`actualizaciones/analizador-yugioh`](https://github.com/socramgns/MODERN/tree/actualizaciones/analizador-yugioh/native-rules).
+La revisión instalada y verificada con el HTML final es **1003**, commit
+`047fb8e0fd5da62bf447aecba235d9d8e76cd515`. La secuencia identifica paquetes;
+no representa avance del proyecto. Las publicaciones anteriores 1000 y 1001
+permanecen identificadas en sus informes históricos.
 
-La revisión real actual es **1001**, commit
-`32701e96952ce3d71e222409c8b57b58001aab88`. Se generó desde fuentes nuevas y se
-publicó mediante el publicador verificado. El mismo HTML pasó
-[20 comprobaciones posteriores a la instalación](universal-validation/rules-live-1001-report.json),
-con análisis y reproducción reales; no se sustituyeron respuestas del proveedor.
+La producción automática ya está activa en `master`: se observaron una ejecución
+manual y tres programadas exitosas. La
+[evidencia comprobada después de construir el HTML](universal-validation/native-feed-postbuild-publication.json)
+identifica la revisión 1003 y la ejecución programada desde el workflow regular.
+El [recibo usado al construir](universal-validation/native-feed-current-publication.json)
+conserva la revisión 1002 conocida entonces; no se reescribe su historia. El
+[informe HTTPS del HTML final](universal-validation/rules-live-report.json)
+registra la descarga real, instalación, análisis, reproducción y restauración.
+Los informes antiguos no se trasladan a un archivo nuevo por compartir versión.
 
-- El cliente resuelve el commit de la rama y descarga el manifiesto y los tres
-  recursos desde ese commit inmutable.
-- Verifica todos los bytes, datos, aliases, índice y fuentes Lua. No descarga
-  JavaScript ni WASM nuevos.
-- Prepara otro motor, ejecuta tres escenarios nativos y vuelve a reproducirlos.
-  Sólo después guarda el paquete completo y cambia el motor activo.
-- Puede restaurar el paquete guardado sin conexión externa y volver al anterior.
-  Conserva el límite de secuencia alcanzado y protege las escrituras entre pestañas.
+- El cliente resuelve una vez el commit de la rama y descarga manifiesto y tres
+  recursos desde esa revisión inmutable. Comprueba los bytes, datos estructurales,
+  identidades, índice y fuentes Lua. No descarga JavaScript ni WASM nuevos.
+- Prepara otro motor y un catálogo de interfaz ligado a esos datos. Ejecuta tres
+  escenarios nativos y los reproduce con otros motores antes de publicar.
+- Guarda **catálogo, datos y Lua conjuntamente** mediante una transacción y
+  revisión de concurrencia. Activa el conjunto después de guardar e invalida
+  búsquedas y vídeos anteriores. Un fallo conserva o recupera el conjunto previo.
+- Restaura sin red externa y revierte ambos canales coordinados. Conserva el
+  límite de secuencia alcanzado y evita que una pestaña obsoleta sobrescriba otra.
+- Los IDs físicos ya existentes se conservan. Las altas técnicas de la base
+  primaria usan passcodes exactos y procedencia; un alias alternativo no se
+  presenta como carta nueva única. Un nombre similar no crea una identidad.
+  Registros de Rush no se incorporan como cartas TCG por compartir descripción.
 
-Se publicó únicamente `native-rules/`. El HTML estable y `app-version.json`
-conservan los mismos objetos Git que tenían en el commit anterior del canal
-(`9f7aca57f3cff92786a0377397134c7fff581f98`). El nuevo HTML de desarrollo sigue
-entregándose en el espacio de trabajo, sin reemplazar el programa estable remoto.
+El [informe de catálogo](universal-validation/catalogue-browser-report.json)
+comprueba un passcode ausente de la captura original de interfaz, su importación
+YDK, límites de familia de copias, coste y búsqueda de Melody, reproducción,
+actualización, restauración y reparación de coherencia. La instalación local de
+1001 en esa suite utiliza los bytes reales del paquete; la suite HTTPS usa el
+proveedor real 1003. Ninguna constituye cobertura de todas las cartas.
 
-El recurso `scripts.json.gz` contiene el texto fuente completo de CardScripts.
-Los avisos AGPL originales se incluyen en el canal y manifiesto. Esta publicación
-de componentes no cambia la licencia de la aplicación. La procedencia de BabelCDB
-y la situación de licencia de su captura permanecen documentadas, sin inferir una
-licencia distinta ni una certificación oficial.
+Para una comprobación manual: **⚙ → Actualización de datos y efectos → Buscar y
+aplicar actualización**. La comprobación automática usa el mismo proceso cada
+seis horas mientras el HTML está abierto, la opción general y la nativa están
+activadas, hay conexión y no se está analizando. Desactivar la opción general
+bloquea las solicitudes automáticas nativas; una comprobación manual sigue siendo
+posible. El servicio de GitHub puede producir paquetes con el HTML cerrado,
+pero el navegador sólo los instala cuando vuelve a ejecutarse en esas condiciones.
 
-Para comprobarlo desde el HTML: **⚙ → Actualización de datos y efectos → Buscar y
-aplicar actualización**. La revisión automática utiliza el mismo proceso cada
-seis horas mientras la página está abierta, la opción está activada, hay conexión
-y no se está analizando una baraja.
+El productor sólo modifica `native-rules/`. Los objetos Git del HTML estable y
+`app-version.json` se comprobaron sin cambios en las revisiones 1002 y 1003; se
+cotejaron todos los objetos del canal ajenos a `native-rules/`. El HTML nuevo
+se entrega en la rama de desarrollo; no sustituye por ello el programa estable.
+El productor desplegado usa el código fijado en
+`6eb628b11d342ef36207ba41d308109203141574`. Cambiar el core o SDK requiere otro
+HTML; los paquetes de este canal son compatibles con el núcleo incorporado.
 
-La cadena de producción de nuevos paquetes ya está implementada y se utilizó
-para publicar 1001. El workflow de seis horas está preparado, pero todavía no
-está integrado ni acreditado en la rama predeterminada. No se presenta como
-servicio programado activo. Véase
-[automatización y alcance](AUTOMATIZACION_REGLAS_NATIVAS.md). Una actualización
-del núcleo o SDK requiere un HTML nuevo.
+El texto fuente de CardScripts y sus avisos AGPL se incluyen en el canal. El HTML
+incluye las fuentes correspondientes y avisos originales del core y scripts.
+La procedencia de BabelCDB permanece documentada; no se infiere una certificación
+oficial de legalidad o pool ni se cambia la licencia global de la aplicación.
 
-Validación real: `docs/universal-validation/rules-live-report.json`. Comprueba
-descarga HTTPS auténtica, ejecución del WASM, persistencia y restauración. No
-sustituye respuestas del proveedor, no desactiva TLS y no acredita dispositivos
-físicos ni apertura mediante `file://` en el navegador gestionado.
+La comprobación HTTPS mantiene TLS y no sustituye respuestas del proveedor. Las
+pruebas mediante HTTP local no acreditan dispositivos físicos, lectores de
+pantalla ni apertura `file://`, bloqueada por el navegador gestionado. El
+[objetivo universal](OBJETIVO_UNIVERSAL.md) continúa parcialmente abierto y la
+puntuación competitiva sigue provisional.

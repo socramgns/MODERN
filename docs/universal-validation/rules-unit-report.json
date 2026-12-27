@@ -6,17 +6,17 @@
     {
       "name": "Real complete data, Lua and source-index pack validates",
       "pass": true,
-      "milliseconds": 3210
+      "milliseconds": 3863
     },
     {
       "name": "Core and SDK changes require a new HTML",
       "pass": true,
-      "milliseconds": 3
+      "milliseconds": 1
     },
     {
       "name": "Corrupt compressed data is rejected before Lua parsing",
       "pass": true,
-      "milliseconds": 3
+      "milliseconds": 4
     },
     {
       "name": "Unsafe JSON keys and invalid UTF-8 fail closed",
@@ -26,17 +26,17 @@
     {
       "name": "Fixed provider pins all three resources to one immutable commit",
       "pass": true,
-      "milliseconds": 38
+      "milliseconds": 62
     },
     {
       "name": "Partial and oversized downloads cannot be installed",
       "pass": true,
-      "milliseconds": 24
+      "milliseconds": 41
     },
     {
       "name": "Candidate tampering and immutable manifest drift are rejected",
       "pass": true,
-      "milliseconds": 2
+      "milliseconds": 1
     },
     {
       "name": "Release downgrade and same-sequence binding conflict are rejected",
@@ -56,12 +56,12 @@
     {
       "name": "Cancellation returns no candidate or downloaded files",
       "pass": true,
-      "milliseconds": 2
+      "milliseconds": 4
     },
     {
       "name": "Preparation and probe complete before durable write and activation",
       "pass": true,
-      "milliseconds": 2
+      "milliseconds": 1
     },
     {
       "name": "Native-probe failure leaves memory and persistence unchanged",
@@ -106,12 +106,12 @@
     {
       "name": "Restoration discards an old candidate when another tab replaces its record",
       "pass": true,
-      "milliseconds": 1
+      "milliseconds": 0
     },
     {
       "name": "A failed post-preparation storage read disposes the candidate worker",
       "pass": true,
-      "milliseconds": 1
+      "milliseconds": 0
     },
     {
       "name": "A stale tab cannot roll back a newly installed durable version",
@@ -146,7 +146,7 @@
     {
       "name": "Six-hour scheduler respects connectivity, idle state, settings and closure",
       "pass": true,
-      "milliseconds": 3
+      "milliseconds": 4
     }
   ],
   "realNativeExecution": false,

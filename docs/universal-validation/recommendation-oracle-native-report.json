@@ -1,0 +1,742 @@
+{
+  "schema": "ygo-native-small-recommendation-oracle/v1",
+  "pass": true,
+  "scope": "SMALL_DECLARED_PROTOCOL_ONLY",
+  "universalCertified": false,
+  "globalOptimalityProven": false,
+  "tournamentDeckFixtures": false,
+  "nativeEngineMocked": false,
+  "networkUsed": false,
+  "binding": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+    "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+  },
+  "oracleDomain": {
+    "owner": "Normal Summon or Monster Set or End Phase",
+    "opponent": "Declared empty player passes optional responses",
+    "drawPerTurn": [
+      0,
+      0
+    ],
+    "handShuffle": "Excluded repeatable action: changes no resource/available effect in this draw-zero normal-monster protocol",
+    "stateMerging": "NONE",
+    "coordinateGrouping": "TERMINAL_COMPARISON_ONLY",
+    "maxNodes": 5000,
+    "maxResponses": 20
+  },
+  "checks": [
+    {
+      "name": "two-normal-cards: oracle exhausts every admitted native response history",
+      "pass": true,
+      "detail": {
+        "stats": {
+          "nodes": 127,
+          "terminals": 21,
+          "noGameplayTerminals": 1,
+          "excludedRepeatableShuffles": 1,
+          "maximumDepth": 8
+        },
+        "expectedOutcomes": 4,
+        "outcomes": 4
+      }
+    },
+    {
+      "name": "two-normal-cards: displayed recommendations contain distinct useful outcomes",
+      "pass": true,
+      "detail": {
+        "lines": 4,
+        "distinctOutcomes": 4
+      }
+    },
+    {
+      "name": "two-normal-cards: no fabricated fifth recommendation when fewer outcomes exist",
+      "pass": true,
+      "detail": {
+        "lines": 4,
+        "expected": 4
+      }
+    },
+    {
+      "name": "two-normal-cards: displayed outcomes agree with the independently enumerated strategies",
+      "pass": true
+    },
+    {
+      "name": "two-normal-cards: best observed resource score agrees with the independent oracle",
+      "pass": true,
+      "detail": {
+        "actual": [
+          2,
+          1,
+          1900,
+          8000,
+          -8
+        ],
+        "oracle": [
+          2,
+          1,
+          1900,
+          8000,
+          -8
+        ]
+      }
+    },
+    {
+      "name": "two-normal-cards: all displayed recommendations have new native replay proofs",
+      "pass": true
+    },
+    {
+      "name": "no-play: oracle exhausts every admitted native response history",
+      "pass": true,
+      "detail": {
+        "stats": {
+          "nodes": 3,
+          "terminals": 1,
+          "noGameplayTerminals": 1,
+          "excludedRepeatableShuffles": 0,
+          "maximumDepth": 2
+        },
+        "expectedOutcomes": 0,
+        "outcomes": 0
+      }
+    },
+    {
+      "name": "no-play: displayed recommendations contain distinct useful outcomes",
+      "pass": true,
+      "detail": {
+        "lines": 0,
+        "distinctOutcomes": 0
+      }
+    },
+    {
+      "name": "no-play: no fabricated fifth recommendation when fewer outcomes exist",
+      "pass": true,
+      "detail": {
+        "lines": 0,
+        "expected": 0
+      }
+    },
+    {
+      "name": "no-play: displayed outcomes agree with the independently enumerated strategies",
+      "pass": true
+    },
+    {
+      "name": "no-play: an empty hand produces no invented gameplay line",
+      "pass": true
+    },
+    {
+      "name": "one-normal-card: oracle exhausts every admitted native response history",
+      "pass": true,
+      "detail": {
+        "stats": {
+          "nodes": 65,
+          "terminals": 11,
+          "noGameplayTerminals": 1,
+          "excludedRepeatableShuffles": 0,
+          "maximumDepth": 8
+        },
+        "expectedOutcomes": 2,
+        "outcomes": 2
+      }
+    },
+    {
+      "name": "one-normal-card: displayed recommendations contain distinct useful outcomes",
+      "pass": true,
+      "detail": {
+        "lines": 2,
+        "distinctOutcomes": 2
+      }
+    },
+    {
+      "name": "one-normal-card: no fabricated fifth recommendation when fewer outcomes exist",
+      "pass": true,
+      "detail": {
+        "lines": 2,
+        "expected": 2
+      }
+    },
+    {
+      "name": "one-normal-card: displayed outcomes agree with the independently enumerated strategies",
+      "pass": true
+    },
+    {
+      "name": "one-normal-card: best observed resource score agrees with the independent oracle",
+      "pass": true,
+      "detail": {
+        "actual": [
+          1,
+          0,
+          1900,
+          8000,
+          -8
+        ],
+        "oracle": [
+          1,
+          0,
+          1900,
+          8000,
+          -8
+        ]
+      }
+    },
+    {
+      "name": "one-normal-card: all displayed recommendations have new native replay proofs",
+      "pass": true
+    },
+    {
+      "name": "Shared exploration core emitted no stderr errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "two-normal-cards",
+      "initialHand": [
+        69140098,
+        97590747
+      ],
+      "expectedOutcomes": 4,
+      "oracle": {
+        "exhausted": true,
+        "stats": {
+          "nodes": 127,
+          "terminals": 21,
+          "noGameplayTerminals": 1,
+          "excludedRepeatableShuffles": 1,
+          "maximumDepth": 8
+        },
+        "freshReplays": 4,
+        "outcomes": [
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [
+                97590747
+              ],
+              "monsters": [
+                {
+                  "code": 69140098,
+                  "position": 1,
+                  "attack": 1900,
+                  "defense": 900
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 2,
+              "hand": 1,
+              "attack": 1900,
+              "LP": 8000,
+              "responses": 8
+            }
+          },
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [
+                69140098
+              ],
+              "monsters": [
+                {
+                  "code": 97590747,
+                  "position": 1,
+                  "attack": 1800,
+                  "defense": 1000
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 2,
+              "hand": 1,
+              "attack": 1800,
+              "LP": 8000,
+              "responses": 8
+            }
+          },
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [
+                69140098
+              ],
+              "monsters": [
+                {
+                  "code": 97590747,
+                  "position": 8,
+                  "attack": 1800,
+                  "defense": 1000
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 2,
+              "hand": 1,
+              "attack": 0,
+              "LP": 8000,
+              "responses": 6
+            }
+          },
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [
+                97590747
+              ],
+              "monsters": [
+                {
+                  "code": 69140098,
+                  "position": 8,
+                  "attack": 1900,
+                  "defense": 900
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 2,
+              "hand": 1,
+              "attack": 0,
+              "LP": 8000,
+              "responses": 6
+            }
+          }
+        ]
+      },
+      "search": {
+        "pass": true,
+        "status": "VERIFIED_SCOPED_LINES",
+        "stats": {
+          "nodes": 254,
+          "enqueued": 254,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 42,
+          "skippedNoPlayOutcomes": 2,
+          "presentationDuplicates": 36,
+          "verifiedLines": 4,
+          "replayRejectedLines": 0,
+          "elapsedMs": 11904,
+          "verificationMs": 283
+        },
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": true,
+          "exploredFrontierExhausted": true,
+          "stopReasons": [],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        },
+        "lineCount": 4,
+        "distinctOutcomes": 4,
+        "outcomes": [
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [
+                97590747
+              ],
+              "monsters": [
+                {
+                  "code": 69140098,
+                  "position": 1,
+                  "attack": 1900,
+                  "defense": 900
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 2,
+              "hand": 1,
+              "attack": 1900,
+              "LP": 8000,
+              "responses": 8
+            },
+            "replayPass": true
+          },
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [
+                69140098
+              ],
+              "monsters": [
+                {
+                  "code": 97590747,
+                  "position": 1,
+                  "attack": 1800,
+                  "defense": 1000
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 2,
+              "hand": 1,
+              "attack": 1800,
+              "LP": 8000,
+              "responses": 8
+            },
+            "replayPass": true
+          },
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [
+                97590747
+              ],
+              "monsters": [
+                {
+                  "code": 69140098,
+                  "position": 8,
+                  "attack": 1900,
+                  "defense": 900
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 2,
+              "hand": 1,
+              "attack": 0,
+              "LP": 8000,
+              "responses": 6
+            },
+            "replayPass": true
+          },
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [
+                69140098
+              ],
+              "monsters": [
+                {
+                  "code": 97590747,
+                  "position": 8,
+                  "attack": 1800,
+                  "defense": 1000
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 2,
+              "hand": 1,
+              "attack": 0,
+              "LP": 8000,
+              "responses": 6
+            },
+            "replayPass": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-play",
+      "initialHand": [],
+      "expectedOutcomes": 0,
+      "oracle": {
+        "exhausted": true,
+        "stats": {
+          "nodes": 3,
+          "terminals": 1,
+          "noGameplayTerminals": 1,
+          "excludedRepeatableShuffles": 0,
+          "maximumDepth": 2
+        },
+        "freshReplays": 0,
+        "outcomes": []
+      },
+      "search": {
+        "pass": false,
+        "status": "NO_VERIFIED_TERMINAL_LINES",
+        "stats": {
+          "nodes": 3,
+          "enqueued": 3,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 1,
+          "skippedNoPlayOutcomes": 1,
+          "presentationDuplicates": 0,
+          "verifiedLines": 0,
+          "replayRejectedLines": 0,
+          "elapsedMs": 155,
+          "verificationMs": 0
+        },
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": true,
+          "exploredFrontierExhausted": true,
+          "stopReasons": [],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        },
+        "lineCount": 0,
+        "distinctOutcomes": 0,
+        "outcomes": []
+      }
+    },
+    {
+      "name": "one-normal-card",
+      "initialHand": [
+        69140098
+      ],
+      "expectedOutcomes": 2,
+      "oracle": {
+        "exhausted": true,
+        "stats": {
+          "nodes": 65,
+          "terminals": 11,
+          "noGameplayTerminals": 1,
+          "excludedRepeatableShuffles": 0,
+          "maximumDepth": 8
+        },
+        "freshReplays": 2,
+        "outcomes": [
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [],
+              "monsters": [
+                {
+                  "code": 69140098,
+                  "position": 1,
+                  "attack": 1900,
+                  "defense": 900
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 1,
+              "hand": 0,
+              "attack": 1900,
+              "LP": 8000,
+              "responses": 8
+            }
+          },
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [],
+              "monsters": [
+                {
+                  "code": 69140098,
+                  "position": 8,
+                  "attack": 1900,
+                  "defense": 900
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 1,
+              "hand": 0,
+              "attack": 0,
+              "LP": 8000,
+              "responses": 6
+            }
+          }
+        ]
+      },
+      "search": {
+        "pass": true,
+        "status": "VERIFIED_SCOPED_LINES",
+        "stats": {
+          "nodes": 65,
+          "enqueued": 65,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 11,
+          "skippedNoPlayOutcomes": 1,
+          "presentationDuplicates": 8,
+          "verifiedLines": 2,
+          "replayRejectedLines": 0,
+          "elapsedMs": 3034,
+          "verificationMs": 174
+        },
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": true,
+          "exploredFrontierExhausted": true,
+          "stopReasons": [],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        },
+        "lineCount": 2,
+        "distinctOutcomes": 2,
+        "outcomes": [
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [],
+              "monsters": [
+                {
+                  "code": 69140098,
+                  "position": 1,
+                  "attack": 1900,
+                  "defense": 900
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 1,
+              "hand": 0,
+              "attack": 1900,
+              "LP": 8000,
+              "responses": 8
+            },
+            "replayPass": true
+          },
+          {
+            "key": {
+              "ownLP": 8000,
+              "opponentLP": 8000,
+              "hand": [],
+              "monsters": [
+                {
+                  "code": 69140098,
+                  "position": 8,
+                  "attack": 1900,
+                  "defense": 900
+                }
+              ],
+              "spells": [],
+              "deck": [
+                89631139
+              ],
+              "grave": [],
+              "banished": [],
+              "extra": []
+            },
+            "metrics": {
+              "handAndField": 1,
+              "hand": 0,
+              "attack": 0,
+              "LP": 8000,
+              "responses": 6
+            },
+            "replayPass": true
+          }
+        ]
+      }
+    }
+  ],
+  "freshNativeFactories": 12
+}

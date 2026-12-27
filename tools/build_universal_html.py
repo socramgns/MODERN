@@ -22,10 +22,10 @@ WORKER_SOURCES = [
     'src/app/universal-core-scenario.js', 'src/app/universal-core-worker.js',
 ]
 EXTENSIONS = ['src/app/engine-router.js', 'src/app/universal-rules-validation.js',
-              'src/app/universal-rules-transport.js', 'src/app/universal-backend.js',
+              'src/app/universal-rules-transport.js', 'src/app/native-catalog-projection.js', 'src/app/universal-backend.js',
               'src/app/universal-rules-updater.js',
-              'src/app/universal-workbench.js', 'src/app/reference-view.js']
-REPLACEMENTS = ['src/app/update-store.js', 'src/app/advanced-workbench.js']
+              'src/app/universal-workbench.js', 'src/app/reference-view.js', 'src/app/universal-deck-entry.js']
+REPLACEMENTS = ['src/app/update-store.js', 'src/app/advanced-workbench.js', 'src/app/catalog.js', 'src/app/updates.js']
 
 
 def digest(data):
@@ -78,8 +78,18 @@ def build(base, packs, output, source_archive=None):
             entry = source_entries.get('integration/' + name)
             if not entry or entry['sha256'] != digest((ROOT / name).read_bytes()):
                 raise ValueError('Corresponding integration source is stale: ' + name)
+    feed_path = ROOT / 'docs/universal-validation/native-feed-current-publication.json'
+    if not feed_path.is_file():
+        feed_path = ROOT / 'docs/universal-validation/native-feed-1001-publication.json'
+    feed = json.loads(feed_path.read_bytes()) if feed_path.is_file() else None
+    feed_verified = bool(feed and feed.get('pass') is True and feed.get('published') is True
+                         and feed.get('applicationFilesPreserved') is True
+                         and re.fullmatch(r'[a-f0-9]{40}', feed.get('commit', ''))
+                         and feed.get('binding', {}).get('coreHash') == binding['coreHash']
+                         and feed.get('binding', {}).get('sdkHash') == binding['sdkHash'])
     identity = {'baseHtmlSha256': BASE_SHA, 'sources': source_hashes,
                 'assetsManifestSha256': digest(manifest_bytes), 'binding': binding,
+                'nativeFeedEvidenceSha256': digest(feed_path.read_bytes()) if feed else None,
                 'builderSha256': digest(Path(__file__).read_bytes()),
                 'correspondingSourceSha256': digest(archive) if archive else None}
     build_id = digest(json.dumps(identity, sort_keys=True, separators=(',', ':')).encode())
@@ -102,7 +112,10 @@ def build(base, packs, output, source_archive=None):
                    'status': 'LOCAL_DEVELOPMENT_NOT_A_STABLE_OR_UNIVERSAL_RELEASE',
                    'applicationLicenseChanged': False, 'published': False,
                    'baseRevision': '2026.12-stable.37', 'competitiveScore': 'PROVISIONAL',
-                   'automaticRuleUpdates': 'SAME_CORE_DATA_AND_LUA_WHEN_FIXED_FEED_IS_AVAILABLE', 'nativeRulesFeedPublished': False, 'officialPoolVerified': False,
+                   'automaticRuleUpdates': 'COORDINATED_CATALOGUE_DATA_AND_LUA_FROM_FIXED_FEED',
+                   'nativeRulesFeedPublished': feed_verified,
+                   'nativeRulesFeedCommitAtBuild': feed['commit'] if feed_verified else None,
+                   'nativeRulesScheduledRunVerified': bool(feed_verified and feed.get('githubScheduledRunVerified') is True and any(row.get('event') == 'schedule' and row.get('conclusion') == 'success' for row in feed.get('runs', []))), 'officialPoolVerified': False,
                    'notices': notices, 'correspondingSourceIncluded': archive is not None}
     html = base_bytes.decode()
     pattern = r'window\.YGO_BUILD_MANIFEST=(.*?);\nwindow\.YGO_CATALOG_MANIFEST='
@@ -110,10 +123,10 @@ def build(base, packs, output, source_archive=None):
     if not match:
         raise ValueError('Stable manifest marker not found')
     active_manifest = json.loads(match.group(1))
-    active_manifest.update({'revision': '2026.12-stable.37.3', 'buildId': build_id,
+    active_manifest.update({'revision': '2026.12-stable.37.4', 'buildId': build_id,
                             'development': True, 'baseRevision': '2026.12-stable.37',
                             'version': 'Alpha 1263 · motor general en desarrollo'})
-    active_manifest['scope'].update({'search': 'NATIVE_FIRST_OWN_TURN_DECLARED_OPPONENT_DEVELOPMENT', 'universalCertified': False})
+    active_manifest['scope'].update({'search': 'NATIVE_DECLARED_SCENARIO_TURNS_DEVELOPMENT', 'universalCertified': False})
     html = html[:match.start(1)] + js_json(active_manifest) + html[match.end(1):]
     for name in REPLACEMENTS:
         replacement_pattern = r'<script data-ygo-stable-module="' + re.escape(Path(name).stem) + r'">\n.*?\n</script>'

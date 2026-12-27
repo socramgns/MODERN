@@ -12,7 +12,7 @@ function message(value){const target=$('ygoUniversalStatus');if(target)target.te
 function backend(){if(!W.YGOUniversalBackend)throw Error('El motor general no está disponible en este archivo.');return W.YGOUniversalBackend;}
 function input(){
  const spec=copy(W.YGOComboWorkbench.input());
- spec.context={...spec.context,goingSecond:$('ygoUniversalOrder')?.value==='second',nativeOpponentPolicy:$('ygoUniversalOpponentPolicy')?.value||'pass-optional'};
+ spec.context={...spec.context,goingSecond:$('ygoUniversalOrder')?.value==='second',nativeOpponentPolicy:$('ygoUniversalOpponentPolicy')?.value||'pass-optional',nativeOwnTurns:Number($('ygoUniversalHorizon')?.value||1)};
  return spec;
 }
 function inputKey(){return json(input());}
@@ -56,10 +56,11 @@ function render(result){
  const scope=result.scope||{};
  const first=lines[0],source=first?.sourceSpec||input(),perspective=first?.perspective??scope.perspective??(source.context?.goingSecond?1:0),policy=first?.opponentPolicy||source.context?.nativeOpponentPolicy||'pass-optional';
  host.append(node('p',perspective===1?'Empiezas segundo: la traza incluye el primer turno rival bajo la política de pase declarada y el robo real que inicia tu turno. Las cinco cartas de partida no incluyen ese robo.':'Empiezas primero: la traza explora tu primer turno desde las cinco cartas de partida.'));
+ const ownTurns=Number(source.context?.nativeOwnTurns||1);if(ownTurns>1)host.append(node('p','Horizonte: '+ownTurns+' turnos propios. Los turnos rivales intermedios siguen la política declarada y se conservan sus decisiones en la reproducción.'));
  host.append(node('p',source.opponentDeck?'El rival usa la baraja, la mano y el orden inicial importados; esa información es un supuesto explícito del escenario.':'Escenario de práctica: el rival tiene mano, campo y mazo vacíos; no se inventan cartas ocultas.'));
  host.append(node('p',policy==='explore-declared'?'Se exploran respuestas legales del rival declarado. Cada línea depende de las decisiones rivales que muestra su traza; no garantiza el resultado frente a todas las respuestas.':'La política rival declina las respuestas opcionales; otras decisiones obligatorias pueden dejar ramas sin resultado.'));
  host.append(node('p','El orden inicial declarado es una muestra concreta; otros órdenes pueden producir resultados distintos.'));
- host.append(node('p','El motor general actualiza sus datos y efectos como un paquete compatible. Una revisión del catálogo de búsqueda por sí sola no instala reglas nuevas.'));
+ host.append(node('p','El catálogo y los efectos usados por el motor general se comprueban y se activan como una pareja compatible.'));
  if(!lines.length)host.append(node('p','No se obtuvo una jugada completa y reproducible con estos límites. Esto no demuestra que la baraja carezca de jugadas legales.'));
  if(result.coverage){const details=node('details');details.append(node('summary','Alcance y límites de la exploración'),node('pre',JSON.stringify({scope,coverage:result.coverage,stats:result.stats},null,2)));host.append(details);}
  lines.slice(0,5).forEach((line,index)=>trace(host,line,index));
@@ -101,14 +102,17 @@ function install(){
  for(const [value,text]of [['first','Empezar primero'],['second','Empezar segundo']]){const option=node('option',text);option.value=value;order.append(option);}orderLabel.append(order);
  const opponentLabel=node('label','Decisiones del rival '),opponent=node('select');opponent.id='ygoUniversalOpponentPolicy';
  for(const [value,text]of [['pass-optional','Pasa respuestas opcionales'],['explore-declared','Explorar respuestas del rival importado']]){const option=node('option',text);option.value=value;opponent.append(option);}opponentLabel.append(opponent);
+ const horizonLabel=node('label','Turnos propios '),horizon=node('select');horizon.id='ygoUniversalHorizon';
+ for(const value of [1,2,3]){const option=node('option',String(value));option.value=String(value);horizon.append(option);}horizonLabel.append(horizon);
  const label=node('label','Priorizar '),goal=node('select');goal.id='ygoUniversalGoal';
  for(const [value,text]of [['resources','Campo y recursos observados'],['damage','Daño observado']]){const option=node('option',text);option.value=value;goal.append(option);}label.append(goal);
- const start=node('button','Explorar con motor general'),stop=node('button','Detener motor general');start.id='ygoUniversalStart';stop.id='ygoUniversalStop';start.type=stop.type='button';stop.disabled=true;controls.append(orderLabel,opponentLabel,label,start,stop);section.append(controls);
+ const start=node('button','Explorar con motor general'),stop=node('button','Detener motor general');start.id='ygoUniversalStart';stop.id='ygoUniversalStop';start.type=stop.type='button';stop.disabled=true;controls.append(orderLabel,opponentLabel,horizonLabel,label,start,stop);section.append(controls);
  const status=node('p'),results=node('div');status.id='ygoUniversalStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');results.id='ygoUniversalResults';section.append(status,results);host.append(section);
  installSources(section);
  installRulesUpdates(section);
  start.onclick=()=>{run().catch(error=>message('No completado: '+String(error?.message||error)));};stop.onclick=cancel;goal.onchange=()=>invalidate('Prioridad modificada. Vuelve a explorar.');
  order.onchange=()=>invalidate('Orden de turno modificado. Vuelve a explorar; el robo del segundo turno lo ejecuta el motor.');opponent.onchange=()=>invalidate(opponent.value==='explore-declared'?'Importa el escenario rival completo y vuelve a explorar. Las líneas dependerán de las decisiones rivales mostradas.':'La política rival pasa las respuestas opcionales. Vuelve a explorar.');
+ horizon.onchange=()=>invalidate('Horizonte modificado. Vuelve a explorar con los turnos propios seleccionados.');
  const check=()=>{if(state.search&&!current())invalidate('La baraja, la mano, el formato o las reglas cambiaron. Vuelve a explorar.');else if(state.busy){try{if(W.YGOUpdates?.isPublishing===true||state.activeInputKey!==inputKey()||state.activeBindingKey!==null&&state.activeBindingKey!==bindingKey())invalidate('El escenario cambió durante la exploración.');}catch(_){invalidate('El escenario cambió durante la exploración.');}}};
  for(const event of ['ygo-ui-state-updated','ygo-catalog-updated','ygo-format-snapshot-updated','ygo-updates-status','ygo-universal-binding-updated'])W.addEventListener(event,check);
  for(const event of ['ygo-combo-results-invalidated','ygo-combo-scenario-updated','ygo-combo-goal-updated','ygo-combo-workbench-updated'])W.addEventListener(event,()=>invalidate());
@@ -117,17 +121,20 @@ function install(){
 function installRulesUpdates(section){
  const updater=W.YGOUniversalRulesUpdater;if(!updater)return;
  const details=node('details');details.id='ygoNativeRulesUpdates';details.append(node('summary','Actualización de datos y efectos'));
- const automatic=node('input');automatic.type='checkbox';automatic.id='ygoNativeRulesAutomatic';const label=node('label',' Revisar paquetes compatibles automáticamente');label.prepend(automatic);details.append(label);
- details.append(node('p','Los paquetes incluyen datos, efectos e índice de fuentes. Se comprueban su integridad, compatibilidad y tres escenarios de reglas antes de activarse. Se puede volver a la versión anterior. Cambiar el núcleo requiere otro HTML. La revisión automática necesita conexión y un paquete publicado en el repositorio.'));
+ const automatic=node('input');automatic.type='checkbox';automatic.id='ygoNativeRulesAutomatic';const label=node('label',' Revisar paquetes compatibles automáticamente cuando la revisión general esté activada');label.prepend(automatic);details.append(label);
+ details.append(node('p','Los paquetes incluyen el catálogo, datos, efectos e índice de fuentes. Se comprueban su integridad, compatibilidad y tres escenarios de reglas antes de activarse juntos. Se puede volver a la versión anterior. Cambiar el núcleo requiere otro HTML. La revisión automática necesita conexión y un paquete publicado en el repositorio.'));
  const check=node('button','Buscar y aplicar actualización'),rollback=node('button','Volver a reglas anteriores'),cancel=node('button','Cancelar revisión'),file=node('input'),status=node('p');
  check.type=rollback.type=cancel.type='button';check.id='ygoNativeRulesCheck';rollback.id='ygoNativeRulesRollback';cancel.id='ygoNativeRulesCancel';file.type='file';file.accept='.json,application/json';file.id='ygoNativeRulesImport';status.id='ygoNativeRulesStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
- const importLabel=node('label','Importar paquete completo de reglas ');importLabel.append(file);details.append(check,rollback,cancel,importLabel,status);section.append(details);
+ const sync=node('button','Sincronizar catálogo con estas reglas');sync.id='ygoNativeCatalogueSync';sync.type='button';sync.hidden=true;
+ const importLabel=node('label','Importar paquete completo de reglas ');importLabel.append(file);details.append(check,rollback,sync,cancel,importLabel,status);section.append(details);
  const labels={EMBEDDED_RULES:'Usando las reglas incluidas en este HTML.',RULES_INSTALLED:'Datos y efectos actualizados y verificados.',RULES_RESTORED:'Paquete guardado restaurado y verificado.',RULES_ROLLED_BACK:'Versión anterior de reglas restaurada.',RULES_FEED_NOT_PUBLISHED:'Todavía no hay un paquete de reglas publicado en el canal de actualización.',RULES_ANALYSIS_BUSY:'Termina la exploración actual antes de actualizar.',RULES_NEW_HTML_REQUIRED:'Esta actualización necesita una versión nueva del HTML.',RULES_RECOVERY_CONFLICT:'Otra pestaña cambió las reglas guardadas. Reabre el HTML para recuperar el estado actual.'};
- const paint=()=>{const value=updater.status();automatic.checked=value.automatic;for(const element of [automatic,check,rollback,file])element.disabled=value.busy;cancel.disabled=!value.busy;status.textContent=(labels[value.status] || value.status)+(value.sequence?' · paquete '+value.sequence:'')+(value.lastError?' · '+value.lastError:'');};
+ labels.RULES_CATALOGUE_SYNCHRONIZED='Catálogo sincronizado con los datos y efectos activos.';
+ const paint=()=>{const value=updater.status(),busy=value.busy||value.status==='RESTORING';automatic.checked=value.automatic;for(const element of [automatic,check,rollback,file,sync])element.disabled=busy;sync.hidden=busy||W.YGOUniversalBackend?.catalogueNeedsSynchronization?.()!==true;cancel.disabled=!value.busy;status.textContent=(labels[value.status] || value.status)+(value.sequence?' · paquete '+value.sequence:'')+(value.lastError?' · '+value.lastError:'');};
  const run=async work=>{try{await work();}catch(error){status.textContent='No completado: '+String(error.message||error);}finally{paint();}};
  check.onclick=()=>run(()=>updater.check({install:true}));rollback.onclick=()=>run(()=>updater.rollback());cancel.onclick=()=>updater.cancel();automatic.onchange=()=>run(()=>updater.configure({automatic:automatic.checked}));
+ sync.onclick=()=>run(()=>updater.synchronizeCatalogue());
  file.onchange=()=>run(async()=>{const chosen=file.files[0];if(!chosen)return;try{if(chosen.size>32*1024*1024)throw Error('El paquete supera 32 MB.');const bytes=new Uint8Array(await chosen.arrayBuffer()),packet=W.YGOUniversalRulesValidation.parse(bytes);await updater.apply({packet});}finally{file.value='';}});
- W.addEventListener('ygo-native-rules-status',paint);updater.ready.then(paint);paint();
+ W.addEventListener('ygo-native-rules-status',paint);W.addEventListener('ygo-catalog-updated',paint);updater.ready.then(paint);paint();
 }
 W.YGOUniversalWorkbench=Object.freeze({ready,run,cancel,input:()=>copy(input()),get isBusy(){return state.busy;},get lastSearch(){return current()?copy(state.search):null;},report:()=>({schema:'ygo-universal-workbench/v1',input:copy(input()),search:current()?copy(state.search):null,competitiveScore:null,certified:false,globalOptimalityProven:false})});
 async function init(){try{if(await W.YGOComboWorkbench.ready===false)throw Error('CAUSAL_WORKBENCH_UNAVAILABLE');install();}catch(error){console.error('UNIVERSAL_WORKBENCH_INIT',error);resolveReady(false);}}

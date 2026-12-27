@@ -17,6 +17,7 @@
   const normalize = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
   let rawById = new Map(), byId = new Map(), byName = new Map(), appliedArray = null;
   let baseRows = [], baseById = new Map(), runtime = null, operations = Promise.resolve();
+  const preparedPublications = new WeakMap();
   let historicalRecords = new Map(), historicalBaselineRows = null;
   let historicalReview = {status:'NO_REVIEWED_HISTORICAL_STATISTICS',recordCount:0,patchedFieldCount:0};
   let restoreStatus = {status:'NOT_CHECKED',issues:[]};
@@ -265,6 +266,7 @@
   function rawRows(){return clone([...rawById.values()]);}
   function baseSnapshot(){return{schema:'ygo-embedded-catalogue/v1',sourceCommit:baseManifest.sourceCommit||null,rows:clone(baseRows),manifest:clone(baseManifest),buildId:W.YGO_BUILD_MANIFEST?.buildId||null,hashEncoding:'ORIGINAL_BUILD_BYTES'};}
   function runtimeSnapshot(){return runtime?clone(runtime):null;}
+  function runtimeNativeBinding(){return clone(runtime?.nativeRulesBinding||null);}
   function profileCompatibility(id){
     const key=Number(id),base=baseById.get(key),current=rawById.get(key);
     const changedFields=base&&current?ruleFields.filter(index=>!same(base[index],current[index])):[];
@@ -384,6 +386,67 @@
   const isBaseMarker=value=>value?.schema==='ygo-embedded-catalogue-reference/v1'&&(value.cardsSha256===baseFingerprint||isLegacyBaseMarker(value));
   const baseReference=value=>isLegacyBaseMarker(value)?{code:'BASE_REFERENCE_RESOLVED_TO_CURRENT_BUILD',fromCatalogueSha256:value.cardsSha256,toCatalogueSha256:baseFingerprint,informational:true}:null;
   const serial=task=>{const job=operations.then(task,task);operations=job.catch(()=>{});return job;};
+  const publicationSignature=()=>JSON.stringify([fingerprint,manifest.sourceCommit||null,runtime?.nativeRulesBinding||null]);
+  function publicationFault(code,detail){return Object.assign(new Error(detail||code),{code});}
+  async function prepareRuntimePublication(payload,options={}){
+    await ready;
+    const signature=publicationSignature(),reason=options.reason||'NATIVE_RULES_COORDINATED';
+    const checked=await validateRuntimeSnapshot(payload);
+    if(!checked.pass)throw Object.assign(publicationFault('INVALID_RUNTIME_CATALOGUE'),{errors:clone(checked.errors)});
+    if(signature!==publicationSignature())throw publicationFault('CATALOGUE_PUBLICATION_STALE');
+    const store=W.YGOUpdateStore;
+    if(!store)throw publicationFault('UPDATE_STORAGE_UNAVAILABLE');
+    let candidate=freeze(checked.payload);
+    // Preparation constructs both views before the caller submits its atomic
+    // catalogue/native-rules transaction. It never writes or publishes a view.
+    let staged=stagePublication(candidate);
+    const previousStage=stagePublication(runtime),loaded=await store.load('catalogue');
+    const record=freeze(clone({revision:loaded.revision,current:loaded.current,previous:loaded.previous,meta:loaded.meta}));
+    if(!Number.isSafeInteger(record.revision)||record.revision<0)throw publicationFault('CATALOGUE_STORAGE_INVALID_REVISION');
+    if(signature!==publicationSignature())throw publicationFault('CATALOGUE_PUBLICATION_STALE');
+    const persisted=record.current||(loaded.issues?.some(issue=>issue.slot==='current')?record.previous:null);
+    const persistedHash=persisted?.manifest?.cardsSha256||(isBaseMarker(persisted)?baseFingerprint:null);
+    if(persistedHash&&persistedHash!==fingerprint)throw publicationFault('STALE_PERSISTED_CATALOGUE_RELOAD_REQUIRED');
+    let durableMatches=!!record.current&&record.current.manifest?.cardsSha256===candidate.manifest.cardsSha256&&
+      record.current.sourceCommit===candidate.sourceCommit&&same(record.current.nativeRulesBinding||null,candidate.nativeRulesBinding||null);
+    if(durableMatches){
+      // Matching labels alone do not validate a stored payload. In particular,
+      // aliases and source receipts are outside the row hash and must also pass.
+      const stored=await validateRuntimeSnapshot(record.current);
+      if(!stored.pass)throw Object.assign(publicationFault('INVALID_STORED_RUNTIME_CATALOGUE'),{errors:clone(stored.errors)});
+      if(signature!==publicationSignature())throw publicationFault('CATALOGUE_PUBLICATION_STALE');
+      candidate=freeze(stored.payload);staged=stagePublication(candidate);
+    }
+    const publication=freeze({channel:'catalogue',entry:{channel:'catalogue',payload:candidate,
+      metadata:{checkedAt:candidate.checkedAt,sourceCommit:candidate.sourceCommit,sourceVersion:candidate.sourceVersion||null,
+        nativeRulesBinding:clone(candidate.nativeRulesBinding||null),installedAt:new Date().toISOString()},initialPrevious:baseMarker()},
+      record,durableMatches});
+    const token=Object.freeze({payload:candidate,publication});
+    preparedPublications.set(token,{signature,staged,previousStage,reason});
+    return token;
+  }
+  function assertRuntimePublication(token){
+    const prepared=token&&typeof token==='object'?preparedPublications.get(token):null;
+    if(!prepared)throw publicationFault('CATALOGUE_PUBLICATION_NOT_PREPARED');
+    if(prepared.signature!==publicationSignature()){
+      preparedPublications.delete(token);throw publicationFault('CATALOGUE_PUBLICATION_STALE');
+    }
+    return true;
+  }
+  function activateRuntimePublication(token){
+    assertRuntimePublication(token);
+    const prepared=preparedPublications.get(token);
+    // Consume before firing catalogue events, so a reentrant listener cannot
+    // activate this handle twice. The enclosing coordinator owns durable CAS.
+    preparedPublications.delete(token);
+    try{return publish(prepared.staged,prepared.reason);}
+    catch(error){
+      try{publish(prepared.previousStage,'NATIVE_PUBLICATION_RECOVERED');}
+      catch(recovery){error.recoveryError=String(recovery?.message||recovery);lastError='CATALOGUE_PUBLICATION_RECOVERY_FAILED';}
+      throw error;
+    }
+  }
+  function discardRuntimePublication(token){if(token&&typeof token==='object')preparedPublications.delete(token);}
   async function installRuntimeSnapshot(payload,options={}){
     const cancelled=()=>({pass:false,status:'UPDATE_CANCELLED',previousPreserved:true});
     if(options.signal?.aborted)return cancelled();
@@ -518,7 +581,9 @@
     return result;
   };
   W.YGODataCatalog = Object.freeze({ready,get manifest(){return manifest;},status,apply,canonicalIdentity,resolveName,poolEvidence,auditDeck,
-    rawRows,baseSnapshot,runtimeSnapshot,historicalBaselineSnapshot,reviewedHistoricalRow,historicalStatisticsEvidence,historicalStatisticsStatus,validateRuntimeSnapshot,installRuntimeSnapshot,rollbackRuntimeSnapshot,restoreRuntimeSnapshot,resetRuntimeSnapshot,profileCompatible,profileCompatibility,
+    rawRows,baseSnapshot,runtimeSnapshot,runtimeNativeBinding,historicalBaselineSnapshot,reviewedHistoricalRow,historicalStatisticsEvidence,historicalStatisticsStatus,validateRuntimeSnapshot,
+    prepareRuntimePublication,assertRuntimePublication,activateRuntimePublication,discardRuntimePublication,
+    installRuntimeSnapshot,rollbackRuntimeSnapshot,restoreRuntimeSnapshot,resetRuntimeSnapshot,profileCompatible,profileCompatibility,
     lookup:id => byId.get(Number(id)) || null,
     // Legacy renderers mutate shared objects (for example race becomes a label).
     // Rules consumers receive a fresh copy restored from the pinned raw row.

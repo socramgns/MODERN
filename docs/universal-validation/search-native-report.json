@@ -1,0 +1,75 @@
+{
+  "pass": true,
+  "milliseconds": 6780,
+  "freshFactories": 5,
+  "binding": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+    "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+  },
+  "lines": 3,
+  "stats": {
+    "nodes": 100,
+    "enqueued": 100,
+    "rejectedNativeResponses": 0,
+    "terminalCandidates": 16,
+    "skippedNoPlayOutcomes": 1,
+    "presentationDuplicates": 12,
+    "verifiedLines": 3,
+    "replayRejectedLines": 0,
+    "elapsedMs": 6508,
+    "verificationMs": 208
+  },
+  "coverage": {
+    "globalOptimalityProven": false,
+    "universalCoverageProven": false,
+    "exhaustiveNativeCertificate": false,
+    "candidateEnumerationComplete": true,
+    "exploredFrontierExhausted": true,
+    "stopReasons": [],
+    "gaps": [],
+    "gapCount": 0,
+    "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+    "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+    "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+    "presentationGroupingExclusions": [
+      "Hand/deck order; remaining card multisets are retained.",
+      "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+      "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+    ],
+    "internalStateFullyObservable": false
+  },
+  "observedUpstart": {
+    "metrics": {
+      "won": false,
+      "handCards": 1,
+      "fieldCards": 0,
+      "handAndFieldCards": 1,
+      "faceupMonsters": 0,
+      "visibleAttack": 0,
+      "damageToOpponent": 0,
+      "ownLP": 8000,
+      "opponentLP": 9000,
+      "opponentLPReduction": 0,
+      "responses": 8,
+      "basis": "OBSERVED_NATIVE_QUERY_AND_MESSAGES",
+      "interruptionsEstimated": false,
+      "winRateEstimated": false
+    },
+    "decisions": 8,
+    "opponentLP": 9000
+  },
+  "checks": [
+    "native bounded search discovers real draw/recovery",
+    "fresh replay for every published line",
+    "metadata/action/metric tampering rejected",
+    "cancelled search publishes no line",
+    "terminal presentation grouping never prunes prefix histories"
+  ],
+  "testSourceSha256": "b856a2f401324d0e077d9a6a65e011d5dfeae822d52d82dd41b6bd718d6d99b1",
+  "searchSourceSha256": "3e5311b52e0ee75ddb768886a33591f288c4e8d275ab68468f83b80ab3d37ae6",
+  "scope": "NATIVE_BOUNDED_SEARCH_REGRESSION_NOT_UNIVERSAL_CERTIFICATION"
+}

@@ -7,7 +7,7 @@ const policy={automatic:true,initialDelayMs:15000,pollIntervalMs:60000,catalogue
 const S={ready:false,busy:false,publishing:false,settings:{automatic:policy.automatic===true},last:null,lastError:null,catalogueCheck:null,applicationCheck:null,pendingCatalogue:null,controller:null,timer:null};
 let resolveReady;const ready=new Promise(r=>resolveReady=r);
 const online=()=>W.navigator?.onLine!==false;
-const busyAnalysis=()=>W.YGOComboWorkbench?.isBusy===true||W.YGOAdvancedWorkbench?.isBusy===true;
+const busyAnalysis=()=>W.YGOComboWorkbench?.isBusy===true||W.YGOAdvancedWorkbench?.isBusy===true||W.YGOUniversalWorkbench?.isBusy===true||W.YGOUniversalDeckEntry?.isBusy===true;
 const code=e=>String(e?.code||e?.message||e||'UPDATE_FAILED');
 const requireActive=signal=>{if(signal?.aborted)throw Error('UPDATE_CANCELLED')};
 const dataHash=()=>W.YGO_CATALOG_MANIFEST?.cardsSha256||W.YGO_BUILD_MANIFEST?.catalogSha256||null;
@@ -27,23 +27,33 @@ function persistedCatalogueHash(saved){
  throw Error('UPDATE_STORAGE_STALE_CONTEXT');
 }
 const notify=()=>{paint();W.dispatchEvent?.(new CustomEvent('ygo-updates-status',{detail:status()}));};
-function status(){const c=W.YGODataCatalog?.status?.()||{};return{schema:'ygo-update-status/v1',ready:S.ready,busy:S.busy,publishing:S.publishing,online:online(),automatic:S.settings.automatic,storage:W.YGOUpdateStore?.status?.()||{durable:false},catalogue:{cardCount:c.cardCount,expectedCount:c.expectedCount,cardsSha256:dataHash(),sourceCommit:c.sourceCommit||null,sourceVersion:W.YGO_CATALOG_MANIFEST?.sourceVersion||null,dataCheckedAt:c.runtimeCheckedAt||null,mode:c.runtimeActive?'UPDATED_TECHNICAL_SNAPSHOT':'EMBEDDED_BASE',lastCheck:clone(S.catalogueCheck),pending:!!S.pendingCatalogue},formats:Object.fromEntries(policy.formats.map(f=>[f,W.YGOFormats?.freshness?.(f,{online:online()})||null])),application:S.applicationCheck?clone(S.applicationCheck):null,last:clone(S.last),lastError:S.lastError,competitiveCertified:false,officialSourceCertified:false,automaticHtmlInstallation:false};}
+function status(){const c=W.YGODataCatalog?.status?.()||{};return{schema:'ygo-update-status/v1',ready:S.ready,busy:S.busy,publishing:S.publishing||W.YGOUniversalRulesUpdater?.isPublishing===true,online:online(),automatic:S.settings.automatic,storage:W.YGOUpdateStore?.status?.()||{durable:false},catalogue:{cardCount:c.cardCount,expectedCount:c.expectedCount,cardsSha256:dataHash(),sourceCommit:c.sourceCommit||null,sourceVersion:W.YGO_CATALOG_MANIFEST?.sourceVersion||null,dataCheckedAt:c.runtimeCheckedAt||null,mode:c.runtimeActive?'UPDATED_TECHNICAL_SNAPSHOT':'EMBEDDED_BASE',lastCheck:clone(S.catalogueCheck),pending:!!S.pendingCatalogue},formats:Object.fromEntries(policy.formats.map(f=>[f,W.YGOFormats?.freshness?.(f,{online:online()})||null])),application:S.applicationCheck?clone(S.applicationCheck):null,last:clone(S.last),lastError:S.lastError,competitiveCertified:false,officialSourceCertified:false,automaticHtmlInstallation:false};}
 async function meta(channel,patch){try{return await W.YGOUpdateStore.setMeta(channel,patch)}catch(error){return{pass:false,error:code(error)}}}
 async function due(channel,ttl,force){if(force)return true;try{const saved=await W.YGOUpdateStore.load(channel),m=saved.meta||{},now=Date.now(),attempt=Date.parse(m.lastAttemptAt),success=Date.parse(m.lastSuccessAt);if(Number.isFinite(attempt)&&attempt<=now&&now-attempt<policy.retryDelayMs)return false;return!Number.isFinite(success)||now-success>=ttl||success>now}catch(_){return false}}
-async function publish(task){if(S.publishing)return{pass:false,status:'PUBLICATION_ALREADY_RUNNING',previousPreserved:true};if(busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};S.publishing=true;notify();try{return await task()}finally{S.publishing=false;notify()}}
+async function publish(task){if(S.publishing||W.YGOUniversalRulesUpdater?.isPublishing)return{pass:false,status:'PUBLICATION_ALREADY_RUNNING',previousPreserved:true};if(busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};S.publishing=true;notify();try{return await task()}finally{S.publishing=false;notify()}}
+const coordinatedRules=()=>W.YGOUniversalBackend?.capabilities?.().coordinatedCatalogueRules===true&&!!W.YGOUniversalRulesUpdater;
 async function applyCatalogue(options={}){await ready;if(options.signal?.aborted)return{pass:false,status:'UPDATE_CANCELLED',previousPreserved:true};if(S.publishing||busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};if(!S.pendingCatalogue)return{pass:false,status:'NO_PENDING_CATALOGUE',previousPreserved:true};const payload=S.pendingCatalogue,result=await publish(()=>options.signal?.aborted?{pass:false,status:'UPDATE_CANCELLED',previousPreserved:true}:W.YGODataCatalog.installRuntimeSnapshot(payload,{signal:options.signal}));if(result.pass){S.pendingCatalogue=null;S.lastError=null;}else S.lastError=result.error||result.status;notify();return result;}
 async function check(options={}){
- await ready;if(S.busy||S.publishing)return{pass:false,status:'UPDATE_ALREADY_RUNNING',previousPreserved:true};if(busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};
+ await ready;if(S.busy||S.publishing||W.YGOUniversalRulesUpdater?.isBusy)return{pass:false,status:'UPDATE_ALREADY_RUNNING',previousPreserved:true};if(busyAnalysis())return{pass:false,status:'ANALYSIS_BUSY',previousPreserved:true};
  if(!online()){S.lastError=null;S.last={pass:false,status:'OFFLINE_USING_LAST_GOOD',at:new Date().toISOString()};notify();return clone(S.last)}
  if(W.YGOUpdateStore?.status?.().durable!==true){S.lastError=null;S.last={pass:false,status:'DURABLE_STORAGE_REQUIRED',previousPreserved:true};notify();return clone(S.last)}
  S.busy=true;S.lastError=null;const controller=new AbortController();S.controller=controller;notify();const results=[],force=options.force===true,stamp=()=>new Date().toISOString();
  try{
   requireActive(controller.signal);
   if(options.catalogue!==false&&await due('catalogue',policy.catalogueTtlMs,force)){
+   if(coordinatedRules()){
+    const at=stamp();requireActive(controller.signal);await meta('catalogue',{lastAttemptAt:at});requireActive(controller.signal);
+    const relay=()=>W.YGOUniversalRulesUpdater.cancel();controller.signal.addEventListener('abort',relay,{once:true});
+    let result;try{result=await W.YGOUniversalRulesUpdater.check({install:options.apply!==false,automaticRun:options.automaticRun===true});}finally{controller.signal.removeEventListener('abort',relay);}
+    S.catalogueCheck={status:result.status,checkedAt:at,coordinatedWithNativeRules:true,sequence:result.sequence??W.YGOUniversalRulesUpdater.status().sequence};S.pendingCatalogue=null;
+    results.push({component:'catalogue-and-native-rules',...result});
+    await meta('catalogue',{lastStatus:result.status,...(result.pass&&result.status!=='RULES_AUTOMATIC_DISABLED'?{lastSuccessAt:at}:{})});requireActive(controller.signal);
+   }else{
    requireActive(controller.signal);const at=stamp();await meta('catalogue',{lastAttemptAt:at});requireActive(controller.signal);const found=await W.YGOCatalogUpdater.check({signal:controller.signal});requireActive(controller.signal);S.catalogueCheck={...found};delete S.catalogueCheck.payload;
    if(found.status==='available'||found.available===true){const downloaded=await W.YGOCatalogUpdater.download({sourceCommit:found.sourceCommit,sourceVersion:found.sourceVersion,signal:controller.signal});requireActive(controller.signal);if(downloaded.status==='candidate'&&downloaded.payload){const previousPending=S.pendingCatalogue;S.pendingCatalogue=downloaded.payload;const applied=options.apply===false?{pass:true,status:'CATALOGUE_READY_TO_APPLY'}:await applyCatalogue({signal:controller.signal});if(controller.signal.aborted&&applied.pass===false&&applied.previousPreserved===true&&S.pendingCatalogue===downloaded.payload)S.pendingCatalogue=previousPending;results.push({component:'catalogue',...applied});if(applied.pass)await meta('catalogue',{lastSuccessAt:at,lastStatus:applied.status});}else{results.push({component:'catalogue',pass:false,status:downloaded.status,error:downloaded.error});await meta('catalogue',{lastStatus:'FAILED',lastFailure:String(downloaded.error||downloaded.status)});}}
    else if(found.status==='unchanged'){results.push({component:'catalogue',pass:true,status:'CATALOGUE_UNCHANGED'});await meta('catalogue',{lastSuccessAt:at,lastStatus:'UNCHANGED'});}
    else{results.push({component:'catalogue',pass:false,status:found.status,error:found.error});await meta('catalogue',{lastStatus:'FAILED',lastFailure:String(found.error||found.status)});}
+   }
   }
   if(options.formats!==false&&!controller.signal.aborted){const now=Date.now(),formats=policy.formats.filter(format=>{if(force)return true;const state=W.YGOFormats.freshness?.(format,{online:true,ttlMs:policy.formatsTtlMs}),attempt=Date.parse(state?.lastAttemptAt);return!state?.lastFailure||!Number.isFinite(attempt)||attempt>now||now-attempt>=policy.retryDelayMs;});if(formats.length){const r=await publish(()=>W.YGOFormats.refreshStaleSnapshots({formats,force,ttlMs:policy.formatsTtlMs,signal:controller.signal,online:true}));results.push({component:'formats',...r});}}
   if(options.application!==false&&!controller.signal.aborted&&await due('application',policy.applicationTtlMs,force)){
@@ -55,7 +65,7 @@ async function check(options={}){
  return clone(S.last);
 }
 function cancel(){S.controller?.abort();return{pass:true,status:'CANCELLATION_REQUESTED'}}
-async function rollbackCatalogue(){await ready;if(S.busy)return{pass:false,status:'UPDATE_ALREADY_RUNNING'};const result=await publish(()=>W.YGODataCatalog.rollbackRuntimeSnapshot());S.last={...result,at:new Date().toISOString()};if(result.pass){S.lastError=null;S.catalogueCheck=null;}S.pendingCatalogue=null;notify();return result;}
+async function rollbackCatalogue(){await ready;if(S.busy)return{pass:false,status:'UPDATE_ALREADY_RUNNING'};const result=coordinatedRules()?await W.YGOUniversalRulesUpdater.rollback():await publish(()=>W.YGODataCatalog.rollbackRuntimeSnapshot());S.last={...result,at:new Date().toISOString()};if(result.pass){S.lastError=null;S.catalogueCheck=null;}S.pendingCatalogue=null;notify();return result;}
 async function rollbackFormat(format){await ready;if(S.busy)return{pass:false,status:'UPDATE_ALREADY_RUNNING'};const result=await publish(()=>W.YGOFormats.rollbackSnapshot(format));S.last={...result,at:new Date().toISOString()};if(result.pass)S.lastError=null;notify();return result;}
 async function configure(value){await ready;if(!plain(value)||Object.keys(value).some(k=>k!=='automatic')||typeof value.automatic!=='boolean')return{pass:false,status:'INVALID_UPDATE_SETTINGS'};const next={automatic:value.automatic};try{await W.YGOUpdateStore.commit('settings',next);S.settings=next;S.lastError=null;notify();schedule(next.automatic?0:policy.pollIntervalMs);return{pass:true,settings:clone(next)}}catch(error){S.lastError=code(error);notify();return{pass:false,status:'SETTINGS_NOT_SAVED',previousPreserved:true,error:S.lastError}}}
 async function sha(value){const bytes=new TextEncoder().encode(JSON.stringify(value)),buffer=await W.crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(buffer),x=>x.toString(16).padStart(2,'0')).join('')}
@@ -127,7 +137,7 @@ async function downloadApplication(){
  }catch(error){if(!controller.signal.aborted)throw error;S.last={pass:false,status:'UPDATE_CANCELLED',workingCopyPreserved:true,autoInstalled:false,at:new Date().toISOString()};return clone(S.last)}
  finally{S.controller=null;S.busy=false;notify()}
 }
-function schedule(delay=policy.pollIntervalMs){if(S.timer)clearTimeout(S.timer);if(!D)return;S.timer=setTimeout(async()=>{S.timer=null;if(S.settings.automatic&&online()&&!busyAnalysis()&&!S.busy)await check();schedule();},Math.max(0,delay));}
+function schedule(delay=policy.pollIntervalMs){if(S.timer)clearTimeout(S.timer);if(!D)return;S.timer=setTimeout(async()=>{S.timer=null;if(S.settings.automatic&&online()&&!busyAnalysis()&&!S.busy)await check({automaticRun:true});schedule();},Math.max(0,delay));}
 function download(value,name,type='application/json'){const blob=value instanceof Blob?value:new Blob([typeof value==='string'?value:JSON.stringify(value,null,2)],{type}),url=URL.createObjectURL(blob),a=D.createElement('a');a.href=url;a.download=name;D.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 let host,focusReturnTo=null,focusHandOff=null;
 // Move focus only when a focused control becomes unavailable. A user who tabs
@@ -186,8 +196,8 @@ function mount(){if(!D||host)return;host=D.createElement('section');host.id='ygo
  paint();
 }
 async function initialize(){try{await W.__YGO_ENGINE_READY;await W.YGOUpdateStore?.ready;await W.YGODataCatalog?.ready;await W.YGOFormats?.ready;await W.YGOUIState?.ready;try{const saved=await W.YGOUpdateStore.load('settings');if(typeof saved.current?.automatic==='boolean')S.settings={automatic:saved.current.automatic};const c=await W.YGOUpdateStore.load('catalogue');if(c.meta?.lastSuccessAt)S.catalogueCheck={status:c.meta.lastStatus,checkedAt:c.meta.lastSuccessAt};const a=await W.YGOUpdateStore.load('application');if(a.current?.schema==='ygo-application-candidate/v1')S.applicationCheck={pass:true,available:false,status:'CACHED_CHECK',manifest:a.current.manifest,source:a.current.source,checkedAt:a.current.checkedAt};}catch(error){S.lastError=code(error)}S.ready=true;mount();resolveReady(true);notify();schedule(policy.initialDelayMs);
-  W.addEventListener?.('online',()=>{notify();if(S.settings.automatic)schedule(200)});W.addEventListener?.('offline',notify);W.addEventListener?.('ygo-catalog-updated',notify);W.addEventListener?.('ygo-format-snapshot-updated',notify);
+  W.addEventListener?.('online',()=>{notify();if(S.settings.automatic)schedule(200)});W.addEventListener?.('offline',notify);W.addEventListener?.('ygo-catalog-updated',notify);W.addEventListener?.('ygo-format-snapshot-updated',notify);W.addEventListener?.('ygo-native-rules-status',notify);
  }catch(error){S.lastError=code(error);resolveReady(false);mount();paint()}}
-W.YGOUpdates=Object.freeze({ready,status,check,configure,cancel,applyCatalogue,rollbackCatalogue,rollbackFormat,exportBackup,validateBackup,importBackup,downloadApplication,get isBusy(){return S.busy},get isPublishing(){return S.publishing}});
+W.YGOUpdates=Object.freeze({ready,status,check,configure,cancel,applyCatalogue,rollbackCatalogue,rollbackFormat,exportBackup,validateBackup,importBackup,downloadApplication,get isBusy(){return S.busy},get isPublishing(){return S.publishing||W.YGOUniversalRulesUpdater?.isPublishing===true}});
 if(D?.readyState==='loading')D.addEventListener('DOMContentLoaded',initialize,{once:true});else initialize();
 })();

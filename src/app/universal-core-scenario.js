@@ -63,6 +63,8 @@
   if(!object(spec)||!object(spec.context))fail('NATIVE_SCENARIO_REQUIRED');
   if(!object(resources)||!(resources.cardDataMap instanceof Map||object(resources.cardDataMap))||!(resources.primaryCards instanceof Map||object(resources.primaryCards)))fail('NATIVE_SCENARIO_RESOURCES_REQUIRED');
   const context=spec.context;
+  const ownTurns=context.nativeOwnTurns===undefined?1:context.nativeOwnTurns;
+  if(!integer(ownTurns,1,3))fail('NATIVE_OWN_TURNS_UNSUPPORTED','Declare one to three own turns');
   if(String(context.format).trim().toLowerCase()!=='tcg')fail('NATIVE_FORMAT_NOT_IMPLEMENTED');
   for(const key of ['goingSecond','duelMode'])if(context[key]!==undefined&&typeof context[key]!=='boolean')fail('NATIVE_INVALID_SCENARIO_FLAG',key);
   if(spec.setup||context.duelMode)fail('NATIVE_INITIAL_SCENARIO_NOT_IMPLEMENTED','Previous fields and summon history require a separate verified scenario');
@@ -80,7 +82,7 @@
   const flags=flagNames.reduce((value,key)=>value|mode[key],0n);
   const teams=players.map((_,index)=>({startingLP:8000,startingDrawCount:0,drawCountPerTurn:index===perspective||hasOpponent?1:0}));
   const runtimeSpec={seed:seedOf(context.seed),flags:String(flags),team1:teams[0],team2:teams[1],players};
-  const scope={schema:'ygo-native-scenario/v1',format:'tcg',perspective,goingSecond:perspective===1,firstOwnTurnOnly:true,firstOwnTurnNumber:perspective+1,
+  const scope={schema:'ygo-native-scenario/v1',format:'tcg',perspective,goingSecond:perspective===1,ownTurns,...(ownTurns===1?{lastOwnTurnNumber:perspective+1}:{nominalLastOwnTurnNumber:perspective+1+2*(ownTurns-1)}),firstOwnTurnOnly:ownTurns===1,firstOwnTurnNumber:perspective+1,
    opponent:hasOpponent?'DECLARED_DECK_HAND_AND_ORDER':'EMPTY_HAND_FIELD_AND_DECK',opponentPolicy,
    opponentInformation:hasOpponent?'EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION':'EXPLICIT_EMPTY_PRACTICE_OPPONENT',
    opponentDrawPerTurn:hasOpponent?1:0,opponentDrawSuppression:hasOpponent?null:'EMPTY_PRACTICE_OPPONENT_ONLY',
@@ -90,7 +92,7 @@
    legacyOpponentPolicy:typeof context.opponentPolicy==='string'?context.opponentPolicy:null,
    explicitNativePolicyOverridesLegacy:explicitPolicy&&context.opponentPolicy!==undefined&&context.opponentPolicy!=='PASS',
    officialPoolVerified:false,competitiveScore:'PROVISIONAL'};
-  return{runtimeSpec,perspective,opponentPolicy,scope};
+  return{runtimeSpec,perspective,opponentPolicy,ownTurns,scope};
  }
  return Object.freeze({create,version:'ygo-native-scenario/v1'});
 });

@@ -2,7 +2,7 @@
   "schema": "ygo-universal-html-browser/v1",
   "pass": true,
   "html": "/workspace/MODERN-universal/dist/Analizador_YuGiOh_Desarrollo.html",
-  "htmlSha256": "a9db5092923577bdb6e41d921779ebf00e02551f214b7b3d75bc117711320b70",
+  "htmlSha256": "a788a9ed28dffbf047d065f97a7b4de87f872bc978c2fe3e7efc9e4bbed784eb",
   "checks": [
     {
       "name": "Alpha1285 geometry unchanged at 1366",
@@ -207,18 +207,18 @@
       "detail": {
         "pass": true,
         "status": "VERIFIED_LIMITED_LINES",
-        "candidateCount": 5,
+        "candidateCount": 3,
         "stats": {
-          "nodes": 152,
-          "enqueued": 177,
+          "nodes": 124,
+          "enqueued": 143,
           "rejectedNativeResponses": 0,
-          "terminalCandidates": 22,
+          "terminalCandidates": 19,
           "skippedNoPlayOutcomes": 2,
           "presentationDuplicates": 14,
-          "verifiedLines": 5,
+          "verifiedLines": 3,
           "replayRejectedLines": 0,
-          "elapsedMs": 10407,
-          "verificationMs": 407
+          "elapsedMs": 10485,
+          "verificationMs": 456
         },
         "issues": [],
         "coverage": {
@@ -237,6 +237,7 @@
           "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
           "presentationGroupingExclusions": [
             "Hand/deck order; remaining card multisets are retained.",
+            "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
             "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
           ],
           "internalStateFullyObservable": false
@@ -247,16 +248,8 @@
       "name": "Freshly replayed native lines appear in original video containers",
       "pass": true,
       "detail": {
-        "count": 5,
+        "count": 3,
         "frames": [
-          {
-            "buttons": 4,
-            "hasFakeUid": false
-          },
-          {
-            "buttons": 4,
-            "hasFakeUid": false
-          },
           {
             "buttons": 4,
             "hasFakeUid": false
@@ -309,18 +302,18 @@
   "nativeSearch": {
     "pass": true,
     "status": "VERIFIED_LIMITED_LINES",
-    "candidateCount": 5,
+    "candidateCount": 3,
     "stats": {
-      "nodes": 152,
-      "enqueued": 177,
+      "nodes": 124,
+      "enqueued": 143,
       "rejectedNativeResponses": 0,
-      "terminalCandidates": 22,
+      "terminalCandidates": 19,
       "skippedNoPlayOutcomes": 2,
       "presentationDuplicates": 14,
-      "verifiedLines": 5,
+      "verifiedLines": 3,
       "replayRejectedLines": 0,
-      "elapsedMs": 10407,
-      "verificationMs": 407
+      "elapsedMs": 10485,
+      "verificationMs": 456
     },
     "issues": [],
     "coverage": {
@@ -339,6 +332,7 @@
       "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
       "presentationGroupingExclusions": [
         "Hand/deck order; remaining card multisets are retained.",
+        "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
         "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
       ],
       "internalStateFullyObservable": false

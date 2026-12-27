@@ -7,13 +7,16 @@
  const supported=()=>!!embedded&&typeof Worker==='function'&&typeof WebAssembly==='object'&&typeof DecompressionStream==='function'&&!!W.crypto?.subtle;
  const stable=x=>JSON.stringify(x);
  function freeze(value){const stack=[value],seen=new Set();while(stack.length){const item=stack.pop();if(!item||typeof item!=='object'||seen.has(item))continue;seen.add(item);for(const child of Object.values(item))if(child&&typeof child==='object')stack.push(child);Object.freeze(item);}return value;}
- const session=(config,payload=null)=>({config,payload,worker:null,pending:new Map(),initialization:null,nextId:0});
+ const session=(config,payload=null)=>({config,payload,worker:null,pending:new Map(),initialization:null,nextId:0,catalogueSignature:null});
  let active=session(embedded),generation=0;
  function binding(){
   if(!embedded)throw fail('NATIVE_ASSETS_UNAVAILABLE');
   return structuredClone({...active.config.binding,environment:{rulesGeneration:generation,rulesSequence:active.payload?.release.sequence || 0,catalogue:W.YGO_CATALOG_MANIFEST?.cardsSha256 || W.YGO_BUILD_MANIFEST?.catalogSha256 || null,baseCatalogue:W.YGO_BUILD_MANIFEST?.catalogSha256 || null,modelBuild:W.YGO_BUILD_MANIFEST?.buildId || null,contextVersion:W.YGOUIState?.contextVersion ?? null,restrictionSnapshot:JSON.stringify(W.BANLIST_PROFILES?.tcg || null),formatSnapshot:W.YGOUIState?.getFormatContext?.().snapshot?.identity || null}});
  }
- function capabilities(){return{available:supported(),general:true,formats:['tcg'],version:'native-declared-scenario-development/v3',perspectives:[0,1],opponentPolicies:['pass-optional','explore-declared'],universalCertified:false,adversarialRobustnessProven:false,automaticRuleUpdates:'COMPATIBLE_DATA_AND_LUA_PACKAGES',coreUpdatesRequireNewHTML:true};}
+ function capabilities(){return{available:supported(),general:true,formats:['tcg'],version:'native-coordinated-catalogue-development/v4',perspectives:[0,1],ownTurns:[1,2,3],opponentPolicies:['pass-optional','explore-declared'],coordinatedCatalogueRules:true,universalCertified:false,adversarialRobustnessProven:false,automaticRuleUpdates:'COMPATIBLE_CATALOGUE_DATA_AND_LUA_PACKAGES',coreUpdatesRequireNewHTML:true};}
+ const catalogueSignature=()=>stable([W.YGO_CATALOG_MANIFEST?.cardsSha256,W.YGO_CATALOG_MANIFEST?.sourceCommit,W.YGODataCatalog?.runtimeNativeBinding?.()]);
+ const catalogueNeedsSynchronization=()=>active.catalogueSignature===null||active.catalogueSignature!==catalogueSignature();
+ function requireCatalogue(){if(catalogueNeedsSynchronization())throw fail('NATIVE_CATALOGUE_SYNC_REQUIRED','Sincroniza el catálogo con las reglas activas desde Actualización de datos y efectos.');}
  function dispose(s,code='NATIVE_WORKER_REPLACED'){
   for(const item of s.pending.values()){item.cleanup();item.reject(fail(code));}s.pending.clear();s.worker?.terminate();s.worker=null;s.initialization=null;
  }
@@ -50,37 +53,54 @@
  }
  const encode64=bytes=>{let text='';for(let at=0;at<bytes.length;at+=32768)text+=String.fromCharCode(...bytes.subarray(at,at+32768));return btoa(text);};
  function serialize(packet){return{schema:'ygo-native-rules-stored/v1',release:structuredClone(packet.release),source:structuredClone(packet.source || {kind:'EXPLICIT_LOCAL_IMPORT'}),files:Object.fromEntries(W.YGOUniversalRulesValidation.names.map(name=>[name,encode64(packet.files[name])]))};}
- async function prepareRules(input,options={}){
-  const payload=input?.schema==='ygo-native-rules-stored/v1'?structuredClone(input):serialize(input),V=W.YGOUniversalRulesValidation;
-  V.release(payload.release,embedded.binding);const base=stable({binding:active.config.binding,generation});
-  for(const name of V.names)if(typeof payload.files?.[name]!=='string'||payload.files[name].length!==4*Math.ceil(payload.release.files[name].bytes/3))throw fail('RULES_STORED_SIZE');
-  const config={...embedded,binding:payload.release.binding,manifest:payload.release.assets,cardDataGzipBase64:payload.files['card-data.json.gz'],scriptsGzipBase64:payload.files['scripts.json.gz'],scriptSources:{filename:'script-sources.json.gz',...payload.release.files['script-sources.json.gz'],base64:payload.files['script-sources.json.gz']}};
-  const candidate=session(config,payload);
+ async function prepareCandidate(config,payload,options){
+  const base=stable({binding:active.config.binding,generation}),candidate=session(config,payload?.release?payload:null);let catalogue=null;
   try{
    await initialize(candidate,options);const proof=await rpc(candidate,'probe',{},options);if(!proof?.pass)throw fail('RULES_NATIVE_PROBE_FAILED');
-   if(options.signal?.aborted)throw fail('CANCELLED');const result=Object.freeze({payload:freeze(payload),probe:freeze(proof)});prepared.set(result,{candidate,base});return result;
-  }catch(error){dispose(candidate);throw error;}
+   const source=await rpc(candidate,'catalogue',{},options);
+   if(source.schema!=='ygo-native-catalogue-source/v1'||stable(source.binding)!==stable(config.binding))throw fail('NATIVE_CATALOGUE_SOURCE_MISMATCH');
+   const C=W.YGODataCatalog;await C.ready;
+   const projection=await W.YGONativeCatalogProjection.build({...source,current:{rows:C.rawRows(),manifest:structuredClone(C.manifest)},base:C.baseSnapshot(),checkedAt:new Date().toISOString()});
+   catalogue=await C.prepareRuntimePublication(projection);
+   if(options.signal?.aborted)throw fail('CANCELLED');
+   const result=Object.freeze({payload:freeze(payload),probe:freeze(proof),cataloguePublication:catalogue.publication});
+   prepared.set(result,{candidate,base,catalogue});return result;
+  }catch(error){if(catalogue)W.YGODataCatalog.discardRuntimePublication(catalogue);dispose(candidate);throw error;}
  }
- function activateRules(value){
+ async function prepareRules(input,options={}){
+  const payload=input?.schema==='ygo-native-rules-stored/v1'?structuredClone(input):serialize(input),V=W.YGOUniversalRulesValidation;
+  V.release(payload.release,embedded.binding);
+  for(const name of V.names)if(typeof payload.files?.[name]!=='string'||payload.files[name].length!==4*Math.ceil(payload.release.files[name].bytes/3))throw fail('RULES_STORED_SIZE');
+  const config={...embedded,binding:payload.release.binding,manifest:payload.release.assets,cardDataGzipBase64:payload.files['card-data.json.gz'],scriptsGzipBase64:payload.files['scripts.json.gz'],scriptSources:{filename:'script-sources.json.gz',...payload.release.files['script-sources.json.gz'],base64:payload.files['script-sources.json.gz']}};
+  return prepareCandidate(config,payload,options);
+ }
+ function assertPreparedRules(value){
   const state=prepared.get(value);if(!state)throw fail('RULES_NOT_PREPARED');
   if(state.base!==stable({binding:active.config.binding,generation}))throw fail('RULES_CONTEXT_CHANGED');
-  const previous=active;active=state.candidate;generation++;prepared.delete(value);dispose(previous);
+  W.YGODataCatalog.assertRuntimePublication(state.catalogue);return state;
+ }
+ function activateRules(value){
+  const state=assertPreparedRules(value),previous=active;
+  active=state.candidate;generation++;
+  try{W.YGODataCatalog.activateRuntimePublication(state.catalogue);active.catalogueSignature=catalogueSignature();}
+  catch(error){active=previous;generation--;throw error;}
+  prepared.delete(value);dispose(previous);
   W.dispatchEvent(new CustomEvent('ygo-universal-binding-updated'));return{pass:true,binding:binding()};
  }
- function discardRules(value){const state=prepared.get(value);if(state){dispose(state.candidate);prepared.delete(value);}}
+ function discardRules(value){const state=prepared.get(value);if(state){W.YGODataCatalog.discardRuntimePublication(state.catalogue);dispose(state.candidate);prepared.delete(value);}}
  function activateEmbedded(){const previous=active;active=session(embedded);generation++;dispose(previous);W.dispatchEvent(new CustomEvent('ygo-universal-binding-updated'));return{pass:true,binding:binding()};}
  const adapter={id:'ocgcore',capabilities,binding,
   async search(request){
-   const bound=binding(),s=active,audit=construction(request.spec);await initialize(s);
+   requireCatalogue();const bound=binding(),s=active,audit=construction(request.spec);await initialize(s);
    const result=await rpc(s,'search',{spec:request.spec,options:{goal:request.options?.goal || 'resources',limits:request.options?.limits}},request);
    return{...result,engineBinding:bound,lines:(result.lines || []).map(line=>({...line,engineBinding:bound})),construction:audit};
   },
   async replay(line,options={}){
-   const bound=binding(),s=active;construction(line.sourceSpec);await initialize(s);
+   requireCatalogue();const bound=binding(),s=active;construction(line.sourceSpec);await initialize(s);
    const proof=await rpc(s,'replay',{line:{...line,engineBinding:s.config.binding},options:{deck:options.deck,context:options.context}},options);return{...proof,engineBinding:bound};
   },describeAction:a=>a?.label || 'Decisión ejecutada por el motor nativo'};
  if(W.YGOEngineRouter&&supported())W.YGOEngineRouter.register(adapter);
- W.YGOUniversalBackend=Object.freeze({get ready(){return Promise.resolve(W.YGOUniversalRulesUpdater?.ready).then(()=>supported());},capabilities,binding,prepareRules,activateRules,discardRules,activateEmbedded,
+ W.YGOUniversalBackend=Object.freeze({get ready(){return Promise.resolve(W.YGOUniversalRulesUpdater?.ready).then(()=>{requireCatalogue();return supported();});},capabilities,binding,prepareRules,prepareEmbeddedRules:(options={})=>prepareCandidate(embedded,{schema:'ygo-native-rules-embedded/v1'},options),assertPreparedRules,activateRules,discardRules,activateEmbedded,catalogueNeedsSynchronization,
   nativeBinding:()=>structuredClone(active.config.binding),sourceAssets:()=>structuredClone({manifest:active.config.manifest,scriptsGzipBase64:active.config.scriptsGzipBase64,scriptSources:active.config.scriptSources,correspondingSource:embedded.correspondingSource}),
   activeRules:()=>({sequence:active.payload?.release.sequence || 0,binding:structuredClone(active.config.binding)}),
   initialize:async()=>{await W.YGOUniversalRulesUpdater?.ready;return initialize();},

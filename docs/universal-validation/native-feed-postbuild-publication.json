@@ -1,0 +1,166 @@
+{
+  "schema": "ygo-native-feed-postbuild-publication/v1",
+  "pass": true,
+  "published": true,
+  "repository": "socramgns/MODERN",
+  "branch": "actualizaciones/analizador-yugioh",
+  "commit": "047fb8e0fd5da62bf447aecba235d9d8e76cd515",
+  "sequence": 1003,
+  "manifestSha256": "a69e4534ab3c6f2d9ca297022aa6de2a6a46cf4bbaa3d6d4b0990aaf2aaa996a",
+  "sourceValidationSha256": "19f17e412c9ab623985f568b550d2216c167fc8baa175978c593d1ce551eda04",
+  "binding": {
+    "cardDataHash": "1995eac9e1dd9fc959752d4eae3f95294b42ce1171badc67ec51ceef8d3677cd",
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+    "scriptsCommit": "f9c46a68b3ef03cf1c39bc5a6a8679e80ccacbf6",
+    "scriptsManifestHash": "5b6962ea5e39d0d185ef525474790474dc668a74672cf4df87fd0d0b033c5852",
+    "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+  },
+  "cardDataCommit": "7511a6c94794fb69d437744ee98af42a852ce138",
+  "atBuild": {
+    "commit": "eb9974022b5cdee82ea92a86cf1c6c1251ce02b8",
+    "sequence": 1002,
+    "evidence": "native-feed-current-publication.json"
+  },
+  "htmlSha256": "a788a9ed28dffbf047d065f97a7b4de87f872bc978c2fe3e7efc9e4bbed784eb",
+  "htmlRebuiltForFeedChange": false,
+  "coreSdkProtocolUnchanged": true,
+  "allOtherFeedObjectsPreserved": true,
+  "preservedObjectsOutsideNativeRules": 2,
+  "protectedApplicationBlobs": {
+    "Analizador_YuGiOh.html": "a8f3b398eaf36c799c18c5212f53cb88a704f0b0",
+    "app-version.json": "71effe47504621b353631dee93de698257ebe547"
+  },
+  "runs": [
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T22:06:17Z",
+      "databaseId": 52015614229,
+      "event": "schedule",
+      "headSha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "status": "completed",
+      "updatedAt": "2026-12-26T22:07:30Z",
+      "url": "https://github.com/socramgns/MODERN/actions/runs/52015614229"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T13:28:19Z",
+      "databaseId": 51954420494,
+      "event": "schedule",
+      "headSha": "6c52aed74ab3f3b714c3031a6feb1f1319170b50",
+      "status": "completed",
+      "updatedAt": "2026-12-26T13:29:35Z",
+      "url": "https://github.com/socramgns/MODERN/actions/runs/51954420494"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T09:07:51Z",
+      "databaseId": 51926027667,
+      "event": "schedule",
+      "headSha": "6c52aed74ab3f3b714c3031a6feb1f1319170b50",
+      "status": "completed",
+      "updatedAt": "2026-12-26T09:08:56Z",
+      "url": "https://github.com/socramgns/MODERN/actions/runs/51926027667"
+    },
+    {
+      "conclusion": "success",
+      "createdAt": "2026-12-26T02:42:55Z",
+      "databaseId": 51885599584,
+      "event": "workflow_dispatch",
+      "headSha": "6c52aed74ab3f3b714c3031a6feb1f1319170b50",
+      "status": "completed",
+      "updatedAt": "2026-12-26T02:44:08Z",
+      "url": "https://github.com/socramgns/MODERN/actions/runs/51885599584"
+    }
+  ],
+  "githubScheduledRunVerified": true,
+  "nativeValidation": {
+    "binding": {
+      "cardDataHash": "1995eac9e1dd9fc959752d4eae3f95294b42ce1171badc67ec51ceef8d3677cd",
+      "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+      "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+      "scriptsCommit": "f9c46a68b3ef03cf1c39bc5a6a8679e80ccacbf6",
+      "scriptsManifestHash": "5b6962ea5e39d0d185ef525474790474dc668a74672cf4df87fd0d0b033c5852",
+      "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+    },
+    "cardDataCommit": "7511a6c94794fb69d437744ee98af42a852ce138",
+    "checks": [
+      {
+        "name": "Shipped WASM and Node/browser SDK artifacts match their source receipt",
+        "pass": true
+      },
+      {
+        "name": "Manifest requires the same embedded core, browser SDK and protocol",
+        "pass": true
+      },
+      {
+        "name": "All compressed bytes, complete source index, card records, aliases and notices validate",
+        "pass": true
+      },
+      {
+        "name": "Three actual native regressions and three independently created replays pass",
+        "pass": true
+      }
+    ],
+    "counts": {
+      "cardRecords": 24586,
+      "cardSourceCollisions": 0,
+      "luaBytes": 48125850,
+      "luaFiles": 23085,
+      "runtimeDataEntries": 24574,
+      "runtimeExclusions": 12,
+      "scriptAliases": 23056,
+      "scriptBasenameCollisions": 4,
+      "uniquePasscodes": 24586
+    },
+    "directory": ".cache/native-rules-job/candidate/release",
+    "executedArtifacts": {
+      "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+      "sdk.browser.js": {
+        "bytes": 148557,
+        "sha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+      },
+      "sdk.node.mjs": {
+        "bytes": 141035,
+        "sha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+      }
+    },
+    "files": {
+      "card-data.json.gz": {
+        "bytes": 2838092,
+        "sha256": "e6fcceb8c8413f470bdacc50ccc812ef0b91af86f5f44f62bdc085039d69eaa5"
+      },
+      "script-sources.json.gz": {
+        "bytes": 1680106,
+        "sha256": "8a6f40de2a8845cdeb603fea2ebd4a9c1aebe652a103c6d5943e86dde1421984"
+      },
+      "scripts.json.gz": {
+        "bytes": 7670034,
+        "sha256": "31d083eb0f9347eccc2e010038cd9d3321cfc7152e29cba09598abd526a750bc"
+      }
+    },
+    "manifestSha256": "a69e4534ab3c6f2d9ca297022aa6de2a6a46cf4bbaa3d6d4b0990aaf2aaa996a",
+    "nativeEngineMocked": false,
+    "nativeProbe": {
+      "checkNames": [
+        "DRAW_AND_RECOVERY",
+        "EMPTY_DECK_RESTRICTION",
+        "XYZ_MATERIALS"
+      ],
+      "checks": 3,
+      "freshFactories": 6,
+      "freshReplays": 3,
+      "pass": true,
+      "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+      "universalCertified": false
+    },
+    "networkUsed": false,
+    "pass": true,
+    "schema": "ygo-native-rules-verification/v1",
+    "scope": "FIXED_NATIVE_REGRESSION_SCENARIOS_ONLY",
+    "sequence": 1003,
+    "universalCertified": false
+  },
+  "competitiveScore": "PROVISIONAL",
+  "universalCertified": false
+}
