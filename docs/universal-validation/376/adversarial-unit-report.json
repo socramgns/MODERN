@@ -1,0 +1,28 @@
+{
+  "schema": "ygo-adversarial-model-tests/v1",
+  "pass": true,
+  "checks": [
+    "The complete declared tree maximizes own actions against minimizing rival responses",
+    "A principal line is independently replayed and altered metrics or captions are rejected",
+    "Identical native-shaped queries do not merge distinct hidden response histories",
+    "Node and response limits leave unknown children and never assert a minimax value bound",
+    "Incomplete enumerations and pending-frontier limits cannot become exhaustive trees",
+    "Native rejection of one exact response excludes only that illegal branch",
+    "Script failures are unknown outcomes, not favorable rival omissions",
+    "Unsupported prompts return an explicit gap without fabricated principal lines",
+    "Every result requires a fully declared rival and one-own-turn horizon",
+    "Early rejected requests retain JSON-safe scope and their original status",
+    "A pass-only optimum is freshly verified without inventing a displayed combo",
+    "An incomplete pass-only observation cannot be labelled a completed optimum",
+    "Native loss is ranked below a surviving branch even when its observed damage is larger",
+    "Cancelling after native exploration discards all principal lines",
+    "A clock budget stops exploration with no guarantee",
+    "Fresh principal replay failure prevents publication and retains its explicit error"
+  ],
+  "modelRuntimeInjected": true,
+  "nativeRulesTested": false,
+  "packagedHtmlTested": false,
+  "moduleSha256": "6e401233ef37fd54e1224e317d1c5ad0744491169411c76b8b02027d1ebd39ed",
+  "testSha256": "915f67d00d1cb3ad900cee98c93299d3765771f7011239e75a2e8c847af9917a",
+  "universalCertified": false
+}

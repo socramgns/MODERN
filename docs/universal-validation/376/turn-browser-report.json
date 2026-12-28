@@ -1,0 +1,889 @@
+{
+  "schema": "ygo-native-turn-browser/v1",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Native capabilities explicitly offer first and second perspectives",
+      "pass": true
+    },
+    {
+      "name": "New turn controls stay under the closed tools panel",
+      "pass": true
+    },
+    {
+      "name": "The visible starting hand stays at five when choosing second",
+      "pass": true
+    },
+    {
+      "name": "Second-player search returns fresh verified native plays",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "status": "VERIFIED_LIMITED_LINES",
+        "count": 4,
+        "issues": [],
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": false,
+          "exploredFrontierExhausted": false,
+          "stopReasons": [
+            "max-responses",
+            "max-ms-search"
+          ],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        },
+        "scope": {
+          "schema": "ygo-universal-core-search/v1",
+          "format": "tcg",
+          "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+          "nativeRuleFlags": [
+            "MODE_MR5",
+            "TCG_SEGOC_NONPUBLIC",
+            "TCG_SEGOC_FIRSTTRIGGER"
+          ],
+          "technicalPoolMask": 2,
+          "technicalPoolSource": "PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+          "perspective": 1,
+          "goingSecond": true,
+          "ownTurns": 1,
+          "lastOwnTurnNumber": 2,
+          "firstOwnTurnOnly": true,
+          "firstOwnTurnNumber": 2,
+          "opponent": "EMPTY_HAND_FIELD_AND_DECK",
+          "opponentPolicy": "pass-optional",
+          "opponentInformation": "EXPLICIT_EMPTY_PRACTICE_OPPONENT",
+          "opponentDrawPerTurn": 0,
+          "opponentDrawSuppression": "EMPTY_PRACTICE_OPPONENT_ONLY",
+          "openingHandSize": 5,
+          "ownFirstTurnDrawExpected": 1,
+          "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+          "warmupPolicy": "PASS_FIRST_OPPONENT_TURN_THROUGH_NATIVE_TRANSITIONS",
+          "opponentChoicesConditionResults": false,
+          "adversarialRobustnessProven": false,
+          "legacyOpponentPolicy": "PASS",
+          "explicitNativePolicyOverridesLegacy": false,
+          "officialPoolVerified": false,
+          "officialLegalityCertified": false,
+          "competitiveScore": "PROVISIONAL",
+          "firstOwnTurn": 2,
+          "horizon": "FIRST_OWN_TURN_BOUNDARY_OBSERVATION",
+          "goal": "damage",
+          "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+          "conditionalOnOpponentChoices": false,
+          "assumptions": [
+            "Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.",
+            "A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.",
+            "Ranking compares observed resources or damage among discovered verified lines only.",
+            "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays.",
+            "The native first player passes phases and both players decline optional effects during the recorded first-turn warmup; forced choices remain unsupported. The second-player draw is performed by the native core."
+          ],
+          "meaningfulPlayRequired": true,
+          "maxResults": 5,
+          "competitiveProvisional": true,
+          "timing": "maxMs bounds exploration; fresh replay of up to five selected lines is additional.",
+          "automaticallyUpdatedRules": false
+        },
+        "stats": {
+          "nodes": 167,
+          "enqueued": 281,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 26,
+          "skippedNoPlayOutcomes": 8,
+          "presentationDuplicates": 14,
+          "verifiedLines": 4,
+          "replayRejectedLines": 0,
+          "elapsedMs": 15504,
+          "verificationMs": 1377
+        }
+      }
+    },
+    {
+      "name": "Recorded native warmup draws Gemini Elf from the real remaining deck",
+      "pass": true,
+      "detail": {
+        "perspective": 1,
+        "firstOwnTurn": 2,
+        "warmup": true,
+        "draw": true,
+        "frame": 2,
+        "lastTurn": 3
+      }
+    },
+    {
+      "name": "Replay shows native player one as the user with six cards",
+      "pass": true,
+      "detail": {
+        "perspective": "1",
+        "own": "Mano: 6 · Cementerio: 0 · Destierro: 0",
+        "ownController": "1",
+        "rivalController": "0",
+        "caption": "Paso 2/12 · Tú: Pasar sin encadenar · turno 2 · Tu turno · Robo: Gemini Elf",
+        "fakeUid": false
+      }
+    },
+    {
+      "name": "Replay captions identify the real draw and turn",
+      "pass": true,
+      "detail": "Paso 2/12 · Tú: Pasar sin encadenar · turno 2 · Tu turno · Robo: Gemini Elf"
+    },
+    {
+      "name": "The whole second-player line receives another fresh native replay",
+      "pass": true
+    },
+    {
+      "name": "Changing the turn selection immediately clears old videos and results",
+      "pass": true
+    },
+    {
+      "name": "Opponent exploration refuses an undeclared rival",
+      "pass": true
+    },
+    {
+      "name": "Both complete physical deck and hand declarations reach the native input",
+      "pass": true
+    },
+    {
+      "name": "Declared-rival scenarios are verified and explicitly conditional",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "status": "VERIFIED_LIMITED_LINES",
+        "count": 5,
+        "scope": {
+          "schema": "ygo-universal-core-search/v1",
+          "format": "tcg",
+          "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+          "nativeRuleFlags": [
+            "MODE_MR5",
+            "TCG_SEGOC_NONPUBLIC",
+            "TCG_SEGOC_FIRSTTRIGGER"
+          ],
+          "technicalPoolMask": 2,
+          "technicalPoolSource": "PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+          "perspective": 0,
+          "goingSecond": false,
+          "ownTurns": 1,
+          "lastOwnTurnNumber": 1,
+          "firstOwnTurnOnly": true,
+          "firstOwnTurnNumber": 1,
+          "opponent": "DECLARED_DECK_HAND_AND_ORDER",
+          "opponentPolicy": "explore-declared",
+          "opponentInformation": "EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION",
+          "opponentDrawPerTurn": 1,
+          "opponentDrawSuppression": null,
+          "openingHandSize": 5,
+          "ownFirstTurnDrawExpected": 0,
+          "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+          "warmupPolicy": "NOT_REQUIRED",
+          "opponentChoicesConditionResults": true,
+          "adversarialRobustnessProven": false,
+          "legacyOpponentPolicy": "ASH_EXPLICIT",
+          "explicitNativePolicyOverridesLegacy": true,
+          "officialPoolVerified": false,
+          "officialLegalityCertified": false,
+          "competitiveScore": "PROVISIONAL",
+          "firstOwnTurn": 1,
+          "horizon": "FIRST_OWN_TURN_BOUNDARY_OBSERVATION",
+          "goal": "resources",
+          "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+          "conditionalOnOpponentChoices": true,
+          "assumptions": [
+            "Each line is conditional on the shown decisions of the declared opponent; exploration is not adversarial minimax.",
+            "A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.",
+            "Ranking compares observed resources or damage among discovered verified lines only.",
+            "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays."
+          ],
+          "meaningfulPlayRequired": true,
+          "maxResults": 5,
+          "competitiveProvisional": true,
+          "timing": "maxMs bounds exploration; fresh replay of up to five selected lines is additional.",
+          "automaticallyUpdatedRules": false
+        },
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": false,
+          "exploredFrontierExhausted": false,
+          "stopReasons": [
+            "max-ms-search"
+          ],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        }
+      }
+    },
+    {
+      "name": "Native core actually offers Ash Blossom in the shown opponent hand",
+      "pass": true,
+      "detail": {
+        "found": true,
+        "index": 0,
+        "step": 3
+      }
+    },
+    {
+      "name": "Video warns when the declared rival passed an available Ash response",
+      "pass": true,
+      "detail": "Paso 3/8 · Rival: Pasar sin encadenar · podía responder con Ash Blossom & Joyous Spring · turno 1 · Tu turno"
+    },
+    {
+      "name": "Changing rival policy clears conditional results",
+      "pass": true
+    },
+    {
+      "name": "Native capabilities expose the tested one-to-three-own-turn range",
+      "pass": true
+    },
+    {
+      "name": "The horizon selector stays inside the tools panel",
+      "pass": true
+    },
+    {
+      "name": "The actual two-own-turn selector reaches native scenario input",
+      "pass": true
+    },
+    {
+      "name": "The packaged HTML finds fresh verified plays over two own turns",
+      "pass": true,
+      "detail": {
+        "pass": true,
+        "status": "VERIFIED_LIMITED_LINES",
+        "count": 5,
+        "scope": {
+          "schema": "ygo-universal-core-search/v1",
+          "format": "tcg",
+          "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+          "nativeRuleFlags": [
+            "MODE_MR5",
+            "TCG_SEGOC_NONPUBLIC",
+            "TCG_SEGOC_FIRSTTRIGGER"
+          ],
+          "technicalPoolMask": 2,
+          "technicalPoolSource": "PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+          "perspective": 1,
+          "goingSecond": true,
+          "ownTurns": 2,
+          "nominalLastOwnTurnNumber": 4,
+          "firstOwnTurnOnly": false,
+          "firstOwnTurnNumber": 2,
+          "opponent": "DECLARED_DECK_HAND_AND_ORDER",
+          "opponentPolicy": "pass-optional",
+          "opponentInformation": "EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION",
+          "opponentDrawPerTurn": 1,
+          "opponentDrawSuppression": null,
+          "openingHandSize": 5,
+          "ownFirstTurnDrawExpected": 1,
+          "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+          "warmupPolicy": "PASS_FIRST_OPPONENT_TURN_THROUGH_NATIVE_TRANSITIONS",
+          "opponentChoicesConditionResults": false,
+          "adversarialRobustnessProven": false,
+          "legacyOpponentPolicy": "ASH_EXPLICIT",
+          "explicitNativePolicyOverridesLegacy": true,
+          "officialPoolVerified": false,
+          "officialLegalityCertified": false,
+          "competitiveScore": "PROVISIONAL",
+          "firstOwnTurn": 2,
+          "lastOwnTurnNumber": 4,
+          "horizon": "OWN_TURNS_BOUNDARY_OBSERVATION",
+          "goal": "resources",
+          "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+          "conditionalOnOpponentChoices": false,
+          "assumptions": [
+            "Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.",
+            "A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.",
+            "Ranking compares observed resources or damage among discovered verified lines only.",
+            "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays.",
+            "The native first player passes phases and both players decline optional effects during the recorded first-turn warmup; forced choices remain unsupported. The second-player draw is performed by the native core."
+          ],
+          "meaningfulPlayRequired": true,
+          "maxResults": 5,
+          "competitiveProvisional": true,
+          "timing": "maxMs bounds exploration; fresh replay of up to five selected lines is additional.",
+          "turnCounting": "NATIVE_NEW_TURN_MESSAGES_PER_PLAYER",
+          "observedLastOwnTurnNumbers": [
+            4
+          ],
+          "automaticallyUpdatedRules": false
+        },
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": false,
+          "exploredFrontierExhausted": false,
+          "stopReasons": [
+            "max-ms-search"
+          ],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        },
+        "stats": {
+          "nodes": 126,
+          "enqueued": 227,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 17,
+          "skippedNoPlayOutcomes": 7,
+          "presentationDuplicates": 0,
+          "verifiedLines": 5,
+          "replayRejectedLines": 0,
+          "elapsedMs": 22481,
+          "verificationMs": 2104
+        }
+      }
+    },
+    {
+      "name": "The two-own-turn horizon follows actual native NEW_TURN messages",
+      "pass": true,
+      "detail": {
+        "perspective": 1,
+        "ownTurns": 2,
+        "clock": "NATIVE_NEW_TURN_MESSAGES_PER_PLAYER",
+        "first": 2,
+        "last": 4,
+        "observed": 2,
+        "ownStarts": [
+          {
+            "player": 1,
+            "number": 2
+          },
+          {
+            "player": 1,
+            "number": 4
+          }
+        ],
+        "drawCount": 2,
+        "lastTurn": 5,
+        "lastController": 0,
+        "terminal": "OWN_TURNS_BOUNDARY_OBSERVATION",
+        "lineDiagnostics": [
+          {
+            "responses": 20,
+            "frames": 21,
+            "ownResponses": [
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 0,
+                  "index": 0,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 18,
+                "response": {
+                  "places": [
+                    {
+                      "location": 4,
+                      "player": 1,
+                      "sequence": 0
+                    }
+                  ],
+                  "type": 10
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 7,
+                  "index": null,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 7,
+                  "index": null,
+                  "type": 1
+                }
+              }
+            ],
+            "rendererGameplayActions": 1
+          },
+          {
+            "responses": 18,
+            "frames": 19,
+            "ownResponses": [
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 3,
+                  "index": 0,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 18,
+                "response": {
+                  "places": [
+                    {
+                      "location": 4,
+                      "player": 1,
+                      "sequence": 0
+                    }
+                  ],
+                  "type": 10
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 7,
+                  "index": null,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 7,
+                  "index": null,
+                  "type": 1
+                }
+              }
+            ],
+            "rendererGameplayActions": 1
+          },
+          {
+            "responses": 18,
+            "frames": 19,
+            "ownResponses": [
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 4,
+                  "index": 0,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 18,
+                "response": {
+                  "places": [
+                    {
+                      "location": 8,
+                      "player": 1,
+                      "sequence": 0
+                    }
+                  ],
+                  "type": 10
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 7,
+                  "index": null,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 7,
+                  "index": null,
+                  "type": 1
+                }
+              }
+            ],
+            "rendererGameplayActions": 1
+          },
+          {
+            "responses": 21,
+            "frames": 22,
+            "ownResponses": [
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 5,
+                  "index": 0,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 18,
+                "response": {
+                  "places": [
+                    {
+                      "location": 8,
+                      "player": 1,
+                      "sequence": 0
+                    }
+                  ],
+                  "type": 10
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 7,
+                  "index": null,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 7,
+                  "index": null,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 15,
+                "response": {
+                  "indicies": [
+                    0
+                  ],
+                  "type": 5
+                }
+              }
+            ],
+            "rendererGameplayActions": 1
+          },
+          {
+            "responses": 21,
+            "frames": 22,
+            "ownResponses": [
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 5,
+                  "index": 0,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 18,
+                "response": {
+                  "places": [
+                    {
+                      "location": 8,
+                      "player": 1,
+                      "sequence": 0
+                    }
+                  ],
+                  "type": 10
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 7,
+                  "index": null,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 16,
+                "response": {
+                  "index": null,
+                  "type": 8
+                }
+              },
+              {
+                "prompt": 11,
+                "response": {
+                  "action": 7,
+                  "index": null,
+                  "type": 1
+                }
+              },
+              {
+                "prompt": 15,
+                "response": {
+                  "indicies": [
+                    1
+                  ],
+                  "type": 5
+                }
+              }
+            ],
+            "rendererGameplayActions": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "The two-own-turn line receives another fresh native replay",
+      "pass": true
+    },
+    {
+      "name": "Two-own-turn videos render in the original combo container",
+      "pass": true
+    },
+    {
+      "name": "Changing the horizon clears all old native results and videos",
+      "pass": true
+    },
+    {
+      "name": "No uncaught page errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "pageErrors": [],
+  "html": "dist/Analizador_YuGiOh_Desarrollo_376_final.html",
+  "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+  "nativeEngineMocked": false,
+  "externalNetworkAllowed": false,
+  "fileModeVerified": false,
+  "deliveryMode": "LOCALHOST_HTTP",
+  "physicalDeviceTest": false,
+  "screenReaderTest": false
+}

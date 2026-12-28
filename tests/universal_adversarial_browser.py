@@ -125,6 +125,18 @@ def main(html, fixture_path, report_path):
                 check('The UI explains scoped completion and explicitly declared information',
                       'Se completó el árbol' in text and 'información oculta' in text)
 
+                page.evaluate('''()=>{const goal=document.getElementById('ygoUniversalGoal');goal.value='damage';goal.dispatchEvent(new Event('change',{bubbles:true}));}''')
+                page.locator('.main-calc-pad button.calc').click()
+                page.wait_for_function('!YGOUniversalDeckEntry.isBusy && YGOUniversalDeckEntry.report().last!==null')
+                main_entry = page.evaluate('YGOUniversalDeckEntry.report().last')
+                observations['actualCalculateEntry'] = main_entry
+                check('The original CALCULAR button routes its declared adversarial mode with an explicit budget',
+                      main_entry['scope']['analysisMode'] == 'DECLARED_FINITE_MINIMAX'
+                      and main_entry['selection']['mode'] == 'DECLARED_OPENING_AND_ORDER'
+                      and main_entry['limits']['maxMs'] == 14000 and main_entry['lineCount'] <= 1, main_entry)
+                check('CALCULAR preserves the original hand and physical order in adversarial mode',
+                      page.evaluate('JSON.stringify(YGOComboWorkbench.nativeInput())===adversarialOriginalInput'))
+
                 partial_limits = dict(limits, maxNodes=1)
                 partial = page.evaluate('async limits=>YGOUniversalWorkbench.run({goal:"damage",limits})', partial_limits)
                 observations['truncatedAnalysis'] = partial

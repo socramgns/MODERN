@@ -1,0 +1,80 @@
+{
+  "schema": "ygo-native-horizon-tests/v1",
+  "pass": true,
+  "checks": [
+    "Two own turns preserve a continuous effect, draw the actual next card and pay its native upkeep",
+    "Changing the bound multi-turn horizon or an intermediate opponent policy marker is rejected",
+    "Starting second spans native turns two and four with two actual owner draws",
+    "Three own turns execute Gold Sarcophagus recovery on the second later native Standby Phase",
+    "Declared rival normal summons are real branches during the intermediate opponent turn",
+    "Native draws and a mandatory hand-limit discard alone are not recommended as a play",
+    "Two declared forty-card decks retain useful plays across native turns two and four",
+    "A declared forty-card alias deck explores both Melody targets without starving sibling selections"
+  ],
+  "binding": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+    "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+  },
+  "assetManifestSha256": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+  "cardDataCommit": "b8268f3d719c358f7151892afddce82fb24a86a7",
+  "searchSourceSha256": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
+  "testSourceSha256": "be2f1c04cfc26bb2e33ed1dae7942f20edefc8c662b1fea366dda8437424b3a6",
+  "freshFactories": 42,
+  "nativeEngineMocked": false,
+  "protocolFixturesAreTournamentDecks": false,
+  "observations": {
+    "delayedRecovery": {
+      "boundedSearchReturnedRecoveryLine": true,
+      "searchStopReasons": [
+        "max-ms-search"
+      ],
+      "searchNodes": 349,
+      "explicitNativePathVerified": true
+    },
+    "mandatoryDiscardWithoutGameplay": {
+      "nativeDraws": 2,
+      "nativeDiscardPrompts": 1,
+      "handAfterDiscard": 6,
+      "graveyardAfterDiscard": 1,
+      "searchSkippedOutcomes": 110,
+      "recommendedLines": 0,
+      "explicitNativePathVerified": true
+    },
+    "declaredFortyCardHorizon": {
+      "physicalDeckSizes": [
+        40,
+        40
+      ],
+      "openingSizes": [
+        5,
+        5
+      ],
+      "remainingSizes": [
+        35,
+        35
+      ],
+      "lines": 5,
+      "nodes": 103,
+      "stopReasons": [
+        "max-ms-search"
+      ],
+      "firstOwnTurn": 2,
+      "lastOwnTurn": 4
+    },
+    "declaredMelodyTargets": {
+      "physicalOpeningId": 48800176,
+      "discardCostVerified": true,
+      "searchedPhysicalAlternativeCopies": 2,
+      "lines": 5,
+      "nodes": 137,
+      "stopReasons": [
+        "max-ms-search"
+      ]
+    }
+  },
+  "scenarioFilter": null
+}

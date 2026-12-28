@@ -1,0 +1,81 @@
+{
+  "schema": "ygo-native-history-native-tests/v1",
+  "pass": true,
+  "checks": [
+    "A verified native rival normal summon remains on the field when the second player starts searching",
+    "Later verified histories continue from the next real own turn and preserve both native fields",
+    "Two own turns from a verified prior field follow native turns two and four",
+    "A normal summon spent in the recorded own turn cannot be used again after resuming",
+    "An activated once-per-turn Spellbook restriction survives full native history reconstruction",
+    "A resumed native YESNO response type three pays Messenger upkeep and is a genuine continuation",
+    "Continuation damage and LP reduction exclude the damage already present in verified history",
+    "Changed native costs, prior fields, resource bindings and initial physical cards are rejected",
+    "A changed recorded response or transcript descriptor cannot masquerade as a verified continuation"
+  ],
+  "observations": {
+    "rivalTurn": {
+      "nativeSummonVerified": true,
+      "resumeTurn": 2,
+      "opponentMonster": 69140098,
+      "lines": 2,
+      "historyResponses": 10,
+      "nodes": 147,
+      "stopReasons": [
+        "max-ms-search"
+      ]
+    },
+    "laterHistory": {
+      "resumeTurn": 3,
+      "firstOwnTurn": 4,
+      "lastOwnTurn": 4,
+      "terminalTurn": 5
+    },
+    "spentNormalSummon": {
+      "nativeNormalSummonAlreadyUsed": true,
+      "remainingPhysicalMonster": 69140098,
+      "recommendedLines": 0,
+      "skippedTerminalOutcomes": 1
+    },
+    "oncePerTurnEffect": {
+      "card": 89739383,
+      "activationInHistory": true,
+      "secondCopyInHand": true,
+      "reofferedInSameNativeTurn": false
+    },
+    "messengerUpkeep": {
+      "nativePrompt": 13,
+      "responseType": 3,
+      "historyLP": 8000,
+      "continuationLP": 7900,
+      "continuousEffectStillPresent": true
+    },
+    "damageBaseline": {
+      "historyOpponentLP": 7800,
+      "finalOpponentLP": 7600,
+      "totalNativeDamage": 400,
+      "recommendedContinuationDamage": 200,
+      "recommendedContinuationLPReduction": 200
+    }
+  },
+  "binding": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+    "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+  },
+  "assetManifestSha256": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+  "moduleSources": {
+    "universal-core-history.js": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+    "universal-core-search.js": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
+    "universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6"
+  },
+  "testSourceSha256": "29d025218c8fe8ab23258a54f936c0b02727f8c06b55552d8567438dfe5f0998",
+  "freshFactories": 62,
+  "nativeEngineMocked": false,
+  "fixturesAreTournamentDecks": false,
+  "universalCertified": false,
+  "globalOptimalityProven": false,
+  "scenarioFilter": null
+}

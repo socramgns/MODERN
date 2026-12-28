@@ -6,15 +6,24 @@ de producción sin cambiar el núcleo ni las posiciones visuales.
 
 ## Evidencia actual
 
-El workflow ya está desplegado en `master`. La revisión remota observada para
-la entrega 37.5 es **1005**, commit
-`a99a368b1db5100a1afd31924bd9b50e54fe2379`, con BabelCDB
-`9dca79decba18fb0cdd1fa036867945b6a5c915e` y CardScripts
-`247f3ba97eb1e163a64d8cb7c45262254b7db6a2`.
-La [evidencia de 1005](universal-validation/native-feed-1005-publication.json)
-registra manifiesto, fuentes, todos los objetos ajenos preservados y ejecuciones
-programadas reales. El HTML final 37.5 instaló 1005 por HTTPS y completó 21
-comprobaciones con proveedor, TLS y core reales, análisis, vídeos y restauración.
+El workflow está desplegado en `master`. La referencia inmutable usada para
+construir 37.6 es **1005**, commit
+`a99a368b1db5100a1afd31924bd9b50e54fe2379`, conservada en el
+[recibo de construcción actual](universal-validation/native-feed-build-reference.json).
+Después se observó **1006**, commit
+`32e3e3dbce60d89efe74b63121bb6d9d54163e1a`, con BabelCDB
+`16eb696437fafa64de5c35b9149ca74fa2f6a4ad` y CardScripts
+`ca76cb2d7c7cffb886d6dea1548a34129e9cb8c4`. La
+[evidencia de 1006](universal-validation/native-feed-1006-publication.json)
+verifica todos los objetos ajenos a las reglas preservados y la instalación
+HTTPS en el HTML 37.6, con 21 comprobaciones de proveedor, TLS y core reales,
+análisis, vídeos y restauración. Sus bytes no se reconstruyeron para recibir
+ese paquete.
+
+La entrega histórica 37.5 instaló **1005** y completó 21 comprobaciones con
+proveedor, TLS y core reales, análisis, vídeos y restauración. La
+[evidencia de 1005](universal-validation/native-feed-1005-publication.json)
+conserva su manifiesto, fuentes, objetos ajenos preservados y ejecuciones reales.
 Sus bytes no se reconstruyeron para recibir ese paquete.
 
 La publicación histórica **1003**, commit
@@ -25,17 +34,17 @@ Su entrega HTML anterior instaló 1003 y pasó 21 comprobaciones HTTPS con anál
 y reproducción nativos. Esa evidencia no se atribuye al nuevo HTML por compartir
 módulos o fuentes.
 
-La evidencia utilizada al construir el HTML conserva la revisión real **1002**,
+La evidencia histórica de construcción conserva la revisión real **1002**,
 commit `eb9974022b5cdee82ea92a86cf1c6c1251ce02b8`, con BabelCDB
 `7511a6c94794fb69d437744ee98af42a852ce138` y CardScripts
 `3dd70f62b68c186db693a0e98f73f786abfd95f9`. El
-[recibo de construcción](universal-validation/native-feed-current-publication.json)
+[recibo histórico](universal-validation/native-feed-current-publication.json)
 registra manifiesto, fuentes, cuatro verificaciones del productor, tres casos
 nativos y tres reproducciones nuevas, además de los objetos preservados del
 programa estable. El paquete tiene 24.574 entradas utilizables y 23.085 Lua;
 estos conteos no miden efectos comprobados.
 
-El [informe HTTPS del HTML final](universal-validation/rules-live-report.json)
+El [informe HTTPS del HTML final](universal-validation/376/rules-live-report.json)
 identifica la secuencia y el archivo comprobados mediante su propio hash. Incluye
 el bloqueo de solicitudes automáticas cuando se desactiva la opción general,
 la instalación manual, el análisis nativo, las reproducciones y la restauración.
@@ -84,7 +93,7 @@ equivale a una ejecución de GitHub Actions.
    nativos con motores nuevos. Una alteración Lua con hashes coherentes que
    cambia la recuperación de Upstart es rechazada por la prueba funcional.
    El productor desplegado conserva sus tres escenarios genéricos y cuatro
-   adicionales de perspectiva. El consumidor 37.5 añade dos escenarios OCG y
+   adicionales de perspectiva. El consumidor desde 37.5 añade dos escenarios OCG y
    dos reproducciones nuevas a los tres originales antes de activar un paquete;
    esa ampliación no cambia el productor fijado ni certifica todos los formatos.
 6. El publicador verifica el informe ligado a esos mismos bytes, conserva el
@@ -143,6 +152,11 @@ Ejecuciones reales con conclusión `success`:
   creada 2026-12-27 a las 06:03:22 UTC, terminada a las 06:04:36; mismo commit regular.
 - [Programada 52117039256](https://github.com/socramgns/MODERN/actions/runs/52117039256),
   creada 2026-12-27 a las 13:40:13 UTC, terminada a las 13:41:15; mismo commit regular.
+
+- [Programada 52181311625](https://github.com/socramgns/MODERN/actions/runs/52181311625),
+  creada 2026-12-27 a las 22:28:57 UTC y terminada a las 22:30:10 con
+  conclusión `success` desde el mismo workflow regular. Su publicación 1006
+  se conserva separada de la referencia usada para construir el HTML.
 
 El cron habitual es `23 */6 * * *`. El cron temporal de arranque se retiró en
 `76c63ed1fdf0321403c013b4ddac30b12cbdcefe`, ya publicado en `master`, sin cambiar

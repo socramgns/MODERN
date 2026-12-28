@@ -50,6 +50,7 @@ LOCAL_SOURCES = (
     "src/app/combo-workbench.js",
     "src/app/universal-core-format-probe.js",
     "src/app/universal-core-adversarial.js",
+    "docs/universal-validation/native-feed-build-reference.json",
 )
 
 

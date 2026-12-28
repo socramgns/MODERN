@@ -80,7 +80,9 @@ def build(base, packs, output, source_archive=None):
             entry = source_entries.get('integration/' + name)
             if not entry or entry['sha256'] != digest((ROOT / name).read_bytes()):
                 raise ValueError('Corresponding integration source is stale: ' + name)
-    feed_path = ROOT / 'docs/universal-validation/native-feed-current-publication.json'
+    feed_path = ROOT / 'docs/universal-validation/native-feed-build-reference.json'
+    if not feed_path.is_file():
+        feed_path = ROOT / 'docs/universal-validation/native-feed-current-publication.json'
     if not feed_path.is_file():
         feed_path = ROOT / 'docs/universal-validation/native-feed-1001-publication.json'
     feed = json.loads(feed_path.read_bytes()) if feed_path.is_file() else None
@@ -117,6 +119,8 @@ def build(base, packs, output, source_archive=None):
                    'automaticRuleUpdates': 'COORDINATED_CATALOGUE_DATA_AND_LUA_FROM_FIXED_FEED',
                    'nativeRulesFeedPublished': feed_verified,
                    'nativeRulesFeedCommitAtBuild': feed['commit'] if feed_verified else None,
+                   'nativeRulesFeedSequenceAtBuild': feed.get('sequence') if feed_verified else None,
+                   'nativeRulesFeedEvidenceAtBuild': str(feed_path.relative_to(ROOT)) if feed else None,
                    'nativeRulesScheduledRunVerified': bool(feed_verified and feed.get('githubScheduledRunVerified') is True and any(row.get('event') == 'schedule' and row.get('conclusion') == 'success' for row in feed.get('runs', []))), 'officialPoolVerified': False,
                    'notices': notices, 'correspondingSourceIncluded': archive is not None}
     html = base_bytes.decode()

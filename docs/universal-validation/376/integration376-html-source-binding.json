@@ -1,0 +1,207 @@
+{
+  "schema": "ygo-source-receipt-binding/v1",
+  "scope": "SOURCE_ARCHIVE_AND_ARTIFACT_BYTES_MATCH_BUILT_HTML_RECEIPT_NOT_BROWSER_EXECUTION",
+  "pass": true,
+  "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+  "htmlBytes": 32250286,
+  "buildId": "9091ab8f9bb4431b2d71d2467ecf21e0ae9d37961600fe49d84f51dbbd878f85",
+  "receiptSha256": "d9e1ee7bf1d7217b4191d2adf72025793de4dcb9225e258d3904c1ce261b8e1f",
+  "sourceChecks": [
+    {
+      "source": "src/vendor/ocgcore/sdk.browser.js",
+      "expectedSha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a",
+      "observedSha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-runtime.js",
+      "expectedSha256": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+      "observedSha256": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-decisions.js",
+      "expectedSha256": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+      "observedSha256": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-history.js",
+      "expectedSha256": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+      "observedSha256": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-search.js",
+      "expectedSha256": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
+      "observedSha256": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-adversarial.js",
+      "expectedSha256": "6e401233ef37fd54e1224e317d1c5ad0744491169411c76b8b02027d1ebd39ed",
+      "observedSha256": "6e401233ef37fd54e1224e317d1c5ad0744491169411c76b8b02027d1ebd39ed",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-rules-validation.js",
+      "expectedSha256": "cdf6cb555be587edbe0615fde0049d36b0517d379b516c24ba7aabe0c14d08a5",
+      "observedSha256": "cdf6cb555be587edbe0615fde0049d36b0517d379b516c24ba7aabe0c14d08a5",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-probe.js",
+      "expectedSha256": "91cfbc07014e27964e16e4b614f80210cb87711cc62971f2fdff722165fcd8af",
+      "observedSha256": "91cfbc07014e27964e16e4b614f80210cb87711cc62971f2fdff722165fcd8af",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-format-probe.js",
+      "expectedSha256": "1814f8366b5e72cfd7b7b489309c1d1ded3f44726f050f7ec18404480445e112",
+      "observedSha256": "1814f8366b5e72cfd7b7b489309c1d1ded3f44726f050f7ec18404480445e112",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-scenario.js",
+      "expectedSha256": "6a7eb9d9c737387856b457cd094bca0582833b4bede52531dd234f504782e233",
+      "observedSha256": "6a7eb9d9c737387856b457cd094bca0582833b4bede52531dd234f504782e233",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-core-worker.js",
+      "expectedSha256": "6a02bf906ae77fde9b1c5a7455de2da4ce6f1f90f96aff55eb21fa0e5cc5ce58",
+      "observedSha256": "6a02bf906ae77fde9b1c5a7455de2da4ce6f1f90f96aff55eb21fa0e5cc5ce58",
+      "pass": true
+    },
+    {
+      "source": "src/app/engine-router.js",
+      "expectedSha256": "056882d300f3c933b1029fcb7858c8eb14d4ee7575014f2b78f48dc31cd3ac72",
+      "observedSha256": "056882d300f3c933b1029fcb7858c8eb14d4ee7575014f2b78f48dc31cd3ac72",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-rules-transport.js",
+      "expectedSha256": "98fdb38d4390d521b467f7b2791d4782793156e0913b5cb35c09e66d4ccbd6f5",
+      "observedSha256": "98fdb38d4390d521b467f7b2791d4782793156e0913b5cb35c09e66d4ccbd6f5",
+      "pass": true
+    },
+    {
+      "source": "src/app/native-catalog-projection.js",
+      "expectedSha256": "435a7b519f504d2d1a06c2445a5433afb1d4e44602f269a352d4689fa68a90ab",
+      "observedSha256": "435a7b519f504d2d1a06c2445a5433afb1d4e44602f269a352d4689fa68a90ab",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-backend.js",
+      "expectedSha256": "154ac15a8e7470da8ad35129f6fd7fc6e63613e0b784ab7cdf1b7142c835ec5e",
+      "observedSha256": "154ac15a8e7470da8ad35129f6fd7fc6e63613e0b784ab7cdf1b7142c835ec5e",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-rules-updater.js",
+      "expectedSha256": "496e488bcf4d01853719686f0e578795c8bed0d94e952dee5c02487a2fe6ba7c",
+      "observedSha256": "496e488bcf4d01853719686f0e578795c8bed0d94e952dee5c02487a2fe6ba7c",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-workbench.js",
+      "expectedSha256": "81cccec3df702751f493dd8649cf2c87204e06bf0b4dc579660e465304e056ff",
+      "observedSha256": "81cccec3df702751f493dd8649cf2c87204e06bf0b4dc579660e465304e056ff",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-history-workbench.js",
+      "expectedSha256": "445c881dc55fc763fe119b1b975594fd0be4cca0760d51398ffa16ce8f72e3ee",
+      "observedSha256": "445c881dc55fc763fe119b1b975594fd0be4cca0760d51398ffa16ce8f72e3ee",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-deck-samples.js",
+      "expectedSha256": "70dd24e3b7b425f7592cbbb8c8581734628506f2c0e2da55f54bf03a0558b5d5",
+      "observedSha256": "70dd24e3b7b425f7592cbbb8c8581734628506f2c0e2da55f54bf03a0558b5d5",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-samples-workbench.js",
+      "expectedSha256": "d6d36d42066733db91a04dbbddeeeccf5798ac8fbfd8b27f23ecc2e2aa7acefd",
+      "observedSha256": "d6d36d42066733db91a04dbbddeeeccf5798ac8fbfd8b27f23ecc2e2aa7acefd",
+      "pass": true
+    },
+    {
+      "source": "src/app/reference-view.js",
+      "expectedSha256": "fb4a2d8263785ad7f1a1c13b6e49e55d8d603ac2ac254dee06d5d7417ad61382",
+      "observedSha256": "fb4a2d8263785ad7f1a1c13b6e49e55d8d603ac2ac254dee06d5d7417ad61382",
+      "pass": true
+    },
+    {
+      "source": "src/app/universal-deck-entry.js",
+      "expectedSha256": "2b2711c9ffb49de9d4c9ac7343f74b31d4c7c932fe8ead547a4216df90dbaf75",
+      "observedSha256": "2b2711c9ffb49de9d4c9ac7343f74b31d4c7c932fe8ead547a4216df90dbaf75",
+      "pass": true
+    },
+    {
+      "source": "src/app/update-store.js",
+      "expectedSha256": "a5dee3d915ac27c2b7f42f4af8260c5c01acff3401b44004709f5ce902df5647",
+      "observedSha256": "a5dee3d915ac27c2b7f42f4af8260c5c01acff3401b44004709f5ce902df5647",
+      "pass": true
+    },
+    {
+      "source": "src/app/advanced-workbench.js",
+      "expectedSha256": "ab56019e93210d71a41867d31b1727f5a090edc844e35285bbc6d69554d63bff",
+      "observedSha256": "ab56019e93210d71a41867d31b1727f5a090edc844e35285bbc6d69554d63bff",
+      "pass": true
+    },
+    {
+      "source": "src/app/catalog.js",
+      "expectedSha256": "3234fdb86cb6f8549eb0c9f1e751f13cc6c93374c3ae9452f79597b3528adc31",
+      "observedSha256": "3234fdb86cb6f8549eb0c9f1e751f13cc6c93374c3ae9452f79597b3528adc31",
+      "pass": true
+    },
+    {
+      "source": "src/app/updates.js",
+      "expectedSha256": "ac4669ebedc05458e9b816903ffb3f29ebaa86c24e91107e78aa76d71657d6c1",
+      "observedSha256": "ac4669ebedc05458e9b816903ffb3f29ebaa86c24e91107e78aa76d71657d6c1",
+      "pass": true
+    },
+    {
+      "source": "src/app/combo-workbench.js",
+      "expectedSha256": "d44b8679fb8d80cc9727b01d72926124030f6ec2208c7542926cbf58d5893c33",
+      "observedSha256": "d44b8679fb8d80cc9727b01d72926124030f6ec2208c7542926cbf58d5893c33",
+      "pass": true
+    }
+  ],
+  "artifactChecks": [
+    {
+      "name": "correspondingSource",
+      "path": ".cache/universal/corresponding-source.tar.gz",
+      "expectedSha256": "c5e5a099d58e9a2b52c5bd277ee75b79e0b074be82938a76b44582f8ce282c85",
+      "observedSha256": "c5e5a099d58e9a2b52c5bd277ee75b79e0b074be82938a76b44582f8ce282c85",
+      "pass": true
+    },
+    {
+      "name": "builder",
+      "path": "tools/build_universal_html.py",
+      "expectedSha256": "92f1adb0019c661cc09ceafa2c41e0154592db6847ac0b0b0cc09cb9bb3a23bc",
+      "observedSha256": "92f1adb0019c661cc09ceafa2c41e0154592db6847ac0b0b0cc09cb9bb3a23bc",
+      "pass": true
+    },
+    {
+      "name": "assetManifest",
+      "path": ".cache/universal/manifest.json",
+      "expectedSha256": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+      "observedSha256": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+      "pass": true
+    },
+    {
+      "name": "stableBase",
+      "path": "/workspace/Analizador_YuGiOh_R37.html",
+      "expectedSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+      "observedSha256": "48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53",
+      "pass": true
+    }
+  ],
+  "htmlBytesVerified": true,
+  "htmlVerified": false,
+  "htmlExecutionVerified": false,
+  "universalCertified": false
+}

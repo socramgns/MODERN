@@ -1,0 +1,1392 @@
+{
+  "schema": "ygo-native-integration-source-tests/v2",
+  "pass": true,
+  "scope": "SOURCE_UNIT_MODEL_AND_FIXED_NATIVE_SCENARIOS_NOT_HTML_EXECUTION_OR_UNIVERSAL_CERTIFICATION",
+  "baseReport": "integration376-base-report.json",
+  "unitSuites": [
+    {
+      "test": "tests/catalog_atomic_publication.cjs",
+      "command": [
+        "node",
+        "tests/catalog_atomic_publication.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.125,
+      "stdout": "PASS Preparation is immutable and does not change the active view, metadata or durable record\nPASS Caller CAS precedes promotion and physical alias identity and deck objects survive\nPASS Matching durable payload is fully validated and retains its original checkedAt and history\nPASS Matching hash and binding cannot bless corrupt stored alias metadata\nPASS Source changes invalidate a prepared view even when the row fingerprint is unchanged\nPASS Native-binding-only changes invalidate a prepared view without relying on row hashes\nPASS A racing live publication during storage reads aborts preparation without overwriting it\nPASS A view changed during the validation digest cannot produce a current preparation\nPASS A stale tab cannot prepare over a newer persisted catalogue\nPASS Invalid candidates fail before publication or storage writes\nPASS Discarded, copied and cross-catalogue handles never activate\nPASS Reentrant activation is rejected while the first publication succeeds\nPASS A transient publication failure restores the prior staged view and consumes the handle\n{\"pass\":true,\"checks\":13,\"storageMode\":\"EXPLICIT_MODEL\",\"nativeEngineExecuted\":false}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 13,
+        "storageMode": "EXPLICIT_MODEL",
+        "nativeEngineExecuted": false
+      },
+      "reportedChecks": 13
+    },
+    {
+      "test": "tests/native_catalog_projection.cjs",
+      "command": [
+        "node",
+        "tests/native_catalog_projection.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 3.536,
+      "stdout": "PASS Exact passcodes retain visible names and add primary identities only\nPASS Missing identities remain unresolved and keep historical statistics unchanged\nPASS Unknown source timestamps use zero while checkedAt records the actual check\nPASS Projection content hash is deterministic and bindings are detached copies\nPASS Unsigned setcode words and signed category storage retain exact integer bits\nPASS Inexact race or category projections fail rather than round u64 metadata\nPASS A mismatched native map or selected source cannot supply UI metadata\nPASS Cross-commit source receipts and different native binding are rejected\nPASS Aliases reject new dangling references and cycles, preserving exact base exceptions\nPASS Source changes do not remove base or current physical identities\nPASS Packed scales, race and setcodes must match normalized native data\nPASS Unsafe object keys and malformed check times fail before output\nPASS Actual published 1001 data projects 39 exact primary IDs without adding the new Rush identity\n{\"pass\":true,\"checks\":13,\"scope\":\"METADATA_PROJECTION_AND_REAL_CATALOGUE_CONSUMER\",\"nativeExecutionClaimed\":false}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 13,
+        "scope": "METADATA_PROJECTION_AND_REAL_CATALOGUE_CONSUMER",
+        "nativeExecutionClaimed": false
+      },
+      "reportedChecks": 13
+    },
+    {
+      "test": "tests/native_catalogue_transactions.cjs",
+      "command": [
+        "node",
+        "tests/native_catalogue_transactions.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.045,
+      "stdout": "PASS Pair installation commits both channels by their captured CAS revisions before activation\nPASS A quota failure before paired commit preserves both durable histories and both active views\nPASS A stale catalogue CAS aborts the entire pair without reverting another writer\nPASS A stale native CAS also preserves catalogue history without a partial write\nPASS Failed activation compensates both channels with their exact prior slots and metadata\nPASS A writer after publication blocks all compensation and keeps the unaffected new slot intact\nPASS Reload repairs a mismatched catalogue atomically without rotating the saved native previous slot\nPASS Embedded boot prepares both components and commits the pair before activating sequence zero\nPASS Embedded rollback synchronizes catalogue and retains the attained sequence floor\nPASS Explicit catalogue synchronization retains the native current and previous histories\nPASS Unchanged feed checks repair a stale catalogue through the same preserve-history path\nPASS Stale catalogue assertions reject a candidate before either channel is written\nPASS Restore discards an awaited stale candidate and retries only the current native revision\nPASS Cancellation after the durable pair write compensates both original null slots\nPASS An already matching durable catalogue is not rewritten or rotated during native installation\nPASS Embedded bootstrap quota failure discards preparation and preserves every saved slot\n{\"schema\":\"ygo-native-catalogue-transaction-tests/v1\",\"pass\":true,\"checks\":[{\"name\":\"Pair installation commits both channels by their captured CAS revisions before activation\",\"pass\":true},{\"name\":\"A quota failure before paired commit preserves both durable histories and both active views\",\"pass\":true},{\"name\":\"A stale catalogue CAS aborts the entire pair without reverting another writer\",\"pass\":true},{\"name\":\"A stale native CAS also preserves catalogue history without a partial write\",\"pass\":true},{\"name\":\"Failed activation compensates both channels with their exact prior slots and metadata\",\"pass\":true},{\"name\":\"A writer after publication blocks all compensation and keeps the unaffected new slot intact\",\"pass\":true},{\"name\":\"Reload repairs a mismatched catalogue atomically without rotating the saved native previous slot\",\"pass\":true},{\"name\":\"Embedded boot prepares both components and commits the pair before activating sequence zero\",\"pass\":true},{\"name\":\"Embedded rollback synchronizes catalogue and retains the attained sequence floor\",\"pass\":true},{\"name\":\"Explicit catalogue synchronization retains the native current and previous histories\",\"pass\":true},{\"name\":\"Unchanged feed checks repair a stale catalogue through the same preserve-history path\",\"pass\":true},{\"name\":\"Stale catalogue assertions reject a candidate before either channel is written\",\"pass\":true},{\"name\":\"Restore discards an awaited stale candidate and retries only the current native revision\",\"pass\":true},{\"name\":\"Cancellation after the durable pair write compensates both original null slots\",\"pass\":true},{\"name\":\"An already matching durable catalogue is not rewritten or rotated during native installation\",\"pass\":true},{\"name\":\"Embedded bootstrap quota failure discards preparation and preserves every saved slot\",\"pass\":true}],\"storageMode\":\"EXPLICIT_TWO_CHANNEL_CAS_MODEL\",\"backendMode\":\"EXPLICIT_MODEL\",\"nativeEngineExecuted\":false,\"liveNetworkUsed\":false}\n",
+      "stderr": "",
+      "summary": {
+        "schema": "ygo-native-catalogue-transaction-tests/v1",
+        "pass": true,
+        "checks": [
+          {
+            "name": "Pair installation commits both channels by their captured CAS revisions before activation",
+            "pass": true
+          },
+          {
+            "name": "A quota failure before paired commit preserves both durable histories and both active views",
+            "pass": true
+          },
+          {
+            "name": "A stale catalogue CAS aborts the entire pair without reverting another writer",
+            "pass": true
+          },
+          {
+            "name": "A stale native CAS also preserves catalogue history without a partial write",
+            "pass": true
+          },
+          {
+            "name": "Failed activation compensates both channels with their exact prior slots and metadata",
+            "pass": true
+          },
+          {
+            "name": "A writer after publication blocks all compensation and keeps the unaffected new slot intact",
+            "pass": true
+          },
+          {
+            "name": "Reload repairs a mismatched catalogue atomically without rotating the saved native previous slot",
+            "pass": true
+          },
+          {
+            "name": "Embedded boot prepares both components and commits the pair before activating sequence zero",
+            "pass": true
+          },
+          {
+            "name": "Embedded rollback synchronizes catalogue and retains the attained sequence floor",
+            "pass": true
+          },
+          {
+            "name": "Explicit catalogue synchronization retains the native current and previous histories",
+            "pass": true
+          },
+          {
+            "name": "Unchanged feed checks repair a stale catalogue through the same preserve-history path",
+            "pass": true
+          },
+          {
+            "name": "Stale catalogue assertions reject a candidate before either channel is written",
+            "pass": true
+          },
+          {
+            "name": "Restore discards an awaited stale candidate and retries only the current native revision",
+            "pass": true
+          },
+          {
+            "name": "Cancellation after the durable pair write compensates both original null slots",
+            "pass": true
+          },
+          {
+            "name": "An already matching durable catalogue is not rewritten or rotated during native installation",
+            "pass": true
+          },
+          {
+            "name": "Embedded bootstrap quota failure discards preparation and preserves every saved slot",
+            "pass": true
+          }
+        ],
+        "storageMode": "EXPLICIT_TWO_CHANNEL_CAS_MODEL",
+        "backendMode": "EXPLICIT_MODEL",
+        "nativeEngineExecuted": false,
+        "liveNetworkUsed": false
+      },
+      "reportedChecks": 16
+    },
+    {
+      "test": "tests/native_automatic_preferences.cjs",
+      "command": [
+        "node",
+        "tests/native_automatic_preferences.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.044,
+      "stdout": "PASS A disabled general preference blocks an automatic check before provider access\nPASS An explicit manual check still installs when automatic checking is disabled\nPASS Disabling the general preference during preparation discards the candidate before any write\nPASS Cancellation while reading the general preference wins over a later disabled result\nPASS Unreadable preference state cannot authorize an automatic provider request\n{\"schema\":\"ygo-native-automatic-preference-tests/v1\",\"pass\":true,\"checks\":[\"A disabled general preference blocks an automatic check before provider access\",\"An explicit manual check still installs when automatic checking is disabled\",\"Disabling the general preference during preparation discards the candidate before any write\",\"Cancellation while reading the general preference wins over a later disabled result\",\"Unreadable preference state cannot authorize an automatic provider request\"],\"fixture\":\"Explicit updater/backend/storage models only; no native or provider responses\"}\n",
+      "stderr": "",
+      "summary": {
+        "schema": "ygo-native-automatic-preference-tests/v1",
+        "pass": true,
+        "checks": [
+          "A disabled general preference blocks an automatic check before provider access",
+          "An explicit manual check still installs when automatic checking is disabled",
+          "Disabling the general preference during preparation discards the candidate before any write",
+          "Cancellation while reading the general preference wins over a later disabled result",
+          "Unreadable preference state cannot authorize an automatic provider request"
+        ],
+        "fixture": "Explicit updater/backend/storage models only; no native or provider responses"
+      },
+      "reportedChecks": 5
+    },
+    {
+      "test": "tests/coordinated_catalog_updates.cjs",
+      "command": [
+        "node",
+        "tests/coordinated_catalog_updates.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.064,
+      "stdout": "PASS Manual catalogue checks delegate to the native coordinator without an independent catalogue download\nPASS Preview checks remain previews and never stage a separate catalogue candidate\nPASS The automatic-run flag is forwarded explicitly and does not turn a preview into installation\nPASS Cancellation is relayed to the active native check and stops subsequent components\nPASS The native abort relay is removed before later application work is cancelled\nPASS Cancelling after a successful native operation does not claim the previous pair survived\nPASS Catalogue rollback delegates to native paired rollback instead of the catalogue-only API\nPASS Native publication is exposed and blocks normal backup and format publication\nPASS A previously staged normal catalogue cannot publish over a native publication\nPASS An already busy native updater blocks new general checks before any component starts\nPASS A disabled automatic native update is not recorded as a successful catalogue refresh\nPASS Failure of the native pair remains visible while independent format and HTML checks continue\nPASS Without the coordinated capability the existing catalogue-only path remains available\n{\"schema\":\"ygo-coordinated-catalogue-update-tests/v1\",\"pass\":true,\"checks\":[{\"name\":\"Manual catalogue checks delegate to the native coordinator without an independent catalogue download\",\"pass\":true},{\"name\":\"Preview checks remain previews and never stage a separate catalogue candidate\",\"pass\":true},{\"name\":\"The automatic-run flag is forwarded explicitly and does not turn a preview into installation\",\"pass\":true},{\"name\":\"Cancellation is relayed to the active native check and stops subsequent components\",\"pass\":true},{\"name\":\"The native abort relay is removed before later application work is cancelled\",\"pass\":true},{\"name\":\"Cancelling after a successful native operation does not claim the previous pair survived\",\"pass\":true},{\"name\":\"Catalogue rollback delegates to native paired rollback instead of the catalogue-only API\",\"pass\":true},{\"name\":\"Native publication is exposed and blocks normal backup and format publication\",\"pass\":true},{\"name\":\"A previously staged normal catalogue cannot publish over a native publication\",\"pass\":true},{\"name\":\"An already busy native updater blocks new general checks before any component starts\",\"pass\":true},{\"name\":\"A disabled automatic native update is not recorded as a successful catalogue refresh\",\"pass\":true},{\"name\":\"Failure of the native pair remains visible while independent format and HTML checks continue\",\"pass\":true},{\"name\":\"Without the coordinated capability the existing catalogue-only path remains available\",\"pass\":true}],\"fixture\":\"Shared synthetic coordinator child APIs and in-memory atomic store; native API explicitly modelled\",\"nativeEngineExecuted\":false,\"liveNetworkUsed\":false}\n",
+      "stderr": "",
+      "summary": {
+        "schema": "ygo-coordinated-catalogue-update-tests/v1",
+        "pass": true,
+        "checks": [
+          {
+            "name": "Manual catalogue checks delegate to the native coordinator without an independent catalogue download",
+            "pass": true
+          },
+          {
+            "name": "Preview checks remain previews and never stage a separate catalogue candidate",
+            "pass": true
+          },
+          {
+            "name": "The automatic-run flag is forwarded explicitly and does not turn a preview into installation",
+            "pass": true
+          },
+          {
+            "name": "Cancellation is relayed to the active native check and stops subsequent components",
+            "pass": true
+          },
+          {
+            "name": "The native abort relay is removed before later application work is cancelled",
+            "pass": true
+          },
+          {
+            "name": "Cancelling after a successful native operation does not claim the previous pair survived",
+            "pass": true
+          },
+          {
+            "name": "Catalogue rollback delegates to native paired rollback instead of the catalogue-only API",
+            "pass": true
+          },
+          {
+            "name": "Native publication is exposed and blocks normal backup and format publication",
+            "pass": true
+          },
+          {
+            "name": "A previously staged normal catalogue cannot publish over a native publication",
+            "pass": true
+          },
+          {
+            "name": "An already busy native updater blocks new general checks before any component starts",
+            "pass": true
+          },
+          {
+            "name": "A disabled automatic native update is not recorded as a successful catalogue refresh",
+            "pass": true
+          },
+          {
+            "name": "Failure of the native pair remains visible while independent format and HTML checks continue",
+            "pass": true
+          },
+          {
+            "name": "Without the coordinated capability the existing catalogue-only path remains available",
+            "pass": true
+          }
+        ],
+        "fixture": "Shared synthetic coordinator child APIs and in-memory atomic store; native API explicitly modelled",
+        "nativeEngineExecuted": false,
+        "liveNetworkUsed": false
+      },
+      "reportedChecks": 13
+    },
+    {
+      "test": "tests/universal_core_horizon.cjs",
+      "command": [
+        "node",
+        "tests/universal_core_horizon.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.085,
+      "stdout": "PASS Default scenario keeps a single own turn without inventing native turn state\nPASS Scenario maps two and three own turns for both native player indices\nPASS Malformed or unbounded scenario horizons are rejected before native creation\nPASS Default v1 declarations and line shape remain replayable\nPASS Two own turns pass the intermediate native opponent turn explicitly\nPASS Multi-turn budgets scale only unspecified defaults and preserve explicit limits\nPASS Native per-player clocks handle a skipped rival turn and a skipped owner turn\nPASS Three own turns stop after the third selected-player turn\nPASS A selected procedure reaches its multi-turn continuation before exhausting sibling choices\nPASS Multi-turn horizon tampering and contradictory context are rejected\nPASS The intermediate phase-pass label is verified rather than trusted\nPASS Forced intermediate opponent choices remain explicit gaps under pass policy\nPASS Declared exploration enumerates mandatory opponent decisions conditionally\n{\"pass\":true,\"count\":13,\"report\":\"/workspace/MODERN-universal/.cache/universal/horizon-unit-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "count": 13,
+        "report": "/workspace/MODERN-universal/.cache/universal/horizon-unit-report.json"
+      },
+      "reportedChecks": null
+    },
+    {
+      "test": "tests/universal_deck_entry.cjs",
+      "command": [
+        "node",
+        "tests/universal_deck_entry.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.065,
+      "stdout": "PASS Main TCG click uses native workbench, preserves a declared opening and never invokes the original handler\nPASS An empty opening uses the actual sampler control once and records its seed without reimporting the deck\nPASS Five explicit zeros are empty while a partial hand is never replaced by a new sample\nPASS A chosen hand with unknown or incomplete remaining order is retained and never fabricates draws\nPASS Mismatched physical copies are rejected without resampling the declared scenario\nPASS Other formats and unavailable native browsers keep the original handler and legacy APIs intact\nPASS Double clicks cannot start a second search and the existing button label and state are restored\nPASS Changing deck or format while readiness is pending cannot start a different scenario\nPASS Changes during asynchronous fast scoring abort before sampling or native execution\nPASS Explicit cancellation reaches only the main operation native search and rejects its late result\nPASS Context changes during search cancel it and hide the obsolete completion\nPASS Visible second-player, rival-policy and horizon choices reach the workbench unchanged\nPASS The adapter rejects unverified results and never claims a win rate or global best-five guarantee\nPASS Completed main results are marked stale when the visible hand subsequently changes\nPASS A missing fast scorer does not recurse through calculate and a failed scorer does not invent a score\n{\"schema\":\"ygo-universal-deck-entry-model-tests/v1\",\"pass\":true,\"checks\":[{\"name\":\"Main TCG click uses native workbench, preserves a declared opening and never invokes the original handler\",\"pass\":true},{\"name\":\"An empty opening uses the actual sampler control once and records its seed without reimporting the deck\",\"pass\":true},{\"name\":\"Five explicit zeros are empty while a partial hand is never replaced by a new sample\",\"pass\":true},{\"name\":\"A chosen hand with unknown or incomplete remaining order is retained and never fabricates draws\",\"pass\":true},{\"name\":\"Mismatched physical copies are rejected without resampling the declared scenario\",\"pass\":true},{\"name\":\"Other formats and unavailable native browsers keep the original handler and legacy APIs intact\",\"pass\":true},{\"name\":\"Double clicks cannot start a second search and the existing button label and state are restored\",\"pass\":true},{\"name\":\"Changing deck or format while readiness is pending cannot start a different scenario\",\"pass\":true},{\"name\":\"Changes during asynchronous fast scoring abort before sampling or native execution\",\"pass\":true},{\"name\":\"Explicit cancellation reaches only the main operation native search and rejects its late result\",\"pass\":true},{\"name\":\"Context changes during search cancel it and hide the obsolete completion\",\"pass\":true},{\"name\":\"Visible second-player, rival-policy and horizon choices reach the workbench unchanged\",\"pass\":true},{\"name\":\"The adapter rejects unverified results and never claims a win rate or global best-five guarantee\",\"pass\":true},{\"name\":\"Completed main results are marked stale when the visible hand subsequently changes\",\"pass\":true},{\"name\":\"A missing fast scorer does not recurse through calculate and a failed scorer does not invent a score\",\"pass\":true}],\"fixture\":\"Small DOM and child API models; no native engine or browser execution\",\"nativeEngineExecuted\":false}\n",
+      "stderr": "",
+      "summary": {
+        "schema": "ygo-universal-deck-entry-model-tests/v1",
+        "pass": true,
+        "checks": [
+          {
+            "name": "Main TCG click uses native workbench, preserves a declared opening and never invokes the original handler",
+            "pass": true
+          },
+          {
+            "name": "An empty opening uses the actual sampler control once and records its seed without reimporting the deck",
+            "pass": true
+          },
+          {
+            "name": "Five explicit zeros are empty while a partial hand is never replaced by a new sample",
+            "pass": true
+          },
+          {
+            "name": "A chosen hand with unknown or incomplete remaining order is retained and never fabricates draws",
+            "pass": true
+          },
+          {
+            "name": "Mismatched physical copies are rejected without resampling the declared scenario",
+            "pass": true
+          },
+          {
+            "name": "Other formats and unavailable native browsers keep the original handler and legacy APIs intact",
+            "pass": true
+          },
+          {
+            "name": "Double clicks cannot start a second search and the existing button label and state are restored",
+            "pass": true
+          },
+          {
+            "name": "Changing deck or format while readiness is pending cannot start a different scenario",
+            "pass": true
+          },
+          {
+            "name": "Changes during asynchronous fast scoring abort before sampling or native execution",
+            "pass": true
+          },
+          {
+            "name": "Explicit cancellation reaches only the main operation native search and rejects its late result",
+            "pass": true
+          },
+          {
+            "name": "Context changes during search cancel it and hide the obsolete completion",
+            "pass": true
+          },
+          {
+            "name": "Visible second-player, rival-policy and horizon choices reach the workbench unchanged",
+            "pass": true
+          },
+          {
+            "name": "The adapter rejects unverified results and never claims a win rate or global best-five guarantee",
+            "pass": true
+          },
+          {
+            "name": "Completed main results are marked stale when the visible hand subsequently changes",
+            "pass": true
+          },
+          {
+            "name": "A missing fast scorer does not recurse through calculate and a failed scorer does not invent a score",
+            "pass": true
+          }
+        ],
+        "fixture": "Small DOM and child API models; no native engine or browser execution",
+        "nativeEngineExecuted": false
+      },
+      "reportedChecks": 15
+    },
+    {
+      "test": "tests/universal_rules.cjs",
+      "command": [
+        "node",
+        "tests/universal_rules.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 3.006,
+      "stdout": "PASS Real complete data, Lua and source-index pack validates\nPASS Core and SDK changes require a new HTML\nPASS Corrupt compressed data is rejected before Lua parsing\nPASS Unsafe JSON keys and invalid UTF-8 fail closed\nPASS Fixed provider pins all three resources to one immutable commit\nPASS Partial and oversized downloads cannot be installed\nPASS Candidate tampering and immutable manifest drift are rejected\nPASS Release downgrade and same-sequence binding conflict are rejected\nPASS Redirects are never accepted as package provenance\nPASS Unpublished feed returns no available update\nPASS Cancellation returns no candidate or downloaded files\nPASS Preparation and probe complete before durable write and activation\nPASS Native-probe failure leaves memory and persistence unchanged\nPASS Quota failure never activates a prepared worker\nPASS Competing tab write is retained and candidate is discarded\nPASS Activation failure restores exact prior payload, history and metadata\nPASS Failed compensation does not overwrite a later writer\nPASS Rollback retains sequence floor and prevents silent reinstallation\nPASS Another tab rollback cannot lower the durable sequence floor\nPASS Reload repeats preparation instead of trusting a stored pass flag\nPASS Restoration discards an old candidate when another tab replaces its record\nPASS A failed post-preparation storage read disposes the candidate worker\nPASS A stale tab cannot roll back a newly installed durable version\nPASS Settings persist without rotating rule history\nPASS An install preserves another tab latest automatic=false setting\nPASS An automatic run reads current durable settings before any network request\nPASS Busy operation and cancellation cannot commit a prepared candidate\nPASS A new analysis started during preparation postpones publication\nPASS Six-hour scheduler respects connectivity, idle state, settings and closure\n{\"pass\":true,\"count\":29,\"report\":\".cache/universal/rules-unit-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "count": 29,
+        "report": ".cache/universal/rules-unit-report.json"
+      },
+      "reportedChecks": null
+    },
+    {
+      "test": "tests/updates_manager.cjs",
+      "command": [
+        "node",
+        "tests/updates_manager.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.134,
+      "stdout": "{\n  \"schema\": \"ygo-updates-manager-tests/v1\",\n  \"pass\": true,\n  \"total\": 34,\n  \"fixture\": \"Synthetic child APIs and atomic in-memory store; actual transport/SQLite/IDB tested elsewhere\",\n  \"tests\": [\n    {\n      \"name\": \"Ready waits for child initialization and restores preferences without DOM or source calls\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Offline checks and unavailable durable storage retain all live data without network\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Concurrent checks deduplicate one network job and clear busy state\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Active analysis blocks checks, pending installation and rollback publication\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"TTL skips fresh catalogue/application checks and retries after bounded failure backoff\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Future stored clocks cannot suppress update checks indefinitely\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Format failures back off independently and retry at the exact fifteen-minute boundary\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Recent failures suppress all format source work until an explicit forced check\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Future, malformed and absent format attempt clocks cannot suppress retries\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Available catalogue checks download the identified candidate, validate and persist before publication\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Manual candidate staging does not publish until explicitly applied\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Storage failure or invalid downloaded catalogue retains the old catalogue and pending candidate\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Catalogue transport failure still permits independent stale formats and available application\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Format provider failure does not hide an available HTML update\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Cancellation aborts source work, skips later channels and preserves live state\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Settings publish only after durable save and invalid or failed settings keep previous preference\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Exported backup digest covers complete data and tampering is rejected before writes\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Even correctly rehashed backups must pass catalogue, identity, duplicate format and base validation\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Backup size is bounded before parsing or child validation\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Backup import commits all channels atomically before live publication\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Atomic batch failure never exposes any candidate catalogue or format\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Failed live backup publication restores durable previous channels and old live data\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"An initial backup revision conflict writes no import channels and reloads the newer durable settings\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Backup compensation preserves a later tab catalogue and all unchanged imported channels on conflict\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Backup conflict reports incomplete recovery when any current durable component cannot be reloaded\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Overlapping backup imports cannot begin a second durable publication\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Catalogue and format rollback use persisted previous snapshots and honor active checks\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Application downloads return verified inert HTML and leave working state unchanged\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Cancelling a program download signals the transport and suppresses a late verified file\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Cancelling a required program check cannot start the subsequent HTML download\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Cancellation discards late catalogue checks before downloading or publishing their candidate\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Cancellation discards a late catalogue body before it can become pending or active\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Cancelling before a new catalogue commit restores the earlier manually pending candidate\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Cancelled checks retain a committed application receipt flag instead of claiming the old candidate survived\",\n      \"pass\": true\n    }\n  ]\n}\n",
+      "stderr": "",
+      "summary": {
+        "schema": "ygo-updates-manager-tests/v1",
+        "pass": true,
+        "total": 34,
+        "fixture": "Synthetic child APIs and atomic in-memory store; actual transport/SQLite/IDB tested elsewhere",
+        "tests": [
+          {
+            "name": "Ready waits for child initialization and restores preferences without DOM or source calls",
+            "pass": true
+          },
+          {
+            "name": "Offline checks and unavailable durable storage retain all live data without network",
+            "pass": true
+          },
+          {
+            "name": "Concurrent checks deduplicate one network job and clear busy state",
+            "pass": true
+          },
+          {
+            "name": "Active analysis blocks checks, pending installation and rollback publication",
+            "pass": true
+          },
+          {
+            "name": "TTL skips fresh catalogue/application checks and retries after bounded failure backoff",
+            "pass": true
+          },
+          {
+            "name": "Future stored clocks cannot suppress update checks indefinitely",
+            "pass": true
+          },
+          {
+            "name": "Format failures back off independently and retry at the exact fifteen-minute boundary",
+            "pass": true
+          },
+          {
+            "name": "Recent failures suppress all format source work until an explicit forced check",
+            "pass": true
+          },
+          {
+            "name": "Future, malformed and absent format attempt clocks cannot suppress retries",
+            "pass": true
+          },
+          {
+            "name": "Available catalogue checks download the identified candidate, validate and persist before publication",
+            "pass": true
+          },
+          {
+            "name": "Manual candidate staging does not publish until explicitly applied",
+            "pass": true
+          },
+          {
+            "name": "Storage failure or invalid downloaded catalogue retains the old catalogue and pending candidate",
+            "pass": true
+          },
+          {
+            "name": "Catalogue transport failure still permits independent stale formats and available application",
+            "pass": true
+          },
+          {
+            "name": "Format provider failure does not hide an available HTML update",
+            "pass": true
+          },
+          {
+            "name": "Cancellation aborts source work, skips later channels and preserves live state",
+            "pass": true
+          },
+          {
+            "name": "Settings publish only after durable save and invalid or failed settings keep previous preference",
+            "pass": true
+          },
+          {
+            "name": "Exported backup digest covers complete data and tampering is rejected before writes",
+            "pass": true
+          },
+          {
+            "name": "Even correctly rehashed backups must pass catalogue, identity, duplicate format and base validation",
+            "pass": true
+          },
+          {
+            "name": "Backup size is bounded before parsing or child validation",
+            "pass": true
+          },
+          {
+            "name": "Backup import commits all channels atomically before live publication",
+            "pass": true
+          },
+          {
+            "name": "Atomic batch failure never exposes any candidate catalogue or format",
+            "pass": true
+          },
+          {
+            "name": "Failed live backup publication restores durable previous channels and old live data",
+            "pass": true
+          },
+          {
+            "name": "An initial backup revision conflict writes no import channels and reloads the newer durable settings",
+            "pass": true
+          },
+          {
+            "name": "Backup compensation preserves a later tab catalogue and all unchanged imported channels on conflict",
+            "pass": true
+          },
+          {
+            "name": "Backup conflict reports incomplete recovery when any current durable component cannot be reloaded",
+            "pass": true
+          },
+          {
+            "name": "Overlapping backup imports cannot begin a second durable publication",
+            "pass": true
+          },
+          {
+            "name": "Catalogue and format rollback use persisted previous snapshots and honor active checks",
+            "pass": true
+          },
+          {
+            "name": "Application downloads return verified inert HTML and leave working state unchanged",
+            "pass": true
+          },
+          {
+            "name": "Cancelling a program download signals the transport and suppresses a late verified file",
+            "pass": true
+          },
+          {
+            "name": "Cancelling a required program check cannot start the subsequent HTML download",
+            "pass": true
+          },
+          {
+            "name": "Cancellation discards late catalogue checks before downloading or publishing their candidate",
+            "pass": true
+          },
+          {
+            "name": "Cancellation discards a late catalogue body before it can become pending or active",
+            "pass": true
+          },
+          {
+            "name": "Cancelling before a new catalogue commit restores the earlier manually pending candidate",
+            "pass": true
+          },
+          {
+            "name": "Cancelled checks retain a committed application receipt flag instead of claiming the old candidate survived",
+            "pass": true
+          }
+        ]
+      },
+      "reportedChecks": 34
+    },
+    {
+      "test": "tests/catalog_runtime_updates.cjs",
+      "command": [
+        "node",
+        "tests/catalog_runtime_updates.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 1.195,
+      "stdout": "PASS Store reports unavailable IndexedDB and never claims memory durability\nPASS Unknown storage channels are rejected, including malformed format suffixes\nPASS Concurrent store instances preserve serial revisions, last good data and metadata\nPASS Commit promise waits for durable transaction completion and failed writes preserve both slots\nPASS Atomic backup transaction aborts all channels if its second write fails\nPASS Batch caller revisions require the exact channel map and nonnegative safe integers before any write\nPASS Fresh batch expectations commit both channels and return their actual written revisions\nPASS One stale channel aborts the entire batch without changing current, previous, metadata or revision\nPASS A competing commit after history preparation is rejected against the original copied caller map\nPASS Stale compensation cannot overwrite another tab or partially roll back the unaffected channel\nPASS Batches without caller expectations retain serial retry and last good history across instances\nPASS Base snapshot hash retains original byte semantics and exposed rows cannot mutate live state\nPASS New cards, aliases, metadata and indexes appear only after durable catalogue promotion\nPASS Hash tampering, identity removal, unresolved stats substitution and alias cycles never install\nPASS Failed catalogue transaction leaves live arrays, deck metadata and persisted data untouched\nPASS A fresh page restores durable runtime data before catalogue ready resolves\nPASS Corrupt current envelopes recover last good data, while two damaged versions select embedded base\nPASS Valid store envelope with invalid catalogue hash is rejected during startup restoration\nPASS A runtime-added identity later absent upstream survives reopen as unresolved without gaining a profile\nPASS First runtime rollback returns to base, persists across reopen and can select the prior runtime again\nPASS Concurrent catalogue installs serialize validation and preserve the immediately previous version\nPASS A stale second tab cannot overwrite newly added physical identities\nPASS Content-versioned raw fallback requires all double-read receipts and never claims a Git commit\nPASS Atomic null-current base import selects the embedded base rather than resurrecting old history\nPASS A pre-aborted catalogue install leaves both durable slots and active data untouched\nPASS Cancellation during catalogue validation digest prevents a later durable commit\nPASS Cancellation after catalogue durable context read prevents its commit without changing history\nPASS Cancellation after an invoked durable catalogue commit completes publication without an invented rollback\n{\"pass\":true,\"groups\":28,\"scope\":\"Durable protocol fault injection and actual catalogue module; fixture source hashes are synthetic receipts.\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "groups": 28,
+        "scope": "Durable protocol fault injection and actual catalogue module; fixture source hashes are synthetic receipts."
+      },
+      "reportedChecks": null
+    },
+    {
+      "test": "tests/catalog_updater.cjs",
+      "command": [
+        "node",
+        "tests/catalog_updater.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 5.753,
+      "stdout": "PASS vendored package provenance and exact embedded WASM\nPASS immutable GitHub discovery and unchanged commit\nPASS real SQLite addition, exact setcode, precedence, names and unknowns\nPASS HTTP403 raw fallback requires both full matching reads\nPASS raw branch race aborts before candidate publication\nPASS raw fallback unchanged inventory preserves pinned active data\nPASS failed transport, partial body and fixed source guards\nPASS bad SQLite header, truncated pages and corrupt SQLite integrity\nPASS duplicate IDs, missing text and technical column validation\nPASS alias self loops and cross-card cycles rejected\nPASS immutable source receipts, parser digest and validator rejection\nPASS real cached five-CDB snapshot parsed from original bytes\nPASS fresh browser vendor initializes embedded WASM through production catalogue path\nPASS production API transport rejection falls back to two raw reads with fresh embedded parser\nPASS malformed or unsafe successful API responses never downgrade to raw branch reads\nPASS caller cancellation never triggers discovery fallback\nPASS CORS hidden compression headers accept decoded CDB bytes while structure and explicit lengths remain checked\nPASS a cancelled cached raw candidate download returns no payload and preserves the reusable cache\nPASS cancellation during final validation exposes no candidate or fallback cache entry\nPASS cancellation after discovery body completion cannot announce an available version\nPASS cancellation during the final raw inventory digest cannot report unchanged\n{\"pass\":true,\"groups\":21,\"sqliteVersion\":\"SQL.js 1.14.2\",\"realCachedSourceBytes\":true,\"liveNetworkUsed\":false}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "groups": 21,
+        "sqliteVersion": "SQL.js 1.14.2",
+        "realCachedSourceBytes": true,
+        "liveNetworkUsed": false
+      },
+      "reportedChecks": null
+    },
+    {
+      "test": "tests/universal_core_scenario.cjs",
+      "command": [
+        "node",
+        "tests/universal_core_scenario.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.089,
+      "stdout": "PASS Default first-player mapping preserves explicit copies, old flags and deterministic seed\nPASS Starting second maps the owner to native player one and leaves native turn state absent\nPASS The empty practice opponent has explicit draw suppression and no claimed hidden information\nPASS Both fully declared physical decks remain separate even with identical passcodes and hands\nPASS Exploration of rival choices requires a complete declared opponent\nPASS Legacy response presets never silently become a native policy\nPASS A partial opponent declaration is rejected instead of becoming an invented empty deck\nPASS Physical opening and deck order cannot reuse or invent copies\nPASS Rival opening or order errors are attributed to the rival\nPASS Normal construction counts apply to each declared deck\nPASS Copy limits include aliases and all three zones without sharing limits across players\nPASS Tokens, Skills, Extra-deck types and technical-source restrictions are enforced\nPASS Previous fields or history and malformed flags are rejected clearly\nPASS Malformed dependency bindings and nonnumeric quantities fail without invoking any core\nPASS String deck passcodes, cardId and Map resources keep the same physical mapping\nPASS OCG modern uses MR5 without either TCG SEGOC switch and declares only technical availability\nPASS OCG and TCG require their own primary technical source tag for both players and all zones\nPASS OCG keeps physical five-card hands, perspectives, explicit orders and bounded horizons\nPASS OCG requires only its supported flags and cannot enable unrelated formats\nPASS TCG Traditional shares modern native TCG flags while declaring its separate construction restriction model\nPASS Traditional preserves physical declarations for both players and uses the primary TCG technical source\n{\"schema\":\"ygo-native-scenario-tests/v1\",\"pass\":true,\"count\":21,\"checks\":[\"Default first-player mapping preserves explicit copies, old flags and deterministic seed\",\"Starting second maps the owner to native player one and leaves native turn state absent\",\"The empty practice opponent has explicit draw suppression and no claimed hidden information\",\"Both fully declared physical decks remain separate even with identical passcodes and hands\",\"Exploration of rival choices requires a complete declared opponent\",\"Legacy response presets never silently become a native policy\",\"A partial opponent declaration is rejected instead of becoming an invented empty deck\",\"Physical opening and deck order cannot reuse or invent copies\",\"Rival opening or order errors are attributed to the rival\",\"Normal construction counts apply to each declared deck\",\"Copy limits include aliases and all three zones without sharing limits across players\",\"Tokens, Skills, Extra-deck types and technical-source restrictions are enforced\",\"Previous fields or history and malformed flags are rejected clearly\",\"Malformed dependency bindings and nonnumeric quantities fail without invoking any core\",\"String deck passcodes, cardId and Map resources keep the same physical mapping\",\"OCG modern uses MR5 without either TCG SEGOC switch and declares only technical availability\",\"OCG and TCG require their own primary technical source tag for both players and all zones\",\"OCG keeps physical five-card hands, perspectives, explicit orders and bounded horizons\",\"OCG requires only its supported flags and cannot enable unrelated formats\",\"TCG Traditional shares modern native TCG flags while declaring its separate construction restriction model\",\"Traditional preserves physical declarations for both players and uses the primary TCG technical source\"],\"nativeExecutionPerformed\":false}\n",
+      "stderr": "",
+      "summary": {
+        "schema": "ygo-native-scenario-tests/v1",
+        "pass": true,
+        "count": 21,
+        "checks": [
+          "Default first-player mapping preserves explicit copies, old flags and deterministic seed",
+          "Starting second maps the owner to native player one and leaves native turn state absent",
+          "The empty practice opponent has explicit draw suppression and no claimed hidden information",
+          "Both fully declared physical decks remain separate even with identical passcodes and hands",
+          "Exploration of rival choices requires a complete declared opponent",
+          "Legacy response presets never silently become a native policy",
+          "A partial opponent declaration is rejected instead of becoming an invented empty deck",
+          "Physical opening and deck order cannot reuse or invent copies",
+          "Rival opening or order errors are attributed to the rival",
+          "Normal construction counts apply to each declared deck",
+          "Copy limits include aliases and all three zones without sharing limits across players",
+          "Tokens, Skills, Extra-deck types and technical-source restrictions are enforced",
+          "Previous fields or history and malformed flags are rejected clearly",
+          "Malformed dependency bindings and nonnumeric quantities fail without invoking any core",
+          "String deck passcodes, cardId and Map resources keep the same physical mapping",
+          "OCG modern uses MR5 without either TCG SEGOC switch and declares only technical availability",
+          "OCG and TCG require their own primary technical source tag for both players and all zones",
+          "OCG keeps physical five-card hands, perspectives, explicit orders and bounded horizons",
+          "OCG requires only its supported flags and cannot enable unrelated formats",
+          "TCG Traditional shares modern native TCG flags while declaring its separate construction restriction model",
+          "Traditional preserves physical declarations for both players and uses the primary TCG technical source"
+        ],
+        "nativeExecutionPerformed": false
+      },
+      "reportedChecks": 21
+    },
+    {
+      "test": "tests/universal_core_search.cjs",
+      "command": [
+        "node",
+        "tests/universal_core_search.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.073,
+      "stdout": "universal_core_search: prefix-history exploration, fresh replay, explicit gaps/policy/limits and cleanup passed\n",
+      "stderr": ""
+    },
+    {
+      "test": "tests/universal_core_history.cjs",
+      "command": [
+        "node",
+        "tests/universal_core_history.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.142,
+      "stdout": "PASS Exported histories contain the original initial decks and native responses, without synthetic placements\nPASS Preparation independently replays the whole prefix and returns an immutable descriptor\nPASS No transcript success boolean can hide a changed prior field\nPASS Changed prefix responses and forged prior LP are rejected natively\nPASS Different resources or initial physical IDs cannot reuse a native history\nPASS Ended games, artificial placements and malformed clocks are not resumable histories\nPASS Unsafe object keys, cycles and overlarge histories fail before a native instance is created\nPASS A real-shaped rival turn is retained before the selected second-player continuation\nPASS Fresh replay validates the prefix plus every continuation decision\nPASS A history descriptor or prior-decision marker cannot be relabelled after search\nPASS A line without native history cannot be relabelled with a prior-response display offset\nPASS Current-context and final-metric tampering are rejected even with genuine prior evidence\nPASS A prior normal summon remains spent and is not itself a new recommended play\nPASS Continuing from a later rival turn counts the next native own turn instead of the first turn of the game\nPASS Cancellation before history validation creates no native instance\n{\"pass\":true,\"checks\":15,\"report\":\"/workspace/MODERN-universal/.cache/universal/history-unit-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 15,
+        "report": "/workspace/MODERN-universal/.cache/universal/history-unit-report.json"
+      },
+      "reportedChecks": 15
+    },
+    {
+      "test": "tests/universal_deck_samples.cjs",
+      "command": [
+        "node",
+        "tests/universal_deck_samples.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.105,
+      "stdout": "PASS Sampling preserves every physical copy and creates five plus remaining orders\nPASS Seeds reproduce samples and changing the seed changes the declared orders\nPASS Sampling never edits the declared hand, header metadata or the fully declared rival\nPASS Duplicate rows are combined by exact passcode before checking the three-copy limit\nPASS Quantities, sizes, zones and passcodes fail before generating a new hand\nPASS Copy families span Main Extra and Side and can use an explicit alias resolver\nPASS Numeric passcode strings remain unchanged in the deck while drawn copies have numeric identity\nPASS Sample counts and explicit seeds are bounded and do not silently change type\nPASS New opening samples reject previous fields or verified native histories\nPASS Unsafe keys, cycles and unserializable context cannot collapse source equality\nPASS Coverage explicitly leaves probability, representativeness and universal ranking unproved\nPASS Searches run sequentially and retain the complete source scenario of each verified line\nPASS Resource ranking uses observed resources and ignores response-count shortcuts\nPASS Damage ranking prioritizes actual wins and damage rather than resource totals\nPASS A line from another sampled hand or goal is rejected instead of being relabelled\nPASS Failed proofs, wrong engines and forged metrics never pad five recommendations\nPASS Exact trace duplicates are removed without merging different internal histories\nPASS A failed or empty opening does not stop the remaining declared samples\nPASS Cancelling before analysis starts never calls the native provider\nPASS Cancelling between samples clears publishable prior results and skips later hands\nPASS Abort returns without waiting for a provider that ignores the signal\nPASS An explicit stale-context guard clears all samples instead of combining old and new source\nPASS Changed result bindings and router context errors invalidate the whole analysis\nPASS Mutating the original request during search invalidates every sampled result\nPASS A provider cannot rewrite the sampled scenario or mutate the caller deck\nPASS An optional final replay rechecks ranked lines independently and skips rejected proofs\nPASS Cancelling a final replay never returns a line accepted before cancellation\nPASS Progress display exceptions do not change native outcomes\nPASS Result copies cannot be changed through a retained provider object\nPASS Invalid analysis goals, providers and result limits are rejected before search\n{\"pass\":true,\"checks\":30,\"report\":\"/workspace/MODERN-universal/.cache/universal/deck-samples-unit-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 30,
+        "report": "/workspace/MODERN-universal/.cache/universal/deck-samples-unit-report.json"
+      },
+      "reportedChecks": 30
+    },
+    {
+      "test": "tests/universal_core_runtime.cjs",
+      "command": [
+        "node",
+        "tests/universal_core_runtime.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.087,
+      "stdout": "universal_core_runtime: deterministic replay, raw queries, failures and cleanup passed\n",
+      "stderr": ""
+    },
+    {
+      "test": "tests/universal_core_decisions.cjs",
+      "command": [
+        "node",
+        "tests/universal_core_decisions.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.053,
+      "stdout": "{\n  \"pass\": true,\n  \"total\": 20,\n  \"tests\": [\n    {\n      \"name\": \"Pinned protocol constants match the actual ocgcore-wasm 0.1.7 SDK\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Browser UMD export works without Node and enumeration does not mutate the native snapshot\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Three physical cards produce all six one-or-two-card selections and an allowed cancellation\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Zero minimum is an empty selection, distinct from cancellation; max may exceed pool size\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"A forced chain never receives a pass response and an optional chain does\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Idle and battle command indices refer to their own source lists and phase flags\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Yes/no, effect yes/no, options and announced numbers use the SDK response shape\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Position masks yield only the individual offered position bits\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Place masks are relative to the prompting player, handle bit 31 and ignore reserved monster bits\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Weighted tribute values allow one double tribute and do not mistake min for card count\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Sum candidates retain mandatory cards without shifting optional response indices\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Select/unselect uses concatenated indices and null only when finish or cancel is allowed\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Counter removal enumerates all three bounded distributions for removing two from two cards\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Race and attribute selections preserve high bigint bits and exact announced cardinality\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Card announcement uses explicit catalogue coverage and never excludes a card using the SDK attribute bug\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Rock paper scissors enumerates three decisions without choosing a random result\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Choice, selection and work budgets report incomplete coverage; an exact cap remains complete\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Card and chain sorting enumerate all six rank assignments plus the native keep-default response\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Sorting bounds expose truncation and preserve a legal default when the selection cap excludes permutations\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Unsupported and malformed prompts fail closed without a fallback\",\n      \"pass\": true\n    }\n  ]\n}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "total": 20,
+        "tests": [
+          {
+            "name": "Pinned protocol constants match the actual ocgcore-wasm 0.1.7 SDK",
+            "pass": true
+          },
+          {
+            "name": "Browser UMD export works without Node and enumeration does not mutate the native snapshot",
+            "pass": true
+          },
+          {
+            "name": "Three physical cards produce all six one-or-two-card selections and an allowed cancellation",
+            "pass": true
+          },
+          {
+            "name": "Zero minimum is an empty selection, distinct from cancellation; max may exceed pool size",
+            "pass": true
+          },
+          {
+            "name": "A forced chain never receives a pass response and an optional chain does",
+            "pass": true
+          },
+          {
+            "name": "Idle and battle command indices refer to their own source lists and phase flags",
+            "pass": true
+          },
+          {
+            "name": "Yes/no, effect yes/no, options and announced numbers use the SDK response shape",
+            "pass": true
+          },
+          {
+            "name": "Position masks yield only the individual offered position bits",
+            "pass": true
+          },
+          {
+            "name": "Place masks are relative to the prompting player, handle bit 31 and ignore reserved monster bits",
+            "pass": true
+          },
+          {
+            "name": "Weighted tribute values allow one double tribute and do not mistake min for card count",
+            "pass": true
+          },
+          {
+            "name": "Sum candidates retain mandatory cards without shifting optional response indices",
+            "pass": true
+          },
+          {
+            "name": "Select/unselect uses concatenated indices and null only when finish or cancel is allowed",
+            "pass": true
+          },
+          {
+            "name": "Counter removal enumerates all three bounded distributions for removing two from two cards",
+            "pass": true
+          },
+          {
+            "name": "Race and attribute selections preserve high bigint bits and exact announced cardinality",
+            "pass": true
+          },
+          {
+            "name": "Card announcement uses explicit catalogue coverage and never excludes a card using the SDK attribute bug",
+            "pass": true
+          },
+          {
+            "name": "Rock paper scissors enumerates three decisions without choosing a random result",
+            "pass": true
+          },
+          {
+            "name": "Choice, selection and work budgets report incomplete coverage; an exact cap remains complete",
+            "pass": true
+          },
+          {
+            "name": "Card and chain sorting enumerate all six rank assignments plus the native keep-default response",
+            "pass": true
+          },
+          {
+            "name": "Sorting bounds expose truncation and preserve a legal default when the selection cap excludes permutations",
+            "pass": true
+          },
+          {
+            "name": "Unsupported and malformed prompts fail closed without a fallback",
+            "pass": true
+          }
+        ]
+      },
+      "reportedChecks": 20
+    },
+    {
+      "test": "tests/engine_router.cjs",
+      "command": [
+        "node",
+        "tests/engine_router.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.117,
+      "stdout": "{\n  \"schema\": \"ygo-engine-router-tests/v1\",\n  \"pass\": true,\n  \"total\": 21,\n  \"tests\": [\n    {\n      \"name\": \"UMD exports the same API, lazily finds legacy, and forwards search controls\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"General auto and an explicit unavailable core never invoke the registered fallback\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Auto default stays registered; general auto selects only an available format-compatible provider\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Unknown providers and duplicate or incomplete registrations are rejected\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Returned bindings are detached deeply frozen JSON snapshots\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Binding changes while provider search awaits discard every candidate before replay\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"A binding change during the last replay prevents publishing earlier verified lines\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Same-date banlist content and runtime context mutations invalidate asynchronous search\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Mutating caller input while awaiting cannot publish a line for its previous opening\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"An already aborted request does not invoke search; abort during replay discards all lines\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Caller cancellation and publication transitions are checked after provider awaits\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"One failed fresh replay rejects the complete search despite successful stored proofs\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Search verifies all source lines and publishes at most five verified results\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Source backend, binding and supplied context must agree with the selected provider\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Public replay rejects unknown or tampered provenance without invoking any verifier\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Every public replay calls the current legacy verifier and observes a new rejection\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Provider replay receipts cannot claim another backend or binding\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Mutating a line during public replay invalidates the returned receipt\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Stable signatures ignore key insertion order but strict bindings reject undefined and NaN\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Action descriptions delegate safely and return plain labels without evaluating text\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Rejected provider results retain bounded diagnostics without leaking candidates\",\n      \"pass\": true\n    }\n  ]\n}\n",
+      "stderr": "",
+      "summary": {
+        "schema": "ygo-engine-router-tests/v1",
+        "pass": true,
+        "total": 21,
+        "tests": [
+          {
+            "name": "UMD exports the same API, lazily finds legacy, and forwards search controls",
+            "pass": true
+          },
+          {
+            "name": "General auto and an explicit unavailable core never invoke the registered fallback",
+            "pass": true
+          },
+          {
+            "name": "Auto default stays registered; general auto selects only an available format-compatible provider",
+            "pass": true
+          },
+          {
+            "name": "Unknown providers and duplicate or incomplete registrations are rejected",
+            "pass": true
+          },
+          {
+            "name": "Returned bindings are detached deeply frozen JSON snapshots",
+            "pass": true
+          },
+          {
+            "name": "Binding changes while provider search awaits discard every candidate before replay",
+            "pass": true
+          },
+          {
+            "name": "A binding change during the last replay prevents publishing earlier verified lines",
+            "pass": true
+          },
+          {
+            "name": "Same-date banlist content and runtime context mutations invalidate asynchronous search",
+            "pass": true
+          },
+          {
+            "name": "Mutating caller input while awaiting cannot publish a line for its previous opening",
+            "pass": true
+          },
+          {
+            "name": "An already aborted request does not invoke search; abort during replay discards all lines",
+            "pass": true
+          },
+          {
+            "name": "Caller cancellation and publication transitions are checked after provider awaits",
+            "pass": true
+          },
+          {
+            "name": "One failed fresh replay rejects the complete search despite successful stored proofs",
+            "pass": true
+          },
+          {
+            "name": "Search verifies all source lines and publishes at most five verified results",
+            "pass": true
+          },
+          {
+            "name": "Source backend, binding and supplied context must agree with the selected provider",
+            "pass": true
+          },
+          {
+            "name": "Public replay rejects unknown or tampered provenance without invoking any verifier",
+            "pass": true
+          },
+          {
+            "name": "Every public replay calls the current legacy verifier and observes a new rejection",
+            "pass": true
+          },
+          {
+            "name": "Provider replay receipts cannot claim another backend or binding",
+            "pass": true
+          },
+          {
+            "name": "Mutating a line during public replay invalidates the returned receipt",
+            "pass": true
+          },
+          {
+            "name": "Stable signatures ignore key insertion order but strict bindings reject undefined and NaN",
+            "pass": true
+          },
+          {
+            "name": "Action descriptions delegate safely and return plain labels without evaluating text",
+            "pass": true
+          },
+          {
+            "name": "Rejected provider results retain bounded diagnostics without leaking candidates",
+            "pass": true
+          }
+        ]
+      },
+      "reportedChecks": 21
+    },
+    {
+      "test": "tests/formats.cjs",
+      "command": [
+        "node",
+        "tests/formats.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 0.083,
+      "stdout": "{\n  \"pass\": true,\n  \"total\": 28,\n  \"tests\": [\n    {\n      \"name\": \"TCG 40/60 boundaries and 39/61 rejection\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"TCG and OCG Extra/Side limits are separate\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Master Duel rejects Side Deck instead of using paper Side15\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Duel Links Speed is20-30 and Rush is30-40\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Duel Links Extra slots require explicit unlocked/Skill context when used\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Duel Links Limit1 budget is shared between different identities\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Duel Links Limit2 budget rejects three copies across two cards\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Duel Links Limit3 permits three aggregate copies but rejects four\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Aliased artworks share the three-copy physical limit\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Skills are outside Main and one active Skill maximum\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Speed Duel Side Skills count toward six-card Side capacity\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Rush unknown Legend metadata stays pending rather than non-Legend\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Rush permits one verified Legend per category and rejects two monsters\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"GOAT Fusion Deck does not inherit modern Extra15 and rejects Synchro\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Time Wizard requires historical date and historical Extra rules\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Dated historical availability rejects cards released later\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Digital complete supplied pool is used, missing IDs rejected\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Missing or empty undated restriction list never means unlimited\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Stale or wrong-format snapshots are explicit pending states\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Conflicting duplicate restriction rows rejected transactionally\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Failed dynamic refresh preserves previous snapshot and date\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Successful refresh validates the staged list before atomic commit\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Snapshots have stable canonical identity independent of row order\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Unknown catalogue IDs are rejected instead of trusting supplied metadata\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Unknown card type remains pending instead of inventing zone classification\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Contradictory status/max rows cannot weaken restrictions\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"Upcoming list does not silently become current before its date\",\n      \"pass\": true\n    },\n    {\n      \"name\": \"No construction result claims official certification\",\n      \"pass\": true\n    }\n  ]\n}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "total": 28,
+        "tests": [
+          {
+            "name": "TCG 40/60 boundaries and 39/61 rejection",
+            "pass": true
+          },
+          {
+            "name": "TCG and OCG Extra/Side limits are separate",
+            "pass": true
+          },
+          {
+            "name": "Master Duel rejects Side Deck instead of using paper Side15",
+            "pass": true
+          },
+          {
+            "name": "Duel Links Speed is20-30 and Rush is30-40",
+            "pass": true
+          },
+          {
+            "name": "Duel Links Extra slots require explicit unlocked/Skill context when used",
+            "pass": true
+          },
+          {
+            "name": "Duel Links Limit1 budget is shared between different identities",
+            "pass": true
+          },
+          {
+            "name": "Duel Links Limit2 budget rejects three copies across two cards",
+            "pass": true
+          },
+          {
+            "name": "Duel Links Limit3 permits three aggregate copies but rejects four",
+            "pass": true
+          },
+          {
+            "name": "Aliased artworks share the three-copy physical limit",
+            "pass": true
+          },
+          {
+            "name": "Skills are outside Main and one active Skill maximum",
+            "pass": true
+          },
+          {
+            "name": "Speed Duel Side Skills count toward six-card Side capacity",
+            "pass": true
+          },
+          {
+            "name": "Rush unknown Legend metadata stays pending rather than non-Legend",
+            "pass": true
+          },
+          {
+            "name": "Rush permits one verified Legend per category and rejects two monsters",
+            "pass": true
+          },
+          {
+            "name": "GOAT Fusion Deck does not inherit modern Extra15 and rejects Synchro",
+            "pass": true
+          },
+          {
+            "name": "Time Wizard requires historical date and historical Extra rules",
+            "pass": true
+          },
+          {
+            "name": "Dated historical availability rejects cards released later",
+            "pass": true
+          },
+          {
+            "name": "Digital complete supplied pool is used, missing IDs rejected",
+            "pass": true
+          },
+          {
+            "name": "Missing or empty undated restriction list never means unlimited",
+            "pass": true
+          },
+          {
+            "name": "Stale or wrong-format snapshots are explicit pending states",
+            "pass": true
+          },
+          {
+            "name": "Conflicting duplicate restriction rows rejected transactionally",
+            "pass": true
+          },
+          {
+            "name": "Failed dynamic refresh preserves previous snapshot and date",
+            "pass": true
+          },
+          {
+            "name": "Successful refresh validates the staged list before atomic commit",
+            "pass": true
+          },
+          {
+            "name": "Snapshots have stable canonical identity independent of row order",
+            "pass": true
+          },
+          {
+            "name": "Unknown catalogue IDs are rejected instead of trusting supplied metadata",
+            "pass": true
+          },
+          {
+            "name": "Unknown card type remains pending instead of inventing zone classification",
+            "pass": true
+          },
+          {
+            "name": "Contradictory status/max rows cannot weaken restrictions",
+            "pass": true
+          },
+          {
+            "name": "Upcoming list does not silently become current before its date",
+            "pass": true
+          },
+          {
+            "name": "No construction result claims official certification",
+            "pass": true
+          }
+        ]
+      },
+      "reportedChecks": 28
+    },
+    {
+      "test": "tests/universal_core_adversarial.cjs",
+      "command": [
+        "node",
+        "tests/universal_core_adversarial.cjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "report": "adversarial-unit-report.json",
+      "checks": 16,
+      "testSha256": "915f67d00d1cb3ad900cee98c93299d3765771f7011239e75a2e8c847af9917a",
+      "moduleSha256": "6e401233ef37fd54e1224e317d1c5ad0744491169411c76b8b02027d1ebd39ed"
+    }
+  ],
+  "nativeSuites": [
+    {
+      "test": "tests/universal_core_history_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_core_history_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 62.735,
+      "stdout": "PASS A verified native rival normal summon remains on the field when the second player starts searching\nPASS Later verified histories continue from the next real own turn and preserve both native fields\nPASS Two own turns from a verified prior field follow native turns two and four\nPASS A normal summon spent in the recorded own turn cannot be used again after resuming\nPASS An activated once-per-turn Spellbook restriction survives full native history reconstruction\nPASS A resumed native YESNO response type three pays Messenger upkeep and is a genuine continuation\nPASS Continuation damage and LP reduction exclude the damage already present in verified history\nPASS Changed native costs, prior fields, resource bindings and initial physical cards are rejected\nPASS A changed recorded response or transcript descriptor cannot masquerade as a verified continuation\n{\"pass\":true,\"checks\":9,\"freshFactories\":62,\"report\":\"/workspace/MODERN-universal/.cache/universal/history-native-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 9,
+        "freshFactories": 62,
+        "report": "/workspace/MODERN-universal/.cache/universal/history-native-report.json"
+      },
+      "reportedChecks": 9
+    },
+    {
+      "test": "tests/universal_core_ocg_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_core_ocg_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 17.039,
+      "stdout": "PASS Pinned SDK maps modern OCG and TCG to distinct native flags with dated availability left uncertified\nPASS First OCG player uses a complete forty-card declaration, native draws and a fresh effect replay\nPASS Second OCG player uses a complete forty-card declaration, native draws and a fresh effect replay\nPASS An exact OCG-only primary passcode is natively summoned and rejected from TCG technical construction\nPASS Bounded OCG recommendations use their declared flags and each receives a fresh native replay\nNative SEGOC observations {\"ocg\":{\"flags\":\"190464\",\"firstTriggerPrompt\":{\"code\":18063928,\"controller\":0,\"description\":{\"$bigint\":\"221\"},\"location\":4,\"player\":0,\"position\":1,\"sequence\":0,\"type\":12},\"freshReplayVerified\":true},\"tcg\":{\"flags\":\"12885092352\",\"firstTriggerPrompt\":{\"forced\":false,\"hint_timing\":64,\"hint_timing_other\":0,\"player\":0,\"selects\":[{\"client_mode\":0,\"code\":18063928,\"controller\":0,\"description\":{\"$bigint\":\"18941401366528\"},\"location\":4,\"position\":1,\"sequence\":0},{\"client_mode\":0,\"code\":94656263,\"controller\":0,\"description\":{\"$bigint\":\"99254285631488\"},\"location\":2,\"position\":10,\"sequence\":0}],\"spe_count\":127,\"type\":16},\"freshReplayVerified\":true}}\nPASS Tin Goldfish and Kagetokage expose different actual public/private trigger prompts under OCG and TCG\n{\"pass\":true,\"checks\":6,\"freshFactories\":21,\"report\":\"/workspace/MODERN-universal/.cache/universal/ocg-native-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 6,
+        "freshFactories": 21,
+        "report": "/workspace/MODERN-universal/.cache/universal/ocg-native-report.json"
+      },
+      "reportedChecks": 6
+    },
+    {
+      "test": "tests/universal_deck_samples_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_deck_samples_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 15.132,
+      "stdout": "PASS Two physically complete sampled openings run through the actual native core\nPASS The aggregate selects at most five discovered lines and performs separate final native replays\nPASS Each displayed line keeps its own initial physical hand and complete remaining deck\nPASS The caller deck, declared hand, order and core RNG seed remain unchanged\nPASS Fresh native proofs use the expected source binding without cached cross-hand substitutions\nPASS Small sampled results do not advertise representativeness, probability or global best plays\n{\"pass\":true,\"checks\":6,\"selectedLines\":3,\"freshFactories\":7,\"report\":\"/workspace/MODERN-universal/.cache/universal/deck-samples-native-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 6,
+        "selectedLines": 3,
+        "freshFactories": 7,
+        "report": "/workspace/MODERN-universal/.cache/universal/deck-samples-native-report.json"
+      },
+      "reportedChecks": 6
+    },
+    {
+      "test": "tests/universal_core_format_probe_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_core_format_probe_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 1.46,
+      "stdout": "PASS The additional format gate executes two fixed actual OCG scenarios and two fresh native replays\nPASS The local Lua fault has matching source-index bytes and leaves original resources unchanged\nPASS The original three generic native fixtures still pass a fault in a card they never execute\nPASS The added OCG gate rejects the same real Lua fault before a candidate can be activated\n{\"pass\":true,\"checks\":4,\"freshFactories\":13,\"report\":\"/workspace/MODERN-universal/.cache/universal/format-probe-native-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 4,
+        "freshFactories": 13,
+        "report": "/workspace/MODERN-universal/.cache/universal/format-probe-native-report.json"
+      },
+      "reportedChecks": 4
+    },
+    {
+      "test": "tests/universal_core_search_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_core_search_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 6.011,
+      "stdout": "{\n  \"pass\": true,\n  \"milliseconds\": 5117,\n  \"freshFactories\": 5,\n  \"binding\": {\n    \"coreHash\": \"bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c\",\n    \"sdkHash\": \"dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370\",\n    \"scriptsCommit\": \"9351f16e30d5eb55787a864dcbb91707b556624e\",\n    \"scriptsManifestHash\": \"56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916\",\n    \"cardDataHash\": \"2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931\",\n    \"protocolVersion\": \"ocgcore-wasm/0.1.7-api11.0-local-patched\"\n  },\n  \"lines\": 3,\n  \"stats\": {\n    \"nodes\": 100,\n    \"enqueued\": 100,\n    \"rejectedNativeResponses\": 0,\n    \"terminalCandidates\": 16,\n    \"skippedNoPlayOutcomes\": 1,\n    \"presentationDuplicates\": 12,\n    \"verifiedLines\": 3,\n    \"replayRejectedLines\": 0,\n    \"elapsedMs\": 4921,\n    \"verificationMs\": 244\n  },\n  \"coverage\": {\n    \"globalOptimalityProven\": false,\n    \"universalCoverageProven\": false,\n    \"exhaustiveNativeCertificate\": false,\n    \"candidateEnumerationComplete\": true,\n    \"exploredFrontierExhausted\": true,\n    \"stopReasons\": [],\n    \"gaps\": [],\n    \"gapCount\": 0,\n    \"stateDeduplication\": \"NONE_PREFIX_HISTORY_PRESERVED\",\n    \"presentationRequires\": \"AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION\",\n    \"presentationDeduplication\": \"OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE\",\n    \"presentationGroupingExclusions\": [\n      \"Hand/deck order; remaining card multisets are retained.\",\n      \"Field placement variants are grouped only for display; column interactions and later continuations may differ.\",\n      \"Hidden usage/history may differ; final display grouping does not certify internal-state equivalence.\"\n    ],\n    \"internalStateFullyObservable\": false\n  },\n  \"observedUpstart\": {\n    \"metrics\": {\n      \"won\": false,\n      \"handCards\": 1,\n      \"fieldCards\": 0,\n      \"handAndFieldCards\": 1,\n      \"faceupMonsters\": 0,\n      \"visibleAttack\": 0,\n      \"damageToOpponent\": 0,\n      \"ownLP\": 8000,\n      \"opponentLP\": 9000,\n      \"opponentLPReduction\": 0,\n      \"responses\": 8,\n      \"basis\": \"OBSERVED_NATIVE_QUERY_AND_MESSAGES\",\n      \"interruptionsEstimated\": false,\n      \"winRateEstimated\": false\n    },\n    \"decisions\": 8,\n    \"opponentLP\": 9000\n  },\n  \"checks\": [\n    \"native bounded search discovers real draw/recovery\",\n    \"fresh replay for every published line\",\n    \"metadata/action/metric tampering rejected\",\n    \"cancelled search publishes no line\",\n    \"terminal presentation grouping never prunes prefix histories\"\n  ]\n}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "milliseconds": 5117,
+        "freshFactories": 5,
+        "binding": {
+          "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+          "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+          "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+          "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+          "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+          "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+        },
+        "lines": 3,
+        "stats": {
+          "nodes": 100,
+          "enqueued": 100,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 16,
+          "skippedNoPlayOutcomes": 1,
+          "presentationDuplicates": 12,
+          "verifiedLines": 3,
+          "replayRejectedLines": 0,
+          "elapsedMs": 4921,
+          "verificationMs": 244
+        },
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": true,
+          "exploredFrontierExhausted": true,
+          "stopReasons": [],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        },
+        "observedUpstart": {
+          "metrics": {
+            "won": false,
+            "handCards": 1,
+            "fieldCards": 0,
+            "handAndFieldCards": 1,
+            "faceupMonsters": 0,
+            "visibleAttack": 0,
+            "damageToOpponent": 0,
+            "ownLP": 8000,
+            "opponentLP": 9000,
+            "opponentLPReduction": 0,
+            "responses": 8,
+            "basis": "OBSERVED_NATIVE_QUERY_AND_MESSAGES",
+            "interruptionsEstimated": false,
+            "winRateEstimated": false
+          },
+          "decisions": 8,
+          "opponentLP": 9000
+        },
+        "checks": [
+          "native bounded search discovers real draw/recovery",
+          "fresh replay for every published line",
+          "metadata/action/metric tampering rejected",
+          "cancelled search publishes no line",
+          "terminal presentation grouping never prunes prefix histories"
+        ]
+      },
+      "reportedChecks": 5
+    },
+    {
+      "test": "tests/universal_core_horizon_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_core_horizon_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 135.713,
+      "stdout": "PASS Two own turns preserve a continuous effect, draw the actual next card and pay its native upkeep\nPASS Changing the bound multi-turn horizon or an intermediate opponent policy marker is rejected\nPASS Starting second spans native turns two and four with two actual owner draws\nPASS Three own turns execute Gold Sarcophagus recovery on the second later native Standby Phase\nPASS Declared rival normal summons are real branches during the intermediate opponent turn\nPASS Native draws and a mandatory hand-limit discard alone are not recommended as a play\nPASS Two declared forty-card decks retain useful plays across native turns two and four\nPASS A declared forty-card alias deck explores both Melody targets without starving sibling selections\n{\"pass\":true,\"checks\":8,\"freshFactories\":42,\"report\":\"/workspace/MODERN-universal/.cache/universal/horizon-native-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 8,
+        "freshFactories": 42,
+        "report": "/workspace/MODERN-universal/.cache/universal/horizon-native-report.json"
+      },
+      "reportedChecks": 8
+    },
+    {
+      "test": "tests/universal_recommendation_oracle_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_recommendation_oracle_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 40.503,
+      "stdout": "PASS two-normal-cards: oracle exhausts every admitted native response history\nPASS two-normal-cards: displayed recommendations contain distinct useful outcomes\nPASS two-normal-cards: no fabricated fifth recommendation when fewer outcomes exist\nPASS two-normal-cards: displayed outcomes agree with the independently enumerated strategies\nPASS two-normal-cards: best observed resource score agrees with the independent oracle\nPASS two-normal-cards: all displayed recommendations have new native replay proofs\nPASS no-play: oracle exhausts every admitted native response history\nPASS no-play: displayed recommendations contain distinct useful outcomes\nPASS no-play: no fabricated fifth recommendation when fewer outcomes exist\nPASS no-play: displayed outcomes agree with the independently enumerated strategies\nPASS no-play: an empty hand produces no invented gameplay line\nPASS one-normal-card: oracle exhausts every admitted native response history\nPASS one-normal-card: displayed recommendations contain distinct useful outcomes\nPASS one-normal-card: no fabricated fifth recommendation when fewer outcomes exist\nPASS one-normal-card: displayed outcomes agree with the independently enumerated strategies\nPASS one-normal-card: best observed resource score agrees with the independent oracle\nPASS one-normal-card: all displayed recommendations have new native replay proofs\nPASS Shared exploration core emitted no stderr errors\n{\"pass\":true,\"checks\":18,\"freshNativeFactories\":12,\"report\":\"/workspace/MODERN-universal/.cache/universal/recommendation-oracle-native-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 18,
+        "freshNativeFactories": 12,
+        "report": "/workspace/MODERN-universal/.cache/universal/recommendation-oracle-native-report.json"
+      },
+      "reportedChecks": 18
+    },
+    {
+      "test": "tests/universal_core_perspective_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_core_perspective_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 16.833,
+      "stdout": "PASS Native turn one precedes player one; the actual sixth card comes from the declared deck\nPASS A forged second-player draw is rejected by a new native replay\nPASS Bounded search records and replays the full first-turn warmup for perspective one\nPASS Real Ash Blossom choices pay their cost and branch into conditional outcomes\n{\"pass\":true,\"checks\":4,\"freshFactories\":11,\"report\":\"/workspace/MODERN-universal/.cache/universal/perspective-native-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 4,
+        "freshFactories": 11,
+        "report": "/workspace/MODERN-universal/.cache/universal/perspective-native-report.json"
+      },
+      "reportedChecks": 4
+    },
+    {
+      "test": "tests/universal_core_traditional_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_core_traditional_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "elapsedSeconds": 18.684,
+      "stdout": "PASS Traditional maps to the canonical format with the same modern TCG native flags and technical pool\nPASS The existing construction layer derives forbidden-to-limited and admits one declared Pot only in Traditional\nPASS Two physical copies across Main and Side exceed the Traditional maximum while preserving the source deck\nPASS Real primary alternate prints share the derived restriction family across Main and Side\nPASS First Traditional player executes actual Pot of Greed from forty physical cards and receives a new native replay\nPASS Second Traditional player executes actual Pot of Greed from forty physical cards and receives a new native replay\nPASS Bounded Traditional recommendations retain their context, execute the legal effect and receive independent native replay\n{\"pass\":true,\"checks\":7,\"freshFactories\":15,\"report\":\"/workspace/MODERN-universal/.cache/universal/traditional-native-report.json\"}\n",
+      "stderr": "",
+      "summary": {
+        "pass": true,
+        "checks": 7,
+        "freshFactories": 15,
+        "report": "/workspace/MODERN-universal/.cache/universal/traditional-native-report.json"
+      },
+      "reportedChecks": 7
+    },
+    {
+      "test": "tests/universal_core_adversarial_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_core_adversarial_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "report": "adversarial-native-report.json",
+      "checks": 7
+    },
+    {
+      "test": "tests/universal_core_deck_corpus_native.mjs",
+      "command": [
+        "node",
+        "tests/universal_core_deck_corpus_native.mjs"
+      ],
+      "exitCode": 0,
+      "pass": true,
+      "report": "deck-corpus-native-report.json",
+      "checks": 4
+    }
+  ],
+  "unitSuiteCount": 20,
+  "nativeSuiteCount": 11,
+  "nativeChecks": 78,
+  "sourceHashesAtStart": {
+    "src/app/universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+    "src/app/universal-core-decisions.js": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+    "src/app/universal-core-history.js": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+    "src/app/universal-core-search.js": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
+    "src/app/universal-core-scenario.js": "6a7eb9d9c737387856b457cd094bca0582833b4bede52531dd234f504782e233",
+    "src/app/universal-core-format-probe.js": "1814f8366b5e72cfd7b7b489309c1d1ded3f44726f050f7ec18404480445e112",
+    "src/app/universal-core-probe.js": "91cfbc07014e27964e16e4b614f80210cb87711cc62971f2fdff722165fcd8af",
+    "src/app/universal-rules-validation.js": "cdf6cb555be587edbe0615fde0049d36b0517d379b516c24ba7aabe0c14d08a5",
+    "src/app/universal-rules-transport.js": "98fdb38d4390d521b467f7b2791d4782793156e0913b5cb35c09e66d4ccbd6f5",
+    "src/app/universal-rules-updater.js": "496e488bcf4d01853719686f0e578795c8bed0d94e952dee5c02487a2fe6ba7c",
+    "src/app/engine-router.js": "056882d300f3c933b1029fcb7858c8eb14d4ee7575014f2b78f48dc31cd3ac72",
+    "src/app/formats.js": "437fdd21ec89b75273b1ac4c27da247d1c2e9ca8efc472546709ed8477da6052",
+    "src/app/universal-deck-entry.js": "2b2711c9ffb49de9d4c9ac7343f74b31d4c7c932fe8ead547a4216df90dbaf75",
+    "src/app/universal-deck-samples.js": "70dd24e3b7b425f7592cbbb8c8581734628506f2c0e2da55f54bf03a0558b5d5",
+    "src/app/native-catalog-projection.js": "435a7b519f504d2d1a06c2445a5433afb1d4e44602f269a352d4689fa68a90ab",
+    "src/app/catalog.js": "3234fdb86cb6f8549eb0c9f1e751f13cc6c93374c3ae9452f79597b3528adc31",
+    "src/app/catalog-updater.js": "3bb4165d8857b04ec3109f8756c83c3d2aaedaaaea5cacc3fc8440a28956b7f9",
+    "src/app/update-store.js": "a5dee3d915ac27c2b7f42f4af8260c5c01acff3401b44004709f5ce902df5647",
+    "src/app/updates.js": "ac4669ebedc05458e9b816903ffb3f29ebaa86c24e91107e78aa76d71657d6c1",
+    "src/vendor/ocgcore/core.sync.wasm": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "src/vendor/ocgcore/sdk.node.mjs": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "src/vendor/ocgcore/sdk.browser.js": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a",
+    "src/vendor/sqlite/sql-wasm.js": "f1c84000dbc856c9d87f4f3aabc4d3654bd436165db4be3da13751db3a9c20d7",
+    "src/vendor/sqlite/sql-wasm.wasm": "38c14f6e379210bc942bdc4ebca44e7bfdb4318ecc1c72ca666a28fdce96670a",
+    "src/data/cards.json": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+    "src/data/catalog-manifest.json": "882c29b841e4ce1672a279daaa828daaf2a07d69bc1645fc76dd2530f0bddc90",
+    ".cache/universal/manifest.json": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+    "tests/catalog_atomic_publication.cjs": "b6d522e736c0c801478982e19feb14c635955fdf4f92bc0226a5e6550de96d16",
+    "tests/catalog_runtime_updates.cjs": "cb5a20461666d4f20b7c9b9e9bc108ceef83058b378c1dbd2507ca3cfaadc199",
+    "tests/catalog_updater.cjs": "ff19cf0184236eb8248cb703f78e623a5a80ca468b3019a1eed54196515b2d73",
+    "tests/coordinated_catalog_updates.cjs": "8a1485579a4aa5cb99d3d5c9f2ad82f52aa434ff9e737f594a02de1c7850a42f",
+    "tests/engine_router.cjs": "42f4f4ab805f2f477df803372fc3a1415e19c9253d08d3bc6b7430e9cb0554b1",
+    "tests/formats.cjs": "9b2dc9284269a18bbe80ba64e7004dbf30dfcc9471598a5d452f953414fc1455",
+    "tests/native_automatic_preferences.cjs": "2297c6bdefa04522d58d1ca330db4e0f5e8988aaae01303d1c3f3e824d0f4c8b",
+    "tests/native_catalog_projection.cjs": "a8d69cf8d33e3c99beda2473511de26cbd08ae1f56f4fe55e62b7d799b5a3a87",
+    "tests/native_catalogue_transactions.cjs": "8a8954a62e7ac5789ee10e7e3607ee86f04b70c79307e1beb1c7e5011eb59ea4",
+    "tests/universal_core_decisions.cjs": "961bbe25722251b9cac3b2f36512c3c14003540b00c547dbb251cf39f7c3e8de",
+    "tests/universal_core_format_probe_native.mjs": "5b6a761d9dff8862b106146953a40083e977d198fcb7de12915376ab2846bf92",
+    "tests/universal_core_history.cjs": "18666901d6fd266694a0110b5fe05cb33f7f80ecf719522b6d70a1571cbc5b7e",
+    "tests/universal_core_history_native.mjs": "29d025218c8fe8ab23258a54f936c0b02727f8c06b55552d8567438dfe5f0998",
+    "tests/universal_core_horizon.cjs": "ed05ef8f9ec255b408e6246c95a4c2a4e6074d17270e2c91a7884f4a025a6d31",
+    "tests/universal_core_horizon_native.mjs": "be2f1c04cfc26bb2e33ed1dae7942f20edefc8c662b1fea366dda8437424b3a6",
+    "tests/universal_core_ocg_native.mjs": "e3794fd921c2e399ea7a3952b13d2ee57422b1aa1e0c8d676b24d54ef85b815d",
+    "tests/universal_core_perspective_native.mjs": "80d6069e7dc7aa46696063604b0d9efa29cdb3fe313017072c6b82c5de50947b",
+    "tests/universal_core_runtime.cjs": "5fa881b8f2f7c855ab3d03e2d812c96192d4cc85ae6e5e1f24b28c9e6a703da7",
+    "tests/universal_core_scenario.cjs": "6bba610a84b3639025b3f9a2ee3d0cb98f17fe1cd691829fd0e2908b247b529d",
+    "tests/universal_core_search.cjs": "debff70e85e8ab415d29153010618842f6431276a549b5e6f8bab0be64091b03",
+    "tests/universal_core_search_native.mjs": "b856a2f401324d0e077d9a6a65e011d5dfeae822d52d82dd41b6bd718d6d99b1",
+    "tests/universal_core_traditional_native.mjs": "3a0c6824400207d94b721e6898b09b6f9a39c7e0c5379774969e4b83bb2e491d",
+    "tests/universal_deck_entry.cjs": "8030295fe2bf3a597521d14f4fa6e546e81197295351225a65c48370dc3186e6",
+    "tests/universal_deck_samples.cjs": "5c8f996c7a1f7eae4e7de557526e19288804a3ababe2d9d5233282b73284c77b",
+    "tests/universal_deck_samples_native.mjs": "05c5c60295e28232aec3d21c58ff793b2e8f5e0cf49c24ca06889b0cc93093be",
+    "tests/universal_recommendation_oracle_native.mjs": "dd65abf32d9d093063e0c0b601b6aefbe0ba7bd3765b0dead44640427fac606e",
+    "tests/universal_rules.cjs": "2221666e519de8aa1f6e04472ba7af67a77a4f54a8064b6a3eaf0015ca5e98c9",
+    "tests/updates_manager.cjs": "e6b47273622241e2dc936cba29c4a27638e680721c35bcd08545a71ff0613b46"
+  },
+  "sourceHashesAtEnd": {
+    "src/app/universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+    "src/app/universal-core-decisions.js": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+    "src/app/universal-core-history.js": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+    "src/app/universal-core-search.js": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
+    "src/app/universal-core-scenario.js": "6a7eb9d9c737387856b457cd094bca0582833b4bede52531dd234f504782e233",
+    "src/app/universal-core-format-probe.js": "1814f8366b5e72cfd7b7b489309c1d1ded3f44726f050f7ec18404480445e112",
+    "src/app/universal-core-probe.js": "91cfbc07014e27964e16e4b614f80210cb87711cc62971f2fdff722165fcd8af",
+    "src/app/universal-rules-validation.js": "cdf6cb555be587edbe0615fde0049d36b0517d379b516c24ba7aabe0c14d08a5",
+    "src/app/universal-rules-transport.js": "98fdb38d4390d521b467f7b2791d4782793156e0913b5cb35c09e66d4ccbd6f5",
+    "src/app/universal-rules-updater.js": "496e488bcf4d01853719686f0e578795c8bed0d94e952dee5c02487a2fe6ba7c",
+    "src/app/engine-router.js": "056882d300f3c933b1029fcb7858c8eb14d4ee7575014f2b78f48dc31cd3ac72",
+    "src/app/formats.js": "437fdd21ec89b75273b1ac4c27da247d1c2e9ca8efc472546709ed8477da6052",
+    "src/app/universal-deck-entry.js": "2b2711c9ffb49de9d4c9ac7343f74b31d4c7c932fe8ead547a4216df90dbaf75",
+    "src/app/universal-deck-samples.js": "70dd24e3b7b425f7592cbbb8c8581734628506f2c0e2da55f54bf03a0558b5d5",
+    "src/app/native-catalog-projection.js": "435a7b519f504d2d1a06c2445a5433afb1d4e44602f269a352d4689fa68a90ab",
+    "src/app/catalog.js": "3234fdb86cb6f8549eb0c9f1e751f13cc6c93374c3ae9452f79597b3528adc31",
+    "src/app/catalog-updater.js": "3bb4165d8857b04ec3109f8756c83c3d2aaedaaaea5cacc3fc8440a28956b7f9",
+    "src/app/update-store.js": "a5dee3d915ac27c2b7f42f4af8260c5c01acff3401b44004709f5ce902df5647",
+    "src/app/updates.js": "ac4669ebedc05458e9b816903ffb3f29ebaa86c24e91107e78aa76d71657d6c1",
+    "src/vendor/ocgcore/core.sync.wasm": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "src/vendor/ocgcore/sdk.node.mjs": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "src/vendor/ocgcore/sdk.browser.js": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a",
+    "src/vendor/sqlite/sql-wasm.js": "f1c84000dbc856c9d87f4f3aabc4d3654bd436165db4be3da13751db3a9c20d7",
+    "src/vendor/sqlite/sql-wasm.wasm": "38c14f6e379210bc942bdc4ebca44e7bfdb4318ecc1c72ca666a28fdce96670a",
+    "src/data/cards.json": "0c7f05ccd033ab94186b62f909605a66bed0209ebffcef33da51b161a434f78f",
+    "src/data/catalog-manifest.json": "882c29b841e4ce1672a279daaa828daaf2a07d69bc1645fc76dd2530f0bddc90",
+    ".cache/universal/manifest.json": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+    "tests/catalog_atomic_publication.cjs": "b6d522e736c0c801478982e19feb14c635955fdf4f92bc0226a5e6550de96d16",
+    "tests/catalog_runtime_updates.cjs": "cb5a20461666d4f20b7c9b9e9bc108ceef83058b378c1dbd2507ca3cfaadc199",
+    "tests/catalog_updater.cjs": "ff19cf0184236eb8248cb703f78e623a5a80ca468b3019a1eed54196515b2d73",
+    "tests/coordinated_catalog_updates.cjs": "8a1485579a4aa5cb99d3d5c9f2ad82f52aa434ff9e737f594a02de1c7850a42f",
+    "tests/engine_router.cjs": "42f4f4ab805f2f477df803372fc3a1415e19c9253d08d3bc6b7430e9cb0554b1",
+    "tests/formats.cjs": "9b2dc9284269a18bbe80ba64e7004dbf30dfcc9471598a5d452f953414fc1455",
+    "tests/native_automatic_preferences.cjs": "2297c6bdefa04522d58d1ca330db4e0f5e8988aaae01303d1c3f3e824d0f4c8b",
+    "tests/native_catalog_projection.cjs": "a8d69cf8d33e3c99beda2473511de26cbd08ae1f56f4fe55e62b7d799b5a3a87",
+    "tests/native_catalogue_transactions.cjs": "8a8954a62e7ac5789ee10e7e3607ee86f04b70c79307e1beb1c7e5011eb59ea4",
+    "tests/universal_core_decisions.cjs": "961bbe25722251b9cac3b2f36512c3c14003540b00c547dbb251cf39f7c3e8de",
+    "tests/universal_core_format_probe_native.mjs": "5b6a761d9dff8862b106146953a40083e977d198fcb7de12915376ab2846bf92",
+    "tests/universal_core_history.cjs": "18666901d6fd266694a0110b5fe05cb33f7f80ecf719522b6d70a1571cbc5b7e",
+    "tests/universal_core_history_native.mjs": "29d025218c8fe8ab23258a54f936c0b02727f8c06b55552d8567438dfe5f0998",
+    "tests/universal_core_horizon.cjs": "ed05ef8f9ec255b408e6246c95a4c2a4e6074d17270e2c91a7884f4a025a6d31",
+    "tests/universal_core_horizon_native.mjs": "be2f1c04cfc26bb2e33ed1dae7942f20edefc8c662b1fea366dda8437424b3a6",
+    "tests/universal_core_ocg_native.mjs": "e3794fd921c2e399ea7a3952b13d2ee57422b1aa1e0c8d676b24d54ef85b815d",
+    "tests/universal_core_perspective_native.mjs": "80d6069e7dc7aa46696063604b0d9efa29cdb3fe313017072c6b82c5de50947b",
+    "tests/universal_core_runtime.cjs": "5fa881b8f2f7c855ab3d03e2d812c96192d4cc85ae6e5e1f24b28c9e6a703da7",
+    "tests/universal_core_scenario.cjs": "6bba610a84b3639025b3f9a2ee3d0cb98f17fe1cd691829fd0e2908b247b529d",
+    "tests/universal_core_search.cjs": "debff70e85e8ab415d29153010618842f6431276a549b5e6f8bab0be64091b03",
+    "tests/universal_core_search_native.mjs": "b856a2f401324d0e077d9a6a65e011d5dfeae822d52d82dd41b6bd718d6d99b1",
+    "tests/universal_core_traditional_native.mjs": "3a0c6824400207d94b721e6898b09b6f9a39c7e0c5379774969e4b83bb2e491d",
+    "tests/universal_deck_entry.cjs": "8030295fe2bf3a597521d14f4fa6e546e81197295351225a65c48370dc3186e6",
+    "tests/universal_deck_samples.cjs": "5c8f996c7a1f7eae4e7de557526e19288804a3ababe2d9d5233282b73284c77b",
+    "tests/universal_deck_samples_native.mjs": "05c5c60295e28232aec3d21c58ff793b2e8f5e0cf49c24ca06889b0cc93093be",
+    "tests/universal_recommendation_oracle_native.mjs": "dd65abf32d9d093063e0c0b601b6aefbe0ba7bd3765b0dead44640427fac606e",
+    "tests/universal_rules.cjs": "2221666e519de8aa1f6e04472ba7af67a77a4f54a8064b6a3eaf0015ca5e98c9",
+    "tests/updates_manager.cjs": "e6b47273622241e2dc936cba29c4a27638e680721c35bcd08545a71ff0613b46"
+  },
+  "sourcesChangedDuringRun": [],
+  "newAdversarialModuleHash": "6e401233ef37fd54e1224e317d1c5ad0744491169411c76b8b02027d1ebd39ed",
+  "adversarialSourceChecks": {
+    "src/app/universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+    "src/app/universal-core-decisions.js": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+    "src/app/universal-core-search.js": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
+    "src/app/universal-core-history.js": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+    "src/app/universal-core-scenario.js": "6a7eb9d9c737387856b457cd094bca0582833b4bede52531dd234f504782e233",
+    "src/app/universal-core-adversarial.js": "6e401233ef37fd54e1224e317d1c5ad0744491169411c76b8b02027d1ebd39ed",
+    "tests/universal_core_adversarial_native.mjs": "5ebdba642c5c103f0b4cf10619ac696929c94ed4ab8e873deb29507bd6e0e86e"
+  },
+  "corpusModuleSources": {
+    "universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+    "universal-core-decisions.js": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+    "universal-core-history.js": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+    "universal-core-scenario.js": "6a7eb9d9c737387856b457cd094bca0582833b4bede52531dd234f504782e233"
+  },
+  "htmlVerified": false,
+  "nativeEngineMockedForNativeSuites": false,
+  "universalCertified": false
+}

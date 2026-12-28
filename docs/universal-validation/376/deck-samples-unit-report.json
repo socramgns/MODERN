@@ -1,0 +1,43 @@
+{
+  "schema": "ygo-deck-samples-unit-tests/v1",
+  "pass": true,
+  "modelProvider": true,
+  "nativeExecutionPerformed": false,
+  "checks": [
+    "Sampling preserves every physical copy and creates five plus remaining orders",
+    "Seeds reproduce samples and changing the seed changes the declared orders",
+    "Sampling never edits the declared hand, header metadata or the fully declared rival",
+    "Duplicate rows are combined by exact passcode before checking the three-copy limit",
+    "Quantities, sizes, zones and passcodes fail before generating a new hand",
+    "Copy families span Main Extra and Side and can use an explicit alias resolver",
+    "Numeric passcode strings remain unchanged in the deck while drawn copies have numeric identity",
+    "Sample counts and explicit seeds are bounded and do not silently change type",
+    "New opening samples reject previous fields or verified native histories",
+    "Unsafe keys, cycles and unserializable context cannot collapse source equality",
+    "Coverage explicitly leaves probability, representativeness and universal ranking unproved",
+    "Searches run sequentially and retain the complete source scenario of each verified line",
+    "Resource ranking uses observed resources and ignores response-count shortcuts",
+    "Damage ranking prioritizes actual wins and damage rather than resource totals",
+    "A line from another sampled hand or goal is rejected instead of being relabelled",
+    "Failed proofs, wrong engines and forged metrics never pad five recommendations",
+    "Exact trace duplicates are removed without merging different internal histories",
+    "A failed or empty opening does not stop the remaining declared samples",
+    "Cancelling before analysis starts never calls the native provider",
+    "Cancelling between samples clears publishable prior results and skips later hands",
+    "Abort returns without waiting for a provider that ignores the signal",
+    "An explicit stale-context guard clears all samples instead of combining old and new source",
+    "Changed result bindings and router context errors invalidate the whole analysis",
+    "Mutating the original request during search invalidates every sampled result",
+    "A provider cannot rewrite the sampled scenario or mutate the caller deck",
+    "An optional final replay rechecks ranked lines independently and skips rejected proofs",
+    "Cancelling a final replay never returns a line accepted before cancellation",
+    "Progress display exceptions do not change native outcomes",
+    "Result copies cannot be changed through a retained provider object",
+    "Invalid analysis goals, providers and result limits are rejected before search"
+  ],
+  "sources": {
+    "src/app/universal-deck-samples.js": "70dd24e3b7b425f7592cbbb8c8581734628506f2c0e2da55f54bf03a0558b5d5",
+    "tests/universal_deck_samples.cjs": "5c8f996c7a1f7eae4e7de557526e19288804a3ababe2d9d5233282b73284c77b"
+  },
+  "universalCertified": false
+}

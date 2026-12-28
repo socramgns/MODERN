@@ -1,0 +1,499 @@
+{
+  "schema": "ygo-native-ocg-tests/v1",
+  "pass": true,
+  "checks": [
+    "Pinned SDK maps modern OCG and TCG to distinct native flags with dated availability left uncertified",
+    "First OCG player uses a complete forty-card declaration, native draws and a fresh effect replay",
+    "Second OCG player uses a complete forty-card declaration, native draws and a fresh effect replay",
+    "An exact OCG-only primary passcode is natively summoned and rejected from TCG technical construction",
+    "Bounded OCG recommendations use their declared flags and each receives a fresh native replay",
+    "Tin Goldfish and Kagetokage expose different actual public/private trigger prompts under OCG and TCG"
+  ],
+  "binding": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+    "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+  },
+  "assetManifestSha256": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+  "scenarioSourceSha256": "6a7eb9d9c737387856b457cd094bca0582833b4bede52531dd234f504782e233",
+  "searchSourceSha256": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
+  "testSourceSha256": "e3794fd921c2e399ea7a3952b13d2ee57422b1aa1e0c8d676b24d54ef85b815d",
+  "freshFactories": 21,
+  "nativeEngineMocked": false,
+  "networkUsed": false,
+  "officialPoolVerified": false,
+  "officialLegalityCertified": false,
+  "universalCertified": false,
+  "scope": "PINNED_MODERN_OCG_RULESET_AND_DECLARED_NATIVE_REGRESSION_FIXTURES_ONLY",
+  "observations": {
+    "flags": {
+      "ocg": "190464",
+      "tcg": "12885092352",
+      "ocgFlagNames": [
+        "MODE_MR5"
+      ],
+      "tcgFlagNames": [
+        "MODE_MR5",
+        "TCG_SEGOC_NONPUBLIC",
+        "TCG_SEGOC_FIRSTTRIGGER"
+      ]
+    },
+    "first": {
+      "owner": 0,
+      "turn": 1,
+      "physicalOpening": [
+        70368879,
+        2964201,
+        3797883,
+        6368038,
+        6740720
+      ],
+      "remainingCount": 35,
+      "handBefore": 5,
+      "nativeDraws": 1,
+      "opponentLP": 9000,
+      "freshReplayVerified": true
+    },
+    "second": {
+      "owner": 1,
+      "turn": 2,
+      "physicalOpening": [
+        70368879,
+        2964201,
+        3797883,
+        6368038,
+        6740720
+      ],
+      "remainingCount": 35,
+      "handBefore": 6,
+      "nativeDraws": 2,
+      "opponentLP": 9000,
+      "freshReplayVerified": true
+    },
+    "ocgOnlyPasscode": {
+      "id": 10476868,
+      "name": "Barrel Rock",
+      "technicalTag": 1,
+      "nativeSummonVerified": true,
+      "tcgTechnicalSourceRejected": true,
+      "officialDateCertified": false
+    },
+    "recommendations": {
+      "lines": 5,
+      "nodes": 196,
+      "stopReasons": [
+        "max-ms-search"
+      ],
+      "freshReplayForEveryLine": true,
+      "tcgFlagsRejected": true,
+      "metricTamperingRejected": true
+    },
+    "segoc": {
+      "ocg": {
+        "flags": "190464",
+        "firstTriggerPrompt": {
+          "code": 18063928,
+          "controller": 0,
+          "description": {
+            "$bigint": "221"
+          },
+          "location": 4,
+          "player": 0,
+          "position": 1,
+          "sequence": 0,
+          "type": 12
+        },
+        "freshReplayVerified": true
+      },
+      "tcg": {
+        "flags": "12885092352",
+        "firstTriggerPrompt": {
+          "forced": false,
+          "hint_timing": 64,
+          "hint_timing_other": 0,
+          "player": 0,
+          "selects": [
+            {
+              "client_mode": 0,
+              "code": 18063928,
+              "controller": 0,
+              "description": {
+                "$bigint": "18941401366528"
+              },
+              "location": 4,
+              "position": 1,
+              "sequence": 0
+            },
+            {
+              "client_mode": 0,
+              "code": 94656263,
+              "controller": 0,
+              "description": {
+                "$bigint": "99254285631488"
+              },
+              "location": 2,
+              "position": 10,
+              "sequence": 0
+            }
+          ],
+          "spe_count": 127,
+          "type": 16
+        },
+        "freshReplayVerified": true
+      }
+    }
+  },
+  "browserFixtures": {
+    "first": {
+      "deck": {
+        "main": [
+          {
+            "id": 70368879,
+            "qty": 1
+          },
+          {
+            "id": 69140098,
+            "qty": 3
+          },
+          {
+            "id": 2964201,
+            "qty": 3
+          },
+          {
+            "id": 3797883,
+            "qty": 3
+          },
+          {
+            "id": 6368038,
+            "qty": 3
+          },
+          {
+            "id": 6740720,
+            "qty": 3
+          },
+          {
+            "id": 10949074,
+            "qty": 3
+          },
+          {
+            "id": 13140300,
+            "qty": 3
+          },
+          {
+            "id": 24311372,
+            "qty": 3
+          },
+          {
+            "id": 28103028,
+            "qty": 3
+          },
+          {
+            "id": 31447217,
+            "qty": 3
+          },
+          {
+            "id": 32626733,
+            "qty": 3
+          },
+          {
+            "id": 38277918,
+            "qty": 3
+          },
+          {
+            "id": 38999506,
+            "qty": 3
+          }
+        ],
+        "extra": [],
+        "side": []
+      },
+      "openingIds": [
+        70368879,
+        2964201,
+        3797883,
+        6368038,
+        6740720
+      ],
+      "remainingDeckIds": [
+        69140098,
+        69140098,
+        69140098,
+        2964201,
+        2964201,
+        3797883,
+        3797883,
+        6368038,
+        6368038,
+        6740720,
+        6740720,
+        10949074,
+        10949074,
+        10949074,
+        13140300,
+        13140300,
+        13140300,
+        24311372,
+        24311372,
+        24311372,
+        28103028,
+        28103028,
+        28103028,
+        31447217,
+        31447217,
+        31447217,
+        32626733,
+        32626733,
+        32626733,
+        38277918,
+        38277918,
+        38277918,
+        38999506,
+        38999506,
+        38999506
+      ],
+      "context": {
+        "format": "ocg",
+        "goingSecond": false,
+        "opponentPolicy": "PASS",
+        "nativeOpponentPolicy": "pass-optional",
+        "nativeOwnTurns": 1,
+        "seed": "native-ocg-physical-fixture"
+      }
+    },
+    "second": {
+      "deck": {
+        "main": [
+          {
+            "id": 70368879,
+            "qty": 1
+          },
+          {
+            "id": 69140098,
+            "qty": 3
+          },
+          {
+            "id": 2964201,
+            "qty": 3
+          },
+          {
+            "id": 3797883,
+            "qty": 3
+          },
+          {
+            "id": 6368038,
+            "qty": 3
+          },
+          {
+            "id": 6740720,
+            "qty": 3
+          },
+          {
+            "id": 10949074,
+            "qty": 3
+          },
+          {
+            "id": 13140300,
+            "qty": 3
+          },
+          {
+            "id": 24311372,
+            "qty": 3
+          },
+          {
+            "id": 28103028,
+            "qty": 3
+          },
+          {
+            "id": 31447217,
+            "qty": 3
+          },
+          {
+            "id": 32626733,
+            "qty": 3
+          },
+          {
+            "id": 38277918,
+            "qty": 3
+          },
+          {
+            "id": 38999506,
+            "qty": 3
+          }
+        ],
+        "extra": [],
+        "side": []
+      },
+      "openingIds": [
+        70368879,
+        2964201,
+        3797883,
+        6368038,
+        6740720
+      ],
+      "remainingDeckIds": [
+        69140098,
+        69140098,
+        69140098,
+        2964201,
+        2964201,
+        3797883,
+        3797883,
+        6368038,
+        6368038,
+        6740720,
+        6740720,
+        10949074,
+        10949074,
+        10949074,
+        13140300,
+        13140300,
+        13140300,
+        24311372,
+        24311372,
+        24311372,
+        28103028,
+        28103028,
+        28103028,
+        31447217,
+        31447217,
+        31447217,
+        32626733,
+        32626733,
+        32626733,
+        38277918,
+        38277918,
+        38277918,
+        38999506,
+        38999506,
+        38999506
+      ],
+      "context": {
+        "format": "ocg",
+        "goingSecond": true,
+        "opponentPolicy": "PASS",
+        "nativeOpponentPolicy": "pass-optional",
+        "nativeOwnTurns": 1,
+        "seed": "native-ocg-physical-fixture"
+      }
+    },
+    "ocgOnly": {
+      "deck": {
+        "main": [
+          {
+            "id": 10476868,
+            "qty": 1
+          },
+          {
+            "id": 2964201,
+            "qty": 3
+          },
+          {
+            "id": 3797883,
+            "qty": 3
+          },
+          {
+            "id": 6368038,
+            "qty": 3
+          },
+          {
+            "id": 6740720,
+            "qty": 3
+          },
+          {
+            "id": 10949074,
+            "qty": 3
+          },
+          {
+            "id": 13140300,
+            "qty": 3
+          },
+          {
+            "id": 24311372,
+            "qty": 3
+          },
+          {
+            "id": 28103028,
+            "qty": 3
+          },
+          {
+            "id": 31447217,
+            "qty": 3
+          },
+          {
+            "id": 32626733,
+            "qty": 3
+          },
+          {
+            "id": 38277918,
+            "qty": 3
+          },
+          {
+            "id": 38999506,
+            "qty": 3
+          },
+          {
+            "id": 39111158,
+            "qty": 3
+          }
+        ],
+        "extra": [],
+        "side": []
+      },
+      "openingIds": [
+        10476868,
+        2964201,
+        3797883,
+        6368038,
+        6740720
+      ],
+      "remainingDeckIds": [
+        2964201,
+        2964201,
+        3797883,
+        3797883,
+        6368038,
+        6368038,
+        6740720,
+        6740720,
+        10949074,
+        10949074,
+        10949074,
+        13140300,
+        13140300,
+        13140300,
+        24311372,
+        24311372,
+        24311372,
+        28103028,
+        28103028,
+        28103028,
+        31447217,
+        31447217,
+        31447217,
+        32626733,
+        32626733,
+        32626733,
+        38277918,
+        38277918,
+        38277918,
+        38999506,
+        38999506,
+        38999506,
+        39111158,
+        39111158,
+        39111158
+      ],
+      "context": {
+        "format": "ocg",
+        "goingSecond": false,
+        "opponentPolicy": "PASS",
+        "nativeOpponentPolicy": "pass-optional",
+        "nativeOwnTurns": 1,
+        "seed": "native-ocg-physical-fixture"
+      }
+    }
+  }
+}

@@ -2,23 +2,26 @@
 
 El canal compatible está en la rama
 [`actualizaciones/analizador-yugioh`](https://github.com/socramgns/MODERN/tree/actualizaciones/analizador-yugioh/native-rules).
-La revisión instalada y verificada con el HTML 37.5 es **1005**, commit
-`a99a368b1db5100a1afd31924bd9b50e54fe2379`. La secuencia identifica paquetes;
-no representa avance del proyecto. Las 21 comprobaciones HTTPS se completaron
-sobre el HTML final identificado por su hash. Las publicaciones anteriores
-conservan sus informes históricos.
+El HTML de desarrollo 37.6 se construyó con la referencia inmutable **1005**,
+commit `a99a368b1db5100a1afd31924bd9b50e54fe2379`, en la
+[evidencia de construcción actual](universal-validation/native-feed-build-reference.json).
+Después instaló **1006**, commit
+`32e3e3dbce60d89efe74b63121bb6d9d54163e1a`, y pasó 21 comprobaciones
+con proveedor, TLS y core reales. La [evidencia de 1006](universal-validation/native-feed-1006-publication.json)
+identifica esos bytes y todos los objetos ajenos a las reglas preservados. Las
+secuencias identifican paquetes, no avance del proyecto.
 
-La producción automática ya está activa en `master`: se observaron una ejecución
-manual y cinco programadas exitosas. La
-[evidencia de la publicación 1005](universal-validation/native-feed-1005-publication.json)
-identifica sus fuentes y las ejecuciones del workflow regular. La
-[evidencia histórica posterior a la entrega anterior](universal-validation/native-feed-postbuild-publication.json)
-conserva la revisión 1003. El
-[recibo usado al construir](universal-validation/native-feed-current-publication.json)
-conserva la revisión 1002 conocida entonces; no se reescribe su historia. El
-[informe HTTPS del HTML final](universal-validation/rules-live-report.json)
-identifica por hash el archivo que descarga, instala, analiza, reproduce y restaura.
-Los informes antiguos no se trasladan a un archivo nuevo por compartir versión.
+La entrega anterior 37.5 instaló y verificó 1005 mediante 21 comprobaciones
+HTTPS sobre su propio hash. La [publicación 1005](universal-validation/native-feed-1005-publication.json)
+conserva sus fuentes y ejecuciones del workflow. Las evidencias históricas de
+[1003](universal-validation/native-feed-postbuild-publication.json) y de
+[construcción con 1002](universal-validation/native-feed-current-publication.json)
+no se reescriben como pruebas del HTML nuevo.
+
+La producción automática está activa en `master`. El
+[informe HTTPS del HTML final](universal-validation/376/rules-live-report.json)
+identifica por hash el archivo que descarga, instala, analiza, reproduce y restaura;
+los informes antiguos no se trasladan a otro archivo por compartir versión.
 
 - El cliente resuelve una vez el commit de la rama y descarga manifiesto y tres
   recursos desde esa revisión inmutable. Comprueba los bytes, datos estructurales,
@@ -39,7 +42,7 @@ Los informes antiguos no se trasladan a un archivo nuevo por compartir versión.
   presenta como carta nueva única. Un nombre similar no crea una identidad.
   Registros de Rush no se incorporan como cartas TCG por compartir descripción.
 
-El [informe de catálogo](universal-validation/catalogue-browser-report.json)
+El [informe de catálogo](universal-validation/376/catalogue-browser-report.json)
 comprueba un passcode ausente de la captura original de interfaz, su importación
 YDK, límites de familia de copias, coste y búsqueda de Melody, reproducción,
 actualización, restauración y reparación de coherencia. La instalación local de
@@ -61,7 +64,8 @@ se entrega en la rama de desarrollo; no sustituye por ello el programa estable.
 El productor desplegado usa el código fijado en
 `6eb628b11d342ef36207ba41d308109203141574` y mantiene sus tres escenarios genéricos
 más cuatro de perspectiva. Los dos casos OCG nuevos pertenecen al consumidor;
-no se atribuyen al workflow remoto. Cambiar el core o SDK requiere otro
+no se atribuyen al workflow remoto. El nuevo análisis adversarial y Traditional
+no amplían por sí solos el corpus de instalación de paquetes. Cambiar el core o SDK requiere otro
 HTML; los paquetes de este canal son compatibles con el núcleo incorporado.
 
 El texto fuente de CardScripts y sus avisos AGPL se incluyen en el canal. El HTML

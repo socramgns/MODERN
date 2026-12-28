@@ -19,12 +19,12 @@ const zone=(s,p,l)=>s.zones.find(z=>z.controller===p&&z.location===l)?.cards.fil
 const known=new Set(JSON.parse(fs.readFileSync(path.join(root,'src/data/cards.json'),'utf8')).map(row=>row[0]));
 const normals=Object.entries(cards.recordsBySource['cards.cdb']).filter(([code,row])=>row.data.type===17&&row.data.level>=7&&row.data.alias===0&&(row.sourceTags.ot&2)&&known.has(Number(code))).map(([code])=>Number(code)).slice(0,13);
 assert.equal(normals.length,13);
-const SPARK=76103675,UPSTART=70368879,ASH=14558127,burns=[84257639,19523799,46130346,8842266];
+const SPARK=76103675,UPSTART=70368879,ASH=14558127,continuous=[94163677,30606547,44656491,3136426];
 const flatten=deck=>deck.main.flatMap(row=>Array(row.qty).fill(row.id));
 function input(last){
- const deck={main:[...burns,last].map(id=>({id,qty:1})).concat(normals.slice(0,12).map((id,i)=>({id,qty:i===11?2:3}))),extra:[],side:[]};
+ const deck={main:[...continuous,last].map(id=>({id,qty:1})).concat(normals.slice(0,12).map((id,i)=>({id,qty:i===11?2:3}))),extra:[],side:[]};
  const opponentDeck={main:[{id:ASH,qty:1},...normals.map(id=>({id,qty:3}))],extra:[],side:[]};
- const openingIds=[...burns,last],opponentOpeningIds=[ASH,...normals.slice(0,4)],remainingDeckIds=flatten(deck),opponentRemainingDeckIds=flatten(opponentDeck);
+ const openingIds=[...continuous,last],opponentOpeningIds=[ASH,...normals.slice(0,4)],remainingDeckIds=flatten(deck),opponentRemainingDeckIds=flatten(opponentDeck);
  for(const id of openingIds)remainingDeckIds.splice(remainingDeckIds.indexOf(id),1);
  for(const id of opponentOpeningIds)opponentRemainingDeckIds.splice(opponentRemainingDeckIds.indexOf(id),1);
  return{deck,openingIds,remainingDeckIds,opponentDeck,opponentOpeningIds,opponentRemainingDeckIds,context:{format:'tcg',goingSecond:false,opponentPolicy:'PASS',nativeOpponentPolicy:'explore-declared',nativeOwnTurns:1,nativeAdversarial:true,seed:'native-adversarial-376-'+last}};
@@ -37,9 +37,9 @@ async function prefix(spec){
  try{
   snapshot=await duel.start();let activated=0;
   for(let i=0;i<80;i++){
-   if(activated===burns.length&&snapshot.pendingPrompt.type===11&&zone(snapshot,0,2).length===1)break;
+   if(activated===continuous.length&&snapshot.pendingPrompt.type===11&&zone(snapshot,0,2).length===1)break;
    const choices=enumerate(snapshot),prompt=snapshot.pendingPrompt;let choice;
-   if(prompt.type===11){assert(activated<burns.length,'Unexpected idle before the sole remaining card');choice=choices.find(c=>c.response.action===5&&c.selectionRefs.some(r=>r.code===burns[activated]));assert(choice,'Native activation missing for '+burns[activated]);activated++;}
+   if(prompt.type===11){assert(activated<continuous.length,'Unexpected idle before the sole remaining card');choice=choices.find(c=>c.response.action===5&&c.selectionRefs.some(r=>r.code===continuous[activated]));assert(choice,'Native continuous spell activation missing');activated++;}
    else if(prompt.type===16&&!prompt.forced)choice=choices.find(c=>c.response.index===null);
    else if(prompt.type===12)choice=choices.find(c=>c.response.yes===false);
    else choice=choices[0];
@@ -56,7 +56,7 @@ const checks=[],observations={};let spark,ash,sparkResult,ashResult;
 async function check(name,work){await work();checks.push(name);console.log('PASS '+name);}
 await check('Both physical forty-card scenarios reach a legal one-card native history without setup',async()=>{
  spark=await prefix(input(SPARK));ash=await prefix(input(UPSTART));
- for(const f of[spark,ash]){assert.equal(flatten(f.spec.deck).length,40);assert.equal(flatten(f.spec.opponentDeck).length,40);assert.equal(f.spec.openingIds.length,5);assert.equal(f.spec.remainingDeckIds.length,35);assert.equal(zone(f.snapshot,0,16).length,4);assert.equal(f.snapshot.turn.number,1);}
+ for(const f of[spark,ash]){assert.equal(flatten(f.spec.deck).length,40);assert.equal(flatten(f.spec.opponentDeck).length,40);assert.equal(f.spec.openingIds.length,5);assert.equal(f.spec.remainingDeckIds.length,35);assert.equal(zone(f.snapshot,0,8).length,4);assert.equal(f.snapshot.turn.number,1);}
  observations.histories=[spark,ash].map(f=>({responseCount:f.token.responseCount,messageCount:f.token.descriptor.messageCount,ownLP:f.snapshot.field.players[0].lp,opponentLP:f.snapshot.field.players[1].lp,remainingOwnHand:zone(f.snapshot,0,2).map(c=>c.code)}));
 });
 await check('A complete native tree selects fresh Sparks damage after the verified prefix',async()=>{

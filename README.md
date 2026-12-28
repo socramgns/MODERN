@@ -1,34 +1,42 @@
 # Analizador de barajas Yu-Gi-Oh
 
-Esta rama contiene el **HTML de desarrollo con motor general TCG y OCG moderno**:
-[descargar el archivo único sin comprimir](https://raw.githubusercontent.com/socramgns/MODERN/desarrollo/analizador-universal/Analizador_YuGiOh.html).
+Esta rama contiene el **HTML de desarrollo con motor general TCG Advanced,
+TCG Traditional y OCG modernos**:
+[archivo único sin comprimir](https://raw.githubusercontent.com/socramgns/MODERN/desarrollo/analizador-universal/Analizador_YuGiOh.html).
 
 El botón existente **CALCULAR** analiza una mano declarada o muestrea una mano
-física reproducible si está vacía. Desde las herramientas cerradas se puede
-analizar una tanda de 2, 3, 5 o 10 manos con semilla, conservando la mano visible.
-Se muestran hasta cinco líneas descubiertas, cada una con su mano y reproducción
-nativa nueva. También se puede preparar un turno rival declarado, importar o
-exportar su historia verificada y continuar de uno a tres turnos propios desde
-el estado reconstruido. Conserva la disposición Alpha1285 y las funciones
-anteriores. La puntuación competitiva sigue **provisional**.
+física reproducible si está vacía. Las herramientas cerradas permiten analizar
+2, 3, 5 o 10 manos con semilla sin sustituir la mano visible, preparar un turno
+rival e importar o exportar historias verificadas para continuar de uno a tres
+turnos propios. Se muestran hasta cinco líneas descubiertas, cada una con una
+reproducción nativa nueva. Se conserva la disposición Alpha1285 y la puntuación
+competitiva sigue **provisional**.
 
-El catálogo, los datos y los efectos se actualizan conjuntamente; el productor
-programado de GitHub ya publicó paquetes reales. El HTML debe estar abierto y
-tener permitida la actualización automática para instalarlos. La búsqueda está
-acotada a las manos, órdenes y política rival declarados. Las muestras no estiman
-probabilidades ni tasas de victoria y las líneas no se anuncian como las cinco
-mejores posibles. Los pools técnicos TCG/OCG no certifican disponibilidad oficial
-fechada; las otras ocho variantes aún requieren simulación y validación general.
+El modo opcional de comparación adversarial analiza un turno propio con ambas
+barajas, manos, órdenes y semilla declarados. Maximiza el criterio observado
+frente a las respuestas rivales y conserva su árbol de decisiones. Sólo un árbol
+completo y su reproducción nueva acreditan el valor de ese escenario; agotar un
+límite o encontrar un error deja ramas desconocidas. Muestra una rama principal
+o ninguna si el criterio prefiere pasar, sin inventar un combo. Este modo no se
+combina con tandas de manos ni acredita información oculta o estrategia universal.
 
-Archivo de desarrollo 37.5: SHA-256
-`ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac`,
-32.210.212 bytes. Nueve suites de navegador aprobaron 184 comprobaciones sobre
-ese archivo mediante HTTP local en Chromium. La prueba HTTPS instaló el paquete
-real 1005 sin reconstruir el HTML. La apertura directa `file://` y los dispositivos
-físicos siguen pendientes.
+El catálogo, los datos y los efectos se actualizan conjuntamente mediante un
+productor programado en GitHub. El HTML debe estar abierto y permitir la
+actualización automática para instalar paquetes compatibles. Los pools técnicos
+y las restricciones declaradas no certifican disponibilidad oficial fechada;
+las otras siete variantes requieren simulación y validación general. Ni las
+muestras ni el criterio observado estiman tasas de victoria o las cinco mejores
+jugadas posibles de cualquier baraja.
+
+Archivo de desarrollo 37.6: SHA-256
+`92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb`,
+32.250.286 bytes. Once suites de navegador aprobaron 229 comprobaciones sobre
+esos mismos bytes. El HTML instaló la revisión real 1006 por HTTPS y pasó sus
+21 comprobaciones de actualización, incluidas en esas once suites.
+La apertura directa `file://` y los dispositivos físicos siguen pendientes.
 Véanse el [estado del motor general](docs/ESTADO_MOTOR_GENERAL.md), la
 [aceptación del proyecto completo](docs/OBJETIVO_UNIVERSAL.md) y el
-[recibo de construcción](docs/universal-validation/html-development-receipt.json).
+[recibo de construcción](docs/universal-validation/376/html-development-receipt.json).
 
 ## Entrega estable anterior R37
 

@@ -1,0 +1,100 @@
+{
+  "schema": "ygo-development-artifact-validation/v2",
+  "pass": true,
+  "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+  "htmlBytes": 32250286,
+  "buildId": "9091ab8f9bb4431b2d71d2467ecf21e0ae9d37961600fe49d84f51dbbd878f85",
+  "browserSuites": [
+    {
+      "report": "html-browser-report.json",
+      "pass": true,
+      "checks": 13,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "419aa0fc501e9d312abd4391e1b66e491dc6ca513e72d6086dcbaa6bd854af38"
+    },
+    {
+      "report": "catalogue-browser-report.json",
+      "pass": true,
+      "checks": 16,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "43244e9621cb8931c241e683149b55251df541e19c626844d676a7302b88e06a"
+    },
+    {
+      "report": "main-entry-browser-report.json",
+      "pass": true,
+      "checks": 14,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "93eff8cf2ecebef915d574cf2cc320186cbeac4574b1a96bf774e529ab0fc5c3"
+    },
+    {
+      "report": "turn-browser-report.json",
+      "pass": true,
+      "checks": 24,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "8e646b0a71023d2c0e0c31ac6c6d50377fdc30a8c8bb3142f83741dcc36ecee7"
+    },
+    {
+      "report": "rules-browser-report.json",
+      "pass": true,
+      "checks": 22,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "d94d767c6073eedbafb8544dd5010c5b2f3bf16a33f7ce4c4f3b74c4b5712ac6"
+    },
+    {
+      "report": "rules-live-report.json",
+      "pass": true,
+      "checks": 21,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "bb6d852501c43fa874f75970b42259bf6a5bad56ebc515768f351fc1c1779e78"
+    },
+    {
+      "report": "samples-browser-report.json",
+      "pass": true,
+      "checks": 25,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "eaead7a27b78b6a73a6f3fadb18b2be680780fe10997d5d489a1f374182e9244"
+    },
+    {
+      "report": "history-browser-report.json",
+      "pass": true,
+      "checks": 26,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "fe5186ec5e0f6056936abd05ad7b33b8ace29cd2a81cb7e1ba28746fc96d6196"
+    },
+    {
+      "report": "ocg-browser-report.json",
+      "pass": true,
+      "checks": 23,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "3ab4f9cd3efcceaef160a36cf54ffd466645c2e2eac0d03dd22ad6334984b573"
+    },
+    {
+      "report": "traditional-browser-report.json",
+      "pass": true,
+      "checks": 25,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "45267cb7da65986238df82b487e7419afe291a72b951f71187ff22aa1c94944b"
+    },
+    {
+      "report": "adversarial-browser-report.json",
+      "pass": true,
+      "checks": 20,
+      "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+      "reportSha256": "7eb162887f58eba948d28057693b2c6176a0a94c7817c9715aca6f286c6c6d34"
+    }
+  ],
+  "browserChecks": 229,
+  "sourceUnitAndModelSuites": 20,
+  "fixedNativeSuites": 11,
+  "fixedNativeChecks": 78,
+  "controlledUiChecks": 11,
+  "controlledUiReport": "ui-fixtures376-report.json",
+  "stableBasePreserved": true,
+  "moduleHashesMatch": true,
+  "moduleCount": 27,
+  "correspondingSourceMatches": true,
+  "fileModeVerified": false,
+  "physicalDeviceTest": false,
+  "screenReaderTest": false,
+  "universalCertified": false
+}
