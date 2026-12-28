@@ -1,28 +1,29 @@
 {
-  "schema": "ygo-development-delivery-status/v1",
-  "htmlSha256": "ab47282ef28de6601fb9de9389600e5df6ccae83a2a166c69edb68ae261f39ac",
-  "htmlBytes": 32210212,
-  "htmlGitBlob": "c2fabe133a24982a67e3f3282546557b97edd7eb",
-  "buildId": "b8f0adae8a84d3704bf0ab24ad58a2f24a97e89ee70db0fece6ca4e3c81f92b2",
-  "downloadURL": "https://raw.githubusercontent.com/socramgns/MODERN/310ff2fe5fe81fdd4f09e4a1ed1f90d43fe37394/Analizador_YuGiOh.html",
+  "schema": "ygo-development-delivery-status/v2",
+  "htmlSha256": "92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb",
+  "htmlBytes": 32250286,
+  "htmlGitBlob": "0e7066c6ca26bdb5e69cf662125800c9b55d2456",
+  "buildId": "9091ab8f9bb4431b2d71d2467ecf21e0ae9d37961600fe49d84f51dbbd878f85",
+  "downloadURL": "https://raw.githubusercontent.com/socramgns/MODERN/fe700ba9c480b392dd6319238426b2c54448d725/Analizador_YuGiOh.html",
   "latestBranchDownloadURL": "https://raw.githubusercontent.com/socramgns/MODERN/desarrollo/analizador-universal/Analizador_YuGiOh.html",
-  "developmentSourceCommit": "310ff2fe5fe81fdd4f09e4a1ed1f90d43fe37394",
+  "developmentSourceCommit": "fe700ba9c480b392dd6319238426b2c54448d725",
   "developmentBranchPublished": true,
   "stableApplicationReleaseReplaced": false,
   "remoteDownloadVerified": true,
   "remoteDownloadHTTPStatus": 200,
-  "nativeFeedSequence": 1005,
-  "nativeFeedCommit": "a99a368b1db5100a1afd31924bd9b50e54fe2379",
+  "nativeFeedSequence": 1006,
+  "nativeFeedCommit": "32e3e3dbce60d89efe74b63121bb6d9d54163e1a",
   "nativeFeedKnownAtBuild": {
-    "sequence": 1002,
-    "commit": "eb9974022b5cdee82ea92a86cf1c6c1251ce02b8"
+    "sequence": 1005,
+    "commit": "a99a368b1db5100a1afd31924bd9b50e54fe2379",
+    "evidence": "docs/universal-validation/native-feed-build-reference.json"
   },
   "postInstallationBrowserChecks": 21,
   "postInstallationBrowserPass": true,
-  "browserSuites": 9,
-  "browserChecks": 184,
+  "browserSuites": 11,
+  "browserChecks": 229,
   "browserChecksPass": true,
-  "sourceUnitAndModelSuites": 17,
+  "sourceUnitAndModelSuites": 20,
   "nativeHorizonChecks": 8,
   "nativeSearchChecks": 5,
   "limitedRecommendationOracleChecks": 18,
@@ -36,7 +37,8 @@
   ],
   "nativeFormats": [
     "tcg",
-    "ocg"
+    "ocg",
+    "tcgTraditional"
   ],
   "openingScope": "ONE_DECLARED_OR_SEEDED_PHYSICAL_OPENING_OR_EXPLICIT_SEEDED_BATCH",
   "adversarialRobustnessProven": false,
@@ -47,10 +49,10 @@
   "screenReaderTest": false,
   "globalAcceptanceDocument": "docs/OBJETIVO_UNIVERSAL.md",
   "originalBuildReceiptPreserved": true,
-  "correspondingSourceSha256": "827efde8ef744a58bb1fcd4932fe393ee6f9cca5682103f4a681efe6d3320ba3",
-  "nativeFeedPublicationEvidence": "native-feed-1005-publication.json",
-  "fixedNativeRegressionSuites": 8,
-  "fixedNativeChecks": 60,
+  "correspondingSourceSha256": "c5e5a099d58e9a2b52c5bd277ee75b79e0b074be82938a76b44582f8ce282c85",
+  "nativeFeedPublicationEvidence": "native-feed-1006-publication.json",
+  "fixedNativeRegressionSuites": 11,
+  "fixedNativeChecks": 78,
   "controlledUiChecks": 11,
   "optionalOpeningCounts": [
     2,
@@ -67,5 +69,17 @@
   "consumerNativeProbeChecks": 5,
   "consumerNativeFreshReplays": 5,
   "producerGenericNativeChecks": 3,
-  "producerPerspectiveChecks": 4
+  "producerPerspectiveChecks": 4,
+  "validationDirectory": "docs/universal-validation/376",
+  "buildReceipt": "docs/universal-validation/376/html-development-receipt.json",
+  "remoteDownloadReport": "docs/universal-validation/376/remote-html-download.json",
+  "declaredAdversarialAnalysis": true,
+  "adversarialOwnTurns": [
+    1
+  ],
+  "adversarialPrincipalVariationLimit": 1,
+  "scopedMinimaxRequiresCompleteDeclaredTreeAndFreshReplay": true,
+  "incompleteAdversarialTreesRemainUnknown": true,
+  "hiddenInformationPolicySupported": false,
+  "historical375EvidencePreserved": true
 }
