@@ -120,7 +120,7 @@ test('OCG modern uses MR5 without either TCG SEGOC switch and declares only tech
  assert.equal(result.scope.nativeRuleset,'MODERN_MR5_OCG_SEGOC');assert.deepEqual(result.scope.nativeRuleFlags,['MODE_MR5']);
  assert.equal(result.scope.technicalPoolMask,1);assert.equal(result.scope.officialPoolVerified,false);assert.equal(result.scope.officialLegalityCertified,false);
  const tcg=S.create(specification(),resources);assert.equal(tcg.scope.nativeRuleset,'MODERN_MR5_TCG_SEGOC');assert.equal(tcg.scope.technicalPoolMask,2);assert.equal(tcg.runtimeSpec.flags,'12884901889');
- assert.deepEqual(S.supportedFormats,['tcg','ocg']);
+ assert.deepEqual(S.supportedFormats,['tcg','ocg','tcgTraditional']);
 });
 test('OCG and TCG require their own primary technical source tag for both players and all zones',()=>{
  const ocg=specification();ocg.context.format='ocg';
@@ -147,5 +147,29 @@ test('OCG requires only its supported flags and cannot enable unrelated formats'
  rejects('NATIVE_CORE_RULESET_UNAVAILABLE',()=>{},specification(),mr5Only);
  rejects('NATIVE_CORE_RULESET_UNAVAILABLE',()=>{},ocg,{...resources,sdk:{OcgDuelMode:{MODE_MR5:1}}});
  for(const format of ['master_duel','rush','goat','tcg_traditional','duel_links','__proto__','constructor'])rejects('NATIVE_FORMAT_NOT_IMPLEMENTED',s=>{s.context.format=format;});
+});
+test('TCG Traditional shares modern native TCG flags while declaring its separate construction restriction model',()=>{
+ for(const format of ['tcgTraditional',' TCGTraditional ']){
+  const spec=specification();spec.context.format=format;const result=S.create(spec,resources),advanced=S.create(specification(),resources);
+  assert.equal(result.format,'tcgTraditional');assert.equal(result.scope.format,'tcgTraditional');
+  assert.deepEqual(result.runtimeSpec,advanced.runtimeSpec);assert.equal(result.runtimeSpec.flags,'12884901889');
+  assert.deepEqual(result.scope.nativeRuleFlags,['MODE_MR5','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']);
+  assert.equal(result.scope.technicalPoolMask,2);assert.equal(result.scope.nativeDuelRulesSharedWith,'tcg');
+  assert.equal(result.scope.constructionRestrictionModel,'TCG_TRADITIONAL_FORBIDDEN_TO_LIMITED_FROM_SELECTED_SNAPSHOT');
+  assert.equal(result.scope.restrictionValidation,'ACTIVE_FORMAT_LAYER_REQUIRED');
+  assert.equal(result.scope.officialPoolVerified,false);assert.equal(result.scope.officialLegalityCertified,false);
+ }
+});
+test('Traditional preserves physical declarations for both players and uses the primary TCG technical source',()=>{
+ for(const second of [false,true]){
+  const spec=opponent(specification());spec.context={...spec.context,format:'tcgTraditional',goingSecond:second,nativeOwnTurns:3};
+  const result=S.create(spec,resources),owner=second?1:0;
+  assert.equal(result.perspective,owner);assert.equal(result.ownTurns,3);
+  assert.deepEqual(result.runtimeSpec.players[owner].initialHand,spec.openingIds);
+  assert.deepEqual(result.runtimeSpec.players[1-owner].remainingDeck,spec.opponentRemainingDeckIds);
+  assert.equal(result.runtimeSpec.team1.drawCountPerTurn,1);assert.equal(result.runtimeSpec.team2.drawCountPerTurn,1);
+ }
+ rejects('NATIVE_NOT_IN_PINNED_TCGTRADITIONAL_TECHNICAL_SOURCE',s=>{s.context.format='tcgTraditional';s.deck.side.push({id:2003,qty:1});});
+ rejects('NATIVE_COPY_LIMIT',s=>{s.context.format='tcgTraditional';s.deck.side.push({id:2004,qty:1});});
 });
 console.log(JSON.stringify({schema:'ygo-native-scenario-tests/v1',pass:true,count:checks.length,checks,nativeExecutionPerformed:false}));

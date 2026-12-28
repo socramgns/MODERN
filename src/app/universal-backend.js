@@ -12,9 +12,9 @@
  function selectedFormat(){try{return String(W.YGOUIState?.getFormatContext?.().format||'tcg');}catch(_){return'tcg';}}
  function binding(){
   if(!embedded)throw fail('NATIVE_ASSETS_UNAVAILABLE');
-  return structuredClone({...active.config.binding,environment:{rulesGeneration:generation,rulesSequence:active.payload?.release.sequence || 0,catalogue:W.YGO_CATALOG_MANIFEST?.cardsSha256 || W.YGO_BUILD_MANIFEST?.catalogSha256 || null,baseCatalogue:W.YGO_BUILD_MANIFEST?.catalogSha256 || null,modelBuild:W.YGO_BUILD_MANIFEST?.buildId || null,contextVersion:W.YGOUIState?.contextVersion ?? null,restrictionSnapshot:JSON.stringify(W.BANLIST_PROFILES?.[selectedFormat()] || W.BANLIST_PROFILES?.tcg || null),formatSnapshot:W.YGOUIState?.getFormatContext?.().snapshot?.identity || null}});
+  return structuredClone({...active.config.binding,environment:{rulesGeneration:generation,rulesSequence:active.payload?.release.sequence || 0,catalogue:W.YGO_CATALOG_MANIFEST?.cardsSha256 || W.YGO_BUILD_MANIFEST?.catalogSha256 || null,baseCatalogue:W.YGO_BUILD_MANIFEST?.catalogSha256 || null,modelBuild:W.YGO_BUILD_MANIFEST?.buildId || null,contextVersion:W.YGOUIState?.contextVersion ?? null,restrictionSnapshot:JSON.stringify(W.BANLIST_PROFILES?.[selectedFormat()] || W.BANLIST_PROFILES?.tcg || null),formatSnapshot:W.YGOUIState?.getFormatContext?.().snapshot?.identity || null,...(selectedFormat()==='tcgTraditional'?{traditionalRestrictions:JSON.stringify(W.YGOFormats?.getSnapshot?.('tcgTraditional')||null)}:{})}});
  }
- function capabilities(){return{available:supported(),general:true,formats:['tcg','ocg'],version:'native-history-and-openings-development/v5',perspectives:[0,1],ownTurns:[1,2,3],opponentPolicies:['pass-optional','explore-declared'],verifiedNativeHistory:true,coordinatedCatalogueRules:true,universalCertified:false,adversarialRobustnessProven:false,automaticRuleUpdates:'COMPATIBLE_CATALOGUE_DATA_AND_LUA_PACKAGES',coreUpdatesRequireNewHTML:true};}
+ function capabilities(){return{available:supported(),general:true,formats:['tcg','ocg','tcgTraditional'],version:'native-declared-adversarial-development/v6',perspectives:[0,1],ownTurns:[1,2,3],opponentPolicies:['pass-optional','explore-declared'],verifiedNativeHistory:true,declaredAdversarialAnalysis:true,adversarialOwnTurns:[1],coordinatedCatalogueRules:true,universalCertified:false,adversarialRobustnessProven:false,automaticRuleUpdates:'COMPATIBLE_CATALOGUE_DATA_AND_LUA_PACKAGES',coreUpdatesRequireNewHTML:true};}
  const catalogueSignature=()=>stable([W.YGO_CATALOG_MANIFEST?.cardsSha256,W.YGO_CATALOG_MANIFEST?.sourceCommit,W.YGODataCatalog?.runtimeNativeBinding?.()]);
  const catalogueNeedsSynchronization=()=>active.catalogueSignature===null||active.catalogueSignature!==catalogueSignature();
  function requireCatalogue(){if(catalogueNeedsSynchronization())throw fail('NATIVE_CATALOGUE_SYNC_REQUIRED','Sincroniza el catálogo con las reglas activas desde Actualización de datos y efectos.');}
@@ -46,10 +46,11 @@
   return s.initialization;
  }
  function construction(spec,detached=false){
-  const current=W.YGOUIState?.getFormatContext?.()||{format:'tcg'},format=String(spec.context?.format||'').trim().toLowerCase();
-  if(!detached&&current.format&&String(current.format).toLowerCase()!==format)throw fail('NATIVE_ACTIVE_FORMAT_MISMATCH','El escenario debe usar el formato activo. Importa o selecciona primero ese formato.');
-  const context=detached&&String(current.format).toLowerCase()!==format?{format}:current;
+  const current=W.YGOUIState?.getFormatContext?.()||{format:'tcg'},rawFormat=String(spec.context?.format||'').trim().toLowerCase(),format=W.YGOFormats?.keyOf?.(spec.context?.format)||(rawFormat==='tcgtraditional'?'tcgTraditional':rawFormat);
+  if(!detached&&current.format&&String(current.format).toLowerCase()!==format.toLowerCase())throw fail('NATIVE_ACTIVE_FORMAT_MISMATCH','El escenario debe usar el formato activo. Importa o selecciona primero ese formato.');
+  const context=detached&&String(current.format).toLowerCase()!==format.toLowerCase()?{format}:current;
   const audit=W.YGOFormats?.validateDeck?.(spec.deck,context);
+  if(format==='tcgTraditional'&&(!audit||audit.snapshot?.complete!==true||audit.provenance?.issues?.some(reason=>/^SNAPSHOT_|^FORMAT_CONTEXT_DATE_INVALID/.test(reason))))throw fail('NATIVE_TRADITIONAL_RESTRICTIONS_REQUIRED','TCG Traditional necesita una lista de restricciones completa, aplicable al contexto y sus límites derivados.');
   if(audit&&audit.constructionValid!==true)throw fail('NATIVE_DECK_CONSTRUCTION_REJECTED',(audit.errors || []).slice(0,3).map(x=>x.reason).join(' · '));
   const opponent=spec.opponentDeck?W.YGOFormats?.validateDeck?.(spec.opponentDeck,context):null;
   if(opponent&&opponent.constructionValid!==true)throw fail('NATIVE_OPPONENT_CONSTRUCTION_REJECTED',(opponent.errors || []).slice(0,3).map(x=>x.reason).join(' · '));
@@ -96,7 +97,9 @@
  const adapter={id:'ocgcore',capabilities,binding,
   async search(request){
    requireCatalogue();const bound=binding(),s=active,audit=construction(request.spec);await initialize(s);
-   const result=await rpc(s,'search',{spec:request.spec,options:{goal:request.options?.goal || 'resources',limits:request.options?.limits}},request);
+   const adversarial=request.options?.adversarial===true;
+   if(adversarial&&request.spec.context?.nativeAdversarial!==true)throw fail('NATIVE_ANALYSIS_MODE_MISMATCH');
+   const result=await rpc(s,adversarial?'adversarial':'search',{spec:request.spec,options:{goal:request.options?.goal || 'resources',limits:request.options?.limits}},request);
    return{...result,engineBinding:bound,lines:(result.lines || []).map(line=>({...line,engineBinding:bound})),construction:audit};
   },
   async replay(line,options={}){

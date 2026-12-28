@@ -49,6 +49,7 @@ LOCAL_SOURCES = (
     "src/app/universal-deck-samples.js", "src/app/universal-samples-workbench.js",
     "src/app/combo-workbench.js",
     "src/app/universal-core-format-probe.js",
+    "src/app/universal-core-adversarial.js",
 )
 
 

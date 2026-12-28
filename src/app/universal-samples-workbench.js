@@ -25,6 +25,7 @@ async function run(options={}){
  const spec=copy(input()),settings=config(),goal=options.goal||$('ygoUniversalGoal')?.value||'resources';
  if(!W.YGOUniversalBackend.capabilities().formats.includes(spec.context.format))throw fault('NATIVE_SAMPLES_FORMAT_UNSUPPORTED','Selecciona un formato admitido por el motor general.');
  if(spec.nativeHistory)throw fault('HISTORY_INCOMPATIBLE_WITH_NEW_OPENINGS','Retira la historia previa antes de explorar nuevas manos de la baraja.');
+ if(spec.context.nativeAdversarial===true)throw fault('ADVERSARIAL_INCOMPATIBLE_WITH_OPENING_BATCH','Desactiva la comparación adversarial para explorar una tanda de manos.');
  spec.context.initialOrderSource='EXPLICIT_SEEDED_MULTIPLE_OPENINGS';
  if(options.count!==undefined&&options.count!==settings.count||options.seed!==undefined&&String(options.seed)!==settings.seed)throw fault('NATIVE_SAMPLES_VISIBLE_INPUT_MISMATCH','Selecciona primero el número de manos y su semilla en las herramientas.');
  W.YGOComboWorkbench.clearResults?.();

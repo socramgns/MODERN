@@ -7,7 +7,8 @@
  const POLICIES=new Set(['pass-optional','explore-declared']);
  const RULESETS={
   tcg:{poolMask:2,name:'MODERN_MR5_TCG_SEGOC',flags:['MODE_MR5','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']},
-  ocg:{poolMask:1,name:'MODERN_MR5_OCG_SEGOC',flags:['MODE_MR5']}
+  ocg:{poolMask:1,name:'MODERN_MR5_OCG_SEGOC',flags:['MODE_MR5']},
+  tcgtraditional:{format:'tcgTraditional',poolMask:2,name:'MODERN_MR5_TCG_SEGOC',flags:['MODE_MR5','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']}
  };
  const own=(value,key)=>Object.prototype.hasOwnProperty.call(value,key);
  const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
@@ -69,9 +70,9 @@
   const context=spec.context;
   const ownTurns=context.nativeOwnTurns===undefined?1:context.nativeOwnTurns;
   if(!integer(ownTurns,1,3))fail('NATIVE_OWN_TURNS_UNSUPPORTED','Declare one to three own turns');
-  const format=String(context.format).trim().toLowerCase();
-  if(!own(RULESETS,format))fail('NATIVE_FORMAT_NOT_IMPLEMENTED');
-  const rules=RULESETS[format];
+  const formatKey=String(context.format).trim().toLowerCase();
+  if(!own(RULESETS,formatKey))fail('NATIVE_FORMAT_NOT_IMPLEMENTED');
+  const rules=RULESETS[formatKey],format=rules.format||formatKey;
   for(const key of ['goingSecond','duelMode'])if(context[key]!==undefined&&typeof context[key]!=='boolean')fail('NATIVE_INVALID_SCENARIO_FLAG',key);
   if(spec.setup||context.duelMode)fail('NATIVE_INITIAL_SCENARIO_NOT_IMPLEMENTED','Previous fields and summon history require a separate verified scenario');
   const explicitPolicy=context.nativeOpponentPolicy!==undefined;
@@ -103,7 +104,8 @@
    legacyOpponentPolicy:typeof context.opponentPolicy==='string'?context.opponentPolicy:null,
    explicitNativePolicyOverridesLegacy:explicitPolicy&&context.opponentPolicy!==undefined&&context.opponentPolicy!=='PASS',
    officialPoolVerified:false,officialLegalityCertified:false,competitiveScore:'PROVISIONAL'};
+  if(format==='tcgTraditional')Object.assign(scope,{nativeDuelRulesSharedWith:'tcg',constructionRestrictionModel:'TCG_TRADITIONAL_FORBIDDEN_TO_LIMITED_FROM_SELECTED_SNAPSHOT',restrictionValidation:'ACTIVE_FORMAT_LAYER_REQUIRED'});
   return{runtimeSpec,perspective,opponentPolicy,ownTurns,format,scope};
  }
- return Object.freeze({create,supportedFormats:Object.freeze(['tcg','ocg']),version:'ygo-native-scenario/v1'});
+ return Object.freeze({create,supportedFormats:Object.freeze(['tcg','ocg','tcgTraditional']),version:'ygo-native-scenario/v1'});
 });

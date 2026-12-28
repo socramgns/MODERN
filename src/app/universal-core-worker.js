@@ -4,7 +4,7 @@
  'use strict';
  const cancelled = new Set();
  let assets = null, queue = Promise.resolve();
- const dependencies={runtime:YGOUniversalCoreRuntime,decisions:YGOUniversalCoreDecisions,history:YGOUniversalCoreHistory};
+ const dependencies={runtime:YGOUniversalCoreRuntime,decisions:YGOUniversalCoreDecisions,history:YGOUniversalCoreHistory,search:YGOUniversalCoreSearch};
  const fail = (code, detail) => { throw Object.assign(new Error(detail || code), {code}); };
  const same = (a,b) => YGOUniversalCoreRuntime.stableStringify(a) === YGOUniversalCoreRuntime.stableStringify(b);
  const decode64 = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
@@ -72,9 +72,11 @@
    }
    return{pass:histories.length>0,status:histories.length?'VERIFIED_OPPONENT_FIRST_TURN_HISTORIES':endedOutcomes?'OPPONENT_DUEL_ENDED':result.status,histories,endedOutcomes,coverage:result.coverage,stats:result.stats,scope:{format:scenario.scope.format,opponentInformation:'BOTH_INITIAL_DECKS_HANDS_AND_ORDERS_DECLARED',ownResponsesDuringOpponentTurn:'DECLINE_OPTIONAL_RESPONSES',optimalOpponentTurnProven:false,adversarialRobustnessProven:false}};
   }
-  if (kind === 'search') {
+  if (kind === 'search'||kind==='adversarial') {
    const scenario=scenarioFor(payload.spec);
-   const result = await YGOUniversalCoreSearch.search({runtimeOptions:optionsFor(payload.spec,scenario),history:payload.spec.nativeHistory,context:payload.spec.context,perspective:scenario.perspective,ownTurns:scenario.ownTurns,goal:payload.options.goal || 'resources',opponentPolicy:scenario.opponentPolicy,limits:payload.options.limits,shouldCancel:()=>cancelled.has(id),onProgress:progress=>self.postMessage({id,kind:'progress',progress})},dependencies);
+   if(kind==='adversarial'&&payload.spec.context?.nativeAdversarial!==true)fail('NATIVE_ANALYSIS_MODE_MISMATCH');
+   const engine=kind==='adversarial'?YGOUniversalCoreAdversarial:YGOUniversalCoreSearch;
+   const result = await engine.search({runtimeOptions:optionsFor(payload.spec,scenario),history:payload.spec.nativeHistory,context:payload.spec.context,perspective:scenario.perspective,ownTurns:scenario.ownTurns,goal:payload.options.goal || 'resources',opponentPolicy:scenario.opponentPolicy,opponentDeclared:!!payload.spec.opponentDeck,limits:payload.options.limits,shouldCancel:()=>cancelled.has(id),onProgress:progress=>self.postMessage({id,kind:'progress',progress})},dependencies);
    for (const line of result.lines || []) { line.sourceSpec = payload.spec; line.backend='ocgcore';line.engineBinding=assets.binding; }
    return {...result,backend:'ocgcore',engineBinding:assets.binding,scope:{...scenario.scope,...result.scope,format:scenario.scope.format,firstOwnTurnOnly:(scenario.ownTurns||1)===1&&!payload.spec.nativeHistory,perspective:scenario.perspective,openingOrder:'EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT',officialPoolVerified:false,competitiveScore:'PROVISIONAL',automaticallyUpdatedRules:!!assets.updated,adversarialRobustnessProven:false}};
   }

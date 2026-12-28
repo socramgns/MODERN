@@ -9,6 +9,7 @@ const $=id=>D.getElementById(id),el=(tag,value)=>{const node=D.createElement(tag
 const pct=x=>typeof x==='number'&&Number.isFinite(x)?(100*x).toFixed(1)+'%':'—';
 const deck=()=>clone(W.deckState||{main:[],extra:[],side:[]});
 const format=()=>String(W.YGOAlpha973?.activeFormatKey?.()||W.__YGO_ACTIVE_BAN_KEY||'tcg').toLowerCase();
+const nativeFormat=value=>W.YGOFormats?.keyOf?.(value)||String(value||'tcg').trim().toLowerCase();
 const catalogHash=()=>W.YGO_CATALOG_MANIFEST?.cardsSha256||W.YGO_BUILD_MANIFEST?.catalogSha256||null;
 const publishing=()=>W.YGOUpdates?.isPublishing===true;
 const context=()=>({format:format(),banlistVersion:W.BANLIST_PROFILES?.tcg?.date||null,modelBuild:W.YGO_BUILD_MANIFEST?.buildId||E.version,dataVersion:catalogHash(),baseCatalogSha256:W.YGO_BUILD_MANIFEST?.catalogSha256??null,formatContextVersion:W.YGOUIState?.contextVersion??0});
@@ -53,14 +54,14 @@ function ownSpec(d=deck(),opening=state.opening,remaining=state.remaining){
 function nativeInput(){
  available();if(state.loadingScenario)throw Error('Espera a que termine la carga del escenario.');
  if(state.signature&&state.signature!==signature())throw Error('STALE_SCENARIO_CONTEXT');
- const fmt=format(),opp=state.opponent,policy=$('ygoCausalPolicy')?.value||'PASS';
+ const fmt=nativeFormat(format()),opp=state.opponent,policy=$('ygoCausalPolicy')?.value||'PASS';
  return clone({deck:deck(),openingIds:state.opening,remainingDeckIds:state.remaining??undefined,
   setup:state.setup||undefined,...(opp?{opponentDeck:opp.deck,opponentOpeningIds:opp.openingIds,opponentRemainingDeckIds:opp.remainingDeckIds}:{}),
   context:{...state.contextExtra,...context(),format:fmt,banlistVersion:W.BANLIST_PROFILES?.[fmt]?.date||null,
    opponentPolicy:policy,initialOrderSource:state.remaining?'EXPLICIT_SEEDED_OR_IMPORTED':'UNKNOWN',seed:$('ygoCausalSeed')?.value||null}});
 }
 async function loadNativeScenarioValue(value){
- const v=typeof value==='string'?JSON.parse(value):clone(value),fmt=String(v?.context?.format||'tcg').trim().toLowerCase(),backend=W.YGOUniversalBackend;
+ const v=typeof value==='string'?JSON.parse(value):clone(value),fmt=nativeFormat(v?.context?.format),backend=W.YGOUniversalBackend;
  const rawSeed=v?.context?.seed;
  let importedSeed;
  if(rawSeed===undefined||rawSeed===null||rawSeed===0||rawSeed==='')importedSeed='';
@@ -72,7 +73,7 @@ async function loadNativeScenarioValue(value){
  const importBinding=runtimeBinding();
  await backend.validateScenario(v,{detached:true});
  if(runtimeBinding()!==importBinding)throw Error('STALE_SCENARIO_CONTEXT');
- const target=D.querySelector('.fmt[data-f="'+(fmt==='ocg'?'OCG':'TCG')+'"]');
+ const target=D.querySelector('.fmt[data-f="'+(fmt==='ocg'?'OCG':fmt==='tcgTraditional'?'TCG Traditional':'TCG')+'"]');
  if(!target)throw Error('El selector del formato no está disponible.');
  const text=zone=>arr(v.deck[zone]).flatMap(row=>Array(Number(row.qty??1)).fill(String(row.id??row.cardId))).join('\n');
  const ydk='#main\n'+text('main')+'\n#extra\n'+text('extra')+'\n!side\n'+text('side')+'\n';
@@ -87,6 +88,7 @@ async function loadNativeScenarioValue(value){
  $('ygoCausalSeed').value=importedSeed;
  $('ygoCausalPolicy').value='PASS';updateImportedPolicy();state.signature=signature();
  for(const[id,value]of [['ygoUniversalOrder',v.context?.goingSecond===true?'second':'first'],['ygoUniversalOpponentPolicy',v.context?.nativeOpponentPolicy||'pass-optional'],['ygoUniversalHorizon',String(v.context?.nativeOwnTurns||1)]])if($(id))$(id).value=value;
+ if($('ygoNativeAdversarialEnabled'))$('ygoNativeAdversarialEnabled').checked=v.context?.nativeAdversarial===true;
  renderHand();renderAccess();invalidateResults();status('Escenario nativo '+fmt.toUpperCase()+' importado con su mano física y orden completo.');
  return{pass:true,format:fmt,openingIds:clone(state.opening)};
 }
@@ -98,7 +100,7 @@ async function loadNativeScenario(value){
 }
 async function loadNativeOpponent(value){
  await ready;available();if(state.busy&&!state.loadingScenario)throw Error('Termina la tarea actual antes de importar el rival.');
- const v=typeof value==='string'?JSON.parse(value):clone(value),fmt=format(),backend=W.YGOUniversalBackend;
+ const v=typeof value==='string'?JSON.parse(value):clone(value),fmt=nativeFormat(format()),backend=W.YGOUniversalBackend;
  await backend.ready;
  const declaration={deck:v.deck,openingIds:v.openingIds,remainingDeckIds:v.remainingDeckIds,context:{format:fmt,opponentPolicy:'PASS'}};
  await backend.validateScenario(declaration);

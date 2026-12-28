@@ -13,7 +13,7 @@ function format(){
  try{value=W.YGOUIState?.getFormatContext?.()?.format;}catch(_){}
  try{value=value||W.YGOAlpha973?.activeFormatKey?.();}catch(_){}
  value=value||W.__YGO_ACTIVE_BAN_KEY;
- return typeof value==='string'?String(W.YGOFormats?.keyOf?.(value)||value).trim().toLowerCase():null;
+ return typeof value==='string'?String(W.YGOFormats?.keyOf?.(value)||value).trim():null;
 }
 function applicable(){try{const caps=W.YGOUniversalBackend?.capabilities?.();return caps?.available===true&&(caps.formats||['tcg']).includes(format());}catch(_){return false;}}
 function message(text,kind='warn'){
@@ -26,7 +26,7 @@ function requestKey(){
  return stable({deck:physicalDeck(W.deckState),format:format(),name:$('name')?.value??null,date:$('date')?.value??null,
   archetype:$('arch')?.value??null,hand:hand.every(id=>id===0)?[]:hand,seed:$('ygoCausalSeed')?.value??'ygo-2026-1',
   order:$('ygoUniversalOrder')?.value||'first',opponentPolicy:$('ygoUniversalOpponentPolicy')?.value||'pass-optional',
-  horizon:$('ygoUniversalHorizon')?.value||'1',goal:$('ygoUniversalGoal')?.value||'resources',samples:W.YGOUniversalSamplesWorkbench?.config?.()||null,history:W.YGOUniversalHistoryWorkbench?.report?.().descriptor||null});
+  horizon:$('ygoUniversalHorizon')?.value||'1',adversarial:$('ygoNativeAdversarialEnabled')?.checked===true,goal:$('ygoUniversalGoal')?.value||'resources',samples:W.YGOUniversalSamplesWorkbench?.config?.()||null,history:W.YGOUniversalHistoryWorkbench?.report?.().descriptor||null});
 }
 function guard(){
  const spec=W.YGOUniversalWorkbench.input();
