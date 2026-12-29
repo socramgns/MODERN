@@ -20,12 +20,13 @@ function cancel(){invalidate('Muestreo cancelado; se descartan sus resultados.')
 function limits(spec){const turns=spec.context.nativeOwnTurns||1;return{maxNodes:160*turns,maxResponses:32*turns,maxMs:6000*turns,maxQueue:1200*turns,maxChoices:128,maxWork:10000,maxLines:5};}
 async function run(options={}){
  if(await ready===false)throw fault('NATIVE_SAMPLES_UNAVAILABLE');
- if(state.busy||W.YGOUniversalWorkbench.isBusy||W.YGOComboWorkbench.isBusy||W.YGOUniversalHistoryWorkbench?.isBusy||W.YGOUniversalDeckEntry?.isBusy&&options.fromMain!==true)throw fault('NATIVE_SAMPLES_ANALYSIS_BUSY','Termina o cancela la exploración actual.');
+ if(state.busy||W.YGOUniversalWorkbench.isBusy||W.YGOComboWorkbench.isBusy||W.YGOUniversalHistoryWorkbench?.isBusy||W.YGOUniversalPolicyWorkbench?.isBusy||W.YGOUniversalDeckEntry?.isBusy&&options.fromMain!==true)throw fault('NATIVE_SAMPLES_ANALYSIS_BUSY','Termina o cancela la exploración actual.');
  if(W.YGOUpdates?.isPublishing||W.YGOUniversalRulesUpdater?.isBusy)throw fault('NATIVE_SAMPLES_RULES_BUSY','Espera a que termine la revisión de reglas.');
  const spec=copy(input()),settings=config(),goal=options.goal||$('ygoUniversalGoal')?.value||'resources';
  if(!W.YGOUniversalBackend.capabilities().formats.includes(spec.context.format))throw fault('NATIVE_SAMPLES_FORMAT_UNSUPPORTED','Selecciona un formato admitido por el motor general.');
  if(spec.nativeHistory)throw fault('HISTORY_INCOMPATIBLE_WITH_NEW_OPENINGS','Retira la historia previa antes de explorar nuevas manos de la baraja.');
  if(spec.context.nativeAdversarial===true)throw fault('ADVERSARIAL_INCOMPATIBLE_WITH_OPENING_BATCH','Desactiva la comparación adversarial para explorar una tanda de manos.');
+ W.YGOUniversalPolicyWorkbench?.invalidate?.();
  spec.context.initialOrderSource='EXPLICIT_SEEDED_MULTIPLE_OPENINGS';
  if(options.count!==undefined&&options.count!==settings.count||options.seed!==undefined&&String(options.seed)!==settings.seed)throw fault('NATIVE_SAMPLES_VISIBLE_INPUT_MISMATCH','Selecciona primero el número de manos y su semilla en las herramientas.');
  W.YGOComboWorkbench.clearResults?.();

@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const M = require('../src/app/universal-deck-samples.js');
-const sourceHashes = Object.fromEntries(['src/app/universal-deck-samples.js', 'tests/universal_deck_samples.cjs'].map(name => [name, crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname, '..', name))).digest('hex')]));
+const sourceHashes = Object.fromEntries(['src/app/universal-deck-samples.js', 'src/app/universal-core-scenario.js', 'tests/universal_deck_samples.cjs'].map(name => [name, crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname, '..', name))).digest('hex')]));
 const copy = structuredClone;
 const binding = { coreHash: 'explicit-model-core', sdkHash: 'explicit-model-sdk', cardDataHash: 'explicit-model-data', scriptsCommit: 'explicit-model-script', scriptsManifestHash: 'explicit-model-index', protocolVersion: 'explicit-model-protocol' };
 const expand = deck => deck.main.flatMap(row => Array(row.qty ?? 1).fill(Number(row.id ?? row.cardId)));
@@ -18,6 +18,12 @@ function declared(size = 40) {
   return { deck, openingIds: physical.slice(0, 5), remainingDeckIds: physical.slice(5),
     opponentDeck: copy(deck), opponentOpeningIds: physical.slice(5, 10), opponentRemainingDeckIds: physical.slice(0, 5).concat(physical.slice(10)),
     context: { format: 'tcg', opponentPolicy: 'PASS', nativeOpponentPolicy: 'pass-optional', nativeOwnTurns: 1, seed: 'core-seed-preserved', goingSecond: false, nested: { value: 'preserved' } } };
+}
+function formatDeclared(format, size) {
+  const spec = declared(size), cards = expand(spec.deck); spec.context.format = format;
+  spec.openingIds = cards.slice(0, 4); spec.remainingDeckIds = cards.slice(4);
+  spec.opponentOpeningIds = cards.slice(4, 8); spec.opponentRemainingDeckIds = cards.slice(0, 4).concat(cards.slice(8));
+  return spec;
 }
 function metrics(more = {}) {
   return { won: false, handCards: 4, handAndFieldCards: 5, fieldCards: 1, visibleAttack: 1500, damageToOpponent: 0, opponentLPReduction: 0,
@@ -54,6 +60,39 @@ function deferred() { let resolve; const promise = new Promise(done => { resolve
     assert.deepEqual(a, b); assert.notDeepEqual(a.samples, M.sample(spec, { seed: 'second', count: 4 }).samples);
     assert.deepEqual(M.sample(spec), M.sample(spec, { seed: spec.context.seed }));
     assert.equal(M.sample(spec, { seed: 0 }).seed, '0');
+  });
+  await test('Speed and Rush samples use four physical cards and preserve each declared source byte', () => {
+    for (const [format, sizes] of [['speedDuel', [20, 30]], ['rush', [40, 60]]]) for (const size of sizes) {
+      const spec = formatDeclared(format, size), before = JSON.stringify(spec), options = { count: 4, seed: format + '-four-cards-' + size };
+      const batch = M.sample(spec, options);
+      assert.equal(batch.physicalMainSize, size); assert.equal(batch.openingHandSize, 4); assert.equal(batch.count, 4);
+      assert.equal(batch.distinctOpeningHands, 4);
+      assert.equal(new Set(batch.samples.map(row => JSON.stringify([...row.openingIds, ...row.remainingDeckIds]))).size, 4);
+      assert.equal(JSON.stringify(M.sample(spec, options)), JSON.stringify(batch));
+      for (const sample of batch.samples) {
+        assert.equal(sample.openingIds.length, 4); assert.equal(sample.remainingDeckIds.length, size - 4);
+        assert.deepEqual(sorted([...sample.openingIds, ...sample.remainingDeckIds]), sorted(expand(spec.deck)));
+        assert.equal(JSON.stringify(sample.spec.deck), JSON.stringify(spec.deck));
+        assert.deepEqual(sample.spec.opponentOpeningIds, spec.opponentOpeningIds);
+        assert.deepEqual(sample.spec.opponentRemainingDeckIds, spec.opponentRemainingDeckIds);
+      }
+      assert.equal(JSON.stringify(spec), before);
+    }
+  });
+  await test('Speed and Rush use their own physical zone limits and retain exact copy limits', () => {
+    for (const [format, sizes, zoneLimit] of [['speedDuel', [19, 31], 6], ['rush', [39, 61], 15]]) {
+      for (const size of sizes) throws('DECK_SAMPLES_DECK_SIZE', () => M.sample(formatDeclared(format, size)));
+      for (const zone of ['extra', 'side']) {
+        const spec = formatDeclared(format, format === 'speedDuel' ? 20 : 40);
+        spec.deck[zone] = Array.from({ length: zoneLimit + 1 }, (_, at) => ({ id: 2000 + at, qty: 1 }));
+        throws('DECK_SAMPLES_DECK_SIZE', () => M.sample(spec));
+      }
+      const repeated = formatDeclared(format, format === 'speedDuel' ? 20 : 40);
+      repeated.deck.side = [{ id: repeated.deck.main[0].id, qty: 1 }];
+      throws('DECK_SAMPLES_COPY_LIMIT', () => M.sample(repeated));
+      const skill = formatDeclared(format, format === 'speedDuel' ? 20 : 40); skill.deck.skills = [{ id: 3000, qty: 1 }];
+      throws('DECK_SAMPLES_SKILL_NOT_SUPPORTED', () => M.sample(skill));
+    }
   });
   await test('Sampling never edits the declared hand, header metadata or the fully declared rival', () => {
     const spec = declared(), before = copy(spec); spec.label = 'Original header';

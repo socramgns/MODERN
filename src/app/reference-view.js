@@ -145,14 +145,14 @@ function nativeCell(item,empty,controller,location,sequence){
  }
  return cell;
 }
-function renderNativeField(target,snapshot,perspective=0){
+function renderNativeField(target,snapshot,perspective=0,format='tcg'){
  target.replaceChildren();target.dataset.perspective=String(perspective);const zones=arr(snapshot?.zones),players=arr(snapshot?.field?.players);
  const cards=(controller,location)=>arr(zones.find(zone=>zone.controller===controller&&zone.location===location)?.cards);
  for(const controller of [1-perspective,perspective]){
   const label=node('div',controller===perspective?'Tu campo':'Rival');label.className='ygo449-opponent';label.dataset.role=controller===perspective?'own':'opponent';label.dataset.controller=String(controller);target.append(label);
   for(const [location,empty]of [[4,'Monstruo'],[8,'Mágica / Trampa']]){
    const row=node('div');row.className='ygo449-row';const items=cards(controller,location);
-   for(let sequence=0;sequence<5;sequence++)row.append(nativeCell(items[sequence],empty,controller,location,sequence));target.append(row);
+   for(let sequence=0;sequence<5;sequence++){const cell=nativeCell(items[sequence],empty,controller,location,sequence);if(['speedDuel','rush'].includes(format)&&[0,4].includes(sequence)&&!items[sequence]){cell.dataset.inactiveZone='true';cell.setAttribute('aria-disabled','true');cell.setAttribute('aria-label','Zona no disponible en este formato');cell.style.opacity='.35';}row.append(cell);}target.append(row);
   }
   const special=node('div');special.className='ygo-reference-special';
   for(const [location,sequence,title]of [[4,5,'Zona Extra izquierda'],[4,6,'Zona Extra derecha'],[8,5,'Zona de Campo'],[8,6,'Péndulo izquierda'],[8,7,'Péndulo derecha']]){
@@ -164,8 +164,8 @@ function renderNativeField(target,snapshot,perspective=0){
  }
  target.append(node('p','LP: '+[players[perspective]?.lp,players[1-perspective]?.lp].map(value=>Number.isFinite(value)?String(value):'—').join(' / ')));
 }
-const activeSearch=()=>W.YGOUniversalSamplesWorkbench?.isBusy||W.YGOUniversalWorkbench?.isBusy?{backend:'ocgcore',lines:[]}:W.YGOUniversalSamplesWorkbench?.lastSearch||W.YGOUniversalWorkbench?.lastSearch||W.YGOComboWorkbench?.lastSearch||null;
-function searchSignature(search){return JSON.stringify({backend:search.backend||search.lines?.[0]?.backend||'registered-tcg',context:search.lines?.[0]?.context,perspective:search.scope?.perspective,binding:search.engineBinding||search.lines?.[0]?.binding,lines:arr(search.lines).map(line=>({perspective:line.perspective,actions:line.actions,decisions:line.decisions,transcript:line.backend==='ocgcore'||search.backend==='ocgcore'?line.transcript:undefined,deck:line.deckFingerprint}))});}
+const activeSearch=()=>W.YGOUniversalPolicyWorkbench?.isBusy||W.YGOUniversalSamplesWorkbench?.isBusy||W.YGOUniversalWorkbench?.isBusy?{backend:'ocgcore',lines:[]}:W.YGOUniversalPolicyWorkbench?.lastSearch||W.YGOUniversalSamplesWorkbench?.lastSearch||W.YGOUniversalWorkbench?.lastSearch||W.YGOComboWorkbench?.lastSearch||null;
+function searchSignature(search){return JSON.stringify({backend:search.backend||search.lines?.[0]?.backend||'registered-tcg',context:search.lines?.[0]?.context,perspective:search.scope?.perspective,binding:search.engineBinding||search.lines?.[0]?.binding,lines:arr(search.lines).map(line=>({policyId:line.policyId,worldId:line.worldId,perspective:line.perspective,actions:line.actions,decisions:line.decisions,transcript:line.backend==='ocgcore'||search.backend==='ocgcore'?line.transcript:undefined,deck:line.deckFingerprint}))});}
 async function paintReplays(){
  const target=$('comboVisualTop5'),end=$('comboEndBoard');if(!target||!end)return;
  const search=activeSearch();
@@ -190,10 +190,11 @@ async function paintReplays(){
   const start=native&&Number.isSafeInteger(line.historyResponseCount)?line.historyResponseCount:0;
   if(start<0||start>=actions.length)continue;
   if(native&&!actions.slice(start).some(action=>action.player===perspective&&(action.response.type===1&&action.response.action<6||action.response.type===0&&action.response.action<2||[2,3].includes(action.response.type)&&action.response.yes||action.response.type===8&&action.response.index!==null)))continue;
-  const render=native?(target,state)=>renderNativeField(target,state,perspective):renderField,initial=native?nativeFrames[start]:line.before,final=native?nativeFrames[nativeFrames.length-1]:line.state;
+  const render=native?(target,state)=>renderNativeField(target,state,perspective,line.context?.format):renderField,initial=native?nativeFrames[start]:line.before,final=native?nativeFrames[nativeFrames.length-1]:line.state;
   const article=node('article');article.className='combo-video combo-video-card ygo-reference-replay';
   article.dataset.historyResponses=String(start);if(line.sampleId)article.dataset.sampleId=String(line.sampleId);
-  article.append(node('h4','Jugada '+(index+1)+(Number.isSafeInteger(line.sampleIndex)?' · mano muestreada '+(line.sampleIndex+1):'')+' · '+(actions.length-start)+' pasos verificados'+(start?' · historia previa '+start:'')));
+  if(line.policyId)article.dataset.policyId=String(line.policyId);if(line.worldId)article.dataset.worldId=String(line.worldId);
+  article.append(node('h4','Jugada '+(index+1)+(Number.isSafeInteger(line.sampleIndex)?' · mano muestreada '+(line.sampleIndex+1):'')+(line.policyId?' · política '+line.policyId+' · alternativa '+line.worldId:'')+' · '+(actions.length-start)+' pasos verificados'+(start?' · historia previa '+start:'')));
   if(native&&(start||line.sampleId)){
    const hand=arr(initial.zones?.find(zone=>zone.controller===perspective&&zone.location===2)?.cards).filter(Boolean);
    const declared=node('p','Mano al comenzar esta jugada: '+hand.map(card=>nativeName(card.code)).join(' · '));declared.dataset.role='initial-hand';article.append(declared);
@@ -206,7 +207,7 @@ async function paintReplays(){
   const paint=()=>{const state=native?nativeFrames[at]:at?actions[at-1].after:initial;render(field,state);const turn=native&&state.turn?' · turno '+state.turn.number+' · '+(state.turn.player===perspective?'Tu turno':'Turno rival'):'',draw=native?nativeDrawCaption(state,perspective):'';const step=at===0?(start?'Inicio de historia verificada · 0/'+start:'Estado inicial declarado · 0/'+actions.length):at===start?(start?'Estado reconstruido tras '+start+' decisiones · 0/'+(actions.length-start):'Estado inicial declarado · 0/'+actions.length):(at<start?'Historia '+at+'/'+start:'Paso '+(at-start)+'/'+(actions.length-start))+' · '+(native?(actions[at-1].player===perspective?'Tú: ':'Rival: ')+nativeDecisionLabel(actions[at-1]):actions[at-1].type);caption.textContent=step+turn+(draw?' · '+draw:'');back.disabled=at===0;next.disabled=at===actions.length;};
   back.onclick=()=>{stop();at=Math.max(0,at-1);paint();};next.onclick=()=>{stop();at=Math.min(actions.length,at+1);paint();};
   play.onclick=()=>{if(timer!==null){stop();return;}if(at===actions.length)at=start;play.textContent='Pausar';paint();timer=setInterval(()=>{if(!current()){stop();return;}at++;paint();if(at===actions.length)stop();},1200);};
-  details.onclick=()=>openTools(native?'ygoUniversalResults':'ygoCausalResults');controls.append(back,play,next,details);article.append(field,caption,controls);paint();target.append(article);
+  details.onclick=()=>openTools(line.observablePolicyEvaluation?'ygoObservablePolicyResults':native?'ygoUniversalResults':'ygoCausalResults');controls.append(back,play,next,details);article.append(field,caption,controls);paint();target.append(article);
   const summary=node('article');summary.className='combo-endboard-result ygo-reference-replay';summary.append(node('h4','Campo final '+(index+1)));const board=node('div');board.className='ygo449-field';render(board,final);summary.append(board);end.append(summary);
  }
 }

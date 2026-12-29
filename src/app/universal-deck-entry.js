@@ -58,9 +58,9 @@ function releaseButton(job){
  }
 }
 function handAndOrder(spec){
- const opening=spec.openingIds;
- if(!Array.isArray(opening)||opening.length!==5||opening.some(id=>!Number.isSafeInteger(id)||id<1||id>0xffffffff))
-  throw fault('NATIVE_DECK_ENTRY_HAND_REQUIRED','Completa o importa una mano de cinco cartas; no se sustituirá una mano parcial.');
+ const opening=spec.openingIds,size=W.YGOUniversalCoreScenario?.policy?.(spec.context?.format)?.openingHandSize||5;
+ if(!Array.isArray(opening)||opening.length!==size||opening.some(id=>!Number.isSafeInteger(id)||id<1||id>0xffffffff))
+  throw fault('NATIVE_DECK_ENTRY_HAND_REQUIRED','Completa o importa la mano inicial de '+size+' cartas del formato; no se sustituirá una mano parcial.');
  if(!Array.isArray(spec.remainingDeckIds))throw fault('NATIVE_DECK_ENTRY_ORDER_REQUIRED',
   'La mano se conserva. Importa su orden restante o vuelve a muestrear explícitamente; los robos no se inventan.');
  const physical=[];
@@ -92,7 +92,7 @@ function cancel(reason='NATIVE_DECK_ENTRY_CANCELLED'){
 async function run(){
  if(state.busy)return{pass:false,status:'NATIVE_DECK_ENTRY_ALREADY_RUNNING',lines:[]};
  if(!applicable())return{pass:false,status:'NATIVE_DECK_ENTRY_NOT_APPLICABLE',passthrough:true,lines:[]};
- if(W.YGOUniversalWorkbench?.isBusy||W.YGOComboWorkbench?.isBusy||W.YGOUniversalSamplesWorkbench?.isBusy||W.YGOUniversalHistoryWorkbench?.isBusy){
+ if(W.YGOUniversalWorkbench?.isBusy||W.YGOComboWorkbench?.isBusy||W.YGOUniversalSamplesWorkbench?.isBusy||W.YGOUniversalHistoryWorkbench?.isBusy||W.YGOUniversalPolicyWorkbench?.isBusy){
   message('Termina o cancela la exploración actual antes de volver a calcular.');
   return{pass:false,status:'NATIVE_DECK_ENTRY_ANALYSIS_BUSY',lines:[]};
  }

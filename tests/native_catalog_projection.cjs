@@ -25,16 +25,17 @@ const build=input=>P.build(input,{crypto});
 function updateRecord(input,source,id,change){const record=input.cardDataPack.recordsBySource[source][id];change(record);if(record.data.type>0)input.cardDataPack.cardDataMap[id]=clone(record.data);}
 
 (async()=>{
- await test('Exact passcodes retain visible names and add primary identities only',async()=>{
+ await test('Exact passcodes retain names and add distinct primary and Rush source identities',async()=>{
   const input=fixture(),before=JSON.stringify(input),x=await build(input);
-  assert.deepEqual(x.rows.map(row=>row[0]),[100,900,101]);assert.equal(x.rows[0][1],'Nombre conservado');assert.equal(x.rows[0][2],'Exact source text');assert(!x.rows.some(row=>row[0]===200));
+  assert.deepEqual(x.rows.map(row=>row[0]),[100,900,101,200]);assert.equal(x.rows[0][1],'Nombre conservado');assert.equal(x.rows[0][2],'Exact source text');assert.equal(x.rows[3][6],'cards-rush.cdb');assert.equal(x.rows[3][12],512);
   assert.deepEqual(x.manifest.canonicalNames[100],{canonicalName:'Source 100',legacyNames:['Nombre conservado'],source:'cards.cdb',passcodeMatched:true});
   assert.equal(x.rows[2][13],100);assert.equal(x.manifest.aliases[101],100);assert.deepEqual(x.rows[1],input.current.rows[1]);assert.equal(JSON.stringify(input),before);
+  assert.deepEqual(x.manifest.addedPrimarySourceMatches.map(row=>row.id),[101]);assert.deepEqual(x.manifest.addedRushSourceMatches.map(row=>row.id),[200]);assert.equal(x.manifest.primarySourceCoverage.recordCount,2);assert.equal(x.manifest.rushSourceCoverage.usableRecordCount,1);assert.equal(x.manifest.rushSourceCoverage.tcgEligibilityInferred,false);
  });
  await test('Missing identities remain unresolved and keep historical statistics unchanged',async()=>{
   const input=fixture();input.base.manifest.historicalStatistics={schema:'fixture-historical-review',recordCount:1,statisticsOnly:true};
   const x=await build(input);assert.deepEqual(x.manifest.historicalStatistics,input.base.manifest.historicalStatistics);
-  assert.equal(x.manifest.unmatchedLegacyRows[0].id,900);assert.equal(x.manifest.unknownMonsterCount,1);assert.equal(x.manifest.unknownSourceCount,1);assert.equal(x.manifest.matchedSourceCount,2);
+  assert.equal(x.manifest.unmatchedLegacyRows[0].id,900);assert.equal(x.manifest.unknownMonsterCount,1);assert.equal(x.manifest.unknownSourceCount,1);assert.equal(x.manifest.matchedSourceCount,3);
   assert.equal(x.verification.officialIdentityCertified,false);assert.equal(x.verification.sourceBytesRecheckedInBrowser,false);
  });
  await test('Unknown source timestamps use zero while checkedAt records the actual check',async()=>{
@@ -71,6 +72,22 @@ function updateRecord(input,source,id,change){const record=input.cardDataPack.re
   const cycle=fixture();updateRecord(cycle,'cards.cdb',100,r=>{r.data.alias=101;});await rejects(()=>build(cycle),'NATIVE_CATALOGUE_ALIAS_CYCLE');
   const original=fixture();original.base.rows[0][13]=777;original.current.rows[0][13]=777;updateRecord(original,'cards.cdb',100,r=>{r.data.alias=777;});const x=await build(original);assert.equal(x.manifest.aliases[100],777);
  });
+ await test('Rush aliases keep exact source and copy family without creating TCG eligibility',async()=>{
+  const input=fixture();updateRecord(input,'cards-rush.cdb',200,r=>{r.data.alias=100;});const x=await build(input),rush=x.rows.find(row=>row[0]===200);
+  assert.equal(rush[13],100);assert.equal(rush[6],'cards-rush.cdb');assert.equal(rush[12],512);assert.equal(x.manifest.aliases[200],100);assert.equal(x.manifest.rushSourceCoverage.officialAvailabilityVerified,false);
+  const bad=fixture();updateRecord(bad,'cards-rush.cdb',200,r=>{r.data.alias=777;});await rejects(()=>build(bad),'NATIVE_CATALOGUE_NEW_DANGLING_ALIAS');
+ });
+ await test('New Rush rows without native type or Rush scope stay explicitly excluded',async()=>{
+  const noType=fixture();updateRecord(noType,'cards-rush.cdb',200,r=>{r.data.type=0;});delete noType.cardDataPack.cardDataMap[200];noType.assetsManifest.counts.runtimeDataEntries--;
+  const a=await build(noType);assert(!a.rows.some(row=>row[0]===200));assert.deepEqual(a.manifest.rushSourceCoverage.excludedPasscodes,[{id:200,reason:'NO_USABLE_NATIVE_TYPE'}]);assert.equal(a.manifest.rushSourceCoverage.usableRecordCount,0);
+  const noScope=fixture();updateRecord(noScope,'cards-rush.cdb',200,r=>{r.sourceTags.ot=2;});const b=await build(noScope);assert(!b.rows.some(row=>row[0]===200));assert.deepEqual(b.manifest.rushSourceCoverage.excludedPasscodes,[{id:200,reason:'NO_RUSH_SCOPE_FLAG'}]);
+ });
+ await test('A later missing Rush passcode keeps its physical identity and first provenance unresolved',async()=>{
+  const input=fixture(),first=await build(input),later=fixture();later.current={rows:first.rows,manifest:first.manifest};
+  delete later.cardDataPack.recordsBySource['cards-rush.cdb'][200];delete later.cardDataPack.selectedSource[200];delete later.cardDataPack.cardDataMap[200];
+  for(const key of ['cardRecords','uniquePasscodes','runtimeDataEntries'])later.assetsManifest.counts[key]--;later.assetsManifest.sources.databases.find(s=>s.file==='cards-rush.cdb').records=0;
+  const x=await build(later);assert.deepEqual(x.rows.find(row=>row[0]===200),first.rows.find(row=>row[0]===200));assert(x.manifest.unmatchedLegacyRows.some(row=>row.id===200));assert.deepEqual(x.manifest.addedRushSourceMatches,first.manifest.addedRushSourceMatches);assert.equal(x.manifest.rushSourceCoverage.recordCount,0);
+ });
  await test('Source changes do not remove base or current physical identities',async()=>{
   const input=fixture();input.current.rows=input.current.rows.slice(0,1);await rejects(()=>build(input),'NATIVE_CATALOGUE_BASE_ID_MISSING');
  });
@@ -86,17 +103,27 @@ function updateRecord(input,source,id,change){const record=input.cardDataPack.re
   const a=fixture();a.untrusted=JSON.parse('{"__proto__":{"polluted":true}}');await rejects(()=>build(a),'NATIVE_CATALOGUE_UNSAFE_KEY');assert.equal({}.polluted,undefined);
   const b=fixture();b.checkedAt='not a date';await rejects(()=>build(b),'NATIVE_CATALOGUE_CHECKED_AT');
  });
- await test('Actual published 1001 data projects 39 exact primary IDs without adding the new Rush identity',async()=>{
+ await test('Actual 1001 adds primary and Rush identities with independent technical pools',async()=>{
   const j=name=>JSON.parse(fs.readFileSync(path.join(root,name),'utf8'));
   const rows=j('src/data/cards.json'),manifest=j('src/data/catalog-manifest.json'),release=j('.cache/universal/automation-candidate/release/manifest.json');
   const input={cardDataPack:j('.cache/universal/automation-candidate/assets/card-data.json'),assetsManifest:release.assets,binding:release.binding,current:{rows,manifest},base:{rows,manifest},checkedAt:'2026-12-22T12:00:00.000Z'};
   const x=await build(input),oldIDs=new Set(rows.map(row=>row[0]));
-  assert.equal(x.rows.length-rows.length,39);assert(x.rows.some(row=>row[0]===48800176&&row[13]===48800175));assert(!x.rows.some(row=>row[0]===160462005));assert(rows.every(row=>x.rows.some(item=>item[0]===row[0]&&item[1]===row[1])));
-  assert(x.rows.filter(row=>!oldIDs.has(row[0])).every(row=>row[6]==='cards.cdb'));assert.equal(x.manifest.primarySourceCoverage.recordCount,14798);
-  const W={YGO_CATALOG_MANIFEST:clone(manifest),YGO_BUILD_MANIFEST:{catalogSha256:manifest.cardsSha256},CARD_CATALOG:rows.map(row=>({id:row[0],name:row[1],qty:1})),getEmbeddedDB:async()=>clone(rows),crypto,dispatchEvent:()=>{}};
+  const expectedRush=Object.values(input.cardDataPack.recordsBySource['cards-rush.cdb']).filter(r=>r.data.type>0&&(r.sourceTags.ot&512)&&input.cardDataPack.selectedSource[r.data.code]==='cards-rush.cdb'&&!oldIDs.has(r.data.code));
+  assert.equal(x.rows.length-rows.length,39+expectedRush.length);assert(x.rows.some(row=>row[0]===48800176&&row[13]===48800175));assert(x.rows.some(row=>row[0]===160462005&&row[6]==='cards-rush.cdb'&&(row[12]&512)));assert(rows.every(row=>x.rows.some(item=>item[0]===row[0]&&item[1]===row[1])));
+  assert.equal(x.rows.filter(row=>!oldIDs.has(row[0])&&row[6]==='cards.cdb').length,39);assert.equal(x.rows.filter(row=>!oldIDs.has(row[0])&&row[6]==='cards-rush.cdb').length,expectedRush.length);assert.equal(x.manifest.primarySourceCoverage.recordCount,14798);
+  assert(!x.manifest.addedPrimarySourceMatches.some(row=>row.id===160462005));assert(x.manifest.addedRushSourceMatches.some(row=>row.id===160462005));
+  const W={YGO_CATALOG_MANIFEST:clone(manifest),YGO_BUILD_MANIFEST:{catalogSha256:manifest.cardsSha256},CARD_CATALOG:rows.map(row=>({id:row[0],name:row[1],qty:1})),getEmbeddedDB:async()=>clone(rows),crypto,dispatchEvent:()=>{},YGOUpdateStore:{load:async()=>({revision:0,current:null,previous:null,meta:{},issues:[]})}};
   const context=vm.createContext({window:W,structuredClone,TextEncoder,crypto,console,CustomEvent:class{constructor(type,options){this.type=type;this.detail=options?.detail;}}});
   vm.runInContext(fs.readFileSync(path.join(root,'src/app/catalog.js'),'utf8'),context);await W.YGODataCatalog.ready;
-  const checked=await W.YGODataCatalog.validateRuntimeSnapshot(x);assert.equal(checked.pass,true,JSON.stringify(checked.errors));
+  const C=W.YGODataCatalog,checked=await C.validateRuntimeSnapshot(x);assert.equal(checked.pass,true,JSON.stringify(checked.errors));
+  const token=await C.prepareRuntimePublication(x);C.activateRuntimePublication(token);
+  const newRush=C.lookup(160462005);assert.equal(newRush.source,'cards-rush.cdb');assert.equal(newRush.technicalSourceMatched,true);assert.equal(C.poolEvidence(newRush,'rush').eligible,true);assert.equal(C.poolEvidence(newRush,'tcg').eligible,false);assert.equal(C.poolEvidence(newRush,'ocg').eligible,false);
+  const missingProof=clone(x);missingProof.manifest.addedRushSourceMatches=[];
+  // Restore mode starts from the original base, so these are genuinely new
+  // rows and must retain exact Rush-source addition evidence.
+  const denied=await C.validateRuntimeSnapshot(missingProof,{restoring:true});assert.equal(denied.pass,false);assert(denied.errors.some(e=>e.code==='NEW_ID_NOT_PRIMARY_TECHNICAL_SOURCE'));
+  const forgedPool=clone(x);forgedPool.rows.find(row=>row[0]===160462005)[12]=2;forgedPool.manifest.cardsSha256=Buffer.from(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(forgedPool.rows)))).toString('hex');
+  const forged=await C.validateRuntimeSnapshot(forgedPool,{restoring:true});assert.equal(forged.pass,false);assert(forged.errors.some(e=>e.code==='NEW_ID_NOT_PRIMARY_TECHNICAL_SOURCE'&&e.id===160462005));
  });
  console.log(JSON.stringify({pass:true,checks:checks.length,scope:'METADATA_PROJECTION_AND_REAL_CATALOGUE_CONSUMER',nativeExecutionClaimed:false}));
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -8,13 +8,25 @@
  const RULESETS={
   tcg:{poolMask:2,name:'MODERN_MR5_TCG_SEGOC',flags:['MODE_MR5','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']},
   ocg:{poolMask:1,name:'MODERN_MR5_OCG_SEGOC',flags:['MODE_MR5']},
-  tcgtraditional:{format:'tcgTraditional',poolMask:2,name:'MODERN_MR5_TCG_SEGOC',flags:['MODE_MR5','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']}
+  tcgtraditional:{format:'tcgTraditional',poolMask:2,name:'MODERN_MR5_TCG_SEGOC',flags:['MODE_MR5','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']},
+  speedduel:{format:'speedDuel',poolMask:2,name:'SPEED_TCG_NO_SKILL',flags:['MODE_SPEED','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER'],openingHandSize:4,mainMin:20,mainMax:30,extraMax:6,sideMax:6,startingLP:4000,noSkills:true},
+  rush:{poolMask:512,source:'cards-rush.cdb',name:'RUSH_NATIVE_NO_SKILL',flags:['MODE_RUSH'],openingHandSize:4,startingLP:8000,noSkills:true,legend:true,firstTurnDraw:true}
  };
  const own=(value,key)=>Object.prototype.hasOwnProperty.call(value,key);
  const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
  const integer=(value,min=0,max=0xffffffff)=>Number.isSafeInteger(value)&&value>=min&&value<=max;
  function fail(code,detail,context){throw Object.assign(new Error(code+(detail?': '+detail:'')),{code,context:context||{}});}
  function lookup(map,key){return map instanceof Map?(map.has(key)?map.get(key):map.get(String(key))):map&&own(map,String(key))?map[String(key)]:undefined;}
+ function policy(value){
+  const key=String(value||'').trim().toLowerCase();if(!own(RULESETS,key))return null;
+  const rules=RULESETS[key];return{format:rules.format||key,openingHandSize:rules.openingHandSize||5,mainMin:rules.mainMin||40,mainMax:rules.mainMax||60,extraMax:rules.extraMax??15,sideMax:rules.sideMax??15,startingLP:rules.startingLP||8000,technicalPoolMask:rules.poolMask,source:rules.source||'cards.cdb',nativeRuleset:rules.name,nativeRuleFlags:rules.flags.slice(),firstTurnDraw:rules.firstTurnDraw===true,skillsSupported:false};
+ }
+ function sourceFor(resources,rules){
+  const source=rules.source||'cards.cdb';
+  const map=source==='cards.cdb'?resources.primaryCards:lookup(resources.recordsBySource,source);
+  if(!(map instanceof Map||object(map)))fail('NATIVE_FORMAT_SOURCE_REQUIRED',source);
+  return map;
+ }
  function cardId(value,player){
   if(typeof value!=='number'&&!(typeof value==='string'&&/^\d+$/.test(value.trim())))fail('NATIVE_INVALID_DECK_COPY','Invalid passcode',{player});
   const code=Number(value);
@@ -28,9 +40,11 @@
    if(!object(row))fail('NATIVE_INVALID_DECK_COPY','Deck entry must be an object',{player,zone});
    const id=cardId(row.id??row.cardId,player),qty=row.qty??1;
    if(!integer(qty,1,60))fail('NATIVE_INVALID_DECK_COPY','Invalid quantity',{player,zone,id});
-   const data=lookup(resources.cardDataMap,id),source=lookup(resources.primaryCards,id);
+   const data=lookup(resources.cardDataMap,id),source=lookup(sourceFor(resources,rules),id);
    if(!object(data)||data.code!==id||!integer(data.type,1)||!integer(data.alias))fail('NATIVE_CARD_DATA_MISSING',String(id),{player,zone,id});
    if(!object(source)||!integer(source.sourceTags?.ot)||!(source.sourceTags.ot&rules.poolMask))fail('NATIVE_NOT_IN_PINNED_'+format.toUpperCase()+'_TECHNICAL_SOURCE',String(id),{player,zone,id,format});
+   if(rules.source&&(!object(source.data)||Object.keys(source.data).length!==Object.keys(data).length||Object.keys(source.data).some(key=>JSON.stringify(source.data[key])!==JSON.stringify(data[key]))))fail('NATIVE_FORMAT_CARD_DATA_CONFLICT',String(id),{player,zone,id,format});
+   if(rules.noSkills&&(data.type&0x8000000))fail('NATIVE_SKILL_NOT_IMPLEMENTED',String(id),{player,zone,id,format});
    if((data.type&0x4000)||(data.type&0x8000000)||(zone==='main'&&(data.type&EXTRA_TYPES))||(zone==='extra'&&!(data.type&EXTRA_TYPES)))fail('NATIVE_CARD_IN_WRONG_DECK_ZONE',String(id),{player,zone,id});
    for(let i=0;i<qty;i++)result.push(id);
   }
@@ -46,15 +60,25 @@
   }
  }
  function playerSpec(deck,opening,remaining,player,resources,rules,format){
+  if(rules.noSkills&&deck?.skills!==undefined&&(!Array.isArray(deck.skills)||deck.skills.length))fail('NATIVE_SKILL_NOT_IMPLEMENTED','Skill execution is not implemented',{player,format});
   const main=physical(deck,'main',player,resources,rules,format),extra=physical(deck,'extra',player,resources,rules,format),side=physical(deck,'side',player,resources,rules,format);
-  if(main.length<40||main.length>60||extra.length>15||side.length>15)fail('NATIVE_DECK_SIZE','Main 40–60; Extra and Side at most 15',{player});
+  const p=policy(format);
+  if(main.length<p.mainMin||main.length>p.mainMax||extra.length>p.extraMax||side.length>p.sideMax)fail('NATIVE_DECK_SIZE','Main '+p.mainMin+'–'+p.mainMax+'; Extra at most '+p.extraMax+'; Side at most '+p.sideMax,{player});
   const counts=new Map();
   for(const id of [...main,...extra,...side]){
    const family=lookup(resources.cardDataMap,id).alias||id,count=(counts.get(family)||0)+1;
    if(count>3)fail('NATIVE_COPY_LIMIT',String(family),{player,family});
    counts.set(family,count);
   }
-  if(!Array.isArray(opening)||opening.length!==5)fail('NATIVE_FIVE_PHYSICAL_OPENING_CARDS_REQUIRED',player,{player});
+  if(rules.legend){
+   const legendCounts={monster:0,spell:0,trap:0},source=sourceFor(resources,rules);
+   for(const id of [...main,...extra])if(lookup(source,id).sourceTags.ot&1024){
+    const type=lookup(resources.cardDataMap,id).type,category=type&1?'monster':type&2?'spell':type&4?'trap':null;
+    if(!category)fail('NATIVE_LEGEND_TYPE_UNKNOWN',String(id),{player,id});
+    if(++legendCounts[category]>1)fail('NATIVE_LEGEND_CATEGORY_LIMIT',category,{player,category,maximum:1,actual:legendCounts[category]});
+   }
+  }
+  if(!Array.isArray(opening)||opening.length!==p.openingHandSize)fail(p.openingHandSize===5?'NATIVE_FIVE_PHYSICAL_OPENING_CARDS_REQUIRED':'NATIVE_FOUR_PHYSICAL_OPENING_CARDS_REQUIRED',player,{player});
   removeCopies(main,opening,player,'initialHand');removeCopies(main,remaining,player,'remainingDeck');
   if(main.length)fail('NATIVE_EXPLICIT_ORDER_INCOMPLETE',String(main.length)+' undeclared copies',{player});
   return{initialHand:opening.slice(),remainingDeck:remaining.slice(),extraDeck:extra};
@@ -73,6 +97,7 @@
   const formatKey=String(context.format).trim().toLowerCase();
   if(!own(RULESETS,formatKey))fail('NATIVE_FORMAT_NOT_IMPLEMENTED');
   const rules=RULESETS[formatKey],format=rules.format||formatKey;
+  if(rules.noSkills&&context.skill!==undefined&&context.skill!==null)fail('NATIVE_SKILL_NOT_IMPLEMENTED','Skill execution is not implemented',{format});
   for(const key of ['goingSecond','duelMode'])if(context[key]!==undefined&&typeof context[key]!=='boolean')fail('NATIVE_INVALID_SCENARIO_FLAG',key);
   if(spec.setup||context.duelMode)fail('NATIVE_INITIAL_SCENARIO_NOT_IMPLEMENTED','Previous fields and summon history require a separate verified scenario');
   const explicitPolicy=context.nativeOpponentPolicy!==undefined;
@@ -90,7 +115,7 @@
   const mode=resources.sdk?.OcgDuelMode,flagNames=rules.flags;
   if(!object(mode)||flagNames.some(key=>typeof mode[key]!=='bigint'||mode[key]<0n))fail('NATIVE_CORE_RULESET_UNAVAILABLE');
   const flags=flagNames.reduce((value,key)=>value|mode[key],0n);
-  const teams=players.map((_,index)=>({startingLP:8000,startingDrawCount:0,drawCountPerTurn:index===perspective||hasOpponent?1:0}));
+  const teams=players.map((_,index)=>({startingLP:rules.startingLP||8000,startingDrawCount:0,drawCountPerTurn:index===perspective||hasOpponent?1:0}));
   const runtimeSpec={seed:seedOf(context.seed),flags:String(flags),team1:teams[0],team2:teams[1],players};
   const scope={schema:'ygo-native-scenario/v1',format,nativeRuleset:rules.name,nativeRuleFlags:flagNames.slice(),technicalPoolMask:rules.poolMask,
    technicalPoolSource:'PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY',
@@ -98,14 +123,16 @@
    opponent:hasOpponent?'DECLARED_DECK_HAND_AND_ORDER':'EMPTY_HAND_FIELD_AND_DECK',opponentPolicy,
    opponentInformation:hasOpponent?'EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION':'EXPLICIT_EMPTY_PRACTICE_OPPONENT',
    opponentDrawPerTurn:hasOpponent?1:0,opponentDrawSuppression:hasOpponent?null:'EMPTY_PRACTICE_OPPONENT_ONLY',
-   openingHandSize:5,ownFirstTurnDrawExpected:perspective===1?1:0,openingOrder:'EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT',
+   openingHandSize:rules.openingHandSize||5,ownFirstTurnDrawExpected:rules.firstTurnDraw||perspective===1?1:0,openingOrder:'EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT',
    warmupPolicy:perspective===1?'PASS_FIRST_OPPONENT_TURN_THROUGH_NATIVE_TRANSITIONS':'NOT_REQUIRED',
    opponentChoicesConditionResults:opponentPolicy==='explore-declared',adversarialRobustnessProven:false,
    legacyOpponentPolicy:typeof context.opponentPolicy==='string'?context.opponentPolicy:null,
    explicitNativePolicyOverridesLegacy:explicitPolicy&&context.opponentPolicy!==undefined&&context.opponentPolicy!=='PASS',
    officialPoolVerified:false,officialLegalityCertified:false,competitiveScore:'PROVISIONAL'};
   if(format==='tcgTraditional')Object.assign(scope,{nativeDuelRulesSharedWith:'tcg',constructionRestrictionModel:'TCG_TRADITIONAL_FORBIDDEN_TO_LIMITED_FROM_SELECTED_SNAPSHOT',restrictionValidation:'ACTIVE_FORMAT_LAYER_REQUIRED'});
+  if(format==='speedDuel')Object.assign(scope,{startingLP:4000,activeFieldSequences:[1,2,3],skillsExecuted:false,speedPrintAndEventValidatedByHostRequired:true,technicalPoolSource:'PINNED_PRIMARY_TCG_STRUCTURAL_SOURCE_NOT_SPEED_PRINT_ELIGIBILITY',restrictionValidation:'ACTIVE_SPEED_PRINT_EVENT_AND_RESTRICTION_LAYER_REQUIRED'});
+  if(format==='rush')Object.assign(scope,{startingLP:8000,activeFieldSequences:[1,2,3],skillsExecuted:false,drawRule:'NATIVE_DRAW_TO_FIVE_WITH_AT_LEAST_ONE_CARD',normalSummonRule:'NATIVE_UNLIMITED_SUMMONS_WITH_LEGAL_TRIBUTES_AND_ZONES',legendRule:'ONE_ACTIVE_MONSTER_SPELL_AND_TRAP_FROM_PINNED_OT_1024_FLAGS',legendSideDeckCounted:false,technicalPoolSource:'PINNED_RUSH_CDB_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY'});
   return{runtimeSpec,perspective,opponentPolicy,ownTurns,format,scope};
  }
- return Object.freeze({create,supportedFormats:Object.freeze(['tcg','ocg','tcgTraditional']),version:'ygo-native-scenario/v1'});
+ return Object.freeze({create,policy,supportedFormats:Object.freeze(['tcg','ocg','tcgTraditional','speedDuel','rush']),version:'ygo-native-scenario/v1'});
 });

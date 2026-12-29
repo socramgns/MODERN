@@ -16,6 +16,11 @@
   const fault = (code, detail) => Object.assign(new Error(detail || code), { code });
   const requireThat = (condition, code, detail) => { if (!condition) throw fault(code, detail); };
   const integer = (value, min, max) => Number.isSafeInteger(value) && value >= min && value <= max;
+  function policy(spec) {
+    let api = typeof globalThis === 'object' ? globalThis.YGOUniversalCoreScenario : null;
+    if (!api && typeof require === 'function') api = require('./universal-core-scenario.js');
+    return api?.policy?.(spec.context?.format) || { openingHandSize: 5, mainMin: 40, mainMax: 60, extraMax: 15, sideMax: 15 };
+  }
 
   function stable(value) {
     const ancestors = new Set();
@@ -92,6 +97,8 @@
     requireThat(spec.setup == null && spec.context.duelMode !== true, 'DECK_SAMPLES_INITIAL_STATE_REQUIRED');
     stable(spec);
     const counts = new Map(), families = new Map(), main = [];
+    const rules = policy(spec);
+    requireThat(!spec.deck.skills?.length && spec.context.skill == null && spec.formatContext?.skill == null, 'DECK_SAMPLES_SKILL_NOT_SUPPORTED');
     requireThat(options.identityOf === undefined || typeof options.identityOf === 'function', 'DECK_SAMPLES_INVALID_IDENTITY_RESOLVER');
     for (const zone of ['main', 'extra', 'side']) {
       requireThat(Array.isArray(spec.deck[zone]), 'DECK_SAMPLES_ZONE_REQUIRED', zone);
@@ -108,7 +115,7 @@
         if (zone === 'main') for (let at = 0; at < qty; at++) main.push(id);
         total += qty;
       }
-      requireThat(zone === 'main' ? total >= 40 && total <= 60 : total <= 15, 'DECK_SAMPLES_DECK_SIZE', zone);
+      requireThat(zone === 'main' ? total >= rules.mainMin && total <= rules.mainMax : total <= (zone === 'extra' ? rules.extraMax : rules.sideMax), 'DECK_SAMPLES_DECK_SIZE', zone);
     }
     return main;
   }
@@ -145,7 +152,7 @@
       const key = JSON.stringify(order);
       if (seen.has(key)) continue;
       seen.add(key);
-      const openingIds = order.slice(0, 5), remainingDeckIds = order.slice(5), index = samples.length;
+      const size = policy(spec).openingHandSize, openingIds = order.slice(0, size), remainingDeckIds = order.slice(size), index = samples.length;
       const declared = COPY(spec); declared.openingIds = openingIds.slice(); declared.remainingDeckIds = remainingDeckIds.slice();
       hands.add(JSON.stringify(openingIds.slice().sort((a, b) => a - b)));
       samples.push({ sampleId: 'opening-' + (index + 1), index, spec: declared, openingIds, remainingDeckIds, seed, algorithm: ALGORITHM });
@@ -153,7 +160,7 @@
     return {
       schema: SCHEMA, pass: true, seed, algorithm: ALGORITHM, requestedCount: count,
       count: samples.length, distinctOpeningHands: hands.size, attempts, samples,
-      duplicateScenarioCount: attempts - samples.length, physicalMainSize: main.length,
+      duplicateScenarioCount: attempts - samples.length, physicalMainSize: main.length, openingHandSize: policy(spec).openingHandSize,
       coverage: coverage(), sourceSpecUnchanged: true
     };
   }

@@ -2,6 +2,7 @@
 /* Actual click-capture adapter in a small DOM model. The sampler, scorer and
  * native workbench are explicit models; real packaged HTML has its own test. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const C=require('../src/app/universal-core-scenario.js');
 const source=fs.readFileSync(path.join(__dirname,'../src/app/universal-deck-entry.js'),'utf8'),copy=structuredClone;
 const deferred=()=>{let resolve;const promise=new Promise(done=>{resolve=done;});return{promise,resolve};};
 async function waitFor(test){const deadline=Date.now()+2000;while(Date.now()<deadline){if(test())return;await new Promise(resolve=>setImmediate(resolve));}throw Error('Model step timed out');}
@@ -12,8 +13,16 @@ function declared(){
  for(const id of openingIds)remainingDeckIds.splice(remainingDeckIds.indexOf(id),1);
  return{deck,openingIds,remainingDeckIds,context:{format:'tcg',opponentPolicy:'PASS',seed:'fixture-seed'}};
 }
+function formatDeclared(format){
+ const size=C.policy(format).mainMin,main=[];
+ for(let at=0,left=size;left;at++){const qty=Math.min(3,left);main.push({id:100+at,qty,name:'Format fixture '+at});left-=qty;}
+ const deck={main,extra:[],side:[]},cards=physical(deck),handSize=C.policy(format).openingHandSize;
+ return{deck,openingIds:cards.slice(0,handSize),remainingDeckIds:cards.slice(handSize),context:{format,opponentPolicy:'PASS',seed:'fixture-seed'}};
+}
+const supportedFormats=['tcg','traditional','ocg','speedDuel','rush'];
 async function environment(options={}){
- const state={spec:declared(),format:options.format||'tcg',available:options.available!==false,
+ const spec=copy(options.spec||declared());
+ const state={spec,format:options.format||spec.context.format||'tcg',available:options.available!==false,
   binding:{coreHash:'model-core',cardDataHash:'model-data',scriptsCommit:'model-scripts'},samples:0,scores:0,runs:[],cancels:0,legacy:0,
   score:null,run:null,cancel:null};
  if(options.opening!==undefined)state.spec.openingIds=copy(options.opening);
@@ -32,14 +41,14 @@ async function environment(options={}){
   addEventListener:(type,fn)=>{if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(fn);},
   dispatchEvent:event=>{for(const fn of listeners.get(event.type)||[])fn(event);},
   YGOUIState:{ready:Promise.resolve(),getFormatContext:()=>({format:state.format})},
-  YGOFormats:{keyOf:value=>value},YGODataCatalog:{ready:options.ready||Promise.resolve()},
+  YGOFormats:{keyOf:value=>value},YGODataCatalog:{ready:options.ready||Promise.resolve()},YGOUniversalCoreScenario:C,
   YGOUpdates:{isPublishing:false},YGOUniversalRulesUpdater:{ready:Promise.resolve(),isBusy:false},
-  YGOUniversalBackend:{capabilities:()=>({available:state.available}),binding:()=>copy(state.binding)}};
+  YGOUniversalBackend:{capabilities:()=>({available:state.available,formats:options.formats||['tcg']}),binding:()=>copy(state.binding)}};
  function input(){return{...copy(state.spec),context:{...copy(state.spec.context),format:state.format,seed:elements.get('ygoCausalSeed').value||null,
   goingSecond:elements.get('ygoUniversalOrder').value==='second',nativeOpponentPolicy:elements.get('ygoUniversalOpponentPolicy').value,
   nativeOwnTurns:Number(elements.get('ygoUniversalHorizon').value)}};}
  const sampler=element();sampler.click=()=>{
-  state.samples++;const cards=physical(W.deckState);state.spec.openingIds=cards.slice(0,5);state.spec.remainingDeckIds=cards.slice(5);
+  state.samples++;const cards=physical(W.deckState),size=C.policy(state.format).openingHandSize;state.spec.openingIds=cards.slice(0,size);state.spec.remainingDeckIds=cards.slice(size);
   state.spec.context.initialOrderSource='EXPLICIT_SEEDED_OR_IMPORTED';W.dispatchEvent(new W.CustomEvent('ygo-combo-results-invalidated'));
  };elements.set('ygoCausalSample',sampler);
  W.YGOComboWorkbench={ready:Promise.resolve(),isBusy:false,input};
@@ -80,6 +89,35 @@ async function environment(options={}){
   assert.equal(h.entry.report().last.selection.mode,'SEEDED_SINGLE_OPENING');assert.equal(h.entry.report().last.selection.seed,'fixture-seed');
   assert.equal(h.entry.report().last.selection.openingIds.length,5);assert.equal(h.entry.report().last.selection.remainingCount,35);
   assert(h.elements.get('mainYdkStatus').textContent.includes('Semilla «fixture-seed»'));
+ });
+ await test('Declared Speed and Rush openings retain all four physical cards and their known remaining orders',async()=>{
+  for(const format of ['speedDuel','rush']){
+   const h=await environment({spec:formatDeclared(format),formats:supportedFormats}),before=JSON.stringify(h.state.spec),deck=h.W.deckState;
+   const result=await h.entry.run();assert.equal(result.pass,true);assert.equal(h.state.samples,0);assert.equal(h.state.runs.length,1);
+   assert.equal(h.W.deckState,deck);assert.equal(JSON.stringify(h.state.spec),before);
+   const call=h.state.runs[0].input;assert.equal(call.openingIds.length,4);assert.equal(call.remainingDeckIds.length,format==='speedDuel'?16:36);
+   assert.deepEqual([...call.openingIds,...call.remainingDeckIds].sort((a,b)=>a-b),physical(call.deck).sort((a,b)=>a-b));
+   assert.equal(h.entry.report().last.selection.mode,'DECLARED_OPENING_AND_ORDER');
+  }
+ });
+ await test('Five declared Speed cards are rejected intact rather than replaced by a four-card sample',async()=>{
+  const spec=formatDeclared('speedDuel');spec.openingIds.push(spec.remainingDeckIds.shift());
+  const h=await environment({spec,formats:supportedFormats}),before=JSON.stringify(h.state.spec),result=await h.entry.run();
+  assert.equal(result.status,'NATIVE_DECK_ENTRY_HAND_REQUIRED');assert.equal(h.state.samples,0);assert.equal(h.state.runs.length,0);
+  assert.equal(JSON.stringify(h.state.spec),before);
+ });
+ await test('An empty Speed opening samples four physical cards once and retains the sixteen-card known order',async()=>{
+  const requests=[];
+  for(let at=0;at<2;at++){
+   const h=await environment({spec:formatDeclared('speedDuel'),opening:[],formats:supportedFormats}),before=JSON.stringify(h.W.deckState),deck=h.W.deckState;
+   const result=await h.entry.run();assert.equal(result.pass,true);assert.equal(h.state.samples,1);assert.equal(h.state.runs.length,1);
+   assert.equal(h.W.deckState,deck);assert.equal(JSON.stringify(h.W.deckState),before);
+   assert.equal(h.entry.report().last.selection.mode,'SEEDED_SINGLE_OPENING');
+   assert.equal(h.entry.report().last.selection.openingIds.length,4);assert.equal(h.entry.report().last.selection.remainingCount,16);
+   const call=h.state.runs[0].input;assert.deepEqual([...call.openingIds,...call.remainingDeckIds].sort((a,b)=>a-b),physical(call.deck).sort((a,b)=>a-b));
+   requests.push(JSON.stringify(call));
+  }
+  assert.equal(requests[0],requests[1]);
  });
  await test('Five explicit zeros are empty while a partial hand is never replaced by a new sample',async()=>{
   const empty=await environment({opening:[0,0,0,0,0]});assert.equal((await empty.entry.run()).pass,true);assert.equal(empty.state.samples,1);

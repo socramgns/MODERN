@@ -67,13 +67,14 @@
    requireThat(object(source)&&FILES.includes(source.file)&&!sourceByFile.has(source.file)&&source.commit===pack.sourceCommit&&source.url==='https://raw.githubusercontent.com/ProjectIgnis/BabelCDB/'+pack.sourceCommit+'/'+source.file&&integer(source.bytes,1,32*1024*1024)&&integer(source.records)&&HASH.test(source.sha256||''),'NATIVE_CATALOGUE_SOURCE_RECEIPT');
    sourceByFile.set(source.file,{...clone(source),authority:'SECONDARY_TECHNICAL_PROJECT_IGNIS'});
   }
-  const records=new Map(),primary=new Map();let total=0;
+  const records=new Map(),primary=new Map(),rush=new Map();let total=0;
   for(const file of FILES){
    const entries=pack.recordsBySource[file];requireThat(object(entries)&&Object.keys(entries).length===sourceByFile.get(file).records,'NATIVE_CATALOGUE_SOURCE_COUNT',file);
    for(const [key,record]of Object.entries(entries)){
     requireThat(/^[1-9][0-9]*$/.test(key)&&object(record)&&record.data?.code===Number(key),'NATIVE_CATALOGUE_PASSCODE');
     const row=physical(record,record.name,file);total++;
     if(file==='cards.cdb')primary.set(row[0],{record,row});
+    if(file==='cards-rush.cdb')rush.set(row[0],{record,row});
     if(!records.has(row[0]))records.set(row[0],{record,row,file});
    }
   }
@@ -99,6 +100,16 @@
    output.push(found.row.slice());retained.add(id);
    additions.set(id,{id,name:found.record.name,source:'cards.cdb',firstSourceCommit:pack.sourceCommit,firstSourceVersion:pack.sourceCommit,reason:'EXACT_PASSCODE_FROM_PINNED_PRIMARY_TECHNICAL_SOURCE'});
   }
+  const rushAdditions=new Map((current.manifest.addedRushSourceMatches||[]).map(item=>[item.id,clone(item)])),rushExclusions=[];
+  let usableRush=0;
+  for(const id of [...rush.keys()].sort((a,b)=>a-b)){
+   const found=rush.get(id),reason=found.record.data.type===0?'NO_USABLE_NATIVE_TYPE':!(found.record.sourceTags.ot&512)?'NO_RUSH_SCOPE_FLAG':pack.selectedSource[id]!=='cards-rush.cdb'?'SHADOWED_BY_PRIORITY_SOURCE':null;
+   if(reason){rushExclusions.push({id,reason});continue;}
+   usableRush++;
+   if(retained.has(id))continue;
+   output.push(found.row.slice());retained.add(id);
+   rushAdditions.set(id,{id,name:found.record.name,source:'cards-rush.cdb',firstSourceCommit:pack.sourceCommit,firstSourceVersion:pack.sourceCommit,reason:'EXACT_PASSCODE_FROM_PINNED_RUSH_TECHNICAL_SOURCE'});
+  }
   const aliases={},sourceFamilies={};
   for(const row of output){if(row[13]>0)aliases[row[0]]=row[13];sourceFamilies[row[6]]=(sourceFamilies[row[6]]||0)+1;}
   for(const [key,target]of Object.entries(aliases)){
@@ -111,12 +122,14 @@
   const digest=await cryptoAPI.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(output)));
   const cardsSha256=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
   const manifest={...clone(current.manifest),schemaVersion:2,rowSchema:ROW.slice(),sourceRepository:'https://github.com/ProjectIgnis/BabelCDB.git',sourceCommit:pack.sourceCommit,sourceVersion:pack.sourceCommit,
-   retrievedAt:checkedAt,hashEncoding:'JSON.stringify/UTF-8',retrievalMode:'IMMUTABLE_COMMIT',cataloguePolicy:'RETAIN_ORIGINAL_PASSCODES_AND_INCLUDE_PINNED_PRIMARY_TECHNICAL_SOURCE',
+   retrievedAt:checkedAt,hashEncoding:'JSON.stringify/UTF-8',retrievalMode:'IMMUTABLE_COMMIT',cataloguePolicy:'RETAIN_ORIGINAL_PASSCODES_AND_INCLUDE_PINNED_PRIMARY_AND_RUSH_TECHNICAL_SOURCES',
    cardCount:output.length,matchedSourceCount:output.length-missing.length,unknownSourceCount:missing.length,unknownMonsterCount:unknownMonsterIds.length,unknownMonsterIds,
    metadataAuthority:'SECONDARY_TECHNICAL_PROJECT_IGNIS_NOT_OFFICIAL_RULING_CERTIFICATION',cardsSha256,sources:FILES.map(file=>sourceByFile.get(file)),sourceFamilies,canonicalNames:renamed,aliases,unmatchedLegacyRows:missing,
    addedPrimarySourceMatches:[...additions.values()].sort((a,b)=>a.id-b.id),nativeRulesBinding:clone(binding),
+   addedRushSourceMatches:[...rushAdditions.values()].sort((a,b)=>a.id-b.id),
    sourceTimestamps:{available:false,missingValue:0,meaning:'SOURCE_UPDATE_TIME_NOT_INCLUDED_IN_NATIVE_PACK'},
-   primarySourceCoverage:{source:'cards.cdb',sourceCommit:pack.sourceCommit,recordCount:primary.size,representedPasscodes:primary.size,missingPasscodes:[],completeTechnicalSnapshot:true,officialAvailabilityVerified:false,scope:'PINNED_SECONDARY_TECHNICAL_PASSCODES_INCLUDING_ALTERNATIVE_IDENTITIES'}};
+   primarySourceCoverage:{source:'cards.cdb',sourceCommit:pack.sourceCommit,recordCount:primary.size,representedPasscodes:primary.size,missingPasscodes:[],completeTechnicalSnapshot:true,officialAvailabilityVerified:false,scope:'PINNED_SECONDARY_TECHNICAL_PASSCODES_INCLUDING_ALTERNATIVE_IDENTITIES'},
+   rushSourceCoverage:{source:'cards-rush.cdb',sourceCommit:pack.sourceCommit,recordCount:rush.size,usableRecordCount:usableRush,representedPasscodes:usableRush,excludedPasscodes:rushExclusions,missingPasscodes:[],completeTechnicalSnapshot:true,officialAvailabilityVerified:false,tcgEligibilityInferred:false,scope:'PINNED_SELECTED_RUSH_PASSCODES_WITH_USABLE_NATIVE_TYPE_AND_RUSH_SCOPE_FLAG'}};
   if(base.manifest.historicalStatistics!==undefined)manifest.historicalStatistics=clone(base.manifest.historicalStatistics);else delete manifest.historicalStatistics;
   return{schema:'ygo-runtime-catalogue/v1',hashEncoding:'JSON.stringify/UTF-8',sourceCommit:pack.sourceCommit,sourceVersion:pack.sourceCommit,retrievalMode:manifest.retrievalMode,
    verification:{kind:'PREVALIDATED_NATIVE_DATA_PACKAGE',sourceBytesRecheckedInBrowser:false,officialIdentityCertified:false},checkedAt,rows:output,manifest,nativeRulesBinding:clone(binding)};

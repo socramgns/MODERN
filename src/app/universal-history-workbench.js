@@ -24,7 +24,7 @@ function paint(){
 function check(job){if(job.controller.signal.aborted||state.job!==job||job.generation!==state.generation)throw fault('CANCELLED','Historia descartada por cancelación o cambio de contexto.');if(!state.loading&&key()!==job.key)throw fault('NATIVE_HISTORY_STALE_CONTEXT','El escenario o las reglas cambiaron durante la preparación.');}
 async function job(work){
  await ready;
- if(state.busy||W.YGOUniversalWorkbench.isBusy||W.YGOUniversalSamplesWorkbench?.isBusy||W.YGOComboWorkbench.isBusy||W.YGOUniversalDeckEntry?.isBusy)throw fault('NATIVE_HISTORY_ANALYSIS_BUSY','Termina o cancela la exploración antes de preparar otra historia.');
+ if(state.busy||W.YGOUniversalWorkbench.isBusy||W.YGOUniversalSamplesWorkbench?.isBusy||W.YGOUniversalPolicyWorkbench?.isBusy||W.YGOComboWorkbench.isBusy||W.YGOUniversalDeckEntry?.isBusy)throw fault('NATIVE_HISTORY_ANALYSIS_BUSY','Termina o cancela la exploración antes de preparar otra historia.');
  if(W.YGOUpdates?.isPublishing||W.YGOUniversalRulesUpdater?.isBusy)throw fault('NATIVE_HISTORY_RULES_BUSY','Espera a que termine la revisión de reglas.');
  const task={controller:new AbortController(),generation:++state.generation,key:key()};state.job=task;state.busy=true;paint();
  try{return await work(task);}finally{state.loading=false;if(state.job===task){state.job=null;state.busy=false;}paint();}

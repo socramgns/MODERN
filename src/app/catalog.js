@@ -322,14 +322,15 @@
         index.set(id,row);sourceFamilies[source]=(sourceFamilies[source]||0)+1;
         if(typeof row[1]!=='string'||!row[1].trim()||typeof row[2]!=='string'||row[2].length>262144||typeof source!=='string')bad('ROW_TEXT_OR_SOURCE',id);
         if(retained&&row[1]!==retained[1])bad('RETAINED_NAME_CHANGED',id);
-        if(!retained&&source!=='cards.cdb')bad('NEW_ID_NOT_PRIMARY_TECHNICAL_SOURCE',id);
+        const rushAddition=source==='cards-rush.cdb'&&Number.isInteger(row[3])&&row[3]>0&&Number.isInteger(row[12])&&(row[12]&512)!==0&&(m.addedRushSourceMatches||[]).some(entry=>entry.id===id&&entry.name===row[1]&&entry.source==='cards-rush.cdb'&&entry.reason==='EXACT_PASSCODE_FROM_PINNED_RUSH_TECHNICAL_SOURCE'&&typeof entry.firstSourceCommit==='string'&&/^[a-f0-9]{40}$/.test(entry.firstSourceCommit));
+        if(!retained&&source!=='cards.cdb'&&!rushAddition)bad('NEW_ID_NOT_PRIMARY_TECHNICAL_SOURCE',id);
         const unresolved=unknown.has(id);
         if(!SOURCE_FILES.includes(source)&&!unresolved)bad('UNDECLARED_SOURCE',id);
         if(unresolved){
           // A previously added primary ID can subsequently disappear upstream.
           // Reopening its integrity-checked stored snapshot retains that physical
           // identity as unresolved; it does not turn it into a new usable profile.
-          const historical=options.restoring&&source==='cards.cdb'&&(m.addedPrimarySourceMatches||[]).some(entry=>entry.id===id&&entry.name===row[1]&&entry.source==='cards.cdb'&&(typeof entry.firstSourceCommit==='string'&&/^[a-f0-9]{40}$/.test(entry.firstSourceCommit)||entry.firstSourceCommit===null&&/^sha256:[a-f0-9]{64}$/.test(entry.firstSourceVersion||'')));
+          const historical=options.restoring&&(rushAddition||source==='cards.cdb'&&(m.addedPrimarySourceMatches||[]).some(entry=>entry.id===id&&entry.name===row[1]&&entry.source==='cards.cdb'&&(typeof entry.firstSourceCommit==='string'&&/^[a-f0-9]{40}$/.test(entry.firstSourceCommit)||entry.firstSourceCommit===null&&/^sha256:[a-f0-9]{64}$/.test(entry.firstSourceVersion||''))));
           if(retained?!same(row,retained)&&!historicalVariant(row,retained,options):!historical)bad('UNRESOLVED_IDENTITY_OR_STATS_REWRITTEN',id);
           const entry=unknown.get(id);if(entry.name!==row[1]||entry.source!==source)bad('UNMATCHED_IDENTITY_MISMATCH',id);
         }else{

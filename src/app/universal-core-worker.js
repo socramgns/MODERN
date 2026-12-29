@@ -37,7 +37,7 @@
   assets = {binding:input.binding, manifest:input.manifest, cardDataPack:cards, wasmBinary:wasm.buffer, cards:cards.cardDataMap, scripts:scripts.scriptsMap, primaryCards:cards.recordsBySource['cards.cdb'],updated:!!input.release};
   return {binding:assets.binding,cardCount:Object.keys(assets.cards).length,scriptCount:Object.keys(assets.scripts).length,networkUsed:false};
  }
- function scenarioFor(spec){return YGOUniversalCoreScenario.create(spec,{cardDataMap:assets.cards,primaryCards:assets.primaryCards,sdk:YGOOCGCoreSDK});}
+ function scenarioFor(spec){return YGOUniversalCoreScenario.create(spec,{cardDataMap:assets.cards,primaryCards:assets.primaryCards,recordsBySource:assets.cardDataPack.recordsBySource,sdk:YGOOCGCoreSDK});}
  function optionsFor(spec,scenario=scenarioFor(spec)) { return {sdk:YGOOCGCoreSDK,wasmBinary:assets.wasmBinary,cardDataMap:assets.cards,scriptsMap:assets.scripts,binding:assets.binding,spec:scenario.runtimeSpec}; }
  async function execute(message) {
   const {id,kind,payload} = message;
@@ -72,6 +72,12 @@
    }
    return{pass:histories.length>0,status:histories.length?'VERIFIED_OPPONENT_FIRST_TURN_HISTORIES':endedOutcomes?'OPPONENT_DUEL_ENDED':result.status,histories,endedOutcomes,coverage:result.coverage,stats:result.stats,scope:{format:scenario.scope.format,opponentInformation:'BOTH_INITIAL_DECKS_HANDS_AND_ORDERS_DECLARED',ownResponsesDuringOpponentTurn:'DECLINE_OPTIONAL_RESPONSES',optimalOpponentTurnProven:false,adversarialRobustnessProven:false}};
   }
+  if(kind==='policy-evaluate'){
+   const worlds=payload.worlds.map(world=>{const scenario=scenarioFor(world.spec);if(!world.spec.opponentDeck||scenario.ownTurns!==1)fail('NATIVE_POLICY_DECLARED_WORLDS_REQUIRED');return{id:world.id,runtimeOptions:optionsFor(world.spec,scenario),context:world.spec.context,history:world.history,perspective:scenario.perspective};});
+   const result=await YGOUniversalObservablePolicy.evaluate({policies:payload.policies,worlds,perspective:worlds[0].perspective,goal:payload.options.goal||'resources',ownTurns:1,limits:payload.options.limits,shouldCancel:()=>cancelled.has(id),onProgress:progress=>self.postMessage({id,kind:'progress',progress})},dependencies);
+   for(const line of result.lines||[]){const source=payload.worlds.find(world=>world.id===line.worldId);if(!source)fail('NATIVE_POLICY_WORLD_PROVENANCE_REQUIRED');line.sourceSpec={...source.spec,...(source.history?{nativeHistory:source.history}:{})};line.backend='ocgcore';line.engineBinding=assets.binding;}
+   return{...result,backend:'ocgcore',engineBinding:assets.binding,scope:{...result.scope,format:payload.worlds[0].spec.context.format,officialPoolVerified:false,competitiveScore:'PROVISIONAL',automaticallyUpdatedRules:!!assets.updated,adversarialRobustnessProven:false}};
+  }
   if (kind === 'search'||kind==='adversarial') {
    const scenario=scenarioFor(payload.spec);
    if(kind==='adversarial'&&payload.spec.context?.nativeAdversarial!==true)fail('NATIVE_ANALYSIS_MODE_MISMATCH');
@@ -80,13 +86,14 @@
    for (const line of result.lines || []) { line.sourceSpec = payload.spec; line.backend='ocgcore';line.engineBinding=assets.binding; }
    return {...result,backend:'ocgcore',engineBinding:assets.binding,scope:{...scenario.scope,...result.scope,format:scenario.scope.format,firstOwnTurnOnly:(scenario.ownTurns||1)===1&&!payload.spec.nativeHistory,perspective:scenario.perspective,openingOrder:'EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT',officialPoolVerified:false,competitiveScore:'PROVISIONAL',automaticallyUpdatedRules:!!assets.updated,adversarialRobustnessProven:false}};
   }
-  if (kind === 'replay') {
+  if (kind === 'replay'||kind==='compile-policy') {
    const line=payload.line;
    if (!line?.sourceSpec || !same(line.engineBinding,assets.binding) || (payload.options.deck && !same(line.sourceSpec.deck,payload.options.deck)) || (payload.options.context && !same(line.context,payload.options.context)) || !same(line.context,line.sourceSpec.context)) fail('NATIVE_REPLAY_INPUT_MISMATCH');
    const scenario=scenarioFor(line.sourceSpec);
    if(line.perspective!==scenario.perspective||line.opponentPolicy!==scenario.opponentPolicy||(line.ownTurns||1)!==(scenario.ownTurns||1))fail('NATIVE_REPLAY_PERSPECTIVE_OR_POLICY_MISMATCH');
    const proof=await YGOUniversalCoreSearch.replay(line,{runtimeOptions:optionsFor(line.sourceSpec,scenario),history:line.sourceSpec.nativeHistory,context:line.context,shouldCancel:()=>cancelled.has(id)},dependencies);
    if (cancelled.has(id)) fail('CANCELLED');
+   if(kind==='compile-policy')return{pass:true,policy:YGOUniversalObservablePolicy.compile({transcript:proof.transcript,perspective:line.perspective,startResponse:line.historyResponseCount||0},dependencies)};
    return {pass:proof.matches===true,status:'FRESH_NATIVE_REPLAY',backend:'ocgcore',engineBinding:assets.binding,transcript:proof.transcript,snapshot:YGOUniversalCoreRuntime.encode(proof.snapshot)};
   }
   fail('NATIVE_WORKER_UNKNOWN_OPERATION');

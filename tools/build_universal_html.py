@@ -17,17 +17,17 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_SHA = '48c30c04ab56b5eca49085dfec63da93857e4246b505fb91023f3c4d163b3d53'
 WORKER_SOURCES = [
     'src/vendor/ocgcore/sdk.browser.js', 'src/app/universal-core-runtime.js',
-    'src/app/universal-core-decisions.js', 'src/app/universal-core-history.js', 'src/app/universal-core-search.js', 'src/app/universal-core-adversarial.js',
+    'src/app/universal-core-decisions.js', 'src/app/universal-core-history.js', 'src/app/universal-core-search.js', 'src/app/universal-core-adversarial.js', 'src/app/universal-observable-policy.js',
     'src/app/universal-rules-validation.js', 'src/app/universal-core-probe.js', 'src/app/universal-core-format-probe.js',
     'src/app/universal-core-scenario.js', 'src/app/universal-core-worker.js',
 ]
-EXTENSIONS = ['src/app/engine-router.js', 'src/app/universal-core-history.js', 'src/app/universal-rules-validation.js',
+EXTENSIONS = ['src/app/engine-router.js', 'src/app/universal-core-scenario.js', 'src/app/universal-core-history.js', 'src/app/universal-rules-validation.js',
               'src/app/universal-rules-transport.js', 'src/app/native-catalog-projection.js', 'src/app/universal-backend.js',
               'src/app/universal-rules-updater.js',
               'src/app/universal-workbench.js', 'src/app/universal-history-workbench.js',
-              'src/app/universal-deck-samples.js', 'src/app/universal-samples-workbench.js',
+              'src/app/universal-deck-samples.js', 'src/app/universal-samples-workbench.js', 'src/app/universal-policy-workbench.js',
               'src/app/reference-view.js', 'src/app/universal-deck-entry.js']
-REPLACEMENTS = ['src/app/update-store.js', 'src/app/advanced-workbench.js', 'src/app/catalog.js', 'src/app/updates.js', 'src/app/combo-workbench.js']
+REPLACEMENTS = ['src/app/update-store.js', 'src/app/advanced-workbench.js', 'src/app/catalog.js', 'src/app/updates.js', 'src/app/combo-workbench.js', 'src/app/rush-legend-evidence.js']
 
 
 def digest(data):
@@ -38,7 +38,7 @@ def js_json(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':'), allow_nan=False).replace('</', '<\\/')
 
 
-def build(base, packs, output, source_archive=None):
+def build(base, packs, output, source_archive=None, feed_reference=None):
     base_bytes = base.read_bytes()
     if digest(base_bytes) != BASE_SHA:
         raise ValueError('The accepted R37 base bytes changed; review a new base explicitly')
@@ -80,7 +80,9 @@ def build(base, packs, output, source_archive=None):
             entry = source_entries.get('integration/' + name)
             if not entry or entry['sha256'] != digest((ROOT / name).read_bytes()):
                 raise ValueError('Corresponding integration source is stale: ' + name)
-    feed_path = ROOT / 'docs/universal-validation/native-feed-build-reference.json'
+    feed_path = feed_reference.resolve() if feed_reference else ROOT / 'docs/universal-validation/native-feed-build-reference.json'
+    if feed_reference and (not feed_path.is_relative_to(ROOT) or feed_reference.is_symlink() or not feed_path.is_file()):
+        raise ValueError('Feed reference must be an explicit regular repository evidence file')
     if not feed_path.is_file():
         feed_path = ROOT / 'docs/universal-validation/native-feed-current-publication.json'
     if not feed_path.is_file():
@@ -129,10 +131,10 @@ def build(base, packs, output, source_archive=None):
     if not match:
         raise ValueError('Stable manifest marker not found')
     active_manifest = json.loads(match.group(1))
-    active_manifest.update({'revision': '2026.12-stable.37.6', 'buildId': build_id,
+    active_manifest.update({'revision': '2026.12-stable.37.7', 'buildId': build_id,
                             'development': True, 'baseRevision': '2026.12-stable.37',
                             'version': 'Alpha 1263 · motor general en desarrollo'})
-    active_manifest['scope'].update({'search': 'NATIVE_TCG_OCG_TRADITIONAL_DECLARED_ADVERSARIAL_DEVELOPMENT', 'universalCertified': False})
+    active_manifest['scope'].update({'search': 'NATIVE_SPEED_RUSH_AND_FIXED_OBSERVABLE_POLICY_DEVELOPMENT', 'universalCertified': False})
     html = html[:match.start(1)] + js_json(active_manifest) + html[match.end(1):]
     for name in REPLACEMENTS:
         replacement_pattern = r'<script data-ygo-stable-module="' + re.escape(Path(name).stem) + r'">\n.*?\n</script>'
@@ -171,5 +173,6 @@ if __name__ == '__main__':
     parser.add_argument('--packs', type=Path, default=ROOT / '.cache/universal')
     parser.add_argument('--output', type=Path, default=ROOT / 'dist/Analizador_YuGiOh_Desarrollo.html')
     parser.add_argument('--source-archive', type=Path)
+    parser.add_argument('--feed-reference', type=Path)
     args = parser.parse_args()
-    build(args.base, args.packs, args.output, args.source_archive)
+    build(args.base, args.packs, args.output, args.source_archive, args.feed_reference)
