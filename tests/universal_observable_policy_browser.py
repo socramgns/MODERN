@@ -114,6 +114,13 @@ def main(html, fixture_path, report_path):
                 check('The actual file input imports two raw fixed policies and two rival alternatives',
                       imported['policies'] == 2 and imported['worlds'] == 2
                       and page.locator('#ygoObservablePolicyFile').input_value() == '', imported)
+                page.locator('#ygoUniversalBudget').select_option('60000')
+                chosen_budget = page.evaluate('YGOUniversalWorkbench.searchLimits()')
+                observations['selectedBudget'] = chosen_budget
+                check('The actual closed budget selector declares a sixty-second policy evaluation allowance',
+                      chosen_budget['maxMs'] == 60000 and chosen_budget['maxNodes'] == 800
+                      and chosen_budget['maxResponses'] == 72 and chosen_budget['maxQueue'] == 2560,
+                      chosen_budget)
                 rejected = page.evaluate('''async()=>{const before=JSON.stringify(YGOComboWorkbench.nativeInput()),loaded=JSON.stringify(YGOUniversalPolicyWorkbench.report()),out=[];
                   for(const alter of [w=>w.spec.openingIds.reverse(),w=>w.spec.context.format='ocg',w=>w.spec.context.seed='different-own-seed']){
                     const bad=structuredClone(policyBrowserFile);alter(bad.worlds[0]);try{await YGOUniversalPolicyWorkbench.importWorlds(bad);out.push(null);}catch(e){out.push(e.code);}}
@@ -121,16 +128,16 @@ def main(html, fixture_path, report_path):
                 check('Wrong own hand, current format or seed is rejected before any visible or loaded-state mutation',
                       rejected['inputSame'] and rejected['loadedSame']
                       and rejected['codes'] == ['OBSERVABLE_POLICY_OWN_SCENARIO_MISMATCH'] * 3, rejected)
-                result = page.evaluate('''async limits=>{const r=await YGOUniversalPolicyWorkbench.run({limits});window.policyVerifiedResult=structuredClone(r);
+                result = page.evaluate('''async()=>{const r=await YGOUniversalPolicyWorkbench.run();window.policyVerifiedResult=structuredClone(r);
                   window.policyVerifiedLine=structuredClone(r.lines?.[0]);
                   return{pass:r.pass,status:r.status,scope:r.scope,coverage:r.coverage,stats:r.stats,
                     policies:r.policyResults,worlds:r.worldResults,lineCount:r.lines.length,
-                    lines:r.lines.map(l=>({policyId:l.policyId,worldId:l.worldId,metrics:l.metrics,
+                    lines:r.lines.map(l=>({policyId:l.policyId,worldId:l.worldId,metrics:l.metrics,searchLimits:l.searchLimits,
                       fresh:l.replay?.pass===true&&l.replay?.status==='FRESH_NATIVE_REPLAY',
                       worstCase:l.observablePolicyEvaluation?.policyWorstCaseOnDeclaredWorldsProven,
                       physicalOrigin:JSON.stringify(l.sourceSpec.opponentOpeningIds)===JSON.stringify(policyBrowserWorlds.find(w=>w.id===l.worldId).spec.opponentOpeningIds),
                       ownOrigin:JSON.stringify(l.sourceSpec.openingIds)===JSON.stringify(YGOUniversalWorkbench.input().openingIds),
-                      historyOrigin:JSON.stringify(l.sourceSpec.nativeHistory)===JSON.stringify(policyBrowserWorlds.find(w=>w.id===l.worldId).history)}))};}''', limits)
+                      historyOrigin:JSON.stringify(l.sourceSpec.nativeHistory)===JSON.stringify(policyBrowserWorlds.find(w=>w.id===l.worldId).history)}))};}''')
                 observations['completeMatrix'] = result
                 check('The actual browser core completes both policies across both declared worlds',
                       result['pass'] is True and result['status'] == 'VERIFIED_FIXED_POLICIES_ON_DECLARED_WORLDS'
@@ -159,6 +166,9 @@ def main(html, fixture_path, report_path):
                 check('Each displayed principal variation retains its exact worst-world physical source and fresh proof',
                       0 < result['lineCount'] <= 5 and all(l['fresh'] and l['worstCase'] and l['physicalOrigin']
                                                          and l['ownOrigin'] and l['historyOrigin'] for l in result['lines']), result['lines'])
+                check('The native policy line retains the actual selected budget without a programmatic limits override',
+                      bool(result['lines']) and all(l['searchLimits'] == chosen_budget for l in result['lines']),
+                      [l['searchLimits'] for l in result['lines']])
                 check('Finite policy evaluation makes no synthesis, population, probability or win-rate claim',
                       result['scope']['policySynthesisPerformed'] is False
                       and result['scope']['opponentPopulationCoverageProven'] is False
@@ -263,6 +273,13 @@ def main(html, fixture_path, report_path):
                 page.wait_for_function('!YGOUniversalPolicyWorkbench.isBusy')
                 check('A changed visible goal cancels the active evaluation and withdraws every stale result',
                       not changed['pass'] and page.evaluate('YGOUniversalPolicyWorkbench.lastSearch===null&&document.querySelectorAll("#comboVisualTop5 .ygo-reference-replay").length===0'), changed)
+                page.evaluate('''()=>{window.changedPolicyBudgetTask=YGOUniversalPolicyWorkbench.run().then(r=>({status:r.status,pass:r.pass})).catch(e=>({status:e.code||e.message,pass:false}));}''')
+                page.wait_for_function('YGOUniversalPolicyWorkbench.isBusy')
+                page.evaluate('''()=>{document.getElementById('ygoUniversalBudget').value='30000';}''')
+                changed_budget = page.evaluate('async()=>await changedPolicyBudgetTask')
+                page.wait_for_function('!YGOUniversalPolicyWorkbench.isBusy')
+                check('A programmatic budget change without an event cancels the active policy evaluation without a stale result',
+                      not changed_budget['pass'] and page.evaluate('YGOUniversalPolicyWorkbench.lastSearch===null&&document.querySelectorAll("#comboVisualTop5 .ygo-reference-replay").length===0'), changed_budget)
                 check('No uncaught browser errors occurred', not errors, errors)
                 completed = True
                 context.close()

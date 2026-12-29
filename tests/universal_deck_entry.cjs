@@ -34,7 +34,7 @@ async function environment(options={}){
    closest:()=>null};
  }
  for(const [id,value]of Object.entries({mainYdkStatus:'',name:'Nombre original',date:'2026-12-26',arch:'Etiqueta original',
-  ygoCausalSeed:'fixture-seed',ygoUniversalOrder:'first',ygoUniversalOpponentPolicy:'pass-optional',ygoUniversalHorizon:'1',ygoUniversalGoal:'resources'}))elements.set(id,element(value));
+  ygoCausalSeed:'fixture-seed',ygoUniversalOrder:'first',ygoUniversalOpponentPolicy:'pass-optional',ygoUniversalHorizon:'1',ygoUniversalBudget:'14000',ygoUniversalGoal:'resources'}))elements.set(id,element(value));
  const button=element();button.textContent='CALCULAR ▶';button.closest=query=>query==='.main-calc-pad button.calc'?button:null;button.onclick=()=>state.legacy++;
  const hand=element();hand.querySelectorAll=()=>state.spec.openingIds.map(id=>({value:id?String(id):''}));elements.set('ygoCausalHand',hand);
  const W={deckState:state.spec.deck,CustomEvent:class{constructor(type){this.type=type;}},
@@ -124,6 +124,50 @@ async function environment(options={}){
   const partial=await environment({opening:[100,0,0,0,0]}),before=copy(partial.state.spec);
   const result=await partial.entry.run();assert.equal(result.status,'NATIVE_DECK_ENTRY_HAND_REQUIRED');assert.equal(partial.state.samples,0);
   assert.equal(partial.state.runs.length,0);assert.deepEqual(partial.state.spec,before);assert.equal(partial.state.scores,1);
+ });
+ await test('Four visible empty Speed or Rush selects sample the format-specific physical opening once',async()=>{
+  for(const format of ['speedDuel','rush']){
+   const h=await environment({spec:formatDeclared(format),opening:[0,0,0,0],formats:supportedFormats}),before=JSON.stringify(h.W.deckState);
+   const result=await h.entry.run();assert.equal(result.pass,true);assert.equal(h.state.samples,1);assert.equal(h.state.runs.length,1);
+   assert.equal(JSON.stringify(h.W.deckState),before);assert.equal(h.entry.report().last.selection.mode,'SEEDED_SINGLE_OPENING');
+   const call=h.state.runs[0].input;assert.equal(call.openingIds.length,4);assert.equal(call.remainingDeckIds.length,format==='speedDuel'?16:36);
+   assert.deepEqual([...call.openingIds,...call.remainingDeckIds].sort((a,b)=>a-b),physical(call.deck).sort((a,b)=>a-b));
+  }
+ });
+ await test('A partial four-card Speed or Rush opening remains intact and is never resampled',async()=>{
+  for(const format of ['speedDuel','rush']){
+   const h=await environment({spec:formatDeclared(format),opening:[100,0,0,0],formats:supportedFormats}),before=copy(h.state.spec);
+   const result=await h.entry.run();assert.equal(result.status,'NATIVE_DECK_ENTRY_HAND_REQUIRED');assert.equal(h.state.samples,0);
+   assert.equal(h.state.runs.length,0);assert.deepEqual(h.state.spec,before);
+  }
+ });
+ await test('Empty selections with the wrong format hand size are rejected without resampling',async()=>{
+  for(const [format,opening]of [['speedDuel',[0,0,0,0,0]],['rush',[0,0,0,0,0]],['tcg',[0,0,0,0]]]){
+   const h=await environment({spec:formatDeclared(format),opening,formats:supportedFormats}),before=copy(h.state.spec);
+   const result=await h.entry.run();assert.equal(result.status,'NATIVE_DECK_ENTRY_HAND_REQUIRED');assert.equal(h.state.samples,0);
+   assert.equal(h.state.runs.length,0);assert.deepEqual(h.state.spec,before);
+  }
+ });
+ await test('The main single-hand operation forwards the selected General search budget when its API exists',async()=>{
+  const h=await environment(),selected={maxMs:60000,maxNodes:800,maxResponses:72,maxQueue:2560,maxChoices:256,maxWork:10000,maxLines:5};
+  h.elements.get('ygoUniversalBudget').value='60000';h.W.YGOUniversalWorkbench.searchLimits=()=>copy(selected);
+  const before=copy(h.state.spec),result=await h.entry.run();assert.equal(result.pass,true);assert.deepEqual(h.state.runs[0].config.limits,selected);
+  assert.deepEqual(h.state.spec,before);assert.equal(h.entry.report().last.limits.maxMs,60000);
+  const fallback=await environment();assert.equal((await fallback.entry.run()).pass,true);assert.equal(fallback.state.runs[0].config.limits.maxMs,14000);
+ });
+ await test('Changing the selected budget during asynchronous scoring cancels before any child search',async()=>{
+  const h=await environment(),entered=deferred(),finished=deferred();h.elements.get('ygoUniversalBudget').value='60000';
+  h.W.YGOUniversalWorkbench.searchLimits=()=>({maxMs:Number(h.elements.get('ygoUniversalBudget').value),maxLines:5});
+  h.state.score=async()=>{entered.resolve();return finished.promise;};const job=h.entry.run();await entered.promise;
+  h.elements.get('ygoUniversalBudget').value='120000';h.emit('ygo-ui-state-updated');finished.resolve({total:42});
+  const result=await job;assert.equal(result.status,'NATIVE_DECK_ENTRY_CONTEXT_CHANGED');assert.equal(h.state.samples,0);assert.equal(h.state.runs.length,0);
+ });
+ await test('Multiple-hand batches retain their separate per-sample budget when the General preset changes',async()=>{
+  const h=await environment();h.elements.get('ygoUniversalBudget').value='60000';h.W.YGOUniversalWorkbench.searchLimits=()=>({maxMs:60000,maxLines:5});
+  let captured=null;h.W.YGOUniversalSamplesWorkbench={enabled:()=>true,config:()=>({count:2,seed:'model-batch'}),
+   run:async options=>{captured=copy(options);return{pass:true,status:'VERIFIED_MODEL_BATCH',completedSamples:2,lines:[{backend:'ocgcore',replay:{pass:true,status:'FRESH_NATIVE_REPLAY',modelOnly:true}}]};}};
+  assert.equal((await h.entry.run()).pass,true);assert.equal(captured.fromMain,true);assert.equal(captured.limits.maxMs,6000);
+  assert.equal(captured.limits.maxNodes,160);assert.equal(h.state.runs.length,0);
  });
  await test('A chosen hand with unknown or incomplete remaining order is retained and never fabricates draws',async()=>{
   for(const remaining of [null,[],[100]]){

@@ -264,6 +264,10 @@ function validateDeck(deck,context={}){
  const addPending=(reason,detail={})=>{if(!pending.some(x=>x.reason===reason))pending.push({reason,...detail})};
  let legendEvidence=null;
  const historicalDate=date(context.historicalDate||context.date||policy.defaultHistoricalDate);
+ // Do not inject a null date into a nonhistorical pool declaration. Preserve
+ // explicit caller dates, including invalid values, for the evidence validator.
+ const availabilityContext={...context,format};
+ if(historicalDate&&!own(context,'historicalDate'))availabilityContext.historicalDate=historicalDate;
  if(policy.historicalRulesRequireContext&&!historicalDate)addPending('HISTORICAL_DATE_REQUIRED');
  if(policy.historicalRulesRequireContext&&!Number.isSafeInteger(context.extraDeckLimit))addPending('HISTORICAL_EXTRA_RULE_REQUIRED');
  let extraMax=policy.extraMax;
@@ -291,7 +295,7 @@ function validateDeck(deck,context={}){
    if(!Number.isSafeInteger(q)||q<1||q>60){errors.push({zone,reason:'INVALID_QUANTITY',id:card?.id});continue}
    counts[zone]+=q;
    if(skill){
-    const pool=availability(card,{...context,format,historicalDate});if(pool.eligible===false)errors.push({id,zone,reason:pool.status});else if(pool.eligible!==true)addPending(pool.status,{id});
+    const pool=availability(card,availabilityContext);if(pool.eligible===false)errors.push({id,zone,reason:pool.status});else if(pool.eligible!==true)addPending(pool.status,{id});
     if(id!==null){restrictionFamilies.set(id,(restrictionFamilies.get(id)||0)+q);restrictionEntries.push({card,q,zone,id});}
     if(zone==='skills'){activeSkills+=q;if(!policy.skills)errors.push({zone,reason:'SKILLS_NOT_ALLOWED'})}
     else if(zone==='side'&&policy.sideSkills)sideSkills+=q;
@@ -306,7 +310,7 @@ function validateDeck(deck,context={}){
    if(!knownType)addPending('CARD_TYPE_METADATA_REQUIRED',{id});
    if(knownType&&(zone==='main'&&extraOnly||zone==='extra'&&!extraOnly))errors.push({id,zone,reason:'WRONG_DECK_ZONE'});
    if(knownType&&policy.fusionOnly&&zone==='extra'&&!(bits&0x40))errors.push({id,zone,reason:'HISTORICAL_FUSION_DECK_ONLY'});
-   const pool=availability(card,{...context,format,historicalDate});
+   const pool=availability(card,availabilityContext);
    if(pool.eligible===false)errors.push({id,zone,reason:pool.status});
    else if(pool.eligible!==true)addPending(pool.status,{id});
   }

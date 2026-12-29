@@ -39,6 +39,9 @@ def main():
               window.fixtureBinding={core:'one'};window.fixtureLegacy=null;
               window.fixturePendingReplays=[];window.fixtureSearchMode='immediate';
               window.fixtureSearchResolve=null;window.fixtureReplayCalls=0;
+              window.fixtureSearchCalls=[];window.fixtureLastSearchSignal=null;
+              window.fixturePolicyInvalidations=0;
+              window.YGOUniversalPolicyWorkbench={invalidate:()=>{fixturePolicyInvalidations++;}};
               const clone=x=>structuredClone(x);
               window.YGODataCatalog={lookup:code=>({id:code,name:'Carta '+code})};
               window.YGOUpdates={ready:Promise.resolve(true),isPublishing:false};
@@ -62,8 +65,9 @@ def main():
                 transcript:{wrong:'stored evidence must never be trusted'}}]};
               window.YGOUniversalBackend={ready:Promise.resolve(true),
                 capabilities:()=>({available:true}),binding:()=>clone(fixtureBinding),
-                search:async()=>fixtureSearchMode==='immediate'?clone(fixtureSearch):
-                  new Promise(resolve=>fixtureSearchResolve=resolve),
+                search:async(spec,options)=>{fixtureSearchCalls.push({spec:clone(spec),limits:clone(options.limits)});
+                  fixtureLastSearchSignal=options.signal;return fixtureSearchMode==='immediate'?clone(fixtureSearch):
+                  new Promise(resolve=>fixtureSearchResolve=resolve);},
                 replay:()=>{fixtureReplayCalls++;return new Promise((resolve,reject)=>
                   fixturePendingReplays.push({resolve,reject}));}};
             }''')
@@ -73,6 +77,21 @@ def main():
             check('controls_stay_inside_original_closed_options',
                   not page.locator('#ygoUniversalWorkbench').is_visible()
                   and page.locator('#anchor').bounding_box() == original_anchor)
+            budgets = page.evaluate('''()=>{
+              const select=document.getElementById('ygoUniversalBudget'),initial=YGOUniversalWorkbench.searchLimits();
+              select.value='120000';document.getElementById('ygoUniversalHorizon').value='3';
+              const largest=YGOUniversalWorkbench.searchLimits();select.value='';let invalid=null;
+              try{YGOUniversalWorkbench.searchLimits();}catch(error){invalid=error.code;}
+              select.value='14000';document.getElementById('ygoUniversalHorizon').value='1';
+              return{initial,largest,invalid,values:[...select.options].map(o=>o.value)};
+            }''')
+            check('search_budget_presets_are_closed_validated_and_bounded',
+                  not page.locator('#ygoUniversalBudget').is_visible()
+                  and budgets['values'] == ['14000', '30000', '60000', '120000']
+                  and budgets['initial']['maxMs'] == 14000 and budgets['initial']['maxNodes'] == 160
+                  and budgets['largest']['maxMs'] == 120000 and budgets['largest']['maxNodes'] == 1440
+                  and budgets['largest']['maxQueue'] == 4608 and budgets['largest']['maxResponses'] == 216
+                  and budgets['invalid'] == 'NATIVE_SEARCH_BUDGET_INVALID')
             page.evaluate('async()=>{await YGOUniversalWorkbench.run();}')
             check('saved_pass_does_not_display_unverified_video',
                   page.locator('#comboVisualTop5 .ygo-reference-replay').count() == 0
@@ -134,6 +153,39 @@ def main():
             page.evaluate('''()=>{fixtureBinding.core='two';}''')
             check('current_result_accessor_rejects_binding_change_without_event',
                   page.evaluate('YGOUniversalWorkbench.lastSearch===null'))
+            selected_budget = page.evaluate('''async()=>{
+              fixtureLegacy=null;dispatchEvent(new CustomEvent('ygo-combo-workbench-updated'));
+              const context=JSON.stringify(YGOUniversalWorkbench.input().context),select=document.getElementById('ygoUniversalBudget');
+              select.value='60000';select.dispatchEvent(new Event('change',{bubbles:true}));
+              await YGOUniversalWorkbench.run();
+              return{call:fixtureSearchCalls.at(-1),contextUnchanged:context===JSON.stringify(YGOUniversalWorkbench.input().context)};
+            }''')
+            check('actual_sixty_second_preset_is_forwarded_without_changing_the_game_context',
+                  selected_budget['call']['limits'] == {'maxMs': 60000, 'maxNodes': 800,
+                      'maxResponses': 72, 'maxQueue': 2560, 'maxChoices': 256, 'maxWork': 10000, 'maxLines': 5}
+                  and selected_budget['contextUnchanged']
+                  and 'searchBudget' not in selected_budget['call']['spec']['context'])
+            page.evaluate('()=>fixturePendingReplays.shift().resolve(structuredClone(fixtureProof))')
+            page.wait_for_function('document.querySelectorAll("#comboVisualTop5 .ygo-reference-replay").length===1')
+            retired = page.evaluate('''()=>{
+              const before=fixturePolicyInvalidations,select=document.getElementById('ygoUniversalBudget');
+              select.value='30000';select.dispatchEvent(new Event('change',{bubbles:true}));
+              return{current:YGOUniversalWorkbench.lastSearch,videoCount:document.querySelectorAll('#comboVisualTop5 .ygo-reference-replay').length,policyInvalidated:fixturePolicyInvalidations>before};
+            }''')
+            check('changing_budget_retires_existing_results_videos_and_policy_results',
+                  retired['current'] is None and retired['videoCount'] == 0 and retired['policyInvalidated'])
+            page.evaluate('''()=>{fixtureSearchMode='deferred';fixtureSearchResolve=null;window.fixtureBudgetRun=YGOUniversalWorkbench.run();}''')
+            page.wait_for_function('fixtureSearchResolve!==null')
+            changed = page.evaluate('''async()=>{
+              const signal=fixtureLastSearchSignal,select=document.getElementById('ygoUniversalBudget');
+              select.value='120000';select.dispatchEvent(new Event('change',{bubbles:true}));
+              fixtureSearchResolve(structuredClone(fixtureSearch));const result=await fixtureBudgetRun;fixtureSearchMode='immediate';
+              return{aborted:signal.aborted,result,current:YGOUniversalWorkbench.lastSearch,busy:YGOUniversalWorkbench.isBusy,
+                videoCount:document.querySelectorAll('#comboVisualTop5 .ygo-reference-replay').length};
+            }''')
+            check('budget_changes_cancel_the_search_and_cannot_publish_its_late_result',
+                  changed['aborted'] and changed['result']['pass'] is False
+                  and changed['current'] is None and not changed['busy'] and changed['videoCount'] == 0)
             check('no_unhandled_page_errors', not errors)
             print(json.dumps({'schema':'ygo-universal-ui-fixtures/v1','pass':True,
                               'checks':checks,'pageErrors':errors,'sourceInjection':True,

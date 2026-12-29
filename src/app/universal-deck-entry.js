@@ -26,14 +26,14 @@ function requestKey(){
  return stable({deck:physicalDeck(W.deckState),format:format(),name:$('name')?.value??null,date:$('date')?.value??null,
   archetype:$('arch')?.value??null,hand:hand.every(id=>id===0)?[]:hand,seed:$('ygoCausalSeed')?.value??'ygo-2026-1',
   order:$('ygoUniversalOrder')?.value||'first',opponentPolicy:$('ygoUniversalOpponentPolicy')?.value||'pass-optional',
-  horizon:$('ygoUniversalHorizon')?.value||'1',adversarial:$('ygoNativeAdversarialEnabled')?.checked===true,goal:$('ygoUniversalGoal')?.value||'resources',samples:W.YGOUniversalSamplesWorkbench?.config?.()||null,history:W.YGOUniversalHistoryWorkbench?.report?.().descriptor||null});
+  horizon:$('ygoUniversalHorizon')?.value||'1',searchBudget:$('ygoUniversalBudget')?.value??null,adversarial:$('ygoNativeAdversarialEnabled')?.checked===true,goal:$('ygoUniversalGoal')?.value||'resources',samples:W.YGOUniversalSamplesWorkbench?.config?.()||null,history:W.YGOUniversalHistoryWorkbench?.report?.().descriptor||null});
 }
 function guard(){
  const spec=W.YGOUniversalWorkbench.input();
  return stable({deck:physicalDeck(spec.deck),openingIds:spec.openingIds,remainingDeckIds:spec.remainingDeckIds,
   setup:spec.setup,nativeHistory:spec.nativeHistory,samples:W.YGOUniversalSamplesWorkbench?.config?.()||null,opponentDeck:spec.opponentDeck?physicalDeck(spec.opponentDeck):null,
   opponentOpeningIds:spec.opponentOpeningIds,opponentRemainingDeckIds:spec.opponentRemainingDeckIds,
-  context:spec.context,binding:W.YGOUniversalBackend.binding(),goal:$('ygoUniversalGoal')?.value||null,
+  context:spec.context,binding:W.YGOUniversalBackend.binding(),goal:$('ygoUniversalGoal')?.value||null,searchBudget:$('ygoUniversalBudget')?.value??null,
   name:$('name')?.value??null,date:$('date')?.value??null,archetype:$('arch')?.value??null});
 }
 function ensure(job){
@@ -79,6 +79,7 @@ function handAndOrder(spec){
  if(physical.length)throw fault('NATIVE_DECK_ENTRY_ORDER_INCOMPLETE','Faltan copias en el orden restante. Completa o importa el escenario sin inventar robos.');
 }
 function limits(spec,multiple=false){
+ if(!multiple&&typeof W.YGOUniversalWorkbench?.searchLimits==='function')return copy(W.YGOUniversalWorkbench.searchLimits());
  const turns=Math.max(1,Math.min(3,Number(spec.context?.nativeOwnTurns)||1));
  return{maxNodes:(multiple?160:240)*turns,maxResponses:32*turns,maxMs:(multiple?6000:14000)*turns,maxQueue:(multiple?1200:1600)*turns,maxChoices:128,maxWork:10000,maxLines:5};
 }
@@ -111,7 +112,8 @@ async function run(){
   ensure(job);
   let spec=W.YGOUniversalWorkbench.input();
   const multiple=W.YGOUniversalSamplesWorkbench?.enabled?.()===true;
-  const opening=spec.openingIds,empty=Array.isArray(opening)&&(opening.length===0||opening.length===5&&opening.every(id=>id===0));
+  const opening=spec.openingIds,openingSize=W.YGOUniversalCoreScenario?.policy?.(spec.context?.format)?.openingHandSize||5;
+  const empty=Array.isArray(opening)&&(opening.length===0||opening.length===openingSize&&opening.every(id=>id===0));
   if(multiple){
    const settings=W.YGOUniversalSamplesWorkbench.config();
    job.selection={mode:'SEEDED_MULTIPLE_OPENINGS',seed:settings.seed,count:settings.count,openingIds:copy(opening),declaredHandPreserved:true};

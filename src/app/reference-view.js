@@ -237,7 +237,7 @@ function install(){
  D.addEventListener('keydown',event=>{if(event.key==='Escape'&&host.open&&$('v12Modal')?.getAttribute('aria-hidden')!=='false'){event.preventDefault();closeTools();}});
  D.addEventListener('click',event=>{if(event.target.closest?.('.combo-toolbar > button.adv-btn.gold')){event.preventDefault();event.stopImmediatePropagation();openTools();}},true);
  const observer=new MutationObserver(schedule);observer.observe(app,{childList:true,subtree:true});movePanels();
- for(const event of ['ygo-combo-workbench-updated','ygo-combo-results-invalidated','ygo-combo-goal-updated','ygo-updates-status','ygo-ui-state-updated','ygo-catalog-updated','ygo-format-snapshot-updated','ygo-combo-scenario-updated','ygo-universal-workbench-updated','ygo-universal-binding-updated','ygo-native-samples-updated','ygo-native-history-updated'])W.addEventListener(event,()=>{schedule();paintReplays();});
+ for(const event of ['ygo-combo-workbench-updated','ygo-combo-results-invalidated','ygo-combo-goal-updated','ygo-updates-status','ygo-ui-state-updated','ygo-catalog-updated','ygo-format-snapshot-updated','ygo-combo-scenario-updated','ygo-universal-workbench-updated','ygo-universal-binding-updated','ygo-native-samples-updated','ygo-native-history-updated','ygo-observable-policy-updated'])W.addEventListener(event,()=>{schedule();paintReplays();});
  W.YGOReferenceView=Object.freeze({version:'alpha1285-layout-r36',openTools,closeTools,refresh:()=>{movePanels();paintReplays();},status:()=>({reference:'Alpha1285',toolsOpen:host.open,mainLayoutReordered:false,competitiveScore:'PROVISIONAL'})});
  Promise.allSettled([W.YGOUpdates?.ready,W.YGOAdvancedWorkbench?.ready,W.YGOUIState?.ready]).then(()=>{movePanels();paintReplays();});
 }

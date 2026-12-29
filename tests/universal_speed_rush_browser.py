@@ -223,22 +223,28 @@ def main(html, fixtures_path, report_path):
 
                 invalid = copy.deepcopy(inputs['rushFirst'])
                 legend_id = fixture['observations']['rushLegend']['exactSourceLegendId']
-                for _ in range(2):
-                    replaced = invalid['remainingDeckIds'].pop()
+                replaced_ids = [invalid['remainingDeckIds'].pop() for _ in range(2)]
+                for replaced in replaced_ids:
                     row = next(r for r in invalid['deck']['main'] if r['id'] == replaced)
                     row['qty'] -= 1
                     if row['qty'] == 0:
                         invalid['deck']['main'].remove(row)
-                    invalid['remainingDeckIds'].append(legend_id)
+                invalid['remainingDeckIds'].extend([legend_id, legend_id])
                 invalid['deck']['main'].append({'id': legend_id, 'qty': 2, 'legend': False})
                 rejected = reject_import(invalid)
                 check('Rush rejects duplicate actual Legend flags despite a false row declaration',
                       rejected['unchanged'] and rejected['message'] is not None
                       and ('LEGEND' in rejected['message'] or 'legend' in rejected['message']), rejected)
 
-                page.evaluate('''()=>{const ctx=YGOUIState.getFormatContext();ctx.snapshot.version='changed-rush-context';YGOUIState.setFormatContext(ctx);}''')
+                invalidated = page.evaluate('''()=>{
+                  window.nativeSmallContextUpdateObserved=false;
+                  window.addEventListener('ygo-ui-state-updated',()=>{nativeSmallContextUpdateObserved=true;},{once:true});
+                  const ctx=YGOUIState.getFormatContext();ctx.snapshot.version='changed-rush-context';YGOUIState.setFormatContext(ctx);
+                  return YGOUniversalWorkbench.lastSearch===null;
+                }''')
+                page.wait_for_function('nativeSmallContextUpdateObserved', timeout=5000)
                 check('Changing a declared format context invalidates its previous videos and results',
-                      page.evaluate('YGOUniversalWorkbench.lastSearch===null && document.querySelectorAll("#comboVisualTop5 .ygo-reference-replay").length===0'))
+                      invalidated and page.evaluate('nativeSmallContextUpdateObserved && YGOUniversalWorkbench.lastSearch===null && document.querySelectorAll("#comboVisualTop5 .ygo-reference-replay").length===0'))
 
                 page.evaluate('scenario=>YGOComboWorkbench.loadNativeScenario(scenario)', inputs['speedFirst'])
                 page.evaluate('''()=>{for(const select of document.querySelectorAll('#ygoCausalHand select')){select.value='';select.dispatchEvent(new Event('change',{bubbles:true}));}}''')
@@ -267,13 +273,18 @@ def main(html, fixtures_path, report_path):
                     check('A real Rush history reconstructs two native normal summons and a five-card refill',
                           imported['pass'] is True and imported['snapshot']['turn']['number'] == 3
                           and imported['hand'] == 5 and imported['field'] == 2, imported['descriptor'])
-                    resumed = page.evaluate('''async()=>{const r=await YGOUniversalWorkbench.run({goal:'damage',limits:{maxNodes:180,maxResponses:28,maxMs:14000,maxQueue:1000,maxChoices:128,maxWork:10000,maxLines:5}});window.nativeRushRefillResult=r;return{pass:r.pass,count:r.lines?.length,scope:r.scope,
+                    resumed = page.evaluate('''async()=>{
+                      const budget=document.getElementById('ygoUniversalBudget');budget.value='60000';budget.dispatchEvent(new Event('change',{bubbles:true}));
+                      const goal=document.getElementById('ygoUniversalGoal');goal.value='damage';goal.dispatchEvent(new Event('change',{bubbles:true}));
+                      const selectedLimits=YGOUniversalWorkbench.searchLimits(),r=await YGOUniversalWorkbench.run();window.nativeRushRefillResult=r;return{pass:r.pass,status:r.status,count:r.lines?.length,scope:r.scope,stats:r.stats,coverage:r.coverage,issues:r.issues,selectedLimits,lineLimits:r.lines?.map(l=>l.searchLimits),
                       proof:r.lines?.every(l=>l.replay?.pass&&l.replay?.status==='FRESH_NATIVE_REPLAY'),
                       evidence:r.lines?.map(l=>({normalCount:l.decisions.filter(d=>d.player===0&&d.promptType===11&&d.response.type===1&&d.response.action===0).length,
                         refill:l.transcript.messages.filter(m=>m.type===90&&m.player===0).map(m=>m.drawn.length)}))};}''')
                     observations['rushRefillContinuation'] = resumed
                     check('The reconstructed Rush continuation has a fresh replay retaining its prior refill and summons',
                           resumed['pass'] is True and resumed['proof'] and resumed['count'] >= 1
+                          and resumed['selectedLimits']['maxMs'] == 60000
+                          and all(limits == resumed['selectedLimits'] for limits in resumed['lineLimits'])
                           and resumed['scope']['startsFromVerifiedNativeHistory'] is True
                           and all(row['normalCount'] >= 2 and 2 in row['refill'] for row in resumed['evidence']), resumed)
                 check('No uncaught browser errors', not errors, errors)
@@ -291,6 +302,9 @@ def main(html, fixtures_path, report_path):
                   'speedPoolAndEventSyntheticDeclaredFixture': True, 'speedOfficialPrintEligibilityCertified': False,
                   'rushHistoryHeaderAdaptation': 'NODE_RECORDED_TRAJECTORY_REVALIDATED_WITH_BROWSER_BINDING',
                   'refillHistoryIsSearchDiscoveryClaim': False,
+                  'rushContinuationSearchBudget': observations.get('rushRefillContinuation', {}).get('selectedLimits'),
+                  'rushContinuationBudgetSelectedThroughActualControl': 'rushRefillContinuation' in observations,
+                  'rushContinuationBudgetIsDefaultMainButtonBudget': False,
                   'deliveryMode': 'LOCALHOST_HTTP', 'externalNetworkAllowed': False,
                   'fileModeVerified': False, 'physicalDeviceTest': False, 'screenReaderTest': False,
                   'observations': observations, 'universalCertified': False}

@@ -27,7 +27,7 @@ EXTENSIONS = ['src/app/engine-router.js', 'src/app/universal-core-scenario.js', 
               'src/app/universal-workbench.js', 'src/app/universal-history-workbench.js',
               'src/app/universal-deck-samples.js', 'src/app/universal-samples-workbench.js', 'src/app/universal-policy-workbench.js',
               'src/app/reference-view.js', 'src/app/universal-deck-entry.js']
-REPLACEMENTS = ['src/app/update-store.js', 'src/app/advanced-workbench.js', 'src/app/catalog.js', 'src/app/updates.js', 'src/app/combo-workbench.js', 'src/app/rush-legend-evidence.js']
+REPLACEMENTS = ['src/app/update-store.js', 'src/app/advanced-workbench.js', 'src/app/catalog.js', 'src/app/updates.js', 'src/app/combo-workbench.js', 'src/app/rush-legend-evidence.js', 'src/app/formats.js']
 
 
 def digest(data):

@@ -137,7 +137,12 @@
    requireCatalogue();const bound=binding(),s=active,audit=construction(request.spec);await initialize(s);
    const adversarial=request.options?.adversarial===true;
    if(adversarial&&request.spec.context?.nativeAdversarial!==true)throw fail('NATIVE_ANALYSIS_MODE_MISMATCH');
-   const result=await rpc(s,adversarial?'adversarial':'search',{spec:request.spec,options:{goal:request.options?.goal || 'resources',limits:request.options?.limits}},request);
+   // Exploration has its own budget; native preparation and fresh replays also
+   // need time before this RPC returns. Keep the host deadline bounded.
+   const ms=request.options?.limits?.maxMs,minimumTimeout=Number.isSafeInteger(ms)&&ms>0&&ms<=120000?ms+60000:60000;
+   const overrides=[request.timeoutMs,request.options?.timeoutMs].filter(value=>Number.isSafeInteger(value)&&value>0);
+   const timeoutMs=Math.min(180000,Math.max(minimumTimeout,...overrides));
+   const result=await rpc(s,adversarial?'adversarial':'search',{spec:request.spec,options:{goal:request.options?.goal || 'resources',limits:request.options?.limits}},{...request,timeoutMs});
    return{...result,engineBinding:bound,lines:(result.lines || []).map(line=>({...line,engineBinding:bound})),construction:audit};
   },
   async replay(line,options={}){
