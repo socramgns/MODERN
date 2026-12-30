@@ -1,0 +1,178 @@
+{
+  "schema": "ygo-postfeed-deck-corpus-verification/v1",
+  "phase": "FOUR_DECLARED_NATIVE_PATHS_PASSED",
+  "feedCommit": "ca66a0dcfe4be651e391f358e6ceea264f0a0eab",
+  "sequence": 1007,
+  "feedManifestSha256": "247f0c329c5d295ea292eeedf2a7fdb50e4f2b2e746a4704a2f578a2d85c9166",
+  "assetManifestEncoding": "UTF8_SORTED_COMPACT_JSON_WITH_TRAILING_NEWLINE_OF_EXACT_FEED_ASSETS_OBJECT",
+  "assetManifestSha256": "bfd55a1c308d710ab95160695d4e1dd3f3a5ae9c64b95474a254cf1fc54e43dd",
+  "stage": "/workspace/MODERN-universal/.cache/universal/postfeed1007-corpus",
+  "testSource": "tests/universal_core_deck_corpus_native.mjs",
+  "testSourceSha256": "b12aa77b1391bd3a30ad714af79d0962443621249424996cea2381bc6fa9ca53",
+  "testSourceCopiedUnmodified": true,
+  "fixtureSha256": "cc9fbf55f013d607ee02b7786fe5b091b4b22c76520fb6dc94a451fca620b048",
+  "modulesAtStart": {
+    "src/app/universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+    "src/app/universal-core-decisions.js": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+    "src/app/universal-core-history.js": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+    "src/app/universal-core-scenario.js": "2e85b4b60c92d84cff6b76cac55096eba8930aeab136cd03d8a7042455db2e0e"
+  },
+  "normalAssetsAtStart": {
+    "manifest.json": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+    "card-data.json": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "scripts.json": "975d2d8382fde566e4801a9df6700fb1f2730bbc96426ad8bd3b5eff3ddd4046"
+  },
+  "downloads": [
+    {
+      "file": "card-data.json.gz",
+      "url": "https://raw.githubusercontent.com/socramgns/MODERN/ca66a0dcfe4be651e391f358e6ceea264f0a0eab/native-rules/card-data.json.gz",
+      "httpStatus": 200,
+      "effectiveURL": "https://raw.githubusercontent.com/socramgns/MODERN/ca66a0dcfe4be651e391f358e6ceea264f0a0eab/native-rules/card-data.json.gz",
+      "sslVerifyResult": 0,
+      "compressedBytes": 2838095,
+      "compressedSha256": "ff197722078ece205e2f91349f9e5a8e13b458d990cd11d664560c35e68a24bb",
+      "rawBytes": 19796722,
+      "rawSha256": "82b3ba60ad6c366390e987b11b2eb8c7ee2eadceaddcf7ef9820a745e78a6cce",
+      "compressedAndRawManifestMatches": true,
+      "tlsVerificationDisabled": false,
+      "proxyEnvironmentAltered": false
+    },
+    {
+      "file": "scripts.json.gz",
+      "url": "https://raw.githubusercontent.com/socramgns/MODERN/ca66a0dcfe4be651e391f358e6ceea264f0a0eab/native-rules/scripts.json.gz",
+      "httpStatus": 200,
+      "effectiveURL": "https://raw.githubusercontent.com/socramgns/MODERN/ca66a0dcfe4be651e391f358e6ceea264f0a0eab/native-rules/scripts.json.gz",
+      "sslVerifyResult": 0,
+      "compressedBytes": 7678864,
+      "compressedSha256": "ad426ad628ebe53d2df0ad70b7e6458b4e0e8a7e235ee2f50ce891d94e4b14c5",
+      "rawBytes": 52386968,
+      "rawSha256": "5fd791906699ae0d027a6e8ec8763e9a01b8d0e3575875a7c93f288d37bb2489",
+      "compressedAndRawManifestMatches": true,
+      "tlsVerificationDisabled": false,
+      "proxyEnvironmentAltered": false
+    }
+  ],
+  "recordedAt": "2026-12-29T06:14:25.312920+00:00",
+  "scope": "FOUR_DECLARED_PROTOCOL_PATHS_ON_REAL_1007_DATA_NOT_SEARCH_DISCOVERY_OR_INSTALLATION_GATE",
+  "nativeCoreMocked": false,
+  "uniqueNativeSuiteCountIncreased": false,
+  "pass": true,
+  "reportFile": "postfeed1007-deck-corpus-native-report.json",
+  "reportSha256": "470f3032deae64c336dbf7efba7593b23dfdb75efbac65340029a16b732041af",
+  "checks": 4,
+  "freshNativeFactories": 12,
+  "freshRecordedPathReplays": 4,
+  "freshNativeHistoryReconstructions": 4,
+  "reportCopiedUnmodified": true,
+  "baselineTestCommit": "fe700ba9c480b392dd6319238426b2c54448d725",
+  "baselineTestSha256": "b12aa77b1391bd3a30ad714af79d0962443621249424996cea2381bc6fa9ca53",
+  "baselineTestUnchanged": true,
+  "modulesAtEnd": {
+    "src/app/universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+    "src/app/universal-core-decisions.js": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+    "src/app/universal-core-history.js": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+    "src/app/universal-core-scenario.js": "2e85b4b60c92d84cff6b76cac55096eba8930aeab136cd03d8a7042455db2e0e"
+  },
+  "modulesUnchangedDuringVerification": true,
+  "modulesMatchPackagedHTMLSourceReceipt": true,
+  "sourceReceiptHTMLSha256": "f52951d0ff436769dbaa2c22d1a5ef090a8fc0d3037f177cfc27f455a6a17660",
+  "directPackagedHTMLExecution": false,
+  "normalAssetsAtEnd": {
+    "manifest.json": "ef7d12fe6640b42c82091666284fa78f25b75480f14943b51f3c787e3b5638b5",
+    "card-data.json": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+    "scripts.json": "975d2d8382fde566e4801a9df6700fb1f2730bbc96426ad8bd3b5eff3ddd4046"
+  },
+  "normalAssetsUnchanged": true,
+  "actualNodeBinding": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "scriptsCommit": "392e8cba361cb152e257ebbb0b4781adb305698f",
+    "scriptsManifestHash": "1d0a2af80fda33c5a2ef683bae4b61156c3ba50ca139533b36433c09eaa85117",
+    "cardDataHash": "82b3ba60ad6c366390e987b11b2eb8c7ee2eadceaddcf7ef9820a745e78a6cce",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+  },
+  "feedBrowserBinding": {
+    "cardDataHash": "82b3ba60ad6c366390e987b11b2eb8c7ee2eadceaddcf7ef9820a745e78a6cce",
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+    "scriptsCommit": "392e8cba361cb152e257ebbb0b4781adb305698f",
+    "scriptsManifestHash": "1d0a2af80fda33c5a2ef683bae4b61156c3ba50ca139533b36433c09eaa85117",
+    "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+  },
+  "equalBindingFields": [
+    "coreHash",
+    "cardDataHash",
+    "scriptsCommit",
+    "scriptsManifestHash",
+    "protocolVersion"
+  ],
+  "differentSdkIsExpectedAndMatchesPinnedVendorReceipt": true,
+  "vendorSourceReceiptSha256": "af753584cec4dbc8a1269ffa4bdec4d68fbdd0bac484198e8bea3c28b45a60a2",
+  "nativeEngineMocked": false,
+  "searchDiscoveryTested": false,
+  "installationGateExpanded": false,
+  "globalRobustnessProven": false,
+  "universalCertified": false,
+  "artifacts": [
+    {
+      "path": "postfeed1007-deck-corpus/melody-alternative-costs.decisions.json",
+      "bytes": 9373,
+      "sha256": "823a7320a8ca956dee2ac9cbad68f8d3a9d6a3ac157ff0fc8c82a651b373e260"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/melody-alternative-costs.source.json",
+      "bytes": 3521,
+      "sha256": "8be4c0629f5d62d18296aff356ac23172b3c7e6f0f644dcd512dc21369399695"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/melody-alternative-costs.transcript.json",
+      "bytes": 1452228,
+      "sha256": "f06e636776eb730dabb2a58bf63febed12a9372e0369002318c0ba6cc871ce88"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/spark-battle-then-effect.decisions.json",
+      "bytes": 35571,
+      "sha256": "53ec3ee5bfec4d8db7f298f6477e95349c1c19c801ca3eb043bfd0bb10283013"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/spark-battle-then-effect.source.json",
+      "bytes": 3578,
+      "sha256": "f144deaec0f4c7a06324c98d8792afacffcfcde8de15af6fde560b37f6676dfc"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/spark-battle-then-effect.transcript.json",
+      "bytes": 5946765,
+      "sha256": "dd94ab13c4548128d4711c205576ca4abe5c513b9150d1d01abb0f4cc59e0535"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/spark-double-destruction.decisions.json",
+      "bytes": 28200,
+      "sha256": "b654d4c7f78a8a72a740f6ba748aa5c7447c0eb71ef043323a50ada8d364d6e5"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/spark-double-destruction.source.json",
+      "bytes": 3520,
+      "sha256": "18ca09598f21c1659e7364c8a49945e13d50c059209bb0e43c0b35cec5960a46"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/spark-double-destruction.transcript.json",
+      "bytes": 4227047,
+      "sha256": "ebc7dff82e38f745299b8fd4f30bb6915f73f73f9d747669fcaee1690dd5b470"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/spirit-graveyard-negation.decisions.json",
+      "bytes": 31100,
+      "sha256": "ebb509d6a1ce9922337adaa40a95c7bcc7305045590d1ad0ab06a471fa07d751"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/spirit-graveyard-negation.source.json",
+      "bytes": 3521,
+      "sha256": "080a324811f357abeb812d1062305dcba6c2ab30002053feb4642cb1bd168dd9"
+    },
+    {
+      "path": "postfeed1007-deck-corpus/spirit-graveyard-negation.transcript.json",
+      "bytes": 3850888,
+      "sha256": "85bb10234625f526b50792f4f432f99e4f1472d9bfbe36457d855ebfaf17128c"
+    }
+  ]
+}

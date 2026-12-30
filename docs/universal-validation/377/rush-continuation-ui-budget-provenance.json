@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-rush-ui-budget-diagnosis-provenance/v1",
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "diagnosticScript": ".cache/universal/diagnose_rush377_ui.py",
+  "diagnosticScriptHashObservedDuringRun": "144c6a5579630244707cb455060aaa12f6327c2fb294d8897b15f5b56bbbbbf1",
+  "fixtureFile": ".cache/universal/speed-rush-native-report.json",
+  "fixtureFileSha256": "799781a70027791b075a415180206f99bd9751d58424fcb718e4b459e95b4eeb",
+  "scenarioSource": "browserFixtures.rushRefillScenario",
+  "historySource": "browserFixtures.rushRefillHistory",
+  "nodeHistoryHeadersAdaptedToBrowserBinding": true,
+  "freshNativeHistoryValidationRequired": true,
+  "nativeEngineMocked": false,
+  "runHasExplicitLimits": false,
+  "sourceChanged": false,
+  "diagnosticScriptSha256AtEnd": "144c6a5579630244707cb455060aaa12f6327c2fb294d8897b15f5b56bbbbbf1",
+  "diagnosticScriptUnchangedSinceObserved": true,
+  "fixtureFileSha256AtEnd": "799781a70027791b075a415180206f99bd9751d58424fcb718e4b459e95b4eeb",
+  "fixtureUnchangedSinceObserved": true,
+  "diagnosisReportSha256": "ba9eebce4544d650d205dbb4d456977e8c9e17f5a9fe629f4e533bf06a23c739",
+  "pass": true,
+  "successfulUiPreset": 120000
+}

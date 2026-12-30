@@ -1,0 +1,20 @@
+PASS Startup synchronizes the UI catalogue with embedded native rules
+PASS An absent base passcode becomes a selectable exact-ID technical alias
+PASS A later package-only Rush identity is absent before that package is installed
+PASS Embedded Rush additions retain their own source and remain outside the TCG pool
+PASS Actual YDK import and scenario retain the alternate physical passcode
+PASS Canonical and alternate prints count as one copy family without replacing the active ID
+PASS The exact-ID native input produces one to five freshly verified plays
+PASS Melody executes a native discard cost and searches both physical Alternative copies
+PASS A separate fresh native replay preserves the alternate physical source ID
+PASS The verified native result renders in the original Top 5 video container
+PASS Installing local published bytes stores and activates the same native/catalogue pair
+PASS Changing the coordinated package invalidates previous analyses and videos
+PASS A real update adds the new exact Rush identity without promoting it into TCG
+PASS Native TCG validation rejects the new Rush copy before changing physical input
+PASS Offline reload restores the pair without rewriting its durable revisions
+PASS A catalogue reset blocks native analysis until the pair is resynchronized
+PASS Offline repair preserves native history and the exact physical deck
+PASS Rollback restores embedded rules and retains later physical identities as unresolved
+PASS No uncaught browser errors
+{"pass": true, "checks": 19, "report": "/workspace/MODERN-universal/.cache/universal/377-release/catalogue-browser-report.json"}

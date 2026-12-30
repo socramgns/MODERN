@@ -1,0 +1,27 @@
+PASS Sampled-opening tools and the real main-button adapter initialize
+PASS Multiple-opening analysis is opt-in and starts inside closed tools
+PASS The native importer loads a complete forty-card physical declaration
+PASS The actual checkbox and count selector enable two opening scenarios
+PASS The displayed manual hand and complete remaining order exist before sampling
+PASS The real CALCULAR opt-in runs two actual native opening searches
+PASS Every sampled hand and remaining order preserve all forty physical copies
+PASS Every actual sample either has verified plays or preserves its explicit budget stop without a fake line
+PASS Distinct sampled scenarios retain their own complete sourceSpec and seed per line
+PASS A small set of discovered opening lines makes no probability or global-best claim
+PASS Each selected native result renders in the original video container with its sample ID
+PASS Every video identifies the correct sampled hand and five real initial cards
+PASS A video step changes the real replay caption rather than the initial-hand list
+PASS Sampling leaves the visible manual hand, remaining order, headers and deck untouched
+PASS Existing header and main-button nodes retain their layout positions
+PASS Repeating the same visible seed reproduces both physical permutations
+PASS The actual Stop control clears every pending sampled result and video
+PASS Late native work cannot republish cancelled sampled videos
+PASS The workbench can run again after cancelling a native batch
+PASS A subsequent legacy analysis replaces sampled results in the same physical context
+PASS Sampled analysis can publish again after returning from the legacy workbench
+PASS Editing the real seed invalidates every old sampled result and video
+PASS The pure sampler rejects an explicit fake history without importing or activating it
+PASS Disabling the checkbox returns CALCULAR to one declared opening
+PASS The unchanged single-opening route preserves its explicit hand and sourceSpec
+PASS No uncaught browser exceptions occurred
+{"pass": true, "checks": 26, "report": ".cache/universal/377-release/samples-browser-report.json"}

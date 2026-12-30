@@ -1,0 +1,27 @@
+{
+  "commit": "ca66a0dcfe4be651e391f358e6ceea264f0a0eab",
+  "sequence": 1007,
+  "manifestSha256": "247f0c329c5d295ea292eeedf2a7fdb50e4f2b2e746a4704a2f578a2d85c9166",
+  "sourceValidationSha256": "4438b629e1e98fefef14e065046e55f01c9b92e674a183177630d3b172d9893c",
+  "binding": {
+    "cardDataHash": "82b3ba60ad6c366390e987b11b2eb8c7ee2eadceaddcf7ef9820a745e78a6cce",
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+    "scriptsCommit": "392e8cba361cb152e257ebbb0b4781adb305698f",
+    "scriptsManifestHash": "1d0a2af80fda33c5a2ef683bae4b61156c3ba50ca139533b36433c09eaa85117",
+    "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+  },
+  "cardDataCommit": "e51188c44b03277a73a53eb74466729a5e634b7d",
+  "counts": {
+    "cardRecords": 24586,
+    "cardSourceCollisions": 0,
+    "luaBytes": 48177289,
+    "luaFiles": 23097,
+    "runtimeDataEntries": 24574,
+    "runtimeExclusions": 12,
+    "scriptAliases": 23068,
+    "scriptBasenameCollisions": 4,
+    "uniquePasscodes": 24586
+  },
+  "schedulesSuccess": 9
+}

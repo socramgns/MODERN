@@ -1,0 +1,31 @@
+{
+  "schema": "ygo-observable-policy-model-tests/v1",
+  "pass": true,
+  "checks": [
+    "Observable projection excludes private hands, decks, set identities, messages, logs and seeds",
+    "Compiled tables contain public observations and semantic actions without private rival metadata",
+    "Native place responses use the SDK player field in their semantic public action",
+    "One unchanged policy selects the same own action across Ash-present and Ash-absent worlds",
+    "Fixed-policy worst cases enumerate actual rival choices and never claim synthesis or population coverage",
+    "Complete declared-policy comparison ranks passing above the Upstart policy without inventing a passing combo",
+    "Alternative worlds cannot change the own deck, hand, order, seed, flags, context or binding",
+    "Conflicting own actions for one public observation are rejected rather than conditioned on a world ID",
+    "Executable callbacks, unsafe keys and unsupported policy fields cannot become policy input",
+    "An unseen observation with no declared fallback remains unknown",
+    "Unsupported private-target or cost prompts remain gaps instead of exposing hidden card IDs",
+    "An incomplete action enumeration cannot certify a fixed-policy result",
+    "A global node budget leaves unvisited worlds unknown and publishes no guarantee",
+    "Script failures are unknown branches, not favorable omissions from the rival worst case",
+    "Cancellation after a fresh replay discards every publishable policy line",
+    "The same global clock budget covers world preparation and all candidate evaluations",
+    "A global budget exhausted after the last fresh replay still withdraws complete matrix proofs",
+    "Reversing the explicit world order changes neither the fixed actions nor the proved policy values",
+    "Matrix size and duplicate identifiers are explicitly bounded"
+  ],
+  "modelRuntimeInjected": true,
+  "nativeRulesTested": false,
+  "packagedHtmlTested": false,
+  "moduleSha256": "fe7cb5e4640622212bf2260cf11c125684d747f3ecf2a41f575bfb6f0b05ed1f",
+  "testSha256": "171207430732c66ecff810ede9d6c01ff31f43d553eee154a9a59306dd18203c",
+  "universalCertified": false
+}

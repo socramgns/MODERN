@@ -1,0 +1,25 @@
+PASS Native capabilities explicitly offer first and second perspectives
+PASS New turn controls stay under the closed tools panel
+PASS The visible starting hand stays at five when choosing second
+PASS Second-player search returns fresh verified native plays
+PASS Recorded native warmup draws Gemini Elf from the real remaining deck
+PASS Replay shows native player one as the user with six cards
+PASS Replay captions identify the real draw and turn
+PASS The whole second-player line receives another fresh native replay
+PASS Changing the turn selection immediately clears old videos and results
+PASS Opponent exploration refuses an undeclared rival
+PASS Both complete physical deck and hand declarations reach the native input
+PASS Declared-rival scenarios are verified and explicitly conditional
+PASS Native core actually offers Ash Blossom in the shown opponent hand
+PASS Video warns when the declared rival passed an available Ash response
+PASS Changing rival policy clears conditional results
+PASS Native capabilities expose the tested one-to-three-own-turn range
+PASS The horizon selector stays inside the tools panel
+PASS The actual two-own-turn selector reaches native scenario input
+PASS The packaged HTML finds fresh verified plays over two own turns
+PASS The two-own-turn horizon follows actual native NEW_TURN messages
+PASS The two-own-turn line receives another fresh native replay
+PASS Two-own-turn videos render in the original combo container
+PASS Changing the horizon clears all old native results and videos
+PASS No uncaught page errors
+{"pass": true, "checks": 24, "report": "/workspace/MODERN-universal/.cache/universal/377-release/turn-browser-report.json"}

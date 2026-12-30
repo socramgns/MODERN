@@ -1,0 +1,23 @@
+PASS Fresh HTML starts with embedded rules and a closed update panel
+PASS Independent candidate passes three real native regressions and fresh replays
+PASS Candidate also passes actual OCG draw and public/private trigger replays
+PASS Preparation leaves active rules and durable history unchanged
+PASS Initial native query uses the embedded card data
+PASS UI import atomically stores and activates one complete packet
+PASS Pre-update cached lines are rejected after activation
+PASS Activation invalidates native workbench results
+PASS A stale tab cannot overwrite another tab’s active packet
+PASS Reload revalidates and restores the durable packet without provider access
+PASS Rollback restores embedded rules and retains the anti-downgrade floor
+PASS A rolled-back sequence cannot be silently installed again
+PASS Fixed-provider check downloads, probes and installs a changed data/Lua pair
+PASS The new pair differs from both embedded card data and embedded Lua sources
+PASS A fresh real native query observes the updated card statistics
+PASS Corrupt compressed data preserves the working pair and exact durable history
+PASS Incompatible executable SDK preserves the working pair and exact durable history
+PASS Coherent bytes with a changed effect preserves the working pair and exact durable history
+PASS Coherent bytes with an incorrect OCG public trigger preserves the working pair and exact durable history
+PASS The preserved active worker remains usable after rejected candidates
+PASS An unpublished fixed feed is reported without installing or deleting rules
+PASS No unhandled page exceptions occurred
+{"pass": true, "checks": 22, "report": "/workspace/MODERN-universal/.cache/universal/377-release/rules-browser-report.json"}

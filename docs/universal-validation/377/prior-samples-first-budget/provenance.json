@@ -1,0 +1,7 @@
+{
+  "testSourceSha256BeforeDiagnostics": "28d4edc92c5acf4199e2e7bde7c4639b3c774e6b01e9fb806d3411d11609c1e1",
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "physicalCopiesPreservedInBothSamples": true,
+  "firstSampleHasNoVerifiedLine": true,
+  "secondSampleHasFiveVerifiedLines": true
+}

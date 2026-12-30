@@ -1,0 +1,12 @@
+{
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "suites": [
+    {
+      "suite": "universal_samples_browser.py",
+      "exitCode": 1,
+      "report": "samples-browser-report.json"
+    }
+  ],
+  "allCommandsPassed": false,
+  "completed": false
+}

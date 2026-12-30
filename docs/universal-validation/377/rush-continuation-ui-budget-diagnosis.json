@@ -1,0 +1,3374 @@
+{
+  "schema": "ygo-rush-history-ui-budget-diagnosis377/v1",
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "nativeEngineMocked": false,
+  "sourceChanged": false,
+  "runHadExplicitLimits": false,
+  "cases": [
+    {
+      "selectedUiPreset": 60000,
+      "result": {
+        "pass": false,
+        "status": "NO_VERIFIED_TERMINAL_LINES",
+        "count": 0,
+        "stats": {
+          "elapsedMs": 60706,
+          "enqueued": 269,
+          "historyPreparationMs": 341,
+          "historyResponseCount": 22,
+          "nodes": 161,
+          "presentationDuplicates": 0,
+          "rejectedNativeResponses": 0,
+          "replayRejectedLines": 0,
+          "skippedNoPlayOutcomes": 4,
+          "terminalCandidates": 4,
+          "verificationMs": 0,
+          "verifiedLines": 0
+        },
+        "coverage": {
+          "candidateEnumerationComplete": false,
+          "exhaustiveNativeCertificate": false,
+          "exploredFrontierExhausted": false,
+          "gapCount": 0,
+          "gaps": [],
+          "globalOptimalityProven": false,
+          "internalStateFullyObservable": false,
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "stopReasons": [
+            "max-ms-search"
+          ],
+          "universalCoverageProven": false
+        },
+        "scope": {
+          "activeFieldSequences": [
+            1,
+            2,
+            3
+          ],
+          "adversarialRobustnessProven": false,
+          "assumptions": [
+            "Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.",
+            "A turn boundary is observed at the first native pause after the selected player\u2019s declared final turn ends; automatic native actions may already have occurred.",
+            "Ranking compares observed resources or damage among discovered verified lines only.",
+            "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays.",
+            "The complete prior native response history is replayed from the original physical decks before each continuation; new policy and metrics apply only after its final pause."
+          ],
+          "automaticallyUpdatedRules": false,
+          "competitiveProvisional": true,
+          "competitiveScore": "PROVISIONAL",
+          "conditionalOnOpponentChoices": false,
+          "damageIncludesPriorHistory": false,
+          "drawRule": "NATIVE_DRAW_TO_FIVE_WITH_AT_LEAST_ONE_CARD",
+          "explicitNativePolicyOverridesLegacy": false,
+          "firstOwnTurn": null,
+          "firstOwnTurnNumber": null,
+          "firstOwnTurnOnly": false,
+          "format": "rush",
+          "goal": "damage",
+          "goingSecond": false,
+          "historyPreservesNativeUsageAndPendingEffects": true,
+          "historyResponseCount": 22,
+          "horizon": "OWN_TURNS_AFTER_VERIFIED_HISTORY",
+          "initialFirstOwnTurnNumber": 1,
+          "lastOwnTurnNumber": null,
+          "legacyOpponentPolicy": "PASS",
+          "legendRule": "ONE_ACTIVE_MONSTER_SPELL_AND_TRAP_FROM_PINNED_OT_1024_FLAGS",
+          "legendSideDeckCounted": false,
+          "maxResults": 5,
+          "meaningfulPlayRequired": true,
+          "nativeRuleFlags": [
+            "MODE_RUSH"
+          ],
+          "nativeRuleset": "RUSH_NATIVE_NO_SKILL",
+          "nominalLastOwnTurnNumber": 3,
+          "normalSummonRule": "NATIVE_UNLIMITED_SUMMONS_WITH_LEGAL_TRIBUTES_AND_ZONES",
+          "observedLastOwnTurnNumbers": [],
+          "officialLegalityCertified": false,
+          "officialPoolVerified": false,
+          "openingHandSize": 4,
+          "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+          "opponent": "DECLARED_DECK_HAND_AND_ORDER",
+          "opponentChoicesConditionResults": false,
+          "opponentDrawPerTurn": 1,
+          "opponentDrawSuppression": null,
+          "opponentInformation": "EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION",
+          "opponentPolicy": "pass-optional",
+          "ownFirstTurnDrawExpected": 1,
+          "ownTurns": 1,
+          "perspective": 0,
+          "schema": "ygo-universal-core-search/v1",
+          "skillsExecuted": false,
+          "startingLP": 8000,
+          "startsFromVerifiedNativeHistory": true,
+          "technicalPoolMask": 512,
+          "technicalPoolSource": "PINNED_RUSH_CDB_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+          "timing": "maxMs bounds continuation exploration; prior native-history validation and fresh replays are additional.",
+          "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+          "turnCounting": "NATIVE_NEW_TURN_MESSAGES_PER_PLAYER",
+          "verifiedHistory": {
+            "initialSpecSha256": "562c84822782f5f29b7f43f4c53644387c9cefb085381d2fe6e3b3a7df01559d",
+            "messageCount": 50,
+            "responseCount": 22,
+            "resumeTurnNumber": 3,
+            "resumeTurnPlayer": 0,
+            "schema": "ygo-native-history-descriptor/v1",
+            "transcriptSha256": "096a50fad410df805cf535682fdd343e3e9b4d76cfedc45dee35ab66a49d307e"
+          },
+          "warmupPolicy": "NOT_REQUIRED"
+        },
+        "issues": [],
+        "selectedLimits": {
+          "maxMs": 60000,
+          "maxNodes": 800,
+          "maxResponses": 72,
+          "maxQueue": 2560,
+          "maxChoices": 256,
+          "maxWork": 10000,
+          "maxLines": 5
+        },
+        "lineLimits": [],
+        "proof": true,
+        "evidence": []
+      }
+    },
+    {
+      "selectedUiPreset": 120000,
+      "result": {
+        "pass": true,
+        "status": "VERIFIED_LIMITED_LINES",
+        "count": 3,
+        "stats": {
+          "nodes": 308,
+          "enqueued": 426,
+          "rejectedNativeResponses": 0,
+          "terminalCandidates": 8,
+          "skippedNoPlayOutcomes": 4,
+          "presentationDuplicates": 1,
+          "verifiedLines": 3,
+          "replayRejectedLines": 0,
+          "elapsedMs": 123474,
+          "verificationMs": 2422,
+          "historyPreparationMs": 636,
+          "historyResponseCount": 22
+        },
+        "coverage": {
+          "globalOptimalityProven": false,
+          "universalCoverageProven": false,
+          "exhaustiveNativeCertificate": false,
+          "candidateEnumerationComplete": false,
+          "exploredFrontierExhausted": false,
+          "stopReasons": [
+            "max-ms-search"
+          ],
+          "gaps": [],
+          "gapCount": 0,
+          "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+          "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+          "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+          "presentationGroupingExclusions": [
+            "Hand/deck order; remaining card multisets are retained.",
+            "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+            "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+          ],
+          "internalStateFullyObservable": false
+        },
+        "scope": {
+          "schema": "ygo-universal-core-search/v1",
+          "format": "rush",
+          "nativeRuleset": "RUSH_NATIVE_NO_SKILL",
+          "nativeRuleFlags": [
+            "MODE_RUSH"
+          ],
+          "technicalPoolMask": 512,
+          "technicalPoolSource": "PINNED_RUSH_CDB_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+          "perspective": 0,
+          "goingSecond": false,
+          "ownTurns": 1,
+          "lastOwnTurnNumber": 3,
+          "firstOwnTurnOnly": false,
+          "firstOwnTurnNumber": 3,
+          "opponent": "DECLARED_DECK_HAND_AND_ORDER",
+          "opponentPolicy": "pass-optional",
+          "opponentInformation": "EXPLICIT_DECLARED_SCENARIO_NOT_INFERRED_HIDDEN_INFORMATION",
+          "opponentDrawPerTurn": 1,
+          "opponentDrawSuppression": null,
+          "openingHandSize": 4,
+          "ownFirstTurnDrawExpected": 1,
+          "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+          "warmupPolicy": "NOT_REQUIRED",
+          "opponentChoicesConditionResults": false,
+          "adversarialRobustnessProven": false,
+          "legacyOpponentPolicy": "PASS",
+          "explicitNativePolicyOverridesLegacy": false,
+          "officialPoolVerified": false,
+          "officialLegalityCertified": false,
+          "competitiveScore": "PROVISIONAL",
+          "startingLP": 8000,
+          "activeFieldSequences": [
+            1,
+            2,
+            3
+          ],
+          "skillsExecuted": false,
+          "drawRule": "NATIVE_DRAW_TO_FIVE_WITH_AT_LEAST_ONE_CARD",
+          "normalSummonRule": "NATIVE_UNLIMITED_SUMMONS_WITH_LEGAL_TRIBUTES_AND_ZONES",
+          "legendRule": "ONE_ACTIVE_MONSTER_SPELL_AND_TRAP_FROM_PINNED_OT_1024_FLAGS",
+          "legendSideDeckCounted": false,
+          "firstOwnTurn": 3,
+          "horizon": "OWN_TURNS_AFTER_VERIFIED_HISTORY",
+          "goal": "damage",
+          "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+          "conditionalOnOpponentChoices": false,
+          "assumptions": [
+            "Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.",
+            "A turn boundary is observed at the first native pause after the selected player\u2019s declared final turn ends; automatic native actions may already have occurred.",
+            "Ranking compares observed resources or damage among discovered verified lines only.",
+            "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays.",
+            "The complete prior native response history is replayed from the original physical decks before each continuation; new policy and metrics apply only after its final pause."
+          ],
+          "meaningfulPlayRequired": true,
+          "maxResults": 5,
+          "competitiveProvisional": true,
+          "timing": "maxMs bounds continuation exploration; prior native-history validation and fresh replays are additional.",
+          "verifiedHistory": {
+            "schema": "ygo-native-history-descriptor/v1",
+            "transcriptSha256": "096a50fad410df805cf535682fdd343e3e9b4d76cfedc45dee35ab66a49d307e",
+            "initialSpecSha256": "562c84822782f5f29b7f43f4c53644387c9cefb085381d2fe6e3b3a7df01559d",
+            "responseCount": 22,
+            "messageCount": 50,
+            "resumeTurnNumber": 3,
+            "resumeTurnPlayer": 0
+          },
+          "historyResponseCount": 22,
+          "startsFromVerifiedNativeHistory": true,
+          "historyPreservesNativeUsageAndPendingEffects": true,
+          "damageIncludesPriorHistory": false,
+          "turnCounting": "NATIVE_NEW_TURN_MESSAGES_PER_PLAYER",
+          "observedLastOwnTurnNumbers": [
+            3
+          ],
+          "nominalLastOwnTurnNumber": 3,
+          "initialFirstOwnTurnNumber": 1,
+          "automaticallyUpdatedRules": false
+        },
+        "issues": [],
+        "selectedLimits": {
+          "maxMs": 120000,
+          "maxNodes": 1440,
+          "maxResponses": 72,
+          "maxQueue": 4608,
+          "maxChoices": 256,
+          "maxWork": 10000,
+          "maxLines": 5
+        },
+        "lineLimits": [
+          {
+            "maxNodes": 1440,
+            "maxResponses": 72,
+            "maxMs": 120000,
+            "maxChoices": 256,
+            "maxWork": 10000,
+            "maxQueue": 4608,
+            "maxLines": 5
+          },
+          {
+            "maxNodes": 1440,
+            "maxResponses": 72,
+            "maxMs": 120000,
+            "maxChoices": 256,
+            "maxWork": 10000,
+            "maxQueue": 4608,
+            "maxLines": 5
+          },
+          {
+            "maxNodes": 1440,
+            "maxResponses": 72,
+            "maxMs": 120000,
+            "maxChoices": 256,
+            "maxWork": 10000,
+            "maxQueue": 4608,
+            "maxLines": 5
+          }
+        ],
+        "proof": true,
+        "evidence": [
+          {
+            "normalCount": 2,
+            "refill": [
+              1,
+              2
+            ]
+          },
+          {
+            "normalCount": 2,
+            "refill": [
+              1,
+              2
+            ]
+          },
+          {
+            "normalCount": 2,
+            "refill": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "pageErrors": [],
+  "pass": true,
+  "historyImport": {
+    "pass": true,
+    "descriptor": {
+      "schema": "ygo-native-history-descriptor/v1",
+      "transcriptSha256": "096a50fad410df805cf535682fdd343e3e9b4d76cfedc45dee35ab66a49d307e",
+      "initialSpecSha256": "562c84822782f5f29b7f43f4c53644387c9cefb085381d2fe6e3b3a7df01559d",
+      "responseCount": 22,
+      "messageCount": 50,
+      "resumeTurnNumber": 3,
+      "resumeTurnPlayer": 0
+    },
+    "snapshot": {
+      "field": {
+        "chain": [],
+        "flags": {
+          "$bigint": "133300736"
+        },
+        "players": [
+          {
+            "banish_size": 0,
+            "deck_size": 33,
+            "extra_faceup_count": 0,
+            "extra_size": 0,
+            "grave_size": 0,
+            "hand_size": 5,
+            "lp": 8000,
+            "monsters": [
+              null,
+              {
+                "materials": 0,
+                "position": 1
+              },
+              {
+                "materials": 0,
+                "position": 1
+              },
+              null,
+              null,
+              null,
+              null
+            ],
+            "spells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          },
+          {
+            "banish_size": 0,
+            "deck_size": 35,
+            "extra_faceup_count": 0,
+            "extra_size": 0,
+            "grave_size": 0,
+            "hand_size": 5,
+            "lp": 8000,
+            "monsters": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "spells": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ]
+          }
+        ]
+      },
+      "materials": [],
+      "messages": [
+        {
+          "phase": 4,
+          "type": 41
+        },
+        {
+          "activates": [],
+          "monster_sets": [
+            {
+              "code": 160002002,
+              "controller": 0,
+              "location": 2,
+              "sequence": 0
+            },
+            {
+              "code": 160002003,
+              "controller": 0,
+              "location": 2,
+              "sequence": 1
+            },
+            {
+              "code": 160001003,
+              "controller": 0,
+              "location": 2,
+              "sequence": 2
+            },
+            {
+              "code": 160001003,
+              "controller": 0,
+              "location": 2,
+              "sequence": 3
+            },
+            {
+              "code": 160001005,
+              "controller": 0,
+              "location": 2,
+              "sequence": 4
+            }
+          ],
+          "player": 0,
+          "pos_changes": [
+            {
+              "code": 160001003,
+              "controller": 0,
+              "location": 4,
+              "sequence": 1
+            },
+            {
+              "code": 160001005,
+              "controller": 0,
+              "location": 4,
+              "sequence": 2
+            }
+          ],
+          "shuffle": true,
+          "special_summons": [],
+          "spell_sets": [],
+          "summons": [
+            {
+              "code": 160002002,
+              "controller": 0,
+              "location": 2,
+              "sequence": 0
+            },
+            {
+              "code": 160002003,
+              "controller": 0,
+              "location": 2,
+              "sequence": 1
+            },
+            {
+              "code": 160001003,
+              "controller": 0,
+              "location": 2,
+              "sequence": 2
+            },
+            {
+              "code": 160001003,
+              "controller": 0,
+              "location": 2,
+              "sequence": 3
+            },
+            {
+              "code": 160001005,
+              "controller": 0,
+              "location": 2,
+              "sequence": 4
+            }
+          ],
+          "to_bp": true,
+          "to_ep": true,
+          "type": 11
+        }
+      ],
+      "pendingPrompt": {
+        "activates": [],
+        "monster_sets": [
+          {
+            "code": 160002002,
+            "controller": 0,
+            "location": 2,
+            "sequence": 0
+          },
+          {
+            "code": 160002003,
+            "controller": 0,
+            "location": 2,
+            "sequence": 1
+          },
+          {
+            "code": 160001003,
+            "controller": 0,
+            "location": 2,
+            "sequence": 2
+          },
+          {
+            "code": 160001003,
+            "controller": 0,
+            "location": 2,
+            "sequence": 3
+          },
+          {
+            "code": 160001005,
+            "controller": 0,
+            "location": 2,
+            "sequence": 4
+          }
+        ],
+        "player": 0,
+        "pos_changes": [
+          {
+            "code": 160001003,
+            "controller": 0,
+            "location": 4,
+            "sequence": 1
+          },
+          {
+            "code": 160001005,
+            "controller": 0,
+            "location": 4,
+            "sequence": 2
+          }
+        ],
+        "shuffle": true,
+        "special_summons": [],
+        "spell_sets": [],
+        "summons": [
+          {
+            "code": 160002002,
+            "controller": 0,
+            "location": 2,
+            "sequence": 0
+          },
+          {
+            "code": 160002003,
+            "controller": 0,
+            "location": 2,
+            "sequence": 1
+          },
+          {
+            "code": 160001003,
+            "controller": 0,
+            "location": 2,
+            "sequence": 2
+          },
+          {
+            "code": 160001003,
+            "controller": 0,
+            "location": 2,
+            "sequence": 3
+          },
+          {
+            "code": 160001005,
+            "controller": 0,
+            "location": 2,
+            "sequence": 4
+          }
+        ],
+        "to_bp": true,
+        "to_ep": true,
+        "type": 11
+      },
+      "phase": 4,
+      "queryCoverage": {
+        "completeInternalState": false,
+        "fieldAndPendulum": "SZONE_SLOTS",
+        "materialDetailsAvailable": false,
+        "overlay": "ORDERED_HOST_CODES_ONLY",
+        "storageLocations": 7
+      },
+      "status": "WAITING",
+      "step": 47,
+      "turn": {
+        "number": 3,
+        "player": 0
+      },
+      "zones": [
+        {
+          "cards": [
+            {
+              "alias": 160003002,
+              "attack": 0,
+              "attribute": 1,
+              "baseAttack": 0,
+              "baseDefense": 200,
+              "code": 160003002,
+              "counters": {},
+              "cover": 0,
+              "defense": 200,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 1,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "32"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160003001,
+              "attack": 1500,
+              "attribute": 16,
+              "baseAttack": 1500,
+              "baseDefense": 0,
+              "code": 160003001,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "2"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160003001,
+              "attack": 1500,
+              "attribute": 16,
+              "baseAttack": 1500,
+              "baseDefense": 0,
+              "code": 160003001,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "2"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160003001,
+              "attack": 1500,
+              "attribute": 16,
+              "baseAttack": 1500,
+              "baseDefense": 0,
+              "code": 160003001,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "2"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002013,
+              "attack": 1000,
+              "attribute": 2,
+              "baseAttack": 1000,
+              "baseDefense": 500,
+              "code": 160002013,
+              "counters": {},
+              "cover": 0,
+              "defense": 500,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002013,
+              "attack": 1000,
+              "attribute": 2,
+              "baseAttack": 1000,
+              "baseDefense": 500,
+              "code": 160002013,
+              "counters": {},
+              "cover": 0,
+              "defense": 500,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002013,
+              "attack": 1000,
+              "attribute": 2,
+              "baseAttack": 1000,
+              "baseDefense": 500,
+              "code": 160002013,
+              "counters": {},
+              "cover": 0,
+              "defense": 500,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002012,
+              "attack": 800,
+              "attribute": 2,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160002012,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002012,
+              "attack": 800,
+              "attribute": 2,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160002012,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002012,
+              "attack": 800,
+              "attribute": 2,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160002012,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002011,
+              "attack": 1400,
+              "attribute": 1,
+              "baseAttack": 1400,
+              "baseDefense": 400,
+              "code": 160002011,
+              "counters": {},
+              "cover": 0,
+              "defense": 400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002011,
+              "attack": 1400,
+              "attribute": 1,
+              "baseAttack": 1400,
+              "baseDefense": 400,
+              "code": 160002011,
+              "counters": {},
+              "cover": 0,
+              "defense": 400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002011,
+              "attack": 1400,
+              "attribute": 1,
+              "baseAttack": 1400,
+              "baseDefense": 400,
+              "code": 160002011,
+              "counters": {},
+              "cover": 0,
+              "defense": 400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002010,
+              "attack": 1200,
+              "attribute": 4,
+              "baseAttack": 1200,
+              "baseDefense": 1000,
+              "code": 160002010,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002010,
+              "attack": 1200,
+              "attribute": 4,
+              "baseAttack": 1200,
+              "baseDefense": 1000,
+              "code": 160002010,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002010,
+              "attack": 1200,
+              "attribute": 4,
+              "baseAttack": 1200,
+              "baseDefense": 1000,
+              "code": 160002010,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002009,
+              "attack": 1100,
+              "attribute": 8,
+              "baseAttack": 1100,
+              "baseDefense": 800,
+              "code": 160002009,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002009,
+              "attack": 1100,
+              "attribute": 8,
+              "baseAttack": 1100,
+              "baseDefense": 800,
+              "code": 160002009,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002009,
+              "attack": 1100,
+              "attribute": 8,
+              "baseAttack": 1100,
+              "baseDefense": 800,
+              "code": 160002009,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002008,
+              "attack": 1400,
+              "attribute": 16,
+              "baseAttack": 1400,
+              "baseDefense": 0,
+              "code": 160002008,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002008,
+              "attack": 1400,
+              "attribute": 16,
+              "baseAttack": 1400,
+              "baseDefense": 0,
+              "code": 160002008,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002008,
+              "attack": 1400,
+              "attribute": 16,
+              "baseAttack": 1400,
+              "baseDefense": 0,
+              "code": 160002008,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002007,
+              "attack": 1200,
+              "attribute": 16,
+              "baseAttack": 1200,
+              "baseDefense": 0,
+              "code": 160002007,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002007,
+              "attack": 1200,
+              "attribute": 16,
+              "baseAttack": 1200,
+              "baseDefense": 0,
+              "code": 160002007,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002007,
+              "attack": 1200,
+              "attribute": 16,
+              "baseAttack": 1200,
+              "baseDefense": 0,
+              "code": 160002007,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002006,
+              "attack": 800,
+              "attribute": 16,
+              "baseAttack": 800,
+              "baseDefense": 0,
+              "code": 160002006,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002006,
+              "attack": 800,
+              "attribute": 16,
+              "baseAttack": 800,
+              "baseDefense": 0,
+              "code": 160002006,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002006,
+              "attack": 800,
+              "attribute": 16,
+              "baseAttack": 800,
+              "baseDefense": 0,
+              "code": 160002006,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002003,
+              "attack": 500,
+              "attribute": 16,
+              "baseAttack": 500,
+              "baseDefense": 800,
+              "code": 160002003,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002003,
+              "attack": 500,
+              "attribute": 16,
+              "baseAttack": 500,
+              "baseDefense": 800,
+              "code": 160002003,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002002,
+              "attack": 300,
+              "attribute": 16,
+              "baseAttack": 300,
+              "baseDefense": 1000,
+              "code": 160002002,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002002,
+              "attack": 300,
+              "attribute": 16,
+              "baseAttack": 300,
+              "baseDefense": 1000,
+              "code": 160002002,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160001005,
+              "attack": 800,
+              "attribute": 4,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160001005,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 8,
+              "race": {
+                "$bigint": "128"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            }
+          ],
+          "controller": 0,
+          "location": 1,
+          "name": "DECK"
+        },
+        {
+          "cards": [
+            {
+              "alias": 160002002,
+              "attack": 300,
+              "attribute": 16,
+              "baseAttack": 300,
+              "baseDefense": 1000,
+              "code": 160002002,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 10,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002003,
+              "attack": 500,
+              "attribute": 16,
+              "baseAttack": 500,
+              "baseDefense": 800,
+              "code": 160002003,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 10,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160001003,
+              "attack": 0,
+              "attribute": 2,
+              "baseAttack": 0,
+              "baseDefense": 1400,
+              "code": 160001003,
+              "counters": {},
+              "cover": 0,
+              "defense": 1400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 1,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 10,
+              "race": {
+                "$bigint": "524288"
+              },
+              "rank": 0,
+              "reason": 33555456,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160001003,
+              "attack": 0,
+              "attribute": 2,
+              "baseAttack": 0,
+              "baseDefense": 1400,
+              "code": 160001003,
+              "counters": {},
+              "cover": 0,
+              "defense": 1400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 1,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 10,
+              "race": {
+                "$bigint": "524288"
+              },
+              "rank": 0,
+              "reason": 33555456,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160001005,
+              "attack": 800,
+              "attribute": 4,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160001005,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 10,
+              "race": {
+                "$bigint": "128"
+              },
+              "rank": 0,
+              "reason": 33555456,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            }
+          ],
+          "controller": 0,
+          "location": 2,
+          "name": "HAND"
+        },
+        {
+          "cards": [
+            null,
+            {
+              "alias": 160001003,
+              "attack": 0,
+              "attribute": 2,
+              "baseAttack": 0,
+              "baseDefense": 1400,
+              "code": 160001003,
+              "counters": {},
+              "cover": 0,
+              "defense": 1400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": true,
+              "leftScale": 0,
+              "level": 1,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 1,
+              "race": {
+                "$bigint": "524288"
+              },
+              "rank": 0,
+              "reason": 16,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160001005,
+              "attack": 800,
+              "attribute": 4,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160001005,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": true,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 1,
+              "race": {
+                "$bigint": "128"
+              },
+              "rank": 0,
+              "reason": 16,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            null,
+            null,
+            null,
+            null
+          ],
+          "controller": 0,
+          "location": 4,
+          "name": "MZONE"
+        },
+        {
+          "cards": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "controller": 0,
+          "location": 8,
+          "name": "SZONE"
+        },
+        {
+          "cards": [],
+          "controller": 0,
+          "location": 16,
+          "name": "GRAVE"
+        },
+        {
+          "cards": [],
+          "controller": 0,
+          "location": 32,
+          "name": "REMOVED"
+        },
+        {
+          "cards": [],
+          "controller": 0,
+          "location": 64,
+          "name": "EXTRA"
+        },
+        {
+          "cards": [
+            {
+              "alias": 160003002,
+              "attack": 0,
+              "attribute": 1,
+              "baseAttack": 0,
+              "baseDefense": 200,
+              "code": 160003002,
+              "counters": {},
+              "cover": 0,
+              "defense": 200,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 1,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "32"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160003001,
+              "attack": 1500,
+              "attribute": 16,
+              "baseAttack": 1500,
+              "baseDefense": 0,
+              "code": 160003001,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "2"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160003001,
+              "attack": 1500,
+              "attribute": 16,
+              "baseAttack": 1500,
+              "baseDefense": 0,
+              "code": 160003001,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "2"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160003001,
+              "attack": 1500,
+              "attribute": 16,
+              "baseAttack": 1500,
+              "baseDefense": 0,
+              "code": 160003001,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "2"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002013,
+              "attack": 1000,
+              "attribute": 2,
+              "baseAttack": 1000,
+              "baseDefense": 500,
+              "code": 160002013,
+              "counters": {},
+              "cover": 0,
+              "defense": 500,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002013,
+              "attack": 1000,
+              "attribute": 2,
+              "baseAttack": 1000,
+              "baseDefense": 500,
+              "code": 160002013,
+              "counters": {},
+              "cover": 0,
+              "defense": 500,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002013,
+              "attack": 1000,
+              "attribute": 2,
+              "baseAttack": 1000,
+              "baseDefense": 500,
+              "code": 160002013,
+              "counters": {},
+              "cover": 0,
+              "defense": 500,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002012,
+              "attack": 800,
+              "attribute": 2,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160002012,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002012,
+              "attack": 800,
+              "attribute": 2,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160002012,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002012,
+              "attack": 800,
+              "attribute": 2,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160002012,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "131072"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002011,
+              "attack": 1400,
+              "attribute": 1,
+              "baseAttack": 1400,
+              "baseDefense": 400,
+              "code": 160002011,
+              "counters": {},
+              "cover": 0,
+              "defense": 400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002011,
+              "attack": 1400,
+              "attribute": 1,
+              "baseAttack": 1400,
+              "baseDefense": 400,
+              "code": 160002011,
+              "counters": {},
+              "cover": 0,
+              "defense": 400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002011,
+              "attack": 1400,
+              "attribute": 1,
+              "baseAttack": 1400,
+              "baseDefense": 400,
+              "code": 160002011,
+              "counters": {},
+              "cover": 0,
+              "defense": 400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002010,
+              "attack": 1200,
+              "attribute": 4,
+              "baseAttack": 1200,
+              "baseDefense": 1000,
+              "code": 160002010,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002010,
+              "attack": 1200,
+              "attribute": 4,
+              "baseAttack": 1200,
+              "baseDefense": 1000,
+              "code": 160002010,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002010,
+              "attack": 1200,
+              "attribute": 4,
+              "baseAttack": 1200,
+              "baseDefense": 1000,
+              "code": 160002010,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002009,
+              "attack": 1100,
+              "attribute": 8,
+              "baseAttack": 1100,
+              "baseDefense": 800,
+              "code": 160002009,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002009,
+              "attack": 1100,
+              "attribute": 8,
+              "baseAttack": 1100,
+              "baseDefense": 800,
+              "code": 160002009,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002009,
+              "attack": 1100,
+              "attribute": 8,
+              "baseAttack": 1100,
+              "baseDefense": 800,
+              "code": 160002009,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "32768"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002008,
+              "attack": 1400,
+              "attribute": 16,
+              "baseAttack": 1400,
+              "baseDefense": 0,
+              "code": 160002008,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002008,
+              "attack": 1400,
+              "attribute": 16,
+              "baseAttack": 1400,
+              "baseDefense": 0,
+              "code": 160002008,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002008,
+              "attack": 1400,
+              "attribute": 16,
+              "baseAttack": 1400,
+              "baseDefense": 0,
+              "code": 160002008,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002007,
+              "attack": 1200,
+              "attribute": 16,
+              "baseAttack": 1200,
+              "baseDefense": 0,
+              "code": 160002007,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002007,
+              "attack": 1200,
+              "attribute": 16,
+              "baseAttack": 1200,
+              "baseDefense": 0,
+              "code": 160002007,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002007,
+              "attack": 1200,
+              "attribute": 16,
+              "baseAttack": 1200,
+              "baseDefense": 0,
+              "code": 160002007,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002006,
+              "attack": 800,
+              "attribute": 16,
+              "baseAttack": 800,
+              "baseDefense": 0,
+              "code": 160002006,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002006,
+              "attack": 800,
+              "attribute": 16,
+              "baseAttack": 800,
+              "baseDefense": 0,
+              "code": 160002006,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002006,
+              "attack": 800,
+              "attribute": 16,
+              "baseAttack": 800,
+              "baseDefense": 0,
+              "code": 160002006,
+              "counters": {},
+              "cover": 0,
+              "defense": 0,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "64"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002003,
+              "attack": 500,
+              "attribute": 16,
+              "baseAttack": 500,
+              "baseDefense": 800,
+              "code": 160002003,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002003,
+              "attack": 500,
+              "attribute": 16,
+              "baseAttack": 500,
+              "baseDefense": 800,
+              "code": 160002003,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002002,
+              "attack": 300,
+              "attribute": 16,
+              "baseAttack": 300,
+              "baseDefense": 1000,
+              "code": 160002002,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002002,
+              "attack": 300,
+              "attribute": 16,
+              "baseAttack": 300,
+              "baseDefense": 1000,
+              "code": 160002002,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160001005,
+              "attack": 800,
+              "attribute": 4,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160001005,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "128"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160001005,
+              "attack": 800,
+              "attribute": 4,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160001005,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "128"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160001003,
+              "attack": 0,
+              "attribute": 2,
+              "baseAttack": 0,
+              "baseDefense": 1400,
+              "code": 160001003,
+              "counters": {},
+              "cover": 0,
+              "defense": 1400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 1,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 8,
+              "race": {
+                "$bigint": "524288"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            }
+          ],
+          "controller": 1,
+          "location": 1,
+          "name": "DECK"
+        },
+        {
+          "cards": [
+            {
+              "alias": 160001003,
+              "attack": 0,
+              "attribute": 2,
+              "baseAttack": 0,
+              "baseDefense": 1400,
+              "code": 160001003,
+              "counters": {},
+              "cover": 0,
+              "defense": 1400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 1,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 10,
+              "race": {
+                "$bigint": "524288"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160001005,
+              "attack": 800,
+              "attribute": 4,
+              "baseAttack": 800,
+              "baseDefense": 1000,
+              "code": 160001005,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 3,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 10,
+              "race": {
+                "$bigint": "128"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002002,
+              "attack": 300,
+              "attribute": 16,
+              "baseAttack": 300,
+              "baseDefense": 1000,
+              "code": 160002002,
+              "counters": {},
+              "cover": 0,
+              "defense": 1000,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 10,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160002003,
+              "attack": 500,
+              "attribute": 16,
+              "baseAttack": 500,
+              "baseDefense": 800,
+              "code": 160002003,
+              "counters": {},
+              "cover": 0,
+              "defense": 800,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 2,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 10,
+              "race": {
+                "$bigint": "1048576"
+              },
+              "rank": 0,
+              "reason": 0,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            },
+            {
+              "alias": 160001003,
+              "attack": 0,
+              "attribute": 2,
+              "baseAttack": 0,
+              "baseDefense": 1400,
+              "code": 160001003,
+              "counters": {},
+              "cover": 0,
+              "defense": 1400,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": false,
+              "leftScale": 0,
+              "level": 1,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 10,
+              "race": {
+                "$bigint": "524288"
+              },
+              "rank": 0,
+              "reason": 33555456,
+              "reasonCard": null,
+              "rightScale": 0,
+              "status": 1024,
+              "targetCards": [],
+              "type": 17
+            }
+          ],
+          "controller": 1,
+          "location": 2,
+          "name": "HAND"
+        },
+        {
+          "cards": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "controller": 1,
+          "location": 4,
+          "name": "MZONE"
+        },
+        {
+          "cards": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "controller": 1,
+          "location": 8,
+          "name": "SZONE"
+        },
+        {
+          "cards": [],
+          "controller": 1,
+          "location": 16,
+          "name": "GRAVE"
+        },
+        {
+          "cards": [],
+          "controller": 1,
+          "location": 32,
+          "name": "REMOVED"
+        },
+        {
+          "cards": [],
+          "controller": 1,
+          "location": 64,
+          "name": "EXTRA"
+        }
+      ]
+    }
+  },
+  "videoCount": 3,
+  "successfulUiPreset": 120000
+}

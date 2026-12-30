@@ -1,0 +1,5 @@
+PASS Spark protection from a legal full-deck Synchro prevents the first Dark Hole and is consumed for the second
+PASS Spark battle protection and effect protection consume the same native destruction shield
+PASS Spirit Dragon negates a real Graveyard activation without tributing and cannot negate the second activation in that turn
+PASS An alternate-print Melody pays its discard, searches physical copies and preserves Alternative once-per-turn summoning
+{"pass":true,"checks":4,"freshFactories":12,"report":"/workspace/MODERN-universal/.cache/universal/postfeed1007-corpus/.cache/universal/deck-corpus-native-report.json"}

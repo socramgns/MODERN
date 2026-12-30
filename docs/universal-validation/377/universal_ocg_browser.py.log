@@ -1,0 +1,24 @@
+PASS The actual packaged backend and main adapter expose native OCG
+PASS General controls remain inside the initially closed tools panel
+PASS The real native scenario loader accepts a complete OCG declaration
+PASS Loading OCG selects its real format button and retains the exact hand and deck order
+PASS OCG native input uses an explicit native policy without inventing a rival
+PASS A forty-card OCG deck generates one to five actual freshly replayed native plays
+PASS OCG proof metadata declares its actual MR5 flags and leaves official legality uncertified
+PASS Another independent OCG replay executes the declared native ruleset
+PASS Verified OCG videos render in the original Alpha1285 container
+PASS Choosing second clears first-turn videos while preserving five declared cards
+PASS Starting second in OCG returns current freshly verified native plays
+PASS The OCG native core draws physical Gemini Elf after the recorded first rival turn
+PASS The real OCG video shows six own cards and describes the actual draw from the correct perspective
+PASS An OCG-only physical passcode is present in the actual five-card input
+PASS The real CALCULAR button uses OCG and executes its exact-ID normal monster natively
+PASS OCG CALCULAR preserves the declared physical hand and order without resampling
+PASS OCG CALCULAR preserves every deck copy and all original header values
+PASS OCG CALCULAR keeps the original nodes and outside-panel layout positions
+PASS The OCG main status and metadata retain provisional scoring
+PASS A TCG import rejects an OCG-only passcode before replacing the active deck or format
+PASS The finite TCG laboratory cannot silently execute its presets as OCG
+PASS Changing the actual format button invalidates all OCG-native results and videos
+PASS No uncaught browser errors occurred
+{"pass": true, "checks": 23, "report": "/workspace/MODERN-universal/.cache/universal/377-release/ocg-browser-report.json"}

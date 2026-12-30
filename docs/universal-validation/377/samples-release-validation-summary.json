@@ -1,0 +1,88 @@
+{
+  "schema": "ygo-samples-and-final-html-aggregate-verification/v1",
+  "pass": true,
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "htmlBytes": 32388593,
+  "sampledBrowserChecks": 26,
+  "sampledBrowserReportSha256": "c440c58c14d02ef51d8b0d0b4cc355b5cc6e265ff6f312313286424b3a785059",
+  "sampledHarnessSha256": "5aa8d8854f7898ec06cee6506ae43f8ef853e2eeb5e2d64269fc3cc164e32a45",
+  "applicationSourceEdited": false,
+  "reports": [
+    {
+      "report": "html-browser-report.json",
+      "checks": 13,
+      "sha256": "5b1d92ed82456c7ebe12851ea26aeab0a6b21569f0998fe6cb41090694b87d9c"
+    },
+    {
+      "report": "catalogue-browser-report.json",
+      "checks": 19,
+      "sha256": "2687c36459777f7d9b662d98bcd74642620f7fec7c9b3a9e7d092d6fbd93a1a1"
+    },
+    {
+      "report": "main-entry-browser-report.json",
+      "checks": 14,
+      "sha256": "c444e190bd9850b4e8bdc7fc441868c9d692d5777457c9528c2431325c08a1e3"
+    },
+    {
+      "report": "turn-browser-report.json",
+      "checks": 24,
+      "sha256": "b2a13b873f98b778e2f9c463ddd7dfbad0b62f488614556a3250a0324c4b486c"
+    },
+    {
+      "report": "rules-browser-report.json",
+      "checks": 22,
+      "sha256": "7431a077fc06c9f0bc9d0a280dcad8a8117317d39d64ce3ce6020aaad4013001"
+    },
+    {
+      "report": "rules-live-report.json",
+      "checks": 21,
+      "sha256": "b94df427b72035ede04c8a44143e5b64b44515da3c72ff9e143047b7f9418ba1"
+    },
+    {
+      "report": "samples-browser-report.json",
+      "checks": 26,
+      "sha256": "c440c58c14d02ef51d8b0d0b4cc355b5cc6e265ff6f312313286424b3a785059"
+    },
+    {
+      "report": "history-browser-report.json",
+      "checks": 26,
+      "sha256": "0ecc52e209eb3d5c1652b687fa6a4387d0ee0a6c7f085e7f9171bad161ab31f4"
+    },
+    {
+      "report": "ocg-browser-report.json",
+      "checks": 23,
+      "sha256": "2f4aeb8a5962f277daf17fc61cc4b55d45ff21f3cae519030472f46865657f63"
+    },
+    {
+      "report": "traditional-browser-report.json",
+      "checks": 25,
+      "sha256": "d4d98c39bc33f8b576096ff882fdf510c8c959b1cf27251a03238af2a7af4932"
+    },
+    {
+      "report": "adversarial-browser-report.json",
+      "checks": 20,
+      "sha256": "680c5f25fa2a5a180458f41ad1dbc12e21620476b4ba3f46cfa0bf72e7765029"
+    },
+    {
+      "report": "speed-rush-browser-report.json",
+      "checks": 50,
+      "sha256": "33ecb659031ac3aced5b1a23d5bb1580ad56277a4aa070def1e8ba0ba216e1a5"
+    },
+    {
+      "report": "observable-policy-browser-report.json",
+      "checks": 30,
+      "sha256": "0de177a7996f67ea2c9f1d79ceb0f8e7a3c2f4215e98d44fc62b5eae3a987899"
+    }
+  ],
+  "htmlSuites": 13,
+  "htmlChecks": 313,
+  "allReportsSameHtmlSha256": true,
+  "controlledSourceUiChecksSeparate": 15,
+  "controlledUiIncludedInHtmlTotal": false,
+  "priorFailedReport": "prior-samples-pre-final-rerun/samples-browser-report.json",
+  "priorFailedReportPreservedSha256": "13f86eb4764d8e024521ab51709e8b7aeddae08d0461e345466689ae89e235e7",
+  "fileModeVerified": false,
+  "physicalDeviceTest": false,
+  "screenReaderTest": false,
+  "universalCertified": false
+}

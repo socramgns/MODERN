@@ -1,0 +1,63 @@
+{
+  "schema": "ygo-native-rush-legend-context-models/v1",
+  "pass": true,
+  "count": 12,
+  "tests": [
+    {
+      "name": "Current bound package classifies actual Rush IDs beyond the old fixed metadata subset",
+      "pass": true
+    },
+    {
+      "name": "The existing construction layer consumes current technical flags without invented Legend gaps",
+      "pass": true
+    },
+    {
+      "name": "Backend binding changes immediately make all previously checked rows unusable",
+      "pass": true
+    },
+    {
+      "name": "Runtime catalogue binding and synchronization must agree with the active worker",
+      "pass": true
+    },
+    {
+      "name": "A native catalogue cannot establish automatic metadata without its authoritative backend",
+      "pass": true
+    },
+    {
+      "name": "The older backend source-assets API is checked once at refresh when the lightweight receipt API is absent",
+      "pass": true
+    },
+    {
+      "name": "Manifest, current package source and source revision conflicts remain rejected even with coherent catalogue hashes",
+      "pass": true
+    },
+    {
+      "name": "The global and retained catalogue manifests cannot silently describe different publications",
+      "pass": true
+    },
+    {
+      "name": "Changed rows and malformed exact-ID source facts invalidate refresh instead of trusting declarations",
+      "pass": true
+    },
+    {
+      "name": "A package swap during asynchronous hashing cannot publish a stale metadata map",
+      "pass": true
+    },
+    {
+      "name": "Active catalogue reset stays stale until the native binding is removed or synchronized",
+      "pass": true
+    },
+    {
+      "name": "Historical, future-day, platform and supplied-identity conflicts never gain current Rule certification",
+      "pass": true
+    }
+  ],
+  "sourceSha256": "d54a997217e41e51c5ee758540a0fa52a06bf1887f36fbd8ef7b10ee93b0e019",
+  "testSha256": "9f8202d815ec0a8807589bfc4394ae7d046147c144052e8ac9ac1aaf9e19925f",
+  "realPinnedSourceRows": true,
+  "catalogueAndBackendApisModeled": true,
+  "nativeEngineExecuted": false,
+  "packagedHtmlTested": false,
+  "officialLegalityCertified": false,
+  "universalCertified": false
+}

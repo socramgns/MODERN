@@ -1,0 +1,65 @@
+{
+  "schema": "ygo-source-formats-refresh377/v1",
+  "scope": "PURE_FORMAT_MODELS_NOT_NATIVE_ENGINE_OR_PACKAGED_HTML",
+  "recordedAtUTC": "2026-12-29T06:04:51.897161+00:00",
+  "pass": true,
+  "baselineReport": ".cache/universal/integration377-base-report.json",
+  "baselineReportSha256": "8e4e9e94c7c3f37173646fc7ca0a57da61849abcd0b07f48b23ce44b89fc5610",
+  "baselineEvidenceModified": false,
+  "baselineFormatsSourceSha256": "437fdd21ec89b75273b1ac4c27da247d1c2e9ca8efc472546709ed8477da6052",
+  "currentSourceHashes": {
+    "src/app/formats.js": "67a6e982b235edb14ea7961d4ba46f08d67f88de8b01fdf3604e69d8647dad62",
+    "tests/formats.cjs": "a6105890e1b75a9028951e7fb97ee2b96fd5cfb03dbe332e51072c4a770865cf"
+  },
+  "beforeFixRun": {
+    "report": ".cache/universal/formats377-before-fix.json",
+    "sha256": "385a0765e9ec4cbdc40b07e8296ece6ffa2972c3277b622f4b8146fd8fae8783",
+    "sourceSha256": "437fdd21ec89b75273b1ac4c27da247d1c2e9ca8efc472546709ed8477da6052",
+    "testSha256": "a6105890e1b75a9028951e7fb97ee2b96fd5cfb03dbe332e51072c4a770865cf",
+    "pass": false,
+    "total": 31,
+    "failedGroups": [
+      "Ordinary Speed dated pool, event and restrictions remain complete without a historical date",
+      "Declared active and Side Skills use the same valid nonhistorical Speed pool context",
+      "Explicit null or invalid historical dates are never replaced by a valid fallback date"
+    ]
+  },
+  "afterFixRun": {
+    "command": [
+      "node",
+      "tests/formats.cjs"
+    ],
+    "report": ".cache/universal/formats377-after-fix.json",
+    "sha256": "10a5166275fc06352f3f8ae204799ed50af7e8a85170188eda400b5d29ff19ac",
+    "pass": true,
+    "total": 31,
+    "sourceAndTestHashes": {
+      "src/app/formats.js": "67a6e982b235edb14ea7961d4ba46f08d67f88de8b01fdf3604e69d8647dad62",
+      "tests/formats.cjs": "a6105890e1b75a9028951e7fb97ee2b96fd5cfb03dbe332e51072c4a770865cf"
+    }
+  },
+  "baselineDependencyChanges": [
+    {
+      "path": "src/app/formats.js",
+      "baselineSha256": "437fdd21ec89b75273b1ac4c27da247d1c2e9ca8efc472546709ed8477da6052",
+      "currentSha256": "67a6e982b235edb14ea7961d4ba46f08d67f88de8b01fdf3604e69d8647dad62",
+      "revalidatedInThisRefresh": true
+    },
+    {
+      "path": "tests/formats.cjs",
+      "baselineSha256": "9b2dc9284269a18bbe80ba64e7004dbf30dfcc9471598a5d452f953414fc1455",
+      "currentSha256": "a6105890e1b75a9028951e7fb97ee2b96fd5cfb03dbe332e51072c4a770865cf",
+      "revalidatedInThisRefresh": true
+    }
+  ],
+  "singleUnchangedSourceEpoch": false,
+  "nativeEngineExecuted": false,
+  "packagedHtmlVerified": false,
+  "universalCertified": false,
+  "notes": [
+    "Existing baseline23unit/13native source evidence retains its original sourceepochs. This refresh replaces only the28-group format-suite evidence with31 current groups; it does not add a new distinct suite.",
+    "All three new groups fail on the original format source and pass after the date-context fix.",
+    "The explicit invalid caller-date values remain invalid and cannot be normalized away by a valid date fallback.",
+    "Native Speed/Rush browser verification must be run on the next rebuilt HTML."
+  ]
+}

@@ -1,0 +1,15 @@
+PASS Existing main-button adapter is ready with an available general native engine
+PASS The real fixture has forty physical cards and three legal Gemini Elf copies
+PASS The existing YDK importer accepts the fixture
+PASS An imported deck leaves the opening empty before the main click
+PASS The actual CALCULAR button generates native freshly replayed plays
+PASS Only one physical seeded opening and complete remaining order are selected
+PASS Fresh native visual replays appear in the original video container
+PASS Calculating preserves every physical deck ID, quantity and header value
+PASS The main adapter preserves the original nodes and layout anchors
+PASS Main status identifies the seed, practice rival and limited provisional scope
+PASS The main button respects a manually imported hand and order without resampling
+PASS Editing a hand leaves order unknown and the main click never invents it
+PASS A partial visible hand is preserved rather than replaced by an automatic sample
+PASS No uncaught browser errors
+{"pass": true, "checks": 14, "report": "/workspace/MODERN-universal/.cache/universal/377-release/main-entry-browser-report.json"}

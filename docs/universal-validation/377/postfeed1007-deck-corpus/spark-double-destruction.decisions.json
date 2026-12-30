@@ -1,0 +1,1526 @@
+[
+  {
+    "turn": 1,
+    "player": 0,
+    "promptType": 11,
+    "prompt": {
+      "activates": [],
+      "monster_sets": [
+        {
+          "code": 69140098,
+          "controller": 0,
+          "location": 2,
+          "sequence": 0
+        }
+      ],
+      "player": 0,
+      "pos_changes": [],
+      "shuffle": true,
+      "special_summons": [],
+      "spell_sets": [],
+      "summons": [
+        {
+          "code": 69140098,
+          "controller": 0,
+          "location": 2,
+          "sequence": 0
+        }
+      ],
+      "to_bp": false,
+      "to_ep": true,
+      "type": 11
+    },
+    "response": {
+      "action": 0,
+      "index": 0,
+      "type": 1
+    },
+    "refs": [
+      {
+        "code": 69140098,
+        "controller": 0,
+        "index": 0,
+        "location": 2,
+        "sequence": 0,
+        "source": "summons"
+      }
+    ],
+    "label": "Normal Summon card 69140098 [P0, location 2, sequence 0]"
+  },
+  {
+    "turn": 1,
+    "player": 0,
+    "promptType": 18,
+    "prompt": {
+      "count": 1,
+      "field_mask": 4294967264,
+      "player": 0,
+      "type": 18
+    },
+    "response": {
+      "places": [
+        {
+          "location": 4,
+          "player": 0,
+          "sequence": 0
+        }
+      ],
+      "type": 10
+    },
+    "refs": [
+      {
+        "index": 0,
+        "location": 4,
+        "maskBit": 0,
+        "player": 0,
+        "sequence": 0,
+        "source": "places"
+      }
+    ],
+    "label": "Select places P0 location 4 sequence 0"
+  },
+  {
+    "turn": 1,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 1,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 1,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 64,
+      "hint_timing_other": 0,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 1,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 64,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 1,
+    "player": 0,
+    "promptType": 11,
+    "prompt": {
+      "activates": [],
+      "monster_sets": [],
+      "player": 0,
+      "pos_changes": [],
+      "shuffle": true,
+      "special_summons": [],
+      "spell_sets": [],
+      "summons": [],
+      "to_bp": false,
+      "to_ep": true,
+      "type": 11
+    },
+    "response": {
+      "action": 7,
+      "index": null,
+      "type": 1
+    },
+    "refs": [],
+    "label": "Enter End Phase"
+  },
+  {
+    "turn": 1,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 4,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 2162688,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 2162688,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 11,
+    "prompt": {
+      "activates": [
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 2
+        },
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 3
+        }
+      ],
+      "monster_sets": [
+        {
+          "code": 14558127,
+          "controller": 1,
+          "location": 2,
+          "sequence": 1
+        }
+      ],
+      "player": 1,
+      "pos_changes": [],
+      "shuffle": true,
+      "special_summons": [
+        {
+          "code": 70095154,
+          "controller": 1,
+          "location": 2,
+          "sequence": 0
+        }
+      ],
+      "spell_sets": [
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 2
+        },
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 3
+        }
+      ],
+      "summons": [
+        {
+          "code": 14558127,
+          "controller": 1,
+          "location": 2,
+          "sequence": 1
+        }
+      ],
+      "to_bp": true,
+      "to_ep": true,
+      "type": 11
+    },
+    "response": {
+      "action": 1,
+      "index": 0,
+      "type": 1
+    },
+    "refs": [
+      {
+        "code": 70095154,
+        "controller": 1,
+        "index": 0,
+        "location": 2,
+        "sequence": 0,
+        "source": "special_summons"
+      }
+    ],
+    "label": "Special Summon card 70095154 [P1, location 2, sequence 0]"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 18,
+    "prompt": {
+      "count": 1,
+      "field_mask": 4294967264,
+      "player": 1,
+      "type": 18
+    },
+    "response": {
+      "places": [
+        {
+          "location": 4,
+          "player": 1,
+          "sequence": 0
+        }
+      ],
+      "type": 10
+    },
+    "refs": [
+      {
+        "index": 0,
+        "location": 4,
+        "maskBit": 0,
+        "player": 1,
+        "sequence": 0,
+        "source": "places"
+      }
+    ],
+    "label": "Select places P1 location 4 sequence 0"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 19,
+    "prompt": {
+      "code": 70095154,
+      "player": 1,
+      "positions": 5,
+      "type": 19
+    },
+    "response": {
+      "position": 1,
+      "type": 11
+    },
+    "refs": [
+      {
+        "code": 70095154,
+        "position": 1,
+        "source": "positions"
+      }
+    ],
+    "label": "Choose faceup attack"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 128,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 128,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 11,
+    "prompt": {
+      "activates": [
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 1
+        },
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 2
+        }
+      ],
+      "monster_sets": [
+        {
+          "code": 14558127,
+          "controller": 1,
+          "location": 2,
+          "sequence": 0
+        }
+      ],
+      "player": 1,
+      "pos_changes": [],
+      "shuffle": true,
+      "special_summons": [],
+      "spell_sets": [
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 1
+        },
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 2
+        }
+      ],
+      "summons": [
+        {
+          "code": 14558127,
+          "controller": 1,
+          "location": 2,
+          "sequence": 0
+        }
+      ],
+      "to_bp": true,
+      "to_ep": true,
+      "type": 11
+    },
+    "response": {
+      "action": 0,
+      "index": 0,
+      "type": 1
+    },
+    "refs": [
+      {
+        "code": 14558127,
+        "controller": 1,
+        "index": 0,
+        "location": 2,
+        "sequence": 0,
+        "source": "summons"
+      }
+    ],
+    "label": "Normal Summon card 14558127 [P1, location 2, sequence 0]"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 18,
+    "prompt": {
+      "count": 1,
+      "field_mask": 4294967265,
+      "player": 1,
+      "type": 18
+    },
+    "response": {
+      "places": [
+        {
+          "location": 4,
+          "player": 1,
+          "sequence": 1
+        }
+      ],
+      "type": 10
+    },
+    "refs": [
+      {
+        "index": 0,
+        "location": 4,
+        "maskBit": 1,
+        "player": 1,
+        "sequence": 1,
+        "source": "places"
+      }
+    ],
+    "label": "Select places P1 location 4 sequence 1"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 64,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 64,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 11,
+    "prompt": {
+      "activates": [
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 0
+        },
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 1
+        }
+      ],
+      "monster_sets": [],
+      "player": 1,
+      "pos_changes": [],
+      "shuffle": true,
+      "special_summons": [
+        {
+          "code": 83994433,
+          "controller": 1,
+          "location": 64,
+          "sequence": 0
+        }
+      ],
+      "spell_sets": [
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 0
+        },
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 1
+        }
+      ],
+      "summons": [],
+      "to_bp": true,
+      "to_ep": true,
+      "type": 11
+    },
+    "response": {
+      "action": 1,
+      "index": 0,
+      "type": 1
+    },
+    "refs": [
+      {
+        "code": 83994433,
+        "controller": 1,
+        "index": 0,
+        "location": 64,
+        "sequence": 0,
+        "source": "special_summons"
+      }
+    ],
+    "label": "Special Summon card 83994433 [P1, location 64, sequence 0]"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 26,
+    "prompt": {
+      "can_cancel": true,
+      "can_finish": false,
+      "max": 1,
+      "min": 1,
+      "player": 1,
+      "select_cards": [
+        {
+          "code": 14558127,
+          "controller": 1,
+          "location": 4,
+          "position": 1,
+          "sequence": 1
+        }
+      ],
+      "type": 26,
+      "unselect_cards": []
+    },
+    "response": {
+      "index": 0,
+      "type": 7
+    },
+    "refs": [
+      {
+        "code": 14558127,
+        "controller": 1,
+        "index": 0,
+        "location": 4,
+        "position": 1,
+        "sequence": 1,
+        "source": "select_cards"
+      }
+    ],
+    "label": "Select card 14558127 [P1, location 4, sequence 1]"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 26,
+    "prompt": {
+      "can_cancel": false,
+      "can_finish": false,
+      "max": 1,
+      "min": 1,
+      "player": 1,
+      "select_cards": [
+        {
+          "code": 70095154,
+          "controller": 1,
+          "location": 4,
+          "position": 1,
+          "sequence": 0
+        }
+      ],
+      "type": 26,
+      "unselect_cards": [
+        {
+          "code": 14558127,
+          "controller": 1,
+          "location": 4,
+          "position": 1,
+          "sequence": 1
+        }
+      ]
+    },
+    "response": {
+      "index": 0,
+      "type": 7
+    },
+    "refs": [
+      {
+        "code": 70095154,
+        "controller": 1,
+        "index": 0,
+        "location": 4,
+        "position": 1,
+        "sequence": 0,
+        "source": "select_cards"
+      }
+    ],
+    "label": "Select card 70095154 [P1, location 4, sequence 0]"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 18,
+    "prompt": {
+      "count": 1,
+      "field_mask": 4294967168,
+      "player": 1,
+      "type": 18
+    },
+    "response": {
+      "places": [
+        {
+          "location": 4,
+          "player": 1,
+          "sequence": 0
+        }
+      ],
+      "type": 10
+    },
+    "refs": [
+      {
+        "index": 0,
+        "location": 4,
+        "maskBit": 0,
+        "player": 1,
+        "sequence": 0,
+        "source": "places"
+      }
+    ],
+    "label": "Select places P1 location 4 sequence 0"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 19,
+    "prompt": {
+      "code": 83994433,
+      "player": 1,
+      "positions": 5,
+      "type": 19
+    },
+    "response": {
+      "position": 1,
+      "type": 11
+    },
+    "refs": [
+      {
+        "code": 83994433,
+        "position": 1,
+        "source": "positions"
+      }
+    ],
+    "label": "Choose faceup attack"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 128,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [
+        {
+          "client_mode": 0,
+          "code": 83994433,
+          "controller": 1,
+          "description": {
+            "$bigint": "88074546577408"
+          },
+          "location": 4,
+          "position": 1,
+          "sequence": 0
+        }
+      ],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 128,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 11,
+    "prompt": {
+      "activates": [
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 0
+        },
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 1
+        },
+        {
+          "client_mode": 0,
+          "code": 83994433,
+          "controller": 1,
+          "description": {
+            "$bigint": "88074546577408"
+          },
+          "location": 4,
+          "sequence": 0
+        }
+      ],
+      "monster_sets": [],
+      "player": 1,
+      "pos_changes": [],
+      "shuffle": true,
+      "special_summons": [],
+      "spell_sets": [
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 0
+        },
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 1
+        }
+      ],
+      "summons": [],
+      "to_bp": true,
+      "to_ep": true,
+      "type": 11
+    },
+    "response": {
+      "action": 5,
+      "index": 2,
+      "type": 1
+    },
+    "refs": [
+      {
+        "client_mode": 0,
+        "code": 83994433,
+        "controller": 1,
+        "description": {
+          "$bigint": "88074546577408"
+        },
+        "index": 2,
+        "location": 4,
+        "sequence": 0,
+        "source": "activates"
+      }
+    ],
+    "label": "Activate card 83994433 [P1, location 4, sequence 0]"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 15,
+    "prompt": {
+      "can_cancel": false,
+      "max": 1,
+      "min": 1,
+      "player": 1,
+      "selects": [
+        {
+          "code": 83994433,
+          "controller": 1,
+          "location": 4,
+          "position": 1,
+          "sequence": 0
+        }
+      ],
+      "type": 15
+    },
+    "response": {
+      "indicies": [
+        0
+      ],
+      "type": 5
+    },
+    "refs": [
+      {
+        "code": 83994433,
+        "controller": 1,
+        "index": 0,
+        "location": 4,
+        "position": 1,
+        "sequence": 0,
+        "source": "selects"
+      }
+    ],
+    "label": "Select card 83994433 [P1, location 4, sequence 0]"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 32768,
+      "hint_timing_other": 32768,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 32768,
+      "hint_timing_other": 32768,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 11,
+    "prompt": {
+      "activates": [
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 0
+        },
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 1
+        }
+      ],
+      "monster_sets": [],
+      "player": 1,
+      "pos_changes": [],
+      "shuffle": true,
+      "special_summons": [],
+      "spell_sets": [
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 0
+        },
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 1
+        }
+      ],
+      "summons": [],
+      "to_bp": true,
+      "to_ep": true,
+      "type": 11
+    },
+    "response": {
+      "action": 5,
+      "index": 0,
+      "type": 1
+    },
+    "refs": [
+      {
+        "client_mode": 0,
+        "code": 53129443,
+        "controller": 1,
+        "description": {
+          "$bigint": "0"
+        },
+        "index": 0,
+        "location": 2,
+        "sequence": 0,
+        "source": "activates"
+      }
+    ],
+    "label": "Activate card 53129443 [P1, location 2, sequence 0]"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 18,
+    "prompt": {
+      "count": 1,
+      "field_mask": 4294959359,
+      "player": 1,
+      "type": 18
+    },
+    "response": {
+      "places": [
+        {
+          "location": 8,
+          "player": 1,
+          "sequence": 0
+        }
+      ],
+      "type": 10
+    },
+    "refs": [
+      {
+        "index": 0,
+        "location": 8,
+        "maskBit": 8,
+        "player": 1,
+        "sequence": 0,
+        "source": "places"
+      }
+    ],
+    "label": "Select places P1 location 8 sequence 0"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 8421376,
+      "hint_timing_other": 8945664,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 8945664,
+      "hint_timing_other": 8421376,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 11,
+    "prompt": {
+      "activates": [
+        {
+          "client_mode": 0,
+          "code": 53129443,
+          "controller": 1,
+          "description": {
+            "$bigint": "0"
+          },
+          "location": 2,
+          "sequence": 0
+        }
+      ],
+      "monster_sets": [],
+      "player": 1,
+      "pos_changes": [],
+      "shuffle": true,
+      "special_summons": [],
+      "spell_sets": [
+        {
+          "code": 53129443,
+          "controller": 1,
+          "location": 2,
+          "sequence": 0
+        }
+      ],
+      "summons": [],
+      "to_bp": true,
+      "to_ep": true,
+      "type": 11
+    },
+    "response": {
+      "action": 5,
+      "index": 0,
+      "type": 1
+    },
+    "refs": [
+      {
+        "client_mode": 0,
+        "code": 53129443,
+        "controller": 1,
+        "description": {
+          "$bigint": "0"
+        },
+        "index": 0,
+        "location": 2,
+        "sequence": 0,
+        "source": "activates"
+      }
+    ],
+    "label": "Activate card 53129443 [P1, location 2, sequence 0]"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 18,
+    "prompt": {
+      "count": 1,
+      "field_mask": 4294959359,
+      "player": 1,
+      "type": 18
+    },
+    "response": {
+      "places": [
+        {
+          "location": 8,
+          "player": 1,
+          "sequence": 0
+        }
+      ],
+      "type": 10
+    },
+    "refs": [
+      {
+        "index": 0,
+        "location": 8,
+        "maskBit": 8,
+        "player": 1,
+        "sequence": 0,
+        "source": "places"
+      }
+    ],
+    "label": "Select places P1 location 8 sequence 0"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 0,
+      "hint_timing_other": 0,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 1,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 8945664,
+      "hint_timing_other": 32768,
+      "player": 1,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  },
+  {
+    "turn": 2,
+    "player": 0,
+    "promptType": 16,
+    "prompt": {
+      "forced": false,
+      "hint_timing": 32768,
+      "hint_timing_other": 8945664,
+      "player": 0,
+      "selects": [],
+      "spe_count": 0,
+      "type": 16
+    },
+    "response": {
+      "index": null,
+      "type": 8
+    },
+    "refs": [],
+    "label": "Do not chain"
+  }
+]

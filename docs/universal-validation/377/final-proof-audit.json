@@ -1,0 +1,401 @@
+{
+  "schema": "ygo-independent-release-proof-audit/v1",
+  "scope": "LOCAL_SAVED_PROOFS_AND_ARTIFACT_IDENTITY_NOT_NEW_NATIVE_OR_BROWSER_EXECUTION",
+  "pass": true,
+  "validationComplete": true,
+  "recordedAtUTC": "2026-12-30T00:49:11.665765+00:00",
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "htmlBuildId": "2836490b589903a41f2f219358d02daceecadf4cb15a767a1aa77e17a1b3f539",
+  "htmlBytes": 32388593,
+  "checks": [
+    {
+      "name": "Release HTML bytes, hash and build match the original receipt",
+      "pass": true
+    },
+    {
+      "name": "Staged receipt is byte-identical to the builder receipt",
+      "pass": true
+    },
+    {
+      "name": "All31 packaged source-module hashes still match the workspace",
+      "pass": true
+    },
+    {
+      "name": "Source binding covers31 modules,4 artifacts and6 corrected host embeds",
+      "pass": true
+    },
+    {
+      "name": "Source-binding evidence does not claim browser execution",
+      "pass": true
+    },
+    {
+      "name": "Artifact still matches: correspondingSource",
+      "pass": true
+    },
+    {
+      "name": "Artifact still matches: builder",
+      "pass": true
+    },
+    {
+      "name": "Artifact still matches: assetManifest",
+      "pass": true
+    },
+    {
+      "name": "Artifact still matches: stableBase",
+      "pass": true
+    },
+    {
+      "name": "Exact embedded source: src/app/formats.js",
+      "pass": true
+    },
+    {
+      "name": "Exact embedded source: src/app/reference-view.js",
+      "pass": true
+    },
+    {
+      "name": "Exact embedded source: src/app/universal-backend.js",
+      "pass": true
+    },
+    {
+      "name": "Exact embedded source: src/app/universal-deck-entry.js",
+      "pass": true
+    },
+    {
+      "name": "Exact embedded source: src/app/universal-workbench.js",
+      "pass": true
+    },
+    {
+      "name": "Exact embedded source: src/app/universal-policy-workbench.js",
+      "pass": true
+    },
+    {
+      "name": "Source-model/native counts retain separate scoped totals",
+      "pass": true
+    },
+    {
+      "name": "All93 recorded source-test dependencies remain identical",
+      "pass": true
+    },
+    {
+      "name": "Controlled UI has3 current source dependencies, separate from native tests",
+      "pass": true
+    },
+    {
+      "name": "Recorded source epoch is preserved: integration377-base-report.json",
+      "pass": true
+    },
+    {
+      "name": "Recorded source epoch is preserved: integration377-formats-refresh.json",
+      "pass": true
+    },
+    {
+      "name": "Recorded source epoch is preserved: integration377-main-entry-budget-refresh.json",
+      "pass": true
+    },
+    {
+      "name": "Recorded source epoch is preserved: backend-deadline377-unit-report.json",
+      "pass": true
+    },
+    {
+      "name": "Recorded source epoch is preserved: integration377-ui-budget-refresh.json",
+      "pass": true
+    },
+    {
+      "name": "Controlled UI15 source-injected checks and current-source sidecar agree",
+      "pass": true
+    },
+    {
+      "name": "Published1007 manifest and source-validation bytes match their Git tree blobs",
+      "pass": true
+    },
+    {
+      "name": "Published validation report is preserved exactly and clearly attributed",
+      "pass": true
+    },
+    {
+      "name": "All2 objects outside native-rules are preserved from1006",
+      "pass": true
+    },
+    {
+      "name": "Publication raw metadata is unchanged: live-manifest1007.json",
+      "pass": true
+    },
+    {
+      "name": "Publication raw metadata is unchanged: native-source-validation1007.json",
+      "pass": true
+    },
+    {
+      "name": "Publication raw metadata is unchanged: feed-tree1007.json",
+      "pass": true
+    },
+    {
+      "name": "Publication raw metadata is unchanged: feed-tree1006.json",
+      "pass": true
+    },
+    {
+      "name": "Publication raw metadata is unchanged: native-workflow-runs.json",
+      "pass": true
+    },
+    {
+      "name": "Publication raw metadata is unchanged: live-feed-observed.json",
+      "pass": true
+    },
+    {
+      "name": "Actual saved workflow metadata supports9 scheduled successes and1 manual success",
+      "pass": true
+    },
+    {
+      "name": "Actual final-HTML HTTPS consumer21 verifies1007 without mocked provider or disabled TLS",
+      "pass": true
+    },
+    {
+      "name": "Consumer5 checks and5 fresh replays are derived from the real installation result",
+      "pass": true
+    },
+    {
+      "name": "Known-at-build1006 is distinct from embedded data and later1007 installation",
+      "pass": true
+    },
+    {
+      "name": "Historical evidence is byte-identical to the checkpoint: docs/universal-validation/native-feed-current-publication.json",
+      "pass": true
+    },
+    {
+      "name": "Historical evidence is byte-identical to the checkpoint: docs/universal-validation/native-feed-1006-publication.json",
+      "pass": true
+    },
+    {
+      "name": "Historical evidence is byte-identical to the checkpoint: docs/universal-validation/native-feed-build-reference.json",
+      "pass": true
+    },
+    {
+      "name": "Historical evidence is byte-identical to the checkpoint: docs/universal-validation/native-feed-build-reference-377.json",
+      "pass": true
+    },
+    {
+      "name": "Historical evidence is byte-identical to the checkpoint: docs/universal-validation/376/html-development-receipt.json",
+      "pass": true
+    },
+    {
+      "name": "Historical evidence is byte-identical to the checkpoint: docs/universal-validation/376/rules-live-report.json",
+      "pass": true
+    },
+    {
+      "name": "Supplemental1007 corpus4 retains12 actual native instances with explicit Node/browser distinction",
+      "pass": true
+    },
+    {
+      "name": "All4 supplemental execution modules match current sources and the release receipt",
+      "pass": true
+    },
+    {
+      "name": "Actual Node SDK is pinned and differs explicitly from the browser SDK",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/melody-alternative-costs.decisions.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/melody-alternative-costs.source.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/melody-alternative-costs.transcript.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/spark-battle-then-effect.decisions.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/spark-battle-then-effect.source.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/spark-battle-then-effect.transcript.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/spark-double-destruction.decisions.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/spark-double-destruction.source.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/spark-double-destruction.transcript.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/spirit-graveyard-negation.decisions.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/spirit-graveyard-negation.source.json",
+      "pass": true
+    },
+    {
+      "name": "Preserved native corpus artifact: postfeed1007-deck-corpus/spirit-graveyard-negation.transcript.json",
+      "pass": true
+    },
+    {
+      "name": "Corpus uses the original unmodified checked-in test source",
+      "pass": true
+    },
+    {
+      "name": "Verified supplemental HTTPS resource: card-data.json.gz",
+      "pass": true
+    },
+    {
+      "name": "Verified supplemental HTTPS resource: scripts.json.gz",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: html-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: catalogue-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: main-entry-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: turn-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: rules-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: samples-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: history-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: ocg-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: traditional-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: adversarial-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: speed-rush-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: observable-policy-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Final HTML browser suite: rules-live-report.json",
+      "pass": true
+    },
+    {
+      "name": "All published scope flags preserve provisional/non-universal status",
+      "pass": true
+    }
+  ],
+  "pendingBrowserReports": [],
+  "browserSuitesAudited": 13,
+  "browserChecksAudited": 313,
+  "browserReports": [
+    {
+      "report": "html-browser-report.json",
+      "sha256": "5b1d92ed82456c7ebe12851ea26aeab0a6b21569f0998fe6cb41090694b87d9c",
+      "checks": 13
+    },
+    {
+      "report": "catalogue-browser-report.json",
+      "sha256": "2687c36459777f7d9b662d98bcd74642620f7fec7c9b3a9e7d092d6fbd93a1a1",
+      "checks": 19
+    },
+    {
+      "report": "main-entry-browser-report.json",
+      "sha256": "c444e190bd9850b4e8bdc7fc441868c9d692d5777457c9528c2431325c08a1e3",
+      "checks": 14
+    },
+    {
+      "report": "turn-browser-report.json",
+      "sha256": "b2a13b873f98b778e2f9c463ddd7dfbad0b62f488614556a3250a0324c4b486c",
+      "checks": 24
+    },
+    {
+      "report": "rules-browser-report.json",
+      "sha256": "7431a077fc06c9f0bc9d0a280dcad8a8117317d39d64ce3ce6020aaad4013001",
+      "checks": 22
+    },
+    {
+      "report": "samples-browser-report.json",
+      "sha256": "c440c58c14d02ef51d8b0d0b4cc355b5cc6e265ff6f312313286424b3a785059",
+      "checks": 26
+    },
+    {
+      "report": "history-browser-report.json",
+      "sha256": "0ecc52e209eb3d5c1652b687fa6a4387d0ee0a6c7f085e7f9171bad161ab31f4",
+      "checks": 26
+    },
+    {
+      "report": "ocg-browser-report.json",
+      "sha256": "2f4aeb8a5962f277daf17fc61cc4b55d45ff21f3cae519030472f46865657f63",
+      "checks": 23
+    },
+    {
+      "report": "traditional-browser-report.json",
+      "sha256": "d4d98c39bc33f8b576096ff882fdf510c8c959b1cf27251a03238af2a7af4932",
+      "checks": 25
+    },
+    {
+      "report": "adversarial-browser-report.json",
+      "sha256": "680c5f25fa2a5a180458f41ad1dbc12e21620476b4ba3f46cfa0bf72e7765029",
+      "checks": 20
+    },
+    {
+      "report": "speed-rush-browser-report.json",
+      "sha256": "33ecb659031ac3aced5b1a23d5bb1580ad56277a4aa070def1e8ba0ba216e1a5",
+      "checks": 50
+    },
+    {
+      "report": "observable-policy-browser-report.json",
+      "sha256": "0de177a7996f67ea2c9f1d79ceb0f8e7a3c2f4215e98d44fc62b5eae3a987899",
+      "checks": 30
+    },
+    {
+      "report": "rules-live-report.json",
+      "sha256": "b94df427b72035ede04c8a44143e5b64b44515da3c72ff9e143047b7f9418ba1",
+      "checks": 21
+    }
+  ],
+  "sourceModelSuites": 24,
+  "sourceNativeSuites": 13,
+  "sourceNativeChecks": 92,
+  "controlledSourceUiChecks": 15,
+  "supplemental1007CorpusChecks": 4,
+  "auditHarness": {
+    "path": "harness/audit377_release_proofs.py",
+    "sha256": "6c77a2e99639ea6d860dc3429c32f76d913e49b2d11c66369ef7ef030c9c0989"
+  },
+  "reportSchemaNotes": [
+    "The HTML integration report omits nativeEngineMocked; its explicit actual native-search result and fresh-worker/replay checks were audited instead. No absent boolean was asserted as false."
+  ],
+  "remoteDownloadAudited": false,
+  "artifactPromotionAudited": false,
+  "documentationFinalizationAudited": false,
+  "nativeEngineExecutedByThisAudit": false,
+  "browserExecutedByThisAudit": false,
+  "metadataReFetchedByThisAudit": false,
+  "universalCertified": false
+}

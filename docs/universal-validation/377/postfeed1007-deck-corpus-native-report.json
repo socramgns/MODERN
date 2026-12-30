@@ -1,0 +1,137 @@
+{
+  "schema": "ygo-full-deck-native-corpus/v1",
+  "pass": true,
+  "checks": [
+    "Spark protection from a legal full-deck Synchro prevents the first Dark Hole and is consumed for the second",
+    "Spark battle protection and effect protection consume the same native destruction shield",
+    "Spirit Dragon negates a real Graveyard activation without tributing and cannot negate the second activation in that turn",
+    "An alternate-print Melody pays its discard, searches physical copies and preserves Alternative once-per-turn summoning"
+  ],
+  "observations": {
+    "spark": {
+      "physicalCards": 40,
+      "declaredRivalCards": 40,
+      "synchroMaterials": [
+        70095154,
+        14558127
+      ],
+      "nativeSparkSummon": true,
+      "shieldActivatedOnce": true,
+      "firstDestructionPrevented": true,
+      "secondDestructionApplied": true,
+      "secondShieldOffered": false,
+      "lpCost": 0,
+      "responseCount": 50,
+      "history": {
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "609337416322a666ce425cacf7eb6f135c5b111be6d129429e626e43e1c8d0b7",
+        "initialSpecSha256": "6a37507cd51b6a33c0dcd4729f1f48973ad5480faf8d6e52afbba194e0696e3f",
+        "responseCount": 50,
+        "messageCount": 110,
+        "resumeTurnNumber": 2,
+        "resumeTurnPlayer": 1
+      },
+      "transcriptSha256": "ebc7dff82e38f745299b8fd4f30bb6915f73f73f9d747669fcaee1690dd5b470"
+    },
+    "sparkSharedShield": {
+      "physicalCards": 40,
+      "declaredRivalCards": 40,
+      "opponentAttackAfterNativeEquip": 2900,
+      "ownSparkAttack": 2500,
+      "battleDamageTaken": 400,
+      "firstBattleDestructionPrevented": true,
+      "laterDarkHoleDestroysSpark": true,
+      "shieldIsSharedBetweenBattleAndEffect": true,
+      "responseCount": 71,
+      "history": {
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "6d41e61f1cedef5a77e6531d4369403e1eaa3ca55bef66b30aa269d9b79c7f6e",
+        "initialSpecSha256": "cc4332d3bf4fed14bcf894ddac1e86b58dc82fb60bf4685df67b742b5854a495",
+        "responseCount": 71,
+        "messageCount": 156,
+        "resumeTurnNumber": 2,
+        "resumeTurnPlayer": 1
+      },
+      "transcriptSha256": "dd94ab13c4548128d4711c205576ca4abe5c513b9150d1d01abb0f4cc59e0535"
+    },
+    "spirit": {
+      "physicalCards": 40,
+      "declaredRivalCards": 40,
+      "nativeSynchroMaterials": [
+        89631139,
+        79814787
+      ],
+      "dictatorSendAndDiscardCostsPreserved": true,
+      "graveyardActivator": 79814787,
+      "nativeActivationNegations": 1,
+      "spiritRemainsOnField": true,
+      "tributePaidForNegation": false,
+      "secondNegateOffered": false,
+      "secondGraveyardTriggerResolves": true,
+      "lpCost": 0,
+      "responseCount": 45,
+      "history": {
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "964d1f2c2aded3f86296601e321d518b52b7f9dceda85d5b80888d8d01d72160",
+        "initialSpecSha256": "8cf2c998e2feedd791b4f3da16385372379cebbf533d16465dbbef50a91a753f",
+        "responseCount": 45,
+        "messageCount": 122,
+        "resumeTurnNumber": 1,
+        "resumeTurnPlayer": 0
+      },
+      "transcriptSha256": "85bb10234625f526b50792f4f432f99e4f1472d9bfbe36457d855ebfaf17128c"
+    },
+    "melody": {
+      "physicalCards": 40,
+      "declaredRivalCards": 40,
+      "melodyPhysicalPasscode": 48800176,
+      "alternativePhysicalPasscode": 38517738,
+      "discardPaid": true,
+      "searchedFromNativeDeck": [
+        38517738,
+        89631139
+      ],
+      "blueEyesRevealedAndRetained": true,
+      "oneNativeAlternativeSummon": true,
+      "secondPhysicalAlternativeInHand": true,
+      "secondAlternativeSpecialSummonOffered": false,
+      "responseCount": 16,
+      "history": {
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "fd47e82cf162ecfa8cc2142ce6dc87e2869e99beef9f622b77a287f4846a78a0",
+        "initialSpecSha256": "4f3f980fa29e648778193b6562d83cbd332af0609e0961065802da0282a2a0d5",
+        "responseCount": 16,
+        "messageCount": 51,
+        "resumeTurnNumber": 1,
+        "resumeTurnPlayer": 0
+      },
+      "transcriptSha256": "f06e636776eb730dabb2a58bf63febed12a9372e0369002318c0ba6cc871ce88"
+    }
+  },
+  "binding": {
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "scriptsCommit": "392e8cba361cb152e257ebbb0b4781adb305698f",
+    "scriptsManifestHash": "1d0a2af80fda33c5a2ef683bae4b61156c3ba50ca139533b36433c09eaa85117",
+    "cardDataHash": "82b3ba60ad6c366390e987b11b2eb8c7ee2eadceaddcf7ef9820a745e78a6cce",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched"
+  },
+  "assetManifestSha256": "bfd55a1c308d710ab95160695d4e1dd3f3a5ae9c64b95474a254cf1fc54e43dd",
+  "fixtureFile": "tests/fixtures/universal-corpus/declared-decks.json",
+  "fixtureSha256": "cc9fbf55f013d607ee02b7786fe5b091b4b22c76520fb6dc94a451fca620b048",
+  "testSourceSha256": "b12aa77b1391bd3a30ad714af79d0962443621249424996cea2381bc6fa9ca53",
+  "moduleSources": {
+    "universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+    "universal-core-decisions.js": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+    "universal-core-history.js": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+    "universal-core-scenario.js": "2e85b4b60c92d84cff6b76cac55096eba8930aeab136cd03d8a7042455db2e0e"
+  },
+  "freshFactories": 12,
+  "nativeEngineMocked": false,
+  "fixturesAreTournamentDecks": false,
+  "officialDatedLegalityCertified": false,
+  "searchDiscoveryTested": false,
+  "executionScope": "DECLARED_NATIVE_PROTOCOL_PATHS_FROM_FULL_PHYSICAL_DECKS",
+  "universalCertified": false,
+  "filter": null
+}

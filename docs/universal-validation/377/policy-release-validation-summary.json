@@ -1,0 +1,54 @@
+{
+  "schema": "ygo-policy-adversarial-catalogue-release-verification/v1",
+  "pass": true,
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "htmlBytes": 32388593,
+  "buildId": "2836490b589903a41f2f219358d02daceecadf4cb15a767a1aa77e17a1b3f539",
+  "receiptSha256": "58f2606ba50e5a21424f9265da16d5b2882788e2836908a6b951352f8e4e5981",
+  "realHtmlSuites": [
+    {
+      "report": "observable-policy-browser-report.json",
+      "sha256": "0de177a7996f67ea2c9f1d79ceb0f8e7a3c2f4215e98d44fc62b5eae3a987899",
+      "checks": 30,
+      "pass": true,
+      "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+      "nativeEngineMocked": false
+    },
+    {
+      "report": "adversarial-browser-report.json",
+      "sha256": "680c5f25fa2a5a180458f41ad1dbc12e21620476b4ba3f46cfa0bf72e7765029",
+      "checks": 20,
+      "pass": true,
+      "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+      "nativeEngineMocked": false
+    },
+    {
+      "report": "catalogue-browser-report.json",
+      "sha256": "2687c36459777f7d9b662d98bcd74642620f7fec7c9b3a9e7d092d6fbd93a1a1",
+      "checks": 19,
+      "pass": true,
+      "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+      "nativeEngineMocked": false
+    }
+  ],
+  "realHtmlChecks": 69,
+  "controlledSourceUi": {
+    "report": "ui-fixtures377-report.json",
+    "sha256": "73dfd7399a4c704013aade4663507149217d6eb9f9325fecab1023c4440b872b",
+    "checks": 15,
+    "sourceInjection": true,
+    "nativeRulesTested": false,
+    "packagedBuildTested": false
+  },
+  "frozenInputHashesConfirmed": {
+    "src/app/universal-backend.js": "2a5269aeb43f045c9657eecd3bfba6f191284ed6bfc9fe725c9bab0cbfc403b6",
+    "src/app/universal-policy-workbench.js": "ed8ac602aa705c47da86e768f8e907f90fc0188834fc5a3366fdfa36ca1c0a5a",
+    "tests/universal_observable_policy_browser.py": "ac70411277e189eae5157b40268bc14f97e306bbc4b26aeffb8deeb4a60dfe45"
+  },
+  "sourceCodeChangedByThisAgent": false,
+  "externalNetworkAllowed": false,
+  "fileModeVerified": false,
+  "physicalDeviceTest": false,
+  "screenReaderTest": false,
+  "universalCertified": false
+}

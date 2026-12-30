@@ -1,0 +1,93 @@
+{
+  "schema": "ygo-controlled-ui-budget-refresh377/v1",
+  "scope": "SOURCE_INJECTION_WITH_MODELED_BACKEND_NOT_NATIVE_RULES_OR_PACKAGED_HTML",
+  "startedAtUTC": "2026-12-29T06:34:56.586664+00:00",
+  "sourceHashesAtStart": {
+    "src/app/universal-workbench.js": "4a6ad28be6c6ddf3b78236ddefd46f773f6af357188e2526eedf4685c8fd77e3",
+    "src/app/reference-view.js": "d6779d04def1be0481afa40630374c4c870a9a205a0cca33941e916947e4eb3a",
+    "tests/universal_ui.py": "0e826895635e333d1cf66072ea15019b1fbba20e4e190f159ba8a87c67956d11"
+  },
+  "exitCode": 0,
+  "stdout": "{\"schema\": \"ygo-universal-ui-fixtures/v1\", \"pass\": true, \"checks\": [{\"name\": \"controls_stay_inside_original_closed_options\", \"pass\": true}, {\"name\": \"search_budget_presets_are_closed_validated_and_bounded\", \"pass\": true}, {\"name\": \"saved_pass_does_not_display_unverified_video\", \"pass\": true}, {\"name\": \"fresh_native_proof_renders_all_native_special_slots\", \"pass\": true}, {\"name\": \"caption_comes_from_fresh_response_and_pending_prompt\", \"pass\": true}, {\"name\": \"late_replay_cannot_restore_invalidated_video\", \"pass\": true}, {\"name\": \"rejected_fresh_replay_has_no_video\", \"pass\": true}, {\"name\": \"search_result_discarded_if_input_changes_while_awaiting\", \"pass\": true}, {\"name\": \"replay_rejection_is_handled_without_stale_frame\", \"pass\": true}, {\"name\": \"registered_engine_keeps_synchronous_video_path\", \"pass\": true}, {\"name\": \"current_result_accessor_rejects_binding_change_without_event\", \"pass\": true}, {\"name\": \"actual_sixty_second_preset_is_forwarded_without_changing_the_game_context\", \"pass\": true}, {\"name\": \"changing_budget_retires_existing_results_videos_and_policy_results\", \"pass\": true}, {\"name\": \"budget_changes_cancel_the_search_and_cannot_publish_its_late_result\", \"pass\": true}, {\"name\": \"no_unhandled_page_errors\", \"pass\": true}], \"pageErrors\": [], \"sourceInjection\": true, \"nativeRulesTested\": false, \"packagedBuildTested\": false}\n",
+  "stderr": "",
+  "sourceHashesAtEnd": {
+    "src/app/universal-workbench.js": "4a6ad28be6c6ddf3b78236ddefd46f773f6af357188e2526eedf4685c8fd77e3",
+    "src/app/reference-view.js": "d6779d04def1be0481afa40630374c4c870a9a205a0cca33941e916947e4eb3a",
+    "tests/universal_ui.py": "0e826895635e333d1cf66072ea15019b1fbba20e4e190f159ba8a87c67956d11"
+  },
+  "finishedAtUTC": "2026-12-29T06:34:58.910289+00:00",
+  "pass": true,
+  "nativeRulesTested": false,
+  "packagedBuildTested": false,
+  "summary": {
+    "schema": "ygo-universal-ui-fixtures/v1",
+    "pass": true,
+    "checks": [
+      {
+        "name": "controls_stay_inside_original_closed_options",
+        "pass": true
+      },
+      {
+        "name": "search_budget_presets_are_closed_validated_and_bounded",
+        "pass": true
+      },
+      {
+        "name": "saved_pass_does_not_display_unverified_video",
+        "pass": true
+      },
+      {
+        "name": "fresh_native_proof_renders_all_native_special_slots",
+        "pass": true
+      },
+      {
+        "name": "caption_comes_from_fresh_response_and_pending_prompt",
+        "pass": true
+      },
+      {
+        "name": "late_replay_cannot_restore_invalidated_video",
+        "pass": true
+      },
+      {
+        "name": "rejected_fresh_replay_has_no_video",
+        "pass": true
+      },
+      {
+        "name": "search_result_discarded_if_input_changes_while_awaiting",
+        "pass": true
+      },
+      {
+        "name": "replay_rejection_is_handled_without_stale_frame",
+        "pass": true
+      },
+      {
+        "name": "registered_engine_keeps_synchronous_video_path",
+        "pass": true
+      },
+      {
+        "name": "current_result_accessor_rejects_binding_change_without_event",
+        "pass": true
+      },
+      {
+        "name": "actual_sixty_second_preset_is_forwarded_without_changing_the_game_context",
+        "pass": true
+      },
+      {
+        "name": "changing_budget_retires_existing_results_videos_and_policy_results",
+        "pass": true
+      },
+      {
+        "name": "budget_changes_cancel_the_search_and_cannot_publish_its_late_result",
+        "pass": true
+      },
+      {
+        "name": "no_unhandled_page_errors",
+        "pass": true
+      }
+    ],
+    "pageErrors": [],
+    "sourceInjection": true,
+    "nativeRulesTested": false,
+    "packagedBuildTested": false
+  },
+  "checks": 15
+}

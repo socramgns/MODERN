@@ -1,42 +1,54 @@
 # Analizador de barajas Yu-Gi-Oh
 
-Esta rama contiene el **HTML de desarrollo con motor general TCG Advanced,
-TCG Traditional y OCG modernos**:
+Esta rama contiene el **HTML de desarrollo con motor general para TCG Advanced,
+TCG Traditional, OCG moderno, Speed Duel sin Skills y Rush Duel**:
 [archivo único sin comprimir](https://raw.githubusercontent.com/socramgns/MODERN/desarrollo/analizador-universal/Analizador_YuGiOh.html).
 
+Guarda el enlace con el nombre `Analizador_YuGiOh.html`. Si GitHub muestra el
+código, usa **Guardar enlace como…** y conserva la extensión `.html`.
+
 El botón existente **CALCULAR** analiza una mano declarada o muestrea una mano
-física reproducible si está vacía. Las herramientas cerradas permiten analizar
-2, 3, 5 o 10 manos con semilla sin sustituir la mano visible, preparar un turno
-rival e importar o exportar historias verificadas para continuar de uno a tres
-turnos propios. Se muestran hasta cinco líneas descubiertas, cada una con una
-reproducción nativa nueva. Se conserva la disposición Alpha1285 y la puntuación
+física reproducible si está vacía: cinco cartas en los tres formatos modernos
+y cuatro en Speed y Rush. Las herramientas cerradas permiten analizar 2, 3, 5 o
+10 manos con semilla sin sustituir la mano visible, preparar un turno rival e
+importar o exportar historias verificadas para continuar de uno a tres turnos
+propios. El cálculo de una mano y la evaluación de políticas permiten elegir
+14, 30, 60 o 120 segundos de exploración; reconstruir historias y verificar las
+reproducciones añade tiempo. Las tandas conservan su presupuesto por muestra. Se muestran hasta cinco líneas
+descubiertas, cada una con una reproducción nativa nueva. Se conserva la disposición Alpha1285 y la puntuación
 competitiva sigue **provisional**.
 
-El modo opcional de comparación adversarial analiza un turno propio con ambas
-barajas, manos, órdenes y semilla declarados. Maximiza el criterio observado
-frente a las respuestas rivales y conserva su árbol de decisiones. Sólo un árbol
-completo y su reproducción nueva acreditan el valor de ese escenario; agotar un
-límite o encontrar un error deja ramas desconocidas. Muestra una rama principal
-o ninguna si el criterio prefiere pasar, sin inventar un combo. Este modo no se
-combina con tandas de manos ni acredita información oculta o estrategia universal.
+La comparación adversarial opcional analiza un turno propio con ambas barajas,
+manos, órdenes y semilla declarados. Sólo un árbol completo y otra reproducción
+acreditan el valor de ese escenario; un límite o error deja ramas desconocidas.
+La herramienta adicional de políticas observables compara hasta cinco tablas de
+decisión fijas entre hasta diez alternativas rivales declaradas. Una observación
+propia igual exige la misma acción aunque cambien cartas rivales ocultas. No
+sintetiza políticas ni estima probabilidades, tasas de victoria o cobertura de
+rivales no declarados. Ambos modos conservan las ramas desconocidas. Pasar no
+genera un combo artificial; los vídeos de políticas identifican cada tabla y
+pueden incluir una opción inferior a pasar para comparar sus consecuencias.
 
-El catálogo, los datos y los efectos se actualizan conjuntamente mediante un
-productor programado en GitHub. El HTML debe estar abierto y permitir la
-actualización automática para instalar paquetes compatibles. Los pools técnicos
-y las restricciones declaradas no certifican disponibilidad oficial fechada;
-las otras siete variantes requieren simulación y validación general. Ni las
-muestras ni el criterio observado estiman tasas de victoria o las cinco mejores
-jugadas posibles de cualquier baraja.
+Speed requiere una declaración completa y aplicable de cartas permitidas, evento
+y restricciones; las Skills aún no se ejecutan. Rush usa la fuente técnica
+`cards-rush.cdb`, sus límites y reglas nativas, incluida la comprobación Legend
+ligada a los datos activos. Estas declaraciones técnicas no certifican
+inventarios oficiales fechados. Master Duel, Duel Links Speed, Duel Links Rush,
+GOAT y Time Wizard siguen sin ejecución nativa general completa.
 
-Archivo de desarrollo 37.6: SHA-256
-`92984415249c2d42d780264d02cddb71b3a58dbf65f51aa93dca8c4ecf31dcfb`,
-32.250.286 bytes. Once suites de navegador aprobaron 229 comprobaciones sobre
-esos mismos bytes. El HTML instaló la revisión real 1006 por HTTPS y pasó sus
-21 comprobaciones de actualización, incluidas en esas once suites.
-La apertura directa `file://` y los dispositivos físicos siguen pendientes.
-Véanse el [estado del motor general](docs/ESTADO_MOTOR_GENERAL.md), la
-[aceptación del proyecto completo](docs/OBJETIVO_UNIVERSAL.md) y el
-[recibo de construcción](docs/universal-validation/376/html-development-receipt.json).
+Catálogo, datos y efectos se actualizan conjuntamente mediante un productor
+programado en GitHub. El HTML debe estar abierto y permitir la actualización
+para instalar paquetes compatibles. Cambiar el core o SDK requiere otro HTML.
+
+**HTML de desarrollo 37.7 verificado en el alcance descrito.**
+Archivo: SHA-256 `8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46`, 32.388.593 bytes.
+Pruebas finales: 13 suites y 313
+comprobaciones sobre esos mismos bytes. Este HTML instaló el paquete 1007 por
+HTTPS y completó 21 comprobaciones con proveedor, TLS y core reales.
+La apertura directa `file://`, dispositivos físicos y lectores de pantalla reales
+siguen pendientes. Véanse el [estado del motor general](docs/ESTADO_MOTOR_GENERAL.md),
+la [aceptación completa](docs/OBJETIVO_UNIVERSAL.md) y el
+[recibo de construcción](docs/universal-validation/377/html-development-receipt.json).
 
 ## Entrega estable anterior R37
 

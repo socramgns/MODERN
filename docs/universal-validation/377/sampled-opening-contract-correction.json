@@ -1,0 +1,58 @@
+{
+  "schema": "ygo-sampled-opening-browser-contract-correction/v1",
+  "scope": "TEST_ASSERTION_CONTRACT_ONLY_NO_PRODUCT_CHANGE",
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "diagnosticPassForCorrection": true,
+  "diagnosticReportSha256": "80a672a83131e305dbfc87d5811f2072bc72f0fd9c2dac18ac1fcca07d6af0c0",
+  "physicalCopiesPreserved": true,
+  "nativeSearchesExecuted": 2,
+  "unknownRows": [
+    {
+      "sampleId": "opening-1",
+      "status": "NO_VERIFIED_TERMINAL_LINES",
+      "stats": {
+        "elapsedMs": 6072,
+        "enqueued": 114,
+        "nodes": 48,
+        "presentationDuplicates": 0,
+        "rejectedNativeResponses": 0,
+        "replayRejectedLines": 0,
+        "skippedNoPlayOutcomes": 1,
+        "terminalCandidates": 1,
+        "verificationMs": 0,
+        "verifiedLines": 0
+      },
+      "coverage": {
+        "candidateEnumerationComplete": false,
+        "exhaustiveNativeCertificate": false,
+        "exploredFrontierExhausted": false,
+        "gapCount": 0,
+        "gaps": [],
+        "globalOptimalityProven": false,
+        "internalStateFullyObservable": false,
+        "presentationDeduplication": "OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE",
+        "presentationGroupingExclusions": [
+          "Hand/deck order; remaining card multisets are retained.",
+          "Field placement variants are grouped only for display; column interactions and later continuations may differ.",
+          "Hidden usage/history may differ; final display grouping does not certify internal-state equivalence."
+        ],
+        "presentationRequires": "AT_LEAST_ONE_MEANINGFUL_OWN_NATIVE_DECISION",
+        "stateDeduplication": "NONE_PREFIX_HISTORY_PRESERVED",
+        "stopReasons": [
+          "max-ms-search"
+        ],
+        "universalCoverageProven": false
+      }
+    }
+  ],
+  "oldAssertionRequiredEveryBoundedHandToFindLine": true,
+  "newAssertionSeparatesIdentityFromHonestBoundedOutcome": true,
+  "aggregateOneToFiveFreshLinesStillRequired": true,
+  "allPublishedLinesMustRetainPhysicalSourceAndFreshReplay": true,
+  "testSourceSha256AfterCorrection": "5aa8d8854f7898ec06cee6506ae43f8ef853e2eeb5e2d64269fc3cc164e32a45",
+  "productSourceChanged": false,
+  "universalCertified": false,
+  "independentReadOnlyReviewApplied": true,
+  "identityCheckAlsoRequiresTheOriginalVisibleDeclaredDeck": true,
+  "unknownRowsMustExplicitlyDisclaimEnumerationAndOptimalityCertificates": true
+}

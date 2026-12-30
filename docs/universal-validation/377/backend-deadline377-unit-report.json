@@ -1,0 +1,74 @@
+{
+  "schema": "ygo-native-backend-rpc-deadline-models/v1",
+  "pass": true,
+  "checks": [
+    {
+      "name": "A declared sixty-second normal search can finish after the old host deadline with request options intact",
+      "pass": true
+    },
+    {
+      "name": "A declared two-minute adversarial search also survives sixty seconds and preserves its analysis mode",
+      "pass": true
+    },
+    {
+      "name": "An exhausted derived deadline disposes the worker and removes its timeout, poll and abort listener",
+      "pass": true
+    },
+    {
+      "name": "The longest supported budget and larger caller overrides never exceed a three-minute host deadline",
+      "pass": true
+    },
+    {
+      "name": "A legitimate longer timeout from the public options or router request extends the minimum allowance",
+      "pass": true
+    },
+    {
+      "name": "Zero or invalid timeout overrides do not shorten a valid declared exploration budget",
+      "pass": true
+    },
+    {
+      "name": "An omitted exploration budget retains the ordinary sixty-second host timeout",
+      "pass": true
+    },
+    {
+      "name": "Invalid native limits reach the worker unchanged and retain its rejection instead of becoming defaults",
+      "pass": true
+    },
+    {
+      "name": "Abort still reaches the active RPC and a delayed successful worker response cannot publish a cancelled result",
+      "pass": true
+    },
+    {
+      "name": "Cancellation polling is preserved and stops after the delayed RPC completes",
+      "pass": true
+    },
+    {
+      "name": "A context binding change during a long RPC still rejects its late success",
+      "pass": true
+    }
+  ],
+  "sourceHashes": {
+    "src/app/engine-router.js": "056882d300f3c933b1029fcb7858c8eb14d4ee7575014f2b78f48dc31cd3ac72",
+    "src/app/universal-backend.js": "2a5269aeb43f045c9657eecd3bfba6f191284ed6bfc9fe725c9bab0cbfc403b6"
+  },
+  "testSourceSha256": "4815e27484afd619c416115317fcb939802471c37cc37093f99fb048cd1ee232",
+  "realBackendExecuted": true,
+  "realRouterExecuted": true,
+  "workerResponsesModeled": true,
+  "virtualTime": true,
+  "nativeRulesTested": false,
+  "packagedBuildTested": false,
+  "nativeSuiteCountIncreased": false,
+  "universalCertified": false,
+  "redGreenEvidence": {
+    "beforeFixCommit": "10464906a0b455816e1e0c2c1b9940297cb8347b",
+    "beforeFixBackendSha256": "ce375c94350029c47b4aa46508390102d5d5607259687fe5ae45ef4a48a24c1b",
+    "unchangedTestSha256": "4815e27484afd619c416115317fcb939802471c37cc37093f99fb048cd1ee232",
+    "beforeFixExitCode": 1,
+    "beforeFixFailure": "A sixty-second normal search settled with host timeout at60000 before its declared delayed90000 response; first behavioral group failed.",
+    "beforeFixLog": "backend-deadline377-before-fix.log",
+    "beforeFixLogSha256": "57902f9f8f400113917aa0c4e810e6a501ed22d3d4e0922bb2ec07f09585bb8a",
+    "afterFixExitCode": 0,
+    "productionFileTemporarilyReplaced": false
+  }
+}

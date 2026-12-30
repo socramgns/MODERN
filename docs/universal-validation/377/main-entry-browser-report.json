@@ -1,0 +1,720 @@
+{
+  "schema": "ygo-universal-main-entry-browser/v1",
+  "pass": true,
+  "checks": [
+    {
+      "name": "Existing main-button adapter is ready with an available general native engine",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "capabilities": {
+          "available": true,
+          "general": true,
+          "formats": [
+            "tcg",
+            "ocg",
+            "tcgTraditional",
+            "speedDuel",
+            "rush"
+          ],
+          "formatPolicies": {
+            "tcg": {
+              "format": "tcg",
+              "openingHandSize": 5,
+              "mainMin": 40,
+              "mainMax": 60,
+              "extraMax": 15,
+              "sideMax": 15,
+              "startingLP": 8000,
+              "technicalPoolMask": 2,
+              "source": "cards.cdb",
+              "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+              "nativeRuleFlags": [
+                "MODE_MR5",
+                "TCG_SEGOC_NONPUBLIC",
+                "TCG_SEGOC_FIRSTTRIGGER"
+              ],
+              "firstTurnDraw": false,
+              "skillsSupported": false
+            },
+            "ocg": {
+              "format": "ocg",
+              "openingHandSize": 5,
+              "mainMin": 40,
+              "mainMax": 60,
+              "extraMax": 15,
+              "sideMax": 15,
+              "startingLP": 8000,
+              "technicalPoolMask": 1,
+              "source": "cards.cdb",
+              "nativeRuleset": "MODERN_MR5_OCG_SEGOC",
+              "nativeRuleFlags": [
+                "MODE_MR5"
+              ],
+              "firstTurnDraw": false,
+              "skillsSupported": false
+            },
+            "tcgTraditional": {
+              "format": "tcgTraditional",
+              "openingHandSize": 5,
+              "mainMin": 40,
+              "mainMax": 60,
+              "extraMax": 15,
+              "sideMax": 15,
+              "startingLP": 8000,
+              "technicalPoolMask": 2,
+              "source": "cards.cdb",
+              "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+              "nativeRuleFlags": [
+                "MODE_MR5",
+                "TCG_SEGOC_NONPUBLIC",
+                "TCG_SEGOC_FIRSTTRIGGER"
+              ],
+              "firstTurnDraw": false,
+              "skillsSupported": false
+            },
+            "speedDuel": {
+              "format": "speedDuel",
+              "openingHandSize": 4,
+              "mainMin": 20,
+              "mainMax": 30,
+              "extraMax": 6,
+              "sideMax": 6,
+              "startingLP": 4000,
+              "technicalPoolMask": 2,
+              "source": "cards.cdb",
+              "nativeRuleset": "SPEED_TCG_NO_SKILL",
+              "nativeRuleFlags": [
+                "MODE_SPEED",
+                "TCG_SEGOC_NONPUBLIC",
+                "TCG_SEGOC_FIRSTTRIGGER"
+              ],
+              "firstTurnDraw": false,
+              "skillsSupported": false
+            },
+            "rush": {
+              "format": "rush",
+              "openingHandSize": 4,
+              "mainMin": 40,
+              "mainMax": 60,
+              "extraMax": 15,
+              "sideMax": 15,
+              "startingLP": 8000,
+              "technicalPoolMask": 512,
+              "source": "cards-rush.cdb",
+              "nativeRuleset": "RUSH_NATIVE_NO_SKILL",
+              "nativeRuleFlags": [
+                "MODE_RUSH"
+              ],
+              "firstTurnDraw": true,
+              "skillsSupported": false
+            }
+          },
+          "version": "native-format-policies-development/v7",
+          "perspectives": [
+            0,
+            1
+          ],
+          "ownTurns": [
+            1,
+            2,
+            3
+          ],
+          "opponentPolicies": [
+            "pass-optional",
+            "explore-declared"
+          ],
+          "verifiedNativeHistory": true,
+          "declaredAdversarialAnalysis": true,
+          "adversarialOwnTurns": [
+            1
+          ],
+          "observablePolicyEvaluation": true,
+          "observablePolicyMaxWorlds": 10,
+          "observablePolicyMaxCandidates": 5,
+          "coordinatedCatalogueRules": true,
+          "universalCertified": false,
+          "adversarialRobustnessProven": false,
+          "automaticRuleUpdates": "COMPATIBLE_CATALOGUE_DATA_AND_LUA_PACKAGES",
+          "coreUpdatesRequireNewHTML": true
+        }
+      }
+    },
+    {
+      "name": "The real fixture has forty physical cards and three legal Gemini Elf copies",
+      "pass": true
+    },
+    {
+      "name": "The existing YDK importer accepts the fixture",
+      "pass": true,
+      "detail": {
+        "name": "Entrada general de cuarenta normales",
+        "main": 40,
+        "extra": 0,
+        "side": 0,
+        "unknown": 0,
+        "duplicates": [],
+        "score": {
+          "scores": [
+            4,
+            1,
+            8,
+            0,
+            3,
+            2,
+            3,
+            0,
+            0,
+            5
+          ],
+          "total": 26,
+          "tier": "TIER 3.5",
+          "certified": false,
+          "authority": {
+            "version": "Alpha 1263",
+            "valid": true,
+            "certified": false,
+            "mode": "ESTRUCTURAL_PROVISIONAL",
+            "scores": [
+              4,
+              1,
+              8,
+              0,
+              3,
+              2,
+              3,
+              0,
+              0,
+              5
+            ],
+            "total": 26,
+            "rows": [
+              {
+                "name": "CONSISTENCIA",
+                "score": 4
+              },
+              {
+                "name": "POTENCIA OFENSIVA",
+                "score": 1
+              },
+              {
+                "name": "RESILIENCIA",
+                "score": 8
+              },
+              {
+                "name": "CONTROL DEL CAMPO",
+                "score": 0
+              },
+              {
+                "name": "COMIENZO DEL DUELO",
+                "score": 3
+              },
+              {
+                "name": "MITAD DEL DUELO",
+                "score": 2
+              },
+              {
+                "name": "FINAL DEL DUELO",
+                "score": 3
+              },
+              {
+                "name": "INTERACCIÓN",
+                "score": 0
+              },
+              {
+                "name": "PODER DE ATRACCIÓN",
+                "score": 0
+              },
+              {
+                "name": "VERSATILIDAD",
+                "score": 5
+              }
+            ],
+            "reason": "La suma 10×10 es correcta, pero los combos/reglas no tienen certificación completa."
+          },
+          "source": "base-score-without-top5-certification",
+          "legalTier": false
+        },
+        "legality": {
+          "version": "Alpha 1263",
+          "physical": {
+            "version": "Alpha 1263",
+            "counts": {
+              "main": 40,
+              "extra": 0,
+              "side": 0
+            },
+            "errors": [],
+            "zoneErrors": [],
+            "badQuantities": [],
+            "duplicates": [],
+            "unknown": 0,
+            "unknownCopies": 0,
+            "physicalValid": true,
+            "formatPolicy": {
+              "version": "Alpha 1263",
+              "key": "tcg",
+              "kind": "ESTANDAR_O_NO_CERTIFICADO",
+              "speedDuel": false,
+              "duelLinksSpeed": false,
+              "duelLinksRush": false,
+              "mainMin": 40,
+              "mainMax": 60,
+              "extraMax": 15,
+              "sideMax": 15,
+              "allowSideSkills": false,
+              "needsPrintVerification": false,
+              "needsEventListVerification": false,
+              "needsDigitalVerification": false,
+              "needsCardPoolVerification": false,
+              "needsSkillVerification": false,
+              "source": "",
+              "scope": "Referencia física estándar; otras restricciones específicas por formato aún necesitan pruebas.",
+              "certified": false
+            },
+            "needsPrintVerification": false,
+            "needsEventListVerification": false,
+            "officialBanlistVerified": false,
+            "certifiedLegal": false,
+            "policy": "Copias por identidad, alias y nombre normalizado. Speed Duel: verificar logo impreso y lista de evento por separado; ningún resultado físico es certificación oficial."
+          },
+          "format": "tcg",
+          "official": {
+            "version": "Alpha 973",
+            "key": "tcg",
+            "pass": true,
+            "legal": true,
+            "playable": true,
+            "result": {
+              "version": "Alpha 469",
+              "format": "tcg",
+              "label": "TCG Advanced",
+              "counts": {
+                "main": 40,
+                "extra": 0,
+                "side": 0
+              },
+              "legal": true,
+              "playable": true,
+              "errors": [],
+              "warnings": [],
+              "capability": {
+                "label": "TCG Advanced",
+                "rulesFamily": "MASTER_RULE",
+                "simulation": "FULL_CORE",
+                "main": [
+                  40,
+                  60
+                ],
+                "extra": [
+                  0,
+                  15
+                ],
+                "side": [
+                  0,
+                  15
+                ],
+                "lp": 8000,
+                "openingHand": 5,
+                "monsterZones": 5,
+                "spellTrapZones": 5,
+                "source": "https://www.yugioh-card.com/en/rulebook/"
+              },
+              "specialized": {
+                "label": "TCG Advanced",
+                "rulesFamily": "MASTER_RULE",
+                "simulation": "FULL_CORE",
+                "main": [
+                  40,
+                  60
+                ],
+                "extra": [
+                  0,
+                  15
+                ],
+                "side": [
+                  0,
+                  15
+                ],
+                "lp": 8000,
+                "openingHand": 5,
+                "monsterZones": 5,
+                "spellTrapZones": 5,
+                "source": "https://www.yugioh-card.com/en/rulebook/"
+              }
+            },
+            "error": null,
+            "policy": "La certificación de mazo exige legalidad explícita en el formato activo; ausencia de validador no se interpreta como legal."
+          },
+          "consistent": true,
+          "sameActiveDeck": true,
+          "sameActiveFormat": true,
+          "officialEvidenceScope": "MAZO_ACTIVO",
+          "snapshotBanlist1126": {
+            "version": "Alpha 1263",
+            "format": "tcg",
+            "applicable": true,
+            "snapshotDate": "2026-10-19",
+            "source": "https://www.db.yugioh-card.com/yugiohdb/forbidden_limited.action?request_locale=en",
+            "restrictedNames": 256,
+            "checkedUniqueNames": 14,
+            "violations": [],
+            "unknown": [],
+            "status": "SIN_INFRACCIONES_DETECTADAS",
+            "certified": false,
+            "policy": "Comparación exacta local del TCG 2026-10-19. Sin infracciones detectadas NO certifica elegibilidad, reglas de cartas ni listas de otros formatos."
+          },
+          "snapshotValidated": true,
+          "banlistScopeVerified": false,
+          "fullFormatLegalVerified": false,
+          "certifiedLegal": false,
+          "needsReview": true,
+          "needsPrintVerification": false,
+          "needsEventListVerification": false,
+          "needsDigitalVerification": false,
+          "policy": "Validación física parcial por formato. Speed Duel requiere logo y listas de evento; Duel Links requiere Skills, pool y banlist digital. Ninguna validación física equivale a legalidad oficial."
+        },
+        "formatEvidence": {
+          "version": "Alpha 1263",
+          "suggestion": null,
+          "autoSelected": false,
+          "officialCertified": false,
+          "contradictory": false,
+          "evidence": {
+            "OCG": [],
+            "TCG": []
+          },
+          "unverifiedCopies": 14,
+          "status": "INDETERMINADO",
+          "source": "Campo OT local sin acreditación de exclusividad oficial ni fecha de lanzamiento",
+          "policy": "No aplicar cambios de formato sin evidencia oficial comprobable: TCG/OCG y formatos digitales no se pueden inferir universalmente del YDK."
+        },
+        "ydk": {
+          "counts": {
+            "main": 40,
+            "extra": 0,
+            "side": 0
+          },
+          "total": 40
+        },
+        "elapsedMs": 383,
+        "at": 1798569862353
+      }
+    },
+    {
+      "name": "An imported deck leaves the opening empty before the main click",
+      "pass": true
+    },
+    {
+      "name": "The actual CALCULAR button generates native freshly replayed plays",
+      "pass": true,
+      "detail": {
+        "schema": "ygo-universal-deck-entry/v1",
+        "ready": true,
+        "busy": false,
+        "phase": "IDLE",
+        "status": "VERIFIED_LIMITED_LINES",
+        "last": {
+          "pass": true,
+          "status": "VERIFIED_LIMITED_LINES",
+          "backend": "ocgcore",
+          "selection": {
+            "mode": "SEEDED_SINGLE_OPENING",
+            "seed": "ygo-2026-1",
+            "openingIds": [
+              43230671,
+              64428736,
+              15480588,
+              93221206,
+              99785935
+            ],
+            "remainingCount": 35
+          },
+          "opponent": {
+            "mode": "EMPTY_PRACTICE",
+            "conditional": true
+          },
+          "lineCount": 5,
+          "freshReplayCount": 5,
+          "limits": {
+            "maxMs": 14000,
+            "maxNodes": 160,
+            "maxResponses": 72,
+            "maxQueue": 512,
+            "maxChoices": 256,
+            "maxWork": 10000,
+            "maxLines": 5
+          },
+          "scope": {
+            "schema": "ygo-universal-core-search/v1",
+            "format": "tcg",
+            "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+            "nativeRuleFlags": [
+              "MODE_MR5",
+              "TCG_SEGOC_NONPUBLIC",
+              "TCG_SEGOC_FIRSTTRIGGER"
+            ],
+            "technicalPoolMask": 2,
+            "technicalPoolSource": "PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+            "perspective": 0,
+            "goingSecond": false,
+            "ownTurns": 1,
+            "lastOwnTurnNumber": 1,
+            "firstOwnTurnOnly": true,
+            "firstOwnTurnNumber": 1,
+            "opponent": "EMPTY_HAND_FIELD_AND_DECK",
+            "opponentPolicy": "pass-optional",
+            "opponentInformation": "EXPLICIT_EMPTY_PRACTICE_OPPONENT",
+            "opponentDrawPerTurn": 0,
+            "opponentDrawSuppression": "EMPTY_PRACTICE_OPPONENT_ONLY",
+            "openingHandSize": 5,
+            "ownFirstTurnDrawExpected": 0,
+            "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+            "warmupPolicy": "NOT_REQUIRED",
+            "opponentChoicesConditionResults": false,
+            "adversarialRobustnessProven": false,
+            "legacyOpponentPolicy": "PASS",
+            "explicitNativePolicyOverridesLegacy": false,
+            "officialPoolVerified": false,
+            "officialLegalityCertified": false,
+            "competitiveScore": "PROVISIONAL",
+            "firstOwnTurn": 1,
+            "horizon": "FIRST_OWN_TURN_BOUNDARY_OBSERVATION",
+            "goal": "resources",
+            "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+            "conditionalOnOpponentChoices": false,
+            "assumptions": [
+              "Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.",
+              "A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.",
+              "Ranking compares observed resources or damage among discovered verified lines only.",
+              "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays."
+            ],
+            "meaningfulPlayRequired": true,
+            "maxResults": 5,
+            "competitiveProvisional": true,
+            "timing": "maxMs bounds exploration; fresh replay of up to five selected lines is additional.",
+            "automaticallyUpdatedRules": false
+          },
+          "scoreProvisional": true,
+          "scoreAvailable": true,
+          "scoreError": null,
+          "globalOptimalityProven": false,
+          "winRateMeasured": false,
+          "openingSpecific": true,
+          "sampledOpenings": false,
+          "completedSamples": null,
+          "wholeDeckDistributionEvaluated": false
+        },
+        "competitiveScore": "PROVISIONAL",
+        "globalOptimalityProven": false,
+        "winRateMeasured": false,
+        "usesVisibleInput": true
+      }
+    },
+    {
+      "name": "Only one physical seeded opening and complete remaining order are selected",
+      "pass": true,
+      "detail": {
+        "mode": "SEEDED_SINGLE_OPENING",
+        "seed": "ygo-2026-1",
+        "openingIds": [
+          43230671,
+          64428736,
+          15480588,
+          93221206,
+          99785935
+        ],
+        "remainingCount": 35
+      }
+    },
+    {
+      "name": "Fresh native visual replays appear in the original video container",
+      "pass": true
+    },
+    {
+      "name": "Calculating preserves every physical deck ID, quantity and header value",
+      "pass": true,
+      "detail": {
+        "name": "Entrada general de cuarenta normales",
+        "date": "2026-12-29",
+        "arch": ""
+      }
+    },
+    {
+      "name": "The main adapter preserves the original nodes and layout anchors",
+      "pass": true,
+      "detail": {
+        ".header": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "#name": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        ".formats": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "#date": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "#arch": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        ".main-calc-pad button.calc": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        }
+      }
+    },
+    {
+      "name": "Main status identifies the seed, practice rival and limited provisional scope",
+      "pass": true,
+      "detail": "Semilla «ygo-2026-1» · 5/5 jugadas con replay nativo nuevo. Práctica: rival sin mano, campo ni mazo. Este escenario no demuestra las 5 mejores globales ni tasa de victoria. Puntuación provisional."
+    },
+    {
+      "name": "The main button respects a manually imported hand and order without resampling",
+      "pass": true,
+      "detail": {
+        "schema": "ygo-universal-deck-entry/v1",
+        "ready": true,
+        "busy": false,
+        "phase": "IDLE",
+        "status": "VERIFIED_LIMITED_LINES",
+        "last": {
+          "pass": true,
+          "status": "VERIFIED_LIMITED_LINES",
+          "backend": "ocgcore",
+          "selection": {
+            "mode": "DECLARED_OPENING_AND_ORDER",
+            "seed": "ygo-2026-1",
+            "openingIds": [
+              69140098,
+              23771716,
+              43096270,
+              97127906,
+              64428736
+            ],
+            "remainingCount": 35
+          },
+          "opponent": {
+            "mode": "EMPTY_PRACTICE",
+            "conditional": true
+          },
+          "lineCount": 5,
+          "freshReplayCount": 5,
+          "limits": {
+            "maxMs": 14000,
+            "maxNodes": 160,
+            "maxResponses": 72,
+            "maxQueue": 512,
+            "maxChoices": 256,
+            "maxWork": 10000,
+            "maxLines": 5
+          },
+          "scope": {
+            "schema": "ygo-universal-core-search/v1",
+            "format": "tcg",
+            "nativeRuleset": "MODERN_MR5_TCG_SEGOC",
+            "nativeRuleFlags": [
+              "MODE_MR5",
+              "TCG_SEGOC_NONPUBLIC",
+              "TCG_SEGOC_FIRSTTRIGGER"
+            ],
+            "technicalPoolMask": 2,
+            "technicalPoolSource": "PINNED_BABELCDB_PRIMARY_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY",
+            "perspective": 0,
+            "goingSecond": false,
+            "ownTurns": 1,
+            "lastOwnTurnNumber": 1,
+            "firstOwnTurnOnly": true,
+            "firstOwnTurnNumber": 1,
+            "opponent": "EMPTY_HAND_FIELD_AND_DECK",
+            "opponentPolicy": "pass-optional",
+            "opponentInformation": "EXPLICIT_EMPTY_PRACTICE_OPPONENT",
+            "opponentDrawPerTurn": 0,
+            "opponentDrawSuppression": "EMPTY_PRACTICE_OPPONENT_ONLY",
+            "openingHandSize": 5,
+            "ownFirstTurnDrawExpected": 0,
+            "openingOrder": "EXPLICIT_REPRODUCIBLE_SAMPLE_OR_IMPORT",
+            "warmupPolicy": "NOT_REQUIRED",
+            "opponentChoicesConditionResults": false,
+            "adversarialRobustnessProven": false,
+            "legacyOpponentPolicy": "PASS",
+            "explicitNativePolicyOverridesLegacy": false,
+            "officialPoolVerified": false,
+            "officialLegalityCertified": false,
+            "competitiveScore": "PROVISIONAL",
+            "firstOwnTurn": 1,
+            "horizon": "FIRST_OWN_TURN_BOUNDARY_OBSERVATION",
+            "goal": "resources",
+            "traversal": "BOUNDED_HISTORY_ACTION_ROUND_ROBIN_WITH_NATIVE_PROCEDURE_COMPLETION",
+            "conditionalOnOpponentChoices": false,
+            "assumptions": [
+              "Opponent declines optional chains/effects and passes phases during declared intermediate opponent turns; mandatory choices remain gaps.",
+              "A turn boundary is observed at the first native pause after the selected player’s declared final turn ends; automatic native actions may already have occurred.",
+              "Ranking compares observed resources or damage among discovered verified lines only.",
+              "Phase advances, draws, mandatory end-turn discards, shuffles and optional declines alone are excluded from displayed plays."
+            ],
+            "meaningfulPlayRequired": true,
+            "maxResults": 5,
+            "competitiveProvisional": true,
+            "timing": "maxMs bounds exploration; fresh replay of up to five selected lines is additional.",
+            "automaticallyUpdatedRules": false
+          },
+          "scoreProvisional": true,
+          "scoreAvailable": true,
+          "scoreError": null,
+          "globalOptimalityProven": false,
+          "winRateMeasured": false,
+          "openingSpecific": true,
+          "sampledOpenings": false,
+          "completedSamples": null,
+          "wholeDeckDistributionEvaluated": false
+        },
+        "competitiveScore": "PROVISIONAL",
+        "globalOptimalityProven": false,
+        "winRateMeasured": false,
+        "usesVisibleInput": true
+      }
+    },
+    {
+      "name": "Editing a hand leaves order unknown and the main click never invents it",
+      "pass": true
+    },
+    {
+      "name": "A partial visible hand is preserved rather than replaced by an automatic sample",
+      "pass": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "pageErrors": [],
+  "html": "/workspace/MODERN-universal/dist/Analizador_YuGiOh_Desarrollo_377_release.html",
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "nativeEngineMocked": false,
+  "mainAdapterMocked": false,
+  "externalNetworkAllowed": false,
+  "fileModeVerified": false,
+  "deliveryMode": "LOCALHOST_HTTP",
+  "physicalDeviceTest": false,
+  "screenReaderTest": false
+}

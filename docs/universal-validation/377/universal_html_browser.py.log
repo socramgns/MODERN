@@ -1,0 +1,14 @@
+PASS Alpha1285 geometry unchanged at 1366
+PASS Alpha1285 geometry unchanged at 390
+PASS Embedded native worker loads without external network
+PASS Development controls stay under closed tools
+PASS Existing deck importer remains functional
+PASS Actual native search returns replayed lines in full HTML
+PASS Freshly replayed native lines appear in original video containers
+PASS Stored pass flag cannot hide forged metrics
+PASS Registered laboratory never executes a native line through the old engine
+PASS Same-date restriction changes invalidate native results
+PASS Included corresponding sources download with the advertised hash
+PASS Existing Invoked search and replay remain functional
+PASS No uncaught page errors
+{"pass": true, "checks": 13, "report": "/workspace/MODERN-universal/.cache/universal/377-release/html-browser-report.json"}

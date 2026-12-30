@@ -1,0 +1,15 @@
+{
+  "schema": "ygo-main-entry-empty-opening-before-fix/v1",
+  "scope": "PURE_DOM_AND_CHILD_API_MODELS_NOT_BROWSER_OR_NATIVE_ENGINE",
+  "startedAtUTC": "2026-12-29T06:16:21.476036+00:00",
+  "sourceHashes": {
+    "src/app/universal-deck-entry.js": "ee2fd67f7562fce0b540200292982032ed1aefd2d06b7ae53355488e33879ca4",
+    "src/app/universal-core-scenario.js": "2e85b4b60c92d84cff6b76cac55096eba8930aeab136cd03d8a7042455db2e0e",
+    "tests/universal_deck_entry.cjs": "83ff58bb03ec74986607c92d443b0b92501fa722c16dd59a19f88defd47ebce3"
+  },
+  "exitCode": 1,
+  "stdout": "PASS Main TCG click uses native workbench, preserves a declared opening and never invokes the original handler\nPASS An empty opening uses the actual sampler control once and records its seed without reimporting the deck\nPASS Declared Speed and Rush openings retain all four physical cards and their known remaining orders\nPASS Five declared Speed cards are rejected intact rather than replaced by a four-card sample\nPASS An empty Speed opening samples four physical cards once and retains the sixteen-card known order\nPASS Five explicit zeros are empty while a partial hand is never replaced by a new sample\n",
+  "stderr": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at /workspace/MODERN-universal/tests/universal_deck_entry.cjs:131:44\n    at async test (/workspace/MODERN-universal/tests/universal_deck_entry.cjs:75:48)\n    at async /workspace/MODERN-universal/tests/universal_deck_entry.cjs:128:2 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n",
+  "pass": false,
+  "nativeEngineExecuted": false
+}

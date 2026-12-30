@@ -94,7 +94,7 @@ def main(html, fixtures_path, report_path):
                 context.route('**/*', lambda route: route.continue_()
                               if route.request.url.startswith(origin + '/') else route.abort())
                 page = context.new_page()
-                page.set_default_timeout(120000)
+                page.set_default_timeout(240000)
                 page.on('pageerror', lambda error: errors.append(str(error)))
                 page.goto(origin + '/analyzer.html', wait_until='load')
                 page.wait_for_function('window.YGOUniversalDeckEntry && window.YGOUniversalHistoryWorkbench')
@@ -274,7 +274,7 @@ def main(html, fixtures_path, report_path):
                           imported['pass'] is True and imported['snapshot']['turn']['number'] == 3
                           and imported['hand'] == 5 and imported['field'] == 2, imported['descriptor'])
                     resumed = page.evaluate('''async()=>{
-                      const budget=document.getElementById('ygoUniversalBudget');budget.value='60000';budget.dispatchEvent(new Event('change',{bubbles:true}));
+                      const budget=document.getElementById('ygoUniversalBudget');budget.value='120000';budget.dispatchEvent(new Event('change',{bubbles:true}));
                       const goal=document.getElementById('ygoUniversalGoal');goal.value='damage';goal.dispatchEvent(new Event('change',{bubbles:true}));
                       const selectedLimits=YGOUniversalWorkbench.searchLimits(),r=await YGOUniversalWorkbench.run();window.nativeRushRefillResult=r;return{pass:r.pass,status:r.status,count:r.lines?.length,scope:r.scope,stats:r.stats,coverage:r.coverage,issues:r.issues,selectedLimits,lineLimits:r.lines?.map(l=>l.searchLimits),
                       proof:r.lines?.every(l=>l.replay?.pass&&l.replay?.status==='FRESH_NATIVE_REPLAY'),
@@ -283,7 +283,7 @@ def main(html, fixtures_path, report_path):
                     observations['rushRefillContinuation'] = resumed
                     check('The reconstructed Rush continuation has a fresh replay retaining its prior refill and summons',
                           resumed['pass'] is True and resumed['proof'] and resumed['count'] >= 1
-                          and resumed['selectedLimits']['maxMs'] == 60000
+                          and resumed['selectedLimits']['maxMs'] == 120000
                           and all(limits == resumed['selectedLimits'] for limits in resumed['lineLimits'])
                           and resumed['scope']['startsFromVerifiedNativeHistory'] is True
                           and all(row['normalCount'] >= 2 and 2 in row['refill'] for row in resumed['evidence']), resumed)

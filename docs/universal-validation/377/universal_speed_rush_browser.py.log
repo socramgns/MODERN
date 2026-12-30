@@ -1,0 +1,51 @@
+PASS The packaged backend exposes native Speed and Rush with four-card policies
+PASS The synchronized Rush catalogue contains every usable source identity
+PASS speedFirst: real import retains the exact four cards and complete remaining order
+PASS speedFirst: declared construction is complete without official certification
+PASS speedFirst: original CALCULAR produces freshly verified native plays
+PASS speedFirst: CALCULAR preserves manual input, headers, original nodes and positions
+PASS speedFirst: the native mode owns LP, starting draw and original four-card declaration
+PASS speedFirst: native cards occupy only the three legal central field zones
+PASS speedFirst: Speed preserves one normal summon per own turn
+PASS speedFirst: a separate actual native replay verifies the selected play
+PASS speedFirst: videos keep five visual slots while marking unavailable outer zones
+PASS speedSecond: real import retains the exact four cards and complete remaining order
+PASS speedSecond: declared construction is complete without official certification
+PASS speedSecond: original CALCULAR produces freshly verified native plays
+PASS speedSecond: CALCULAR preserves manual input, headers, original nodes and positions
+PASS speedSecond: the native mode owns LP, starting draw and original four-card declaration
+PASS speedSecond: native cards occupy only the three legal central field zones
+PASS speedSecond: Speed preserves one normal summon per own turn
+PASS speedSecond: a separate actual native replay verifies the selected play
+PASS speedSecond: videos keep five visual slots while marking unavailable outer zones
+PASS rushFirst: real import retains the exact four cards and complete remaining order
+PASS rushFirst: declared construction is complete without official certification
+PASS rushFirst: original CALCULAR produces freshly verified native plays
+PASS rushFirst: CALCULAR preserves manual input, headers, original nodes and positions
+PASS rushFirst: the native mode owns LP, starting draw and original four-card declaration
+PASS rushFirst: native cards occupy only the three legal central field zones
+PASS rushFirst: Rush skips Standby while preserving native unlimited-summon declarations
+PASS rushFirst: a separate actual native replay verifies the selected play
+PASS rushFirst: videos keep five visual slots while marking unavailable outer zones
+PASS rushSecond: real import retains the exact four cards and complete remaining order
+PASS rushSecond: declared construction is complete without official certification
+PASS rushSecond: original CALCULAR produces freshly verified native plays
+PASS rushSecond: CALCULAR preserves manual input, headers, original nodes and positions
+PASS rushSecond: the native mode owns LP, starting draw and original four-card declaration
+PASS rushSecond: native cards occupy only the three legal central field zones
+PASS rushSecond: Rush skips Standby while preserving native unlimited-summon declarations
+PASS rushSecond: a separate actual native replay verifies the selected play
+PASS rushSecond: videos keep five visual slots while marking unavailable outer zones
+PASS Speed rejects missing poolSnapshot before replacing the current physical scenario
+PASS Speed rejects missing event before replacing the current physical scenario
+PASS speedFirst: a five-card declaration is rejected rather than silently resized
+PASS speedFirst: a declared Skill is rejected explicitly before import
+PASS rushFirst: a five-card declaration is rejected rather than silently resized
+PASS rushFirst: a declared Skill is rejected explicitly before import
+PASS Rush rejects duplicate actual Legend flags despite a false row declaration
+PASS Changing a declared format context invalidates its previous videos and results
+PASS An empty Speed hand uses the actual sampler for four cards and sixteen remaining copies
+PASS A real Rush history reconstructs two native normal summons and a five-card refill
+PASS The reconstructed Rush continuation has a fresh replay retaining its prior refill and summons
+PASS No uncaught browser errors
+{"pass": true, "checks": 50, "report": ".cache/universal/377-release/speed-rush-browser-report.json"}

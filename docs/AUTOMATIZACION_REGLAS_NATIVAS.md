@@ -6,19 +6,23 @@ de producción sin cambiar el núcleo ni las posiciones visuales.
 
 ## Evidencia actual
 
-El workflow está desplegado en `master`. La referencia inmutable usada para
-construir 37.6 es **1005**, commit
-`a99a368b1db5100a1afd31924bd9b50e54fe2379`, conservada en el
-[recibo de construcción actual](universal-validation/native-feed-build-reference.json).
-Después se observó **1006**, commit
-`32e3e3dbce60d89efe74b63121bb6d9d54163e1a`, con BabelCDB
+El workflow está desplegado en `master`. La referencia inmutable conocida al
+construir 37.7 es **1006**, commit
+`32e3e3dbce60d89efe74b63121bb6d9d54163e1a`, en la
+[evidencia de construcción](universal-validation/native-feed-build-reference-377.json).
+Posteriormente se observó **1007**, commit
+`ca66a0dcfe4be651e391f358e6ceea264f0a0eab`. El HTML 37.7 instaló ese paquete por
+HTTPS y pasó 21 comprobaciones con proveedor, TLS y core reales, análisis,
+vídeos y restauración: [informe](universal-validation/377/rules-live-report.json),
+[publicación 1007](universal-validation/native-feed-1007-publication.json).
+Esta evidencia identifica el hash nuevo y no traslada las pruebas de 37.6.
+
+La entrega 37.6 se construyó con la referencia 1005 y recibió 1006 sin reconstruir
+sus bytes, con 21 comprobaciones reales de proveedor, TLS y core. Su
+[evidencia 1006](universal-validation/native-feed-1006-publication.json) conserva
+manifiesto, fuentes, objetos ajenos preservados y el hash de aquel HTML. BabelCDB
 `16eb696437fafa64de5c35b9149ca74fa2f6a4ad` y CardScripts
-`ca76cb2d7c7cffb886d6dea1548a34129e9cb8c4`. La
-[evidencia de 1006](universal-validation/native-feed-1006-publication.json)
-verifica todos los objetos ajenos a las reglas preservados y la instalación
-HTTPS en el HTML 37.6, con 21 comprobaciones de proveedor, TLS y core reales,
-análisis, vídeos y restauración. Sus bytes no se reconstruyeron para recibir
-ese paquete.
+`ca76cb2d7c7cffb886d6dea1548a34129e9cb8c4` pertenecen a esa revisión histórica.
 
 La entrega histórica 37.5 instaló **1005** y completó 21 comprobaciones con
 proveedor, TLS y core reales, análisis, vídeos y restauración. La
@@ -44,7 +48,7 @@ nativos y tres reproducciones nuevas, además de los objetos preservados del
 programa estable. El paquete tiene 24.574 entradas utilizables y 23.085 Lua;
 estos conteos no miden efectos comprobados.
 
-El [informe HTTPS del HTML final](universal-validation/376/rules-live-report.json)
+El [informe HTTPS de 37.7](universal-validation/377/rules-live-report.json)
 identifica la secuencia y el archivo comprobados mediante su propio hash. Incluye
 el bloqueo de solicitudes automáticas cuando se desactiva la opción general,
 la instalación manual, el análisis nativo, las reproducciones y la restauración.
@@ -96,6 +100,8 @@ equivale a una ejecución de GitHub Actions.
    adicionales de perspectiva. El consumidor desde 37.5 añade dos escenarios OCG y
    dos reproducciones nuevas a los tres originales antes de activar un paquete;
    esa ampliación no cambia el productor fijado ni certifica todos los formatos.
+   Speed/Rush y políticas observables conservan pruebas funcionales separadas;
+   no añaden por sí solos gates nuevos a este publicador ni al instalador.
 6. El publicador verifica el informe ligado a esos mismos bytes, conserva el
    árbol ajeno y hace un push normal. Un conflicto o carrera conserva el canal
    publicado y termina con error; no aplica un push forzado.
@@ -157,6 +163,17 @@ Ejecuciones reales con conclusión `success`:
   creada 2026-12-27 a las 22:28:57 UTC y terminada a las 22:30:10 con
   conclusión `success` desde el mismo workflow regular. Su publicación 1006
   se conserva separada de la referencia usada para construir el HTML.
+
+- [Programada 52244029629](https://github.com/socramgns/MODERN/actions/runs/52244029629),
+  creada 2026-12-28 a las 07:00:03 UTC y terminada a las 07:01:20 con éxito.
+- [Programada 52401815329](https://github.com/socramgns/MODERN/actions/runs/52401815329),
+  creada 2026-12-28 a las 22:45:00 UTC y terminada a las 22:46:13 con éxito.
+- [Programada 52472766962](https://github.com/socramgns/MODERN/actions/runs/52472766962),
+  creada 2026-12-29 a las 07:26:23 UTC y terminada a las 07:27:45 con éxito.
+  Las tres usan el mismo workflow regular `76c63ed…`; el conjunto documentado
+  tiene nueve ejecuciones programadas y una manual completadas correctamente.
+  La última comprobación conservó la secuencia 1007: una ejecución correcta no
+  implica publicar un paquete nuevo cuando las fuentes no cambian.
 
 El cron habitual es `23 */6 * * *`. El cron temporal de arranque se retiró en
 `76c63ed1fdf0321403c013b4ddac30b12cbdcefe`, ya publicado en `master`, sin cambiar

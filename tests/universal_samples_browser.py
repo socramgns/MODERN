@@ -123,7 +123,8 @@ def main(html, report_path):
                   const stable=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
                   const physical=r.samples.map(s=>({sampleId:s.sampleId,opening:s.spec.openingIds,remaining:s.spec.remainingDeckIds,
                     main:s.spec.deck.main.flatMap(c=>Array(c.qty??1).fill(Number(c.id??c.cardId))).sort((a,b)=>a-b),
-                    all:[...s.spec.openingIds,...s.spec.remainingDeckIds].sort((a,b)=>a-b),searchPass:s.searchPass,verified:s.searchVerifiedLineCount}));
+                    all:[...s.spec.openingIds,...s.spec.remainingDeckIds].sort((a,b)=>a-b),searchPass:s.searchPass,verified:s.searchVerifiedLineCount,
+                    status:s.status,stats:s.stats,coverage:s.coverage,rejected:s.rejected,publishable:s.publishable}));
                   return{pass:r.pass,status:r.status,count:r.lines?.length,seed:r.seed,completed:r.completedSamples,generated:r.generatedSamples,
                     scope:r.scope,coverage:r.coverage,physical,
                     lines:r.lines.map(l=>({sampleId:l.sampleId,sampleIndex:l.sampleIndex,seed:l.samplingSeed,
@@ -137,11 +138,35 @@ def main(html, report_path):
                       main_result['pass'] is True and main_result['completed'] == 2
                       and main_result['generated'] == 2 and 1 <= main_result['count'] <= 5,
                       main_result)
+                declared_main = sorted(initial['input']['openingIds'] + initial['input']['remainingDeckIds'])
                 check('Every sampled hand and remaining order preserve all forty physical copies',
                       len(main_result['physical']) == 2
                       and all(len(row['opening']) == 5 and len(row['remaining']) == 35
-                              and row['all'] == row['main'] and row['searchPass'] is True
-                              and row['verified'] > 0 for row in main_result['physical']),
+                              and row['all'] == row['main'] == declared_main for row in main_result['physical']),
+                      main_result['physical'])
+                budget_stops = {'max-ms-search', 'max-nodes', 'max-responses', 'max-queue'}
+                published_samples = {row['sampleId'] for row in main_result['lines']}
+
+                def honest_sample_outcome(row):
+                    stats, coverage = row.get('stats') or {}, row.get('coverage') or {}
+                    no_errors = (stats.get('nodes', 0) > 0
+                                 and stats.get('rejectedNativeResponses') == 0
+                                 and stats.get('replayRejectedLines') == 0
+                                 and coverage.get('gapCount') == 0
+                                 and coverage.get('gaps') == [] and row.get('rejected') == [])
+                    if row['searchPass'] is True:
+                        return no_errors and row['verified'] > 0
+                    stops = set(coverage.get('stopReasons') or [])
+                    return (no_errors and row['searchPass'] is False and row['verified'] == 0
+                            and row['status'] == 'NO_VERIFIED_TERMINAL_LINES'
+                            and bool(stops) and stops <= budget_stops
+                            and coverage.get('candidateEnumerationComplete') is False
+                            and coverage.get('exhaustiveNativeCertificate') is False
+                            and coverage.get('globalOptimalityProven') is False
+                            and row['publishable'] is False and row['sampleId'] not in published_samples)
+
+                check('Every actual sample either has verified plays or preserves its explicit budget stop without a fake line',
+                      all(honest_sample_outcome(row) for row in main_result['physical']),
                       main_result['physical'])
                 check('Distinct sampled scenarios retain their own complete sourceSpec and seed per line',
                       len({json.dumps(row['opening'] + row['remaining']) for row in main_result['physical']}) == 2

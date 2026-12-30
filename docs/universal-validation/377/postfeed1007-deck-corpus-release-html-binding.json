@@ -1,0 +1,45 @@
+{
+  "schema": "ygo-postfeed-corpus-additional-html-source-binding/v1",
+  "pass": true,
+  "originalProvenanceFile": "postfeed1007-deck-corpus-provenance.json",
+  "originalProvenanceSha256": "0241d94b8aab2ed3a838e0762cdbd05c79e4b1ac22d3b846c843dd0c79dc0736",
+  "originalNativeReportSha256": "470f3032deae64c336dbf7efba7593b23dfdb75efbac65340029a16b732041af",
+  "originalSourceReceiptHTMLSha256": "f52951d0ff436769dbaa2c22d1a5ef090a8fc0d3037f177cfc27f455a6a17660",
+  "newHTMLSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "newHTMLSourceReceiptSha256": "58f2606ba50e5a21424f9265da16d5b2882788e2836908a6b951352f8e4e5981",
+  "sourceChecks": [
+    {
+      "source": "src/app/universal-core-runtime.js",
+      "sha256": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+      "unchangedFrom1007NativeRun": true,
+      "matchesNewHTMLReceipt": true
+    },
+    {
+      "source": "src/app/universal-core-decisions.js",
+      "sha256": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+      "unchangedFrom1007NativeRun": true,
+      "matchesNewHTMLReceipt": true
+    },
+    {
+      "source": "src/app/universal-core-history.js",
+      "sha256": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+      "unchangedFrom1007NativeRun": true,
+      "matchesNewHTMLReceipt": true
+    },
+    {
+      "source": "src/app/universal-core-scenario.js",
+      "sha256": "2e85b4b60c92d84cff6b76cac55096eba8930aeab136cd03d8a7042455db2e0e",
+      "unchangedFrom1007NativeRun": true,
+      "matchesNewHTMLReceipt": true
+    }
+  ],
+  "directPackagedHTMLExecution": false,
+  "nativeExecutionRepeatedForHostOnlyChange": false,
+  "nativeExecutionModuleHashesUnchanged": true,
+  "originalEvidenceUnmodified": true,
+  "checksInExistingSuite": 4,
+  "nativeSuiteCountIncreased": false,
+  "installationGateExpanded": false,
+  "scope": "SAME_FOUR_NATIVE_EXECUTION_MODULES_ON_1007_DATA_WITH_NEW_HOST_HTML_SOURCE_BINDING_ONLY",
+  "universalCertified": false
+}

@@ -1,0 +1,27 @@
+PASS The packaged history workbench starts ready without a fabricated previous field
+PASS New history controls stay inside the initially closed tools panel
+PASS Both complete physical decks and initial five-card hands load through the real importer
+PASS The actual preparation button selects a newly replayed native opponent history
+PASS The prior board comes from an actual rival Gemini normal summon and a native sixth-card draw
+PASS The prepared rival turn stays an explicit conditional scenario without an optimal-strategy claim
+PASS General search continues from the reconstructed opponent board with fresh native proofs
+PASS Every displayed continuation retains its original history and counts the correct own turn
+PASS The actual video starts at the verified prior board rather than an invented empty field
+PASS Previous can inspect the actual earlier rival-turn frame
+PASS The full recorded prefix can be rewound to its real origin without a caption exception
+PASS Forward returns to the native six-card starting point of the continuation
+PASS A real JSON download exports the complete history only after another native replay
+PASS Using a result as history preserves its whole native origin and clears old videos
+PASS The actual file-input handler restores the exported native history
+PASS An exported genuine default-seed history imports with omitted seed after another visible seed
+PASS An exported genuine default-seed history imports with zero seed after another visible seed
+PASS A further native continuation starts on own turn four instead of resetting the duel
+PASS The further continuation is replayed again from both original physical decks
+PASS Importing snapshot-lp cannot replace the working history, deck, hand or format
+PASS Importing recorded-move cannot replace the working history, deck, hand or format
+PASS Importing different-binding cannot replace the working history, deck, hand or format
+PASS An overlong seed is rejected before scenario replacement or a contradictory history import
+PASS Rejected histories leave the current fresh native videos usable
+PASS The real clear button removes prior history and invalidates every dependent video
+PASS No uncaught browser errors occurred
+{"pass": true, "checks": 26, "report": "/workspace/MODERN-universal/.cache/universal/377-release/history-browser-report.json"}

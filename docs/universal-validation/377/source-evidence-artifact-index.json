@@ -1,0 +1,26 @@
+{
+  "schema": "ygo-preserved-evidence-artifacts/v1",
+  "scope": "SOURCE_TEST_PROVENANCE_NOT_UNIVERSAL_COVERAGE",
+  "artifacts": [
+    {
+      "originalPath": ".cache/universal/run_integration377_base.py",
+      "preservedPath": "harness/run_integration377_base.py",
+      "sha256": "507bc2958c575677bb15e20c54c26131e5f195520ca4acb566c10b95434e323f"
+    },
+    {
+      "originalPath": ".cache/universal/run_integration377_adversarial.py",
+      "preservedPath": "harness/run_integration377_adversarial.py",
+      "sha256": "a5ba401c1a853dfc51ba659f5316b6fe805d8ddeb3f527b7f53a7dc4f7d3ea9d"
+    },
+    {
+      "originalPath": ".cache/universal/finalize_integration377_base.py",
+      "preservedPath": "harness/finalize_integration377_base.py",
+      "sha256": "edbe1c1be7175cdecd6016333a0e7c651e9bdd12c8bf41e3028511b97b989331"
+    },
+    {
+      "originalPath": ".cache/universal/integration377-inputs/adversarial-native-report-before-replay.json",
+      "preservedPath": "integration377-inputs/adversarial-native-report-before-replay.json",
+      "sha256": "59a40feed8f528f77770d5af8a07582d9693f1601f0df105478433020fd625ab"
+    }
+  ]
+}

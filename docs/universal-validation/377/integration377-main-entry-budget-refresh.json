@@ -1,0 +1,135 @@
+{
+  "schema": "ygo-main-entry-budget-refresh377/v1",
+  "scope": "PURE_DOM_AND_CHILD_API_MODELS_NOT_BROWSER_OR_NATIVE_ENGINE",
+  "reason": "Main single-hand CALCULAR now uses the selected General search-budget API; changes during scoring invalidate the request, while multiple-hand batches keep their own per-sample budget.",
+  "startedAtUTC": "2026-12-29T06:32:44.367519+00:00",
+  "sourceHashesAtStart": {
+    "src/app/universal-deck-entry.js": "dfabf801fc7a9ad663d6e807b4eff2442d740b4e0fe538573840c7f570777293",
+    "src/app/universal-core-scenario.js": "2e85b4b60c92d84cff6b76cac55096eba8930aeab136cd03d8a7042455db2e0e",
+    "tests/universal_deck_entry.cjs": "9e474123ec9aaddeb6511e730d9e029e9ab704271f16bd627baaaf38a5fc8598"
+  },
+  "previousEvidenceUnchanged": [
+    ".cache/universal/integration377-base-report.json",
+    ".cache/universal/integration377-main-entry-refresh.json",
+    ".cache/universal/integration377-formats-refresh.json",
+    ".cache/universal/integration377-main-entry-current-refresh.json"
+  ],
+  "exitCode": 0,
+  "stdout": "PASS Main TCG click uses native workbench, preserves a declared opening and never invokes the original handler\nPASS An empty opening uses the actual sampler control once and records its seed without reimporting the deck\nPASS Declared Speed and Rush openings retain all four physical cards and their known remaining orders\nPASS Five declared Speed cards are rejected intact rather than replaced by a four-card sample\nPASS An empty Speed opening samples four physical cards once and retains the sixteen-card known order\nPASS Five explicit zeros are empty while a partial hand is never replaced by a new sample\nPASS Four visible empty Speed or Rush selects sample the format-specific physical opening once\nPASS A partial four-card Speed or Rush opening remains intact and is never resampled\nPASS Empty selections with the wrong format hand size are rejected without resampling\nPASS The main single-hand operation forwards the selected General search budget when its API exists\nPASS Changing the selected budget during asynchronous scoring cancels before any child search\nPASS Multiple-hand batches retain their separate per-sample budget when the General preset changes\nPASS A chosen hand with unknown or incomplete remaining order is retained and never fabricates draws\nPASS Mismatched physical copies are rejected without resampling the declared scenario\nPASS Other formats and unavailable native browsers keep the original handler and legacy APIs intact\nPASS Double clicks cannot start a second search and the existing button label and state are restored\nPASS Changing deck or format while readiness is pending cannot start a different scenario\nPASS Changes during asynchronous fast scoring abort before sampling or native execution\nPASS Explicit cancellation reaches only the main operation native search and rejects its late result\nPASS Context changes during search cancel it and hide the obsolete completion\nPASS Visible second-player, rival-policy and horizon choices reach the workbench unchanged\nPASS The adapter rejects unverified results and never claims a win rate or global best-five guarantee\nPASS Completed main results are marked stale when the visible hand subsequently changes\nPASS A missing fast scorer does not recurse through calculate and a failed scorer does not invent a score\n{\"schema\":\"ygo-universal-deck-entry-model-tests/v1\",\"pass\":true,\"checks\":[{\"name\":\"Main TCG click uses native workbench, preserves a declared opening and never invokes the original handler\",\"pass\":true},{\"name\":\"An empty opening uses the actual sampler control once and records its seed without reimporting the deck\",\"pass\":true},{\"name\":\"Declared Speed and Rush openings retain all four physical cards and their known remaining orders\",\"pass\":true},{\"name\":\"Five declared Speed cards are rejected intact rather than replaced by a four-card sample\",\"pass\":true},{\"name\":\"An empty Speed opening samples four physical cards once and retains the sixteen-card known order\",\"pass\":true},{\"name\":\"Five explicit zeros are empty while a partial hand is never replaced by a new sample\",\"pass\":true},{\"name\":\"Four visible empty Speed or Rush selects sample the format-specific physical opening once\",\"pass\":true},{\"name\":\"A partial four-card Speed or Rush opening remains intact and is never resampled\",\"pass\":true},{\"name\":\"Empty selections with the wrong format hand size are rejected without resampling\",\"pass\":true},{\"name\":\"The main single-hand operation forwards the selected General search budget when its API exists\",\"pass\":true},{\"name\":\"Changing the selected budget during asynchronous scoring cancels before any child search\",\"pass\":true},{\"name\":\"Multiple-hand batches retain their separate per-sample budget when the General preset changes\",\"pass\":true},{\"name\":\"A chosen hand with unknown or incomplete remaining order is retained and never fabricates draws\",\"pass\":true},{\"name\":\"Mismatched physical copies are rejected without resampling the declared scenario\",\"pass\":true},{\"name\":\"Other formats and unavailable native browsers keep the original handler and legacy APIs intact\",\"pass\":true},{\"name\":\"Double clicks cannot start a second search and the existing button label and state are restored\",\"pass\":true},{\"name\":\"Changing deck or format while readiness is pending cannot start a different scenario\",\"pass\":true},{\"name\":\"Changes during asynchronous fast scoring abort before sampling or native execution\",\"pass\":true},{\"name\":\"Explicit cancellation reaches only the main operation native search and rejects its late result\",\"pass\":true},{\"name\":\"Context changes during search cancel it and hide the obsolete completion\",\"pass\":true},{\"name\":\"Visible second-player, rival-policy and horizon choices reach the workbench unchanged\",\"pass\":true},{\"name\":\"The adapter rejects unverified results and never claims a win rate or global best-five guarantee\",\"pass\":true},{\"name\":\"Completed main results are marked stale when the visible hand subsequently changes\",\"pass\":true},{\"name\":\"A missing fast scorer does not recurse through calculate and a failed scorer does not invent a score\",\"pass\":true}],\"fixture\":\"Small DOM and child API models; no native engine or browser execution\",\"nativeEngineExecuted\":false}\n",
+  "stderr": "",
+  "sourceHashesAtEnd": {
+    "src/app/universal-deck-entry.js": "dfabf801fc7a9ad663d6e807b4eff2442d740b4e0fe538573840c7f570777293",
+    "src/app/universal-core-scenario.js": "2e85b4b60c92d84cff6b76cac55096eba8930aeab136cd03d8a7042455db2e0e",
+    "tests/universal_deck_entry.cjs": "9e474123ec9aaddeb6511e730d9e029e9ab704271f16bd627baaaf38a5fc8598"
+  },
+  "finishedAtUTC": "2026-12-29T06:32:44.618581+00:00",
+  "pass": true,
+  "nativeEngineExecuted": false,
+  "packagedHtmlVerified": false,
+  "singleUnchangedSourceEpoch": false,
+  "summary": {
+    "schema": "ygo-universal-deck-entry-model-tests/v1",
+    "pass": true,
+    "checks": [
+      {
+        "name": "Main TCG click uses native workbench, preserves a declared opening and never invokes the original handler",
+        "pass": true
+      },
+      {
+        "name": "An empty opening uses the actual sampler control once and records its seed without reimporting the deck",
+        "pass": true
+      },
+      {
+        "name": "Declared Speed and Rush openings retain all four physical cards and their known remaining orders",
+        "pass": true
+      },
+      {
+        "name": "Five declared Speed cards are rejected intact rather than replaced by a four-card sample",
+        "pass": true
+      },
+      {
+        "name": "An empty Speed opening samples four physical cards once and retains the sixteen-card known order",
+        "pass": true
+      },
+      {
+        "name": "Five explicit zeros are empty while a partial hand is never replaced by a new sample",
+        "pass": true
+      },
+      {
+        "name": "Four visible empty Speed or Rush selects sample the format-specific physical opening once",
+        "pass": true
+      },
+      {
+        "name": "A partial four-card Speed or Rush opening remains intact and is never resampled",
+        "pass": true
+      },
+      {
+        "name": "Empty selections with the wrong format hand size are rejected without resampling",
+        "pass": true
+      },
+      {
+        "name": "The main single-hand operation forwards the selected General search budget when its API exists",
+        "pass": true
+      },
+      {
+        "name": "Changing the selected budget during asynchronous scoring cancels before any child search",
+        "pass": true
+      },
+      {
+        "name": "Multiple-hand batches retain their separate per-sample budget when the General preset changes",
+        "pass": true
+      },
+      {
+        "name": "A chosen hand with unknown or incomplete remaining order is retained and never fabricates draws",
+        "pass": true
+      },
+      {
+        "name": "Mismatched physical copies are rejected without resampling the declared scenario",
+        "pass": true
+      },
+      {
+        "name": "Other formats and unavailable native browsers keep the original handler and legacy APIs intact",
+        "pass": true
+      },
+      {
+        "name": "Double clicks cannot start a second search and the existing button label and state are restored",
+        "pass": true
+      },
+      {
+        "name": "Changing deck or format while readiness is pending cannot start a different scenario",
+        "pass": true
+      },
+      {
+        "name": "Changes during asynchronous fast scoring abort before sampling or native execution",
+        "pass": true
+      },
+      {
+        "name": "Explicit cancellation reaches only the main operation native search and rejects its late result",
+        "pass": true
+      },
+      {
+        "name": "Context changes during search cancel it and hide the obsolete completion",
+        "pass": true
+      },
+      {
+        "name": "Visible second-player, rival-policy and horizon choices reach the workbench unchanged",
+        "pass": true
+      },
+      {
+        "name": "The adapter rejects unverified results and never claims a win rate or global best-five guarantee",
+        "pass": true
+      },
+      {
+        "name": "Completed main results are marked stale when the visible hand subsequently changes",
+        "pass": true
+      },
+      {
+        "name": "A missing fast scorer does not recurse through calculate and a failed scorer does not invent a score",
+        "pass": true
+      }
+    ],
+    "fixture": "Small DOM and child API models; no native engine or browser execution",
+    "nativeEngineExecuted": false
+  },
+  "checks": 24
+}

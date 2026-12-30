@@ -1,0 +1,18 @@
+{
+  "schema": "ygo-speed-rush-final-browser-harness/v1",
+  "pass": true,
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "html": "dist/Analizador_YuGiOh_Desarrollo_377_release.html",
+  "report": "speed-rush-browser-report.json",
+  "reportSha256": "33ecb659031ac3aced5b1a23d5bb1580ad56277a4aa070def1e8ba0ba216e1a5",
+  "checks": 50,
+  "testSourceSha256": "2802ad083dc7dff366298f258b353c01f8e01075de0e3af2c9ebbfc33e7d467b",
+  "selectedRushHistoryBudgetMs": 120000,
+  "testTimeoutMs": 240000,
+  "nativeEngineMocked": false,
+  "htmlBytesMatchAtEnd": true,
+  "testSourceMatchesAtStart": true,
+  "diagnosisReport": "rush-continuation-ui-budget-diagnosis.json",
+  "diagnosisReportSha256": "ba9eebce4544d650d205dbb4d456977e8c9e17f5a9fe629f4e533bf06a23c739",
+  "budgetScope": "14/45/60 second tests were incomplete; the final actual 120 second UI preset found fresh verified lines. No global ranking or exhaustive coverage certificate."
+}

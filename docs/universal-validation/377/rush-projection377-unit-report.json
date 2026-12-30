@@ -1,0 +1,93 @@
+{
+  "schema": "ygo-rush-catalogue-projection-tests/v1",
+  "pass": true,
+  "command": [
+    "node",
+    "tests/native_catalog_projection.cjs"
+  ],
+  "exitCode": 0,
+  "checks": [
+    {
+      "name": "Exact passcodes retain names and add distinct primary and Rush source identities",
+      "pass": true
+    },
+    {
+      "name": "Missing identities remain unresolved and keep historical statistics unchanged",
+      "pass": true
+    },
+    {
+      "name": "Unknown source timestamps use zero while checkedAt records the actual check",
+      "pass": true
+    },
+    {
+      "name": "Projection content hash is deterministic and bindings are detached copies",
+      "pass": true
+    },
+    {
+      "name": "Unsigned setcode words and signed category storage retain exact integer bits",
+      "pass": true
+    },
+    {
+      "name": "Inexact race or category projections fail rather than round u64 metadata",
+      "pass": true
+    },
+    {
+      "name": "A mismatched native map or selected source cannot supply UI metadata",
+      "pass": true
+    },
+    {
+      "name": "Cross-commit source receipts and different native binding are rejected",
+      "pass": true
+    },
+    {
+      "name": "Aliases reject new dangling references and cycles, preserving exact base exceptions",
+      "pass": true
+    },
+    {
+      "name": "Rush aliases keep exact source and copy family without creating TCG eligibility",
+      "pass": true
+    },
+    {
+      "name": "New Rush rows without native type or Rush scope stay explicitly excluded",
+      "pass": true
+    },
+    {
+      "name": "A later missing Rush passcode keeps its physical identity and first provenance unresolved",
+      "pass": true
+    },
+    {
+      "name": "Source changes do not remove base or current physical identities",
+      "pass": true
+    },
+    {
+      "name": "Packed scales, race and setcodes must match normalized native data",
+      "pass": true
+    },
+    {
+      "name": "Unsafe object keys and malformed check times fail before output",
+      "pass": true
+    },
+    {
+      "name": "Actual 1001 adds primary and Rush identities with independent technical pools",
+      "pass": true
+    }
+  ],
+  "sourceHashesAtStart": {
+    "src/app/native-catalog-projection.js": "46b1a874a6de0e20cec85bd84531d3ea103eb4085460313ac2e2b9451a77d897",
+    "src/app/catalog.js": "542a5e431b1385724920d36e21f96469ce752f5381696ad4c1bde33fc3206a32",
+    "tests/native_catalog_projection.cjs": "f970f728ad34b5317e9688ba98da0cdd56171bcc56e0b77bdd14234a2472eeb2"
+  },
+  "sourceHashesAtEnd": {
+    "src/app/native-catalog-projection.js": "46b1a874a6de0e20cec85bd84531d3ea103eb4085460313ac2e2b9451a77d897",
+    "src/app/catalog.js": "542a5e431b1385724920d36e21f96469ce752f5381696ad4c1bde33fc3206a32",
+    "tests/native_catalog_projection.cjs": "f970f728ad34b5317e9688ba98da0cdd56171bcc56e0b77bdd14234a2472eeb2"
+  },
+  "sourcesChangedDuringRun": [],
+  "elapsedSeconds": 7.098623275756836,
+  "stdout": "PASS Exact passcodes retain names and add distinct primary and Rush source identities\nPASS Missing identities remain unresolved and keep historical statistics unchanged\nPASS Unknown source timestamps use zero while checkedAt records the actual check\nPASS Projection content hash is deterministic and bindings are detached copies\nPASS Unsigned setcode words and signed category storage retain exact integer bits\nPASS Inexact race or category projections fail rather than round u64 metadata\nPASS A mismatched native map or selected source cannot supply UI metadata\nPASS Cross-commit source receipts and different native binding are rejected\nPASS Aliases reject new dangling references and cycles, preserving exact base exceptions\nPASS Rush aliases keep exact source and copy family without creating TCG eligibility\nPASS New Rush rows without native type or Rush scope stay explicitly excluded\nPASS A later missing Rush passcode keeps its physical identity and first provenance unresolved\nPASS Source changes do not remove base or current physical identities\nPASS Packed scales, race and setcodes must match normalized native data\nPASS Unsafe object keys and malformed check times fail before output\nPASS Actual 1001 adds primary and Rush identities with independent technical pools\n{\"pass\":true,\"checks\":16,\"scope\":\"METADATA_PROJECTION_AND_REAL_CATALOGUE_CONSUMER\",\"nativeExecutionClaimed\":false}\n",
+  "stderr": "",
+  "scope": "NATIVE_SOURCE_METADATA_PROJECTION_AND_ACTUAL_CATALOGUE_CONSUMER_NOT_HTML_OR_CARD_EFFECT_EXECUTION",
+  "nativeExecutionClaimed": false,
+  "officialAvailabilityCertified": false,
+  "universalCertified": false
+}
