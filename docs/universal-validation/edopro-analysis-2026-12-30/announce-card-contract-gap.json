@@ -1,0 +1,22 @@
+{
+  "schema": "ygo-read-only-announce-card-contract-audit/v1",
+  "actualSearchCardPoolShape": "NUMBER_ARRAY",
+  "numericPool": {
+    "complete": false,
+    "unsupportedPrompt": {
+      "type": 142,
+      "reason": "invalid-prompt-or-options",
+      "detail": "cardPool contains an invalid card code"
+    },
+    "stopReasons": [
+      "unsupported-prompt"
+    ],
+    "choices": []
+  },
+  "structuredPool": {
+    "complete": true,
+    "unsupportedPrompt": false,
+    "choiceCount": 1
+  },
+  "scope": "Pure existing enumerator calls; no application changes or native engine execution"
+}

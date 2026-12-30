@@ -1,0 +1,161 @@
+{
+  "schema": "ygo-independent-edopro-analysis-review/v1",
+  "recordedAtUTC": "2026-12-30T02:12:24.406291+00:00",
+  "pass": true,
+  "reviewedDocument": "docs/AUDITORIA_UNIVERSAL_EDOPRO.md",
+  "reviewedDocumentSha256": "a246aee392f3faa670fc53fb45be6c5b6e6d3e155076530cf2097189494c3eed",
+  "reviewedSourceIndex": "docs/universal-validation/edopro-analysis-2026-12-30/source-index.json",
+  "reviewedSourceIndexSha256": "e099dcbe56e5df6b53d9a86ac1037733097eef5353c78d1f38e366ab17856680",
+  "scope": "READ_ONLY_APPLICATION_AND_PRIMARY_SOURCE_REVIEW_NOT_NATIVE_EXECUTION",
+  "checks": [
+    {
+      "id": "CORE_SOURCE_MATRIX",
+      "pass": true,
+      "evidence": "Recorded GitHub compare results are ahead105/17/1; all source headers API11.0."
+    },
+    {
+      "id": "BINARY_EQUIVALENCE_NOT_CLAIMED",
+      "pass": true,
+      "evidence": "Report correctly distinguishes source gitlinks from installed/updatable DLLs and runtime equivalence."
+    },
+    {
+      "id": "ACTIVE_CLIENT_AND_ARCHIVED_MIRROR",
+      "pass": true,
+      "evidence": "Saved repository metadata and mirror README point to edo9300/edopro."
+    },
+    {
+      "id": "OFFICIAL_AUTHORITY_SCOPE",
+      "pass": true,
+      "evidence": "Technical EDOPro reference and official construction/ruling authority remain distinct."
+    },
+    {
+      "id": "GENESYS_POINT_AND_POOL_RULES",
+      "pass": true,
+      "evidence": "Captured official Genesys content confirms combined-point eventcap, no Link/Pendulum, originalfield/no EMZ/Pendulum zones."
+    },
+    {
+      "id": "COMMON_CHARITY_PRINTING",
+      "pass": true,
+      "evidence": "Captured official FAQ requires actualCommon version, rather than merely existence of aCommon reprint."
+    },
+    {
+      "id": "TIME_TRAVEL_DIMENSIONS",
+      "pass": true,
+      "evidence": "Captured FAQ preserves firstturn draw/field from selectedformat while using currenttext/mechanics."
+    },
+    {
+      "id": "TIME_WIZARD_ERA_CONTEXT",
+      "pass": true,
+      "evidence": "Captured official FAQ uses rules/mechanics and pre-errata text corresponding to selectedera."
+    },
+    {
+      "id": "DECK_MASTER_SCOPE",
+      "pass": true,
+      "evidence": "Accessible officialpage is not incorrectly described as removed or currenttournament certification."
+    },
+    {
+      "id": "ANNOUNCE_PURE_REPRO_CLASSIFIED",
+      "pass": true,
+      "evidence": "Numericpool failure and structuredpool success match auditJSON; no nativefullpath success claimed."
+    },
+    {
+      "id": "POLICY_PROMPT_COUNTS",
+      "pass": true,
+      "evidence": "ActualD constants21 and M.ALLOWED set7 observed beforeimplementationwork."
+    },
+    {
+      "id": "RANKING_LEGALITY_DISTINCTION",
+      "pass": true,
+      "evidence": "S.rank compares nativeoutcome/counts/ATK/LP/damage; corpus is notdiscovery/optimality benchmark."
+    },
+    {
+      "id": "NO_FAKE_GLOBAL_PERCENT",
+      "pass": true,
+      "evidence": "Matrix counts and source/test counts are not converted into universalprogress."
+    },
+    {
+      "id": "NO_TOURNAMENT_BLOCKER",
+      "pass": true,
+      "evidence": "Accepted provisional competitive rating is retained."
+    },
+    {
+      "id": "OFFICIAL_BODIES_NOT_PUBLISHED",
+      "pass": true,
+      "evidence": "Published evidencefolder contains only6JSONsummary/receipt artifacts, notofficialHTML/PDFbodies."
+    },
+    {
+      "id": "RELEASE_HTML_UNCHANGED",
+      "pass": true,
+      "evidence": "Release37.7 bytehash remains exactly8e837cca...."
+    },
+    {
+      "id": "LOCAL_MARKDOWN_LINKS",
+      "pass": true,
+      "evidence": {
+        "missing": []
+      }
+    },
+    {
+      "id": "WINDBOT_PRIMARY_URI",
+      "pass": true,
+      "evidence": {
+        "capturedRepository": "ProjectIgnis/windbot",
+        "capturedHtmlURL": "https://github.com/ProjectIgnis/windbot",
+        "requiredURL": "https://github.com/ProjectIgnis/windbot"
+      }
+    },
+    {
+      "id": "PINNED_RELEASE_ANNOUNCE_CITATIONS",
+      "pass": true,
+      "evidence": "Thefourcriticalsourcecitationsarenowpinnedtorelease713ff0b, sotheauditremainsreadableaftertheparallelfix."
+    },
+    {
+      "id": "GENESYS_FIELD_WORDING_EXACT",
+      "pass": true,
+      "evidence": "Exactoriginalfield/noEMZ/noPendulumzoneconditionnowstated."
+    }
+  ],
+  "findings": [
+    {
+      "id": "REVIEW-T01",
+      "severity": "TRACEABILITY_RECOMMENDATION",
+      "issue": "The ANNOUNCE paragraph links mutablecurrentapp files while describing release37.7. They maychange during theparallelfix.",
+      "requestedFix": "Pinthese sourcecitations to releaseartifactcommit713ff0b6edab315b4fbd902be376ea8e5abda6cf or state sourcehashesexplicitly.",
+      "status": "RESOLVED",
+      "resolution": "Confirmedinthecurrentdocumentafterrootcorrection; sourcecitationspinnedandGenesysfieldwordingexplicit."
+    },
+    {
+      "id": "REVIEW-P01",
+      "severity": "WORDING_PRECISION_OPTIONAL",
+      "issue": "Genesys text describes a changein zoneusage but could state theexact originalfieldwithoutExtraMonster/Pendulumzones.",
+      "requestedFix": "Clarifyzonewording fromcapturedprimaryparagraph.",
+      "status": "RESOLVED",
+      "resolution": "Confirmedinthecurrentdocumentafterrootcorrection; sourcecitationspinnedandGenesysfieldwordingexplicit."
+    }
+  ],
+  "sourceFiles": {
+    ".cache/universal/analysis-edopro378/edopro-core-audit-summary.json": "dbb68a536ac65869217fef5544651b309ecdad9204e034ab5347409f8bc2a369",
+    ".cache/universal/analysis-edopro378/edopro-release-core-compare.json": "d38d324562d70ae86cc99c16e0d9245c72e400d916f18d470c23004fb040adf6",
+    ".cache/universal/analysis-edopro378/edopro-pinned-core-compare.json": "77b735d43fc77127cac86842390b586d7515119e9e8635c860814621dc794d15",
+    ".cache/universal/analysis-edopro378/core-compare-current.json": "5c51d46443d71a95c0bce3e45273cbf046352ebf58397e1ce70adb38301de7a7",
+    ".cache/universal/analysis-edopro378/windbot-repo.json": "a177f4136973a30ac651013fe1cab049b6c5fc04e46098bbaec9d9c7fc78bef3",
+    ".cache/universal/analysis-edopro378/windbot-readme.txt": "f0ae70167eb81533414ff30139d4557c555a2dbb11de4e5227a450c040d867c7",
+    ".cache/universal/analysis-edopro378/format-source-genesys.html": "62365b05ea853821e499d0b9af8071c00cf8bb19c1871e96bd30848c4bf17e13",
+    ".cache/universal/analysis-edopro378/format-source-common-charity.html": "30b63dff67ac4cabd8ca414685a8b6e38be9665413403bf1969e564756ac8e62",
+    ".cache/universal/analysis-edopro378/format-source-time-travel.html": "c0c484f3541c87f4081c013567e93ab6bbaa4e1cc4983a5c7b11a96ff59c9f49",
+    ".cache/universal/analysis-edopro378/format-source-time-wizard.html": "7d1dec27af2eaaa408ae50b39992db900e3ec95e347defa6fea42849e9fef1ac",
+    ".cache/universal/analysis-edopro378/format-source-deck-master-check.html": "713b8803e0701f5d736f014289f7ac7841f3a40e8c633c1cfb1ab1fda5ef6e0e",
+    ".cache/universal/analysis-edopro378/format-source-alternate-formats.html": "3874f2465ec4a8d4532fba4de2f919d9ba1694dea0a25b7de71feba3a68381b5"
+  },
+  "applicationModified": false,
+  "nativeEngineExecuted": false,
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "officialBodiesRepublished": false,
+  "resolvedPrimaryUriCorrection": {
+    "id": "REVIEW-W01",
+    "status": "RESOLVED",
+    "requiredURL": "https://github.com/ProjectIgnis/windbot",
+    "documentAndSourceIndexCorrect": true
+  },
+  "publicationBlockingFindings": []
+}

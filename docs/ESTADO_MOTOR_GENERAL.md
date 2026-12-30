@@ -13,6 +13,12 @@ número de scripts o una suite aprobada no sustituyen esa aceptación global.
 La puntuación competitiva permanece **provisional**, conforme a la decisión del
 usuario; no se exige un nuevo conjunto de resultados de torneo para continuar.
 
+La [auditoría posterior con fuentes EDOPro y Konami](AUDITORIA_UNIVERSAL_EDOPRO.md)
+concreta el trabajo necesario para cerrar el alcance universal. Mantiene
+identificado este HTML y separa los nuevos hallazgos de código/fuentes de las
+pruebas ejecutadas: detectar el contrato roto de `ANNOUNCE_CARD` no lo corrige,
+ni demuestra todavía una trayectoria nativa de declaración de carta.
+
 ## Archivo identificado y alcance de las pruebas
 
 El HTML de desarrollo 37.7 tiene SHA-256 `8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46`,

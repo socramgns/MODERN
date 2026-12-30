@@ -11,6 +11,13 @@ decisión aceptada por el usuario. No se exige obtener un nuevo conjunto de
 resultados de torneo para continuar el desarrollo ni se atribuyen tasas de
 victoria a los resultados actuales.
 
+La [auditoría con EDOPro como referencia técnica](AUDITORIA_UNIVERSAL_EDOPRO.md)
+del 30 de diciembre de 2026 concreta los bloqueos restantes. Identifica un fallo
+de contrato de `ANNOUNCE_CARD`, decisiones propias aún no cubiertas por las
+políticas, la consulta individual de materiales Xyz y la separación entre
+ejecución legal y calidad de las recomendaciones. Su reproducción del fallo es
+del enumerador; no añade una prueba nativa completa ni modifica el HTML 37.7.
+
 ## Cómo leer el estado
 
 - **Demostrado**: existe implementación y evidencia del comportamiento concreto
@@ -79,6 +86,14 @@ TCG Traditional, OCG, Master Duel, Duel Links Speed, Duel Links Rush, Rush Duel,
 Speed Duel, GOAT y Time Wizard. Las versiones, regiones y contextos admitidos
 deben quedar explícitos. Esta enumeración evita que una entrega TCG se etiquete
 como cierre de las otras variantes sin pruebas.
+
+El catálogo de diez opciones del programa no agota las modalidades de las fuentes
+oficiales consultadas. Genesys, Common Charity, Heart of the Underdog, Time Travel
+y Tag Dueling requieren una decisión explícita de alcance y perfiles propios;
+la página accesible de Deck Master necesita además contexto de vigencia/evento.
+La auditoría anterior conserva sus fuentes y las diferencias de puntos, impresión,
+reglas/textos históricos y equipos. Documentar estas modalidades no equivale a
+implementarlas ni cierra U14.
 
 El número de checks pasados, archivos Lua, cartas del catálogo o criterios de
 esta matriz **no mide porcentaje de esfuerzo restante ni cobertura de todas las

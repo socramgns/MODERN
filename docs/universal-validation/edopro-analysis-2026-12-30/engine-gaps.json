@@ -1,0 +1,319 @@
+{
+  "schema": "ygo-read-only-engine-gap-analysis/v1",
+  "recordedAtUTC": "2026-12-30T01:16:58.039853+00:00",
+  "repositoryHead": "47d5adbb48046515925124717ef65407cfc0d58b",
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "scope": "Staticsourceaudit plus one pure enumerator-contract reproduction. Noapplicationmodifications, no newnativeexecution, no globalpercentage.",
+  "existingHtmlEvidence": {
+    "browserSuites": 13,
+    "browserChecks": 313,
+    "doesNotProveUniversalCoverage": true
+  },
+  "roleOfEDOPro": "Motor legal/semántico de ejecución y referencia de mensajes/respuestas; el planificador, la utilidad, el conocimiento rival y la presentación son responsabilidades adicionales del analizador. Las reglas oficiales deben consultarse para discrepancias de normativa.",
+  "gaps": [
+    {
+      "id": "E01",
+      "priority": "P0",
+      "kind": "CONFIRMED_INTEGRATION_DEFECT",
+      "title": "Declaración de carta desconectada del contrato del enumerador",
+      "current": "Los tres planificadores construyen cardPool como números; ANNOUNCE_CARD142 espera objetos con code. La reproducción pura del enumerador falla con el formato real de búsqueda y acepta el formato estructurado.",
+      "references": [
+        {
+          "path": "src/app/universal-core-search.js",
+          "line": 92
+        },
+        {
+          "path": "src/app/universal-core-adversarial.js",
+          "line": 101
+        },
+        {
+          "path": "src/app/universal-observable-policy.js",
+          "line": 143
+        },
+        {
+          "path": "src/app/universal-core-decisions.js",
+          "line": 378
+        },
+        {
+          "path": "tests/universal_core_decisions.cjs",
+          "line": 165
+        }
+      ],
+      "evidence": "announce-card-contract-gap.json",
+      "closure": "Unificar contrato y metadatos, filtrar candidatos con semántica EDOPro contrastada, probar activación nativa real de Prohibition y un filtro como Lullaby/Mind Crush; comprobar alias/tokens/race uint64/setcodes y replay. Native acceptance y cobertura explícita deben conservarse.",
+      "scopeLimit": "Se reprodujo el contrato puro; no se ejecutó una trayectoria nativa nueva ni se afirma que todas las cartas de una baraja fallen."
+    },
+    {
+      "id": "E02",
+      "priority": "P0",
+      "kind": "CONFIRMED_CAPABILITY_LIMIT",
+      "title": "La política observable no cubre decisiones generales de costes, objetivos y materiales",
+      "current": "El planificador general reconoce21 tipos de prompt; el modo de política propia admite7:10,11,12,13,16,18,19. Otros prompts propios (opciones14, cartas15, tributos20, sumas23, contadores22, ordenaciones21/25, declaraciones) se marcan UNKNOWN.",
+      "references": [
+        {
+          "path": "src/app/universal-core-decisions.js",
+          "line": 21
+        },
+        {
+          "path": "src/app/universal-observable-policy.js",
+          "line": 8
+        },
+        {
+          "path": "src/app/universal-observable-policy.js",
+          "line": 57
+        },
+        {
+          "path": "src/app/universal-observable-policy.js",
+          "line": 83
+        },
+        {
+          "path": "src/app/universal-observable-policy.js",
+          "line": 99
+        }
+      ],
+      "closure": "Representación observable inequívoca de cada decisión soportada por el core, con selección de costes/objetivos/materiales y pruebas nativas de efectos concretos; exigir la misma decisión para el mismo conocimiento sin usar índices privados."
+    },
+    {
+      "id": "E03",
+      "priority": "P0",
+      "kind": "CONFIRMED_ANALYSIS_SCOPE_LIMIT",
+      "title": "Decisiones rivales y conocimiento oculto todavía son una evaluación finita",
+      "current": "El minimax exige ambas barajas/manos/órdenes y un turno propio. El modo sin información privada compara hasta5 tablas fijas sin memoria en hasta10 alternativas declaradas; no sintetiza estrategias ni representa toda la población rival.",
+      "references": [
+        {
+          "path": "src/app/universal-core-adversarial.js",
+          "line": 81
+        },
+        {
+          "path": "src/app/universal-core-adversarial.js",
+          "line": 88
+        },
+        {
+          "path": "src/app/universal-observable-policy.js",
+          "line": 122
+        },
+        {
+          "path": "src/app/universal-observable-policy.js",
+          "line": 126
+        }
+      ],
+      "closure": "Derivar políticas desde el deck, modelar memoria/revelaciones y estados de conocimiento, justificar escenarios o muestras rivales, ampliar horizontes relevantes y probar invariancia de decisiones ante información oculta."
+    },
+    {
+      "id": "E04",
+      "priority": "P0",
+      "kind": "CONFIRMED_RANKING_AND_EVIDENCE_LIMIT",
+      "title": "Ordenar resultados legales no acredita las cinco mejores jugadas útiles",
+      "current": "Sólo existen objetivos resources y damage. El ranking usa resultado nativo, conteos de mano/campo, ATK, LP y daño; interruptionsEstimated y winRateEstimated son false. No valora directamente negaciones, protección, bloqueos, recuperación, seguimiento o robustez de una construcción.",
+      "references": [
+        {
+          "path": "src/app/universal-core-search.js",
+          "line": 41
+        },
+        {
+          "path": "src/app/universal-core-search.js",
+          "line": 163
+        },
+        {
+          "path": "src/app/universal-core-search.js",
+          "line": 175
+        },
+        {
+          "path": "src/app/universal-deck-samples.js",
+          "line": 168
+        },
+        {
+          "path": "tests/fixtures/universal-corpus/README.md",
+          "line": 3
+        },
+        {
+          "path": "tests/fixtures/universal-corpus/README.md",
+          "line": 45
+        },
+        {
+          "path": "tests/universal_recommendation_oracle_native.mjs",
+          "line": 1
+        }
+      ],
+      "closure": "Definir objetivos medibles de tablero/OTK/ruptura/recursos y referencias nativas o expertas por baraja; demostrar que el buscador descubre líneas de referencia (no sólo ejecutar una trayectoria preseleccionada), medir diversidad y calidad de las5 recomendaciones. Puntuación competitiva provisional sigue aceptada; no exigir datos de torneo para continuar."
+    },
+    {
+      "id": "E05",
+      "priority": "P0",
+      "kind": "CONFIRMED_PERFORMANCE_SCOPE_LIMIT",
+      "title": "Exploración por repetición completa con límites, sin prueba global de optimalidad",
+      "current": "Cada nodo crea un duelo nuevo y reproduce historia y prefijo; no fusiona estados observados, decisión prudente porque queries no exponen todo el estado. Los límites incluyen hasta120s,10000nodos/cola y256respuestas. El caso Rush medido produce3líneas con120s y ninguna con60s.",
+      "references": [
+        {
+          "path": "src/app/universal-core-search.js",
+          "line": 30
+        },
+        {
+          "path": "src/app/universal-core-search.js",
+          "line": 248
+        },
+        {
+          "path": "src/app/universal-core-search.js",
+          "line": 270
+        },
+        {
+          "path": "src/app/universal-core-search.js",
+          "line": 277
+        },
+        {
+          "path": "src/app/universal-core-search.js",
+          "line": 338
+        },
+        {
+          "path": "docs/universal-validation/377/rush-continuation-ui-budget-diagnosis.json",
+          "line": 1
+        }
+      ],
+      "closure": "Corpus y presupuestos definidos por dispositivo con tiempos mediana/p95 y tasa de casos útiles; reducir reejecución sin perder Lua/RNG/usos/efectos pendientes (fork/checkpoint sólo con estado completo y pruebas de equivalencia). Mantener UNKNOWN y no prometer optimalidad ilimitada."
+    },
+    {
+      "id": "E06",
+      "priority": "P0",
+      "kind": "CONFIRMED_STATE_QUERY_LIMIT",
+      "title": "Consulta individual de materiales Xyz incompleta",
+      "current": "El wrapper conserva códigos ordenados de materiales del huésped; nativeDetailsAvailable:false y materialDetailsAvailable:false. No obtiene propietario/estado/historia individual de cada material.",
+      "references": [
+        {
+          "path": "src/app/universal-core-runtime.js",
+          "line": 12
+        },
+        {
+          "path": "src/app/universal-core-runtime.js",
+          "line": 359
+        }
+      ],
+      "closure": "Corregir y contrastar la consulta nativa de cada material con el core/cliente EDOPro fijados, incluyendo control/propiedad, adjuntar/desacoplar, cartas con efectos como material y replay sin UID inventado."
+    },
+    {
+      "id": "E07",
+      "priority": "P0",
+      "kind": "CONFIRMED_HISTORY_HORIZON_LIMIT",
+      "title": "Historial y horizonte tienen un contrato acotado",
+      "current": "La historia importable exige origen físico, pausa válida, máximo256respuestas/8MiB; no admite duelo terminado ni campo colocado arbitrariamente. La búsqueda normal permite1–3turnos propios; minimax/políticas1.",
+      "references": [
+        {
+          "path": "src/app/universal-core-history.js",
+          "line": 22
+        },
+        {
+          "path": "src/app/universal-core-history.js",
+          "line": 48
+        },
+        {
+          "path": "src/app/universal-core-scenario.js",
+          "line": 102
+        },
+        {
+          "path": "src/app/universal-core-search.js",
+          "line": 48
+        },
+        {
+          "path": "src/app/universal-core-adversarial.js",
+          "line": 88
+        },
+        {
+          "path": "src/app/universal-observable-policy.js",
+          "line": 126
+        }
+      ],
+      "closure": "Acordar y probar longitudes/horizontes representativos del producto, continuaciones y efectos diferidos. Ampliar almacenamiento/reproducción de historias sin inventar usos o restricciones. Los límites razonables documentados son admisibles; no basta con eliminarlos para reclamar universalidad."
+    },
+    {
+      "id": "E08",
+      "priority": "P1",
+      "kind": "CONFIRMED_VISUAL_SCOPE_LIMIT",
+      "title": "Reproducción fiel de pasos básicos, información visual todavía reducida",
+      "current": "La reproducción vuelve a ejecutar cada línea y usa snapshots nuevos. Las celdas muestran nombre/imagen y cantidad de materiales; el campo muestra conteos de mano/GY/destierro y LP. No representa directamente todos los valores actuales de ATK/DEF, contadores, estado negado/protección o cadena. El botón Reproducir recorre pasos cada1.2s; no hay codificación MP4.",
+      "references": [
+        {
+          "path": "src/app/reference-view.js",
+          "line": 134
+        },
+        {
+          "path": "src/app/reference-view.js",
+          "line": 148
+        },
+        {
+          "path": "src/app/reference-view.js",
+          "line": 177
+        },
+        {
+          "path": "src/app/reference-view.js",
+          "line": 203
+        }
+      ],
+      "closure": "Mostrar de forma accesible los cambios necesarios para comprender coste, objetivo, cadena, negación, modificaciones y materiales manteniendo geometría Alpha1285 y sin revelar datos rivales privados. MP4 sólo sería requisito adicional si el usuario exige archivo de vídeo; la reproducción interactiva actual sí es un visualizador."
+    },
+    {
+      "id": "E09",
+      "priority": "P1",
+      "kind": "CONFIRMED_SAMPLING_SCOPE_LIMIT",
+      "title": "Muestras reproducibles todavía no son estadísticas de toda la baraja",
+      "current": "Se generan1–10permutaciones físicas con semilla, entre ellas2/3/5/10en la interfaz. La cobertura declara representativeSampleProven:false, openingDistributionEnumerated:false, probabilityEstimate:null; algunos presupuestos pueden producir muestras desconocidas.",
+      "references": [
+        {
+          "path": "src/app/universal-deck-samples.js",
+          "line": 123
+        },
+        {
+          "path": "src/app/universal-deck-samples.js",
+          "line": 139
+        },
+        {
+          "path": "src/app/universal-deck-samples.js",
+          "line": 194
+        }
+      ],
+      "closure": "Si se ofrecen consistencia/probabilidades, definir distribución de manos/órdenes, muestreo o enumeración apropiada, tamaño de muestra, incertidumbre y tratamiento de búsquedas no resueltas; no contarlas como éxito ni fracaso de la baraja."
+    },
+    {
+      "id": "E10",
+      "priority": "P1",
+      "kind": "CONFIRMED_PROTOCOL_COMPATIBILITY_GATE",
+      "title": "El adaptador está fijado a una versión de protocolo",
+      "current": "Se reconocen21prompts y un conjunto fijo de mensajes. Los mensajes desconocidos, falta de prompt único, petición de deck no declarado y respuestas nativas rechazadas fallan explícitamente. Es un comportamiento seguro, no compatibilidad automática con cualquier core futuro.",
+      "references": [
+        {
+          "path": "src/app/universal-core-runtime.js",
+          "line": 17
+        },
+        {
+          "path": "src/app/universal-core-runtime.js",
+          "line": 383
+        },
+        {
+          "path": "src/app/universal-core-decisions.js",
+          "line": 399
+        },
+        {
+          "path": "src/vendor/ocgcore/source-receipt.json",
+          "line": 1
+        }
+      ],
+      "closure": "Matriz versionada de todos los mensajes/respuestas/opcodes del core EDOPro seleccionado y pruebas diferenciales por familias de prompts/cadenas/efectos; liberar core+SDK+scripts compatibles de manera reproducible. Rechazar explícitamente lo no admitido debe mantenerse."
+    }
+  ],
+  "sourceHashes": {
+    "docs/universal-validation/377/rush-continuation-ui-budget-diagnosis.json": "ba9eebce4544d650d205dbb4d456977e8c9e17f5a9fe629f4e533bf06a23c739",
+    "src/app/reference-view.js": "d6779d04def1be0481afa40630374c4c870a9a205a0cca33941e916947e4eb3a",
+    "src/app/universal-core-adversarial.js": "6e401233ef37fd54e1224e317d1c5ad0744491169411c76b8b02027d1ebd39ed",
+    "src/app/universal-core-decisions.js": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+    "src/app/universal-core-history.js": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4",
+    "src/app/universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+    "src/app/universal-core-scenario.js": "2e85b4b60c92d84cff6b76cac55096eba8930aeab136cd03d8a7042455db2e0e",
+    "src/app/universal-core-search.js": "b2bd78e0466f009ba7066010f459a39058a6561cde2bfa478fe367e001fb6747",
+    "src/app/universal-deck-samples.js": "79d092a66cce01519c376b4ef6228f3577851369c97c965088ec519fee7ffc1d",
+    "src/app/universal-observable-policy.js": "fe7cb5e4640622212bf2260cf11c125684d747f3ecf2a41f575bfb6f0b05ed1f",
+    "src/vendor/ocgcore/source-receipt.json": "af753584cec4dbc8a1269ffa4bdec4d68fbdd0bac484198e8bea3c28b45a60a2",
+    "tests/fixtures/universal-corpus/README.md": "44516e83623373061611b74b3d36447cdbc03d8a1e61aee444113df75e7b3eaf",
+    "tests/universal_core_decisions.cjs": "961bbe25722251b9cac3b2f36512c3c14003540b00c547dbb251cf39f7c3e8de",
+    "tests/universal_recommendation_oracle_native.mjs": "dd65abf32d9d093063e0c0b601b6aefbe0ba7bd3765b0dead44640427fac606e"
+  },
+  "newNativeEngineExecution": false,
+  "applicationModified": false
+}

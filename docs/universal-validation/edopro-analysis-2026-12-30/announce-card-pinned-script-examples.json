@@ -1,0 +1,110 @@
+[
+  {
+    "passcode": 43711255,
+    "path": "official/c43711255.lua",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "sha256": "51faa3b75a1b4bb34302bd6532d5dd8131f544788a9d746578f256c100875680",
+    "sourceURL": "https://github.com/ProjectIgnis/CardScripts/blob/9351f16e30d5eb55787a864dcbb91707b556624e/official/c43711255.lua",
+    "lines": [
+      {
+        "line": 1,
+        "text": "--\u7981\u6b62\u4ee4"
+      },
+      {
+        "line": 2,
+        "text": "--Prohibition"
+      },
+      {
+        "line": 3,
+        "text": "local s,id=GetID()"
+      },
+      {
+        "line": 30,
+        "text": "\tlocal ac=Duel.AnnounceCard(tp)"
+      }
+    ]
+  },
+  {
+    "passcode": 38723936,
+    "path": "official/c38723936.lua",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "sha256": "6f59c859e16277cd51c65a6ee2bd53a2d1e7e9a99e3176fffa4b842abb113636",
+    "sourceURL": "https://github.com/ProjectIgnis/CardScripts/blob/9351f16e30d5eb55787a864dcbb91707b556624e/official/c38723936.lua",
+    "lines": [
+      {
+        "line": 1,
+        "text": "--\u30af\u30a4\u30ba"
+      },
+      {
+        "line": 2,
+        "text": "--Question"
+      },
+      {
+        "line": 3,
+        "text": "local s,id=GetID()"
+      },
+      {
+        "line": 30,
+        "text": "\tlocal ac=Duel.AnnounceCard(1-tp,TYPE_MONSTER)"
+      }
+    ]
+  },
+  {
+    "passcode": 39238953,
+    "path": "official/c39238953.lua",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "sha256": "2784e65594b3c2de12884206af92ec289555e70fe127df268fabe14f748d8a61",
+    "sourceURL": "https://github.com/ProjectIgnis/CardScripts/blob/9351f16e30d5eb55787a864dcbb91707b556624e/official/c39238953.lua",
+    "lines": [
+      {
+        "line": 1,
+        "text": "--\u5929\u58f0\u306e\u670d\u5f93"
+      },
+      {
+        "line": 2,
+        "text": "--Lullaby of Obedience"
+      },
+      {
+        "line": 3,
+        "text": "local s,id=GetID()"
+      },
+      {
+        "line": 19,
+        "text": "\ts.announce_filter={TYPE_MONSTER,OPCODE_ISTYPE,TYPE_EXTRA,OPCODE_ISTYPE,OPCODE_NOT,OPCODE_AND}"
+      },
+      {
+        "line": 20,
+        "text": "\tlocal ac=Duel.AnnounceCard(tp,s.announce_filter)"
+      }
+    ]
+  },
+  {
+    "passcode": 15800838,
+    "path": "official/c15800838.lua",
+    "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+    "sha256": "0766fdf4ea47ffeae1bd150bf76265fbb6fd3cc03bcea742e51aacdc2a8e6804",
+    "sourceURL": "https://github.com/ProjectIgnis/CardScripts/blob/9351f16e30d5eb55787a864dcbb91707b556624e/official/c15800838.lua",
+    "lines": [
+      {
+        "line": 1,
+        "text": "--\u30de\u30a4\u30f3\u30c9\u30af\u30e9\u30c3\u30b7\u30e5"
+      },
+      {
+        "line": 2,
+        "text": "--Mind Crush"
+      },
+      {
+        "line": 3,
+        "text": "local s,id=GetID()"
+      },
+      {
+        "line": 19,
+        "text": "\ts.announce_filter={TYPE_EXTRA,OPCODE_ISTYPE,TYPE_MONSTER,OPCODE_ISTYPE,OPCODE_AND,OPCODE_NOT}"
+      },
+      {
+        "line": 20,
+        "text": "\tlocal ac=Duel.AnnounceCard(tp,s.announce_filter)"
+      }
+    ]
+  }
+]

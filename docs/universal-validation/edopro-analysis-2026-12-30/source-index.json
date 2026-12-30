@@ -1,0 +1,550 @@
+{
+  "schema": "ygo-primary-source-analysis-index/v1",
+  "recordedAtUTC": "2026-12-30T02:06:05.896040+00:00",
+  "scope": "SPECIFIC_PRIMARY_DOCUMENTS_AND_SOURCE_CODE_NOT_ALL_RULINGS_OR_COMPLETE_CARD_POOLS",
+  "applicationHtmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "applicationCodeModified": false,
+  "newFullNativeExecutions": false,
+  "pureEnumeratorContractReproduction": true,
+  "officialHttpReceipts": [
+    {
+      "id": "tcg-rulebook",
+      "requestedURL": "https://www.yugioh-card.com/en/rulebook/",
+      "resolvedURL": "https://www.yugioh-card.com/en/rulebook/",
+      "recordedAtUTC": "2026-12-30T01:12:47.893398+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 28154,
+      "sha256": "dfaeabebaaa7fed506f350e6cac043c96b91cde6b5c68e21c5042dd7da4bff8d",
+      "title": "Rulebook &#038; Beginner&#8217;s Guide &#8211; Yu-Gi-Oh! TRADING CARD GAME"
+    },
+    {
+      "id": "tcg-limited",
+      "requestedURL": "https://www.yugioh-card.com/en/limited/",
+      "resolvedURL": "https://www.yugioh-card.com/en/limited/",
+      "recordedAtUTC": "2026-12-30T01:12:47.894361+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 26244,
+      "sha256": "322eb27d081f2055580ff3d4f99e17acbf592cdbe7d82bc3c363a87cb0b28a17",
+      "title": "Deck Construction Rules &#8211; Yu-Gi-Oh! TRADING CARD GAME"
+    },
+    {
+      "id": "official-card-db",
+      "requestedURL": "https://www.db.yugioh-card.com/yugiohdb/?request_locale=en",
+      "resolvedURL": "https://www.db.yugioh-card.com/yugiohdb/?request_locale=en",
+      "recordedAtUTC": "2026-12-30T01:12:47.896181+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html;charset=UTF-8",
+      "bytes": 80742,
+      "sha256": "92dbbcfabf6f2f2939110f82fa0d149209be575b16e73dbee2568df91eadf115",
+      "title": "Yu-Gi-Oh! Neuron(TRADING CARD GAME CARD DATABASE)"
+    },
+    {
+      "id": "speed",
+      "requestedURL": "https://www.yugioh-card.com/en/speedduel/",
+      "resolvedURL": "https://www.yugioh-card.com/en/speedduel/",
+      "recordedAtUTC": "2026-12-30T01:12:47.897052+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 28168,
+      "sha256": "ea40598ea307ebd927527beda3fb52d011710e930f59be7ce66e228ae6b52ec7",
+      "title": "Speed Duel &#8211; Yu-Gi-Oh! TRADING CARD GAME"
+    },
+    {
+      "id": "time-wizard",
+      "requestedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/time-wizard/",
+      "resolvedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/time-wizard/",
+      "recordedAtUTC": "2026-12-30T01:12:48.568188+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 30124,
+      "sha256": "7d1dec27af2eaaa408ae50b39992db900e3ec95e347defa6fea42849e9fef1ac",
+      "title": "North America Time Wizard FAQ &#8211; Yu-Gi-Oh! TRADING CARD GAME"
+    },
+    {
+      "id": "rush-howto",
+      "requestedURL": "https://www.konami.com/yugioh/rushduel/howto/",
+      "resolvedURL": "https://www.konami.com/yugioh/rushduel/howto/",
+      "recordedAtUTC": "2026-12-30T01:12:48.718805+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 142746,
+      "sha256": "12fafb03f84c173bc3caf444f629bb5072c7b10c32c9de8a76db3ad94b054ba9",
+      "title": "あそび方 - 遊戯王ラッシュデュエル"
+    },
+    {
+      "id": "rush-limits",
+      "requestedURL": "https://www.konami.com/yugioh/rushduel/limitregulation/",
+      "recordedAtUTC": "2026-12-30T01:12:48.729891+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 404,
+      "error": "HTTP_ERROR"
+    },
+    {
+      "id": "rush-db",
+      "requestedURL": "https://www.db.yugioh-card.com/rushdb/?request_locale=ja",
+      "resolvedURL": "https://www.db.yugioh-card.com/rushdb/?request_locale=ja",
+      "recordedAtUTC": "2026-12-30T01:12:48.900695+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html;charset=UTF-8",
+      "bytes": 98162,
+      "sha256": "a10ec22df6573cab5e5516a2d8fd732e52b4dc70b716824a07d7840ec9e0a048",
+      "title": "遊戯王ニューロン(ラッシュデュエル カードデータベース)"
+    },
+    {
+      "id": "master-duel",
+      "requestedURL": "https://www.konami.com/yugioh/masterduel/us/en/",
+      "resolvedURL": "https://www.konami.com/yugioh/masterduel/us/en/",
+      "recordedAtUTC": "2026-12-30T01:12:48.951270+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 22875,
+      "sha256": "818db135ec6915bda06e5b984c351fb341f9cc362e279256106ef8ea1fadb331",
+      "title": "Yu-Gi-Oh! Master Duel"
+    },
+    {
+      "id": "duel-links",
+      "requestedURL": "https://www.konami.com/yugioh/duel_links/en/",
+      "resolvedURL": "https://www.konami.com/yugioh/duel_links/en/",
+      "recordedAtUTC": "2026-12-30T01:12:49.267375+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 16577,
+      "sha256": "36c2c69e9b402a617384b6bfda487f0338c53d4257ac08ae5fe1827f96b76895",
+      "title": "Yu-Gi-Oh! DUEL LINKS"
+    },
+    {
+      "id": "ocg-howto",
+      "requestedURL": "https://www.yugioh-card.com/japan/howto/",
+      "resolvedURL": "https://www.yugioh-card.com/japan/howto/",
+      "recordedAtUTC": "2026-12-30T01:12:49.439065+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 34782,
+      "sha256": "5ab0843fd39044efdc92a5eabbca1bbc12e8604e8f1a4140508cc46f87e82ff9",
+      "title": "あそびかた | 遊戯王OCGデュエルモンスターズ"
+    },
+    {
+      "id": "ocg-limits",
+      "requestedURL": "https://www.yugioh-card.com/japan/event/limitregulation/",
+      "resolvedURL": "https://www.yugioh-card.com/japan/event/limitregulation/",
+      "recordedAtUTC": "2026-12-30T01:12:49.441655+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 35162,
+      "sha256": "1c5a6428fea5e5ea3b169f652305ee405251e2471425f01b96b4fb255ac22d7d",
+      "title": "リミットレギュレーション (禁止・制限・準制限カード) | イベント・大会 | 遊戯王OCGデュエルモンスターズ"
+    },
+    {
+      "id": "common-charity",
+      "requestedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/common-charity/",
+      "resolvedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/common-charity/",
+      "recordedAtUTC": "2026-12-30T01:16:13.784399+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 26299,
+      "sha256": "30b63dff67ac4cabd8ca414685a8b6e38be9665413403bf1969e564756ac8e62"
+    },
+    {
+      "id": "heart-underdog",
+      "requestedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/heart-of-the-underdog/",
+      "resolvedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/heart-of-the-underdog/",
+      "recordedAtUTC": "2026-12-30T01:16:13.785518+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 26437,
+      "sha256": "5fb2285210575dbf83558f210290614f9c6536cbb10d1740328ce4918d3c03a4"
+    },
+    {
+      "id": "tag",
+      "requestedURL": "https://www.yugioh-card.com/en/play/tagduel/",
+      "resolvedURL": "https://www.yugioh-card.com/en/play/tagduel/",
+      "recordedAtUTC": "2026-12-30T01:16:13.786377+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 47788,
+      "sha256": "d8f899199d0533a575101e5b5d73535ed6926acba0579488f4ac0d95cdbd234f"
+    },
+    {
+      "id": "time-travel",
+      "requestedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/time-travel/",
+      "resolvedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/time-travel/",
+      "recordedAtUTC": "2026-12-30T01:16:13.787512+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 29768,
+      "sha256": "c0c484f3541c87f4081c013567e93ab6bbaa4e1cc4983a5c7b11a96ff59c9f49"
+    },
+    {
+      "id": "deck-master-check",
+      "requestedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/deck-master/",
+      "resolvedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/deck-master/",
+      "recordedAtUTC": "2026-12-30T01:16:14.053944+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 28259,
+      "sha256": "713b8803e0701f5d736f014289f7ac7841f3a40e8c633c1cfb1ab1fda5ef6e0e"
+    },
+    {
+      "id": "rush-limits-correct",
+      "requestedURL": "https://www.konami.com/yugioh/rushduel/howto/limitregulation/",
+      "resolvedURL": "https://www.konami.com/yugioh/rushduel/howto/limitregulation/",
+      "recordedAtUTC": "2026-12-30T01:14:05.744688+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 90184,
+      "sha256": "5ce295a962aa6d581a6970a2f569fb853b377b1474a17b4d582b5457e803c911"
+    },
+    {
+      "id": "genesys",
+      "requestedURL": "https://www.yugioh-card.com/en/genesys/",
+      "resolvedURL": "https://www.yugioh-card.com/en/genesys/",
+      "recordedAtUTC": "2026-12-30T01:14:05.745578+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 113693,
+      "sha256": "62365b05ea853821e499d0b9af8071c00cf8bb19c1871e96bd30848c4bf17e13"
+    },
+    {
+      "id": "duel-links-guide",
+      "requestedURL": "https://www.konami.com/yugioh/duel_links/en/guide/",
+      "resolvedURL": "https://www.konami.com/yugioh/duel_links/en/guide/",
+      "recordedAtUTC": "2026-12-30T01:14:05.748318+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 15423,
+      "sha256": "22bfccbe48b4a35b34d28fcdac6d108252757874e32df6956425032132f33d4b"
+    },
+    {
+      "id": "speed-guide",
+      "requestedURL": "https://www.yugioh-card.com/en/downloads/rulebook/Speed_Duel_Guide_EN.pdf",
+      "resolvedURL": "https://img.yugioh-card.com/en/downloads/rulebook/Speed_Duel_Guide_EN.pdf",
+      "recordedAtUTC": "2026-12-30T01:14:05.750188+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 6391872,
+      "sha256": "ebbebc258e6190447db0c853df90b4fb95854d7386a89f568725e4b6258e5d31"
+    },
+    {
+      "id": "speed-policy",
+      "requestedURL": "https://www.yugioh-card.com/en/downloads/penalty_guide/Speed_Duel_Addendum-Official_KDE-US_YGO_TCG_Policy.pdf",
+      "resolvedURL": "https://img.yugioh-card.com/en/downloads/penalty_guide/Speed_Duel_Addendum-Official_KDE-US_YGO_TCG_Policy.pdf",
+      "recordedAtUTC": "2026-12-30T01:14:06.300764+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 857354,
+      "sha256": "873812cb0333101e2ad1ccb4c863a4e7159e7d77582926f557c3592f57daf2d1"
+    },
+    {
+      "id": "tcg-rules-update",
+      "requestedURL": "https://www.yugioh-card.com/en/play/2021_rules_update/",
+      "resolvedURL": "https://www.yugioh-card.com/en/play/2021_rules_update/",
+      "recordedAtUTC": "2026-12-30T01:14:06.349046+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 26869,
+      "sha256": "6a11bdbbbc536cf67aae46524c0eeb6d176cd7f60a4e9ca0668a3987d0367cf5"
+    },
+    {
+      "id": "tcg-list-current",
+      "requestedURL": "https://www.yugioh-card.com/en/limited/list_2026-10-19/",
+      "resolvedURL": "https://www.yugioh-card.com/en/limited/list_2026-10-19/",
+      "recordedAtUTC": "2026-12-30T01:14:06.499900+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 69012,
+      "sha256": "e21c0291ddc5959f3365c3361228f299850374c64cf49c9deef6ed6e4f68e777"
+    },
+    {
+      "resolvedURL": "https://www.yugioh-card.com/en/play/alternate_format_tournaments/",
+      "recordedAtUTC": "2026-12-30T01:15:29.892801+00:00",
+      "tlsVerificationDisabled": false,
+      "status": 200,
+      "bytes": 27535,
+      "sha256": "3874f2465ec4a8d4532fba4de2f919d9ba1694dea0a25b7de71feba3a68381b5"
+    }
+  ],
+  "technicalSourceRepositories": [
+    "https://github.com/edo9300/edopro",
+    "https://github.com/edo9300/ygopro-core",
+    "https://github.com/ProjectIgnis/CardScripts",
+    "https://github.com/ProjectIgnis/BabelCDB",
+    "https://github.com/n1xx1/ocgcore-wasm",
+    "https://github.com/ProjectIgnis/windbot"
+  ],
+  "officialDocumentBodiesRepublished": false,
+  "technicalVersionEvidence": "edopro-version-audit.json",
+  "findingsEvidence": "engine-gaps.json",
+  "enumeratorContractEvidence": "announce-card-contract-gap.json",
+  "scriptExamples": "announce-card-feed1007-script-examples.json",
+  "originalLocalSourceFiles": [
+    {
+      "path": "ProjectIgnis-BabelCDB-repository.json",
+      "bytes": 290,
+      "sha256": "c9bae0d92015edc25e1a9bf24f19467dc5216037a05abcbcaf1379b7c9cd411c"
+    },
+    {
+      "path": "ProjectIgnis-CardScripts-repository.json",
+      "bytes": 330,
+      "sha256": "67dd5586f62d7653b21303c197c01c2adb98014b02a0c766f48a1db41165903f"
+    },
+    {
+      "path": "ProjectIgnis-EDOPro-repository.json",
+      "bytes": 301,
+      "sha256": "d51ddfd533cd555a9541dc2dcd953603a88678b1370100c9c4ce1f02b890a92d"
+    },
+    {
+      "path": "babel-readme.json",
+      "bytes": 6723,
+      "sha256": "9f5dfb3e1bd8e39b284693d737e1eecdd9759a0e5d0df8687bacbcea014f6f69"
+    },
+    {
+      "path": "babel-readme.txt",
+      "bytes": 4248,
+      "sha256": "dcb692eb565ce970f21ff4fb424f9370b52d8dd72edf107437a69289a5fb2b4a"
+    },
+    {
+      "path": "cardscripts-readme.json",
+      "bytes": 5546,
+      "sha256": "5f1ffcf1d24b7a413271bb9d437e9b802b4800470c2a6637237130165cac1e6f"
+    },
+    {
+      "path": "cardscripts-readme.txt",
+      "bytes": 3378,
+      "sha256": "1d4e312497360c3c4f193013720026bf6fe8a9a46fa5b61b3022c55bd08ac428"
+    },
+    {
+      "path": "core-compare-current.json",
+      "bytes": 13845,
+      "sha256": "5c51d46443d71a95c0bce3e45273cbf046352ebf58397e1ce70adb38301de7a7"
+    },
+    {
+      "path": "core-current-constants.json",
+      "bytes": 23613,
+      "sha256": "9ad1de38c3a106acf83a6e8deb6773e5ebc49d3d4112484f51ec46134d83c4cb"
+    },
+    {
+      "path": "core-current-constants.txt",
+      "bytes": 16345,
+      "sha256": "0e325485f496e3e48b744ee30ee3e5bb748a742f5f2bfa7c3048b9382b137188"
+    },
+    {
+      "path": "core-current-ocgapi.json",
+      "bytes": 15087,
+      "sha256": "f7d89ec341384e2206ff1da552266f36253b24282dfa9eafae1f960e94b9888b"
+    },
+    {
+      "path": "core-current-ocgapi.txt",
+      "bytes": 10199,
+      "sha256": "df86a7de6a8b18ca1746ded40f86e560a2635816c3c35f2d3c2cd614a30f9f12"
+    },
+    {
+      "path": "core-current-types.json",
+      "bytes": 4356,
+      "sha256": "bec41046ab299ac2d4bd7c5063bc3b4b23fcd2b3a2e7949ff0d111f075f2feee"
+    },
+    {
+      "path": "core-current-types.txt",
+      "bytes": 2389,
+      "sha256": "31b83b359f9b9fe9d7c09288b6b9370ca1ba78cf9fa8573971c4385be3fb7775"
+    },
+    {
+      "path": "core-head.json",
+      "bytes": 5097,
+      "sha256": "f309da5d9829bdd15f89ac55792337269bb958ebe0274df55ab9cea29c0e85d5"
+    },
+    {
+      "path": "core-release-vs-shipped.json",
+      "bytes": 193590,
+      "sha256": "89e4c8cde790e7c0e2c79e6f5097d01bd0a3fe91d9b1320ff8673b7c0d77d903"
+    },
+    {
+      "path": "edo9300-ygopro-core-repository.json",
+      "bytes": 228,
+      "sha256": "297504fec43a5152b3e44d2e63037a9308e61df327a6e054468370104ea1aac2"
+    },
+    {
+      "path": "edopro-client-api-current.txt",
+      "bytes": 2314,
+      "sha256": "8ef3b38527743ba42a088d0fb48c7806d835d7d12e06d7b32fccbeb42e493af9"
+    },
+    {
+      "path": "edopro-core-functions.json",
+      "bytes": 2742,
+      "sha256": "7d6e9df3d94ce1dbc700057c787a1ce7f5453f04406449b57e2395c7e1873a44"
+    },
+    {
+      "path": "edopro-core-functions.txt",
+      "bytes": 1177,
+      "sha256": "b85f7ff6b8655257cfb6f09d8ef32b2d1a91e3ce4bc2267645ddc4c60a2c5707"
+    },
+    {
+      "path": "edopro-core-gitlink.json",
+      "bytes": 951,
+      "sha256": "3b8d85cbe4a21e8b5c72945b6f2bf4efbb43ed00991f5dade1059b214a87f39f"
+    },
+    {
+      "path": "edopro-core-utils.json",
+      "bytes": 18062,
+      "sha256": "db5f296b0feb4c4a2c05c1a8e6dc0cdc7afb4c1c8ef50ec2b2cb609a98ae7b5d"
+    },
+    {
+      "path": "edopro-core-utils.txt",
+      "bytes": 12333,
+      "sha256": "a2c1d78fded3d6dd9900805b4b7df98b6e4691032408508e37bceb1e78d921ee"
+    },
+    {
+      "path": "edopro-gframe.json",
+      "bytes": 147456,
+      "sha256": "60a1ea4c12128b3b5c2921a2ec3bd103d9b5b030938b5b794691dc816ec0f398"
+    },
+    {
+      "path": "edopro-gitmodules.json",
+      "bytes": 1127,
+      "sha256": "71028269cb44acfe3d4a0afbf4104e9357b8dd20b4c84c3dfef7a453c16c576f"
+    },
+    {
+      "path": "edopro-gitmodules.txt",
+      "bytes": 212,
+      "sha256": "de72e5391ff25ef0e24dd7f75a9fa254e3022656512b1f99dfcb0cf2c4011f67"
+    },
+    {
+      "path": "edopro-head.json",
+      "bytes": 6331,
+      "sha256": "068e989178e42099ff0ca82adf55367d0887f5565059e18e91e7caf370bfcd2e"
+    },
+    {
+      "path": "edopro-latest-release.json",
+      "bytes": 3779,
+      "sha256": "35dec996ba8244645a95f5c5f35ea7641a81dcb7549daa2242157a834a1716e4"
+    },
+    {
+      "path": "edopro-main-repo.json",
+      "bytes": 5599,
+      "sha256": "ec6c9898ff79e3ef609b12a77eb3cbb04e89394d83293027a7ee71f5cf0a4e34"
+    },
+    {
+      "path": "edopro-mirror-readme.json",
+      "bytes": 903,
+      "sha256": "056a5357e38b30484bad36654f05cefa4709077de86a5b6c6983bce93419f14a"
+    },
+    {
+      "path": "edopro-mirror-readme.md",
+      "bytes": 34,
+      "sha256": "ce4995279347b6d46139bcf47df29c2b8eddd95461a7d38f7f18660554480175"
+    },
+    {
+      "path": "edopro-pinned-core-compare.json",
+      "bytes": 189360,
+      "sha256": "77b735d43fc77127cac86842390b586d7515119e9e8635c860814621dc794d15"
+    },
+    {
+      "path": "edopro-pinned-core-types.json",
+      "bytes": 4356,
+      "sha256": "2efdb4b76be9a93bff1e3b5f2b45c04cecd97b6d6791d969c3d1e453a0ccdb8c"
+    },
+    {
+      "path": "edopro-pinned-core-types.txt",
+      "bytes": 2389,
+      "sha256": "31b83b359f9b9fe9d7c09288b6b9370ca1ba78cf9fa8573971c4385be3fb7775"
+    },
+    {
+      "path": "edopro-readme.json",
+      "bytes": 4244,
+      "sha256": "c0cec03d6a360038332620aeeae104af0a673e68fff301a89a6bd0e2604fd47b"
+    },
+    {
+      "path": "edopro-readme.txt",
+      "bytes": 2483,
+      "sha256": "b9d80a37cfcea33835c19899373a635bd1e340448260d6d03fe4a0ed590cdef3"
+    },
+    {
+      "path": "edopro-release-commit.json",
+      "bytes": 4969,
+      "sha256": "2b4710af48dd6ee7abd6ca4c84b08b67697f20c01ca0076b285f4c64095d840d"
+    },
+    {
+      "path": "edopro-release-core-compare.json",
+      "bytes": 778670,
+      "sha256": "d38d324562d70ae86cc99c16e0d9245c72e400d916f18d470c23004fb040adf6"
+    },
+    {
+      "path": "edopro-release-core-types.json",
+      "bytes": 4252,
+      "sha256": "6f59e51728f20550c68260e8bc0b90851cd98999c1e8a4cd9b9f26cf9e768683"
+    },
+    {
+      "path": "edopro-release-core-types.txt",
+      "bytes": 2314,
+      "sha256": "8ef3b38527743ba42a088d0fb48c7806d835d7d12e06d7b32fccbeb42e493af9"
+    },
+    {
+      "path": "edopro-release-gitmodules.txt",
+      "bytes": 88,
+      "sha256": "aed7d7bf12c6395ce46ec0f523dee88f052d89f6923cedc4073808b86e920b88"
+    },
+    {
+      "path": "edopro-release-tree.json",
+      "bytes": 104306,
+      "sha256": "028f9c5708ce0f238cae6ea393ddf18f3031dbc4b7bfa52cc8fa9cda8726c76a"
+    },
+    {
+      "path": "edopro-root.json",
+      "bytes": 18655,
+      "sha256": "cd1860fdff52b02d136954cd824257729e88511858e2e7d34487118a15fb9707"
+    },
+    {
+      "path": "edopro-tree.json",
+      "bytes": 112257,
+      "sha256": "f581f9406e789b2e15d5780770c33088e6cea6782167656e29b15d4c96c51db7"
+    },
+    {
+      "path": "edopro-windbot.json",
+      "bytes": 8768,
+      "sha256": "50d11e47045e6ce5c117447f0b4fca59d2895bdec7bb2a1c264c20ff5be91c69"
+    },
+    {
+      "path": "edopro-windbot.txt",
+      "bytes": 5603,
+      "sha256": "7be535524ec58c8caf9bdb94138c8abf5d44e238c6d49b146b2cf786075612c4"
+    },
+    {
+      "path": "n1xx1-ocgcore-wasm-repository.json",
+      "bytes": 235,
+      "sha256": "3f5c4cf7e58d5aac137b8801b7626306ebf6456ded3a7512407a17c9aafbf97b"
+    },
+    {
+      "path": "windbot-readme.json",
+      "bytes": 6240,
+      "sha256": "9db574224337b72b0b6ca5356d34a86f87ad56a6a10bd1cddee40f85a4ae7149"
+    },
+    {
+      "path": "windbot-readme.txt",
+      "bytes": 3902,
+      "sha256": "f0ae70167eb81533414ff30139d4557c555a2dbb11de4e5227a450c040d867c7"
+    },
+    {
+      "path": "windbot-repo.json",
+      "bytes": 18401,
+      "sha256": "a177f4136973a30ac651013fe1cab049b6c5fc04e46098bbaec9d9c7fc78bef3"
+    },
+    {
+      "path": "wrapper-head.json",
+      "bytes": 4470,
+      "sha256": "022f3f28ecdde861cfe451fbe7a3bcb725e44be1edd314ab15afa8a794ba493e"
+    }
+  ],
+  "universalCertified": false
+}
