@@ -1,0 +1,18 @@
+{
+  "schema": "ygo-development-html-remote-download/v1",
+  "pass": true,
+  "repository": "socramgns/MODERN",
+  "branch": "desarrollo/analizador-universal",
+  "artifactCommit": "713ff0b6edab315b4fbd902be376ea8e5abda6cf",
+  "downloadURL": "https://raw.githubusercontent.com/socramgns/MODERN/713ff0b6edab315b4fbd902be376ea8e5abda6cf/Analizador_YuGiOh.html",
+  "httpStatus": 200,
+  "contentType": "text/plain; charset=utf-8",
+  "contentDisposition": null,
+  "htmlBytes": 32388593,
+  "htmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "tlsVerificationDisabled": false,
+  "verifiedAgainst": "377/html-development-receipt.json",
+  "fileModeVerified": false,
+  "universalCertified": false,
+  "recordedAtUTC": "2026-12-30T00:52:24.879286+00:00"
+}
