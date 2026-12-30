@@ -1,0 +1,73 @@
+{
+  "schema": "ygo-browser-child-exact-input-bindings/v1",
+  "pass": true,
+  "createdAtUTC": "2026-12-30T07:48:08.900414+00:00",
+  "html": "dist/Analizador_YuGiOh_Desarrollo_378_candidate.html",
+  "htmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+  "reports": [
+    {
+      "report": ".cache/universal/378/announce-browser-report.json",
+      "reportSha256": "7141f4a93e14e71f9861615888487135974955450eccfcbbd10a61d3fe7d6ad3",
+      "pass": true,
+      "checks": 24,
+      "input": ".cache/universal/378/fixtures/announce-native-browser-input.json",
+      "inputSha256": "d4b9828a8f4601856cbe50de39ff0fe0379939248d496fad45b2737d79bb5310",
+      "inputScope": "Fresh Node declarations and authentic before-142 histories",
+      "inputRecordedField": "fixtureSha256"
+    },
+    {
+      "report": ".cache/universal/378/speed-rush-browser-report.json",
+      "reportSha256": "3461b091dd4c7ccac22ca0120a404674729ed85c2576aaeef977c984dfe9ea74",
+      "pass": true,
+      "checks": 50,
+      "input": ".cache/universal/378/fixtures/speed-rush-native-browser-input.json",
+      "inputSha256": "799781a70027791b075a415180206f99bd9751d58424fcb718e4b459e95b4eeb",
+      "inputScope": "Historical native fixture reconstructed by current packaged browser",
+      "inputRecordedField": "fixtureSha256"
+    },
+    {
+      "report": ".cache/universal/378/observable-policy-browser-report.json",
+      "reportSha256": "b951bc2397255af7b66d1b956365c1da8f25a9c6aa8875e706c2ffde1baff887",
+      "pass": true,
+      "checks": 30,
+      "input": ".cache/universal/378/fixtures/observable-policy-native-browser-input.json",
+      "inputSha256": "b5061ec03204f7bff8e173ded37a07c494ceffdb4cade8bff5779b337c9e5c40",
+      "inputScope": "Historical native fixture reconstructed by current packaged browser",
+      "inputRecordedField": "fixtureSha256"
+    },
+    {
+      "report": ".cache/universal/378/adversarial-browser-report.json",
+      "reportSha256": "cad436a485bd8e057e3b36b92e1f6296f15f5fffd27f1cefe5a3b1a30bbc1bb2",
+      "pass": true,
+      "checks": 20,
+      "input": ".cache/universal/378/fixtures/adversarial-native-browser-input.json",
+      "inputSha256": "20df38e314e80786dcfb503ee57a7eb809374ce3af39ddc266b5a819c9ad5fb3",
+      "inputScope": "Current source-native fixture reconstructed by current packaged browser",
+      "inputRecordedField": "fixtureSha256"
+    },
+    {
+      "report": ".cache/universal/378/catalogue-browser-report.json",
+      "reportSha256": "1dad220c37f689ab0a7c276b269a174cc7387d8aa06de4770c6fa7ef59fa3d8e",
+      "pass": true,
+      "checks": 19,
+      "input": ".cache/universal/378/fixtures/catalogue-native-packet-browser-input.json",
+      "inputSha256": "88d6bd1ffcf5a70d7efe147deab101ed8aa6c7f944c892eab9f1833ee551ca20",
+      "inputScope": "Fixed local publication packet installed by current packaged browser",
+      "inputRecordedField": "packetSha256"
+    }
+  ],
+  "packagedHtmlChecks": 143,
+  "controlledUISourceFixtures": {
+    "report": ".cache/universal/378/ui-fixtures378-report.json",
+    "reportSha256": "73dfd7399a4c704013aade4663507149217d6eb9f9325fecab1023c4440b872b",
+    "checks": 15,
+    "binding": ".cache/universal/378/controlled-ui-release-source-binding.json",
+    "bindingSha256": "0a3f98810bafb5acac19222bdc4b21f91bbdeeb1bd43f6cde3f07803f5a25fe1",
+    "nativeRulesTested": false,
+    "packagedBuildTested": false
+  },
+  "sourceNativeRegressionsAreSeparate": true,
+  "historicalInputHashesWerePreserved": true,
+  "appSourcesModifiedByChild": false,
+  "universalCertified": false
+}

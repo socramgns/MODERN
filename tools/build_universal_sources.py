@@ -54,6 +54,7 @@ LOCAL_SOURCES = (
     "src/app/rush-legend-evidence.js", "src/app/formats.js",
     "docs/universal-validation/native-feed-build-reference.json",
     "docs/universal-validation/native-feed-build-reference-377.json",
+    "docs/universal-validation/native-feed-build-reference-378.json",
 )
 
 

@@ -1,0 +1,187 @@
+{
+  "schema": "ygo-sampled-browser-contract-correction/v1",
+  "preparedAt": "2026-12-30T07:44:46.951847+00:00",
+  "htmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+  "productChanged": false,
+  "testFile": "tests/universal_samples_browser.py",
+  "testBeforeSha256": "5aa8d8854f7898ec06cee6506ae43f8ef853e2eeb5e2d64269fc3cc164e32a45",
+  "testAfterSha256": "7cb9be3831c94709a59f37b288134dd61b5512cd484bacab19f5ef80de0d257c",
+  "diffFile": ".cache/universal/378/samples-contract378.diff",
+  "diffSha256": "d2aa2f58d07b1f54b546c39c729b6155b8f4a905f2128e8ee956e0bece0c3214",
+  "originalFailureReport": ".cache/universal/378/samples-browser-report.first-contract-failure.json",
+  "originalFailureReportSha256": "fa0f822f71720a2395800b41761628dcb9fb0a4b19bac5835fb385a28de7ccb4",
+  "originalFailureLogSha256": "0435def0a879516a354eb7ef272f3c1cc019be9c84dd149876816b888701cb0b",
+  "initialObservedFailure": {
+    "firstPass": true,
+    "firstVerifiedCount": 5,
+    "repeatPass": false,
+    "repeatStatus": "NO_VERIFIED_SAMPLED_LINES",
+    "repeatCount": 0,
+    "repeatCompleted": 2,
+    "exactPhysicalOrdersEqual": true,
+    "perRepeatNativeErrorAndBudgetCauseNotRecordedInOldTest": true
+  },
+  "contractChanges": [
+    "Keep initial real CALCULAR batch positive and require fresh videos; no initial-success relaxation.",
+    "Deterministic repeat compares the exact two physical 40-card permutations and seed independently of bounded search discovery.",
+    "Repeat and recovery observations include native stats, per-sample coverage, rejections, issues, publishable state, selected replay/source/binding checks and actual video count.",
+    "Allow absent recommendations only after complete two-sample execution with explicit bounded UNKNOWN per sample, zero native/replay rejections, zero gaps and no publishable line or video.",
+    "A positive repeated or recovery batch still requires actual fresh native replays and displayed videos; global pass/status/count are read unchanged.",
+    "Budgets and product bytes remain unchanged."
+  ],
+  "syntaxExpressions": [
+    {
+      "line": 83,
+      "sha256": "5d86b475bf936097fd79ecae3f69cb2430389299dbc0c839a4157fc3201a858c",
+      "pass": true
+    },
+    {
+      "line": 84,
+      "sha256": "89ae10aa361221d41faae4459ff84d3c6f97282da0370c35a98720c2341e71db",
+      "pass": true
+    },
+    {
+      "line": 97,
+      "sha256": "96c95ee0fbdae63bde469acce85f4bccc12a6f40017d63ff1ac3a198ddac6675",
+      "pass": true
+    },
+    {
+      "line": 100,
+      "sha256": "233b8897558c5052159fe84d54bab0d6fa6284132a4d053ff731d522c08d43ac",
+      "pass": true
+    },
+    {
+      "line": 101,
+      "sha256": "cacf598cf2628f76421747c34c0e8dabc032f5810632d493d2afae47e0e254f5",
+      "pass": true
+    },
+    {
+      "line": 107,
+      "sha256": "76ca836e4f0805ba1587be15b2a914dcb2eb1eb7338704c14c57005d2b1e69ee",
+      "pass": true
+    },
+    {
+      "line": 117,
+      "sha256": "91e4d666d76269174064c680c8c71bcca0627abdb24ecf679b72a22ff17dacff",
+      "pass": true
+    },
+    {
+      "line": 119,
+      "sha256": "683c99dcdf72e1d18908b9feafb916a21a23bc4b35a739ea7a7912ab90309f39",
+      "pass": true
+    },
+    {
+      "line": 183,
+      "sha256": "2d24efe36360eb9b57a9659c5877eac7e746ba6c88a257671b790454fb5610b5",
+      "pass": true
+    },
+    {
+      "line": 185,
+      "sha256": "88c6287c3a1be2661ea2cb19cd644a880c1c203698619990023b426b790eebe6",
+      "pass": true
+    },
+    {
+      "line": 211,
+      "sha256": "7e9597b402cf97f99cec8a4d5df4488b8c4b5223171c92298dd0bd8416ecc978",
+      "pass": true
+    },
+    {
+      "line": 297,
+      "sha256": "2d3b779612d4da97d2502a3ec37229299d1f291d10f539ff7ef11505009a582a",
+      "pass": true
+    },
+    {
+      "line": 299,
+      "sha256": "1aef894758addf22749ae50d01ff65ad98d465a66a23ee1797d5a43b99259d3c",
+      "pass": true
+    },
+    {
+      "line": 302,
+      "sha256": "6cce41ee30968f654a2817acc567511a201fcd1680d836b96f58914fb60626d1",
+      "pass": true
+    },
+    {
+      "line": 314,
+      "sha256": "33ccd09f1f80d33d124b1e235436c5691262f33e34dffb650caccbbcacaa91c3",
+      "pass": true
+    },
+    {
+      "line": 327,
+      "sha256": "fa78956256acb419cd939b233fc7d19422aa44702815203da9acb11b7d6de925",
+      "pass": true
+    },
+    {
+      "line": 343,
+      "sha256": "103b8b9f8996816034472cd0e6e3a271d317364c030826f9214a155d265b8b43",
+      "pass": true
+    },
+    {
+      "line": 352,
+      "sha256": "96c95ee0fbdae63bde469acce85f4bccc12a6f40017d63ff1ac3a198ddac6675",
+      "pass": true
+    },
+    {
+      "line": 357,
+      "sha256": "8d13f878db39d4135c39519d87ee79fa8406bcfd9add6ed3ac1d9ab9127e4ca6",
+      "pass": true
+    },
+    {
+      "line": 358,
+      "sha256": "6b7bf82160cf2f6b6ac7279933cd2f7c107e80fac1100efadccc1d3e1f999eb3",
+      "pass": true
+    },
+    {
+      "line": 228,
+      "sha256": "7180c06bf637bedf44559ba882e16e59f5431772e840f74b22e27562c04df30b",
+      "pass": true
+    },
+    {
+      "line": 250,
+      "sha256": "2d24efe36360eb9b57a9659c5877eac7e746ba6c88a257671b790454fb5610b5",
+      "pass": true
+    },
+    {
+      "line": 301,
+      "sha256": "79816f115f31c46183dfa620cca1800d0ad02c64b498135f1ab884c84d548c8f",
+      "pass": true
+    },
+    {
+      "line": 342,
+      "sha256": "79816f115f31c46183dfa620cca1800d0ad02c64b498135f1ab884c84d548c8f",
+      "pass": true
+    },
+    {
+      "line": 95,
+      "sha256": "670c277fc699eb7093d2c000c2de2771a5d4249dc943dee7259d0417c3ba365e",
+      "pass": true
+    },
+    {
+      "line": 355,
+      "sha256": "40d07a456aab40e2fbcb08bfc95d125e8c1c1330cfe148ef2b210ef58a3500ff",
+      "pass": true
+    },
+    {
+      "line": 105,
+      "sha256": "40d07a456aab40e2fbcb08bfc95d125e8c1c1330cfe148ef2b210ef58a3500ff",
+      "pass": true
+    }
+  ],
+  "rerunAcceptancePending": false,
+  "universalCertified": false,
+  "observerRaceCorrection": {
+    "attemptReport": "samples-browser-report.corrected-contract.first-observer-race.json",
+    "attemptReportSha256": "ab1048f5690ddff5317180d1e6ee2c4f021c59a91996837dd99353c0a35567c0",
+    "attemptTestSha256": "1b8601b7028ba406c0953d271972020a3bb491764ef5ad90f2b2ca9119f093b5",
+    "description": "The first rich observer captured zero videos before the deferred renderer updated after a real positive result with three fresh native lines. The helper now waits for the actual DOM count exactly as the initial batch already did; it does not force rendering or mutate result status.",
+    "productChanged": false,
+    "budgetsChanged": false
+  },
+  "pass": true,
+  "acceptedReport": "samples-browser-report.json",
+  "acceptedReportSha256": "a711e21963745b080a982c4b688e768ce496cd86556b62c850b570b8577f6ab7",
+  "acceptedExecution": "samples-corrected-contract-execution-378.json",
+  "acceptedExecutionSha256": "35354066cb3c981856afd0c1e990ed94db8452b906c4bd25033dc7e1a30655d7",
+  "acceptedChecks": 26,
+  "finalTestSha256": "7cb9be3831c94709a59f37b288134dd61b5512cd484bacab19f5ef80de0d257c",
+  "productHtmlSha256After": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57"
+}

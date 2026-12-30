@@ -86,10 +86,12 @@
     if (prompt.type === 12 || prompt.type === 16) choice = Object.assign({}, choice, { label: 'Optional response declined during the recorded first-turn warmup', opponentPolicyApplied: prompt.player === 0 });
     return Object.assign({}, choice, { warmupPolicyApplied: true });
   }
-  function enumerationOptions(limits, runtimeOptions) {
-    var map = runtimeOptions.cardDataMap;
-    var pool = map instanceof Map ? Array.from(map.keys()) : Object.keys(map || {});
-    return { maxChoices: limits.maxChoices, maxWork: limits.maxWork, cardPool: pool.map(Number).sort(function (a,b) { return a-b; }), cardPoolComplete: true };
+  function enumerationOptions(limits, runtimeOptions, decisions) {
+    var announcements = typeof decisions.prepareAnnouncementOptions === 'function'
+      ? decisions.prepareAnnouncementOptions(runtimeOptions.cardDataMap, runtimeOptions.sdk)
+      : { announcementContext: { cardDataMap: runtimeOptions.cardDataMap, sdk: runtimeOptions.sdk }, cardPoolComplete: true };
+    return Object.assign({ maxChoices: limits.maxChoices, maxWork: limits.maxWork },
+      announcements);
   }
   function decisionOf(prompt, choice, index, runtime) {
     var decision = { type: 'NATIVE_RESPONSE', index: index, player: prompt.player, promptType: prompt.type, prompt: prompt, response: choice.response, label: choice.label, selectionRefs: choice.selectionRefs || [], opponentPolicyApplied: choice.opponentPolicyApplied === true };
@@ -214,7 +216,7 @@
     if (R.stableStringify(line.binding) !== R.stableStringify(configured.binding) || R.stableStringify(line.transcript.spec.searchDeclaration) !== R.stableStringify(R.encode(declaration))) throw error('SEARCH_DECLARATION_MISMATCH');
     if (line.decisions.length !== line.transcript.responses.length || line.transcript.snapshots.length !== line.decisions.length + 2) throw error('SEARCH_DECISIONS_MISMATCH');
     if (!line.decisions.some(function (decision) { return meaningfulDecision(decision, declaration.perspective); })) throw error('NO_GAMEPLAY_IN_LINE', 'Phase advances, shuffles and declines alone are not displayed plays.');
-    var enumerateOptions = enumerationOptions(config, configured),historyCount=history?.responseCount||0;
+    var enumerateOptions = enumerationOptions(config, configured, deps.decisions),historyCount=history?.responseCount||0;
     if(history){var recorded=H.decisions(history);for(var at=0;at<historyCount;at++)if(R.stableStringify(recorded[at])!==R.stableStringify(line.decisions[at])||R.stableStringify(recorded[at].response)!==R.stableStringify(line.transcript.responses[at]))throw error('SEARCH_HISTORY_MISMATCH');}
     for (var i = historyCount; i < line.decisions.length; i++) {
       var before = R.decode(line.transcript.snapshots[i + 1]), prompt = before.pendingPrompt, response = line.transcript.responses[i], choice;
@@ -248,7 +250,7 @@
       limits = limitsOf(request.limits, declaration.ownTurns || 1);
       configured = optionsFor(request.runtimeOptions, declaration, R);
       explorationStarted=now();
-      var queue = [{decisions:[],priority:0,strategyGroup:'opening'}], groupOrder=['opening'],groupCursor=0,candidates = [], presentationKeys = new WeakMap(), enumerateOptions = enumerationOptions(limits, configured);
+      var queue = [{decisions:[],priority:0,strategyGroup:'opening'}], groupOrder=['opening'],groupCursor=0,candidates = [], presentationKeys = new WeakMap(), enumerateOptions = enumerationOptions(limits, configured, deps.decisions);
       function takeNode(){
         // Share work across initiating actions. Complete native procedures
         // before further actions; intermediate phase passes share their

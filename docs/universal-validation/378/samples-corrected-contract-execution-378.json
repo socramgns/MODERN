@@ -1,0 +1,46 @@
+{
+  "schema": "ygo-browser-sample-contract-execution/v1",
+  "pass": true,
+  "startedAt": "2026-12-30T07:52:17.532940+00:00",
+  "html": "/workspace/MODERN-universal/dist/Analizador_YuGiOh_Desarrollo_378_candidate.html",
+  "htmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+  "nativeEngineMocked": false,
+  "suites": [
+    {
+      "suite": "samples",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/MODERN-universal/tests/universal_samples_browser.py",
+        "--html",
+        "/workspace/MODERN-universal/dist/Analizador_YuGiOh_Desarrollo_378_candidate.html",
+        "--report",
+        "/workspace/MODERN-universal/.cache/universal/378/samples-browser-report.corrected-contract.json"
+      ],
+      "startedAt": "2026-12-30T07:52:17.641995+00:00",
+      "startedEpoch": 1798617137.6420121,
+      "inputSha256AtStart": {
+        "tests/universal_samples_browser.py": "7cb9be3831c94709a59f37b288134dd61b5512cd484bacab19f5ef80de0d257c"
+      },
+      "htmlSha256AtStart": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+      "pass": true,
+      "finishedAt": "2026-12-30T07:54:11.821381+00:00",
+      "finishedEpoch": 1798617251.8214295,
+      "exitCode": 0,
+      "htmlSha256AtEnd": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+      "inputSha256AtEnd": {
+        "tests/universal_samples_browser.py": "7cb9be3831c94709a59f37b288134dd61b5512cd484bacab19f5ef80de0d257c"
+      },
+      "report": ".cache/universal/378/samples-browser-report.corrected-contract.json",
+      "reportSha256": "a711e21963745b080a982c4b688e768ce496cd86556b62c850b570b8577f6ab7",
+      "checks": 26,
+      "reportPass": true,
+      "reportHtmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+      "nativeEngineMocked": false,
+      "pageErrors": []
+    }
+  ],
+  "universalCertified": false,
+  "finishedAt": "2026-12-30T07:54:11.869156+00:00",
+  "checks": 26
+}

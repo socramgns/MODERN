@@ -1,0 +1,81 @@
+{
+  "schema": "ygo-integration378-source-artifacts/v1",
+  "pass": true,
+  "primary": {
+    "integration378-source-report.json": {
+      "path": ".cache/universal/378/source/integration378-source-report.json",
+      "sha256": "1afda76c4c19f6221cd4b0ab450829881e19c04d1b9475f1f6862800108b4b22",
+      "bytes": 546075
+    },
+    "source-verification-receipt.json": {
+      "path": ".cache/universal/378/source/source-verification-receipt.json",
+      "sha256": "cc8e9e559e123965585c01198a949f18b26515b9153bc978027d23bda8dcb4a5",
+      "bytes": 428
+    },
+    "integration378-source-raw-before-pretty-json-summary.json": {
+      "path": ".cache/universal/378/source/integration378-source-raw-before-pretty-json-summary.json",
+      "sha256": "903a8e92d8e9cf945696df59324e9b889cf3a647eb4a4fa48699380b6ddf5b56",
+      "bytes": 464011
+    },
+    "raw-report-preservation.json": {
+      "path": ".cache/universal/378/source/raw-report-preservation.json",
+      "sha256": "52968d5136172ba8f9a63eb1f14ffa858082ea5e5a398d0a387e6a83822f4b84",
+      "bytes": 689
+    },
+    "run-source-suites.py": {
+      "path": ".cache/universal/378/source/run-source-suites.py",
+      "sha256": "7625165cc25daa6c43412dbb0e85e0ebe5225ff1711bdcd8f2bc0317b31585ff",
+      "bytes": 11956
+    },
+    "capture-dependencies.cjs": {
+      "path": ".cache/universal/378/source/capture-dependencies.cjs",
+      "sha256": "d1e132544b59d3c93d7805499523ffce7b3cdc7062addf6c2d7231fce90e2398",
+      "bytes": 3832
+    },
+    "finalize-source-report.py": {
+      "path": ".cache/universal/378/source/finalize-source-report.py",
+      "sha256": "229f10326c5e6ab1e1640607b170502a172c4ab2228ed93f90ce19022cb20d66",
+      "bytes": 6708
+    }
+  },
+  "categories": {
+    "logs": {
+      "files": 76,
+      "bytes": 70871
+    },
+    "dependencies": {
+      "files": 38,
+      "bytes": 159844
+    },
+    "evidence": {
+      "files": 42,
+      "bytes": 43467131
+    },
+    "input-objects": {
+      "files": 26,
+      "bytes": 143099711
+    }
+  },
+  "sourceEpochFiles": 412,
+  "all38CommandsExitZero": true,
+  "dependencyObservationErrors": 0,
+  "models": {
+    "suites": 24,
+    "structuredChecks": 446,
+    "totalCountComplete": false,
+    "withoutStructuredCounts": [
+      "tests/universal_core_search.cjs",
+      "tests/universal_core_runtime.cjs"
+    ]
+  },
+  "native": {
+    "suites": 14,
+    "checks": 95,
+    "announceChecks": 3,
+    "announceFreshFactories": 9
+  },
+  "scope": "Source models and pinned native Node SDK only; no packaged HTML or browser certification.",
+  "rawHarnessCountFailureReason": "Its one-line JSON parser omitted native search multiline five-check summary. Consolidation uses original unchanged logs; raw digest preserved exactly.",
+  "sourceEpochUnchanged": true,
+  "allConsumedObjectsAndCopiedOutputsHashVerified": true
+}

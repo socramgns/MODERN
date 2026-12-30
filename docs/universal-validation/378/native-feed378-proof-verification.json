@@ -1,0 +1,24 @@
+{
+  "schema": "ygo-native-feed378-proof-verification/v1",
+  "pass": true,
+  "proofPath": "docs/universal-validation/native-feed-378-publication.json",
+  "proofSha256": "e943b47fa6e7b6c531cc29e947276a77d83b2daa9951fd711b18a634de64a764",
+  "cacheProofMatches": true,
+  "documentationInputHashesMatch": true,
+  "consumerReportSha256": "3d6a40de08295df55355fbb8ba19cafe27b84bc72c0f75fc6f99784e6a12939d",
+  "consumerChecks": 21,
+  "sequence": 1009,
+  "publicationCommit": "23c41b70710b0f9c58aa293cf0856eaffc3f1dd0",
+  "manifestSha256": "ce4ee9b90aaef7364aae3da80ccccce957a49a236e0188326439282bfb5217d1",
+  "publishedMetadataGitBlobs": {
+    "native-rules/manifest.json": "b14e075b5c8ef7d4e10a954605f1894421962084",
+    "native-rules/source-validation.json": "5ae881a7fb9660164994ba10c8fd2be3537e20d7"
+  },
+  "copiedMissingDocumentationInputs": [
+    "rules-live-report.json"
+  ],
+  "producerReportReexecutedLocally": false,
+  "networkRefetchedByThisProof": false,
+  "atBuildReferenceStill1007": true,
+  "embeddedScriptsStillInitial9351": true
+}

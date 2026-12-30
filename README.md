@@ -40,15 +40,24 @@ Catálogo, datos y efectos se actualizan conjuntamente mediante un productor
 programado en GitHub. El HTML debe estar abierto y permitir la actualización
 para instalar paquetes compatibles. Cambiar el core o SDK requiere otro HTML.
 
-**HTML de desarrollo 37.7 verificado en el alcance descrito.**
-Archivo: SHA-256 `8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46`, 32.388.593 bytes.
-Pruebas finales: 13 suites y 313
-comprobaciones sobre esos mismos bytes. Este HTML instaló el paquete 1007 por
-HTTPS y completó 21 comprobaciones con proveedor, TLS y core reales.
+**HTML de desarrollo 37.8 verificado en el alcance descrito.**
+Archivo: SHA-256 `f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57`, 32.400.764 bytes.
+Pruebas finales: 14 suites y 337 comprobaciones sobre esos mismos bytes. Este
+HTML instaló el paquete 1009 por HTTPS y completó 21 comprobaciones con
+proveedor, TLS y core reales. La reparación de declaraciones de nombres añade
+metadatos completos y filtros técnicos conservadores; tres escenarios nativos y
+24 comprobaciones del HTML verifican Prohibition y Lullaby con costes, historias
+y reproducciones nuevas. No certifican todos los nombres ni su elección óptima.
+Véanse los [cambios de 37.8](docs/CAMBIOS_MOTOR_GENERAL_378.md).
+
+**Publicación de este HTML y comprobación de su descarga: pendientes.**
+Las pruebas siguientes identifican los bytes locales verificados; no acreditan
+todavía la descarga del archivo publicado.
+
 La apertura directa `file://`, dispositivos físicos y lectores de pantalla reales
 siguen pendientes. Véanse el [estado del motor general](docs/ESTADO_MOTOR_GENERAL.md),
 la [aceptación completa](docs/OBJETIVO_UNIVERSAL.md) y el
-[recibo de construcción](docs/universal-validation/377/html-development-receipt.json).
+[recibo de construcción](docs/universal-validation/378/html-development-receipt.json).
 
 ## Entrega estable anterior R37
 

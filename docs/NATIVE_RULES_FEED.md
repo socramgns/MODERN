@@ -2,17 +2,23 @@
 
 El canal compatible está en la rama
 [`actualizaciones/analizador-yugioh`](https://github.com/socramgns/MODERN/tree/actualizaciones/analizador-yugioh/native-rules).
-La referencia inmutable de construcción de 37.7 es **1006**, commit
-`32e3e3dbce60d89efe74b63121bb6d9d54163e1a`, conservada en la
-[evidencia de construcción](universal-validation/native-feed-build-reference-377.json).
-Esa referencia identifica el canal conocido al construir; el recibo distingue
-los datos y efectos iniciales incorporados de los paquetes instalados después.
-La revisión publicada **1007**, commit
-`ca66a0dcfe4be651e391f358e6ceea264f0a0eab`, se observó después. El HTML 37.7
-instaló esos bytes por HTTPS y completó 21 comprobaciones con proveedor, TLS y
-core reales: [informe del navegador](universal-validation/377/rules-live-report.json),
-[publicación 1007](universal-validation/native-feed-1007-publication.json).
-Las secuencias identifican paquetes y no avance del proyecto.
+La referencia inmutable conocida al construir 37.8 es **1007**, commit
+`ca66a0dcfe4be651e391f358e6ceea264f0a0eab`, conservada en la
+[evidencia de construcción](universal-validation/native-feed-build-reference-378.json).
+Identifica el canal compatible conocido; no sustituye los datos y efectos
+iniciales incorporados en el HTML ni su recibo.
+
+Después se observó **1009**, commit `23c41b70710b0f9c58aa293cf0856eaffc3f1dd0`.
+El HTML 37.8 instaló esos bytes por HTTPS y completó 21 comprobaciones con
+proveedor, TLS y core reales: [informe del navegador](universal-validation/378/rules-live-report.json),
+[publicación 1009](universal-validation/native-feed-378-publication.json).
+Las secuencias identifican paquetes y no avance del proyecto. El core y SDK
+siguen siendo los mismos; el productor y el gate de cinco casos del consumidor
+no se amplían por las pruebas separadas de declaraciones de carta.
+
+La entrega 37.7 conservó su referencia [1006](universal-validation/native-feed-build-reference-377.json)
+y posteriormente instaló [1007](universal-validation/native-feed-1007-publication.json)
+con 21 comprobaciones HTTPS sobre su propio hash. Esa evidencia es histórica.
 
 La entrega 37.6 se construyó con [1005](universal-validation/native-feed-build-reference.json)
 y después instaló [1006](universal-validation/native-feed-1006-publication.json):
@@ -27,7 +33,7 @@ conserva sus fuentes y ejecuciones del workflow. Las evidencias históricas de
 no se reescriben como pruebas del HTML nuevo.
 
 La producción automática está activa en `master`. El
-[informe HTTPS de 37.7](universal-validation/377/rules-live-report.json)
+[informe HTTPS de 37.8](universal-validation/378/rules-live-report.json)
 identifica por hash el archivo que descarga, instala, analiza, reproduce y restaura;
 los informes antiguos no se trasladan a otro archivo por compartir versión.
 
@@ -54,7 +60,7 @@ los informes antiguos no se trasladan a otro archivo por compartir versión.
   La comprobación Legend exige metadatos Rush y bindings coherentes con el
   catálogo y el recibo de fuente activos; no usa sólo la captura antigua.
 
-El [informe de catálogo 37.7](universal-validation/377/catalogue-browser-report.json)
+El [informe de catálogo 37.8](universal-validation/378/catalogue-browser-report.json)
 comprueba un passcode ausente de la captura original de interfaz, su importación
 YDK, límites de familia de copias, coste y búsqueda de Melody, reproducción,
 actualización, restauración y reparación de coherencia. También incorpora el

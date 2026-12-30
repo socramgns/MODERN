@@ -1,0 +1,44 @@
+{
+  "schema": "ygo-browser-four-suite-execution/v1",
+  "pass": false,
+  "startedAt": "2026-12-30T07:40:04.673020+00:00",
+  "html": "/workspace/MODERN-universal/dist/Analizador_YuGiOh_Desarrollo_378_candidate.html",
+  "htmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+  "nativeEngineMocked": false,
+  "suites": [
+    {
+      "suite": "samples",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-u",
+        "/workspace/MODERN-universal/tests/universal_samples_browser.py",
+        "--html",
+        "/workspace/MODERN-universal/dist/Analizador_YuGiOh_Desarrollo_378_candidate.html",
+        "--report",
+        "/workspace/MODERN-universal/.cache/universal/378/samples-browser-report.json"
+      ],
+      "startedAt": "2026-12-30T07:40:04.729237+00:00",
+      "startedEpoch": 1798616404.7292578,
+      "inputSha256AtStart": {
+        "tests/universal_samples_browser.py": "5aa8d8854f7898ec06cee6506ae43f8ef853e2eeb5e2d64269fc3cc164e32a45"
+      },
+      "htmlSha256AtStart": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+      "pass": false,
+      "finishedAt": "2026-12-30T07:42:06.629940+00:00",
+      "finishedEpoch": 1798616526.6299717,
+      "exitCode": 1,
+      "htmlSha256AtEnd": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+      "inputSha256AtEnd": {
+        "tests/universal_samples_browser.py": "5aa8d8854f7898ec06cee6506ae43f8ef853e2eeb5e2d64269fc3cc164e32a45"
+      },
+      "report": ".cache/universal/378/samples-browser-report.json",
+      "reportSha256": "fa0f822f71720a2395800b41761628dcb9fb0a4b19bac5835fb385a28de7ccb4",
+      "checks": 16,
+      "reportPass": false,
+      "reportHtmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+      "nativeEngineMocked": false,
+      "pageErrors": []
+    }
+  ],
+  "universalCertified": false
+}

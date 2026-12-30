@@ -13,76 +13,87 @@ número de scripts o una suite aprobada no sustituyen esa aceptación global.
 La puntuación competitiva permanece **provisional**, conforme a la decisión del
 usuario; no se exige un nuevo conjunto de resultados de torneo para continuar.
 
-La [auditoría posterior con fuentes EDOPro y Konami](AUDITORIA_UNIVERSAL_EDOPRO.md)
-concreta el trabajo necesario para cerrar el alcance universal. Mantiene
-identificado este HTML y separa los nuevos hallazgos de código/fuentes de las
-pruebas ejecutadas: detectar el contrato roto de `ANNOUNCE_CARD` no lo corrige,
-ni demuestra todavía una trayectoria nativa de declaración de carta.
+La [auditoría con fuentes EDOPro y Konami](AUDITORIA_UNIVERSAL_EDOPRO.md)
+conserva sus hallazgos sobre 37.7. La [reparación posterior 37.8](CAMBIOS_MOTOR_GENERAL_378.md)
+corrige el contrato de declaraciones admitidas y añade pruebas nativas y del
+HTML, manteniendo explícitos el universo técnico, los programas desconocidos y
+los límites estratégicos. El informe histórico de auditoría no se reescribe.
 
 ## Archivo identificado y alcance de las pruebas
 
-El HTML de desarrollo 37.7 tiene SHA-256 `8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46`,
-build `2836490b589903a41f2f219358d02daceecadf4cb15a767a1aa77e17a1b3f539` y 32.388.593 bytes. Las
-13 suites finales reúnen 313 comprobaciones.
-Cada informe acredita exclusivamente su campo `htmlSha256`.
+El HTML de desarrollo 37.8 tiene SHA-256 `f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57`,
+build `5f1e39ab3c7a40374fadbecae9a0404dead636c2a94cc0171e67a7c49457828b` y
+32.400.764 bytes. Las 14 suites finales reúnen 337 comprobaciones.
+Cada informe acredita exclusivamente su campo `htmlSha256`:
+[validación conjunta](universal-validation/378/artifact-validation.json).
 
-La [prueba Speed/Rush](universal-validation/377/speed-rush-browser-report.json)
+**Publicación de este HTML y comprobación de su descarga: pendientes.**
+Las pruebas siguientes identifican los bytes locales verificados; no acreditan
+todavía la descarga del archivo publicado.
+
+La [prueba Speed/Rush](universal-validation/378/speed-rush-browser-report.json)
 completó sus 50 comprobaciones sobre este archivo. En la continuación Rush
 partió de una historia nativa de 22 respuestas y seleccionó 120 segundos desde
-el control real: descubrió tres líneas con reproducción nueva y vídeos. El
-[diagnóstico de presupuestos](universal-validation/377/rush-continuation-ui-budget-diagnosis.json)
-conserva el resultado incompleto de 60 segundos. Estos casos acreditan el
-escenario y los límites declarados, sin garantizar resultados con otro presupuesto.
+el control real: descubrió dos líneas con reproducción nueva y vídeos. El
+[diagnóstico anterior de presupuestos](universal-validation/377/rush-continuation-ui-budget-diagnosis.json)
+conserva el resultado incompleto de 60 segundos sobre 37.7. No se transfieren
+sus resultados al HTML nuevo ni se garantiza el mismo número de líneas con
+otro presupuesto o una ejecución distinta.
 
 Las pruebas de módulos y las ejecuciones nativas independientes acreditan sus
 escenarios declarados. Las pruebas de navegador comprueban además la integración
 del HTML exacto, controles y reproductores. Las respuestas HTTP artificiales se
 distinguen de la prueba HTTPS del proveedor real. Los informes de
-[37.6](universal-validation/376/) y los genéricos de 37.5 se conservan con su
-identidad histórica; sus resultados no se transfieren al HTML nuevo.
+[37.7](universal-validation/377/), [37.6](universal-validation/376/) y los
+anteriores conservan su identidad histórica; sus resultados no se transfieren.
 
-| Informe sobre el HTML 37.7 | Comprobaciones | Alcance |
+| Informe sobre el HTML 37.8 | Comprobaciones | Alcance |
 | --- | --- | --- |
-| [Integración y disposición](universal-validation/377/html-browser-report.json) | 13 | Geometría Alpha1285 a 1366/390 píxeles, importación, core, vídeos, ruta anterior y fuentes. |
-| [Catálogo coordinado](universal-validation/377/catalogue-browser-report.json) | 19 | ID alternativo, coste/búsqueda de Melody, bytes reales 1001, identidad Rush posterior, límites de formato, restauración y reversión. |
-| [Botón CALCULAR](universal-validation/377/main-entry-browser-report.json) | 14 | Importación y botón reales, mano reproducible o declarada, posiciones y rechazo de declaraciones incompletas. |
-| [Perspectiva, rival y horizonte](universal-validation/377/turn-browser-report.json) | 24 | Robo al comenzar segundo, rival declarado, respuestas condicionadas, dos turnos propios y vídeos. |
-| [Fallos de actualización](universal-validation/377/rules-browser-report.json) | 22 | Core e IndexedDB reales con HTTP artificial explícito; integridad, efectos incorrectos, gate OCG, concurrencia y recuperación. |
-| [Canal HTTPS real](universal-validation/377/rules-live-report.json) | 21 | Instalación real 1007, análisis, vídeos, restauración sin red y opción general automática. |
-| [Varias manos](universal-validation/377/samples-browser-report.json) | 26 | Tandas físicas, mano visible conservada, estados incompletos por presupuesto, vídeos, cancelación, semilla y alternancia con el motor anterior. |
-| [Historia y turno rival previo](universal-validation/377/history-browser-report.json) | 26 | Preparación rival, reconstrucción, importación/exportación, horizonte relativo y rechazo de alteraciones. |
-| [OCG moderno](universal-validation/377/ocg-browser-report.json) | 23 | Construcción, flags y pool técnicos, primero/segundo, CALCULAR, vídeos y rechazo de formato incompatible. |
-| [TCG Traditional](universal-validation/377/traditional-browser-report.json) | 25 | Lista derivada, copias/aliases, Pot of Greed, CALCULAR, binding e importaciones rechazadas sin mutación. |
-| [Comparación adversarial](universal-validation/377/adversarial-browser-report.json) | 20 | Árbol Sparks completo y daño, Ash y preferencia de pasar, límites desconocidos, router y modos incompatibles. |
-| [Speed y Rush](universal-validation/377/speed-rush-browser-report.json) | 50 | Mano de cuatro, construcciones declaradas, reglas nativas, CALCULAR, zonas, historia y vídeos en sus contenedores. |
-| [Políticas observables](universal-validation/377/observable-policy-browser-report.json) | 30 | Tablas fijas, alternativas rivales con historias reconstruidas, decisiones observables consistentes, peor rama reproducida, importación/exportación y exclusión de tareas. |
+| [Integración y disposición](universal-validation/378/html-browser-report.json) | 13 | Geometría Alpha1285 a 1366/390 píxeles, importación, core, vídeos, ruta anterior y fuentes. |
+| [Catálogo coordinado](universal-validation/378/catalogue-browser-report.json) | 19 | ID alternativo, coste/búsqueda de Melody, bytes reales 1001, identidad Rush posterior, límites de formato, restauración y reversión. |
+| [Botón CALCULAR](universal-validation/378/main-entry-browser-report.json) | 14 | Importación y botón reales, mano reproducible o declarada, posiciones y rechazo de declaraciones incompletas. |
+| [Perspectiva, rival y horizonte](universal-validation/378/turn-browser-report.json) | 24 | Robo al comenzar segundo, rival declarado, respuestas condicionadas, dos turnos propios y vídeos. |
+| [Fallos de actualización](universal-validation/378/rules-browser-report.json) | 22 | Core e IndexedDB reales con HTTP artificial explícito; integridad, efectos incorrectos, gate OCG, concurrencia y recuperación. |
+| [Canal HTTPS real](universal-validation/378/rules-live-report.json) | 21 | Instalación real 1009, análisis, vídeos, restauración sin red y opción general automática. |
+| [Varias manos](universal-validation/378/samples-browser-report.json) | 26 | Tandas físicas, mano visible conservada, límites por presupuesto, vídeos, cancelación, semilla y alternancia con el motor anterior. |
+| [Historia y turno rival previo](universal-validation/378/history-browser-report.json) | 26 | Preparación rival, reconstrucción, importación/exportación, horizonte relativo y rechazo de alteraciones. |
+| [OCG moderno](universal-validation/378/ocg-browser-report.json) | 23 | Construcción, flags y pool técnicos, primero/segundo, CALCULAR, vídeos y rechazo de formato incompatible. |
+| [TCG Traditional](universal-validation/378/traditional-browser-report.json) | 25 | Lista derivada, copias/aliases, Pot of Greed, CALCULAR, binding e importaciones rechazadas sin mutación. |
+| [Comparación adversarial](universal-validation/378/adversarial-browser-report.json) | 20 | Árbol Sparks completo y daño, Ash y preferencia de pasar, límites desconocidos, router y modos incompatibles. |
+| [Speed y Rush](universal-validation/378/speed-rush-browser-report.json) | 50 | Mano de cuatro, construcciones declaradas, reglas nativas, CALCULAR, zonas, historia y vídeos en sus contenedores. |
+| [Políticas observables](universal-validation/378/observable-policy-browser-report.json) | 30 | Tablas fijas, alternativas rivales con historias reconstruidas, decisiones observables consistentes, peor rama reproducida, importación/exportación y exclusión de tareas. |
+| [Declaraciones de nombres](universal-validation/378/announce-browser-report.json) | 24 | Pausas nativas anteriores al mensaje 142, importación real, nuevas decisiones y acciones, costes conservados, movimiento real de Blue-Eyes y reproducciones nuevas. |
 
-Las [pruebas fuente actuales](universal-validation/377/integration377-unit-report.json)
-reúnen 24 suites distintas de modelos y 13 suites nativas con 92 comprobaciones
-de escenarios. Incluyen nueve escenarios Speed/Rush y cinco de políticas, además
-de las regresiones anteriores. El informe conjunto conserva las épocas reales
-de la [ejecución base](universal-validation/377/integration377-base-report.json),
-la [repetición actual de MainEntry](universal-validation/377/integration377-main-entry-budget-refresh.json)
-y la [actualización de formatos](universal-validation/377/integration377-formats-refresh.json).
-MainEntry acredita 24 grupos: mano vacía de cuatro selectores, rechazo de manos
-parciales en Speed/Rush, presupuesto seleccionado e invalidación al cambiarlo.
-Formatos acredita 31 grupos, incluidos tres casos que fallaban antes de corregir la fecha nula y pasan después.
-El informe registra 93 hashes de dependencias de las pruebas fuente y tres
-de la interfaz controlada, conservando la época correspondiente. No afirma una
-única fuente inmutable durante todas las ejecuciones. Estos recuentos no certifican cobertura universal ni
-sustituyen las pruebas del HTML empaquetado. El nuevo [modelo de plazo del backend](universal-validation/377/backend-deadline377-unit-report.json)
-añade once comprobaciones al ejecutar el backend y router reales con reloj
-virtual y respuestas de worker modeladas; no ejecuta el core ni aumenta las
-suites nativas.
+Las [pruebas fuente actuales](universal-validation/378/integration378-source-report.json)
+reúnen 24 suites de modelos y 14 suites nativas con 95 comprobaciones de
+escenarios. Registran las dependencias efectivas sin cambios durante esa época.
+Los modelos comunicaron 446 grupos; dos suites no publican contador estructurado,
+por lo que no es un total completo. El [recibo de fuentes](universal-validation/378/source-verification-receipt.json)
+y el [archivo de ejecución](universal-validation/378/source-execution-evidence.tar.gz)
+conservan entradas, salidas y hashes. Este último tiene 32.557.894 bytes y
+SHA-256 `10fa3eb04b23f74527716dc112a2bdf9bb8d582230b16da51b8ebc9d6084826b`.
+Esta época de pruebas fuente no afirma identidad de los tests de navegador
+posteriores, cuyos propios hashes quedan registrados en sus informes.
 
-El recibo identifica 31 módulos. La
-[comprobación de fuentes](universal-validation/377/integration377-html-source-binding.json)
+El enumerador suma 30 grupos focalizados; once fallaban antes de la reparación
+y pasan después: [contraste](universal-validation/378/announce-models-red-green.json).
+Los tres casos nativos nuevos usan nueve motores nuevos. Se mantienen nueve
+escenarios Speed/Rush, cinco de políticas y las regresiones anteriores. Ninguno
+de estos recuentos certifica todos los efectos ni sustituye el HTML empaquetado.
+
+La prueba de manos conserva una primera tanda positiva y distingue reproducir
+el orden físico con la misma semilla de redescubrir una línea dentro del plazo.
+Los ajustes del contrato y los intentos anteriores se registran por separado:
+[procedencia](universal-validation/378/samples-contract378-provenance.json).
+
+El recibo identifica 31 módulos. La [comprobación de fuentes](universal-validation/378/integration378-html-source-binding.json)
 vincula esos módulos y los artefactos con el HTML exacto. La
-[interfaz con respuestas controladas](universal-validation/377/ui-fixtures377-report.json)
-registra 15 comprobaciones por separado: no es una ejecución
-del core real. Las fuentes incorporadas y sus avisos reúnen
-286 archivos, SHA-256 `08c9d123cdcc105b1330ff8c7d6507a705beb8034c2f2f00c28ff90e280d07cf`.
-No se utilizaron dispositivos físicos ni lectores de pantalla y la apertura
+[interfaz con respuestas controladas](universal-validation/378/ui-fixtures378-report.json)
+registra 15 comprobaciones por separado; no es una ejecución del core real.
+Las fuentes incorporadas y sus avisos reúnen 287 archivos, SHA-256
+`a23739f33a5c60fef34fcfd99eca111157caa7c6987cba2b4cda6cd4ce6baa4c`:
+[manifiesto](universal-validation/378/corresponding-source-manifest.json).
+No se utilizaron dispositivos físicos ni lectores de pantalla; la apertura
 directa sigue pendiente.
 
 ## Avance implementado y comprobaciones disponibles
@@ -91,6 +102,13 @@ directa sigue pendiente.
   incorporada contiene 24.575 registros con procedencia, de los que 24.563 tienen
   datos estructurales utilizables; 12 se excluyen por carecer de tipo. Incorpora
   23.060 archivos Lua. Estas cifras no miden efectos verificados.
+- Declaraciones de carta con metadatos completos y filtro de opcodes admitidos
+  del SDK antes del límite de respuestas. Cada registro examinado consume trabajo;
+  truncamiento y programas sin equivalencia demostrada conservan UNKNOWN. Los
+  casos Prohibition y Lullaby acreditan coste, declaración, consecuencias e
+  historia, sin certificar un pool oficial ni el mejor nombre. Las políticas
+  propias siguen sin admitir el mensaje 142 y la agrupación visual de nombres
+  por campo no se ha corregido: [cambios y límites](CAMBIOS_MOTOR_GENERAL_378.md).
 - Ejecución nativa comprobada para robo y recuperación de LP de Upstart Goblin,
   materiales Xyz de Utopia, ordenaciones de Fruits of Kozaky's Studies y coste y
   negación de Ash Blossom. La falta de scripts y las trazas alteradas se rechazan.
@@ -103,15 +121,15 @@ directa sigue pendiente.
   Son recorridos explícitos del protocolo y no recomendaciones descubiertas por
   búsqueda ni listas de torneo: [corpus](../tests/fixtures/universal-corpus/README.md),
   [ejecución](../tests/universal_core_deck_corpus_native.mjs).
-- Con el paquete real 1007 se repitieron de forma aislada los cuatro recorridos
+- En 37.7, con el paquete real 1007 se repitieron de forma aislada los cuatro recorridos
   de Spark, Spirit y Melody, con doce instancias nativas y validación nueva de sus
   historias: [procedencia y alcance](universal-validation/377/postfeed1007-deck-corpus-provenance.json),
   [resultados nativos](universal-validation/377/postfeed1007-deck-corpus-native-report.json).
   Son recorridos explícitos del protocolo con datos actualizados y SDK Node
   fijado; no ejecutan el HTML directamente ni prueban descubrimiento de búsqueda.
-  Los cuatro módulos de ejecución coinciden con el recibo del HTML nuevo:
+  Los cuatro módulos de ejecución se cotejaron con el recibo del HTML 37.7:
   [comprobación de módulos](universal-validation/377/postfeed1007-deck-corpus-release-html-binding.json).
-  No añaden suites distintas a las trece nativas ni amplían los cinco casos del
+  No añadieron suites distintas a las trece nativas de 37.7 ni ampliaron los cinco casos del
   gate de instalación del consumidor.
 - CALCULAR se integra con TCG Advanced, Traditional, OCG moderno, Speed Duel
   sin Skills y Rush Duel mediante el botón existente. Si la mano está vacía,
@@ -202,7 +220,7 @@ directa sigue pendiente.
   [motor](../src/app/universal-core-adversarial.js),
   [modelos](../tests/universal_core_adversarial.cjs),
   [escenarios nativos](../tests/universal_core_adversarial_native.mjs),
-  [prueba del HTML](universal-validation/377/adversarial-browser-report.json).
+  [prueba del HTML](universal-validation/378/adversarial-browser-report.json).
   Esta última adapta expresamente las cabeceras del fixture Node al binding del
   navegador y exige revalidar íntegramente su historia con el core del HTML; no
   presenta el historial original como una exportación del mismo SDK.
@@ -389,8 +407,19 @@ Las últimas ejecuciones programadas
 [52244029629](https://github.com/socramgns/MODERN/actions/runs/52244029629),
 [52401815329](https://github.com/socramgns/MODERN/actions/runs/52401815329) y
 [52472766962](https://github.com/socramgns/MODERN/actions/runs/52472766962)
-completaron correctamente el mismo workflow regular; hay nueve programadas y una
-manual documentadas, sin atribuir a cada una un paquete nuevo si los datos no cambiaron.
+completaron correctamente el mismo workflow regular; ese registro histórico reunió
+nueve programadas y una manual, sin atribuir a cada una un paquete nuevo si los datos no cambiaron.
+
+Para 37.8 se congeló [1007 como canal conocido al construir](universal-validation/native-feed-build-reference-378.json),
+sin cambiar los datos iniciales incorporados ni su archivo de fuentes. Después
+el HTML instaló **1009**, commit `23c41b70710b0f9c58aa293cf0856eaffc3f1dd0`, y
+pasó 21 comprobaciones con proveedor, TLS y core reales:
+[informe HTTPS](universal-validation/378/rules-live-report.json),
+[publicación compatible](universal-validation/native-feed-378-publication.json).
+El registro actual conserva once ejecuciones programadas y una manual con éxito.
+El productor fijado y los cinco casos del gate de instalación no se ampliaron
+por añadir las pruebas separadas de declaraciones. No se transfieren a 1009 los
+cuatro recorridos adicionales que sólo se ejecutaron sobre 1007.
 
 El servidor puede producir paquetes con el HTML cerrado. El cliente necesita
 abrirse para recibirlos. GitHub puede retrasar una ejecución programada y no
@@ -445,6 +474,8 @@ programa; la producción y publicación del canal son operaciones separadas.
 python tools/build_universal_assets.py --db-dir /workspace/universal-research/babel-b8268f3d --scripts-dir /workspace/universal-research/CardScripts
 python tests/universal_assets.py --pack-dir .cache/universal
 node tests/universal_core_native.mjs
+node tests/universal_core_decisions.cjs
+node tests/universal_announce_card_native.mjs
 node tests/universal_core_search_native.mjs
 node tests/universal_core_scenario.cjs
 node tests/universal_core_history.cjs
@@ -476,20 +507,21 @@ python tests/universal_ui.py
 python tools/build_universal_rules_release.py --sequence 2
 node tests/universal_rules.cjs
 python tools/build_universal_sources.py
-python tools/build_universal_html.py --base /workspace/Analizador_YuGiOh_R37.html --source-archive .cache/universal/corresponding-source.tar.gz --feed-reference docs/universal-validation/native-feed-build-reference-377.json --output dist/Analizador_YuGiOh_Desarrollo_377_release.html
-python tests/universal_html_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/html-browser-report.json
-python tests/universal_catalogue_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/catalogue-browser-report.json
-python tests/universal_deck_entry_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/main-entry-browser-report.json
-python tests/universal_rules_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/rules-browser-report.json
-python tests/universal_turn_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/turn-browser-report.json
-python tests/universal_history_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/history-browser-report.json
-python tests/universal_ocg_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --fixtures .cache/universal/ocg-native-report.json --report .cache/universal/377-release/ocg-browser-report.json
-python tests/universal_samples_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/samples-browser-report.json
-python tests/universal_traditional_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/traditional-browser-report.json
-python tests/universal_adversarial_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/adversarial-browser-report.json
-python tests/universal_speed_rush_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/speed-rush-browser-report.json
-python tests/universal_observable_policy_browser.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --report .cache/universal/377-release/observable-policy-browser-report.json
-python tests/universal_rules_live.py --html dist/Analizador_YuGiOh_Desarrollo_377_release.html --commit ca66a0dcfe4be651e391f358e6ceea264f0a0eab --sequence 1007 --report .cache/universal/377-release/rules-live-report.json
+python tools/build_universal_html.py --base /workspace/Analizador_YuGiOh_R37.html --source-archive .cache/universal/corresponding-source.tar.gz --feed-reference docs/universal-validation/native-feed-build-reference-378.json --output dist/Analizador_YuGiOh_Desarrollo_378_candidate.html
+python tests/universal_html_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/html-browser-report.json
+python tests/universal_catalogue_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/catalogue-browser-report.json
+python tests/universal_deck_entry_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/main-entry-browser-report.json
+python tests/universal_rules_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/rules-browser-report.json
+python tests/universal_turn_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/turn-browser-report.json
+python tests/universal_history_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/history-browser-report.json
+python tests/universal_ocg_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --fixtures .cache/universal/ocg-native-report.json --report .cache/universal/378/ocg-browser-report.json
+python tests/universal_samples_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/samples-browser-report.json
+python tests/universal_traditional_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/traditional-browser-report.json
+python tests/universal_adversarial_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/adversarial-browser-report.json
+python tests/universal_speed_rush_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/speed-rush-browser-report.json
+python tests/universal_observable_policy_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/observable-policy-browser-report.json
+python tests/universal_announce_card_browser.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --report .cache/universal/378/announce-browser-report.json
+python tests/universal_rules_live.py --html dist/Analizador_YuGiOh_Desarrollo_378_candidate.html --commit 23c41b70710b0f9c58aa293cf0856eaffc3f1dd0 --sequence 1009 --report .cache/universal/378/rules-live-report.json
 ```
 
 El recibo `.receipt.json` acompaña al HTML y vincula su hash con el SDK, el core,

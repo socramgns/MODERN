@@ -7,8 +7,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { pathToFileURL } = require('node:url');
-const filename = path.resolve(__dirname, '../src/app/universal-core-decisions.js');
+const filename = process.env.YGO_DECISIONS_SOURCE ? path.resolve(process.env.YGO_DECISIONS_SOURCE) : path.resolve(__dirname, '../src/app/universal-core-decisions.js');
 const decisions = require(filename);
+let patchedSDK;
+async function announcementSDK() {
+  if (!patchedSDK) patchedSDK = await import(pathToFileURL(path.resolve(__dirname, '../src/vendor/ocgcore/sdk.node.mjs')).href);
+  return patchedSDK;
+}
+const nativeCard = (code, extra = {}) => ({ code, alias: 0, type: 17, race: '1', attribute: 1, setcodes: [], ...extra });
+const announcementOptions = (records, sdk) => decisions.prepareAnnouncementOptions(Object.fromEntries(records.map(row => [String(row.code), row])), sdk);
 const tests = [];
 const card = (code, sequence, extra = {}) => ({ code, controller: 0, location: 2, sequence, position: 1, ...extra });
 const prompt = (type, fields = {}) => ({ type, player: 0, ...fields });
@@ -160,17 +167,111 @@ async function test(name, run) {
     assert.deepEqual(responses(decisions.enumerate(prompt(141, { count: 1, available: 34 }))), [{ type: 17, attributes: [2] }, { type: 17, attributes: [32] }]);
   });
 
-  await test('Card announcement uses explicit catalogue coverage and never excludes a card using the SDK attribute bug', () => {
-    const fields = { opcodes: [1n, 0x4000010400000000n] };
-    const options = { cardPool: [{ code: 30 }, { code: 10 }, { code: 30 }, { code: 20 }], cardPoolComplete: true,
-      sdk: { cardMatchesOpcode() { throw new Error('known SDK predicate must not prune candidates'); } } };
-    const result = decisions.enumerate(prompt(142, fields), options);
-    assert.deepEqual(responses(result), [{ type: 18, card: 10 }, { type: 18, card: 20 }, { type: 18, card: 30 }]);
-    assert.equal(result.complete, true);
-    assert(result.choices.every(choice => choice.candidateOnly));
-    assert.equal(decisions.enumerate(prompt(142, fields), { cardPool: options.cardPool }).complete, false);
-    assert(decisions.enumerate(prompt(142, fields), { cardPool: options.cardPool }).stopReasons.includes('card-pool-incomplete'));
-    assert.equal(decisions.enumerate(prompt(142, fields)).unsupportedPrompt.reason, 'announce-card-needs-catalogue');
+  await test('Prepared announcement context is lazy and does not change ordinary protocol enumeration', () => {
+    const options = decisions.prepareAnnouncementOptions(undefined, undefined);
+    assert.equal(options.cardPoolComplete, true);
+    assert.deepEqual(responses(decisions.enumerate(prompt(13), options)), [{ type: 3, yes: false }, { type: 3, yes: true }]);
+    assert.equal(decisions.enumerate(prompt(142, { opcodes: [] }), options).unsupportedPrompt.reason, 'announce-card-needs-catalogue');
+  });
+
+  await test('Card announcement filters full native metadata using the actual patched SDK attribute predicate', async () => {
+    const sdk = await announcementSDK(), records = freeze([nativeCard(30, { attribute: 4 }), nativeCard(10, { attribute: 1 }), nativeCard(20, { attribute: 4 })]);
+    const input = freeze(prompt(142, { opcodes: [4n, sdk.OcgOpCode.ISATTRIBUTE] })), before = structuredClone({ input, records });
+    const result = decisions.enumerate(input, announcementOptions(records, sdk));
+    assert.deepEqual(responses(result), [{ type: 18, card: 20 }, { type: 18, card: 30 }]);
+    assert.equal(result.complete, true);assert.equal(result.legalValidated, false);assert.equal(result.requiresNativeValidation, true);
+    assert(result.choices.every(choice => choice.candidateOnly && choice.legalValidated === false));
+    assert.deepEqual({ input, records }, before);
+  });
+
+  await test('Native card declaration keeps uint64 race and setcode-subtype filters exact', async () => {
+    const sdk = await announcementSDK(), high = 1n << 40n;
+    const records = [nativeCard(10, { race: String(high), setcodes: [0x3042] }), nativeCard(20, { race: 2n, setcodes: [0x2042] }), nativeCard(30, { race: high, setcodes: [0x1043] })];
+    const options = announcementOptions(records, sdk);
+    assert.deepEqual(responses(decisions.enumerate(prompt(142, { opcodes: [high, sdk.OcgOpCode.ISRACE] }), options)), [{ type: 18, card: 10 }, { type: 18, card: 30 }]);
+    assert.deepEqual(responses(decisions.enumerate(prompt(142, { opcodes: [0x1042n, sdk.OcgOpCode.ISSETCARD] }), options)), [{ type: 18, card: 10 }]);
+    assert.deepEqual(responses(decisions.enumerate(prompt(142, { opcodes: [20n, sdk.OcgOpCode.ISCODE] }), options)), [{ type: 18, card: 20 }]);
+  });
+
+  await test('Actual Prohibition and Lullaby opcode patterns retain only legal card categories', async () => {
+    const sdk = await announcementSDK(), O = sdk.OcgOpCode, extra = 75505728n;
+    const records = [nativeCard(10), nativeCard(20, { type: 65 }), nativeCard(30, { type: 2 }), nativeCard(40, { type: 4 }), nativeCard(50, { type: 8193 }), nativeCard(60, { type: 8388609 }), nativeCard(70, { type: 67108865 })];
+    const options = announcementOptions(records, sdk);
+    const prohibition = decisions.enumerate(prompt(142, { opcodes: [7n, O.ISTYPE] }), options);
+    assert.deepEqual(responses(prohibition).map(row => row.card), [10, 20, 30, 40, 50, 60, 70]);
+    const lullaby = decisions.enumerate(prompt(142, { opcodes: [1n, O.ISTYPE, extra, O.ISTYPE, O.NOT, O.AND] }), options);
+    assert.deepEqual(responses(lullaby), [{ type: 18, card: 10 }]);assert.equal(lullaby.complete, true);
+  });
+
+  await test('Alias and token permission flags plus the native Marine Dolphin exception use SDK semantics', async () => {
+    const sdk = await announcementSDK(), O = sdk.OcgOpCode;
+    const records = [nativeCard(10), nativeCard(20, { alias: 10 }), nativeCard(30, { type: 0x4001 }), nativeCard(78734254, { alias: 10 })];
+    const options = announcementOptions(records, sdk), selected = flags => responses(decisions.enumerate(prompt(142, { opcodes: [1n, O.ISTYPE, ...flags] }), options)).map(row => row.card);
+    assert.deepEqual(selected([]), [10, 78734254]);
+    assert.deepEqual(selected([O.ALLOW_ALIASES]), [10, 20, 78734254]);
+    assert.deepEqual(selected([O.ALLOW_TOKENS]), [10, 30, 78734254]);
+    assert.deepEqual(selected([O.ALLOW_ALIASES, O.ALLOW_TOKENS]), [10, 20, 30, 78734254]);
+  });
+
+  await test('Announcement filtering happens before the emitted-choice cap and scans rejected rows honestly', async () => {
+    const sdk = await announcementSDK(), records = Array.from({ length: 300 }, (_, i) => nativeCard(i + 1, { type: 2 }));records.push(nativeCard(90000000));
+    const input = prompt(142, { opcodes: [1n, sdk.OcgOpCode.ISTYPE] }), options = announcementOptions(records, sdk);
+    const complete = decisions.enumerate(input, { ...options, maxChoices: 1, maxWork: 301 });
+    assert.deepEqual(responses(complete), [{ type: 18, card: 90000000 }]);assert.equal(complete.complete, true);assert.equal(complete.work, 301);
+    const limited = decisions.enumerate(input, { ...options, maxChoices: 1, maxWork: 300 });
+    assert.deepEqual(limited.choices, []);assert.equal(limited.work, 300);assert.equal(limited.complete, false);assert(limited.stopReasons.includes('max-work'));
+    const choices = decisions.enumerate(input, { ...announcementOptions([nativeCard(10), nativeCard(20)], sdk), maxChoices: 1 });
+    assert.deepEqual(responses(choices), [{ type: 18, card: 10 }]);assert.equal(choices.complete, false);assert(choices.stopReasons.includes('max-choices'));
+  });
+
+  await test('Announcements require a declared complete pool and never invent an allow-all empty predicate', async () => {
+    const sdk = await announcementSDK(), options = announcementOptions([nativeCard(10)], sdk), input = prompt(142, { opcodes: [7n, sdk.OcgOpCode.ISTYPE] });
+    const incomplete = decisions.enumerate(input, { ...options, cardPoolComplete: false });
+    assert.deepEqual(responses(incomplete), [{ type: 18, card: 10 }]);assert.equal(incomplete.complete, false);assert(incomplete.stopReasons.includes('card-pool-incomplete'));
+    for (const opcodes of [[], [sdk.OcgOpCode.ALLOW_ALIASES], [0n]]) {
+      const result = decisions.enumerate(prompt(142, { opcodes }), options);assert.deepEqual(result.choices, []);assert.equal(result.complete, true);
+    }
+    assert.equal(decisions.enumerate(input).unsupportedPrompt.reason, 'announce-card-needs-catalogue');
+    assert.equal(decisions.enumerate(input, { cardPool: [nativeCard(10)], cardPoolComplete: true }).unsupportedPrompt.reason, 'announce-card-predicate-required');
+    assert.equal(decisions.enumerate(input, { cardPool: [10], cardPoolComplete: true, sdk }).unsupportedPrompt.reason, 'announce-card-invalid-metadata');
+  });
+
+  await test('Full legacy card records deduplicate identical metadata but conflicting records fail closed', async () => {
+    const sdk = await announcementSDK(), input = prompt(142, { opcodes: [1n, sdk.OcgOpCode.ISTYPE] });
+    const legacy = { cardPool: [nativeCard(10, { setcodes: [2, 1] }), nativeCard(10, { setcodes: [1, 2, 1] })], cardPoolComplete: true, sdk };
+    assert.deepEqual(responses(decisions.enumerate(input, legacy)), [{ type: 18, card: 10 }]);
+    const conflicting = decisions.enumerate(input, { ...legacy, cardPool: [nativeCard(10), nativeCard(10, { alias: 20 })] });
+    assert.equal(conflicting.unsupportedPrompt.reason, 'announce-card-conflicting-metadata');assert.deepEqual(conflicting.choices, []);assert.equal(conflicting.complete, false);
+    const wrongKey = decisions.enumerate(input, decisions.prepareAnnouncementOptions({ 20: nativeCard(10) }, sdk));
+    assert.equal(wrongKey.unsupportedPrompt.reason, 'announce-card-invalid-metadata');assert.deepEqual(wrongKey.choices, []);
+  });
+
+  await test('Malformed full metadata clears every previously generated announcement candidate', async () => {
+    const sdk = await announcementSDK(), input = prompt(142, { opcodes: [1n, sdk.OcgOpCode.ISTYPE] });
+    for (const extra of [{ race: -1n }, { race: 1n << 64n }, { race: Number.MAX_SAFE_INTEGER + 1 }, { type: 0 }, { alias: undefined }, { attribute: 0x100000000 }, { setcodes: [65536] }]) {
+      const result = decisions.enumerate(input, { cardPool: [nativeCard(10), nativeCard(20, extra)], cardPoolComplete: true, sdk });
+      assert.equal(result.unsupportedPrompt.reason, 'announce-card-invalid-metadata');assert.deepEqual(result.choices, []);assert.equal(result.complete, false);
+    }
+  });
+
+  await test('Unrecognised, malformed and parity-unproven opcode programs remain UNKNOWN', async () => {
+    const sdk = await announcementSDK(), O = sdk.OcgOpCode, options = announcementOptions([nativeCard(10)], sdk);
+    for (const opcodes of [[0x400001ff00000000n], [1n, 2n], [O.AND], [1], [1n, O.ADD], [O.GETSETCARD], [1n, 1n, O.ADD], [1n, O.NEG], [1n, 2n, O.LSHIFT], [O.GETRACE, O.ISCODE], [0x10000000an, O.ISCODE], [0x100000042n, O.ISSETCARD], Array(256).fill(O.ALLOW_ALIASES)]) {
+      const result = decisions.enumerate(prompt(142, { opcodes }), options);
+      assert(result.unsupportedPrompt, String(opcodes));assert.deepEqual(result.choices, []);assert.equal(result.complete, false);assert.equal(result.candidateComplete, false);
+    }
+    const exactCode = decisions.enumerate(prompt(142, { opcodes: [O.GETCODE, O.ISCODE] }), options);
+    assert.deepEqual(responses(exactCode), [{ type: 18, card: 10 }]);
+  });
+
+  await test('SDK mismatch, predicate exceptions and nonboolean results cannot publish partial candidates', async () => {
+    const sdk = await announcementSDK(), input = prompt(142, { opcodes: [1n, sdk.OcgOpCode.ISTYPE] }), records = [nativeCard(10), nativeCard(20)];
+    const wrong = { ...sdk, OcgOpCode: { ...sdk.OcgOpCode, ISTYPE: 0n } };
+    assert.equal(decisions.enumerate(input, announcementOptions(records, wrong)).unsupportedPrompt.reason, 'announce-card-sdk-opcode-mismatch');
+    for (const replacement of [() => { throw Error('predicate failure'); }, () => 1]) {
+      let calls = 0;const failing = { ...sdk, cardMatchesOpcode(card, opcodes) { calls++;return calls === 1 ? sdk.cardMatchesOpcode(card, opcodes) : replacement(); } };
+      const result = decisions.enumerate(input, announcementOptions(records, failing));assert.equal(calls, 2);assert(result.unsupportedPrompt);assert.deepEqual(result.choices, []);assert.equal(result.complete, false);
+    }
   });
 
   await test('Rock paper scissors enumerates three decisions without choosing a random result', () => {

@@ -1,0 +1,143 @@
+{
+  "schema": "ygo-release-receipt-consistency-review/v1",
+  "pass": true,
+  "reviewer": "ROOT_RECEIPT_CONSISTENCY_CHECK",
+  "independentImplementationReview": "independent-code-review.json",
+  "htmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+  "checks": [
+    {
+      "name": "Fourteen current HTML suites identify exact candidate bytes",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: html-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: catalogue-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: main-entry-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: turn-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: rules-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: rules-live-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: samples-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: history-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: ocg-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: traditional-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: adversarial-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: speed-rush-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: observable-policy-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Report identity and all checks: announce-browser-report.json",
+      "pass": true
+    },
+    {
+      "name": "Source epoch has 24 model suites and 14 native suites with95 checks",
+      "pass": true
+    },
+    {
+      "name": "Thirty-one exact source modules still match receipt",
+      "pass": true
+    },
+    {
+      "name": "Embedded corresponding source archive identity",
+      "pass": true
+    },
+    {
+      "name": "Source execution archive identity",
+      "pass": true
+    },
+    {
+      "name": "Saved exact browser input: announce-native-browser-input.json",
+      "pass": true
+    },
+    {
+      "name": "Saved exact browser input: speed-rush-native-browser-input.json",
+      "pass": true
+    },
+    {
+      "name": "Saved exact browser input: observable-policy-native-browser-input.json",
+      "pass": true
+    },
+    {
+      "name": "Saved exact browser input: adversarial-native-browser-input.json",
+      "pass": true
+    },
+    {
+      "name": "Saved exact browser input: catalogue-native-packet-browser-input.json",
+      "pass": true
+    },
+    {
+      "name": "Fifteen controlled UI checks remain separate",
+      "pass": true
+    },
+    {
+      "name": "Real HTTPS1009 consumer identity and binding",
+      "pass": true
+    },
+    {
+      "name": "Audit of37.7 remains historical and unmodified",
+      "pass": true
+    },
+    {
+      "name": "Global matrix remains17 scoped criteria with5 demonstrated and12 partial",
+      "pass": true
+    },
+    {
+      "name": "Original R37 preserved: /workspace/Analizador_YuGiOh.html",
+      "pass": true
+    },
+    {
+      "name": "Original R37 preserved: /workspace/Analizador_YuGiOh_R37.html",
+      "pass": true
+    }
+  ],
+  "reviewedAtUTC": "2026-12-30T18:45:34.243813+00:00",
+  "browserSuites": 14,
+  "browserChecks": 337,
+  "sourceModelSuites": 24,
+  "nativeSuites": 14,
+  "nativeChecks": 95,
+  "controlledUIChecks": 15,
+  "universalCertified": false,
+  "globalOptimalityProven": false,
+  "fileModeVerified": false,
+  "physicalDeviceTest": false,
+  "screenReaderTest": false,
+  "publicationAndRemoteDownloadVerified": false,
+  "globalPercentageInferred": false
+}

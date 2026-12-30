@@ -1,0 +1,20 @@
+{
+  "schema": "ygo-controlled-ui-source-binding/v1",
+  "pass": true,
+  "checks": 15,
+  "sourceHashesAtStart": {
+    "src/app/universal-workbench.js": "4a6ad28be6c6ddf3b78236ddefd46f773f6af357188e2526eedf4685c8fd77e3",
+    "src/app/reference-view.js": "d6779d04def1be0481afa40630374c4c870a9a205a0cca33941e916947e4eb3a",
+    "tests/universal_ui.py": "0e826895635e333d1cf66072ea15019b1fbba20e4e190f159ba8a87c67956d11"
+  },
+  "sourceHashesAtEnd": {
+    "src/app/universal-workbench.js": "4a6ad28be6c6ddf3b78236ddefd46f773f6af357188e2526eedf4685c8fd77e3",
+    "src/app/reference-view.js": "d6779d04def1be0481afa40630374c4c870a9a205a0cca33941e916947e4eb3a",
+    "tests/universal_ui.py": "0e826895635e333d1cf66072ea15019b1fbba20e4e190f159ba8a87c67956d11"
+  },
+  "fixtureReportSha256": "73dfd7399a4c704013aade4663507149217d6eb9f9325fecab1023c4440b872b",
+  "sourceInjection": true,
+  "nativeRulesTested": false,
+  "packagedBuildTested": false,
+  "universalCertified": false
+}

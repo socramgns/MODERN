@@ -1,0 +1,125 @@
+{
+  "schema": "ygo-native-feed-build-reference/v1",
+  "pass": true,
+  "published": true,
+  "applicationFilesPreserved": true,
+  "commit": "ca66a0dcfe4be651e391f358e6ceea264f0a0eab",
+  "sequence": 1007,
+  "binding": {
+    "cardDataHash": "82b3ba60ad6c366390e987b11b2eb8c7ee2eadceaddcf7ef9820a745e78a6cce",
+    "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+    "scriptsCommit": "392e8cba361cb152e257ebbb0b4781adb305698f",
+    "scriptsManifestHash": "1d0a2af80fda33c5a2ef683bae4b61156c3ba50ca139533b36433c09eaa85117",
+    "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+  },
+  "githubScheduledRunVerified": true,
+  "runs": [
+    {
+      "id": 52472766962,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/52472766962",
+      "created_at": "2026-12-29T07:26:23Z",
+      "updated_at": "2026-12-29T07:27:45Z"
+    },
+    {
+      "id": 52401815329,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/52401815329",
+      "created_at": "2026-12-28T22:45:00Z",
+      "updated_at": "2026-12-28T22:46:13Z"
+    },
+    {
+      "id": 52244029629,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/52244029629",
+      "created_at": "2026-12-28T07:00:03Z",
+      "updated_at": "2026-12-28T07:01:20Z"
+    },
+    {
+      "id": 52181311625,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/52181311625",
+      "created_at": "2026-12-27T22:28:57Z",
+      "updated_at": "2026-12-27T22:30:10Z"
+    },
+    {
+      "id": 52117039256,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/52117039256",
+      "created_at": "2026-12-27T13:40:13Z",
+      "updated_at": "2026-12-27T13:41:15Z"
+    },
+    {
+      "id": 52066357076,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/52066357076",
+      "created_at": "2026-12-27T06:03:22Z",
+      "updated_at": "2026-12-27T06:04:36Z"
+    },
+    {
+      "id": 52015614229,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/52015614229",
+      "created_at": "2026-12-26T22:06:17Z",
+      "updated_at": "2026-12-26T22:07:30Z"
+    },
+    {
+      "id": 51954420494,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6c52aed74ab3f3b714c3031a6feb1f1319170b50",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/51954420494",
+      "created_at": "2026-12-26T13:28:19Z",
+      "updated_at": "2026-12-26T13:29:35Z"
+    },
+    {
+      "id": 51926027667,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6c52aed74ab3f3b714c3031a6feb1f1319170b50",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/51926027667",
+      "created_at": "2026-12-26T09:07:51Z",
+      "updated_at": "2026-12-26T09:08:56Z"
+    },
+    {
+      "id": 51885599584,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6c52aed74ab3f3b714c3031a6feb1f1319170b50",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/51885599584",
+      "created_at": "2026-12-26T02:42:55Z",
+      "updated_at": "2026-12-26T02:44:08Z"
+    }
+  ],
+  "sourceEvidence": "docs/universal-validation/native-feed-1007-publication.json",
+  "sourceEvidenceSha256": "d5ffb57a4c818206c8fefdea79413227128405cab1c720c4db0942f990ad0597",
+  "referenceMeaning": "PUBLISHED_COMPATIBLE_CHANNEL_KNOWN_AT_BUILD_NOT_EMBEDDED_INITIAL_ASSETS",
+  "priorConsumerHtmlSha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46",
+  "newConsumerVerificationRequired": true,
+  "universalCertified": false
+}

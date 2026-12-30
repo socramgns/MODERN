@@ -1,0 +1,22 @@
+PASS Fresh client starts from embedded rules
+PASS Disabling general automatic updates blocks native automatic requests
+PASS Real fixed provider downloads and installs the published packet
+PASS Real provider reference is pinned to the expected immutable commit
+PASS Published bytes pass three actual native regressions and fresh replays
+PASS Stored and active data and Lua bindings agree
+PASS Actual updated workbench input contains a forty-card deck and five-card second-player hand
+PASS Installed production rules generate one to five actual second-player native plays
+PASS All discovered plays and fresh search proofs use the installed production binding
+PASS Production data and Lua execute the real sixth-card draw after native rival turn one
+PASS A separate actual native replay matches the second-player line on production rules
+PASS Updated native proofs render six own cards and the real Gemini draw in the original video area
+PASS Updated workbench receives the complete declared rival rather than invented hidden cards
+PASS Production rules explore actual rival choices as conditional non-minimax outcomes
+PASS The installed production core actually offers the declared Ash response
+PASS Declared-rival play receives another fresh production-bound native replay
+PASS Production video warns that Ash was available when the rival chose to pass
+PASS Search and video replay after installation require no external requests
+PASS Installed production packet restores with all external requests blocked
+PASS Actual provider resources were fetched without response fixtures
+PASS No uncaught browser errors
+{"pass": true, "checks": 21, "report": "/workspace/MODERN-universal/.cache/universal/378/rules-live-report.json"}

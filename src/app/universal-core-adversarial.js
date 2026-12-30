@@ -97,8 +97,8 @@
    declared=R.decode(R.encode({schema:SEARCH,perspective:request.perspective,horizon:history?HISTORY:FIRST,goal:request.goal,opponentPolicy:'explore-declared',context:request.context}));
    if(history)Object.assign(declared,{ownTurns:1,turnCounting:'NATIVE_NEW_TURN_MESSAGES_PER_PLAYER',verifiedHistory:history.descriptor});
    configured=Object.assign({},request.runtimeOptions,{spec:Object.assign({},initial,{searchDeclaration:declared})});delete configured.readyCore;delete configured.transcript;
-   var map=configured.cardDataMap,pool=(map instanceof Map?Array.from(map.keys()):Object.keys(map||{})).map(Number).sort(function(a,b){return a-b;});
-   var enumOptions={maxChoices:limits.maxChoices,maxWork:limits.maxWork,cardPool:pool,cardPoolComplete:true},yieldControl=deps.yieldControl||function(){return new Promise(function(resolve){setTimeout(resolve,0);});};
+   var announcements=typeof deps.decisions.prepareAnnouncementOptions==='function'?deps.decisions.prepareAnnouncementOptions(configured.cardDataMap,configured.sdk):{announcementContext:{cardDataMap:configured.cardDataMap,sdk:configured.sdk},cardPoolComplete:true};
+   var enumOptions=Object.assign({maxChoices:limits.maxChoices,maxWork:limits.maxWork},announcements),yieldControl=deps.yieldControl||function(){return new Promise(function(resolve){setTimeout(resolve,0);});};
    function enumeration(snapshot){
     if(!snapshot.pendingPrompt)throw fault('UNSUPPORTED_PROMPT');
     if(!history&&declared.perspective===1&&snapshot.turn?.number<2)return{choices:[warmup(snapshot)],complete:true,warmup:true};

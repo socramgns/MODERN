@@ -1,0 +1,150 @@
+diff --git a/tests/universal_samples_browser.py b/tests/universal_samples_browser.py
+index f41ff3e..49f86da 100644
+--- a/tests/universal_samples_browser.py
++++ b/tests/universal_samples_browser.py
+@@ -147,7 +147,7 @@ def main(html, report_path):
+                 budget_stops = {'max-ms-search', 'max-nodes', 'max-responses', 'max-queue'}
+                 published_samples = {row['sampleId'] for row in main_result['lines']}
+ 
+-                def honest_sample_outcome(row):
++                def honest_sample_outcome(row, published=published_samples):
+                     stats, coverage = row.get('stats') or {}, row.get('coverage') or {}
+                     no_errors = (stats.get('nodes', 0) > 0
+                                  and stats.get('rejectedNativeResponses') == 0
+@@ -163,7 +163,7 @@ def main(html, report_path):
+                             and coverage.get('candidateEnumerationComplete') is False
+                             and coverage.get('exhaustiveNativeCertificate') is False
+                             and coverage.get('globalOptimalityProven') is False
+-                            and row['publishable'] is False and row['sampleId'] not in published_samples)
++                            and row['publishable'] is False and row['sampleId'] not in published)
+ 
+                 check('Every actual sample either has verified plays or preserves its explicit budget stop without a fake line',
+                       all(honest_sample_outcome(row) for row in main_result['physical']),
+@@ -221,18 +221,78 @@ def main(html, report_path):
+                                      for key in ['x', 'y', 'w', 'h']} for selector in ANCHORS}
+                 check('Existing header and main-button nodes retain their layout positions',
+                       after['sameNodes'] and all(abs(value) <= 1 for row in deltas.values() for value in row.values()), deltas)
+-                repeat_result = page.evaluate('''async()=>{
+-                  const r=await YGOUniversalSamplesWorkbench.run({limits:{maxNodes:100,maxResponses:20,maxMs:6500,maxQueue:1024,maxChoices:64,maxWork:10000,maxLines:2}});
+-                  return{pass:r.pass,status:r.status,seed:r.seed,completed:r.completedSamples,
+-                    orders:r.samples.map(s=>({sampleId:s.sampleId,opening:s.spec.openingIds,remaining:s.spec.remainingDeckIds})),
+-                    count:r.lines?.length,scope:r.scope,coverage:r.coverage};
+-                }''')
++                def run_sample_batch(limits):
++                    # Observe the actual worker result without changing its pass,
++                    # status, budgets, lines or UI. Search discovery is bounded;
++                    # seed determinism concerns physical permutations.
++                    observed = page.evaluate('''async limits=>{
++                      const r=await YGOUniversalSamplesWorkbench.run({limits});
++                      const stable=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?String(v):v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
++                      return{pass:r.pass,status:r.status,seed:r.seed,completed:r.completedSamples,generated:r.generatedSamples,
++                        cancelled:r.cancelled,stale:r.stale,stats:r.stats,
++                        orders:r.samples.map(s=>({sampleId:s.sampleId,opening:s.spec.openingIds,remaining:s.spec.remainingDeckIds})),
++                        physical:r.samples.map(s=>({sampleId:s.sampleId,opening:s.spec.openingIds,remaining:s.spec.remainingDeckIds,
++                          main:s.spec.deck.main.flatMap(c=>Array(c.qty??1).fill(Number(c.id??c.cardId))).sort((a,b)=>a-b),
++                          all:[...s.spec.openingIds,...s.spec.remainingDeckIds].sort((a,b)=>a-b),searchPass:s.searchPass,
++                          verified:s.searchVerifiedLineCount,status:s.status,stats:s.stats,coverage:s.coverage,
++                          rejected:s.rejected,issues:s.issues||[],publishable:s.publishable})),
++                        lines:r.lines.map(l=>({sampleId:l.sampleId,backend:l.backend,
++                          fresh:l.replay?.pass===true&&l.replay?.status==='FRESH_NATIVE_REPLAY',
++                          sameSource:r.samples.some(s=>s.sampleId===l.sampleId&&stable(s.spec)===stable(l.sourceSpec)),
++                          sameBinding:stable(l.engineBinding??l.binding)===stable(r.engineBinding)
++                            &&stable(l.replay.engineBinding??r.engineBinding)===stable(r.engineBinding)})),
++                        count:r.lines?.length,scope:r.scope,coverage:r.coverage,
++                        current:YGOUniversalSamplesWorkbench.lastSearch!==null,
++                        videos:document.querySelectorAll('#comboVisualTop5 .ygo-reference-replay').length};
++                    }''', limits)
++                    # The existing reference view renders asynchronously after
++                    # run resolves, just as for the initial real CALCULAR batch.
++                    page.wait_for_function(
++                        'n=>document.querySelectorAll("#comboVisualTop5 .ygo-reference-replay").length===n',
++                        arg=observed['count'])
++                    observed['videos'] = page.locator('#comboVisualTop5 .ygo-reference-replay').count()
++                    return observed
++
+                 original_orders = [{key: row[key] for key in ['sampleId', 'opening', 'remaining']}
+                                    for row in main_result['physical']]
+-                check('Repeating the same visible seed reproduces both physical permutations',
+-                      repeat_result.get('pass') is True and repeat_result['completed'] == 2
+-                      and repeat_result['seed'] == main_result['seed']
+-                      and repeat_result['orders'] == original_orders, repeat_result)
++
++                def honest_batch_outcome(result):
++                    rows, lines = result.get('physical') or [], result.get('lines') or []
++                    stats, coverage = result.get('stats') or {}, result.get('coverage') or {}
++                    published = {line['sampleId'] for line in lines}
++                    physical_and_outcomes = (
++                        result.get('current') is True and result.get('completed') == 2
++                        and result.get('generated') == 2 and result.get('seed') == main_result['seed']
++                        and result.get('orders') == original_orders and len(rows) == 2
++                        and result.get('cancelled') is False and result.get('stale') is False
++                        and stats.get('rejectedLines') == 0 and stats.get('progressErrors') == 0
++                        and coverage.get('allRequestedSamplesGenerated') is True
++                        and coverage.get('allGeneratedSamplesAnalyzed') is True
++                        and coverage.get('globalOptimalityProven') is False
++                        and coverage.get('universalCoverageProven') is False
++                        and all(len(row['opening']) == 5 and len(row['remaining']) == 35
++                                and row['all'] == row['main'] == declared_main
++                                and row.get('issues') == []
++                                and honest_sample_outcome(row, published) for row in rows)
++                        and result.get('count') == len(lines) == result.get('videos')
++                        and all(line['backend'] == 'ocgcore' and line['fresh']
++                                and line['sameSource'] and line['sameBinding'] for line in lines))
++                    if not physical_and_outcomes:
++                        return False
++                    if lines:
++                        return (result.get('pass') is True
++                                and result.get('status') == 'VERIFIED_SAMPLED_OPENINGS'
++                                and 1 <= len(lines) <= 5)
++                    return (result.get('pass') is False
++                            and result.get('status') == 'NO_VERIFIED_SAMPLED_LINES'
++                            and all(row['searchPass'] is False and row['verified'] == 0
++                                    and row['publishable'] is False for row in rows))
++
++                repeat_result = run_sample_batch({'maxNodes': 100, 'maxResponses': 20, 'maxMs': 6500,
++                                                 'maxQueue': 1024, 'maxChoices': 64, 'maxWork': 10000,
++                                                 'maxLines': 2})
++                check('Repeating the same visible seed reproduces both physical permutations with honest bounded outcomes',
++                      honest_batch_outcome(repeat_result), repeat_result)
+                 page.locator('#ygoNativeSamplesStart').click()
+                 page.wait_for_function('YGOUniversalSamplesWorkbench.report().busy===true')
+                 page.locator('#ygoNativeSamplesStop').click()
+@@ -246,12 +306,11 @@ def main(html, report_path):
+                 }''')
+                 check('Late native work cannot republish cancelled sampled videos',
+                       barrier.get('pass') is True and not barrier['sampleCurrent'] and barrier['videos'] == 0, barrier)
+-                await_result = page.evaluate('''async()=>{
+-                  const r=await YGOUniversalSamplesWorkbench.run({limits:{maxNodes:80,maxResponses:20,maxMs:5000,maxQueue:1024,maxChoices:64,maxWork:10000,maxLines:1}});
+-                  return{pass:r.pass,count:r.lines?.length};
+-                }''')
+-                check('The workbench can run again after cancelling a native batch',
+-                      await_result.get('pass') is True and 1 <= await_result.get('count', 0) <= 5, await_result)
++                await_result = run_sample_batch({'maxNodes': 80, 'maxResponses': 20, 'maxMs': 5000,
++                                                'maxQueue': 1024, 'maxChoices': 64, 'maxWork': 10000,
++                                                'maxLines': 1})
++                check('The workbench can run again after cancellation with verified plays or explicit budget uncertainty',
++                      honest_batch_outcome(await_result), await_result)
+                 legacy_result = page.evaluate('''async()=>{
+                   const before=YGOUniversalWorkbench.input(),deckBefore=JSON.stringify(deckState),
+                     samplesBefore=YGOUniversalSamplesWorkbench.lastSearch!==null;
+@@ -271,15 +330,11 @@ def main(html, report_path):
+                       and not legacy_result['sampleCurrent'] and legacy_result['deckUnchanged']
+                       and legacy_result['openingBefore'] == legacy_result['openingAfter']
+                       and legacy_result['remainingBefore'] == legacy_result['remainingAfter'], legacy_result)
+-                recovered_samples = page.evaluate('''async()=>{
+-                  const r=await YGOUniversalSamplesWorkbench.run({limits:{maxNodes:80,maxResponses:20,maxMs:5000,maxQueue:1024,maxChoices:64,maxWork:10000,maxLines:1}});
+-                  return{pass:r.pass,count:r.lines?.length,completed:r.completedSamples,
+-                    current:YGOUniversalSamplesWorkbench.lastSearch!==null};
+-                }''')
+-                check('Sampled analysis can publish again after returning from the legacy workbench',
+-                      recovered_samples.get('pass') is True and recovered_samples['current']
+-                      and recovered_samples['completed'] == 2
+-                      and 1 <= recovered_samples.get('count', 0) <= 5, recovered_samples)
++                recovered_samples = run_sample_batch({'maxNodes': 80, 'maxResponses': 20, 'maxMs': 5000,
++                                                     'maxQueue': 1024, 'maxChoices': 64, 'maxWork': 10000,
++                                                     'maxLines': 1})
++                check('Sampled analysis resumes after the legacy workbench with verified plays or explicit budget uncertainty',
++                      honest_batch_outcome(recovered_samples), recovered_samples)
+                 seed_control = page.locator('#ygoCausalSeed')
+                 seed_control.fill('browser-sampled-openings-edited')
+                 seed_control.dispatch_event('change')

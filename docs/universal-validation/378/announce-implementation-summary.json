@@ -1,0 +1,41 @@
+{
+  "schema": "ygo-announcement-enumerator-change-summary/v1",
+  "source": {
+    "path": "src/app/universal-core-decisions.js",
+    "sha256": "cfc229a8bce25ce1d3eb21d8ab63595b9ff3a4559ea43a994425863c7280eab0"
+  },
+  "models": {
+    "path": "tests/universal_core_decisions.cjs",
+    "sha256": "91c8e8a18f9efd613b7d76c57da0635eeeb73e64a0579edc9cad906597b6aafa",
+    "groups": 30,
+    "pass": true,
+    "beforeFailedGroups": 11,
+    "evidence": "announce-models-red-green.json"
+  },
+  "exportedAPI": "prepareAnnouncementOptions(cardDataMap,sdk)",
+  "lazyBeforePrompt142": true,
+  "fullMetadataNormalized": true,
+  "predicate": "Pinned patched SDK cardMatchesOpcode over conservative parity-checked programs",
+  "nativeCoreAcceptanceStillRequired": true,
+  "filtersBeforeChoiceBudget": true,
+  "everyScannedCardCountsToMaxWork": true,
+  "truncatedCoverageIncomplete": true,
+  "unknownClearsAllChoices": true,
+  "unsupportedPrograms": [
+    "signed arithmetic",
+    "bitwise transformations",
+    "GETSETCARD",
+    "unknown operator-namespace words",
+    "ISCODE/ISSETCARD with non-provable-uint32 operand"
+  ],
+  "browserSdkUnchanged": true,
+  "nodeSdkUnchanged": true,
+  "coreWasmUnchanged": true,
+  "htmlBuiltByThisAgent": false,
+  "canonical377ChangedByThisAgent": false,
+  "remainingSeparateIssues": [
+    "Best declaration selection and presentation grouping",
+    "Policy own prompt142 support",
+    "EDOPro core/API update parity"
+  ]
+}

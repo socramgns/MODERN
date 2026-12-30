@@ -1,0 +1,113 @@
+{
+  "schema": "ygo-independent-implementation-review/v1",
+  "revision": "37.8",
+  "reviewedAt": "2026-12-30T07:38:49.991646+00:00",
+  "pass": true,
+  "blockingFindings": [],
+  "scope": "STATIC_DIFF_AND_PINNED_SOURCE_CONTRACT_REVIEW_NOT_NATIVE_OR_BROWSER_TEST_ACCEPTANCE",
+  "sourceHashes": {
+    "AGENTS.md": "d86220d931c5f2626805fd233a92381b2bd7701711b7bd33db62301ee6bbeefc",
+    "docs/OBJETIVO_UNIVERSAL.md": "64277513974bf0b150b21b583f2acf524e0dddae4bf3669acae73c9cfb5ad8bc",
+    "docs/ESTADO_MOTOR_GENERAL.md": "4ad8957fa6ec1cff79f36d8fa9222b9e3e1d42e6038dadc3a56291f0be81ebb1",
+    "docs/CAMBIOS_MOTOR_GENERAL_378.md": "16f9961edf19d071ffaca2b0ee7a094cc03c422f2bd93c4f193ec16c14c927aa",
+    "src/app/universal-core-decisions.js": "cfc229a8bce25ce1d3eb21d8ab63595b9ff3a4559ea43a994425863c7280eab0",
+    "src/app/universal-core-search.js": "5a1790e97b7f411ae25530a8b8a9aa633d1c94faba94d18b89f84cfff69daff0",
+    "src/app/universal-core-adversarial.js": "46f2ff9be493ae5e8f04923f19679083a16d04184d9b87a0b6bcbd419a493bc3",
+    "src/app/universal-observable-policy.js": "6b34106f92238225a506b73967ef38e51614754b51657768792e70b4515fa3ab",
+    "src/app/universal-core-runtime.js": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6",
+    "src/app/universal-core-worker.js": "73f0870a7f66b779207ba7f1a3702c7b7c8a4f08a457e9155c4e214d34393e4e",
+    "src/app/universal-rules-validation.js": "cdf6cb555be587edbe0615fde0049d36b0517d379b516c24ba7aabe0c14d08a5",
+    "src/vendor/ocgcore/sdk.node.mjs": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+    "src/vendor/ocgcore/sdk/src/opcodes.ts": "a9a1f8d87698f4173a325a27e5112cbf06e8ccae990d3cf8469555641774e6aa",
+    "src/vendor/ocgcore/sdk/src/index.ts": "0de7c8cf2e171f8e8a0b5f383361415f175ac04f52f7876ad2f2ab6bbaa455d0",
+    "src/vendor/ocgcore/source-receipt.json": "af753584cec4dbc8a1269ffa4bdec4d68fbdd0bac484198e8bea3c28b45a60a2",
+    "tests/universal_core_decisions.cjs": "91c8e8a18f9efd613b7d76c57da0635eeeb73e64a0579edc9cad906597b6aafa",
+    "tests/universal_announce_card_native.mjs": "46c00bc6acc5399cd14d6931c11704fb2015073126fc29421b4158029e6deb75",
+    "tools/build_universal_assets.py": "c40b5d9eddd95a753b2b0f63f81e5670d01249fba39826b3604a483b9b67e046",
+    "tools/build_universal_html.py": "4a3d3a076d699620442d7c9a94e78d067fc3fad27d093f80493499715a2182a4",
+    "tools/build_universal_sources.py": "796f0f76c195c4c1df406d9e84640e87458574d7da6a8ed73793f3f224736801",
+    "dist/Analizador_YuGiOh_Desarrollo_378_candidate.html": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57"
+  },
+  "correspondingSourceArchiveSha256": "a23739f33a5c60fef34fcfd99eca111157caa7c6987cba2b4cda6cd4ce6baa4c",
+  "upstreamCoreSourceCommit": "1e3bcfd95560eea7bddd00ef79a13b247d9a6585",
+  "upstreamFilesReadFromArchive": {
+    "upstream-wrapper/cpp/ygo/playerop.cpp": "a92e0465bffb4ee08739ce69791988810bfe33890d6ea9ce99460ecac9d743de",
+    "upstream-wrapper/cpp/ygo/duel.cpp": "a0c336f5d009c3a76f3e1db3f8b41fd81f2d0f4af8f0b15a5bfa0817cce546ef",
+    "upstream-wrapper/cpp/ygo/duel.h": "b1c514e311717b8439d0b14e84d904d972d8e7ad580a7ef4ae8d5ead0620ccf8"
+  },
+  "nativeEngineExecuted": false,
+  "browserExecuted": false,
+  "mutatedProductFiles": false,
+  "lightweightModelProbeExecuted": true,
+  "lightweightProbe": {
+    "description": "Imported the actual SDK and enumerator without creating a core instance; enumerated ISSETCARD 66 with metadata setcodes [0,66].",
+    "input": {
+      "code": 10,
+      "alias": 0,
+      "type": 17,
+      "attribute": 1,
+      "race": "1",
+      "setcodes": [
+        0,
+        66
+      ]
+    },
+    "observed": {
+      "choices": [
+        {
+          "type": 18,
+          "card": 10
+        }
+      ],
+      "complete": true,
+      "unsupportedPrompt": false
+    },
+    "notCountedAsNativeOrBrowserAcceptance": true
+  },
+  "reviewConclusions": [
+    "The admitted logical, code, setcode, type, race and attribute opcode subset agrees with pinned playerop.cpp under the validated metadata contract; unsafe numeric conversion or transforms remain unsupported.",
+    "Search, adversarial and observable-policy consumers pass the current full card-data map and current SDK lazily; ordinary protocol prompts do not require announcement metadata.",
+    "Choice and work truncation preserve incomplete candidate coverage; malformed metadata or predicate failure discards partially emitted choices.",
+    "Native validation and fresh replay remain mandatory for published lines.",
+    "Current documentation separates preparation and source tests from exact-artifact acceptance; it does not claim universal completion."
+  ],
+  "followups": [
+    {
+      "id": "ANNOUNCE-SETCODE-ZERO",
+      "severity": "LOW_NOT_BLOCKING_VALIDATED_PACKAGES",
+      "file": "src/app/universal-core-decisions.js",
+      "line": 110,
+      "description": "announcementCard accepts zero in setcodes. The native wrapper allocates a zero-terminated uint16 array, and pinned card_data constructor stops at the first zero. A directly injected record with setcodes [0,66] can therefore pass SDK ISSETCARD 66 while its native setcodes are empty.",
+      "evidence": [
+        {
+          "file": "src/app/universal-core-decisions.js",
+          "lines": "110-113",
+          "behavior": "Accepts setcodes values from 0 to 65535 and normalizes by deduplication/sorting."
+        },
+        {
+          "file": "src/vendor/ocgcore/sdk/src/index.ts",
+          "lines": "97-105",
+          "behavior": "allocateSetCodes appends a zero terminator."
+        },
+        {
+          "archiveFile": "upstream-wrapper/cpp/ygo/duel.cpp",
+          "lines": "188-196",
+          "behavior": "card_data copies setcodes only until the first zero."
+        },
+        {
+          "file": "tools/build_universal_assets.py",
+          "lines": "186-189",
+          "behavior": "Producer removes zero setcodes from packed metadata."
+        },
+        {
+          "file": "src/app/universal-rules-validation.js",
+          "line": 48,
+          "behavior": "Update validator requires every setcode in 1..65535."
+        }
+      ],
+      "impact": "No current product-package exposure found: initial producer and update validator exclude zero. Direct custom API/fixture records could emit candidates rejected later by the core; no illegal line is certified because native acceptance and replay remain required.",
+      "recommendedAction": "In a later source revision, reject zero setcodes in announcement metadata (or explicitly use native sentinel semantics), add a focused regression, rebuild the HTML and validate that new hash."
+    }
+  ],
+  "universalCertified": false
+}

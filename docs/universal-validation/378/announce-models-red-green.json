@@ -1,0 +1,161 @@
+{
+  "schema": "ygo-announce-card-enumerator-model-refresh/v1",
+  "recordedAtUTC": "2026-12-30T02:16:16.007633+00:00",
+  "pass": true,
+  "scope": "PURE_ENUMERATOR_AND_ACTUAL_PATCHED_SDK_PREDICATE_MODELS_NOT_NATIVE_DUEL_OR_HTML",
+  "sourcePath": "src/app/universal-core-decisions.js",
+  "sourceSha256": "cfc229a8bce25ce1d3eb21d8ab63595b9ff3a4559ea43a994425863c7280eab0",
+  "testPath": "tests/universal_core_decisions.cjs",
+  "testSourceSha256": "91c8e8a18f9efd613b7d76c57da0635eeeb73e64a0579edc9cad906597b6aafa",
+  "beforeSourceCommit": "47d5adbb48046515925124717ef65407cfc0d58b",
+  "beforeSourceSha256": "3745e5028703c5c117a3360a7461034f2079d9472e53122f9ff3ed334e5628e4",
+  "beforeExitCode": 1,
+  "beforePass": false,
+  "beforeFailedGroups": [
+    "Prepared announcement context is lazy and does not change ordinary protocol enumeration",
+    "Card announcement filters full native metadata using the actual patched SDK attribute predicate",
+    "Native card declaration keeps uint64 race and setcode-subtype filters exact",
+    "Actual Prohibition and Lullaby opcode patterns retain only legal card categories",
+    "Alias and token permission flags plus the native Marine Dolphin exception use SDK semantics",
+    "Announcement filtering happens before the emitted-choice cap and scans rejected rows honestly",
+    "Announcements require a declared complete pool and never invent an allow-all empty predicate",
+    "Full legacy card records deduplicate identical metadata but conflicting records fail closed",
+    "Malformed full metadata clears every previously generated announcement candidate",
+    "Unrecognised, malformed and parity-unproven opcode programs remain UNKNOWN",
+    "SDK mismatch, predicate exceptions and nonboolean results cannot publish partial candidates"
+  ],
+  "afterPass": true,
+  "afterGroups": 30,
+  "afterChecks": [
+    {
+      "name": "Pinned protocol constants match the actual ocgcore-wasm 0.1.7 SDK",
+      "pass": true
+    },
+    {
+      "name": "Browser UMD export works without Node and enumeration does not mutate the native snapshot",
+      "pass": true
+    },
+    {
+      "name": "Three physical cards produce all six one-or-two-card selections and an allowed cancellation",
+      "pass": true
+    },
+    {
+      "name": "Zero minimum is an empty selection, distinct from cancellation; max may exceed pool size",
+      "pass": true
+    },
+    {
+      "name": "A forced chain never receives a pass response and an optional chain does",
+      "pass": true
+    },
+    {
+      "name": "Idle and battle command indices refer to their own source lists and phase flags",
+      "pass": true
+    },
+    {
+      "name": "Yes/no, effect yes/no, options and announced numbers use the SDK response shape",
+      "pass": true
+    },
+    {
+      "name": "Position masks yield only the individual offered position bits",
+      "pass": true
+    },
+    {
+      "name": "Place masks are relative to the prompting player, handle bit 31 and ignore reserved monster bits",
+      "pass": true
+    },
+    {
+      "name": "Weighted tribute values allow one double tribute and do not mistake min for card count",
+      "pass": true
+    },
+    {
+      "name": "Sum candidates retain mandatory cards without shifting optional response indices",
+      "pass": true
+    },
+    {
+      "name": "Select/unselect uses concatenated indices and null only when finish or cancel is allowed",
+      "pass": true
+    },
+    {
+      "name": "Counter removal enumerates all three bounded distributions for removing two from two cards",
+      "pass": true
+    },
+    {
+      "name": "Race and attribute selections preserve high bigint bits and exact announced cardinality",
+      "pass": true
+    },
+    {
+      "name": "Prepared announcement context is lazy and does not change ordinary protocol enumeration",
+      "pass": true
+    },
+    {
+      "name": "Card announcement filters full native metadata using the actual patched SDK attribute predicate",
+      "pass": true
+    },
+    {
+      "name": "Native card declaration keeps uint64 race and setcode-subtype filters exact",
+      "pass": true
+    },
+    {
+      "name": "Actual Prohibition and Lullaby opcode patterns retain only legal card categories",
+      "pass": true
+    },
+    {
+      "name": "Alias and token permission flags plus the native Marine Dolphin exception use SDK semantics",
+      "pass": true
+    },
+    {
+      "name": "Announcement filtering happens before the emitted-choice cap and scans rejected rows honestly",
+      "pass": true
+    },
+    {
+      "name": "Announcements require a declared complete pool and never invent an allow-all empty predicate",
+      "pass": true
+    },
+    {
+      "name": "Full legacy card records deduplicate identical metadata but conflicting records fail closed",
+      "pass": true
+    },
+    {
+      "name": "Malformed full metadata clears every previously generated announcement candidate",
+      "pass": true
+    },
+    {
+      "name": "Unrecognised, malformed and parity-unproven opcode programs remain UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "SDK mismatch, predicate exceptions and nonboolean results cannot publish partial candidates",
+      "pass": true
+    },
+    {
+      "name": "Rock paper scissors enumerates three decisions without choosing a random result",
+      "pass": true
+    },
+    {
+      "name": "Choice, selection and work budgets report incomplete coverage; an exact cap remains complete",
+      "pass": true
+    },
+    {
+      "name": "Card and chain sorting enumerate all six rank assignments plus the native keep-default response",
+      "pass": true
+    },
+    {
+      "name": "Sorting bounds expose truncation and preserve a legal default when the selection cap excludes permutations",
+      "pass": true
+    },
+    {
+      "name": "Unsupported and malformed prompts fail closed without a fallback",
+      "pass": true
+    }
+  ],
+  "beforeReportPath": ".cache/universal/analysis-edopro378/announce-models-before.log",
+  "beforeReportSha256": "fa0e13c0f6e56df198d1ca1ee5da30648102e6204d7695b1ce930acd088183d8",
+  "afterReportPath": ".cache/universal/analysis-edopro378/announce-models-after.log",
+  "afterReportSha256": "e2f8723c1b555cef049f3427ae0c6eef98c05d5ccd28a8925b6f28c176574320",
+  "nativeEngineExecuted": false,
+  "sdkBinaryChanged": false,
+  "coreBinaryChanged": false,
+  "unknownOpcodePolicy": "UNRECOGNISED_OR_PARITY_UNPROVEN_PROGRAMS_HAVE_NO_CHOICES_AND_INCOMPLETE_COVERAGE",
+  "safeOpcodeSubset": "Boolean AND/OR/NOT; ISCODE/ISSETCARD with proven uint32 operand; ISTYPE/ISRACE/ISATTRIBUTE; GETCODE/GETTYPE/GETRACE/GETATTRIBUTE; alias/token flags. Signed arithmetic/bit transforms/GETSETCARD remain UNKNOWN.",
+  "universalCertified": false
+}

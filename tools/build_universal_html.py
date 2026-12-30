@@ -80,7 +80,7 @@ def build(base, packs, output, source_archive=None, feed_reference=None):
             entry = source_entries.get('integration/' + name)
             if not entry or entry['sha256'] != digest((ROOT / name).read_bytes()):
                 raise ValueError('Corresponding integration source is stale: ' + name)
-    feed_path = feed_reference.resolve() if feed_reference else ROOT / 'docs/universal-validation/native-feed-build-reference.json'
+    feed_path = feed_reference.resolve() if feed_reference else ROOT / 'docs/universal-validation/native-feed-build-reference-378.json'
     if feed_reference and (not feed_path.is_relative_to(ROOT) or feed_reference.is_symlink() or not feed_path.is_file()):
         raise ValueError('Feed reference must be an explicit regular repository evidence file')
     if not feed_path.is_file():
@@ -131,10 +131,10 @@ def build(base, packs, output, source_archive=None, feed_reference=None):
     if not match:
         raise ValueError('Stable manifest marker not found')
     active_manifest = json.loads(match.group(1))
-    active_manifest.update({'revision': '2026.12-stable.37.7', 'buildId': build_id,
+    active_manifest.update({'revision': '2026.12-stable.37.8', 'buildId': build_id,
                             'development': True, 'baseRevision': '2026.12-stable.37',
                             'version': 'Alpha 1263 · motor general en desarrollo'})
-    active_manifest['scope'].update({'search': 'NATIVE_SPEED_RUSH_AND_FIXED_OBSERVABLE_POLICY_DEVELOPMENT', 'universalCertified': False})
+    active_manifest['scope'].update({'search': 'NATIVE_OPCODE_FILTERED_CARD_DECLARATIONS_DEVELOPMENT', 'universalCertified': False})
     html = html[:match.start(1)] + js_json(active_manifest) + html[match.end(1):]
     for name in REPLACEMENTS:
         replacement_pattern = r'<script data-ygo-stable-module="' + re.escape(Path(name).stem) + r'">\n.*?\n</script>'

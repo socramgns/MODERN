@@ -1,0 +1,449 @@
+{
+  "schema": "ygo-core-build-feasibility/v1",
+  "observedAtUTC": "2026-12-30T02:19:21.272024+00:00",
+  "scope": {
+    "assessmentOnly": true,
+    "applicationModified": false,
+    "vendorModified": false,
+    "sdkModified": false,
+    "htmlModified": false,
+    "feedModified": false,
+    "installedTools": false,
+    "networkFetched": false,
+    "wasmRebuilt": false,
+    "conformanceTestExecuted": false,
+    "bitReproductionClaimed": false
+  },
+  "conclusion": "FEASIBLE_WITH_PREREQUISITES_NOT_BUILD_READY",
+  "current": {
+    "wrapperCommit": "70003ac4ffc55c32f4061d405a926a693ee2cc6a",
+    "coreCommit": "1e3bcfd95560eea7bddd00ef79a13b247d9a6585",
+    "luaCommit": "6e22fedb74cf0c9b6656e9fce8b7331db847c605",
+    "coreApi": [
+      11,
+      0
+    ],
+    "wasmSha256": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+    "html37_7Sha256": "8e837cca5a04d3a5834a4aa1e6150b9521e851cf7bad6bafd1a5754ca70cbc46"
+  },
+  "target": {
+    "coreCommit": "e7f3e9b461c09c1aca63a291883bb33ac21d6f58",
+    "parentCommits": [
+      "1e3bcfd95560eea7bddd00ef79a13b247d9a6585"
+    ],
+    "treeSha": "3fa3cd2c46a3e28c4138b9e27cc00063af41b3db",
+    "sourceComparison": {
+      "aheadBy": 1,
+      "behindBy": 0,
+      "changedFiles": [
+        {
+          "path": "field.cpp",
+          "gitBlob": "22e31789334bb57f2d51733942b74b15e35595df",
+          "additions": 1,
+          "deletions": 1
+        }
+      ]
+    },
+    "behaviorDelta": "Invert is_removeable condition in field::is_player_can_discard_deck_as_cost when a Deck-to-GY cost is redirected to banishment. This report does not execute that behavior.",
+    "apiObserved": [
+      11,
+      0
+    ],
+    "targetGitObjectLocal": false
+  },
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "tools": [
+      {
+        "name": "emcc",
+        "path": null,
+        "availableInPath": false
+      },
+      {
+        "name": "em++",
+        "path": null,
+        "availableInPath": false
+      },
+      {
+        "name": "clang",
+        "path": null,
+        "availableInPath": false
+      },
+      {
+        "name": "clang++",
+        "path": null,
+        "availableInPath": false
+      },
+      {
+        "name": "cmake",
+        "path": null,
+        "availableInPath": false
+      },
+      {
+        "name": "ninja",
+        "path": null,
+        "availableInPath": false
+      },
+      {
+        "name": "node",
+        "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "availableInPath": true,
+        "versionFirstLine": "v24.19.0",
+        "exitCode": 0
+      },
+      {
+        "name": "pnpm",
+        "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback/pnpm",
+        "availableInPath": true,
+        "versionFirstLine": "11.25.0",
+        "exitCode": 0
+      },
+      {
+        "name": "esbuild",
+        "path": null,
+        "availableInPath": false
+      },
+      {
+        "name": "java",
+        "path": "/usr/bin/java",
+        "availableInPath": true,
+        "versionFirstLine": "openjdk 21.0.12.1 2026-08-18",
+        "exitCode": 0
+      },
+      {
+        "name": "javac",
+        "path": null,
+        "availableInPath": false
+      },
+      {
+        "name": "make",
+        "path": "/usr/bin/make",
+        "availableInPath": true,
+        "versionFirstLine": "GNU Make 4.4.1",
+        "exitCode": 0
+      },
+      {
+        "name": "g++",
+        "path": "/usr/bin/g++",
+        "availableInPath": true,
+        "versionFirstLine": "g++ (Debian 14.2.0-19) 14.2.0",
+        "exitCode": 0
+      },
+      {
+        "name": "bash",
+        "path": "/usr/bin/bash",
+        "availableInPath": true,
+        "versionFirstLine": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu)",
+        "exitCode": 0
+      },
+      {
+        "name": "git",
+        "path": "/usr/local/bin/git",
+        "availableInPath": true,
+        "versionFirstLine": "git version 2.52.0",
+        "exitCode": 0
+      }
+    ],
+    "localSdkBundler": {
+      "path": "/workspace/universal-build-tools/node_modules/esbuild/bin/esbuild",
+      "version": "0.25.12"
+    },
+    "absenceMeaning": "Not found in current PATH; no packages installed and no exhaustive system inventory performed. CMake/Ninja are not called by the wrapper build."
+  },
+  "sourceReadiness": {
+    "wrapperRepository": "/workspace/universal-research/ocgcore-wrapper",
+    "wrapperHead": {
+      "exitCode": 0,
+      "stdout": "70003ac4ffc55c32f4061d405a926a693ee2cc6a",
+      "stderr": ""
+    },
+    "wrapperGitlink": {
+      "exitCode": 0,
+      "stdout": "160000 commit 1e3bcfd95560eea7bddd00ef79a13b247d9a6585\tcpp/ygo",
+      "stderr": ""
+    },
+    "wrapperGitStatus": {
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "separateCoreRepository": "/workspace/universal-research/ygopro-core",
+    "separateCoreHead": {
+      "exitCode": 0,
+      "stdout": "1e3bcfd95560eea7bddd00ef79a13b247d9a6585",
+      "stderr": ""
+    },
+    "separateCoreGitStatus": {
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "separateLuaHead": {
+      "exitCode": 0,
+      "stdout": "6e22fedb74cf0c9b6656e9fce8b7331db847c605",
+      "stderr": ""
+    },
+    "wrapperCppYgoDotGitExists": false,
+    "buildInputPaths": 49,
+    "buildInputPathsPresentInWrapper": 1,
+    "archiveBuildInputPathsPresent": 49,
+    "warning": "git -C cpp/ygo rev-parse HEAD falls back to parent wrapper because the submodule is empty; this is not evidence of a populated core checkout."
+  },
+  "toolchainPins": {
+    "emscripten": "4.0.9",
+    "nodeUpstreamSourcePin": "26.7.0",
+    "pnpmUpstream": "12.0.0",
+    "upstreamEsbuildLocked": "0.28.0",
+    "applicationPatchedSdkEsbuild": "0.25.12",
+    "lua": "5.4.8 at 6e22fedb74cf0c9b6656e9fce8b7331db847c605",
+    "wasmScript": "scripts/build.sh; direct em++ commands produce JSPI then sync; no CMake/Ninja",
+    "reproducibilityStillNeeded": [
+      "Pin emsdk source revision/manifest and downloaded toolchain artifact hashes for version 4.0.9, including LLVM/Binaryen/Closure compiler; record Java/Python versions.",
+      "Record OS image digest, architecture, shell, locale, exact effective em++ command and defaults, environment allowlist, and all build input hashes.",
+      "The original workflow uses ubuntu-latest and mutable action version tags; its source does not by itself fix a fully hermetic historical environment.",
+      "Rebuild old 1e3 core first in an isolated tree and compare WASM and sync loader bytes to published originals; a mismatch must remain reported, not relabeled reproducible."
+    ]
+  },
+  "sourceGraphUpgrade": {
+    "problem": "Wrapper 70003 gitlink cpp/ygo remains 1e3, while tools/build_universal_sources.py requires wrapper_links == {cpp/ygo: CORE}. Changing only CORE to e7 would fail the graph check.",
+    "routes": [
+      "Keep wrapper base 70003 and record a reviewed, explicit core override descriptor with original gitlink, target core commit/tree, Lua gitlink, and patch/diff hashes; update source collector to validate and archive that override.",
+      "Alternatively create an immutable wrapper source commit that only updates cpp/ygo gitlink, and record both wrapper base and derived source commit."
+    ],
+    "attestationScope": "Existing npm 0.1.7 public SLSA subject describes the original published tarball/wrapper source. It does not attest a locally rebuilt or e7 binary. Preserve it as original-source evidence and add a separate build receipt/provenance for new outputs; independent signature verification has not been performed."
+  },
+  "sdk": {
+    "patchedSourceHashesVerifiedByFileRead": [
+      {
+        "path": "sdk/src/index.ts",
+        "originalSha256": "1221d054fc1d2a84fad62fe3bfedcea31d7d0db9a6a6dbae5d1cc6000e4b3a75",
+        "patchedSha256": "0de7c8cf2e171f8e8a0b5f383361415f175ac04f52f7876ad2f2ab6bbaa455d0",
+        "observedOriginalSha256": "1221d054fc1d2a84fad62fe3bfedcea31d7d0db9a6a6dbae5d1cc6000e4b3a75",
+        "observedPatchedSha256": "0de7c8cf2e171f8e8a0b5f383361415f175ac04f52f7876ad2f2ab6bbaa455d0",
+        "matchesReceipt": true
+      },
+      {
+        "path": "sdk/src/opcodes.ts",
+        "originalSha256": "682d366bebcc0a12b78ea3c1a9738a87fa5647c868a893c6fdddce7c12490aaa",
+        "patchedSha256": "a9a1f8d87698f4173a325a27e5112cbf06e8ccae990d3cf8469555641774e6aa",
+        "observedOriginalSha256": "682d366bebcc0a12b78ea3c1a9738a87fa5647c868a893c6fdddce7c12490aaa",
+        "observedPatchedSha256": "a9a1f8d87698f4173a325a27e5112cbf06e8ccae990d3cf8469555641774e6aa",
+        "matchesReceipt": true
+      },
+      {
+        "path": "sdk/src/responses.ts",
+        "originalSha256": "c86eba1b103ba1aaca4b08b5e8f7205d2440a2bb868a0641006eea8ec7365fe2",
+        "patchedSha256": "629d4651d301df0844be4a043a55d773f015c45f9e24c57ce2ae18b55c818b56",
+        "observedOriginalSha256": "c86eba1b103ba1aaca4b08b5e8f7205d2440a2bb868a0641006eea8ec7365fe2",
+        "observedPatchedSha256": "629d4651d301df0844be4a043a55d773f015c45f9e24c57ce2ae18b55c818b56",
+        "matchesReceipt": true
+      },
+      {
+        "path": "sdk/src/queries.ts",
+        "originalSha256": "44f102cb6d44d894a00bbe68b53f32b8cbb5350badf5122c218139a3fbf1f4de",
+        "patchedSha256": "747aa925ba4b68c3100196dd324cd04952e26b34c6fada5a24b1796e95a8abc9",
+        "observedOriginalSha256": "44f102cb6d44d894a00bbe68b53f32b8cbb5350badf5122c218139a3fbf1f4de",
+        "observedPatchedSha256": "747aa925ba4b68c3100196dd324cd04952e26b34c6fada5a24b1796e95a8abc9",
+        "matchesReceipt": true
+      }
+    ],
+    "patchesMustRetain": [
+      "Require embedded synchronous WASM",
+      "Reject unknown and partially decoded engine messages",
+      "Disable unsafe Lua libraries",
+      "Release callback references after duel destruction",
+      "Fix native sort-response layout",
+      "Match native bitmask opcode semantics for type/race/attribute",
+      "Restore stack and release callbacks on failed duel creation",
+      "Restore stack on new-card and script-load failures",
+      "Make duel destruction idempotent",
+      "Resolve embedded browser IIFE WASM without external URL lookup",
+      "Preserve native ownership of setcode pointers (wrapper cardReaderDone frees after native copy)",
+      "Strict native query TLV parsing, signed values, query type and counter fields"
+    ],
+    "upgradeRule": "Compile new WASM and its matching sync .mjs loader together; retain local SDK TypeScript patches and entry.ts, rebuild browser IIFE and Node ESM using esbuild 0.25.12, and record hashes/bytes. Do not reuse a minified generated loader without checking its pair and exports.",
+    "browserNodeIdentity": "The six-field binding uses browser SDK hash. Node ESM has a different hash and must be separately listed as the executed artifact.",
+    "bundlerCommandsPlannedOnly": [
+      "esbuild entry.ts --bundle --format=iife --platform=browser --target=es2022 --external:node:* --outfile=sdk.browser.js",
+      "esbuild entry.ts --bundle --format=esm --platform=node --target=es2022 --external:node:* --outfile=sdk.node.mjs"
+    ]
+  },
+  "plannedBuildSequenceOnly": [
+    "1. Provision the pinned native toolchain and exact source objects in a dedicated build tree; do not mutate original source captures or delivery 37.7.",
+    "2. Validate original wrapper/core/Lua Git objects and tarball/SRI; populate cpp/ygo/lua/src with immutable files. First reproduce the original 1e3 source build as a baseline.",
+    "3. Acquire exact e7 commit from the same edo9300/ygopro-core origin, verify sole parent 1e3, field.cpp blob and unchanged API/submodule graph; keep the wrapper override explicit.",
+    "4. Run upstream bash scripts/build.sh from that complete isolated wrapper tree with Emscripten 4.0.9 activated. This runs JSPI then sync; the app uses only sync. A sync-only derivation would need its own reviewed script/hash.",
+    "5. Retain new ocgcore.sync.wasm and ocgcore.sync.mjs together. Record logs, compiler and toolchain hashes, source tree/override, artifact bytes/hashes, and baseline reproduction result.",
+    "6. Copy the matching loader into an isolated copy of the patched SDK; rebuild browser and Node bundles with esbuild 0.25.12. Full upstream package reproduction additionally uses pnpm install --frozen-lockfile, pnpm run build:lib and pnpm run build:types with source-pinned Node/pnpm.",
+    "7. Build a native reference runner from the exact same core/Lua source and flags, then execute differential transcripts and the new cost regression plus existing real WASM/browser corpus and fresh replays. No native-reference runner was identified in current tools/tests.",
+    "8. Only after verification, update source receipt, source builder hashes and graph validation, notices and build receipts. Rebuild source archive, assets bindings and one-HTML artifact; old delivered HTML/proofs stay immutable.",
+    "9. Deploy a compatible versioned feed route and new pinned producer/workflow; verify old and new clients independently before advancing the new app delivery."
+  ],
+  "bindingAndFeedMigration": {
+    "bindingKeys": [
+      "coreHash",
+      "sdkHash",
+      "scriptsCommit",
+      "scriptsManifestHash",
+      "cardDataHash",
+      "protocolVersion"
+    ],
+    "currentFeedBranch": "actualizaciones/analizador-yugioh",
+    "currentFeedCommitObservedInSavedEvidence": "ca66a0dcfe4be651e391f358e6ceea264f0a0eab",
+    "currentSequence": 1007,
+    "producerPinnedCommit": "6eb628b11d342ef36207ba41d308109203141574",
+    "masterWorkflowCommit": "76c63ed1fdf0321403c013b4ddac30b12cbdcefe",
+    "incompatibility": "Producer preparation/publisher reject changed coreHash/sdkHash/protocolVersion (NEW_HTML_REQUIRED); old 37.7 transport hardcodes the branch and native-rules/manifest.json and the validator rejects a different coreHash. Replacing that manifest would end automatic compatible updates for deployed old clients even though their active stored pack survives.",
+    "recommendedPlan": "Keep current branch/native-rules path compatible with 37.7. Publish new core family to a separately versioned feed branch (same native-rules layout), and point only a newly verified HTML at that branch. Generalize publisher branch configuration with an allowlist and preserve all paths outside native-rules; stage both producer families with shared concurrency. A future multi-core manifest index cannot be retrofitted into old 37.7 bytes.",
+    "workflowRequirement": "Create immutable tested producer source revision for new vendor/SDK/validation/channel config; migrate master checkout pin deliberately. Existing 6eb producer must continue serving legacy channel, or a new dual-channel workflow must run both pinned families with isolated bases, verifications and monotonic sequence states. Do not merely replace master checkout pin with the new binary.",
+    "protectedOutsideNativeBlobs": {
+      "Analizador_YuGiOh.html": "a8f3b398eaf36c799c18c5212f53cb88a704f0b0",
+      "app-version.json": "71effe47504621b353631dee93de698257ebe547"
+    },
+    "preservation": "Compare every outside-prefix mode/object/path entry, not only these two known blobs. Use normal fast-forward pushes and retain current concurrency/race detection. Do not force push.",
+    "highWaterAndHistory": "Sequence high-water and retained histories/bindings must remain scoped to each compatible family; a history from old binding cannot be replayed under e7 without re-execution and new identity. Storage migration and stale-tab behavior require actual tests.",
+    "bootstrapRequirement": "The new branch cannot simply start at current 1007 with the new producer: prepare/publish reject its old core tuple. Bootstrap a separate application-only base tree with identical outside-native Git objects on the new branch, without changing legacy branch; previous() explicitly accepts such a base (publish_native_rules.py:156-164). Build the first e7 release directly with build_universal_rules_release.py and an explicit initial sequence, run full verification, then normal publication to that new branch. Subsequent prepare_native_rules_update runs can use its same-core base. This is a planned migration requiring implementation of the pinned/allowlisted branch configuration, not an executed operation.",
+    "storageRequirement": "The updater currently stores native-rules under shared keys. New same-origin HTML may encounter stored old binding/high-water state. Add an explicit compatible-family storage namespace or validated migration that preserves legacy state, prevents cross-core activation and requires new replays; do not clear user histories or silently downgrade sequence. Test restore, rollback, stale tabs and both HTML families."
+  },
+  "blockers": [
+    {
+      "id": "toolchain",
+      "status": "MISSING_PREREQUISITE",
+      "detail": "emcc/em++ absent in PATH; Node/pnpm available versions differ from upstream source pins. SDK esbuild 0.25.12 exists by absolute path."
+    },
+    {
+      "id": "source-graph",
+      "status": "MISSING_PREREQUISITE",
+      "detail": "e7 Git object not local and wrapper submodule empty; original source archive is complete for 1e3 only. Need explicit graph override/provenance."
+    },
+    {
+      "id": "binary-proof",
+      "status": "NOT_PERFORMED",
+      "detail": "No baseline WASM rebuild, e7 compile, byte reproducibility or behavior differential executed."
+    },
+    {
+      "id": "validation",
+      "status": "NOT_IMPLEMENTED",
+      "detail": "Need real deck-cost-redirection regression and same-source native/WASM differential harness; API equality alone does not prove correctness."
+    },
+    {
+      "id": "compatible-publication",
+      "status": "DESIGN_REQUIRED",
+      "detail": "Current fixed branch supports only same-core feed. Need a staged versioned route and dual-family producer/workflow migration, with outside-native blob preservation."
+    }
+  ],
+  "importantNonClosure": [
+    "This one core commit does not solve individual Xyz material query details, format data/Skills/historical rules, ranking quality or universal best-five search.",
+    "No global project percentage or conformance claim follows from this assessment.",
+    "No install, binary build, test suite, feed publish, workflow deployment or HTML delivery was performed by this subtask."
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/MODERN-universal/src/vendor/ocgcore/source-receipt.json",
+      "bytes": 2938,
+      "sha256": "af753584cec4dbc8a1269ffa4bdec4d68fbdd0bac484198e8bea3c28b45a60a2"
+    },
+    {
+      "path": "/workspace/MODERN-universal/src/vendor/ocgcore/core.sync.wasm",
+      "bytes": 965814,
+      "sha256": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c"
+    },
+    {
+      "path": "/workspace/MODERN-universal/src/vendor/ocgcore/sdk/lib/ocgcore.sync.mjs",
+      "bytes": 21469,
+      "sha256": "30aff3c609832a05d4c1a468849f6c40d14c24bcf64ccbfc58be8969c3277351"
+    },
+    {
+      "path": "/workspace/MODERN-universal/src/vendor/ocgcore/sdk.browser.js",
+      "bytes": 148557,
+      "sha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+    },
+    {
+      "path": "/workspace/MODERN-universal/src/vendor/ocgcore/sdk.node.mjs",
+      "bytes": 141035,
+      "sha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+    },
+    {
+      "path": "/workspace/MODERN-universal/tools/build_universal_sources.py",
+      "bytes": 21597,
+      "sha256": "90b7d4f52dcda610356ef96a466cf79b1114f53d732bd7c1429f25359364489d"
+    },
+    {
+      "path": "/workspace/MODERN-universal/tools/prepare_native_rules_update.py",
+      "bytes": 6448,
+      "sha256": "bdd7c10f1530c684b85fa05de20ea13cfffea21883b37923699c67c2b4b35c5e"
+    },
+    {
+      "path": "/workspace/MODERN-universal/tools/publish_native_rules.py",
+      "bytes": 16374,
+      "sha256": "c2202c072c83ada4c526be128014ef8639e695ff36d7e574dd2b4efbca4a0a07"
+    },
+    {
+      "path": "/workspace/MODERN-universal/src/app/universal-rules-transport.js",
+      "bytes": 5192,
+      "sha256": "98fdb38d4390d521b467f7b2791d4782793156e0913b5cb35c09e66d4ccbd6f5"
+    },
+    {
+      "path": "/workspace/MODERN-universal/src/app/universal-rules-validation.js",
+      "bytes": 10538,
+      "sha256": "cdf6cb555be587edbe0615fde0049d36b0517d379b516c24ba7aabe0c14d08a5"
+    },
+    {
+      "path": "/workspace/MODERN-universal/docs/universal-validation/native-feed-1007-publication.json",
+      "bytes": 12910,
+      "sha256": "d5ffb57a4c818206c8fefdea79413227128405cab1c720c4db0942f990ad0597"
+    },
+    {
+      "path": "/workspace/MODERN-universal/.cache/universal/analysis-edopro378/core-head.json",
+      "bytes": 5097,
+      "sha256": "f309da5d9829bdd15f89ac55792337269bb958ebe0274df55ab9cea29c0e85d5"
+    },
+    {
+      "path": "/workspace/MODERN-universal/.cache/universal/analysis-edopro378/core-compare-current.json",
+      "bytes": 13845,
+      "sha256": "5c51d46443d71a95c0bce3e45273cbf046352ebf58397e1ce70adb38301de7a7"
+    },
+    {
+      "path": "/workspace/MODERN-universal/.cache/universal/corresponding-source.tar.gz",
+      "bytes": 3534193,
+      "sha256": "08c9d123cdcc105b1330ff8c7d6507a705beb8034c2f2f00c28ff90e280d07cf"
+    },
+    {
+      "path": "/workspace/universal-research/ocgcore-wrapper/.gitmodules",
+      "bytes": 105,
+      "sha256": "3d401ccb0860cc49a31ddeccd9820b0f2048a33ac04b12a4f03e8909104ad5b5"
+    },
+    {
+      "path": "/workspace/universal-research/ocgcore-wrapper/.node-version",
+      "bytes": 8,
+      "sha256": "fe9da612097c5b1f2808feef32b5685e7a19a607fd96c7d6abe1454f0edc7e1c"
+    },
+    {
+      "path": "/workspace/universal-research/ocgcore-wrapper/package.json",
+      "bytes": 2116,
+      "sha256": "044208b7b9bdc5a47053ac590bac95ce7d2b66a386709f36b1d0531b6694589e"
+    },
+    {
+      "path": "/workspace/universal-research/ocgcore-wrapper/pnpm-lock.yaml",
+      "bytes": 57683,
+      "sha256": "7a862585da1dabc5e2938218837941e2e0c07e48c8d594986d7ee37b0ace6458"
+    },
+    {
+      "path": "/workspace/universal-research/ocgcore-wrapper/pnpm-workspace.yaml",
+      "bytes": 45,
+      "sha256": "80bedbd32a374ccc247bda53bb453e69c59970c95d27232c6455692310856831"
+    },
+    {
+      "path": "/workspace/universal-research/ocgcore-wrapper/scripts/build.sh",
+      "bytes": 2521,
+      "sha256": "aacd42a336c2f240d56a38d11feabe3ffab588fd7cd07cf2d654eab4719dc5aa"
+    },
+    {
+      "path": "/workspace/universal-research/ocgcore-wrapper/.github/workflows/build.yaml",
+      "bytes": 2905,
+      "sha256": "887b9d5f4d0e8a13ba97a9dfd374418d85c3f60d5cba233161934fa596921bd2"
+    }
+  ]
+}

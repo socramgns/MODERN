@@ -70,15 +70,116 @@
     return value;
   }
 
+  // This context is deliberately lazy: ordinary native prompts do not need a
+  // catalogue or an opcode evaluator, including small protocol-only models.
+  function prepareAnnouncementOptions(cardDataMap, sdk) {
+    return { announcementContext: { cardDataMap: cardDataMap, sdk: sdk }, cardPoolComplete: true };
+  }
+  var ANNOUNCE_OPS = Object.freeze({
+    ADD: 0x4000000000000000n, SUB: 0x4000000100000000n,
+    MUL: 0x4000000200000000n, DIV: 0x4000000300000000n,
+    AND: 0x4000000400000000n, OR: 0x4000000500000000n,
+    NEG: 0x4000000600000000n, NOT: 0x4000000700000000n,
+    BAND: 0x4000000800000000n, BOR: 0x4000000900000000n,
+    BNOT: 0x4000001000000000n, BXOR: 0x4000001100000000n,
+    LSHIFT: 0x4000001200000000n, RSHIFT: 0x4000001300000000n,
+    ALLOW_ALIASES: 0x4000001400000000n, ALLOW_TOKENS: 0x4000001500000000n,
+    ISCODE: 0x4000010000000000n, ISSETCARD: 0x4000010100000000n,
+    ISTYPE: 0x4000010200000000n, ISRACE: 0x4000010300000000n,
+    ISATTRIBUTE: 0x4000010400000000n, GETCODE: 0x4000010500000000n,
+    GETSETCARD: 0x4000010600000000n, GETTYPE: 0x4000010700000000n,
+    GETRACE: 0x4000010800000000n, GETATTRIBUTE: 0x4000010900000000n
+  });
+  var ANNOUNCE_NAMES = new Map(Object.keys(ANNOUNCE_OPS).map(function (key) { return [ANNOUNCE_OPS[key], key]; }));
+  function announcementFailure(code, detail) { throw Object.assign(new Error(detail || code), { announcementCode: code }); }
+  function announcementUint32(value, field, positive) {
+    if (!Number.isSafeInteger(value) || value < (positive ? 1 : 0) || value > 0xffffffff)
+      announcementFailure('announce-card-invalid-metadata', field + ' must be an exact uint32');
+    return value;
+  }
+  function announcementCard(value) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) announcementFailure('announce-card-invalid-metadata', 'Full native card metadata is required');
+    var card = {};
+    ['code','alias','type','attribute'].forEach(function (key) { card[key] = announcementUint32(value[key], 'card.' + key, key === 'code' || key === 'type'); });
+    var race = value.race;
+    if (typeof race === 'string' && /^(?:0|[1-9][0-9]*|0x[0-9a-f]+)$/i.test(race)) race = BigInt(race);
+    else if (typeof race === 'number' && Number.isSafeInteger(race) && race >= 0) race = BigInt(race);
+    if (typeof race !== 'bigint' || race < 0n || race > 0xffffffffffffffffn) announcementFailure('announce-card-invalid-metadata', 'card.race must be an exact uint64');
+    card.race = race;
+    if (!Array.isArray(value.setcodes)) announcementFailure('announce-card-invalid-metadata', 'card.setcodes must be an array');
+    card.setcodes = Array.from(new Set(value.setcodes.map(function (value) {
+      if (!Number.isSafeInteger(value) || value < 0 || value > 0xffff) announcementFailure('announce-card-invalid-metadata', 'card.setcodes must contain uint16 values');
+      return value;
+    }))).sort(function (a,b) { return a-b; });
+    Object.freeze(card.setcodes);return Object.freeze(card);
+  }
+  function announcementProgram(opcodes, sdk) {
+    if (!sdk || typeof sdk.cardMatchesOpcode !== 'function' || !sdk.OcgOpCode) announcementFailure('announce-card-predicate-required', 'Use the pinned, patched SDK with its opcode constants');
+    if (opcodes.length > 255) announcementFailure('announce-card-invalid-opcode-program', 'Native announcement programs contain at most 255 words');
+    var stack = [], onlyFlags = true;
+    for (var opcode of opcodes) {
+      if (typeof opcode !== 'bigint' || opcode < 0n || opcode > 0xffffffffffffffffn) announcementFailure('announce-card-invalid-opcode-program', 'Opcode words must be exact native uint64 values');
+      var name = ANNOUNCE_NAMES.get(opcode);
+      if (!name) {
+        // Fail closed on an unrecognised word in the operator namespace. Large
+        // literals in this range are conservatively outside this adapter.
+        if (opcode >= 0x4000000000000000n && opcode < 0x8000000000000000n) announcementFailure('announce-card-unknown-opcode', String(opcode));
+        stack.push(opcode <= 0xffffffffn ? 'uint32' : 'uint64');onlyFlags = false;continue;
+      }
+      if (sdk.OcgOpCode[name] !== opcode) announcementFailure('announce-card-sdk-opcode-mismatch', name);
+      if (name === 'ALLOW_ALIASES' || name === 'ALLOW_TOKENS') continue;
+      onlyFlags = false;
+      if (name === 'GETCODE' || name === 'GETTYPE' || name === 'GETATTRIBUTE') { stack.push('uint32');continue; }
+      if (name === 'GETRACE') { stack.push('uint64');continue; }
+      if (name === 'AND' || name === 'OR') {
+        if (stack.length < 2) announcementFailure('announce-card-invalid-opcode-program', 'Stack underflow at ' + name);
+        stack.pop();stack.pop();stack.push('uint32');continue;
+      }
+      if (['NOT','ISCODE','ISSETCARD','ISTYPE','ISRACE','ISATTRIBUTE'].includes(name)) {
+        if (!stack.length) announcementFailure('announce-card-invalid-opcode-program', 'Stack underflow at ' + name);
+        var operand = stack.pop();
+        // The native ISCODE casts to uint32, whereas the SDK compares bigint;
+        // ISSETCARD converts to int32, whereas the SDK first converts to Number.
+        // Restrict those operands to a proven exact uint32 until wider parity
+        // is demonstrated. No unsafe predicate may silently prune a card.
+        if ((name === 'ISCODE' || name === 'ISSETCARD') && operand !== 'uint32') announcementFailure('announce-card-opcode-parity-unproven', name + ' requires a provably uint32 operand');
+        stack.push(name === 'ISRACE' ? 'uint64' : 'uint32');continue;
+      }
+      // Arithmetic and bitwise transforms can expose signed-64 overflow,
+      // shifts or division differences. GETSETCARD is inactive in the pinned
+      // native evaluator. Keep these programs UNKNOWN, not falsely complete.
+      announcementFailure('announce-card-opcode-parity-unproven', name);
+    }
+    if (!onlyFlags && stack.length !== 1) announcementFailure('announce-card-invalid-opcode-program', 'The opcode program must finish with one stack value');
+    return { empty: onlyFlags };
+  }
+  function announcementRows(options) {
+    var context = options.announcementContext, rows, sdk;
+    if (context !== undefined) {
+      if (!context || typeof context !== 'object' || Array.isArray(context)) announcementFailure('announce-card-needs-catalogue', 'Invalid announcement context');
+      var map = context.cardDataMap;sdk = context.sdk;
+      if (map instanceof Map) rows = Array.from(map, function (entry) { return { key: entry[0], card: entry[1] }; });
+      else if (map && typeof map === 'object' && !Array.isArray(map)) rows = Object.keys(map).map(function (key) { return { key: key, card: map[key] }; });
+      else announcementFailure('announce-card-needs-catalogue', 'A complete native card-data map is required');
+    } else {
+      if (!Array.isArray(options.cardPool)) announcementFailure('announce-card-needs-catalogue', 'Full native card records are required');
+      rows = options.cardPool.map(function (card) { return { key: null, card: card }; });sdk = options.sdk;
+    }
+    // Identifier sorting does not evaluate the predicates. Each inspected row
+    // below is charged to maxWork, including rows rejected by the filter.
+    rows.sort(function (a,b) { return Number(a.card && a.card.code) - Number(b.card && b.card.code); });
+    return { rows: rows, sdk: sdk };
+  }
+
   /**
    * Enumerate deterministic SDK response objects. maxChoices caps emitted
    * responses; maxSelections caps cards/places/bits selected in one response;
    * maxWork caps combinatorial visits. Every truncation is explicit.
-   * ANNOUNCE_CARD additionally needs an array cardPool; cardPoolComplete:true
-   * asserts that it is the entire native card universe. Its codes are candidates
-   * for native opcode validation: the pinned SDK's ISATTRIBUTE predicate compares
-   * code rather than attribute, so using that predicate to exclude codes would
-   * silently lose valid responses.
+   * ANNOUNCE_CARD additionally needs a prepared native data-map/SDK context (or
+   * full cardPool records with sdk); cardPoolComplete:true declares the universe.
+   * Card announcements use full native data and a conservative opcode subset
+   * with the patched SDK predicate. Every emitted response still requires
+   * native acceptance and a complete line requires a fresh native replay.
    */
   function enumerate(prompt, options) {
     options = options || {};
@@ -377,19 +478,26 @@
           break;
         case M.ANNOUNCE_CARD:
           array(prompt, 'opcodes');
-          if (!Array.isArray(options.cardPool))
-            return unsupported('announce-card-needs-catalogue', 'Provide cardPool containing the native card universe.');
-          if (options.cardPoolComplete !== true) stop('card-pool-incomplete');
-          result.validationNote = 'Catalogue codes are a candidate superset; opcode and alias/token conditions require native validation.';
-          var seenCodes = new Set();
-          cards = options.cardPool.slice().sort(function (a, b) { return a.code - b.code; });
-          for (i = 0; i < cards.length && tick(); i++) {
-            requireThat(integer(cards[i].code) && cards[i].code <= 0xffffffff, 'cardPool contains an invalid card code');
-            if (seenCodes.has(cards[i].code)) continue;
-            seenCodes.add(cards[i].code);
-            add({ type: R.ANNOUNCE_CARD, card: cards[i].code },
-              'Announce card ' + cards[i].code, [{ source: 'cardPool', code: cards[i].code }], { candidateOnly: true });
-          }
+          try {
+            var announcement = announcementRows(options), program = announcementProgram(prompt.opcodes, announcement.sdk), seenCodes = new Map();
+            if (options.cardPoolComplete !== true) stop('card-pool-incomplete');
+            result.validationNote = 'Patched SDK opcode-filtered candidates over complete native records; the native core remains the acceptance authority.';
+            result.announcementFilter = 'PINNED_SDK_WITH_CONSERVATIVE_OPCODE_PARITY_GUARDS';
+            for (i = 0; i < announcement.rows.length && tick(); i++) {
+              var row = announcement.rows[i], declared = announcementCard(row.card);
+              if (row.key !== null && (!(typeof row.key === 'number' || typeof row.key === 'string' && /^\d+$/.test(row.key)) || Number(row.key) !== declared.code)) announcementFailure('announce-card-invalid-metadata', 'Card-map key must match its exact native code');
+              var metadataKey = JSON.stringify([declared.code,declared.alias,declared.type,declared.attribute,String(declared.race),declared.setcodes]);
+              if (seenCodes.has(declared.code)) {
+                if (seenCodes.get(declared.code) !== metadataKey) announcementFailure('announce-card-conflicting-metadata', String(declared.code));
+                continue;
+              }
+              seenCodes.set(declared.code,metadataKey);
+              var matches = program.empty ? false : announcement.sdk.cardMatchesOpcode(declared,prompt.opcodes);
+              if (typeof matches !== 'boolean') announcementFailure('announce-card-predicate-result-invalid', 'The SDK predicate must return boolean');
+              if (matches) add({ type: R.ANNOUNCE_CARD, card: declared.code },
+                'Announce card ' + declared.code, [{ source: 'cardPool', code: declared.code }], { candidateOnly: true });
+            }
+          } catch (error) { return unsupported(error.announcementCode || 'announce-card-predicate-failed', String(error.message || error)); }
           break;
         case M.ROCK_PAPER_SCISSORS:
           ['Scissors', 'Rock', 'Paper'].forEach(function (label, index) {
@@ -405,6 +513,6 @@
     }
   }
 
-  return Object.freeze({ enumerate: enumerate, constants: constants,
-    protocol: 'ocgcore-wasm/0.1.7', version: '1.0.0' });
+  return Object.freeze({ enumerate: enumerate, prepareAnnouncementOptions: prepareAnnouncementOptions, constants: constants,
+    protocol: 'ocgcore-wasm/0.1.7', version: '1.1.0' });
 });

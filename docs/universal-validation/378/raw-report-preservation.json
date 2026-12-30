@@ -1,0 +1,9 @@
+{
+  "schema": "ygo-raw-source-report-preservation/v1",
+  "path": ".cache/universal/378/source/integration378-source-raw-before-pretty-json-summary.json",
+  "sha256": "903a8e92d8e9cf945696df59324e9b889cf3a647eb4a4fa48699380b6ddf5b56",
+  "matchesRawHarnessStdoutSha256": true,
+  "method": "Exact raw JSON recovered by reversing finalizer-only additions and summary parsing; byte hash equals the raw harness digest recorded before finalization. No commands rerun or test outputs altered.",
+  "originalRawHarnessExitCode": 1,
+  "reason": "Native search pretty-printed JSON contained five passing checks omitted by the one-line parser: raw count90, actual count95. All38 commands had exit0."
+}

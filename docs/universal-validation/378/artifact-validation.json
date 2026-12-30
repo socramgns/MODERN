@@ -1,0 +1,133 @@
+{
+  "schema": "ygo-universal-html-artifact-validation/v2",
+  "pass": true,
+  "recordedAtUTC": "2026-12-30T18:44:25.131634+00:00",
+  "htmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+  "htmlBytes": 32400764,
+  "buildId": "5f1e39ab3c7a40374fadbecae9a0404dead636c2a94cc0171e67a7c49457828b",
+  "htmlGitBlob": "29c217287fe92e720b0685a9cd931273ac2995e7",
+  "receipt": "html-development-receipt.json",
+  "receiptSha256": "c36080f2db8f49d9852bdb634dd263c03beeaa3061989cfef1ba85b66a6b068d",
+  "browserSuites": 14,
+  "browserChecks": 337,
+  "browserReports": [
+    {
+      "path": "html-browser-report.json",
+      "sha256": "2c24753c918a761237047b3935c82e7d9019354462c205a8fc15b5158fc471cd",
+      "checks": 13,
+      "pass": true,
+      "nativeEvidenceBasis": "ACTUAL_EMBEDDED_NATIVE_WORKER_SEARCH_AND_VIDEOS"
+    },
+    {
+      "path": "catalogue-browser-report.json",
+      "sha256": "1dad220c37f689ab0a7c276b269a174cc7387d8aa06de4770c6fa7ef59fa3d8e",
+      "checks": 19,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "main-entry-browser-report.json",
+      "sha256": "bc7fb5d5db0864e7236bffa911c7ad514aed9f924292bfedb0226b7bcd094f5e",
+      "checks": 14,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "turn-browser-report.json",
+      "sha256": "92ca10c074b1a170db877e116c7fe2414c59fe00c5e48664fe93d602823329b4",
+      "checks": 24,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "rules-browser-report.json",
+      "sha256": "19a166c4396dc9b14d9af9f51dc4ca549e7dbd79418ea12f76da5e381aa4dc01",
+      "checks": 22,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "rules-live-report.json",
+      "sha256": "3d6a40de08295df55355fbb8ba19cafe27b84bc72c0f75fc6f99784e6a12939d",
+      "checks": 21,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "samples-browser-report.json",
+      "sha256": "a711e21963745b080a982c4b688e768ce496cd86556b62c850b570b8577f6ab7",
+      "checks": 26,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "history-browser-report.json",
+      "sha256": "70db29b629e06afdc10430fc6149d6b2de05642e0c492b149fd89c611d439682",
+      "checks": 26,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "ocg-browser-report.json",
+      "sha256": "ad54b0979afe0e753360c2963926a2cfe9c84ddb8d98c736d779c5dd192977a7",
+      "checks": 23,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "traditional-browser-report.json",
+      "sha256": "5956f280f5c51cc359b91a82d7f59d2f9efbb60832e435cd3ab1cdaec7e174de",
+      "checks": 25,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "adversarial-browser-report.json",
+      "sha256": "cad436a485bd8e057e3b36b92e1f6296f15f5fffd27f1cefe5a3b1a30bbc1bb2",
+      "checks": 20,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "speed-rush-browser-report.json",
+      "sha256": "3461b091dd4c7ccac22ca0120a404674729ed85c2576aaeef977c984dfe9ea74",
+      "checks": 50,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "observable-policy-browser-report.json",
+      "sha256": "b951bc2397255af7b66d1b956365c1da8f25a9c6aa8875e706c2ffde1baff887",
+      "checks": 30,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    },
+    {
+      "path": "announce-browser-report.json",
+      "sha256": "7141f4a93e14e71f9861615888487135974955450eccfcbbd10a61d3fe7d6ad3",
+      "checks": 24,
+      "pass": true,
+      "nativeEvidenceBasis": "EXPLICIT_NATIVE_ENGINE_UNMOCKED_REPORT_FIELD"
+    }
+  ],
+  "allBrowserReportsIdentifySameHtml": true,
+  "sourceModules": 31,
+  "sourceUnitAndModelSuites": 24,
+  "fixedNativeRegressionSuites": 14,
+  "fixedNativeChecks": 95,
+  "controlledUiChecks": 15,
+  "controlledUiIsSeparateFromNativeAndHtmlEvidence": true,
+  "competitiveScore": "PROVISIONAL",
+  "sourceExecutionArchive": {
+    "file": "source-execution-evidence.tar.gz",
+    "bytes": 32557894,
+    "sha256": "10fa3eb04b23f74527716dc112a2bdf9bb8d582230b16da51b8ebc9d6084826b"
+  },
+  "globalOptimalityProven": false,
+  "universalCertified": false,
+  "fileModeVerified": false,
+  "physicalDeviceTest": false,
+  "screenReaderTest": false,
+  "stableApplicationReleaseReplaced": false,
+  "historical377EvidencePreserved": true
+}

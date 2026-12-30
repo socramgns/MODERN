@@ -7,15 +7,23 @@ de producción sin cambiar el núcleo ni las posiciones visuales.
 ## Evidencia actual
 
 El workflow está desplegado en `master`. La referencia inmutable conocida al
-construir 37.7 es **1006**, commit
-`32e3e3dbce60d89efe74b63121bb6d9d54163e1a`, en la
-[evidencia de construcción](universal-validation/native-feed-build-reference-377.json).
-Posteriormente se observó **1007**, commit
-`ca66a0dcfe4be651e391f358e6ceea264f0a0eab`. El HTML 37.7 instaló ese paquete por
-HTTPS y pasó 21 comprobaciones con proveedor, TLS y core reales, análisis,
-vídeos y restauración: [informe](universal-validation/377/rules-live-report.json),
-[publicación 1007](universal-validation/native-feed-1007-publication.json).
-Esta evidencia identifica el hash nuevo y no traslada las pruebas de 37.6.
+construir 37.8 es **1007**, commit `ca66a0dcfe4be651e391f358e6ceea264f0a0eab`, en
+la [evidencia de construcción](universal-validation/native-feed-build-reference-378.json).
+Ese canal conocido y los datos iniciales incorporados se identifican por
+separado. La referencia congelada y el archivo de fuentes no se modificaron al
+recibir después **1009**, commit `23c41b70710b0f9c58aa293cf0856eaffc3f1dd0`.
+
+El HTML 37.8 instaló 1009 por HTTPS y pasó 21 comprobaciones con proveedor, TLS
+y core reales, análisis, vídeos y restauración:
+[informe](universal-validation/378/rules-live-report.json),
+[publicación 1009](universal-validation/native-feed-378-publication.json).
+El productor fijado, sus gates y el core/SDK no cambian con la reparación del
+adaptador de declaraciones. Las pruebas separadas de Prohibition y Lullaby no
+se añaden por ello al workflow desplegado o al gate del instalador.
+
+La entrega 37.7 se construyó con [1006](universal-validation/native-feed-build-reference-377.json)
+y recibió [1007](universal-validation/native-feed-1007-publication.json), con 21
+comprobaciones HTTPS sobre aquel hash. Esa evidencia conserva su alcance propio.
 
 La entrega 37.6 se construyó con la referencia 1005 y recibió 1006 sin reconstruir
 sus bytes, con 21 comprobaciones reales de proveedor, TLS y core. Su
@@ -48,7 +56,7 @@ nativos y tres reproducciones nuevas, además de los objetos preservados del
 programa estable. El paquete tiene 24.574 entradas utilizables y 23.085 Lua;
 estos conteos no miden efectos comprobados.
 
-El [informe HTTPS de 37.7](universal-validation/377/rules-live-report.json)
+El [informe HTTPS de 37.8](universal-validation/378/rules-live-report.json)
 identifica la secuencia y el archivo comprobados mediante su propio hash. Incluye
 el bloqueo de solicitudes automáticas cuando se desactiva la opción general,
 la instalación manual, el análisis nativo, las reproducciones y la restauración.
@@ -170,10 +178,19 @@ Ejecuciones reales con conclusión `success`:
   creada 2026-12-28 a las 22:45:00 UTC y terminada a las 22:46:13 con éxito.
 - [Programada 52472766962](https://github.com/socramgns/MODERN/actions/runs/52472766962),
   creada 2026-12-29 a las 07:26:23 UTC y terminada a las 07:27:45 con éxito.
-  Las tres usan el mismo workflow regular `76c63ed…`; el conjunto documentado
-  tiene nueve ejecuciones programadas y una manual completadas correctamente.
-  La última comprobación conservó la secuencia 1007: una ejecución correcta no
+  Las tres usan el mismo workflow regular `76c63ed…`; en ese punto el registro
+  reunía nueve ejecuciones programadas y una manual completadas correctamente.
+  Aquella comprobación conservó la secuencia 1007: una ejecución correcta no
   implica publicar un paquete nuevo cuando las fuentes no cambian.
+
+- [Programada 52604186603](https://github.com/socramgns/MODERN/actions/runs/52604186603),
+  creada 2026-12-29 a las 20:11:32 UTC y terminada a las 20:12:49 con éxito.
+- [Programada 52698181951](https://github.com/socramgns/MODERN/actions/runs/52698181951),
+  creada 2026-12-30 a las 06:52:24 UTC y terminada a las 06:53:35 con éxito.
+  Ambas usan el mismo workflow regular. El registro actual conserva once
+  ejecuciones programadas y una manual con éxito; una ejecución sin cambios de
+  fuentes no implica otra secuencia publicada:
+  [evidencia actual](universal-validation/378/native-workflow-runs.json).
 
 El cron habitual es `23 */6 * * *`. El cron temporal de arranque se retiró en
 `76c63ed1fdf0321403c013b4ddac30b12cbdcefe`, ya publicado en `master`, sin cambiar

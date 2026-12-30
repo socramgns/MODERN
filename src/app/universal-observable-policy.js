@@ -139,8 +139,9 @@
     var initialSnapshot,instance;
     if(history)initialSnapshot=R.decode(history.snapshot);else{try{instance=await R.create(configured);check();initialSnapshot=await instance.start();check();}finally{if(instance)await instance.destroy();}}
     var publicKey=stable(observation(initialSnapshot,perspective,false));if(initialPublic===null)initialPublic=publicKey;else requireThat(initialPublic===publicKey,'POLICY_WORLD_PUBLIC_STATE_MISMATCH');
-    var map=configured.cardDataMap,pool=(map instanceof Map?Array.from(map.keys()):Object.keys(map||{})).map(Number).sort((a,b)=>a-b);
-    prepared.push({world,index,history,historyDecisions,declaration,configured,enumOptions:{maxChoices:limits.maxChoices,maxWork:limits.maxWork,cardPool:pool,cardPoolComplete:true}});stats.preparedWorlds++;
+    var announcements=typeof deps.decisions.prepareAnnouncementOptions==='function'?deps.decisions.prepareAnnouncementOptions(configured.cardDataMap,configured.sdk):{announcementContext:{cardDataMap:configured.cardDataMap,sdk:configured.sdk},cardPoolComplete:true};
+    var enumOptions=Object.assign({maxChoices:limits.maxChoices,maxWork:limits.maxWork},announcements);
+    prepared.push({world,index,history,historyDecisions,declaration,configured,enumOptions});stats.preparedWorlds++;
    }
    var yieldControl=deps.yieldControl||(()=>new Promise(resolve=>setTimeout(resolve,0)));
    for(var [policyIndex,policy] of policies.entries()){

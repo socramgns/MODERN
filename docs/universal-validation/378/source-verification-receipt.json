@@ -1,0 +1,13 @@
+{
+  "schema": "ygo-integration378-source-receipt/v1",
+  "report": ".cache/universal/378/source/integration378-source-report.json",
+  "sha256": "1afda76c4c19f6221cd4b0ab450829881e19c04d1b9475f1f6862800108b4b22",
+  "pass": true,
+  "units": 24,
+  "natives": 14,
+  "nativeReportedChecks": 95,
+  "unitReportedChecks": 446,
+  "unitCheckCountComplete": false,
+  "singleUnchangedSourceEpoch": true,
+  "evidenceVerificationPass": true
+}
