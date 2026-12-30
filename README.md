@@ -2,7 +2,7 @@
 
 Esta rama contiene el **HTML de desarrollo con motor general para TCG Advanced,
 TCG Traditional, OCG moderno, Speed Duel sin Skills y Rush Duel**:
-[archivo único sin comprimir](https://raw.githubusercontent.com/socramgns/MODERN/desarrollo/analizador-universal/Analizador_YuGiOh.html).
+[archivo único sin comprimir](https://raw.githubusercontent.com/socramgns/MODERN/c6679c1686b37a356f197e192a21a4c4d6f67bc9/Analizador_YuGiOh.html).
 
 Guarda el enlace con el nombre `Analizador_YuGiOh.html`. Si GitHub muestra el
 código, usa **Guardar enlace como…** y conserva la extensión `.html`.
@@ -50,9 +50,10 @@ metadatos completos y filtros técnicos conservadores; tres escenarios nativos y
 y reproducciones nuevas. No certifican todos los nombres ni su elección óptima.
 Véanse los [cambios de 37.8](docs/CAMBIOS_MOTOR_GENERAL_378.md).
 
-**Publicación de este HTML y comprobación de su descarga: pendientes.**
-Las pruebas siguientes identifican los bytes locales verificados; no acreditan
-todavía la descarga del archivo publicado.
+**HTML publicado en la rama de desarrollo y descarga HTTPS verificada.**
+[Archivo inmutable 37.8](https://raw.githubusercontent.com/socramgns/MODERN/c6679c1686b37a356f197e192a21a4c4d6f67bc9/Analizador_YuGiOh.html); HTTP 200, 32.400.764 bytes y SHA-256
+idéntico al HTML probado: [recibo de descarga](docs/universal-validation/378/remote-html-download.json).
+La publicación estable anterior permanece identificada por su propio hash.
 
 La apertura directa `file://`, dispositivos físicos y lectores de pantalla reales
 siguen pendientes. Véanse el [estado del motor general](docs/ESTADO_MOTOR_GENERAL.md),

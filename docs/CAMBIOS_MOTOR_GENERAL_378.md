@@ -8,9 +8,10 @@ esos mismos bytes: [validación conjunta](universal-validation/378/artifact-vali
 La entrega anterior 37.7 conserva sus pruebas por su propio hash; no se
 transfieren a este archivo.
 
-**Publicación de este HTML y comprobación de su descarga: pendientes.**
-Las pruebas siguientes identifican los bytes locales verificados; no acreditan
-todavía la descarga del archivo publicado.
+**HTML publicado en la rama de desarrollo y descarga HTTPS verificada.**
+[Archivo inmutable 37.8](https://raw.githubusercontent.com/socramgns/MODERN/c6679c1686b37a356f197e192a21a4c4d6f67bc9/Analizador_YuGiOh.html); HTTP 200, 32.400.764 bytes y SHA-256
+idéntico al HTML probado: [recibo de descarga](universal-validation/378/remote-html-download.json).
+La publicación estable anterior permanece identificada por su propio hash.
 
 La [auditoría EDOPro](AUDITORIA_UNIVERSAL_EDOPRO.md) conserva sus hallazgos y
 evidencias sobre 37.7 sin reescribirse. Este documento registra la reparación

@@ -27,9 +27,10 @@ build `5f1e39ab3c7a40374fadbecae9a0404dead636c2a94cc0171e67a7c49457828b` y
 Cada informe acredita exclusivamente su campo `htmlSha256`:
 [validación conjunta](universal-validation/378/artifact-validation.json).
 
-**Publicación de este HTML y comprobación de su descarga: pendientes.**
-Las pruebas siguientes identifican los bytes locales verificados; no acreditan
-todavía la descarga del archivo publicado.
+**HTML publicado en la rama de desarrollo y descarga HTTPS verificada.**
+[Archivo inmutable 37.8](https://raw.githubusercontent.com/socramgns/MODERN/c6679c1686b37a356f197e192a21a4c4d6f67bc9/Analizador_YuGiOh.html); HTTP 200, 32.400.764 bytes y SHA-256
+idéntico al HTML probado: [recibo de descarga](universal-validation/378/remote-html-download.json).
+La publicación estable anterior permanece identificada por su propio hash.
 
 La [prueba Speed/Rush](universal-validation/378/speed-rush-browser-report.json)
 completó sus 50 comprobaciones sobre este archivo. En la continuación Rush

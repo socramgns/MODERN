@@ -1,0 +1,20 @@
+{
+  "schema": "ygo-immutable-html-remote-download/v1",
+  "pass": true,
+  "verifiedAtUTC": "2026-12-30T18:47:17.419029+00:00",
+  "sourceCommit": "c6679c1686b37a356f197e192a21a4c4d6f67bc9",
+  "requestedURL": "https://raw.githubusercontent.com/socramgns/MODERN/c6679c1686b37a356f197e192a21a4c4d6f67bc9/Analizador_YuGiOh.html",
+  "finalURL": "https://raw.githubusercontent.com/socramgns/MODERN/c6679c1686b37a356f197e192a21a4c4d6f67bc9/Analizador_YuGiOh.html",
+  "httpStatus": 200,
+  "htmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+  "htmlBytes": 32400764,
+  "contentType": "text/plain; charset=utf-8",
+  "contentDisposition": null,
+  "contentEncoding": null,
+  "tlsVerificationDisabled": false,
+  "providerResponsesMocked": false,
+  "downloadedBytesEqualTestedHtml": true,
+  "localDownloadedFile": "/workspace/MODERN-universal/.cache/universal/378/remote-378-downloaded.html",
+  "fileModeVerified": false,
+  "universalCertified": false
+}

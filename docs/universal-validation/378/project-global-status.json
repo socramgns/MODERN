@@ -1,0 +1,68 @@
+{
+  "schema": "ygo-global-project-status/v1",
+  "recordedAtUTC": "2026-12-30T18:49:48.362476+00:00",
+  "htmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+  "revision": "37.8",
+  "percentage": null,
+  "percentageBasis": "NO_VALIDATED_WEIGHTED_GLOBAL_COMPLETION_METRIC",
+  "globalGoalComplete": false,
+  "criteriaCount": 17,
+  "demonstratedInMeasuredScope": [
+    "U02",
+    "U10",
+    "U11",
+    "U12",
+    "U13"
+  ],
+  "partialCriteria": [
+    "U01",
+    "U03",
+    "U04",
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U09",
+    "U14",
+    "U15",
+    "U16",
+    "U17"
+  ],
+  "browserChecks337AreGlobalPercentage": false,
+  "competitiveScore": "PROVISIONAL",
+  "acceptanceDocument": "../../OBJETIVO_UNIVERSAL.md",
+  "remainingGroups": [
+    {
+      "criteria": [
+        "U04",
+        "U05",
+        "U06",
+        "U07"
+      ],
+      "work": "Ampliar decisiones, efectos, materiales e historias y validar barajas representativas con el core identificado."
+    },
+    {
+      "criteria": [
+        "U08",
+        "U09"
+      ],
+      "work": "Sintetizar y evaluar estrategias con información oculta y comparar calidad y diversidad de hasta cinco recomendaciones."
+    },
+    {
+      "criteria": [
+        "U03",
+        "U14"
+      ],
+      "work": "Completar identidades, inventarios oficiales fechados, listas y reglas de formatos, regiones, plataformas y modalidades."
+    },
+    {
+      "criteria": [
+        "U01",
+        "U15",
+        "U16",
+        "U17"
+      ],
+      "work": "Validar apertura directa, rendimiento, funciones completas, navegadores, equipos físicos y asistencia; cerrar la entrega final."
+    }
+  ]
+}

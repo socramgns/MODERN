@@ -124,6 +124,10 @@
     {
       "name": "Original R37 preserved: /workspace/Analizador_YuGiOh_R37.html",
       "pass": true
+    },
+    {
+      "name": "Published immutable HTML downloads over TLS with exact tested size and SHA256",
+      "pass": true
     }
   ],
   "reviewedAtUTC": "2026-12-30T18:45:34.243813+00:00",
@@ -138,6 +142,8 @@
   "fileModeVerified": false,
   "physicalDeviceTest": false,
   "screenReaderTest": false,
-  "publicationAndRemoteDownloadVerified": false,
-  "globalPercentageInferred": false
+  "publicationAndRemoteDownloadVerified": true,
+  "globalPercentageInferred": false,
+  "remoteDownloadReport": "remote-html-download.json",
+  "remoteDownloadReportSha256": "eb3c99faa8e7f3e6a8c72b16287eec42a95f6c8a067041999e426bd773337108"
 }

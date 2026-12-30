@@ -1,5 +1,5 @@
 {
-  "schema": "ygo-validation-artifact-index/v1",
+  "schema": "ygo-validation-artifact-index/v2",
   "pass": true,
   "htmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
   "scope": "IDENTITY_OF_LISTED_VALIDATION_FILES_NOT_UNIVERSAL_CERTIFICATION",
@@ -68,6 +68,11 @@
       "path": "feed-tree1009.json",
       "bytes": 2750,
       "sha256": "3b441760e36d21aca0fd52851075fd1e193e2e9effc03375b2d5aa3195fd9514"
+    },
+    {
+      "path": "final-proof-audit.json",
+      "bytes": 4261,
+      "sha256": "f44e1c3a758ca7499e0a48f387f104769d2fa4fb8157bc0af5b2765b512bca19"
     },
     {
       "path": "fixtures/adversarial-native-browser-input.json",
@@ -265,9 +270,19 @@
       "sha256": "1b8601b7028ba406c0953d271972020a3bb491764ef5ad90f2b2ca9119f093b5"
     },
     {
+      "path": "project-global-status.json",
+      "bytes": 1666,
+      "sha256": "378b8b95b7712aad8d921ee7977e2c3ea1358fd74f4517c8b3bbf2c27ebf94bd"
+    },
+    {
       "path": "raw-report-preservation.json",
       "bytes": 689,
       "sha256": "52968d5136172ba8f9a63eb1f14ffa858082ea5e5a398d0a387e6a83822f4b84"
+    },
+    {
+      "path": "remote-html-download.json",
+      "bytes": 968,
+      "sha256": "eb3c99faa8e7f3e6a8c72b16287eec42a95f6c8a067041999e426bd773337108"
     },
     {
       "path": "rules-browser-report.json",
