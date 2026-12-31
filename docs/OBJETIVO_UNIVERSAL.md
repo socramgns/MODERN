@@ -1,5 +1,12 @@
 # Cierre del proyecto completo: analizador universal autoactualizable
 
+**Corte de auditoría del 31 de diciembre de 2026:** [estado de cierre 37.9](AUDITORIA_CIERRE_UNIVERSAL_379.md).
+La entrega comprobada sigue siendo 37.8. El código 37.9 incorpora reparaciones
+posteriores y su nuevo productor ya publicó un paquete compatible, pero queda
+una regresión adversarial abierta y no hay cierre del HTML final 37.9. La matriz
+siguiente conserva el alcance acreditado de 37.8; los avances de código aún no
+cierran sus criterios universales ni permiten anunciar el 100 %.
+
 Esta matriz controla el objetivo completo solicitado por el usuario: un único
 HTML que conserve la disposición visual Alpha1285, permita crear o importar una
 baraja, analice jugadas legales y muestre hasta cinco reproducciones útiles,

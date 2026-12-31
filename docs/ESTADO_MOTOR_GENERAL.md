@@ -1,5 +1,11 @@
 # Estado del motor general
 
+La [auditoría de cierre del 31 de diciembre de 2026](AUDITORIA_CIERRE_UNIVERSAL_379.md)
+distingue la entrega 37.8 de las mejoras 37.9 en código. El nuevo productor se
+ejecutó y publicó una familia compatible, pero la validación de desarrollo tiene
+una regresión adversarial pendiente y el HTML final 37.9 aún no está aprobado.
+No se declara cerrado el objetivo universal.
+
 La base aceptada sigue siendo R37. La rama `desarrollo/analizador-universal`
 añade un motor nativo dentro de un único HTML de desarrollo. Ese archivo conserva
 la disposición Alpha1285 y no sustituye por sí mismo la publicación estable.

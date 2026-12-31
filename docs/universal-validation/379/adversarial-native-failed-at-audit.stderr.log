@@ -1,0 +1,20 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(ashResult.tree.complete&&ashResult.scope.scopedMinimaxProven)
+
+    at file:///workspace/MODERN-universal/tests/universal_core_adversarial_native.mjs:86:155
+    at async check (file:///workspace/MODERN-universal/tests/universal_core_adversarial_native.mjs:56:33)
+    at async file:///workspace/MODERN-universal/tests/universal_core_adversarial_native.mjs:85:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

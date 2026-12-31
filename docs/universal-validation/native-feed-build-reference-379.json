@@ -1,0 +1,37 @@
+{
+  "pass": true,
+  "published": true,
+  "applicationFilesPreserved": true,
+  "commit": "6a87c4a411d4ca125519fffb1db965bc70597815",
+  "sequence": 1,
+  "binding": {
+    "cardDataHash": "945b9474f69016dc98eb39bc34a6218b6fc8030804bfee810e683e68f2c7f7aa",
+    "coreHash": "87abe7340065425a394dbc0c9548a7b1fd6ecec1c1d9cc3824620ed84d64333a",
+    "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+    "scriptsCommit": "8767d36053cf3efcc2d2cbd172772921d84c2ffc",
+    "scriptsManifestHash": "bf8257fd4a4c73d9c372dfb6ac0e79c9a9518bcdd3d551ac50895a1326c6af7f",
+    "sdkHash": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+  },
+  "branch": "actualizaciones/analizador-yugioh-core-87abe734-0d0851137cf2",
+  "nativeCompatibilityFamily": "0d0851137cf20dd2d34aace9e9c9fa2d32451f0e43bdbf62a811bf46993799a9",
+  "githubScheduledRunVerified": false,
+  "runs": [
+    {
+      "id": 53018931574,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "6cd60228c14e293a984b3753f18f2002bb91a9c8",
+      "html_url": "https://github.com/socramgns/MODERN/actions/runs/53018931574",
+      "created_at": "2026-12-31T18:41:32Z",
+      "updated_at": "2026-12-31T18:42:47Z"
+    }
+  ],
+  "schema": "ygo-native-feed-build-reference/v1",
+  "sourceEvidence": "docs/universal-validation/native-feed-379-publication.json",
+  "sourceEvidenceSha256": "a514458bf5124f07a3ff2658aa06c89d0c4c72b24018f3c26013dea057f9baed",
+  "referenceMeaning": "PUBLISHED_COMPATIBLE_CHANNEL_KNOWN_AT_BUILD_NOT_EMBEDDED_INITIAL_ASSETS",
+  "priorConsumerHtmlSha256": "f8dfa216032be47b42cc38423d74eebadf10fabf15816926d42929fd84cfec57",
+  "newConsumerVerificationRequired": true,
+  "universalCertified": false
+}
