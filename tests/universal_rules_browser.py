@@ -21,7 +21,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-API = 'https://api.github.com/repos/socramgns/MODERN/git/ref/heads/actualizaciones/analizador-yugioh'
+LEGACY_BRANCH = 'actualizaciones/analizador-yugioh'
+CURRENT_BRANCH = 'actualizaciones/analizador-yugioh-core-87abe734-0d0851137cf2'
+FEED_BRANCHES = (LEGACY_BRANCH, CURRENT_BRANCH)
+API_PREFIX = 'https://api.github.com/repos/socramgns/MODERN/git/ref/heads/'
 COMMIT = 'd' * 40  # Synthetic transport ref, never an upstream claim.
 RAW = 'https://raw.githubusercontent.com/socramgns/MODERN/' + COMMIT + '/native-rules/'
 RESOURCE_NAMES = ['card-data.json.gz', 'scripts.json.gz', 'script-sources.json.gz']
@@ -200,7 +203,10 @@ def native_line(page, inputs):
     }''', inputs)
 
 
-def main(html, packet_file, report_path):
+def main(html, packet_file, report_path, feed_branch=LEGACY_BRANCH):
+    if feed_branch not in FEED_BRANCHES:
+        raise ValueError('Unsupported native feed branch fixture')
+    api = API_PREFIX + feed_branch
     checks, errors, completed = [], [], False
     requests = []
     current_fixture = {'packet': None, 'corrupt': None, 'missing': False}
@@ -259,14 +265,14 @@ def main(html, packet_file, report_path):
         address = route.request.url
         if address.startswith(origin + '/'):
             route.continue_();return
-        if address != API and not address.startswith(RAW):
+        if address != api and not address.startswith(RAW):
             route.abort();return
         requests.append(address)
         headers = {'access-control-allow-origin': '*', 'content-type': 'application/json'}
         if current_fixture['missing'] or current_fixture['packet'] is None:
             route.fulfill(status=404, body=b'{}', headers=headers);return
         packet = current_fixture['packet']
-        if address == API:
+        if address == api:
             body = encode_json({'object': {'sha': COMMIT, 'type': 'commit'}})
         else:
             name = address[len(RAW):]
@@ -351,7 +357,8 @@ def main(html, packet_file, report_path):
         server.shutdown();server.server_close()
         report={'schema':'ygo-native-rules-browser/v1','pass':completed and all(item['pass'] for item in checks),
                 'html':str(html),'htmlSha256':sha(html.read_bytes()),'checks':checks,'pageErrors':errors,
-                'fixedProviderRequests':requests,'providerFixture':True,'nativeEngineMocked':False,
+                'fixedProviderRequests':requests,'feedBranch':feed_branch,'providerApi':api,
+                'providerFixture':True,'nativeEngineMocked':False,
                 'upstreamFeedPublicationVerified':False,'modifiedFixtureSourcesAreUpstreamClaims':False,
                 'deliveryMode':'LOCALHOST_HTTP_WITH_EXTERNAL_REQUESTS_BLOCKED_EXCEPT_INTERCEPTED_FIXED_PROVIDER',
                 'fileModeVerified':False,'physicalDeviceTest':False,'screenReaderTest':False,'evidence':report_details}
@@ -364,5 +371,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--html',type=Path,default=ROOT/'dist/Analizador_YuGiOh_Desarrollo.html')
     parser.add_argument('--packet',type=Path,default=ROOT/'.cache/universal/feed/native-rules/paquete-reglas.json')
+    parser.add_argument('--feed-branch',choices=FEED_BRANCHES,default=LEGACY_BRANCH)
     parser.add_argument('--report',type=Path,default=ROOT/'.cache/universal/rules-browser-report.json')
-    args=parser.parse_args();main(args.html,args.packet,args.report)
+    args=parser.parse_args();main(args.html,args.packet,args.report,args.feed_branch)

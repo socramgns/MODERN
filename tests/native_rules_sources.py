@@ -295,7 +295,8 @@ class PreparationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory); (root / 'fixture').mkdir(); fixture = LocalSources(root / 'fixture')
             base = fixture.base(root); original = base.read_bytes(); before = copy.deepcopy(fixture.lock)
-            plan = updates.prepare(root / 'work', fixture.lock, base, databases=fixture.databases, scripts=fixture.scripts)
+            plan = updates.prepare(root / 'work', fixture.lock, base, databases=fixture.databases, scripts=fixture.scripts,
+                                   core_profile=ROOT / 'src/vendor/ocgcore/core-profile.json')
             self.assertEqual(plan['status'], 'UP_TO_DATE')
             self.assertEqual((plan['previousSequence'], plan['sequence']), (1000, 1000))
             self.assertEqual((root / 'work/release/manifest.json').read_bytes(), original)
@@ -310,7 +311,8 @@ class PreparationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory); (root / 'fixture').mkdir(); fixture = LocalSources(root / 'fixture')
             base = fixture.base(root); original = base.read_bytes(); lock = fixture.advance(); before = copy.deepcopy(lock)
-            plan = updates.prepare(root / 'work', lock, base, databases=fixture.databases, scripts=fixture.scripts)
+            plan = updates.prepare(root / 'work', lock, base, databases=fixture.databases, scripts=fixture.scripts,
+                                   core_profile=ROOT / 'src/vendor/ocgcore/core-profile.json')
             manifest = (root / 'work/release/manifest.json').read_bytes()
             output_lock = (root / 'work/source-lock.json').read_bytes()
             self.assertEqual(plan['status'], 'CANDIDATE_PREPARED')
@@ -337,6 +339,65 @@ class PreparationTests(unittest.TestCase):
                 with self.subTest(kwargs=str(kwargs)), self.assertRaisesRegex(ValueError, 'INVALID_LOCAL_SOURCES'):
                     updates.prepare(root / 'invalid', fixture.lock, base, **kwargs)
                 self.assertFalse((root / 'invalid').exists())
+
+    def test_bootstrap_uses_legacy_source_pins_but_builds_selected_core_sequence_one(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root / 'fixture').mkdir(); fixture = LocalSources(root / 'fixture')
+            base = fixture.base(root)
+            legacy = json.loads(base.read_bytes())
+            legacy['binding'].update(updates.profiles.LEGACY_BINDING)
+            legacy['sequence'] = 1009
+            base.write_bytes(assets.json_bytes(legacy))
+            original = base.read_bytes()
+            policy = fixture.lock
+            lock = updates.lock_from_release(legacy, policy)
+            selected = updates.profiles.load(ROOT, ROOT / 'src/vendor/ocgcore/core-profile.json')
+            plan = updates.prepare(root / 'work', lock, base, databases=fixture.databases, scripts=fixture.scripts,
+                                   core_profile=ROOT / 'src/vendor/ocgcore/core-profile.json', bootstrap=True)
+            output = json.loads((root / 'work/release/manifest.json').read_bytes())
+            self.assertEqual(plan['status'], 'CANDIDATE_PREPARED')
+            self.assertEqual((plan['previousSequence'], plan['sequence']), (1009, 1))
+            self.assertEqual(plan['branch'], selected['branch'])
+            self.assertEqual(plan['nativeCompatibilityFamily'], selected['nativeCompatibilityFamily'])
+            self.assertEqual(updates.profiles.binding3(output['binding']), selected['binding'])
+            self.assertEqual(output['binding']['scriptsCommit'], legacy['binding']['scriptsCommit'])
+            self.assertEqual(output['cardDataCommit'], legacy['cardDataCommit'])
+            self.assertEqual(base.read_bytes(), original)
+            self.assertNotIn('nativeCompatibilityFamily', output)  # Release v1 needs no extra fields.
+            self.assertFalse(plan['published'])
+
+    def test_preparation_rejects_implicit_new_core_and_cross_family_normal_base(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root / 'fixture').mkdir(); fixture = LocalSources(root / 'fixture')
+            base = fixture.base(root)
+            with self.assertRaisesRegex(ValueError, '^NEW_HTML_REQUIRED$'):
+                updates.prepare(root / 'implicit', fixture.lock, base,
+                                databases=fixture.databases, scripts=fixture.scripts)
+            self.assertFalse((root / 'implicit').exists())
+            value = json.loads(base.read_bytes()); value['binding'].update(updates.profiles.LEGACY_BINDING)
+            base.write_bytes(assets.json_bytes(value))
+            with self.assertRaisesRegex(ValueError, '^NEW_HTML_REQUIRED$'):
+                updates.prepare(root / 'normal', fixture.lock, base,
+                                databases=fixture.databases, scripts=fixture.scripts,
+                                core_profile=ROOT / 'src/vendor/ocgcore/core-profile.json')
+            self.assertFalse((root / 'normal').exists())
+
+    def test_bootstrap_requires_legacy_base_and_canonical_profile_before_creating_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); (root / 'fixture').mkdir(); fixture = LocalSources(root / 'fixture')
+            base = fixture.base(root)
+            profile = ROOT / 'src/vendor/ocgcore/core-profile.json'
+            with self.assertRaisesRegex(ValueError, '^BOOTSTRAP_REQUIRES_LEGACY_BASE$'):
+                updates.prepare(root / 'wrong-base', fixture.lock, base,
+                                databases=fixture.databases, scripts=fixture.scripts,
+                                core_profile=profile, bootstrap=True)
+            copied = root / 'profile.json'; copied.write_bytes(profile.read_bytes())
+            with self.assertRaisesRegex(ValueError, '^UNEXPECTED_CORE_PROFILE_PATH$'):
+                updates.prepare(root / 'wrong-profile', fixture.lock, base,
+                                databases=fixture.databases, scripts=fixture.scripts,
+                                core_profile=copied, bootstrap=True)
+            self.assertFalse((root / 'wrong-base').exists())
+            self.assertFalse((root / 'wrong-profile').exists())
 
 
 if __name__ == '__main__':

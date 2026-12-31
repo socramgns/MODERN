@@ -1,0 +1,294 @@
+{
+  "schema": "ygo-isolated-core-sdk-build/v1",
+  "pass": true,
+  "variant": "baseline-1e3",
+  "sdkBuildLayout": "ROOT_RELATIVE_VENDOR_LAYOUT",
+  "builtAtUTC": "2026-12-30T19:10:15.222941+00:00",
+  "coreBuildReceipt": "/workspace/MODERN-universal/.cache/universal/379/core-build/baseline-1e3-receipt.json",
+  "coreBuildReceiptSha256": "1cb417abe08d15c445a1f1d3577f7b3771f6739d544fec0568ec8dd5b9e21cf8",
+  "sourceFiles": [
+    {
+      "path": "entry.ts",
+      "bytes": 208,
+      "sha256": "938b3ca73fd26e3daeb6a4cfb6a3ca0ded8ffddae827e8cc2de0639255a86a6f"
+    },
+    {
+      "path": "lib/ocgcore.sync.mjs",
+      "bytes": 21469,
+      "sha256": "30aff3c609832a05d4c1a468849f6c40d14c24bcf64ccbfc58be8969c3277351"
+    },
+    {
+      "path": "src/data.ts",
+      "bytes": 6533,
+      "sha256": "3d797fdf25a9bff35f0959e58aac7e610d4453a7be59795ac9c7df4d103edb06"
+    },
+    {
+      "path": "src/index.ts",
+      "bytes": 18433,
+      "sha256": "0de7c8cf2e171f8e8a0b5f383361415f175ac04f52f7876ad2f2ab6bbaa455d0"
+    },
+    {
+      "path": "src/internal/buffer.ts",
+      "bytes": 4884,
+      "sha256": "e5fb4eae463d30dad232c12f3df0da0ae962ec92ea90515f3bd55a1a5ea65379"
+    },
+    {
+      "path": "src/internal/utils.ts",
+      "bytes": 701,
+      "sha256": "7533925bb35ad24ee5f420c3d20388df5c7a9bb0aaf7b086018a78729ff4a8e5"
+    },
+    {
+      "path": "src/lib/ocgcore.jspi.d.mts",
+      "bytes": 182,
+      "sha256": "ca0f4a92fed14d7342cc5305cb777bcbc3fe640d37a50bfe1355644e4142007b"
+    },
+    {
+      "path": "src/lib/ocgcore.sync.d.mts",
+      "bytes": 182,
+      "sha256": "9bc2f6c5d2c77c94a81ef4c5ec98f89e2dd00b028ba6058251cf56bc54236470"
+    },
+    {
+      "path": "src/messages.ts",
+      "bytes": 21484,
+      "sha256": "233c32f4111b31aa7ac4ea7f38cb29e508371046614caecb50e6018aa2ffc2aa"
+    },
+    {
+      "path": "src/module.d.ts",
+      "bytes": 485,
+      "sha256": "86029c2bf7d16386095c2eb3107b8a26947c56d017bb85b5bb1662e5e668a27e"
+    },
+    {
+      "path": "src/opcodes.ts",
+      "bytes": 9336,
+      "sha256": "a9a1f8d87698f4173a325a27e5112cbf06e8ccae990d3cf8469555641774e6aa"
+    },
+    {
+      "path": "src/queries.ts",
+      "bytes": 7146,
+      "sha256": "747aa925ba4b68c3100196dd324cd04952e26b34c6fada5a24b1796e95a8abc9"
+    },
+    {
+      "path": "src/responses.ts",
+      "bytes": 3193,
+      "sha256": "629d4651d301df0844be4a043a55d773f015c45f9e24c57ce2ae18b55c818b56"
+    },
+    {
+      "path": "src/type_core.ts",
+      "bytes": 18480,
+      "sha256": "f994b163063a5e06403a037ccfb95c8d44fbdb2dafd8e99d38acd6a73fd1ce7d"
+    },
+    {
+      "path": "src/type_handle.ts",
+      "bytes": 208,
+      "sha256": "7fc00d1dce247feabf494c2dafc09997f800aeb18d2c6d44c22b763fee451588"
+    },
+    {
+      "path": "src/type_message.ts",
+      "bytes": 21859,
+      "sha256": "477413ad0ac0d9fc0104c5befd0ed0b396d8bd28d78ed7d4375a841cd252a018"
+    },
+    {
+      "path": "src/type_modules.ts",
+      "bytes": 3077,
+      "sha256": "7cfa5d12c8a1c06f9f489c08f843aaea67290316433ac82bf661fbdcaff015a5"
+    },
+    {
+      "path": "src/type_response.ts",
+      "bytes": 4587,
+      "sha256": "376c6f190f3be8ca1bcd9786c81ba826116d2e4493c0fffe94dcf9b1d1f07b3e"
+    },
+    {
+      "path": "src/type_serialize.ts",
+      "bytes": 18989,
+      "sha256": "9124bf3f4d79d40a061130c89b2ab5b399d47d2a44be89603dfb3fbcffea5569"
+    },
+    {
+      "path": "src/types.ts",
+      "bytes": 11115,
+      "sha256": "36dc697e88581381458debb7ede5da4f0042379eac27d0bd58e72dddcc21425f"
+    },
+    {
+      "path": "upstream-src/data.ts",
+      "bytes": 6533,
+      "sha256": "3d797fdf25a9bff35f0959e58aac7e610d4453a7be59795ac9c7df4d103edb06"
+    },
+    {
+      "path": "upstream-src/index.ts",
+      "bytes": 17400,
+      "sha256": "1221d054fc1d2a84fad62fe3bfedcea31d7d0db9a6a6dbae5d1cc6000e4b3a75"
+    },
+    {
+      "path": "upstream-src/internal/buffer.ts",
+      "bytes": 4884,
+      "sha256": "e5fb4eae463d30dad232c12f3df0da0ae962ec92ea90515f3bd55a1a5ea65379"
+    },
+    {
+      "path": "upstream-src/internal/utils.ts",
+      "bytes": 701,
+      "sha256": "7533925bb35ad24ee5f420c3d20388df5c7a9bb0aaf7b086018a78729ff4a8e5"
+    },
+    {
+      "path": "upstream-src/lib/ocgcore.jspi.d.mts",
+      "bytes": 182,
+      "sha256": "ca0f4a92fed14d7342cc5305cb777bcbc3fe640d37a50bfe1355644e4142007b"
+    },
+    {
+      "path": "upstream-src/lib/ocgcore.sync.d.mts",
+      "bytes": 182,
+      "sha256": "9bc2f6c5d2c77c94a81ef4c5ec98f89e2dd00b028ba6058251cf56bc54236470"
+    },
+    {
+      "path": "upstream-src/messages.ts",
+      "bytes": 21484,
+      "sha256": "233c32f4111b31aa7ac4ea7f38cb29e508371046614caecb50e6018aa2ffc2aa"
+    },
+    {
+      "path": "upstream-src/module.d.ts",
+      "bytes": 485,
+      "sha256": "86029c2bf7d16386095c2eb3107b8a26947c56d017bb85b5bb1662e5e668a27e"
+    },
+    {
+      "path": "upstream-src/opcodes.ts",
+      "bytes": 9385,
+      "sha256": "682d366bebcc0a12b78ea3c1a9738a87fa5647c868a893c6fdddce7c12490aaa"
+    },
+    {
+      "path": "upstream-src/queries.ts",
+      "bytes": 5642,
+      "sha256": "44f102cb6d44d894a00bbe68b53f32b8cbb5350badf5122c218139a3fbf1f4de"
+    },
+    {
+      "path": "upstream-src/responses.ts",
+      "bytes": 3144,
+      "sha256": "c86eba1b103ba1aaca4b08b5e8f7205d2440a2bb868a0641006eea8ec7365fe2"
+    },
+    {
+      "path": "upstream-src/type_core.ts",
+      "bytes": 18480,
+      "sha256": "f994b163063a5e06403a037ccfb95c8d44fbdb2dafd8e99d38acd6a73fd1ce7d"
+    },
+    {
+      "path": "upstream-src/type_handle.ts",
+      "bytes": 208,
+      "sha256": "7fc00d1dce247feabf494c2dafc09997f800aeb18d2c6d44c22b763fee451588"
+    },
+    {
+      "path": "upstream-src/type_message.ts",
+      "bytes": 21859,
+      "sha256": "477413ad0ac0d9fc0104c5befd0ed0b396d8bd28d78ed7d4375a841cd252a018"
+    },
+    {
+      "path": "upstream-src/type_modules.ts",
+      "bytes": 3077,
+      "sha256": "7cfa5d12c8a1c06f9f489c08f843aaea67290316433ac82bf661fbdcaff015a5"
+    },
+    {
+      "path": "upstream-src/type_response.ts",
+      "bytes": 4587,
+      "sha256": "376c6f190f3be8ca1bcd9786c81ba826116d2e4493c0fffe94dcf9b1d1f07b3e"
+    },
+    {
+      "path": "upstream-src/type_serialize.ts",
+      "bytes": 18989,
+      "sha256": "9124bf3f4d79d40a061130c89b2ab5b399d47d2a44be89603dfb3fbcffea5569"
+    },
+    {
+      "path": "upstream-src/types.ts",
+      "bytes": 11115,
+      "sha256": "36dc697e88581381458debb7ede5da4f0042379eac27d0bd58e72dddcc21425f"
+    }
+  ],
+  "sourceFilesUnchangedDuringSdkBuild": true,
+  "localTypescriptPatchesPreserved": true,
+  "esbuildVersion": "0.25.12",
+  "esbuildLauncher": {
+    "path": "/workspace/universal-build-tools/node_modules/esbuild/bin/esbuild",
+    "sha256": "3d1037d9a128440856daec17f4358ebb465b73823858a88a5fe1ce702cc17944"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/universal-build-tools/node_modules/esbuild/bin/esbuild",
+        "src/vendor/ocgcore/sdk/entry.ts",
+        "--bundle",
+        "--format=iife",
+        "--platform=browser",
+        "--target=es2022",
+        "--external:node:*",
+        "--outfile=/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/sdk.browser.js"
+      ],
+      "workingDirectory": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/project",
+      "exitCode": 0,
+      "log": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/sdk.browser.js.build.log",
+      "logSha256": "d7eca7915dadc1e86241dc2c061c82c9fb08c08aa8cc17a96df579c38728354f"
+    },
+    {
+      "argv": [
+        "/workspace/universal-build-tools/node_modules/esbuild/bin/esbuild",
+        "src/vendor/ocgcore/sdk/entry.ts",
+        "--bundle",
+        "--format=esm",
+        "--platform=node",
+        "--target=es2022",
+        "--external:node:*",
+        "--outfile=/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/sdk.node.mjs"
+      ],
+      "workingDirectory": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/project",
+      "exitCode": 0,
+      "log": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/sdk.node.mjs.build.log",
+      "logSha256": "ea3c1dfa6ab35ea929da7fb85eeee576e6bf11ce8d9b446be363b2582baee005"
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "sdk.browser.js",
+      "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/sdk.browser.js",
+      "bytes": 148557,
+      "sha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+    },
+    {
+      "file": "sdk.node.mjs",
+      "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/sdk.node.mjs",
+      "bytes": 141035,
+      "sha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+    },
+    {
+      "file": "core.sync.wasm",
+      "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/core.sync.wasm",
+      "bytes": 965814,
+      "sha256": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c"
+    }
+  ],
+  "matchingSyncLoader": {
+    "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/project/src/vendor/ocgcore/sdk/lib/ocgcore.sync.mjs",
+    "bytes": 21469,
+    "sha256": "30aff3c609832a05d4c1a468849f6c40d14c24bcf64ccbfc58be8969c3277351"
+  },
+  "productionArtifactComparisons": [
+    {
+      "file": "sdk.browser.js",
+      "originalSha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a",
+      "observedSha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a",
+      "exactBytesMatch": true
+    },
+    {
+      "file": "sdk.node.mjs",
+      "originalSha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+      "observedSha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370",
+      "exactBytesMatch": true
+    },
+    {
+      "file": "core.sync.wasm",
+      "originalSha256": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+      "observedSha256": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+      "exactBytesMatch": true
+    }
+  ],
+  "sdkNodeAndBrowserSameBytes": false,
+  "wasmExecutedByThisBuild": false,
+  "browserExecuted": false,
+  "applicationVendorModified": false,
+  "htmlIntegrated": false,
+  "feedModified": false,
+  "universalCertified": false
+}

@@ -21,6 +21,9 @@ _spec = importlib.util.spec_from_file_location("_native_feed_git", ROOT / "tools
 _helper = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_helper)
 Git, PublishError, require = _helper.Git, _helper.PublishError, _helper.require
+_profile_spec = importlib.util.spec_from_file_location("_native_core_profile", ROOT / "tools/native_core_profile.py")
+profiles = importlib.util.module_from_spec(_profile_spec)
+_profile_spec.loader.exec_module(profiles)
 
 REPOSITORY = "socramgns/MODERN"
 REMOTE = "https://github.com/" + REPOSITORY + ".git"
@@ -145,12 +148,12 @@ def packet_files(directory, validation, root):
     return release, resources
 
 
-def remote_commit(git):
-    answer = git.text("ls-remote", "--heads", "origin", REF, code="FEED_READ_FAILED")
+def remote_commit(git, ref=REF):
+    answer = git.text("ls-remote", "--heads", "origin", ref, code="FEED_READ_FAILED")
     if not answer:
         return None
     pieces = answer.split()
-    require(len(pieces) == 2 and COMMIT.fullmatch(pieces[0]) and pieces[1] == REF, "INVALID_FEED_REF")
+    require(len(pieces) == 2 and COMMIT.fullmatch(pieces[0]) and pieces[1] == ref, "INVALID_FEED_REF")
     return pieces[0]
 
 
@@ -183,10 +186,19 @@ def verify_previous_resources(git, commit, release, resources):
         require(git.run("show", commit + ":native-rules/" + name).stdout == resources[name], "EXISTING_NOTICE_CORRUPT")
 
 
-def publish(root, directory, validation, dry_run=True, *, _transport_url=None, _before_push=None, _after_ref_check=None):
+def publish(root, directory, validation, dry_run=True, *, core_profile=None, bootstrap=False,
+            _transport_url=None, _before_push=None, _after_ref_check=None):
     """Validate and prepare/publish. Private hooks are only for local tests."""
     root = Path(root).resolve()
     release, resources = packet_files(directory, validation, root)
+    try:
+        selection = profiles.load(root, core_profile, _allow_synthetic_legacy=_transport_url is not None)
+        profiles.require_release_family(release, selection)
+    except ValueError as cause:
+        raise PublishError(str(cause)) from cause
+    require(not bootstrap or selection['explicitProfile'], "BOOTSTRAP_REQUIRES_CORE_PROFILE")
+    branch = selection['branch']
+    ref = "refs/heads/" + branch
     source = Git(root)
     require(source.text("config", "--get", "remote.origin.url", optional=True) in {REMOTE, REMOTE[:-4]}, "WRONG_REPOSITORY")
     headers = source.text("config", "--get-all", "http.https://github.com/.extraheader", optional=True).splitlines()
@@ -201,12 +213,32 @@ def publish(root, directory, validation, dry_run=True, *, _transport_url=None, _
         git = Git(bare, {**auth, **BOT, "GIT_INDEX_FILE": str(temporary / "feed.index")})
         git.run("init", "--bare", "--quiet")
         git.run("remote", "add", "origin", _transport_url or REMOTE)
-        old_commit = remote_commit(git)
+        old_commit = remote_commit(git, ref)
+        legacy_commit = remote_commit(git) if selection['explicitProfile'] else old_commit
+        if bootstrap:
+            require(old_commit is None, "BOOTSTRAP_BRANCH_EXISTS")
+            require(release['sequence'] == 1, "BOOTSTRAP_SEQUENCE_MUST_BE_ONE")
+            require(legacy_commit is not None, "BOOTSTRAP_LEGACY_BRANCH_MISSING")
+        elif selection['explicitProfile']:
+            require(old_commit is not None, "BOOTSTRAP_REQUIRED")
         old = previous(git, old_commit) if old_commit else None
+        if old:
+            try:
+                profiles.require_release_family(old, selection)
+            except ValueError as cause:
+                raise PublishError(str(cause)) from cause
+        elif old_commit and selection['explicitProfile']:
+            raise PublishError("INCOMPLETE_EXISTING_NATIVE_FEED")
+        base_commit = legacy_commit if bootstrap else old_commit
+        if bootstrap:
+            git.run("fetch", "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules", "--no-auto-maintenance", "origin", base_commit, code="FEED_FETCH_FAILED")
         result = {"schema": "ygo-native-rules-publication/v1", "pass": True, "dryRun": dry_run,
-                  "published": False, "branch": BRANCH, "repository": REPOSITORY,
+                  "published": False, "branch": branch, "repository": REPOSITORY,
                   "sequence": release["sequence"], "manifestSha256": sha(resources["manifest.json"]),
                   "binding": release["binding"], "previousCommit": old_commit,
+                  "bootstrap": bool(bootstrap), "baseCommit": base_commit,
+                  "legacyCommit": legacy_commit,
+                  "nativeCompatibilityFamily": selection['nativeCompatibilityFamily'],
                   "applicationFilesPreserved": True, "files": sorted(PREFIX + name for name in resources)}
         if old:
             require(release["sequence"] >= old["sequence"], "SEQUENCE_DOWNGRADE")
@@ -215,22 +247,30 @@ def publish(root, directory, validation, dry_run=True, *, _transport_url=None, _
                 return {**result, "status": "UP_TO_DATE", "commit": old_commit}
             # Core or protocol changes belong to a new HTML, not this feed.
             require(all(old["binding"][key] == release["binding"][key] for key in ["coreHash", "sdkHash", "protocolVersion"]), "NEW_HTML_REQUIRED")
-        if old_commit:
-            git.run("read-tree", old_commit)
+        if base_commit:
+            git.run("read-tree", base_commit)
+            if bootstrap:
+                # Reset this namespace in the temporary index only. Every other
+                # mode, object and path is retained from the legacy commit.
+                paths = git.run("ls-files", "-z", "--", PREFIX).stdout
+                if paths:
+                    removals = b''.join(b'0 ' + b'0' * 40 + b'\t' + path + b'\0'
+                                        for path in paths.split(b'\0') if path)
+                    git.run("update-index", "-z", "--index-info", data=removals)
         else:
             git.run("read-tree", "--empty")
         for name, data in sorted(resources.items()):
             digest = git.text("hash-object", "-w", "--stdin", data=data)
             git.run("update-index", "--add", "--cacheinfo", "100644," + digest + "," + PREFIX + name)
         tree = git.text("write-tree")
-        if old_commit:
-            changed = git.run("diff-tree", "-r", "--no-commit-id", "--name-only", "-z", old_commit, tree).stdout.split(b"\0")
-            require(all(not name or name in {(PREFIX + item).encode() for item in PUBLISHED} for name in changed), "UNEXPECTED_FEED_CHANGE")
+        if base_commit:
+            changed = git.run("diff-tree", "-r", "--no-commit-id", "--name-only", "-z", base_commit, tree).stdout.split(b"\0")
+            require(all(not name or (name.startswith(PREFIX.encode()) if bootstrap else name in {(PREFIX + item).encode() for item in PUBLISHED}) for name in changed), "UNEXPECTED_FEED_CHANGE")
             # Verify exact mode/object/path equality for every protected path.
-            before = [row for row in git.run("ls-tree", "-rz", old_commit).stdout.split(b"\0") if row and not row.split(b"\t", 1)[1].startswith(PREFIX.encode())]
+            before = [row for row in git.run("ls-tree", "-rz", base_commit).stdout.split(b"\0") if row and not row.split(b"\t", 1)[1].startswith(PREFIX.encode())]
             after = [row for row in git.run("ls-tree", "-rz", tree).stdout.split(b"\0") if row and not row.split(b"\t", 1)[1].startswith(PREFIX.encode())]
             require(before == after, "APPLICATION_TREE_CHANGED")
-        parents = ["-p", old_commit] if old_commit else []
+        parents = ["-p", base_commit] if base_commit else []
         commit = git.text("commit-tree", tree, *parents,
                           data=("Publish verified native rules " + str(release["sequence"]) + "\n\nmanifestSha256: " + result["manifestSha256"] + "\n").encode())
         result.update({"commit": commit, "status": "DRY_RUN" if dry_run else "PUBLISHED"})
@@ -238,11 +278,15 @@ def publish(root, directory, validation, dry_run=True, *, _transport_url=None, _
             return result
         if _before_push:
             _before_push()
-        require(remote_commit(git) == old_commit, "FEED_CHANGED")
+        require(remote_commit(git, ref) == old_commit, "FEED_CHANGED")
+        if selection['explicitProfile']:
+            require(remote_commit(git) == legacy_commit, "LEGACY_FEED_CHANGED")
         if _after_ref_check:
             _after_ref_check()
+        if selection['explicitProfile']:
+            require(remote_commit(git) == legacy_commit, "LEGACY_FEED_CHANGED")
         # A writer racing after this comparison is rejected by ordinary fast-forward rules.
-        git.run("push", "--porcelain", "origin", commit + ":" + REF, code="FEED_PUSH_REJECTED")
+        git.run("push", "--porcelain", "origin", commit + ":" + ref, code="FEED_PUSH_REJECTED")
         return {**result, "published": True}
 
 
@@ -251,6 +295,8 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--validation", type=Path, required=True)
+    parser.add_argument("--core-profile", type=Path, help="Explicit canonical vendor profile for a separate core channel.")
+    parser.add_argument("--bootstrap", action="store_true", help="Create sequence one from the unchanged legacy branch.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--publish", action="store_true", help="Permit a normal push to the fixed feed branch.")
     mode.add_argument("--dry-run", action="store_true", help="Validate and prepare without publishing (default).")
@@ -260,7 +306,8 @@ def main():
         if os.environ.get("GITHUB_ACTIONS") == "true":
             require(os.environ.get("GITHUB_REPOSITORY") == REPOSITORY, "WRONG_REPOSITORY")
             require(os.environ.get("GITHUB_EVENT_NAME") in {"schedule", "workflow_dispatch", "push"}, "INVALID_PUBLICATION_EVENT")
-        result = publish(args.root, args.directory, args.validation, dry_run=not args.publish)
+        result = publish(args.root, args.directory, args.validation, dry_run=not args.publish,
+                         core_profile=args.core_profile, bootstrap=args.bootstrap)
     except (PublishError, OSError, UnicodeError, json.JSONDecodeError) as cause:
         result = {"schema": "ygo-native-rules-publication/v1", "pass": False, "published": False,
                   "dryRun": not args.publish, "status": "ERROR", "code": str(cause) if isinstance(cause, PublishError) else "INVALID_PACKET_OR_GIT_IO"}

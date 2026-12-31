@@ -88,7 +88,20 @@
    try{
     await deps.boot?.();await store.ready;
     for(let attempt=0;attempt<3;attempt++){
-     const record=await store.load(channel);S.revision=record.revision;floor(record);
+     let record=await store.load(channel);S.revision=record.revision;floor(record);
+     // Carry only the user's automatic-update preference into a new core
+     // family. Incompatible payloads, catalogue records and sequence floors
+     // always remain in their original physical namespace.
+     if(record.meta?.automatic===undefined&&typeof store.legacyNativeAutomaticPreference==='function'){
+      let preference;try{preference=await store.legacyNativeAutomaticPreference();}
+      catch(error){S.automatic=false;throw error;}
+      if(typeof preference==='boolean'){
+       S.automatic=preference;
+       try{await store.setMeta(channel,{automatic:preference},{expectedRevision:record.revision});}
+       catch(error){if(error.code==='UPDATE_STORAGE_STALE_CONTEXT'&&attempt<2)continue;throw error;}
+       record=await store.load(channel);S.revision=record.revision;floor(record);
+      }
+     }
      if(record.current?.schema==='ygo-native-rules-stored/v1'||((!record.current||record.current.schema===embedded.schema)&&backend.prepareEmbeddedRules)){
       const storedRules=record.current?.schema==='ygo-native-rules-stored/v1',candidate=await prepare(record.current||embedded);let written=null;
       try{

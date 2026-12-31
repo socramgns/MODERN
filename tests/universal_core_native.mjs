@@ -190,8 +190,9 @@ await test('Native Utopia Xyz Summon consumes two level-four monsters and record
     assert.deepEqual([...monsters[0].overlayCards].sort((a, b) => a - b), [15025844, 69140098]);
     assert.equal(snapshot.materials.length, 2);
     assert.deepEqual(snapshot.materials.map(m => m.code), monsters[0].overlayCards);
-    assert(snapshot.materials.every(m => m.nativeDetailsAvailable === false && !('owner' in m)));
-    assert.equal(snapshot.queryCoverage.overlay, 'ORDERED_HOST_CODES_ONLY');
+    assert(snapshot.materials.every(m => m.nativeDetailsAvailable === true && m.owner === 0 && m.card.code === m.code));
+    assert.equal(snapshot.queryCoverage.overlay, 'NATIVE_MATERIAL_DETAILS');
+    assert.equal(snapshot.queryCoverage.materialDetailsAvailable, true);
     assert.equal(snapshot.queryCoverage.completeInternalState, false);
     assert.equal(zone(snapshot, 0, 64).length, 0);
     const replayed = await runtime.replay(options(initial), duel.getTranscript());

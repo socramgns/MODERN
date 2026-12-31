@@ -1,0 +1,445 @@
+{
+  "schema": "ygo-isolated-core-preparation-verification/v1",
+  "pass": true,
+  "verifiedAtUTC": "2026-12-31T02:07:45.271503+00:00",
+  "checks": [
+    {
+      "name": "baseline-1e3 original build receipt and frozen source epoch",
+      "pass": true
+    },
+    {
+      "name": "baseline-1e3 built artifact ocgcore.jspi.mjs",
+      "pass": true
+    },
+    {
+      "name": "baseline-1e3 built artifact ocgcore.jspi.wasm",
+      "pass": true
+    },
+    {
+      "name": "baseline-1e3 built artifact ocgcore.sync.mjs",
+      "pass": true
+    },
+    {
+      "name": "baseline-1e3 built artifact ocgcore.sync.wasm",
+      "pass": true
+    },
+    {
+      "name": "baseline-1e3 SDK source and loader receipt",
+      "pass": true
+    },
+    {
+      "name": "baseline-1e3 SDK artifact sdk.browser.js",
+      "pass": true
+    },
+    {
+      "name": "baseline-1e3 SDK artifact sdk.node.mjs",
+      "pass": true
+    },
+    {
+      "name": "baseline-1e3 SDK artifact core.sync.wasm",
+      "pass": true
+    },
+    {
+      "name": "baseline-1e3 matching loader",
+      "pass": true
+    },
+    {
+      "name": "upstream-e7 original build receipt and frozen source epoch",
+      "pass": true
+    },
+    {
+      "name": "upstream-e7 built artifact ocgcore.jspi.mjs",
+      "pass": true
+    },
+    {
+      "name": "upstream-e7 built artifact ocgcore.jspi.wasm",
+      "pass": true
+    },
+    {
+      "name": "upstream-e7 built artifact ocgcore.sync.mjs",
+      "pass": true
+    },
+    {
+      "name": "upstream-e7 built artifact ocgcore.sync.wasm",
+      "pass": true
+    },
+    {
+      "name": "upstream-e7 SDK source and loader receipt",
+      "pass": true
+    },
+    {
+      "name": "upstream-e7 SDK artifact sdk.browser.js",
+      "pass": true
+    },
+    {
+      "name": "upstream-e7 SDK artifact sdk.node.mjs",
+      "pass": true
+    },
+    {
+      "name": "upstream-e7 SDK artifact core.sync.wasm",
+      "pass": true
+    },
+    {
+      "name": "upstream-e7 matching loader",
+      "pass": true
+    },
+    {
+      "name": "e7-xyz-query-fix original build receipt and frozen source epoch",
+      "pass": true
+    },
+    {
+      "name": "e7-xyz-query-fix built artifact ocgcore.jspi.mjs",
+      "pass": true
+    },
+    {
+      "name": "e7-xyz-query-fix built artifact ocgcore.jspi.wasm",
+      "pass": true
+    },
+    {
+      "name": "e7-xyz-query-fix built artifact ocgcore.sync.mjs",
+      "pass": true
+    },
+    {
+      "name": "e7-xyz-query-fix built artifact ocgcore.sync.wasm",
+      "pass": true
+    },
+    {
+      "name": "e7-xyz-query-fix SDK source and loader receipt",
+      "pass": true
+    },
+    {
+      "name": "e7-xyz-query-fix SDK artifact sdk.browser.js",
+      "pass": true
+    },
+    {
+      "name": "e7-xyz-query-fix SDK artifact sdk.node.mjs",
+      "pass": true
+    },
+    {
+      "name": "e7-xyz-query-fix SDK artifact core.sync.wasm",
+      "pass": true
+    },
+    {
+      "name": "e7-xyz-query-fix matching loader",
+      "pass": true
+    },
+    {
+      "name": "Production artifact remains original: core.sync.wasm",
+      "pass": true
+    },
+    {
+      "name": "Production artifact remains original: sdk.browser.js",
+      "pass": true
+    },
+    {
+      "name": "Production artifact remains original: sdk.node.mjs",
+      "pass": true
+    },
+    {
+      "name": "Production artifact remains original: sdk/lib/ocgcore.sync.mjs",
+      "pass": true
+    },
+    {
+      "name": "Baseline sync WASM and both SDK bundles reproduced byte for byte",
+      "pass": true
+    },
+    {
+      "name": "Baseline loader reproduced byte for byte",
+      "pass": true
+    },
+    {
+      "name": "Nine declared native core checks pass with36 fresh factories",
+      "pass": true
+    },
+    {
+      "name": "Redirection cost distinguishes original and upstream-fix cores",
+      "pass": true
+    },
+    {
+      "name": "Each control still pays three cards to GY",
+      "pass": true
+    },
+    {
+      "name": "Only explicit Xyz patch returns material details",
+      "pass": true
+    },
+    {
+      "name": "Every declared history replay and query reconstruction is fresh",
+      "pass": true
+    },
+    {
+      "name": "Frozen runtime dependency src/app/universal-core-runtime.js",
+      "pass": true
+    },
+    {
+      "name": "Frozen runtime dependency src/app/universal-core-decisions.js",
+      "pass": true
+    },
+    {
+      "name": "Frozen runtime dependency src/app/universal-core-history.js",
+      "pass": true
+    },
+    {
+      "name": "Frozen runtime dependency src/app/universal-core-scenario.js",
+      "pass": true
+    }
+  ],
+  "builds": [
+    {
+      "variant": "baseline-1e3",
+      "coreBuildReceipt": ".cache/universal/379/core-build/baseline-1e3-receipt.json",
+      "coreBuildReceiptSha256": "1cb417abe08d15c445a1f1d3577f7b3771f6739d544fec0568ec8dd5b9e21cf8",
+      "sdkReceipt": ".cache/universal/379/core-build/sdk-baseline-1e3-root-layout/sdk-build-receipt.json",
+      "sdkReceiptSha256": "1332642bb853ed2d916a3113efc7657973987346482decf279da4367070cb27e",
+      "wasm": {
+        "file": "core.sync.wasm",
+        "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/core.sync.wasm",
+        "bytes": 965814,
+        "sha256": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c"
+      },
+      "sdkNode": {
+        "file": "sdk.node.mjs",
+        "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/sdk.node.mjs",
+        "bytes": 141035,
+        "sha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+      },
+      "sdkBrowser": {
+        "file": "sdk.browser.js",
+        "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-baseline-1e3-root-layout/sdk.browser.js",
+        "bytes": 148557,
+        "sha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+      }
+    },
+    {
+      "variant": "upstream-e7",
+      "coreBuildReceipt": ".cache/universal/379/core-build/upstream-e7-receipt.json",
+      "coreBuildReceiptSha256": "784e1312f824a732429227f9a8533d372ddee25cf7e92378d943c34238492bd2",
+      "sdkReceipt": ".cache/universal/379/core-build/sdk-upstream-e7-root-layout/sdk-build-receipt.json",
+      "sdkReceiptSha256": "b54d30ecbbd95ba97b870f123c39ad9b7b5bf3bab23e1ebb582c1ad69450f1f2",
+      "wasm": {
+        "file": "core.sync.wasm",
+        "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-upstream-e7-root-layout/core.sync.wasm",
+        "bytes": 965815,
+        "sha256": "f32fc135db73fb77131e43c83627ff850a9de86b9a9fc5062f61906e6ba76c58"
+      },
+      "sdkNode": {
+        "file": "sdk.node.mjs",
+        "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-upstream-e7-root-layout/sdk.node.mjs",
+        "bytes": 141035,
+        "sha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+      },
+      "sdkBrowser": {
+        "file": "sdk.browser.js",
+        "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-upstream-e7-root-layout/sdk.browser.js",
+        "bytes": 148557,
+        "sha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+      }
+    },
+    {
+      "variant": "e7-xyz-query-fix",
+      "coreBuildReceipt": ".cache/universal/379/core-build/e7-xyz-query-fix-receipt.json",
+      "coreBuildReceiptSha256": "b3e4bf1623e0c1704fe206ea2929c378a6636860f250c2cf2155461af3469803",
+      "sdkReceipt": ".cache/universal/379/core-build/sdk-e7-xyz-query-fix-root-layout/sdk-build-receipt.json",
+      "sdkReceiptSha256": "7fb4ae1f8f3b5ac47d4e20a806630052d5b1d1c818bc17fca8615af895fda18d",
+      "wasm": {
+        "file": "core.sync.wasm",
+        "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-e7-xyz-query-fix-root-layout/core.sync.wasm",
+        "bytes": 965815,
+        "sha256": "87abe7340065425a394dbc0c9548a7b1fd6ecec1c1d9cc3824620ed84d64333a"
+      },
+      "sdkNode": {
+        "file": "sdk.node.mjs",
+        "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-e7-xyz-query-fix-root-layout/sdk.node.mjs",
+        "bytes": 141035,
+        "sha256": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+      },
+      "sdkBrowser": {
+        "file": "sdk.browser.js",
+        "path": "/workspace/MODERN-universal/.cache/universal/379/core-build/sdk-e7-xyz-query-fix-root-layout/sdk.browser.js",
+        "bytes": 148557,
+        "sha256": "52c89621000d8ec06f56a17f0c083cf1cba29b52d5edf22a47642bf5fe5f9b6a"
+      }
+    }
+  ],
+  "nativeChecks": 9,
+  "freshNativeFactories": 36,
+  "actualDesktopEdoproExecuted": false,
+  "nativeMeaning": "ACTUAL_WASM_GAME_CORE_NOT_DESKTOP_EDOPRO_BINARY",
+  "nativeEngineMocked": false,
+  "baselineSyncWasmLoaderAndSdksReproducedBitForBit": true,
+  "upstreamCoreCommit": "e7f3e9b461c09c1aca63a291883bb33ac21d6f58",
+  "localXyzPatchIsUpstream": false,
+  "productionCoreModified": false,
+  "productionRuntimeMaterialDetailFlagChanged": false,
+  "htmlIntegrated": false,
+  "feedModified": false,
+  "universalCertified": false,
+  "recordedRuntimeDependencies": [
+    {
+      "source": "src/app/universal-core-runtime.js",
+      "snapshot": ".cache/universal/379/core-build/runtime-source-snapshot/universal-core-runtime.cjs",
+      "bytes": 32991,
+      "sha256": "e5de8216c74217c28052455706709fbacd58762347d81a2f2c7f49384492cca6"
+    },
+    {
+      "source": "src/app/universal-core-decisions.js",
+      "snapshot": ".cache/universal/379/core-build/runtime-source-snapshot/universal-core-decisions.cjs",
+      "bytes": 38476,
+      "sha256": "129b23efd76ccc451927afcd4794ff8f883a5aef4f2c17f58e815dcfff329732"
+    },
+    {
+      "source": "src/app/universal-core-history.js",
+      "snapshot": ".cache/universal/379/core-build/runtime-source-snapshot/universal-core-history.cjs",
+      "bytes": 9571,
+      "sha256": "635743df52b0242337a145f33d1a8a4e5da6def0eebe15b05b3666cb139bd7a4"
+    },
+    {
+      "source": "src/app/universal-core-scenario.js",
+      "snapshot": ".cache/universal/379/core-build/runtime-source-snapshot/universal-core-scenario.cjs",
+      "bytes": 13050,
+      "sha256": "2e85b4b60c92d84cff6b76cac55096eba8930aeab136cd03d8a7042455db2e0e"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/baseline-1e3-cost-control.decisions.json",
+      "bytes": 7382,
+      "sha256": "fc924bf9a08d950bfa1ecdc0704d48a274ac1af7c978df635049960cf4fcad97"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/baseline-1e3-cost-control.transcript.json",
+      "bytes": 1286509,
+      "sha256": "d7033fcea248c223feb73976a46284005326ae5b40a56f14d2f68429f0aacab9"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/baseline-1e3-cost-redirected.decisions.json",
+      "bytes": 9212,
+      "sha256": "b339d5dc022985d37cc9fe9a6afe6423baa586b6096465f9c5659d24c8de7155"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/baseline-1e3-cost-redirected.transcript.json",
+      "bytes": 1684824,
+      "sha256": "b87a78587d8930065ddd7df16574bf68f8341f65fa33d7a55468b8200d89609f"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/baseline-1e3-xyz-failure.json",
+      "bytes": 157167,
+      "sha256": "8099f47cd21ae28c80a69ca6fa8c3d4d690121562e42f0e73c7175b799a2f63a"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/baseline-1e3-xyz.decisions.json",
+      "bytes": 21884,
+      "sha256": "73d0d70899978c373be1d70499f4332d5dcd26f8105eb8bcbb6ea3f69ea74b11"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/baseline-1e3-xyz.transcript.json",
+      "bytes": 3866814,
+      "sha256": "790830c3c8a7c709af8454d25a6cb95cdebe43435d2becb284e4bb92d92a54f8"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/core-native-regression-report.json",
+      "bytes": 21836,
+      "sha256": "899ea764e9ee6730d1fa3f00c6bb952c2476d1c5ea0c25fe0d7fb61108bf728f"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/e7-xyz-query-fix-cost-control.decisions.json",
+      "bytes": 7382,
+      "sha256": "fc924bf9a08d950bfa1ecdc0704d48a274ac1af7c978df635049960cf4fcad97"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/e7-xyz-query-fix-cost-control.transcript.json",
+      "bytes": 1286509,
+      "sha256": "e7ce4b22e2ad7f16d17b614f9f9022a31d861cfebad0a9ac3dca1ab3d48abcd4"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/e7-xyz-query-fix-cost-redirected.decisions.json",
+      "bytes": 6508,
+      "sha256": "d9205b2921f13e5bbd547739642991e05d3a26ec32e2224070fc69ba5248d371"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/e7-xyz-query-fix-cost-redirected.transcript.json",
+      "bytes": 1203042,
+      "sha256": "6216a665baec1ad23edffc672a909122a76bbd29f93e488429a9d44549f67e16"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/e7-xyz-query-fix-xyz.decisions.json",
+      "bytes": 21884,
+      "sha256": "73d0d70899978c373be1d70499f4332d5dcd26f8105eb8bcbb6ea3f69ea74b11"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/e7-xyz-query-fix-xyz.transcript.json",
+      "bytes": 3866814,
+      "sha256": "786b878a2702ee66f8012a23bed18fe3339d8fd3f50f607cd9a707923a611a5e"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/upstream-e7-cost-control.decisions.json",
+      "bytes": 7382,
+      "sha256": "fc924bf9a08d950bfa1ecdc0704d48a274ac1af7c978df635049960cf4fcad97"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/upstream-e7-cost-control.transcript.json",
+      "bytes": 1286509,
+      "sha256": "66a060d675113767b8548b022da0c6c751c05669e69132de12451c40c736073c"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/upstream-e7-cost-redirected.decisions.json",
+      "bytes": 6508,
+      "sha256": "d9205b2921f13e5bbd547739642991e05d3a26ec32e2224070fc69ba5248d371"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/upstream-e7-cost-redirected.transcript.json",
+      "bytes": 1203042,
+      "sha256": "cd2536f6d3d2b0043e8b53053a9fa1755f26853994565bdb7e2366da26d9a384"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/upstream-e7-xyz.decisions.json",
+      "bytes": 21884,
+      "sha256": "73d0d70899978c373be1d70499f4332d5dcd26f8105eb8bcbb6ea3f69ea74b11"
+    },
+    {
+      "path": ".cache/universal/379/core-build/native-regressions/upstream-e7-xyz.transcript.json",
+      "bytes": 3866814,
+      "sha256": "ca6d9a4bc7fb007e0ebdc1c5ce56c05f1fa185ca2144aaf3e87c8b9039785038"
+    },
+    {
+      "path": ".cache/universal/379/core-build/core-regressions.mjs",
+      "bytes": 15499,
+      "sha256": "a62638cb2bb15c8cab490b3c8466fa3e9c294958ba3abb8eab5bfb1ce01f6aef"
+    },
+    {
+      "path": ".cache/universal/379/core-build/core-regressions.stdout.log",
+      "bytes": 761,
+      "sha256": "9ef41a503bbb60f2d4d8ea99d6e3a6a3e1733b65a00a522dd039f6270bbeb85a"
+    },
+    {
+      "path": ".cache/universal/379/core-build/core-regressions.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".cache/universal/379/core-build/xyz-query-mask.patch",
+      "bytes": 478,
+      "sha256": "36e401383acd9cd1e0b4d267cacd722fed05b21ec77161b5c66e130daac3fda8"
+    },
+    {
+      "path": ".cache/universal/379/core-build/e7-upstream.patch",
+      "bytes": 596,
+      "sha256": "039531f5c0e31e0b8ae108bcd789e08b503709e5588055336cc35d8b45112b61"
+    },
+    {
+      "path": ".cache/universal/379/core-build/source-override.json",
+      "bytes": 70120,
+      "sha256": "22aabc38c8f9e8f4f4765ac65ed7c57f5abec4a88c498676682474a1df049d83"
+    },
+    {
+      "path": ".cache/universal/379/core-build/runtime-source-snapshot.json",
+      "bytes": 1219,
+      "sha256": "f2d781dab8ca38b58326967773607cb443d57bdd478b52eab96969f3aadfa816"
+    }
+  ],
+  "firstHarnessFailure": {
+    "path": ".cache/universal/379/core-build/native-regressions-first-harness-attempt",
+    "cause": "Harness tested SELECT_EFFECTYN p.card.code instead of the actual p.code and declined Utopia; no product source was changed",
+    "preserved": true
+  }
+}

@@ -60,9 +60,18 @@ function fixture(mode) {
       duelQueryLocation(value, query) {
         assert([1, 2, 4, 8, 16, 32, 64].includes(query.location), 'Only native list-query storage locations may be requested');
         queries.push(query);
-        if (mode === 'materials' && query.location === 4 && query.controller === 0) return [null, { code: 99, overlayCards: [1,1] }];
+        if (String(mode).startsWith('materials') && query.location === 4 && query.controller === 0) return [null, { code: 99, overlayCards: mode === 'materials-empty' ? [] : [1,1] }];
         return query.location === 2 && query.controller === 0 ? [{ code: 1, race: 1n, owner: 0, position: { controller: 0, location: 2, sequence: 0, position: 8 } }, { code: 1, race: 1n, owner: 0, position: { controller: 0, location: 2, sequence: 1, position: 8 } }] : [];
-      }
+      },
+      ...(String(mode).startsWith('materials-') ? {
+        duelQuery(value, query) {
+          assert.equal(value, handle);assert.equal(query.location,4|128);assert.equal(query.controller,0);assert.equal(query.sequence,1);assert.equal(query.flags,0x3ffffff);
+          queries.push({individual:true,...query});
+          if (mode === 'materials-throw') throw new Error('native individual query failure');
+          if (mode === 'materials-null' || mode === 'materials-partial' && query.overlaySequence === 1) return null;
+          return {code:mode === 'materials-bad-code'?2:1,owner:mode === 'materials-bad-owner'?2:query.overlaySequence,attack:1000+query.overlaySequence,status:7};
+        }
+      } : {})
     };
   }
   return { coreFactory, created, destroyed, queries, added, get factories() { return factories; } };
@@ -149,6 +158,34 @@ async function rejectsCode(work, code) {
   assert.equal(materialSnapshot.queryCoverage.overlay, 'ORDERED_HOST_CODES_ONLY');
   assert.equal('owner' in materialSnapshot.materials[0], false);
   await materialDuel.destroy();
+  for (const mode of ['materials-full','materials-null','materials-partial','materials-empty']) {
+    const core=fixture(mode),duel=await runtime.create(options(core)),snapshot=await duel.snapshot();
+    assert.equal(snapshot.queryCoverage.completeInternalState,false);
+    assert.equal(JSON.stringify(runtime.encode(snapshot.materials)).includes('uid'),false);
+    if (mode === 'materials-full') {
+      assert(snapshot.materials.every(material=>material.nativeDetailsAvailable===true));
+      assert.deepEqual(snapshot.materials.map(material=>material.owner),[0,1]);
+      assert.deepEqual(snapshot.materials.map(material=>material.card.code),[1,1]);
+      assert.equal(snapshot.queryCoverage.overlay,'NATIVE_MATERIAL_DETAILS');
+      assert.equal(snapshot.queryCoverage.materialDetailsAvailable,true);
+      snapshot.materials[0].card.owner=1;
+      assert.equal((await duel.snapshot()).materials[0].card.owner,0);
+      assert.deepEqual(core.queries.filter(query=>query.individual).map(query=>query.overlaySequence),[0,1]);
+    } else if (mode === 'materials-partial') {
+      assert.equal(snapshot.materials[0].nativeDetailsAvailable,true);assert.equal(snapshot.materials[1].nativeDetailsAvailable,false);
+      assert.equal('owner' in snapshot.materials[1],false);
+      assert.equal(snapshot.queryCoverage.overlay,'PARTIAL_NATIVE_MATERIAL_DETAILS');
+      assert.equal(snapshot.queryCoverage.materialDetailsAvailable,false);
+    } else {
+      assert(snapshot.materials.every(material=>material.nativeDetailsAvailable===false&&!('owner' in material)));
+      assert.equal(snapshot.queryCoverage.overlay,'ORDERED_HOST_CODES_ONLY');
+      assert.equal(snapshot.queryCoverage.materialDetailsAvailable,false);
+    }
+    await duel.destroy();assert.equal(core.destroyed.length,1);
+  }
+  for (const [mode,code] of [['materials-bad-code','QUERY_FAILURE'],['materials-bad-owner','QUERY_FAILURE'],['materials-throw','CORE_FAILURE']]) {
+    const core=fixture(mode);await rejectsCode(()=>runtime.create(options(core)),code);assert.equal(core.destroyed.length,1);
+  }
   assert.deepEqual(runtime.decode(runtime.encode({ race: 1n, text: 'plain', values:[2n] })), { race: 1n, text:'plain', values:[2n] });
   console.log('universal_core_runtime: deterministic replay, raw queries, failures and cleanup passed');
 })().catch(error => { console.error(error); process.exitCode = 1; });

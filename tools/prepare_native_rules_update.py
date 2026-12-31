@@ -14,6 +14,7 @@ import sys
 import build_universal_assets as assets
 import build_universal_rules_release as releases
 import fetch_universal_sources as sources
+import native_core_profile as profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_SEQUENCE = 9007199254740991
@@ -63,7 +64,7 @@ def lock_from_release(base, policy):
     return assets.validate_source_lock(lock)
 
 
-def prepare(work, lock, base_path, refresh=False, databases=None, scripts=None):
+def prepare(work, lock, base_path, refresh=False, databases=None, scripts=None, *, core_profile=None, bootstrap=False):
     base, base_hash = read_base(base_path)
     lock = assets.validate_source_lock(lock)
     if (databases is None) != (scripts is None) or (refresh and databases is not None):
@@ -71,6 +72,16 @@ def prepare(work, lock, base_path, refresh=False, databases=None, scripts=None):
     work = Path(work).resolve()
     if work.exists():
         raise ValueError('UPDATE_OUTPUT_ALREADY_EXISTS')
+    selection = profiles.load(ROOT, core_profile)
+    if bootstrap:
+        if not selection['explicitProfile']:
+            raise ValueError('BOOTSTRAP_REQUIRES_CORE_PROFILE')
+        # Migration uses only the old packet's immutable source pins. Its core,
+        # SDK, sequence and resource bytes never become the candidate's binding.
+        if profiles.binding3(base['binding']) != profiles.LEGACY_BINDING:
+            raise ValueError('BOOTSTRAP_REQUIRES_LEGACY_BASE')
+    else:
+        profiles.require_release_family(base, selection)
     work.mkdir(parents=True)
     if databases is None:
         fetched = sources.prepare(lock, work / 'sources', refresh)
@@ -82,17 +93,17 @@ def prepare(work, lock, base_path, refresh=False, databases=None, scripts=None):
     # The builder prints a concise standalone receipt; the plan is the CLI's
     # single JSON result. Both build calls stay local and deterministic.
     with contextlib.redirect_stdout(sys.stderr):
-        release = releases.build(packs, directory, base['sequence'] + 1)
-        unchanged = same_release(release, base)
+        release = releases.build(packs, directory, 1 if bootstrap else base['sequence'] + 1)
+        unchanged = not bootstrap and same_release(release, base)
         if unchanged:
             release = releases.build(packs, directory, base['sequence'])
-    if any(release['binding'][key] != base['binding'][key]
-           for key in ['coreHash', 'sdkHash', 'protocolVersion']):
-        raise ValueError('NEW_HTML_REQUIRED')
+    profiles.require_release_family(release, selection)
     raw = (directory / 'manifest.json').read_bytes()
     plan = {'schema': 'ygo-native-rules-update-plan/v1', 'pass': True,
             'status': 'UP_TO_DATE' if unchanged else 'CANDIDATE_PREPARED',
             'previousSequence': base['sequence'], 'sequence': release['sequence'],
+            'bootstrap': bool(bootstrap), 'branch': selection['branch'],
+            'nativeCompatibilityFamily': selection['nativeCompatibilityFamily'],
             'baseManifestSha256': base_hash, 'manifestSha256': hashlib.sha256(raw).hexdigest(),
             'binding': release['binding'], 'cardDataCommit': release['cardDataCommit'],
             'scriptsCommit': release['binding']['scriptsCommit'],
@@ -112,12 +123,15 @@ def main():
     parser.add_argument('--refresh', action='store_true')
     parser.add_argument('--local-databases', type=Path)
     parser.add_argument('--local-scripts', type=Path)
+    parser.add_argument('--core-profile', type=Path, help='Canonical vendor profile selecting a separate core family.')
+    parser.add_argument('--bootstrap', action='store_true', help='Use legacy source pins to prepare sequence one for the selected profile.')
     args = parser.parse_args()
     try:
         policy = assets.load_source_lock(ROOT / 'config/native-rules-sources.json')
         lock = assets.load_source_lock(args.source_lock) if args.source_lock else lock_from_release(read_base(args.base_manifest)[0], policy)
         plan = prepare(args.work_dir, lock, args.base_manifest,
-                       args.refresh, args.local_databases, args.local_scripts)
+                       args.refresh, args.local_databases, args.local_scripts,
+                       core_profile=args.core_profile, bootstrap=args.bootstrap)
         print(json.dumps(plan, ensure_ascii=False, separators=(',', ':')))
     except (ValueError, OSError, subprocess.TimeoutExpired) as cause:
         code = str(cause) if isinstance(cause, ValueError) and re.fullmatch('[A-Z_]+', str(cause)) else 'PREPARATION_FAILED'

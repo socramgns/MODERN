@@ -47,7 +47,7 @@ class NativePublisherTests(unittest.TestCase):
         vendor.mkdir(parents=True)
         core = b"Synthetic WASM artifact; not executable.\n"
         (vendor / "core.sync.wasm").write_bytes(core)
-        receipt = {"wasmSha256": publisher.sha(core), "sdkArtifacts": {}}
+        receipt = {"wasmSha256": publisher.sha(core), "sdkArtifacts": {}, "fixtureOnly": True}
         for name in ["sdk.browser.js", "sdk.node.mjs"]:
             content = ("Synthetic " + name + "\n").encode()
             (vendor / name).write_bytes(content)
@@ -88,21 +88,22 @@ class NativePublisherTests(unittest.TestCase):
                        "fixtureOnly": True}
         self.validation.write_bytes(publisher.json_bytes(self.report))
 
-    def remote_commit(self):
-        result = subprocess.run(["git", "-C", str(self.remote), "rev-parse", "--verify", publisher.REF], capture_output=True)
+    def remote_commit(self, ref=publisher.REF):
+        result = subprocess.run(["git", "-C", str(self.remote), "rev-parse", "--verify", ref], capture_output=True)
         return result.stdout.decode().strip() if result.returncode == 0 else None
 
-    def append_remote(self, files, *, modes=None):
-        previous = self.remote_commit()
+    def append_remote(self, files, *, modes=None, ref=publisher.REF, parent=None):
+        previous = self.remote_commit(ref)
         worker = publisher.Git(self.remote, {**publisher.BOT, "GIT_INDEX_FILE": str(self.parent / "remote-writer.index")})
-        worker.run("read-tree", previous) if previous else worker.run("read-tree", "--empty")
+        base = previous or parent
+        worker.run("read-tree", base) if base else worker.run("read-tree", "--empty")
         for name, raw in files.items():
             digest = worker.text("hash-object", "-w", "--stdin", data=raw)
             worker.run("update-index", "--add", "--cacheinfo", (modes or {}).get(name, "100644") + "," + digest + "," + name)
         tree = worker.text("write-tree")
-        parent = ["-p", previous] if previous else []
-        commit = worker.text("commit-tree", tree, *parent, data=b"Synthetic remote writer\n")
-        worker.run("update-ref", publisher.REF, commit, *([previous] if previous else []))
+        parents = ["-p", base] if base else []
+        commit = worker.text("commit-tree", tree, *parents, data=b"Synthetic remote writer\n")
+        worker.run("update-ref", ref, commit, *([previous] if previous else []))
         return commit
 
     def seed_application(self):
@@ -117,8 +118,8 @@ class NativePublisherTests(unittest.TestCase):
         return {str(path.relative_to(self.root)): hashlib.sha256(path.read_bytes()).hexdigest()
                 for path in self.root.rglob("*") if path.is_file()}
 
-    def protected(self):
-        return [row for row in git(self.remote, "ls-tree", "-rz", publisher.REF).split(b"\0")
+    def protected(self, ref=publisher.REF):
+        return [row for row in git(self.remote, "ls-tree", "-rz", ref).split(b"\0")
                 if row and not row.split(b"\t", 1)[1].startswith(b"native-rules/")]
 
     def publish(self, **options):
@@ -243,6 +244,151 @@ class NativePublisherTests(unittest.TestCase):
         self.assertEqual(self.remote_commit(), concurrent[0])
         self.assertEqual(git(self.remote, "show", publisher.REF + ":other/concurrent.txt"), b"A writer after the last read\n")
         self.assertEqual(self.snapshot(), snapshot)
+
+    def select_profile(self, sdk_label='one'):
+        """Real local bytes with a private synthetic verification receipt."""
+        vendor = self.root / 'src/vendor/ocgcore'
+        core = b'New synthetic core family; not executable.\n'
+        (vendor / 'core.sync.wasm').write_bytes(core)
+        self.receipt['wasmSha256'] = publisher.sha(core)
+        raw = ('New synthetic SDK ' + sdk_label).encode()
+        (vendor / 'sdk.browser.js').write_bytes(raw)
+        self.receipt['sdkArtifacts']['sdk.browser.js'] = {'bytes': len(raw), 'sha256': publisher.sha(raw)}
+        (vendor / 'source-receipt.json').write_bytes(publisher.json_bytes(self.receipt))
+        binding = {'coreHash': publisher.sha(core), 'sdkHash': publisher.sha(raw), 'protocolVersion': publisher.profiles.PROTOCOL}
+        family = publisher.profiles.family(binding)
+        branch = publisher.profiles.CORE_BRANCH_PREFIX + binding['coreHash'][:8] + '-' + family[:12]
+        profile = {'schema': 'ygo-native-core-profile/v1', 'nativeApi': [11, 0], 'binding': binding,
+                   'nativeCompatibilityFamily': family, 'updateBranch': branch}
+        path = vendor / 'core-profile.json'
+        path.write_bytes(publisher.json_bytes(profile))
+        self.write_packet(1, sdk_label)
+        return path, branch, family
+
+    def test_new_core_without_profile_is_rejected_on_empty_legacy_remote(self):
+        self.select_profile()
+        # Even the private transport cannot waive selection without the fixture marker.
+        self.receipt.pop('fixtureOnly')
+        (self.root / 'src/vendor/ocgcore/source-receipt.json').write_bytes(publisher.json_bytes(self.receipt))
+        git(self.remote, 'update-ref', '-d', publisher.REF)
+        self.expect_error('NEW_HTML_REQUIRED', dry_run=False)
+
+    def test_bootstrap_removes_only_native_namespace_and_preserves_legacy_objects(self):
+        self.publish(dry_run=False)
+        self.append_remote({'native-rules/old-executable.js': b'Legacy data removed in new family only\n'})
+        legacy, protected = self.remote_commit(), self.protected()
+        path, branch, family = self.select_profile()
+        before = self.snapshot()
+        result = self.publish(core_profile=path, bootstrap=True, dry_run=False)
+        ref = 'refs/heads/' + branch
+        self.assertEqual(result['branch'], branch)
+        self.assertEqual(result['nativeCompatibilityFamily'], family)
+        self.assertEqual(self.remote_commit(), legacy)
+        self.assertEqual(self.remote_commit(ref), result['commit'])
+        self.assertEqual(git(self.remote, 'rev-parse', result['commit'] + '^').decode().strip(), legacy)
+        self.assertEqual(self.protected(ref), protected)
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(set(git(self.remote, 'ls-tree', '-r', '--name-only', ref, '--', 'native-rules/').decode().splitlines()),
+                         {'native-rules/' + name for name in publisher.PUBLISHED})
+        self.assertEqual(git(self.remote, 'show', publisher.REF + ':native-rules/old-executable.js'),
+                         b'Legacy data removed in new family only\n')
+
+    def test_two_sdk_families_on_same_core_have_distinct_channels_and_sequence_spaces(self):
+        self.publish(dry_run=False)
+        legacy = self.remote_commit()
+        path, first, _ = self.select_profile('first')
+        first_result = self.publish(core_profile=path, bootstrap=True, dry_run=False)
+        self.assertEqual(self.publish(core_profile=path, dry_run=False)['status'], 'UP_TO_DATE')
+        self.write_packet(2, 'second packet')
+        updated = self.publish(core_profile=path, dry_run=False)
+        self.assertEqual(git(self.remote, 'rev-parse', updated['commit'] + '^').decode().strip(), first_result['commit'])
+        path, second, _ = self.select_profile('second')
+        self.assertNotEqual(first, second)
+        self.assertEqual(first.split('-core-')[1][:8], second.split('-core-')[1][:8])
+        second_result = self.publish(core_profile=path, bootstrap=True, dry_run=False)
+        self.assertEqual(second_result['sequence'], 1)
+        self.assertEqual(self.remote_commit('refs/heads/' + first), updated['commit'])
+        self.assertEqual(self.remote_commit(), legacy)
+
+    def test_bootstrap_is_explicit_sequence_one_and_requires_absent_target(self):
+        self.expect_error('BOOTSTRAP_REQUIRES_CORE_PROFILE', bootstrap=True)
+        path, branch, _ = self.select_profile()
+        self.expect_error('BOOTSTRAP_REQUIRED', core_profile=path)
+        self.write_packet(2)
+        self.expect_error('BOOTSTRAP_SEQUENCE_MUST_BE_ONE', core_profile=path, bootstrap=True)
+        self.write_packet(1)
+        self.publish(core_profile=path, bootstrap=True, dry_run=False)
+        self.expect_error('BOOTSTRAP_BRANCH_EXISTS', core_profile=path, bootstrap=True)
+
+    def test_profile_rejects_arbitrary_path_binding_family_and_free_branch(self):
+        path, _branch, _family = self.select_profile()
+        elsewhere = self.parent / 'profile.json'; elsewhere.write_bytes(path.read_bytes())
+        self.expect_error('UNEXPECTED_CORE_PROFILE_PATH', core_profile=elsewhere, bootstrap=True)
+        original = json.loads(path.read_bytes())
+        for key, value, code in [('nativeCompatibilityFamily', 'f' * 64, 'CORE_PROFILE_FAMILY_MISMATCH'),
+                                 ('updateBranch', publisher.BRANCH, 'INVALID_CORE_PROFILE_BRANCH'),
+                                 ('binding', {**original['binding'], 'sdkHash': 'f' * 64}, 'CORE_PROFILE_BINDING_MISMATCH')]:
+            profile = {**original, key: value}; path.write_bytes(publisher.json_bytes(profile))
+            self.expect_error(code, core_profile=path, bootstrap=True)
+        path.write_bytes(publisher.json_bytes(original))
+
+    def test_bootstrap_checks_races_of_both_refs_without_overwriting_either_writer(self):
+        path, branch, _ = self.select_profile()
+        ref = 'refs/heads/' + branch
+        for late in [False, True]:
+            with self.subTest(legacy_writer_after_check=late):
+                race = lambda: self.append_remote({'concurrent.txt': b'Concurrent legacy writer\n'})
+                with self.assertRaisesRegex(publisher.PublishError, '^LEGACY_FEED_CHANGED$'):
+                    self.publish(core_profile=path, bootstrap=True, dry_run=False,
+                                 **{'_after_ref_check' if late else '_before_push': race})
+                self.assertIsNone(self.remote_commit(ref))
+        writers = []
+        def target_race():
+            writers.append(self.append_remote({'target-writer.txt': b'Concurrent new family writer\n'},
+                                              ref=ref, parent=self.remote_commit()))
+        with self.assertRaisesRegex(publisher.PublishError, '^FEED_CHANGED$'):
+            self.publish(core_profile=path, bootstrap=True, dry_run=False, _before_push=target_race)
+        self.assertEqual(self.remote_commit(ref), writers[0])
+
+    def test_cli_has_no_synthetic_transport_or_fixture_bypass(self):
+        self.select_profile()
+        result = subprocess.run(['python', str(ROOT / 'tools/publish_native_rules.py'), '--root', str(self.root),
+                                 '--directory', str(self.directory), '--validation', str(self.validation)], capture_output=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(json.loads(result.stdout)['code'], 'NEW_HTML_REQUIRED')
+
+    def test_bootstrap_requires_existing_legacy_base(self):
+        path, _branch, _family = self.select_profile()
+        git(self.remote, 'update-ref', '-d', publisher.REF)
+        self.expect_error('BOOTSTRAP_LEGACY_BRANCH_MISSING', core_profile=path, bootstrap=True)
+
+    def test_profile_channel_rejects_downgrade_conflict_and_foreign_existing_binding(self):
+        path, branch, _family = self.select_profile()
+        self.publish(core_profile=path, bootstrap=True, dry_run=False)
+        self.write_packet(2)
+        self.publish(core_profile=path, dry_run=False)
+        self.write_packet(1)
+        self.expect_error('SEQUENCE_DOWNGRADE', core_profile=path)
+        self.write_packet(2, 'conflicting bytes')
+        self.expect_error('SEQUENCE_CONFLICT', core_profile=path)
+        self.write_packet(3)
+        foreign = json.loads(git(self.remote, 'show', 'refs/heads/' + branch + ':native-rules/manifest.json'))
+        foreign['binding']['sdkHash'] = 'f' * 64
+        self.append_remote({'native-rules/manifest.json': publisher.json_bytes(foreign)}, ref='refs/heads/' + branch)
+        self.expect_error('NEW_HTML_REQUIRED', core_profile=path)
+
+    def test_new_channel_writer_after_reference_check_is_preserved_by_normal_push(self):
+        path, branch, _family = self.select_profile()
+        ref = 'refs/heads/' + branch
+        legacy = self.remote_commit()
+        writers = []
+        def race():
+            writers.append(self.append_remote({'new-family-concurrent.txt': b'Preserve new family writer\n'},
+                                              ref=ref, parent=legacy))
+        with self.assertRaisesRegex(publisher.PublishError, '^FEED_PUSH_REJECTED$'):
+            self.publish(core_profile=path, bootstrap=True, dry_run=False, _after_ref_check=race)
+        self.assertEqual(self.remote_commit(ref), writers[0])
+        self.assertEqual(self.remote_commit(), legacy)
 
 
 if __name__ == "__main__":

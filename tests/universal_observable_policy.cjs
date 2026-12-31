@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const P=require('../src/app/universal-observable-policy.js'),D=require('../src/app/universal-core-decisions.js'),S=require('../src/app/universal-core-search.js');
 const copy=structuredClone,UPSTART=70368879,ASH=14558127,NORMAL=89631139,OTHER=555,DECK_SECRET=98765431,SET_SECRET=98765432,EXTRA_SECRET=98765433;
 const sort=x=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sort(x[k])])):Array.isArray(x)?x.map(sort):x;
-const stable=x=>JSON.stringify(sort(x)),binding={coreHash:'a'.repeat(64),sdkHash:'b'.repeat(64),scriptsCommit:'c'.repeat(40),scriptsManifestHash:'d'.repeat(64),cardDataHash:'e'.repeat(64),protocolVersion:'MODEL'};
+const stable=x=>JSON.stringify(sort(x),(_,v)=>typeof v==='bigint'?{$bigint:String(v)}:v),binding={coreHash:'a'.repeat(64),sdkHash:'b'.repeat(64),scriptsCommit:'c'.repeat(40),scriptsManifestHash:'d'.repeat(64),cardDataHash:'e'.repeat(64),protocolVersion:'MODEL'};
 const context={format:'tcg',nativeOwnTurns:1,nativeOpponentPolicy:'explore-declared',seed:'policy-model'};
 function spec(enemy){return{seed:['1','2','3','4'],flags:'0',team1:{startingLP:8000,startingDrawCount:0,drawCountPerTurn:1},team2:{startingLP:8000,startingDrawCount:0,drawCountPerTurn:1},players:[{initialHand:[UPSTART],remainingDeck:[NORMAL],extraDeck:[]},{initialHand:[enemy],remainingDeck:[DECK_SECRET],extraDeck:[EXTRA_SECRET]}]};}
 function idle(player,canActivate){return{type:11,player,summons:[],special_summons:[],pos_changes:[],monster_sets:[],spell_sets:[],activates:canActivate?[{code:UPSTART,controller:0,location:2,sequence:0}]:[],to_bp:false,to_ep:true,shuffle:false};}
@@ -29,6 +29,7 @@ function environment(settings={}){
    }
    let pendingPrompt=state==='RIVAL'?{type:16,player:1,forced:false,selects:hasAsh?[{code:ASH,controller:1,location:2,sequence:0}]:[]}:idle(state==='DONE'?1:0,state==='ROOT');
    if(settings.unsupportedOwn&&state==='ROOT')pendingPrompt={type:15,player:0,min:1,max:1,can_cancel:false,selects:[{code:UPSTART,controller:0,location:2,sequence:0}]};
+   if(settings.scalarPrompt&&state==='ROOT')pendingPrompt=copy(typeof settings.scalarPrompt==='function'?settings.scalarPrompt(enemy):settings.scalarPrompt);
    return{status,step,field:{players:[{lp:8000,secretDeck:[DECK_SECRET]},{lp:state==='POST_DRAW'||state==='DONE'&&!blocked&&transcript.responses.length>1?9000:8000,secretHand:[enemy]}]},zones,materials:[],queryCoverage:{completeInternalState:false},messages:copy(messages),pendingPrompt,turn:{number:state==='DONE'?2:1,player:state==='DONE'?1:0},phase:4};
   }
   transcript.snapshots.push(snapshot('READY'));
@@ -37,7 +38,8 @@ function environment(settings={}){
    async respond(response){
     step++;if(settings.failActivation&&state==='ROOT'&&response.action===5)throw Object.assign(Error('script failure'),{code:'CORE_ERROR'});
     transcript.responses.push(copy(response));let messages=[];
-    if(state==='ROOT'&&response.type===1&&response.action===5)state='RIVAL';
+    if(state==='ROOT'&&settings.scalarPrompt&&stable(response)===stable(typeof settings.scalarResponse==='function'?settings.scalarResponse(enemy):settings.scalarResponse))state='POST_DRAW';
+    else if(state==='ROOT'&&response.type===1&&response.action===5)state='RIVAL';
     else if(state==='ROOT'&&response.type===1&&response.action===7){state='DONE';messages=[{type:40,player:1}];}
     else if(state==='RIVAL'&&response.type===8&&response.index===0&&hasAsh)state='POST_BLOCK';
     else if(state==='RIVAL'&&response.type===8&&response.index===null){state='POST_DRAW';messages=[{type:90,player:0,drawn:[{code:NORMAL}]}];}
@@ -48,13 +50,27 @@ function environment(settings={}){
   });
  }
  const R={encode:copy,decode:copy,stableStringify:stable,create,async replay(options,saved){replays++;const runtime=await create({...options,spec:copy(saved.spec)});await runtime.start();for(const response of saved.responses)await runtime.respond(response);const actual=runtime.getTranscript();assert.equal(stable(actual),stable(saved));if(settings.cancelOnReplay)settings.cancelOnReplay();return{matches:true,transcript:actual,snapshot:await runtime.snapshot()};}};
- const opts=enemy=>({binding:copy(binding),spec:spec(enemy),cardDataMap:{[UPSTART]:{},[ASH]:{},[NORMAL]:{}},scriptsMap:{}});
+ const opts=enemy=>({binding:copy(binding),spec:spec(enemy),cardDataMap:{[UPSTART]:{},[ASH]:{},[NORMAL]:{}},scriptsMap:{},...settings.runtimeOptionsExtra});
  const worlds=[{id:'ash-present',runtimeOptions:opts(ASH),context:copy(context)},{id:'ash-absent',runtimeOptions:opts(OTHER),context:copy(context)}];
- return{R,worlds,deps:{runtime:R,decisions:D,search:S,yieldControl:async()=>{}},get factories(){return factories;},get replays(){return replays;}};
+ return{R,worlds,deps:{runtime:R,decisions:settings.decisions||D,search:S,yieldControl:async()=>{}},get factories(){return factories;},get replays(){return replays;}};
 }
 async function activationPolicy(env){const runtime=await env.R.create(env.worlds[0].runtimeOptions);await runtime.start();await runtime.respond({type:1,action:5,index:0});await runtime.respond({type:8,index:null});await runtime.respond({type:1,action:7,index:null});const transcript=runtime.getTranscript();return P.compile({transcript,perspective:0,id:'activate-upstart'},env.deps);}
 const passPolicy=()=>({schema:P.schema,observationVersion:P.observationVersion,perspective:0,id:'pass',entries:[],fallback:'DECLINE_AND_END_TURN'});
 const request=(env,policies,extra={})=>({policies,worlds:env.worlds,perspective:0,goal:'resources',ownTurns:1,limits:{maxNodes:200,maxResponses:10,maxMs:100000,maxChoices:128,maxWork:10000,maxQueue:500,maxLines:5},...extra});
+async function scalarPolicy(env,response){const runtime=await env.R.create(env.worlds[0].runtimeOptions);await runtime.start();await runtime.respond(response);await runtime.respond({type:1,action:7,index:null});return P.compile({transcript:runtime.getTranscript(),perspective:0,id:'fixed-scalar',runtimeOptions:env.worlds[0].runtimeOptions},env.deps);}
+const HIGH_DECLARATION=0xfffffffe;
+function memberDecisions(settings={}){
+ const calls=[];
+ return{calls,api:{...D,enumerate(prompt,options){assert.notEqual(prompt.type,142,'A fixed declaration must not enumerate its universe');return D.enumerate(prompt,options);},matchAnnouncement(prompt,response,options){
+  const context=options.announcementContext;assert.equal(context.sdk.publicModelSDK,true);assert.equal(context.cardDataMap[HIGH_DECLARATION].publicModelMetadata,true);assert.deepEqual(Object.keys(context).sort(),['cardDataMap','sdk']);calls.push({response:copy(response),code:response.card});
+  if(settings.unsupported)return{pass:false,status:'MODEL_OPCODE_UNSUPPORTED',unsupportedPrompt:{detail:'Modeled unsupported opcode'}};
+  if(settings.unavailable||response.type!==18||response.card!==HIGH_DECLARATION||prompt.opcodes?.[0]!==1n)return{pass:false,status:'MODEL_CARD_NOT_MATCHED'};
+  return{pass:true,status:'MODEL_OPCODE_MEMBERSHIP_NOT_NATIVE_ACCEPTANCE',choice:{response:copy(response),player:prompt.player,label:'Announce card '+response.card,selectionRefs:[{source:'cardPool',code:response.card}],candidateOnly:true,legalValidated:false}};
+ }}};
+}
+function declarationEnvironment(member=memberDecisions()){
+ return{member,env:environment({scalarPrompt:{type:142,player:0,opcodes:[1n]},scalarResponse:{type:18,card:HIGH_DECLARATION},decisions:member.api,runtimeOptionsExtra:{cardDataMap:{[HIGH_DECLARATION]:{publicModelMetadata:true}},sdk:{publicModelSDK:true}}})};
+}
 const checks=[];async function check(name,fn){await fn();checks.push(name);console.log('PASS '+name);}
 (async()=>{
  await check('Observable projection excludes private hands, decks, set identities, messages, logs and seeds',async()=>{
@@ -116,6 +132,69 @@ const checks=[];async function check(name,fn){await fn();checks.push(name);conso
  });
  await check('Matrix size and duplicate identifiers are explicitly bounded',async()=>{
   const e=environment();for(const extra of [{policies:Array(6).fill(passPolicy())},{worlds:Array(11).fill(e.worlds[0])},{worlds:[e.worlds[0],e.worlds[0]]},{policies:[passPolicy(),passPolicy()]}]){const r=await P.evaluate(request(e,[passPolicy()],extra),e.deps);assert.equal(r.pass,false);assert.equal(r.lines.length,0);}
+ });
+ const scalars=[
+  {prompt:{type:14,player:0,options:[1n<<60n,7n]},response:{type:4,index:0},action:{promptType:14,type:4,optionDescription:String(1n<<60n)}},
+  {prompt:{type:24,player:0,count:1,field_mask:0xfffffffe},response:{type:9,places:[{player:0,location:4,sequence:0}]},action:{promptType:24,type:9,places:[{controller:0,location:4,sequence:0}]}},
+  {prompt:{type:132,player:0},response:{type:20,value:2},action:{promptType:132,type:20,value:2}},
+  {prompt:{type:140,player:0,count:1,available:(1n<<60n)|1n},response:{type:16,races:[1n<<60n]},action:{promptType:140,type:16,races:[String(1n<<60n)]}},
+  {prompt:{type:141,player:0,count:1,available:0x80000001},response:{type:17,attributes:[0x80000000]},action:{promptType:141,type:17,attributes:['2147483648']}},
+  {prompt:{type:143,player:0,options:[2n,123456n]},response:{type:19,value:1},action:{promptType:143,type:19,number:'123456'}}
+ ];
+ await check('New scalar actions preserve shown option values and exact64-bit masks without private reference metadata',async()=>{
+  const e=environment(),d=await e.R.create(e.worlds[0].runtimeOptions),snapshot=await d.start();
+  for(const item of scalars){snapshot.pendingPrompt=item.prompt;assert.deepEqual(P.action({response:item.response,selectionRefs:[{source:'PRIVATE_'+ASH,code:ASH}]},snapshot,0),item.action);}
+  snapshot.pendingPrompt={type:142,player:0,opcodes:[1n]};assert.deepEqual(P.action({response:{type:18,card:HIGH_DECLARATION}},snapshot,0),{promptType:142,type:18,card:HIGH_DECLARATION});
+  assert.doesNotThrow(()=>JSON.stringify(scalars.map(item=>item.action)));assert.equal(scalars.at(-1).action.number,'123456');assert.notEqual(scalars.at(-1).action.number,String(scalars.at(-1).response.value));
+ });
+ await check('Malformed new scalar responses cannot be represented as policy actions',async()=>{
+  const e=environment(),d=await e.R.create(e.worlds[0].runtimeOptions),snapshot=await d.start();
+  const cases=[
+   [{type:14,player:0,options:[1n]},{type:4,index:1}],
+   [{type:143,player:0,options:[1n]},{type:4,value:0}],
+   [{type:14,player:0,options:[-1n]},{type:4,index:0}],
+   [{type:140,player:0,count:2,available:1n},{type:16,races:[1n,1n]}],
+   [{type:140,player:0,count:1,available:3n},{type:16,races:[3n]}],
+   [{type:140,player:0,count:1,available:1n},{type:16,races:[2n]}],
+   [{type:140,player:0,count:1,available:1n},{type:16,races:[Number.MAX_SAFE_INTEGER+2]}],
+   [{type:141,player:0,count:1,available:0xffffffff},{type:17,attributes:[0x100000000]}],
+   [{type:132,player:0},{type:20,value:0}],
+   [{type:142,player:0,opcodes:[1n]},{type:18,card:1.5}],
+   [{type:24,player:0},{type:10,places:[{player:0,location:4,sequence:0}]}]
+  ];
+  for(const[prompt,response]of cases){snapshot.pendingPrompt=prompt;assert.throws(()=>P.action({response},snapshot,0),error=>error.code==='POLICY_PROMPT_UNSUPPORTED');}
+ });
+ await check('Six scalar and place decisions compile and remain fixed across alternative hidden worlds',async()=>{
+  for(const item of scalars){
+   const e=environment({scalarPrompt:item.prompt,scalarResponse:item.response}),policy=await scalarPolicy(e,item.response),result=await P.evaluate(request(e,[policy]),e.deps);
+   assert(result.pass,stable(result.coverage));assert(result.coverage.allDeclaredPolicyEvaluationsComplete);assert(result.policies[0].observationConsistency.some(entry=>entry.worldIds.length===2&&stable(entry.action)===stable(item.action)));assert.equal(result.stats.freshReplays,2);assert.equal(result.lines.length,0,'A mandatory scalar response alone is not a new combo');
+   assert(!stable(policy).includes(String(ASH)));assert(!stable(policy).includes('PRIVATE_'));assert.equal(policy.observationVersion,'ygo-native-public-observation/v1');assert.equal(result.scope.policySynthesisPerformed,false);
+  }
+ });
+ await check('A fixed high-code declaration uses membership without enumerating its technical name universe',async()=>{
+  const{env:e,member}=declarationEnvironment(),response={type:18,card:HIGH_DECLARATION},policy=await scalarPolicy(e,response),result=await P.evaluate(request(e,[policy],{limits:{maxNodes:100,maxResponses:8,maxMs:10000,maxChoices:1,maxWork:1,maxQueue:100,maxLines:5}}),e.deps);
+  assert(result.pass,stable(result.coverage));assert(result.coverage.allDeclaredPolicyEvaluationsComplete);assert.equal(result.stats.freshReplays,2);assert.equal(result.lines.length,0);assert(member.calls.length>=5);assert(member.calls.every(call=>call.code===HIGH_DECLARATION));assert(result.policies[0].observationConsistency.some(entry=>entry.worldIds.length===2&&entry.action.card===HIGH_DECLARATION));
+  assert.equal(result.scope.ownCardDeclarations,'EXPLICIT_FIXED_ACTION_OPCODE_MEMBERSHIP_NOT_UNIVERSE_ENUMERATION');assert.deepEqual(result.scope.supportedOwnPromptTypes,[10,11,12,13,14,16,18,19,24,132,140,141,142,143]);assert.equal(policy.provenance.nativeValidationClaimed,false);assert(!stable(policy).includes(String(ASH)));
+ });
+ await check('Declarations unavailable to the matcher or with unsupported programs remain unknown',async()=>{
+  for(const settings of[{unavailable:true},{unsupported:true}]){
+   const good=declarationEnvironment(),policy=await scalarPolicy(good.env,{type:18,card:HIGH_DECLARATION}),bad=declarationEnvironment(memberDecisions(settings)),result=await P.evaluate(request(bad.env,[policy]),bad.env.deps);
+   assert.equal(result.pass,false);assert.equal(result.lines.length,0);assert.equal(result.coverage.bestAmongDeclaredPoliciesProven,false);assert(result.coverage.gaps.some(gap=>gap.code===(settings.unsupported?'POLICY_PROMPT_UNSUPPORTED':'POLICY_ACTION_UNAVAILABLE')));
+  }
+  const good=declarationEnvironment(),policy=await scalarPolicy(good.env,{type:18,card:HIGH_DECLARATION});good.env.deps.decisions={...good.env.deps.decisions,matchAnnouncement:undefined};
+  const result=await P.evaluate(request(good.env,[policy]),good.env.deps);assert(!result.pass);assert(result.coverage.gaps.some(gap=>gap.code==='POLICY_ANNOUNCEMENT_DEPENDENCIES_REQUIRED'));
+ });
+ await check('New scalar and declaration prompts never gain a decline-and-end fallback',async()=>{
+  for(const item of scalars){const e=environment({scalarPrompt:item.prompt,scalarResponse:item.response}),result=await P.evaluate(request(e,[passPolicy()]),e.deps);assert(!result.pass);assert(result.coverage.gaps.some(gap=>gap.code==='POLICY_OBSERVATION_UNCOVERED'));}
+  const{env:e,member}=declarationEnvironment(),result=await P.evaluate(request(e,[passPolicy()]),e.deps);assert(!result.pass);assert(result.coverage.gaps.some(gap=>gap.code==='POLICY_OBSERVATION_UNCOVERED'));assert.equal(member.calls.length,0);
+ });
+ await check('Duplicate semantic option values remain ambiguous and truncated nondeclaration enumerations remain unknown',async()=>{
+  for(const type of[14,143]){
+   const prompt={type,player:0,options:[7n,7n]},response=type===14?{type:4,index:1}:{type:19,value:1},e=environment({scalarPrompt:prompt,scalarResponse:response});
+   await assert.rejects(()=>scalarPolicy(e,response),error=>error.code==='POLICY_ACTION_AMBIGUOUS');
+  }
+  const e=environment({scalarPrompt:scalars[0].prompt,scalarResponse:scalars[0].response}),policy=await scalarPolicy(e,scalars[0].response),result=await P.evaluate(request(e,[policy],{limits:{maxNodes:100,maxResponses:8,maxMs:10000,maxChoices:1,maxWork:10000,maxQueue:100,maxLines:5}}),e.deps);
+  assert(!result.pass);assert(result.coverage.gaps.some(gap=>gap.code==='POLICY_ACTION_ENUMERATION_INCOMPLETE'));assert.equal(result.lines.length,0);
  });
  const modulePath=path.join(__dirname,'../src/app/universal-observable-policy.js'),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
  const report={schema:'ygo-observable-policy-model-tests/v1',pass:true,checks,modelRuntimeInjected:true,nativeRulesTested:false,packagedHtmlTested:false,moduleSha256:sha(fs.readFileSync(modulePath)),testSha256:sha(fs.readFileSync(__filename)),universalCertified:false};

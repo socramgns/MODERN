@@ -1,0 +1,735 @@
+{
+  "applicationHtmlIntegrated": false,
+  "browserExecuted": false,
+  "checks": [
+    {
+      "freshFactories": 4,
+      "name": "baseline-1e3: native cost control without redirection",
+      "pass": true
+    },
+    {
+      "freshFactories": 4,
+      "name": "baseline-1e3: native discard-deck cost under Shifter",
+      "pass": true
+    },
+    {
+      "freshFactories": 4,
+      "name": "baseline-1e3: native Xyz query, foreign owner, missing index and detach",
+      "pass": true
+    },
+    {
+      "freshFactories": 4,
+      "name": "upstream-e7: native cost control without redirection",
+      "pass": true
+    },
+    {
+      "freshFactories": 4,
+      "name": "upstream-e7: native discard-deck cost under Shifter",
+      "pass": true
+    },
+    {
+      "freshFactories": 4,
+      "name": "upstream-e7: native Xyz query, foreign owner, missing index and detach",
+      "pass": true
+    },
+    {
+      "freshFactories": 4,
+      "name": "e7-xyz-query-fix: native cost control without redirection",
+      "pass": true
+    },
+    {
+      "freshFactories": 4,
+      "name": "e7-xyz-query-fix: native discard-deck cost under Shifter",
+      "pass": true
+    },
+    {
+      "freshFactories": 4,
+      "name": "e7-xyz-query-fix: native Xyz query, foreign owner, missing index and detach",
+      "pass": true
+    }
+  ],
+  "createdAtUTC": "2026-12-31T02:05:51.007Z",
+  "currentRuntimeMaterialDetailFlagChanged": false,
+  "feedChanged": false,
+  "finishedAtUTC": "2026-12-31T02:06:03.747Z",
+  "freshFactories": 36,
+  "nativeEngineMocked": false,
+  "observations": {
+    "baseline-1e3-cost-control": {
+      "banishedCodes": [],
+      "graveCodes": [
+        2964201,
+        2964201,
+        3797883
+      ],
+      "history": {
+        "initialSpecSha256": "35ef511abc01f9d7cbd8b730a334ee726b9b9601ff679d859f3add340580b5c8",
+        "messageCount": 36,
+        "responseCount": 14,
+        "resumeTurnNumber": 1,
+        "resumeTurnPlayer": 0,
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "c15292b12f9f8fea8e03012755a9099bb7ad74795eb79f5aa1bf970296fe6bb0"
+      },
+      "nativeReplayMatched": true,
+      "offeredTrooper": true,
+      "reconstructedQuery": null,
+      "redirect": false,
+      "responseCount": 14,
+      "shifterResolved": false,
+      "transcriptSha256": "d7033fcea248c223feb73976a46284005326ae5b40a56f14d2f68429f0aacab9",
+      "trooperAttack": 1900
+    },
+    "baseline-1e3-cost-redirected": {
+      "banishedCodes": [
+        2964201,
+        2964201,
+        3797883
+      ],
+      "graveCodes": [
+        91800273
+      ],
+      "history": {
+        "initialSpecSha256": "35ef511abc01f9d7cbd8b730a334ee726b9b9601ff679d859f3add340580b5c8",
+        "messageCount": 47,
+        "responseCount": 19,
+        "resumeTurnNumber": 1,
+        "resumeTurnPlayer": 0,
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "ee86ad76fb572b4665e7a7d7b7084e211d6ecfa4f95fb0bad38f0c2ea9d32d47"
+      },
+      "nativeReplayMatched": true,
+      "offeredTrooper": true,
+      "reconstructedQuery": null,
+      "redirect": true,
+      "responseCount": 19,
+      "shifterResolved": true,
+      "transcriptSha256": "b87a78587d8930065ddd7df16574bf68f8341f65fa33d7a55468b8200d89609f",
+      "trooperAttack": 1900
+    },
+    "baseline-1e3-xyz": {
+      "after": {
+        "hostCodes": [
+          43096270
+        ],
+        "hostSequence": 0,
+        "queries": [
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 0,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 1,
+              "sequence": 0
+            }
+          }
+        ]
+      },
+      "before": {
+        "hostCodes": [
+          69140098,
+          43096270
+        ],
+        "hostSequence": 0,
+        "queries": [
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 0,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 1,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 2,
+              "sequence": 0
+            }
+          }
+        ]
+      },
+      "history": {
+        "initialSpecSha256": "9938c192ea3c2ed4b18644a4ac284f995965b144163245bc59dc059d528516dd",
+        "messageCount": 107,
+        "responseCount": 46,
+        "resumeTurnNumber": 3,
+        "resumeTurnPlayer": 0,
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "0b89f0ce7e5a11205e5ec97186a1a45902bb2aef2a22113119a77e7814480dda"
+      },
+      "nativeReplayMatched": true,
+      "ownerPreservedForControlledRivalMaterial": false,
+      "productionRuntimeStillReportsLimitedCoverage": true,
+      "rawNativeQueryDetailsAvailable": false,
+      "reconstructedQuery": {
+        "hostCodes": [
+          43096270
+        ],
+        "hostSequence": 0,
+        "queries": [
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 0,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 1,
+              "sequence": 0
+            }
+          }
+        ]
+      },
+      "responseCount": 46,
+      "transcriptSha256": "790830c3c8a7c709af8454d25a6cb95cdebe43435d2becb284e4bb92d92a54f8"
+    },
+    "e7-xyz-query-fix-cost-control": {
+      "banishedCodes": [],
+      "graveCodes": [
+        2964201,
+        2964201,
+        3797883
+      ],
+      "history": {
+        "initialSpecSha256": "35ef511abc01f9d7cbd8b730a334ee726b9b9601ff679d859f3add340580b5c8",
+        "messageCount": 36,
+        "responseCount": 14,
+        "resumeTurnNumber": 1,
+        "resumeTurnPlayer": 0,
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "86e5fa986a72f23a427413378ec8464083f7218e4617f7243d790e815cab7b14"
+      },
+      "nativeReplayMatched": true,
+      "offeredTrooper": true,
+      "reconstructedQuery": null,
+      "redirect": false,
+      "responseCount": 14,
+      "shifterResolved": false,
+      "transcriptSha256": "e7ce4b22e2ad7f16d17b614f9f9022a31d861cfebad0a9ac3dca1ab3d48abcd4",
+      "trooperAttack": 1900
+    },
+    "e7-xyz-query-fix-cost-redirected": {
+      "banishedCodes": [],
+      "graveCodes": [
+        91800273
+      ],
+      "history": {
+        "initialSpecSha256": "35ef511abc01f9d7cbd8b730a334ee726b9b9601ff679d859f3add340580b5c8",
+        "messageCount": 31,
+        "responseCount": 13,
+        "resumeTurnNumber": 1,
+        "resumeTurnPlayer": 0,
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "76661a4cc2bea2ae4ffa8fea549290d3044a3f604709cb4e39b5698b8b87d1e5"
+      },
+      "nativeReplayMatched": true,
+      "offeredTrooper": false,
+      "reconstructedQuery": null,
+      "redirect": true,
+      "responseCount": 13,
+      "shifterResolved": true,
+      "transcriptSha256": "6216a665baec1ad23edffc672a909122a76bbd29f93e488429a9d44549f67e16",
+      "trooperAttack": 400
+    },
+    "e7-xyz-query-fix-xyz": {
+      "after": {
+        "hostCodes": [
+          43096270
+        ],
+        "hostSequence": 0,
+        "queries": [
+          {
+            "card": {
+              "alias": 43096270,
+              "attack": 2000,
+              "attribute": 16,
+              "baseAttack": 2000,
+              "baseDefense": 100,
+              "code": 43096270,
+              "counters": {},
+              "cover": 0,
+              "defense": 100,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": true,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 0,
+              "race": {
+                "$bigint": "8192"
+              },
+              "rank": 0,
+              "reason": 2097160,
+              "reasonCard": {
+                "controller": 0,
+                "location": 4,
+                "position": 1,
+                "sequence": 0
+              },
+              "rightScale": 0,
+              "status": 2097152,
+              "targetCards": [],
+              "type": 17
+            },
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 0,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 1,
+              "sequence": 0
+            }
+          }
+        ]
+      },
+      "before": {
+        "hostCodes": [
+          69140098,
+          43096270
+        ],
+        "hostSequence": 0,
+        "queries": [
+          {
+            "card": {
+              "alias": 69140098,
+              "attack": 1900,
+              "attribute": 1,
+              "baseAttack": 1900,
+              "baseDefense": 900,
+              "code": 69140098,
+              "counters": {},
+              "cover": 0,
+              "defense": 900,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": true,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 0,
+              "position": 0,
+              "race": {
+                "$bigint": "2"
+              },
+              "rank": 0,
+              "reason": 2097160,
+              "reasonCard": {
+                "controller": 0,
+                "location": 4,
+                "position": 1,
+                "sequence": 0
+              },
+              "rightScale": 0,
+              "status": 2048,
+              "targetCards": [],
+              "type": 17
+            },
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 0,
+              "sequence": 0
+            }
+          },
+          {
+            "card": {
+              "alias": 43096270,
+              "attack": 2000,
+              "attribute": 16,
+              "baseAttack": 2000,
+              "baseDefense": 100,
+              "code": 43096270,
+              "counters": {},
+              "cover": 0,
+              "defense": 100,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": true,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 1,
+              "race": {
+                "$bigint": "8192"
+              },
+              "rank": 0,
+              "reason": 2097160,
+              "reasonCard": {
+                "controller": 0,
+                "location": 4,
+                "position": 1,
+                "sequence": 0
+              },
+              "rightScale": 0,
+              "status": 2097152,
+              "targetCards": [],
+              "type": 17
+            },
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 1,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 2,
+              "sequence": 0
+            }
+          }
+        ]
+      },
+      "history": {
+        "initialSpecSha256": "9938c192ea3c2ed4b18644a4ac284f995965b144163245bc59dc059d528516dd",
+        "messageCount": 107,
+        "responseCount": 46,
+        "resumeTurnNumber": 3,
+        "resumeTurnPlayer": 0,
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "9f7ea7d69df9c8f85e054e1fefefd4da75f6859b718b10d307df64bfa1e5fe10"
+      },
+      "nativeReplayMatched": true,
+      "ownerPreservedForControlledRivalMaterial": true,
+      "productionRuntimeStillReportsLimitedCoverage": true,
+      "rawNativeQueryDetailsAvailable": true,
+      "reconstructedQuery": {
+        "hostCodes": [
+          43096270
+        ],
+        "hostSequence": 0,
+        "queries": [
+          {
+            "card": {
+              "alias": 43096270,
+              "attack": 2000,
+              "attribute": 16,
+              "baseAttack": 2000,
+              "baseDefense": 100,
+              "code": 43096270,
+              "counters": {},
+              "cover": 0,
+              "defense": 100,
+              "equipCard": null,
+              "isHidden": false,
+              "isPublic": true,
+              "leftScale": 0,
+              "level": 4,
+              "link": {
+                "marker": 0,
+                "rating": 0
+              },
+              "overlayCards": [],
+              "owner": 1,
+              "position": 0,
+              "race": {
+                "$bigint": "8192"
+              },
+              "rank": 0,
+              "reason": 2097160,
+              "reasonCard": {
+                "controller": 0,
+                "location": 4,
+                "position": 1,
+                "sequence": 0
+              },
+              "rightScale": 0,
+              "status": 2097152,
+              "targetCards": [],
+              "type": 17
+            },
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 0,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 1,
+              "sequence": 0
+            }
+          }
+        ]
+      },
+      "responseCount": 46,
+      "transcriptSha256": "786b878a2702ee66f8012a23bed18fe3339d8fd3f50f607cd9a707923a611a5e"
+    },
+    "upstream-e7-cost-control": {
+      "banishedCodes": [],
+      "graveCodes": [
+        2964201,
+        2964201,
+        3797883
+      ],
+      "history": {
+        "initialSpecSha256": "35ef511abc01f9d7cbd8b730a334ee726b9b9601ff679d859f3add340580b5c8",
+        "messageCount": 36,
+        "responseCount": 14,
+        "resumeTurnNumber": 1,
+        "resumeTurnPlayer": 0,
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "ac0d48d07d4b29198cb735996e5e5393492f75caa3dc08e1f69357c5217e5739"
+      },
+      "nativeReplayMatched": true,
+      "offeredTrooper": true,
+      "reconstructedQuery": null,
+      "redirect": false,
+      "responseCount": 14,
+      "shifterResolved": false,
+      "transcriptSha256": "66a060d675113767b8548b022da0c6c751c05669e69132de12451c40c736073c",
+      "trooperAttack": 1900
+    },
+    "upstream-e7-cost-redirected": {
+      "banishedCodes": [],
+      "graveCodes": [
+        91800273
+      ],
+      "history": {
+        "initialSpecSha256": "35ef511abc01f9d7cbd8b730a334ee726b9b9601ff679d859f3add340580b5c8",
+        "messageCount": 31,
+        "responseCount": 13,
+        "resumeTurnNumber": 1,
+        "resumeTurnPlayer": 0,
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "5e3738cb47134695c5fa965feaec35c350040abfd9976114391539332429a58a"
+      },
+      "nativeReplayMatched": true,
+      "offeredTrooper": false,
+      "reconstructedQuery": null,
+      "redirect": true,
+      "responseCount": 13,
+      "shifterResolved": true,
+      "transcriptSha256": "cd2536f6d3d2b0043e8b53053a9fa1755f26853994565bdb7e2366da26d9a384",
+      "trooperAttack": 400
+    },
+    "upstream-e7-xyz": {
+      "after": {
+        "hostCodes": [
+          43096270
+        ],
+        "hostSequence": 0,
+        "queries": [
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 0,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 1,
+              "sequence": 0
+            }
+          }
+        ]
+      },
+      "before": {
+        "hostCodes": [
+          69140098,
+          43096270
+        ],
+        "hostSequence": 0,
+        "queries": [
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 0,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 1,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 2,
+              "sequence": 0
+            }
+          }
+        ]
+      },
+      "history": {
+        "initialSpecSha256": "9938c192ea3c2ed4b18644a4ac284f995965b144163245bc59dc059d528516dd",
+        "messageCount": 107,
+        "responseCount": 46,
+        "resumeTurnNumber": 3,
+        "resumeTurnPlayer": 0,
+        "schema": "ygo-native-history-descriptor/v1",
+        "transcriptSha256": "f71cf003c95d1f862992c2b769feca2bf79674ca6d113b910d10ccd0c82ed3e8"
+      },
+      "nativeReplayMatched": true,
+      "ownerPreservedForControlledRivalMaterial": false,
+      "productionRuntimeStillReportsLimitedCoverage": true,
+      "rawNativeQueryDetailsAvailable": false,
+      "reconstructedQuery": {
+        "hostCodes": [
+          43096270
+        ],
+        "hostSequence": 0,
+        "queries": [
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 0,
+              "sequence": 0
+            }
+          },
+          {
+            "card": null,
+            "query": {
+              "controller": 0,
+              "flags": 67108863,
+              "location": 132,
+              "overlaySequence": 1,
+              "sequence": 0
+            }
+          }
+        ]
+      },
+      "responseCount": 46,
+      "transcriptSha256": "ca6d9a4bc7fb007e0ebdc1c5ce56c05f1fa185ca2144aaf3e87c8b9039785038"
+    }
+  },
+  "pass": true,
+  "physicalDeckCopiesPerPlayer": 40,
+  "productionCoreChanged": false,
+  "schema": "ygo-isolated-core-native-regressions/v1",
+  "setupPlacementsUsed": false,
+  "universalCertified": false,
+  "variants": [
+    {
+      "binding": {
+        "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+        "coreHash": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+        "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+        "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+        "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+        "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+      },
+      "name": "baseline-1e3",
+      "sdkReceiptSha256": "1332642bb853ed2d916a3113efc7657973987346482decf279da4367070cb27e"
+    },
+    {
+      "binding": {
+        "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+        "coreHash": "f32fc135db73fb77131e43c83627ff850a9de86b9a9fc5062f61906e6ba76c58",
+        "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+        "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+        "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+        "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+      },
+      "name": "upstream-e7",
+      "sdkReceiptSha256": "b54d30ecbbd95ba97b870f123c39ad9b7b5bf3bab23e1ebb582c1ad69450f1f2"
+    },
+    {
+      "binding": {
+        "cardDataHash": "2951205a7f6bd78965d0043a5968b127a8df1a066348f2df3366e03986eb7931",
+        "coreHash": "87abe7340065425a394dbc0c9548a7b1fd6ecec1c1d9cc3824620ed84d64333a",
+        "protocolVersion": "ocgcore-wasm/0.1.7-api11.0-local-patched",
+        "scriptsCommit": "9351f16e30d5eb55787a864dcbb91707b556624e",
+        "scriptsManifestHash": "56e68a844c5dbcedc9b9d172c336e8073022c657502c59c237a3f40ae6658916",
+        "sdkHash": "dab892cd2613081b0e4857f760c15bc177840fff5421c4a1a2ead4fd75924370"
+      },
+      "name": "e7-xyz-query-fix",
+      "sdkReceiptSha256": "7fb4ae1f8f3b5ac47d4e20a806630052d5b1d1c818bc17fca8615af895fda18d"
+    }
+  ]
+}

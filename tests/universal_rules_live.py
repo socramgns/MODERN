@@ -16,7 +16,10 @@ from urllib.parse import urlsplit,unquote
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-API='https://api.github.com/repos/socramgns/MODERN/git/ref/heads/actualizaciones/analizador-yugioh'
+LEGACY_BRANCH='actualizaciones/analizador-yugioh'
+CURRENT_BRANCH='actualizaciones/analizador-yugioh-core-87abe734-0d0851137cf2'
+FEED_BRANCHES=(LEGACY_BRANCH,CURRENT_BRANCH)
+API_PREFIX='https://api.github.com/repos/socramgns/MODERN/git/ref/heads/'
 
 
 def declared_scenarios():
@@ -39,8 +42,10 @@ def declared_scenarios():
     return declaration(70368879),declaration(14558127)
 
 
-def main(html,commit,sequence,report_path):
+def main(html,commit,sequence,report_path,feed_branch=LEGACY_BRANCH):
     if len(commit)!=40 or any(c not in '0123456789abcdef' for c in commit):raise ValueError('Invalid expected publication commit')
+    if feed_branch not in FEED_BRANCHES:raise ValueError('Unsupported real native feed branch')
+    api=API_PREFIX+feed_branch
     checks,errors,requests=[],[],[]
     done=False;installed=None;external_blocked=False;analysis={'scope':'DECLARED_FIRST_OWN_TURN_TCG_REGRESSION_SCENARIOS_ONLY','adversarialRobustnessProven':False,'universalCertified':False}
     def check(name,passed,detail=None):
@@ -54,7 +59,7 @@ def main(html,commit,sequence,report_path):
         def log_message(self,*_args):pass
     server=ThreadingHTTPServer(('127.0.0.1',0),Handler);threading.Thread(target=server.serve_forever,daemon=True).start()
     origin='http://127.0.0.1:'+str(server.server_port)
-    allowed={API,*['https://raw.githubusercontent.com/socramgns/MODERN/'+commit+'/native-rules/'+name for name in ['manifest.json','card-data.json.gz','scripts.json.gz','script-sources.json.gz']]}
+    allowed={api,*['https://raw.githubusercontent.com/socramgns/MODERN/'+commit+'/native-rules/'+name for name in ['manifest.json','card-data.json.gz','scripts.json.gz','script-sources.json.gz']]}
     def route_request(route):
         address=route.request.url
         if address.startswith(origin+'/'):route.continue_();return
@@ -138,13 +143,13 @@ def main(html,commit,sequence,report_path):
                 page.reload(wait_until='load');page.wait_for_function('window.YGOUniversalRulesUpdater')
                 restored=page.evaluate('async()=>{await YGOUniversalRulesUpdater.ready;return YGOUniversalRulesUpdater.status();}')
                 check('Installed production packet restores with all external requests blocked',restored['status']=='RULES_RESTORED' and restored['sequence']==sequence and len(requests)==before,restored)
-                check('Actual provider resources were fetched without response fixtures',API in requests and all(any(address.endswith('/'+name) for address in requests) for name in ['manifest.json','card-data.json.gz','scripts.json.gz','script-sources.json.gz']))
+                check('Actual provider resources were fetched without response fixtures',api in requests and all(any(address.endswith('/'+name) for address in requests) for name in ['manifest.json','card-data.json.gz','scripts.json.gz','script-sources.json.gz']))
                 check('No uncaught browser errors',not errors,errors)
                 context.close();done=True
             finally:browser.close()
     finally:
         server.shutdown();server.server_close()
-        report={'schema':'ygo-native-rules-live-browser/v1','pass':done and all(row['pass'] for row in checks),'checks':checks,'htmlSha256':hashlib.sha256(html.read_bytes()).hexdigest(),'publicationCommit':commit,'sequence':sequence,'providerResponsesMocked':False,'nativeEngineMocked':False,'tlsVerificationDisabled':False,'providerRequests':requests,'pageErrors':errors,'installation':installed,'postInstallationAnalysis':analysis,'deliveryMode':'LOCALHOST_HTML_AND_REAL_HTTPS_PROVIDER','fileModeVerified':False}
+        report={'schema':'ygo-native-rules-live-browser/v1','pass':done and all(row['pass'] for row in checks),'checks':checks,'htmlSha256':hashlib.sha256(html.read_bytes()).hexdigest(),'publicationCommit':commit,'sequence':sequence,'feedBranch':feed_branch,'providerApi':api,'providerResponsesMocked':False,'nativeEngineMocked':False,'tlsVerificationDisabled':False,'providerRequests':requests,'pageErrors':errors,'installation':installed,'postInstallationAnalysis':analysis,'deliveryMode':'LOCALHOST_HTML_AND_REAL_HTTPS_PROVIDER','fileModeVerified':False}
         report_path.parent.mkdir(parents=True,exist_ok=True);report_path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'pass':report['pass'],'checks':len(checks),'report':str(report_path)}))
 
@@ -154,5 +159,6 @@ if __name__=='__main__':
     parser.add_argument('--html',type=Path,default=ROOT/'dist/Analizador_YuGiOh_Desarrollo.html')
     parser.add_argument('--commit',required=True)
     parser.add_argument('--sequence',type=int,required=True)
+    parser.add_argument('--feed-branch',choices=FEED_BRANCHES,default=LEGACY_BRANCH)
     parser.add_argument('--report',type=Path,default=ROOT/'.cache/universal/rules-live-report.json')
-    args=parser.parse_args();main(args.html,args.commit,args.sequence,args.report)
+    args=parser.parse_args();main(args.html,args.commit,args.sequence,args.report,args.feed_branch)

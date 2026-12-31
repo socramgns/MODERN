@@ -8,8 +8,16 @@ const error=(code,detail)=>Object.assign(new Error(code+(detail?': '+String(deta
 const FORMATS=new Set(['tcg','tcgTraditional','ocg','ocgAE','ocgCN','master','duelLinksSpeed','duelLinksRush','rush','genesys','genesysOCG','speedDuel','goat','timeWizard']);
 const POOL_FORMATS=new Set(['tcg','tcgTraditional','ocg','master','duelLinksSpeed','duelLinksRush','rush','speedDuel','goat','timeWizard']);
 const channelKey=channel=>{if(typeof channel!=='string'||!(['catalogue','formats','application','settings','native-rules'].includes(channel)||channel.startsWith('formats:')&&FORMATS.has(channel.slice(8))||channel.startsWith('pools:')&&POOL_FORMATS.has(channel.slice(6))||channel.startsWith('dossiers:')&&POOL_FORMATS.has(channel.slice(9))))throw error('INVALID_UPDATE_CHANNEL');return channel;};
+// Only core-bound records get another physical key. Public channel names,
+// preferences, format declarations and the shared atomic transaction stay the
+// same. An older HTML continues to read its original unscoped records.
+const family=W.YGO_BUILD_MANIFEST?.nativeCompatibilityFamily??null;
+if(family!==null&&(typeof family!=='string'||!/^[a-f0-9]{64}$/.test(family)))throw error('INVALID_NATIVE_COMPATIBILITY_FAMILY');
+const storageKey=channel=>family&&['catalogue','native-rules'].includes(channel)?channel+'@native:'+family:channel;
+const logicalRecord=(value,channel)=>value?{...value,channel}:{channel,revision:0,current:null,previous:null,meta:{}};
+const storedRecord=value=>({...value,channel:storageKey(value.channel)});
 const metadata=value=>{if(!value||typeof value!=='object'||Array.isArray(value))throw error('INVALID_UPDATE_METADATA');return clone(value);};
-function status(){return{schema:'ygo-update-store/v1',database:NAME,available:!!database,durable:!!database,status:state,lastError};}
+function status(){return{schema:'ygo-update-store/v1',database:NAME,available:!!database,durable:!!database,status:state,lastError,...(family?{nativeCompatibilityFamily:family}:{})};}
 const ready=new Promise(resolve=>{
  if(!W.indexedDB){state='UNAVAILABLE';lastError='INDEXEDDB_UNAVAILABLE';resolve(status());return;}
  let request,timer,settled=false;
@@ -37,14 +45,14 @@ async function checked(value,label,issues){
  try{if(typeof value.sha256!=='string'||await digest(value.payload)!==value.sha256)throw error('UPDATE_SNAPSHOT_CORRUPT');return clone(value.payload);}
  catch(e){issues.push({slot:label,code:e.code||'UPDATE_SNAPSHOT_CORRUPT'});return null;}
 }
-async function transaction(channel,mode,change){
+async function transaction(channel,mode,change,legacyPreferenceRead=false){
  const db=await requireDB();
  return new Promise((resolve,reject)=>{
   let tx,result,failed=false;
   const fail=e=>{if(failed)return;failed=true;lastError=String(e?.message||e||'UPDATE_TRANSACTION_FAILED');reject(e instanceof Error?e:error('UPDATE_TRANSACTION_FAILED',lastError));};
   try{
-   tx=db.transaction(STORE,mode);const object=tx.objectStore(STORE),request=object.get(channel);
-   request.onsuccess=()=>{try{const old=request.result||{channel,revision:0,current:null,previous:null,meta:{}};result=change?change(old,object):old;}catch(e){try{tx.abort();}catch(_){}fail(e);}};
+   tx=db.transaction(STORE,mode);const object=tx.objectStore(STORE),request=object.get(legacyPreferenceRead?channel:storageKey(channel));
+   request.onsuccess=()=>{try{const old=logicalRecord(request.result,channel);result=change?change(old,{put:value=>object.put(storedRecord(value))}):old;}catch(e){try{tx.abort();}catch(_){}fail(e);}};
    request.onerror=()=>fail(error('UPDATE_READ_FAILED',request.error?.message));
    tx.oncomplete=()=>{if(!failed){lastError=null;resolve(clone(result));}};
    tx.onerror=()=>fail(error('UPDATE_TRANSACTION_FAILED',tx.error?.message));
@@ -54,6 +62,11 @@ async function transaction(channel,mode,change){
 }
 async function unpack(record){const issues=[];const current=await checked(record.current,'current',issues),previous=await checked(record.previous,'previous',issues);return{current,previous,meta:clone(record.meta||{}),revision:Number(record.revision)||0,issues};}
 async function load(channel){return unpack(await transaction(channelKey(channel),'readonly'));}
+async function legacyNativeAutomaticPreference(){
+ if(!family)return null;
+ const record=await transaction('native-rules','readonly',undefined,true);
+ return typeof record.meta?.automatic==='boolean'?record.meta.automatic:null;
+}
 // Compare-and-swap protects the verified history from writers in another tab.
 async function mutate(channel,make){
  channelKey(channel);
@@ -123,8 +136,8 @@ async function commitBatch(entries,options={}){
    const fail=e=>{if(failed)return;failed=true;lastError=String(e?.message||e);reject(e);};
    try{
     tx=db.transaction(STORE,'readwrite');const object=tx.objectStore(STORE);
-    keys.forEach((key,index)=>{const request=object.get(key);request.onerror=()=>fail(error('UPDATE_READ_FAILED',request.error?.message));request.onsuccess=()=>{
-     current[index]=request.result||{channel:key,revision:0,current:null,previous:null,meta:{}};
+    keys.forEach((key,index)=>{const request=object.get(storageKey(key));request.onerror=()=>fail(error('UPDATE_READ_FAILED',request.error?.message));request.onsuccess=()=>{
+     current[index]=logicalRecord(request.result,key);
      if(--remaining)return;
      if(expected&&current.some((record,i)=>(Number(record.revision)||0)!==expected[keys[i]])){
       fail(error('UPDATE_STORAGE_STALE_CONTEXT'));try{tx.abort();}catch(_){}return;
@@ -136,7 +149,7 @@ async function commitBatch(entries,options={}){
       // explicit null means no slot; default commits retain their old rotation.
       const previous=item.restorePrevious?item.initial:item.preservePrevious?(history.previous!==null?record.previous:item.initial):
        history.current!==null?record.current:item.initial&&!history.issues.some(issue=>issue.slot==='current')?item.initial:history.previous!==null?record.previous:item.initial;
-      next[i]={...record,revision:history.revision+1,current:item.saved,previous,meta:item.replaceMetadata?item.meta:{...record.meta,...item.meta}};object.put(next[i]);
+      next[i]={...record,revision:history.revision+1,current:item.saved,previous,meta:item.replaceMetadata?item.meta:{...record.meta,...item.meta}};object.put(storedRecord(next[i]));
      });
     };});
     tx.oncomplete=()=>{if(!failed){lastError=null;resolve(retry?null:next);}};
@@ -149,5 +162,5 @@ async function commitBatch(entries,options={}){
  }
  throw error('UPDATE_STORAGE_CONCURRENT_WRITE');
 }
-W.YGOUpdateStore=Object.freeze({ready,load,commit,commitBatch,rollback,setMeta,status});
+W.YGOUpdateStore=Object.freeze({ready,load,commit,commitBatch,rollback,setMeta,status,legacyNativeAutomaticPreference});
 })();

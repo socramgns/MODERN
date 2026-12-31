@@ -4,7 +4,7 @@
   "wrapperPackage": "ocgcore-wasm",
   "wrapperVersion": "0.1.7",
   "wrapperSourceCommit": "70003ac4ffc55c32f4061d405a926a693ee2cc6a",
-  "coreSourceCommit": "1e3bcfd95560eea7bddd00ef79a13b247d9a6585",
+  "coreSourceCommit": "e7f3e9b461c09c1aca63a291883bb33ac21d6f58",
   "coreApi": [
     11,
     0
@@ -13,7 +13,7 @@
   "coreLicense": "AGPL-3.0-or-later",
   "cardScriptsLicense": "AGPL-3.0-or-later",
   "applicationLicenseChanged": false,
-  "wasmSha256": "bb866e4a06c5607f0bb297df66c1500783e0e1469e8834d97f58e7a2505eda6c",
+  "wasmSha256": "87abe7340065425a394dbc0c9548a7b1fd6ecec1c1d9cc3824620ed84d64333a",
   "patches": [
     {
       "path": "sdk/src/index.ts",
@@ -48,7 +48,9 @@
     "Make duel destruction idempotent",
     "Resolve embedded browser IIFE WASM without external URL lookup",
     "Preserve native ownership of setcode pointers (wrapper cardReaderDone frees after native copy)",
-    "Strict native query TLV parsing, signed values, query type and counter fields"
+    "Strict native query TLV parsing, signed values, query type and counter fields",
+    "Core e7 corrects discard-deck-as-cost legality under banish redirection",
+    "Explicit local ocgapi overlay query mask fix preserves native material details and owners"
   ],
   "sdkArtifacts": {
     "sdk.node.mjs": {
@@ -64,7 +66,28 @@
     "wrapperSource": "cpp/wasm.cpp:84-88",
     "wrapperCommit": "70003ac4ffc55c32f4061d405a926a693ee2cc6a",
     "coreSource": "duel.cpp:148-154",
-    "coreCommit": "1e3bcfd95560eea7bddd00ef79a13b247d9a6585",
+    "coreCommit": "e7f3e9b461c09c1aca63a291883bb33ac21d6f58",
     "owner": "Wrapper cardReaderDone frees malloc buffer after native copies setcodes into per-duel card_data; pointers must not be cached"
+  },
+  "coreProfile": "core-profile.json",
+  "coreProfileSha256": "a1e7558f55c9da0393017f67cf47e5504bad939ce1f6aa66ce238f91827d5da9",
+  "wrapperPinnedCoreCommit": "1e3bcfd95560eea7bddd00ef79a13b247d9a6585",
+  "nativeCorePatches": [
+    {
+      "path": "patches/ocgapi-overlay-query.patch",
+      "target": "ocgapi.cpp",
+      "compiledInput": "cpp/ygo/ocgapi.cpp",
+      "sha256": "36e401383acd9cd1e0b4d267cacd722fed05b21ec77161b5c66e130daac3fda8",
+      "originalSha256": "df86a7de6a8b18ca1746ded40f86e560a2635816c3c35f2d3c2cd614a30f9f12",
+      "patchedSha256": "33826df7638883c5d5cb1dabfb231e007a2006362c94c2ad1c02545bc700c1f0",
+      "upstream": false
+    }
+  ],
+  "wasmProvenance": {
+    "kind": "LOCAL_REBUILD_WITH_EXPLICIT_CORE_OVERRIDE_AND_LOCAL_PATCH",
+    "buildReceipt": "native-build/selected-core-build.json",
+    "buildReceiptSha256": "b3e4bf1623e0c1704fe206ea2929c378a6636860f250c2cf2155461af3469803",
+    "originalPublishedNpmAttestationAppliesToSelectedWasm": false,
+    "baselineSyncWasmLoaderAndPatchedSdksReproducedBitForBit": true
   }
 }

@@ -1,0 +1,11 @@
+--- a/ocgapi.cpp
++++ b/ocgapi.cpp
+@@ -185,7 +185,7 @@
+ 	pduel->query_buffer.clear();
+ 	card* pcard = nullptr;
+ 	if(info.loc & LOCATION_OVERLAY) {
+-		auto olcard = pduel->game_field->get_field_card(info.con, (info.loc & LOCATION_OVERLAY), info.seq);
++		auto olcard = pduel->game_field->get_field_card(info.con, (info.loc & ~LOCATION_OVERLAY), info.seq);
+ 		if(olcard && olcard->xyz_materials.size() > info.overlay_seq) {
+ 			pcard = olcard->xyz_materials[info.overlay_seq];
+ 		}

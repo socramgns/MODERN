@@ -104,6 +104,126 @@ function secondFixture(mode) {
   return{R,stats};
 }
 
+// A fixed node budget exposes scheduling starvation without relying on host
+// speed. A rival pass and a summon share the first own action, but one leads
+// to many procedural siblings. Both real commands must receive work before
+// that wider branch is exhausted. This is a scheduler model, not native play.
+function rivalTurnFixture({beforeOwnPlay=false,perspective=0}={}) {
+  const stats={created:0,destroyed:0,replayed:0,warmupResponses:[]},R={...runtimeTools};
+  const rival=1-perspective,firstOwnTurn=perspective+1;
+  const rivalIdle=()=>({...idle(),player:rival,summons:[{code:69140098,controller:rival,location:2,sequence:0}]});
+  R.create=async options=>{
+    stats.created++;let stage=perspective===1?'warmup':'first-own',summoned=false,dead=false;
+    const transcript={schema:runtimeTools.schema,binding:options.binding,spec:R.encode(options.spec),responses:[],messages:[{type:40,player:0}],snapshots:[],lastStatus:'READY',coreVersion:[11,0],scriptRequests:[],cardRequests:[],logs:[]};
+    function ownAction(){return activate(perspective,1);}
+    function prompt(){
+      if(stage==='warmup')return{...rivalIdle(),player:0,summons:[{code:69140098,controller:0,location:2,sequence:0}]};
+      if(stage==='first-own')return beforeOwnPlay?{...idle(),player:perspective}:ownAction();
+      if(stage==='rival')return rivalIdle();
+      if(stage==='wide')return{type:14,player:perspective,options:Array.from({length:64},(_,index)=>100+index)};
+      if(stage==='own-action')return ownAction();
+      if(stage==='own-end')return{...idle(),player:perspective};
+      return{type:16,player:rival,forced:false,selects:[]};
+    }
+    function snap(status,pendingPrompt){
+      const turn=stage==='warmup'?{player:0,number:1}:stage==='first-own'?{player:perspective,number:firstOwnTurn}:stage==='rival'?{player:rival,number:firstOwnTurn+1}:stage==='terminal'?{player:rival,number:firstOwnTurn+3}:{player:perspective,number:firstOwnTurn+2};
+      const value={status,step:transcript.responses.length,turn,phase:4,pendingPrompt,field:{players:[{lp:8000},{lp:8000}]},zones:[
+        {controller:perspective,location:2,cards:[]},{controller:perspective,location:4,cards:[{code:10,position:1,attack:100}]},{controller:perspective,location:8,cards:[]},
+        {controller:rival,location:2,cards:summoned?[]:[{code:69140098,position:8}]},{controller:rival,location:4,cards:summoned?[{code:69140098,position:1,attack:1000}]:[]},{controller:rival,location:8,cards:[]}
+      ]};
+      transcript.snapshots.push(R.encode(value));transcript.lastStatus=status;return value;
+    }
+    snap('READY',null);
+    return{
+      async start(){return snap('WAITING',prompt());},
+      async respond(response){
+        transcript.responses.push(R.encode(response));
+        if(stage==='warmup'){
+          stats.warmupResponses.push(response);assert.deepEqual(response,{type:1,action:7,index:null});
+          stage='first-own';transcript.messages.push({type:40,player:perspective});
+        }else if(stage==='first-own'){
+          assert.deepEqual(response,beforeOwnPlay?{type:1,action:7,index:null}:{type:8,index:0});
+          stage='rival';transcript.messages.push({type:40,player:rival});
+        }else if(stage==='rival'){
+          assert([0,7].includes(response.action));summoned=response.action===0;
+          // Before any own play, reverse the wide branch: the summon has
+          // priority1 while the pass has priority0 under the old scheduler.
+          stage=(beforeOwnPlay?summoned:!summoned)?'wide':beforeOwnPlay?'own-action':'own-end';
+          transcript.messages.push({type:40,player:perspective});
+        }else if(stage==='wide')stage=beforeOwnPlay?'own-action':'own-end';
+        else if(stage==='own-action'){assert.deepEqual(response,{type:8,index:0});stage='own-end';}
+        else if(stage==='own-end'){
+          assert.deepEqual(response,{type:1,action:7,index:null});stage='terminal';transcript.messages.push({type:40,player:rival});
+        }else assert.fail('No response is allowed after the terminal observation');
+        return snap('WAITING',prompt());
+      },
+      getTranscript(){return structuredClone(transcript);},
+      async destroy(){if(!dead){dead=true;stats.destroyed++;}}
+    };
+  };
+  R.replay=async(options,saved)=>{
+    stats.replayed++;const instance=await R.create(options);
+    try{let snapshot=await instance.start();for(const response of saved.responses)snapshot=await instance.respond(R.decode(response));assert.deepEqual(instance.getTranscript(),saved);return{matches:true,snapshot,transcript:saved};}
+    finally{await instance.destroy();}
+  };
+  return{R,stats};
+}
+
+// Presentation contract only: the model deliberately leaves the same queried
+// terminal field after different explicit native declarations. The core, not
+// this model, determines their eventual effects in a real duel.
+function declarationFixture(sdk,mode='cards') {
+  const stats={created:0,destroyed:0,replayed:0};
+  const R={...runtimeTools};
+  R.create=async options=>{
+    stats.created++;let stage='activate',branch=0,firstName=null,dead=false;
+    const transcript={schema:runtimeTools.schema,binding:options.binding,spec:R.encode(options.spec),responses:[],messages:[],snapshots:[],lastStatus:'READY',coreVersion:[11,0],scriptRequests:[],cardRequests:[],logs:[]};
+    function prompt(){
+      if(stage==='activate')return activate(0,['placement','source','actor','number-value'].includes(mode)?2:1);
+      if(stage==='end')return idle();
+      if(stage==='terminal')return{type:16,player:1,forced:false,selects:[]};
+      const player=mode==='actor'?branch:0;
+      if(mode==='race')return{type:140,player,count:1,available:3n};
+      if(mode==='attribute')return{type:141,player,count:1,available:3};
+      if(mode==='number')return{type:143,player,options:[1n,2n]};
+      if(mode==='number-value')return{type:143,player,options:[branch===0?1n:2n]};
+      if(mode==='repeated-name')return{type:142,player,opcodes:[10n,sdk.OcgOpCode.ISCODE]};
+      if(stage==='declare-second')return{type:142,player,opcodes:[BigInt(firstName===10?20:10),sdk.OcgOpCode.ISCODE]};
+      return{type:142,player,opcodes:['placement','source','actor'].includes(mode)?[10n,sdk.OcgOpCode.ISCODE]:[1n,sdk.OcgOpCode.ISTYPE]};
+    }
+    function snap(status,pending){
+      const terminal=stage==='terminal',declaring=['declare','declare-second'].includes(stage);
+      const spell={code:43711255,position:1,sequence:mode==='placement'?branch:0};
+      const value={status,step:transcript.responses.length,turn:{player:terminal?1:0,number:terminal?2:1},phase:4,pendingPrompt:pending,
+        field:{players:[{lp:8000},{lp:8000}],chain:declaring?[{code:mode==='source'?43711255+branch:43711255,controller:0,description:0n,sequence:branch}]:[]},
+        zones:[{controller:0,location:2,cards:[]},{controller:0,location:4,cards:[]},{controller:0,location:8,cards:terminal?[spell]:[]}]};
+      transcript.snapshots.push(R.encode(value));transcript.lastStatus=status;return value;
+    }
+    snap('READY',null);
+    return{
+      async start(){return snap('WAITING',prompt());},
+      async respond(response){
+        transcript.responses.push(R.encode(response));
+        if(stage==='activate'){branch=response.index;stage='declare';}
+        else if(stage==='declare'){firstName=response.card;stage=['order','repeated-name'].includes(mode)?'declare-second':'end';}
+        else if(stage==='declare-second')stage='end';
+        else if(stage==='end'){assert.deepEqual(response,{type:1,action:7,index:null});stage='terminal';transcript.messages.push({type:40,player:1});}
+        else assert.fail('No response is allowed after the terminal observation');
+        return snap('WAITING',prompt());
+      },
+      getTranscript(){return structuredClone(transcript);},
+      async destroy(){if(!dead){dead=true;stats.destroyed++;}}
+    };
+  };
+  R.replay=async(options,saved)=>{
+    stats.replayed++;const instance=await R.create(options);
+    try{let snapshot=await instance.start();for(const response of saved.responses)snapshot=await instance.respond(R.decode(response));assert.deepEqual(instance.getTranscript(),saved);return{matches:true,snapshot,transcript:saved};}
+    finally{await instance.destroy();}
+  };
+  const cardDataMap=Object.fromEntries([10,20].map(code=>[code,{code,alias:0,type:1,attribute:1,race:'1',setcodes:[]}]));
+  return{R,stats,runtimeOptions:{binding,spec:initialSpec,cardDataMap,sdk}};
+}
+
 (async()=>{
   const f=fixture();
   const result=await search.search(request(),deps(f));
@@ -131,6 +251,69 @@ function secondFixture(mode) {
   assert.equal(grouped.stats.terminalCandidates,2,'Both hidden histories must still be explored');
   assert.equal(grouped.stats.presentationDuplicates,1);
   assert.equal(grouped.coverage.presentationDeduplication,'OBSERVED_TERMINAL_DISPLAY_ONLY_NOT_INTERNAL_STATE_EQUIVALENCE');
+  const sdk=await import('../src/vendor/ocgcore/sdk.node.mjs');
+  async function declarationResult(mode){
+    const model=declarationFixture(sdk,mode),result=await search.search(request({runtimeOptions:model.runtimeOptions,opponentPolicy:mode==='actor'?'explore-declared':'pass-optional',limits:{maxNodes:100,maxMs:10000,maxResponses:8,maxQueue:100,maxLines:5}}),deps(model));
+    assert.equal(result.pass,true,JSON.stringify(result));
+    assert.equal(result.stats.replayRejectedLines,0);
+    assert.equal(model.stats.created,model.stats.destroyed);
+    assert.equal(model.stats.replayed,result.lines.length);
+    assert(result.lines.every(line=>line.replay.pass));
+    assert.equal(result.coverage.stateDeduplication,'NONE_PREFIX_HISTORY_PRESERVED');
+    assert.equal(result.coverage.globalOptimalityProven,false);
+    return{model,result};
+  }
+  const declaredCards=await declarationResult('cards');
+  assert.equal(declaredCards.result.lines.length,2,'Distinct declared names must survive identical queried terminal fields');
+  assert.deepEqual(declaredCards.result.lines.map(line=>line.decisions.find(d=>d.promptType===142).response.card).sort((a,b)=>a-b),[10,20]);
+  assert.deepEqual(declaredCards.result.lines[0].snapshots.at(-1),declaredCards.result.lines[1].snapshots.at(-1));
+  assert.equal(declaredCards.result.stats.presentationDuplicates,0);
+  const forgedName=structuredClone(declaredCards.result.lines[0]);
+  const nameDecision=forgedName.decisions.find(d=>d.promptType===142);nameDecision.response.card=nameDecision.response.card===10?20:10;forgedName.actions=forgedName.decisions;
+  await assert.rejects(()=>search.replay(forgedName,{runtimeOptions:declaredCards.model.runtimeOptions},deps(declaredCards.model)),e=>e.code==='SEARCH_DECISIONS_MISMATCH');
+  const placedName=await declarationResult('placement');
+  assert.equal(placedName.result.stats.terminalCandidates,2);
+  assert.equal(placedName.result.lines.length,1,'The same declaration with placement-only variants remains grouped for display');
+  assert.equal(placedName.result.stats.presentationDuplicates,1);
+  const sourceName=await declarationResult('source');
+  assert.equal(sourceName.result.lines.length,2,'Declarations from different public effect sources remain distinguishable');
+  const actorName=await declarationResult('actor');
+  assert.equal(actorName.result.lines.length,2,'Identical declared names by different native players remain distinguishable');
+  const orderedNames=await declarationResult('order');
+  assert.equal(orderedNames.result.lines.length,2,'The ordered declaration history is retained rather than an unordered set of names');
+  assert.deepEqual(orderedNames.result.lines.map(line=>line.decisions.filter(d=>d.promptType===142).map(d=>d.response.card)).sort(),[[10,20],[20,10]]);
+  for(const mode of ['race','attribute','number']){
+    const declared=await declarationResult(mode);
+    assert.equal(declared.result.lines.length,2,'Different '+mode+' declarations are not silently collapsed by a queried field');
+  }
+  const numberValues=await declarationResult('number-value');
+  assert.equal(numberValues.result.lines.length,2,'The same ANNOUNCE_NUMBER option index with different actual values remains distinguishable');
+  assert(numberValues.result.lines.every(line=>line.decisions.find(d=>d.promptType===143).response.value===0));
+  const highName=structuredClone(declaredCards.result.lines.find(line=>line.decisions.some(d=>d.promptType===142&&d.response.card===20)));
+  highName.searchLimits.maxChoices=1;
+  assert.equal(decisions.enumerate(runtimeTools.decode(highName.decisions.find(d=>d.promptType===142).prompt),{...decisions.prepareAnnouncementOptions(declaredCards.model.runtimeOptions.cardDataMap,sdk),maxChoices:1}).choices[0].response.card,10);
+  assert.equal((await search.replay(highName,{runtimeOptions:declaredCards.model.runtimeOptions},deps(declaredCards.model))).pass,true,'Replay validates an actual name independently of a current enumeration cap');
+  const outsideFilter=structuredClone(placedName.result.lines[0]),outsideIndex=outsideFilter.decisions.findIndex(d=>d.promptType===142);
+  outsideFilter.decisions[outsideIndex].response.card=20;outsideFilter.transcript.responses[outsideIndex].card=20;outsideFilter.actions=outsideFilter.decisions;
+  await assert.rejects(()=>search.replay(outsideFilter,{runtimeOptions:placedName.model.runtimeOptions},deps(placedName.model)),e=>e.code==='SEARCH_DECISIONS_MISMATCH','Exact-name membership cannot bypass the native opcode filter');
+  const repeatedName=await declarationResult('repeated-name');
+  let memberships=0;
+  const rejectsSecond={...decisions,matchAnnouncement(...args){memberships++;return memberships===2?{pass:false,status:'ANNOUNCEMENT_CANDIDATE_REJECTED'}:decisions.matchAnnouncement(...args);}};
+  await assert.rejects(()=>search.replay(repeatedName.result.lines[0],{runtimeOptions:repeatedName.model.runtimeOptions},deps(repeatedName.model,{decisions:rejectsSecond})),e=>e.code==='SEARCH_DECISIONS_MISMATCH','A rejected declaration must not reuse the previous successful choice');
+  assert.equal(memberships,2);
+  const observedPriorities=[];
+  const priorityModel=declarationFixture(sdk),prioritySpec=structuredClone(initialSpec);
+  prioritySpec.players=[{initialHand:[20,10,20],remainingDeck:[40,30],extraDeck:[60,50]},{initialHand:[70,80,70],remainingDeck:[30,90,80],extraDeck:[100,50]}];
+  priorityModel.runtimeOptions={...priorityModel.runtimeOptions,spec:prioritySpec,cardDataMap:Object.fromEntries(Array.from({length:10},(_,i)=>{const code=(i+1)*10;return[code,{code,alias:0,type:1,attribute:1,race:'1',setcodes:[]}];}))};
+  const spyDecisions={...decisions,enumerate(prompt,options){if(prompt.type===142)observedPriorities.push(options.announcementPreferredCodes);return decisions.enumerate(prompt,options);}};
+  const priorityResult=await search.search(request({runtimeOptions:priorityModel.runtimeOptions,limits:{maxNodes:100,maxMs:10000,maxResponses:8,maxQueue:100,maxChoices:1,maxLines:5}}),deps(priorityModel,{decisions:spyDecisions}));
+  assert(priorityResult.pass,JSON.stringify(priorityResult));
+  assert.deepEqual(observedPriorities,[[70,80,10,20,30,90,40,50,100,60]],'Declared groups are deduplicated and internally sorted without using private Deck order');
+  assert.equal(priorityResult.lines[0].decisions.find(d=>d.promptType===142).response.card,70,'Declared identities precede unrelated lower native codes');
+  assert.equal(priorityResult.coverage.candidateEnumerationComplete,false,'A priority hint never converts truncation into completeness');
+  assert.equal(priorityResult.scope.announcementCandidatePriorityBasis,'DECLARED_PHYSICAL_CARD_CODES_WITHIN_NATIVE_UNIVERSE');
+  assert.equal(priorityResult.scope.announcementRankingIsConditionalHeuristic,true);
+  assert.equal(priorityResult.scope.bestDeclarationProven,false);
   const noPlay=fixture('no-play');
   const emptyPlays=await search.search(request(),deps(noPlay));
   assert.equal(emptyPlays.pass,false);
@@ -211,6 +394,31 @@ function secondFixture(mode) {
   assert.equal(explored.lines[0].decisions[1].response.index,0);
   assert.equal(explored.scope.conditionalOnOpponentChoices,true);
   assert.equal(explored.scope.adversarialRobustnessProven,false,'Enumerating scenarios is not minimax');
+
+  for(const mode of [{},{beforeOwnPlay:true},{perspective:1}]){
+    const model=rivalTurnFixture(mode),perspective=mode.perspective||0,rival=1-perspective;
+    const fair=await search.search(request({perspective,ownTurns:2,context:{...context,nativeOwnTurns:2},opponentPolicy:'explore-declared',limits:{maxNodes:24,maxMs:10000,maxResponses:8,maxQueue:200,maxChoices:128,maxWork:10000,maxLines:5}}),deps(model));
+    assert.equal(fair.pass,true,JSON.stringify(fair));
+    const rivalActions=fair.lines.map(line=>line.decisions.find(d=>d.player===rival&&d.promptType===11&&!d.warmupPolicyApplied)?.response.action).sort((a,b)=>a-b);
+    assert.deepEqual(rivalActions,[0,7],'A wide rival continuation must not starve the other real command within the same fixed node budget');
+    assert(fair.coverage.stopReasons.includes('max-nodes'));
+    assert.equal(fair.coverage.candidateEnumerationComplete,false);
+    assert.equal(fair.scope.conditionalOnOpponentChoices,true);
+    assert.equal(fair.scope.adversarialRobustnessProven,false);
+    assert.equal(fair.stats.replayRejectedLines,0);
+    assert(fair.lines.every(line=>line.replay.pass));
+    assert.equal(model.stats.created,model.stats.destroyed);
+    assert.equal(model.stats.replayed,fair.lines.length);
+    if(mode.beforeOwnPlay){
+      const summoned=fair.lines.find(line=>line.decisions.some(d=>d.player===rival&&d.promptType===11&&d.response.action===0));
+      assert(summoned.decisions.findIndex(d=>d.player===rival&&d.response.action===0)<summoned.decisions.findIndex(d=>d.player===perspective&&d.promptType===16&&d.response.index===0),'Rival command buckets also apply before the first meaningful own play');
+    }
+    if(perspective===1){
+      assert(model.stats.warmupResponses.length>0);
+      assert(model.stats.warmupResponses.every(response=>response.action===7));
+      assert(fair.lines.every(line=>line.decisions[0].warmupPolicyApplied===true&&line.decisions[0].response.action===7),'The first-turn warmup remains a declared pass, not a rival command branch');
+    }
+  }
 
   const limited=await search.search(request({limits:{maxNodes:1,maxMs:1000}}),deps(f));
   assert.equal(limited.pass,false);assert(limited.coverage.stopReasons.includes('max-nodes'));

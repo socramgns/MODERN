@@ -368,13 +368,28 @@
             var host = cards[sequence];
             if (!host || !Array.isArray(host.overlayCards)) continue;
             for (var overlaySequence = 0; overlaySequence < host.overlayCards.length; overlaySequence++) {
-              materials.push({ controller: controller, hostSequence: sequence, overlaySequence: overlaySequence, code: host.overlayCards[overlaySequence], nativeDetailsAvailable: false });
+              var expectedCode = host.overlayCards[overlaySequence];
+              var entry = { controller: controller, hostSequence: sequence, overlaySequence: overlaySequence, code: expectedCode, nativeDetailsAvailable: false };
+              // Older compatible adapters may expose only ordered host codes.
+              // Never infer the material's owner from its current controller.
+              if (typeof this._core.duelQuery === 'function') {
+                var detail = await this._call('duelQuery', this._handle, { flags: 0x3ffffff, controller: controller, location: 4 | 128, sequence: sequence, overlaySequence: overlaySequence });
+                if (detail !== null && detail !== undefined) {
+                  if (!detail || typeof detail !== 'object' || Array.isArray(detail) || detail.code !== expectedCode || (detail.owner !== 0 && detail.owner !== 1)) fail('QUERY_FAILURE', 'Native material details disagree with the ordered host or omit its owner', { controller: controller, hostSequence: sequence, overlaySequence: overlaySequence, expectedCode: expectedCode });
+                  entry.nativeDetailsAvailable = true;
+                  entry.owner = detail.owner;
+                  entry.card = clone(detail);
+                }
+              }
+              materials.push(entry);
             }
           }
         }
       }
     }
-    var snapshot = { status: status, step: this._step, field: clone(field), zones: zones, materials: materials, queryCoverage: { storageLocations: 7, fieldAndPendulum: 'SZONE_SLOTS', overlay: 'ORDERED_HOST_CODES_ONLY', materialDetailsAvailable: false, completeInternalState: false }, messages: clone(messages), pendingPrompt: clone(this._pending), turn: clone(this._turn), phase: this._phase };
+    var detailedCount = materials.filter(function (material) { return material.nativeDetailsAvailable; }).length;
+    var completeMaterials = materials.length > 0 && detailedCount === materials.length;
+    var snapshot = { status: status, step: this._step, field: clone(field), zones: zones, materials: materials, queryCoverage: { storageLocations: 7, fieldAndPendulum: 'SZONE_SLOTS', overlay: completeMaterials ? 'NATIVE_MATERIAL_DETAILS' : detailedCount ? 'PARTIAL_NATIVE_MATERIAL_DETAILS' : 'ORDERED_HOST_CODES_ONLY', materialDetailsAvailable: completeMaterials, completeInternalState: false }, messages: clone(messages), pendingPrompt: clone(this._pending), turn: clone(this._turn), phase: this._phase };
     this._last = snapshot;
     this._transcript.lastStatus = status;
     this._transcript.snapshots.push(clone(snapshot));

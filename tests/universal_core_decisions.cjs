@@ -248,7 +248,7 @@ async function test(name, run) {
 
   await test('Malformed full metadata clears every previously generated announcement candidate', async () => {
     const sdk = await announcementSDK(), input = prompt(142, { opcodes: [1n, sdk.OcgOpCode.ISTYPE] });
-    for (const extra of [{ race: -1n }, { race: 1n << 64n }, { race: Number.MAX_SAFE_INTEGER + 1 }, { type: 0 }, { alias: undefined }, { attribute: 0x100000000 }, { setcodes: [65536] }]) {
+    for (const extra of [{ race: -1n }, { race: 1n << 64n }, { race: Number.MAX_SAFE_INTEGER + 1 }, { type: 0 }, { alias: undefined }, { attribute: 0x100000000 }, { setcodes: [65536] }, { setcodes: [0,66] }]) {
       const result = decisions.enumerate(input, { cardPool: [nativeCard(10), nativeCard(20, extra)], cardPoolComplete: true, sdk });
       assert.equal(result.unsupportedPrompt.reason, 'announce-card-invalid-metadata');assert.deepEqual(result.choices, []);assert.equal(result.complete, false);
     }
@@ -272,6 +272,55 @@ async function test(name, run) {
       let calls = 0;const failing = { ...sdk, cardMatchesOpcode(card, opcodes) { calls++;return calls === 1 ? sdk.cardMatchesOpcode(card, opcodes) : replacement(); } };
       const result = decisions.enumerate(input, announcementOptions(records, failing));assert.equal(calls, 2);assert(result.unsupportedPrompt);assert.deepEqual(result.choices, []);assert.equal(result.complete, false);
     }
+  });
+
+  await test('Fixed announcement membership validates a high code without claiming full enumeration', async () => {
+    const sdk = await announcementSDK(), input = prompt(142, { opcodes: [7n,sdk.OcgOpCode.ISTYPE] });
+    const records = Array.from({ length:300 }, (_,i)=>nativeCard(i+1));records.push(nativeCard(90000000));
+    const options = { ...announcementOptions(records,sdk),maxChoices:1,maxWork:1 };
+    assert.equal(decisions.enumerate(input,options).complete,false);
+    const member=decisions.matchAnnouncement(input,{type:18,card:90000000},options);
+    assert.equal(member.pass,true);assert.equal(member.status,'ANNOUNCEMENT_CANDIDATE_MATCHED');
+    assert.deepEqual(member.choice.response,{type:18,card:90000000});
+    assert.equal(member.legalValidated,false);assert.equal(member.requiresNativeValidation,true);
+    assert.equal(Object.hasOwn(member,'complete'),false);assert.equal(Object.hasOwn(member,'candidateComplete'),false);
+    assert.deepEqual(member.choice.selectionRefs,[{source:'cardPool',code:90000000}]);
+  });
+
+  await test('Fixed membership rejects absent names, forbidden filters and malformed responses', async () => {
+    const sdk=await announcementSDK(), input=prompt(142,{opcodes:[1n,sdk.OcgOpCode.ISTYPE]});
+    const options=announcementOptions([nativeCard(10),nativeCard(20,{type:2})],sdk);
+    for(const response of [{type:18,card:999},{type:18,card:20},{type:18,card:0},{type:18,card:'10'},{type:19,card:10},{type:18,card:10,extra:true}]){
+      const result=decisions.matchAnnouncement(input,response,options);assert.equal(result.pass,false);assert.equal(result.choice,undefined);
+    }
+    assert.equal(decisions.matchAnnouncement(input,{type:18,card:10},{...options,maxWork:0}).pass,false);
+    assert.equal(decisions.matchAnnouncement(prompt(143,{options:[1n]}),{type:18,card:10},options).pass,false);
+  });
+
+  await test('Fixed membership shares metadata and opcode parity guards with enumeration', async () => {
+    const sdk=await announcementSDK(), input=prompt(142,{opcodes:[1n,sdk.OcgOpCode.ISTYPE]});
+    for(const change of [{setcodes:[0,66]},{race:1n<<64n},{type:0},{alias:undefined}]){
+      const result=decisions.matchAnnouncement(input,{type:18,card:10},announcementOptions([nativeCard(10,change)],sdk));
+      assert.equal(result.pass,false);assert.equal(result.unsupportedPrompt.reason,'announce-card-invalid-metadata');
+    }
+    const options=announcementOptions([nativeCard(10)],sdk);
+    const unknown=decisions.matchAnnouncement(prompt(142,{opcodes:[1n,1n,sdk.OcgOpCode.ADD]}),{type:18,card:10},options);
+    assert.equal(unknown.pass,false);assert.equal(unknown.unsupportedPrompt.reason,'announce-card-opcode-parity-unproven');
+    const conflicting={cardPool:[nativeCard(10),nativeCard(10,{alias:20})],sdk};
+    assert.equal(decisions.matchAnnouncement(input,{type:18,card:10},conflicting).unsupportedPrompt.reason,'announce-card-conflicting-metadata');
+    assert.equal(decisions.matchAnnouncement(input,{type:18,card:10},{...options,cardPoolComplete:false}).pass,true);
+  });
+
+  await test('Explicit announcement priorities retain all candidates and honest truncation', async () => {
+    const sdk=await announcementSDK(), input=prompt(142,{opcodes:[1n,sdk.OcgOpCode.ISTYPE]});
+    const options=announcementOptions([nativeCard(10),nativeCard(20,{type:2}),nativeCard(30),nativeCard(90000000)],sdk);
+    const preferred={...options,announcementPreferredCodes:[20,90000000,90000000,999,30]};
+    assert.deepEqual(responses(decisions.enumerate(input,preferred)).map(r=>r.card),[90000000,30,10]);
+    const bounded=decisions.enumerate(input,{...preferred,maxChoices:1});
+    assert.deepEqual(responses(bounded),[{type:18,card:90000000}]);assert.equal(bounded.complete,false);assert(bounded.stopReasons.includes('max-choices'));
+    assert.equal(decisions.enumerate(input,{...preferred,maxWork:1}).work,1);
+    assert.equal(decisions.enumerate(input,{...preferred,maxWork:1}).complete,false);
+    for(const value of ['10',[0],[1.5],['10']])assert.equal(decisions.enumerate(input,{...options,announcementPreferredCodes:value}).unsupportedPrompt.reason,'announce-card-invalid-priority');
   });
 
   await test('Rock paper scissors enumerates three decisions without choosing a random result', () => {

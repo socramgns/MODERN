@@ -52,7 +52,8 @@ def build(base, packs, output, source_archive=None, feed_reference=None):
         raw = (packs / name).read_bytes()
         if len(raw) != record['bytes'] or digest(raw) != record['sha256']:
             raise ValueError('Asset mismatch: ' + name)
-    receipt = json.loads((ROOT / 'src/vendor/ocgcore/source-receipt.json').read_bytes())
+    receipt_bytes = (ROOT / 'src/vendor/ocgcore/source-receipt.json').read_bytes()
+    receipt = json.loads(receipt_bytes)
     wasm = (ROOT / 'src/vendor/ocgcore/core.sync.wasm').read_bytes()
     if digest(wasm) != receipt['wasmSha256']:
         raise ValueError('Native core binary changed without review')
@@ -66,6 +67,15 @@ def build(base, packs, output, source_archive=None, feed_reference=None):
                'scriptsManifestHash': manifest['scriptsManifestHash'],
                'cardDataHash': manifest['cardDataHash'],
                'protocolVersion': 'ocgcore-wasm/0.1.7-api11.0-local-patched'}
+    profile_spec = importlib.util.spec_from_file_location('ygo_native_core_profile', ROOT / 'tools/native_core_profile.py')
+    profile_api = importlib.util.module_from_spec(profile_spec)
+    profile_spec.loader.exec_module(profile_api)
+    profile_path = ROOT / 'src/vendor/ocgcore/core-profile.json'
+    selection = profile_api.load(ROOT, profile_path if profile_path.is_file() else None)
+    if selection['binding'] != {key: binding[key] for key in ['coreHash', 'sdkHash', 'protocolVersion']}:
+        raise ValueError('Core profile and packaged binding differ')
+    if selection['explicitProfile'] and receipt.get('coreProfileSha256') != selection['profileSha256']:
+        raise ValueError('Core profile changed without updating its source receipt')
     archive = source_archive.read_bytes() if source_archive else None
     if archive:
         source_receipt = json.loads((source_archive.parent / 'corresponding-source-manifest.json').read_bytes())
@@ -80,7 +90,16 @@ def build(base, packs, output, source_archive=None, feed_reference=None):
             entry = source_entries.get('integration/' + name)
             if not entry or entry['sha256'] != digest((ROOT / name).read_bytes()):
                 raise ValueError('Corresponding integration source is stale: ' + name)
-    feed_path = feed_reference.resolve() if feed_reference else ROOT / 'docs/universal-validation/native-feed-build-reference-378.json'
+        metadata = {'patched-sdk/source-receipt.json': digest(receipt_bytes),
+                    'integration/tools/native_core_profile.py': digest((ROOT / 'tools/native_core_profile.py').read_bytes())}
+        if selection['explicitProfile']:
+            metadata['native-profile/core-profile.json'] = selection['profileSha256']
+        for name, expected_hash in metadata.items():
+            if source_entries.get(name, {}).get('sha256') != expected_hash:
+                raise ValueError('Corresponding metadata source is stale: ' + name)
+        if source_receipt['manifest'].get('nativeBinary', {}).get('sha256') != binding['coreHash']:
+            raise ValueError('Corresponding native binary identity is stale')
+    feed_path = feed_reference.resolve() if feed_reference else ROOT / 'docs/universal-validation/native-feed-build-reference-379.json'
     if feed_reference and (not feed_path.is_relative_to(ROOT) or feed_reference.is_symlink() or not feed_path.is_file()):
         raise ValueError('Feed reference must be an explicit regular repository evidence file')
     if not feed_path.is_file():
@@ -92,9 +111,12 @@ def build(base, packs, output, source_archive=None, feed_reference=None):
                          and feed.get('applicationFilesPreserved') is True
                          and re.fullmatch(r'[a-f0-9]{40}', feed.get('commit', ''))
                          and feed.get('binding', {}).get('coreHash') == binding['coreHash']
-                         and feed.get('binding', {}).get('sdkHash') == binding['sdkHash'])
+                         and feed.get('binding', {}).get('sdkHash') == binding['sdkHash']
+                         and (not selection['explicitProfile'] or feed.get('branch') == selection['branch']))
     identity = {'baseHtmlSha256': BASE_SHA, 'sources': source_hashes,
                 'assetsManifestSha256': digest(manifest_bytes), 'binding': binding,
+                'coreProfileSha256': selection['profileSha256'],
+                'nativeSourceReceiptSha256': digest(receipt_bytes),
                 'nativeFeedEvidenceSha256': digest(feed_path.read_bytes()) if feed else None,
                 'builderSha256': digest(Path(__file__).read_bytes()),
                 'correspondingSourceSha256': digest(archive) if archive else None}
@@ -125,16 +147,23 @@ def build(base, packs, output, source_archive=None, feed_reference=None):
                    'nativeRulesFeedEvidenceAtBuild': str(feed_path.relative_to(ROOT)) if feed else None,
                    'nativeRulesScheduledRunVerified': bool(feed_verified and feed.get('githubScheduledRunVerified') is True and any(row.get('event') == 'schedule' and row.get('conclusion') == 'success' for row in feed.get('runs', []))), 'officialPoolVerified': False,
                    'notices': notices, 'correspondingSourceIncluded': archive is not None}
+    if selection['explicitProfile']:
+        development.update({'nativeCompatibilityFamily': selection['nativeCompatibilityFamily'],
+                            'nativeRulesUpdateBranch': selection['branch'],
+                            'nativeCoreProfile': str(profile_path.relative_to(ROOT))})
     html = base_bytes.decode()
     pattern = r'window\.YGO_BUILD_MANIFEST=(.*?);\nwindow\.YGO_CATALOG_MANIFEST='
     match = re.search(pattern, html)
     if not match:
         raise ValueError('Stable manifest marker not found')
     active_manifest = json.loads(match.group(1))
-    active_manifest.update({'revision': '2026.12-stable.37.8', 'buildId': build_id,
+    active_manifest.update({'revision': '2026.12-stable.37.9', 'buildId': build_id,
                             'development': True, 'baseRevision': '2026.12-stable.37',
                             'version': 'Alpha 1263 · motor general en desarrollo'})
-    active_manifest['scope'].update({'search': 'NATIVE_OPCODE_FILTERED_CARD_DECLARATIONS_DEVELOPMENT', 'universalCertified': False})
+    if selection['explicitProfile']:
+        active_manifest.update({'nativeCompatibilityFamily': selection['nativeCompatibilityFamily'],
+                                'nativeRulesUpdateBranch': selection['branch']})
+    active_manifest['scope'].update({'search': 'NATIVE_OBSERVABLE_DECLARATIONS_AND_DECLARATION_DIVERSITY_DEVELOPMENT', 'universalCertified': False})
     html = html[:match.start(1)] + js_json(active_manifest) + html[match.end(1):]
     for name in REPLACEMENTS:
         replacement_pattern = r'<script data-ygo-stable-module="' + re.escape(Path(name).stem) + r'">\n.*?\n</script>'

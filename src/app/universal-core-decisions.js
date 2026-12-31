@@ -108,7 +108,7 @@
     card.race = race;
     if (!Array.isArray(value.setcodes)) announcementFailure('announce-card-invalid-metadata', 'card.setcodes must be an array');
     card.setcodes = Array.from(new Set(value.setcodes.map(function (value) {
-      if (!Number.isSafeInteger(value) || value < 0 || value > 0xffff) announcementFailure('announce-card-invalid-metadata', 'card.setcodes must contain uint16 values');
+      if (!Number.isSafeInteger(value) || value < 1 || value > 0xffff) announcementFailure('announce-card-invalid-metadata', 'card.setcodes must contain nonzero uint16 values');
       return value;
     }))).sort(function (a,b) { return a-b; });
     Object.freeze(card.setcodes);return Object.freeze(card);
@@ -167,8 +167,69 @@
     }
     // Identifier sorting does not evaluate the predicates. Each inspected row
     // below is charged to maxWork, including rows rejected by the filter.
-    rows.sort(function (a,b) { return Number(a.card && a.card.code) - Number(b.card && b.card.code); });
+    var priorities = new Map(), preferred = options.announcementPreferredCodes;
+    if (preferred !== undefined) {
+      if (!Array.isArray(preferred) || preferred.length > 100000) announcementFailure('announce-card-invalid-priority', 'Priorities must be an explicit bounded array of native codes');
+      preferred.forEach(function (code) {
+        if (!Number.isSafeInteger(code) || code < 1 || code > 0xffffffff) announcementFailure('announce-card-invalid-priority', 'Priority codes must be exact positive uint32 values');
+        if (!priorities.has(code)) priorities.set(code, priorities.size);
+      });
+    }
+    rows.sort(function (a,b) {
+      var x=Number(a.card&&a.card.code),y=Number(b.card&&b.card.code);
+      var xp=priorities.has(x)?priorities.get(x):Infinity,yp=priorities.has(y)?priorities.get(y):Infinity;
+      return xp===yp?x-y:xp-yp;
+    });
     return { rows: rows, sdk: sdk };
+  }
+
+  function announcementMetadataKey(card) {
+    return JSON.stringify([card.code,card.alias,card.type,card.attribute,String(card.race),card.setcodes]);
+  }
+  function announcementChoice(prompt, code) {
+    return { response:{type:R.ANNOUNCE_CARD,card:code},label:'Announce card '+code,
+      player:prompt.player,selectionRefs:[{source:'cardPool',code:code}],legalValidated:false,candidateOnly:true };
+  }
+  /** Check one fixed declaration. This does not enumerate, rank, or certify
+   * completeness of the name universe. The caller still needs native acceptance
+   * and a fresh replay. Choice caps do not invalidate a fixed recorded response. */
+  function matchAnnouncement(prompt, response, options) {
+    options=options||{};
+    var base={pass:false,legalValidated:false,requiresNativeValidation:true};
+    try {
+      if (!prompt || prompt.type!==M.ANNOUNCE_CARD || ![0,1].includes(prompt.player) || !Array.isArray(prompt.opcodes)) announcementFailure('announce-card-invalid-prompt','An actual native card-declaration prompt is required');
+      if (!response || typeof response!=='object' || Array.isArray(response) || Object.keys(response).sort().join(',')!=='card,type' || response.type!==R.ANNOUNCE_CARD || !Number.isSafeInteger(response.card) || response.card<1 || response.card>0xffffffff) announcementFailure('announce-card-invalid-response','A fixed exact card response is required');
+      if (limitOption(options,'maxWork',100000)<1) return Object.assign(base,{status:'ANNOUNCEMENT_MEMBERSHIP_BUDGET_EXHAUSTED'});
+      var code=response.card,context=options.announcementContext,records=[],sdk;
+      if(context!==undefined) {
+        if(!context||typeof context!=='object'||Array.isArray(context)) announcementFailure('announce-card-needs-catalogue','Invalid announcement context');
+        var map=context.cardDataMap;sdk=context.sdk;
+        if(map instanceof Map) {
+          if(map.has(code))records.push({key:code,card:map.get(code)});
+          if(map.has(String(code)))records.push({key:String(code),card:map.get(String(code))});
+        } else if(map&&typeof map==='object'&&!Array.isArray(map)) {
+          if(Object.prototype.hasOwnProperty.call(map,String(code)))records.push({key:String(code),card:map[String(code)]});
+        } else announcementFailure('announce-card-needs-catalogue','A native card-data map is required');
+      } else {
+        if(!Array.isArray(options.cardPool))announcementFailure('announce-card-needs-catalogue','Full native card records are required');
+        records=options.cardPool.filter(function(card){return Number(card&&card.code)===code;}).map(function(card){return{key:null,card:card};});sdk=options.sdk;
+      }
+      var program=announcementProgram(prompt.opcodes,sdk);
+      if(!records.length)return Object.assign(base,{status:'ANNOUNCEMENT_NOT_IN_CATALOGUE'});
+      var declared,signature;
+      records.forEach(function(row){
+        var card=announcementCard(row.card),key=announcementMetadataKey(card);
+        if(card.code!==code||row.key!==null&&Number(row.key)!==card.code)announcementFailure('announce-card-invalid-metadata','Card-map key must match its exact native code');
+        if(signature!==undefined&&signature!==key)announcementFailure('announce-card-conflicting-metadata',String(code));
+        declared=card;signature=key;
+      });
+      var matches=program.empty?false:sdk.cardMatchesOpcode(declared,prompt.opcodes);
+      if(typeof matches!=='boolean')announcementFailure('announce-card-predicate-result-invalid','The SDK predicate must return boolean');
+      if(!matches)return Object.assign(base,{status:'ANNOUNCEMENT_CANDIDATE_REJECTED'});
+      return Object.assign(base,{pass:true,status:'ANNOUNCEMENT_CANDIDATE_MATCHED',choice:announcementChoice(prompt,code)});
+    } catch(error) {
+      return Object.assign(base,{status:'ANNOUNCEMENT_MEMBERSHIP_UNSUPPORTED',unsupportedPrompt:{type:prompt&&prompt.type,reason:error.announcementCode||'announce-card-predicate-failed',detail:String(error.message||error)}});
+    }
   }
 
   /**
@@ -486,7 +547,7 @@
             for (i = 0; i < announcement.rows.length && tick(); i++) {
               var row = announcement.rows[i], declared = announcementCard(row.card);
               if (row.key !== null && (!(typeof row.key === 'number' || typeof row.key === 'string' && /^\d+$/.test(row.key)) || Number(row.key) !== declared.code)) announcementFailure('announce-card-invalid-metadata', 'Card-map key must match its exact native code');
-              var metadataKey = JSON.stringify([declared.code,declared.alias,declared.type,declared.attribute,String(declared.race),declared.setcodes]);
+              var metadataKey = announcementMetadataKey(declared);
               if (seenCodes.has(declared.code)) {
                 if (seenCodes.get(declared.code) !== metadataKey) announcementFailure('announce-card-conflicting-metadata', String(declared.code));
                 continue;
@@ -513,6 +574,6 @@
     }
   }
 
-  return Object.freeze({ enumerate: enumerate, prepareAnnouncementOptions: prepareAnnouncementOptions, constants: constants,
-    protocol: 'ocgcore-wasm/0.1.7', version: '1.1.0' });
+  return Object.freeze({ enumerate: enumerate, matchAnnouncement: matchAnnouncement, prepareAnnouncementOptions: prepareAnnouncementOptions, constants: constants,
+    protocol: 'ocgcore-wasm/0.1.7', version: '1.2.0' });
 });

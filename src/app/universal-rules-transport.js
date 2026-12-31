@@ -2,7 +2,10 @@
  * newer JavaScript or WASM can only arrive through a new reviewed HTML. */
 (function(root,factory){'use strict';const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.YGOUniversalRulesTransport=api;})(typeof globalThis==='object'?globalThis:this,function(W){
  'use strict';
- const API='https://api.github.com/repos/socramgns/MODERN/git/ref/heads/actualizaciones/analizador-yugioh',PREFIX='https://raw.githubusercontent.com/socramgns/MODERN/';
+ const LEGACY_BRANCH='actualizaciones/analizador-yugioh',CORE_BRANCH='actualizaciones/analizador-yugioh-core-87abe734-0d0851137cf2';
+ const BRANCH=W.YGO_BUILD_MANIFEST?.nativeRulesUpdateBranch??LEGACY_BRANCH;
+ if(![LEGACY_BRANCH,CORE_BRANCH].includes(BRANCH))throw Object.assign(new Error('RULES_UNSUPPORTED_CHANNEL'),{code:'RULES_UNSUPPORTED_CHANNEL'});
+ const API='https://api.github.com/repos/socramgns/MODERN/git/ref/heads/'+BRANCH,PREFIX='https://raw.githubusercontent.com/socramgns/MODERN/';
  const fail=(code)=>{throw Object.assign(new Error(code),{code});};
  const V=()=>W.YGOUniversalRulesValidation || (typeof require==='function'?require('./universal-rules-validation.js'):null);
  const copy=x=>structuredClone(x);
@@ -50,5 +53,5 @@
   if(options.signal?.aborted)fail('CANCELLED');
   return{schema:'ygo-native-rules-packet/v1',release,files,source:{repository:'socramgns/MODERN',commit:saved.commit,immutable:true},autoInstalled:false};
  }
- return Object.freeze({check,download,api:API});
+ return Object.freeze({check,download,api:API,branch:BRANCH});
 });

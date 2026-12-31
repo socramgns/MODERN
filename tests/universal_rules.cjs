@@ -311,6 +311,26 @@ function environment(initial = {}) {
     assert((await first.configure({ automatic: false })).pass); assert.equal(env.state.record.current, null); assert.equal(env.state.record.previous, null);
     first.close(); const second = env.create(); await second.ready; assert.equal(second.status().automatic, false); second.close();
   });
+  await test('A fresh core family inherits only automatic=false and never a legacy payload or sequence floor', async () => {
+    const env=environment();let reads=0;env.store.legacyNativeAutomaticPreference=async()=>{reads++;return false;};
+    const updater=env.create();await updater.ready;
+    assert.equal(reads,1);assert.equal(updater.status().automatic,false);assert.equal(updater.status().highWaterSequence,0);
+    assert.equal(env.state.record.current,null);assert.equal(env.state.record.previous,null);assert.deepEqual(env.state.record.meta,{automatic:false});
+    let requests=0;const result=await updater.check({automaticRun:true,install:true,fetch:async()=>{requests++;throw Error('Disabled inherited preference fetched');}});
+    assert.equal(result.status,'RULES_AUTOMATIC_DISABLED');assert.equal(requests,0);updater.close();
+  });
+  await test('A concurrent or explicit new-family preference wins over legacy inheritance', async () => {
+    const explicit=environment({meta:{automatic:true,highWaterSequence:2}});explicit.store.legacyNativeAutomaticPreference=async()=>{throw Error('Explicit preference must not be replaced');};
+    const first=explicit.create();await first.ready;assert.equal(first.status().automatic,true);assert.equal(first.status().highWaterSequence,2);first.close();
+    const raced=environment();let reads=0;raced.store.legacyNativeAutomaticPreference=async()=>{reads++;raced.state.record.revision++;raced.state.record.meta.automatic=true;return false;};
+    const second=raced.create();await second.ready;assert.equal(reads,1);assert.equal(second.status().automatic,true);assert.equal(raced.state.record.meta.automatic,true);assert.equal(raced.state.record.current,null);second.close();
+  });
+  await test('Unreadable inherited preference keeps automatic updates disabled and preserves the embedded pair', async () => {
+    const env=environment();env.store.legacyNativeAutomaticPreference=async()=>{throw error('UPDATE_READ_FAILED');};
+    const updater=env.create();await updater.ready;assert.equal(updater.status().status,'RULES_RESTORE_FAILED_EMBEDDED_PRESERVED');assert.equal(updater.status().automatic,false);
+    let requests=0;const result=await updater.check({automaticRun:true,fetch:async()=>{requests++;throw Error('Unresolved preference fetched');}});
+    assert.equal(result.status,'RULES_AUTOMATIC_DISABLED');assert.equal(requests,0);assert.equal(env.state.record.current,null);assert.equal(env.state.record.previous,null);updater.close();
+  });
   await test('An install preserves another tab latest automatic=false setting', async () => {
     const env = environment(), updater = env.create(); await updater.ready;
     assert.equal(updater.status().automatic, true);

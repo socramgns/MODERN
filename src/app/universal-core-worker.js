@@ -93,7 +93,7 @@
    if(line.perspective!==scenario.perspective||line.opponentPolicy!==scenario.opponentPolicy||(line.ownTurns||1)!==(scenario.ownTurns||1))fail('NATIVE_REPLAY_PERSPECTIVE_OR_POLICY_MISMATCH');
    const proof=await YGOUniversalCoreSearch.replay(line,{runtimeOptions:optionsFor(line.sourceSpec,scenario),history:line.sourceSpec.nativeHistory,context:line.context,shouldCancel:()=>cancelled.has(id)},dependencies);
    if (cancelled.has(id)) fail('CANCELLED');
-   if(kind==='compile-policy')return{pass:true,policy:YGOUniversalObservablePolicy.compile({transcript:proof.transcript,perspective:line.perspective,startResponse:line.historyResponseCount||0},dependencies)};
+   if(kind==='compile-policy')return{pass:true,policy:YGOUniversalObservablePolicy.compile({transcript:proof.transcript,perspective:line.perspective,startResponse:line.historyResponseCount||0,runtimeOptions:optionsFor(line.sourceSpec,scenario)},dependencies)};
    return {pass:proof.matches===true,status:'FRESH_NATIVE_REPLAY',backend:'ocgcore',engineBinding:assets.binding,transcript:proof.transcript,snapshot:YGOUniversalCoreRuntime.encode(proof.snapshot)};
   }
   fail('NATIVE_WORKER_UNKNOWN_OPERATION');
