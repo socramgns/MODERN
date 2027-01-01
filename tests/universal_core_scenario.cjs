@@ -4,7 +4,14 @@ const S=require('../src/app/universal-core-scenario.js');
 const cardDataMap={},primaryCards={};
 for(let id=1000;id<1040;id++){cardDataMap[id]={code:id,type:17,alias:0};primaryCards[id]={sourceTags:{ot:3}};}
 for(const [id,type,alias,ot]of [[2000,0x40|1,0,3],[2001,0x4000|1,0,3],[2002,0x8000000,0,3],[2003,17,0,1],[2004,17,1000,3],[2005,17,0,2]]){cardDataMap[id]={code:id,type,alias};primaryCards[id]={sourceTags:{ot}};}
-const resources={cardDataMap,primaryCards,sdk:{OcgDuelMode:{MODE_MR5:1n,MODE_SPEED:4n,MODE_RUSH:8n,TCG_SEGOC_NONPUBLIC:1n<<32n,TCG_SEGOC_FIRSTTRIGGER:1n<<33n}}};
+const resources={cardDataMap,primaryCards,sdk:{OcgDuelMode:{MODE_MR5:1n,MODE_SPEED:4n,MODE_RUSH:8n,TRAP_MONSTERS_NOT_USE_ZONE:1n<<15n,TCG_SEGOC_NONPUBLIC:1n<<32n,TCG_SEGOC_FIRSTTRIGGER:1n<<33n}}};
+// Independently transcribed from ocgapi_constants.h at core source commit
+// e7f3e9b461c09c1aca63a291883bb33ac21d6f58, including every Speed/Rush bit.
+const header={FIRST_TURN_DRAW:0x200n,TRAP_MONSTERS_NOT_USE_ZONE:0x8000n,TRIGGER_ONLY_IN_LOCATION:0x20000n,NO_STANDBY_PHASE:0x100000n,NO_MAIN_PHASE_2:0x200000n,THREE_COLUMNS_FIELD:0x400000n,DRAW_UNTIL_5:0x800000n,NO_HAND_LIMIT:0x1000000n,UNLIMITED_SUMMONS:0x2000000n,INVERTED_QUICK_PRIORITY:0x4000000n,TCG_SEGOC_NONPUBLIC:0x100000000n,TCG_SEGOC_FIRSTTRIGGER:0x200000000n,EXTRA_DECK_RITUAL:0x800000000n};
+const headerMask=names=>names.reduce((mask,name)=>mask|header[name],0n);
+const fullSpeed=headerMask(['THREE_COLUMNS_FIELD','NO_MAIN_PHASE_2','TRAP_MONSTERS_NOT_USE_ZONE','TRIGGER_ONLY_IN_LOCATION']);
+const fullRush=headerMask(['THREE_COLUMNS_FIELD','NO_MAIN_PHASE_2','NO_STANDBY_PHASE','FIRST_TURN_DRAW','INVERTED_QUICK_PRIORITY','DRAW_UNTIL_5','NO_HAND_LIMIT','UNLIMITED_SUMMONS','TRAP_MONSTERS_NOT_USE_ZONE','TRIGGER_ONLY_IN_LOCATION','EXTRA_DECK_RITUAL']);
+const tcgSegoc=headerMask(['TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']);
 const clone=value=>structuredClone(value);
 function deck(){return{main:Array.from({length:14},(_,i)=>({id:1000+i,qty:i===13?1:3})),extra:[{id:2000,qty:1}],side:[]};}
 function physical(d){return d.main.flatMap(row=>Array(row.qty??1).fill(Number(row.id??row.cardId)));}
@@ -188,7 +195,9 @@ test('Format policies declare native four-card construction without mutating any
 });
 test('Speed maps twenty physical cards, four-card hands and 4000 LP with native TCG Speed flags',()=>{
  for(const second of [false,true]){const {spec,r}=specialized('speedDuel');spec.context.goingSecond=second;const result=S.create(spec,r),p=second?1:0;
-  assert.equal(result.format,'speedDuel');assert.equal(result.runtimeSpec.flags,'12884901892');assert.equal(result.runtimeSpec.team1.startingLP,4000);assert.equal(result.runtimeSpec.team2.startingLP,4000);assert.equal(result.runtimeSpec.players[p].initialHand.length,4);assert.equal(result.runtimeSpec.players[p].remainingDeck.length,16);assert.deepEqual(result.scope.activeFieldSequences,[1,2,3]);assert.equal(result.scope.speedPrintAndEventValidatedByHostRequired,true);assert.equal(result.scope.ownFirstTurnDrawExpected,second?1:0);
+  assert.equal(result.format,'speedDuel');assert.equal(result.runtimeSpec.flags,String(4n|header.TRAP_MONSTERS_NOT_USE_ZONE|tcgSegoc));assert.equal(result.runtimeSpec.team1.startingLP,4000);assert.equal(result.runtimeSpec.team2.startingLP,4000);assert.equal(result.runtimeSpec.players[p].initialHand.length,4);assert.equal(result.runtimeSpec.players[p].remainingDeck.length,16);assert.deepEqual(result.scope.activeFieldSequences,[1,2,3]);assert.equal(result.scope.speedPrintAndEventValidatedByHostRequired,true);assert.equal(result.scope.ownFirstTurnDrawExpected,second?1:0);
+  assert.deepEqual(result.scope.nativeRuleFlags,['MODE_SPEED','TRAP_MONSTERS_NOT_USE_ZONE','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']);
+  assert.deepEqual(result.scope.nativeRuleFlagSourcePin,{coreSourceCommit:'e7f3e9b461c09c1aca63a291883bb33ac21d6f58',header:'ocgapi_constants.h',coreMode:'DUEL_MODE_SPEED',sdkMissingFlags:[]});
  }
 });
 test('Speed limits and four-card copy conservation apply to each player and all zones',()=>{
@@ -198,7 +207,9 @@ test('Speed limits and four-card copy conservation apply to each player and all 
  ({spec,r}=specialized('speedDuel'));spec.opponentDeck=clone(spec.deck);spec.opponentOpeningIds=spec.openingIds.slice(0,3);spec.opponentRemainingDeckIds=clone(spec.remainingDeckIds);assert.throws(()=>S.create(spec,r),e=>e.code==='NATIVE_FOUR_PHYSICAL_OPENING_CARDS_REQUIRED'&&e.context.player==='opponent');
 });
 test('Rush uses its separate exact-ID source, MODE_RUSH, four-card hands and first-turn refill',()=>{
- const {spec,r}=specialized('rush'),result=S.create(spec,r);assert.equal(result.runtimeSpec.flags,'8');assert.equal(result.runtimeSpec.team1.startingLP,8000);assert.equal(result.runtimeSpec.players[0].initialHand.length,4);assert.equal(result.runtimeSpec.players[0].remainingDeck.length,36);assert.equal(result.scope.ownFirstTurnDrawExpected,1);assert.equal(result.scope.drawRule,'NATIVE_DRAW_TO_FIVE_WITH_AT_LEAST_ONE_CARD');assert.equal(result.scope.skillsExecuted,false);assert.equal(result.scope.officialPoolVerified,false);
+ const {spec,r}=specialized('rush'),result=S.create(spec,r);assert.equal(result.runtimeSpec.flags,String(8n|header.TRAP_MONSTERS_NOT_USE_ZONE|header.EXTRA_DECK_RITUAL));assert.equal(result.runtimeSpec.team1.startingLP,8000);assert.equal(result.runtimeSpec.players[0].initialHand.length,4);assert.equal(result.runtimeSpec.players[0].remainingDeck.length,36);assert.equal(result.scope.ownFirstTurnDrawExpected,1);assert.equal(result.scope.drawRule,'NATIVE_DRAW_TO_FIVE_WITH_AT_LEAST_ONE_CARD');assert.equal(result.scope.skillsExecuted,false);assert.equal(result.scope.officialPoolVerified,false);
+ assert.deepEqual(result.scope.nativeRuleFlags,['MODE_RUSH','TRAP_MONSTERS_NOT_USE_ZONE','EXTRA_DECK_RITUAL']);
+ assert.deepEqual(result.scope.nativeRuleFlagSourcePin,{coreSourceCommit:'e7f3e9b461c09c1aca63a291883bb33ac21d6f58',header:'ocgapi_constants.h',coreMode:'DUEL_MODE_RUSH',sdkMissingFlags:['EXTRA_DECK_RITUAL']});
  assert.throws(()=>S.create(spec,{...r,recordsBySource:undefined}),e=>e.code==='NATIVE_FORMAT_SOURCE_REQUIRED');
  r.recordsBySource['cards-rush.cdb'][3000].data.type=33;assert.throws(()=>S.create(spec,r),e=>e.code==='NATIVE_FORMAT_CARD_DATA_CONFLICT');
 });
@@ -214,4 +225,70 @@ test('Specialized native formats reject active Skills and malformed Skill zones 
   ({spec,r}=specialized(format));spec.deck.skills=[];assert.equal(S.create(spec,r).scope.skillsExecuted,false);
  }
 });
-console.log(JSON.stringify({schema:'ygo-native-scenario-tests/v1',pass:true,count:checks.length,checks,nativeExecutionPerformed:false}));
+test('Only Rush has a pinned missing SDK constant, and an exposed conflicting constant fails closed',()=>{
+ for(const format of ['speedDuel','rush'])for(const value of [undefined,null,0,-1n]){
+  const {spec,r}=specialized(format);r.sdk.OcgDuelMode.TRAP_MONSTERS_NOT_USE_ZONE=value;
+  assert.throws(()=>S.create(spec,r),e=>e.code==='NATIVE_CORE_RULESET_UNAVAILABLE');
+ }
+ const {spec,r}=specialized('rush'),fallback=S.create(spec,r);r.sdk.OcgDuelMode.EXTRA_DECK_RITUAL=header.EXTRA_DECK_RITUAL;
+ const exposed=S.create(spec,r);assert.equal(exposed.runtimeSpec.flags,fallback.runtimeSpec.flags);assert.deepEqual(exposed.scope.nativeRuleFlagSourcePin.sdkMissingFlags,[]);
+ for(const value of [undefined,null,Number(header.EXTRA_DECK_RITUAL),0n,1n<<34n,-1n]){
+  r.sdk.OcgDuelMode.EXTRA_DECK_RITUAL=value;assert.throws(()=>S.create(spec,r),e=>e.code==='NATIVE_CORE_RULESET_UNAVAILABLE'&&e.message.includes('EXTRA_DECK_RITUAL'));
+ }
+ for(const format of ['tcg','ocg','tcgTraditional']){
+  const original=specification();original.context.format=format;const deps=clone(resources);delete deps.sdk.OcgDuelMode.TRAP_MONSTERS_NOT_USE_ZONE;deps.sdk.OcgDuelMode.EXTRA_DECK_RITUAL=0n;
+  const actual=S.create(original,deps);assert.equal(actual.runtimeSpec.flags,format==='ocg'?'1':'12884901889');assert.equal('nativeRuleFlagSourcePin' in actual.scope,false);
+ }
+});
+test('Raw context flags cannot override the closed Speed and Rush ruleset mapping',()=>{
+ for(const format of ['speedDuel','rush']){
+  const {spec,r}=specialized(format),expected=S.create(spec,r);spec.context.flags='0';spec.context.duelFlags='1';spec.context.nativeRuleFlags=['MODE_MR5'];spec.context.EXTRA_DECK_RITUAL=0n;
+  const actual=S.create(spec,r);assert.deepEqual(actual.runtimeSpec,expected.runtimeSpec);assert.deepEqual(actual.scope.nativeRuleFlags,expected.scope.nativeRuleFlags);
+  actual.scope.nativeRuleFlagSourcePin.sdkMissingFlags.push('forged');assert(!S.create(spec,r).scope.nativeRuleFlagSourcePin.sdkMissingFlags.includes('forged'));
+ }
+});
+function addTypedCard(r,id,type,rush=false){
+ const data={code:id,type,alias:0};r.cardDataMap[id]=data;
+ if(rush)r.recordsBySource['cards-rush.cdb'][id]={data:clone(data),sourceTags:{ot:512}};
+ else r.primaryCards[id]={sourceTags:{ot:3}};
+}
+function replaceFirstMain(spec,id){
+ const previous=spec.deck.main[0].id;spec.deck.main[0].id=id;
+ spec.openingIds=spec.openingIds.map(code=>code===previous?id:code);spec.remainingDeckIds=spec.remainingDeckIds.map(code=>code===previous?id:code);
+}
+test('Rush Ritual Monsters require Extra placement for either declared player and preserve exact physical copies',()=>{
+ for(const type of [0x1|0x80,0x1|0x20|0x80]){
+  const {spec,r}=specialized('rush');addTypedCard(r,4000,type,true);spec.deck.extra=[{id:4000,qty:2}];
+  spec.opponentDeck=clone(spec.deck);spec.opponentOpeningIds=spec.openingIds.slice();spec.opponentRemainingDeckIds=spec.remainingDeckIds.slice();
+  for(const second of [false,true]){
+   spec.context.goingSecond=second;const actual=S.create(spec,r);assert.deepEqual(actual.runtimeSpec.players.map(p=>p.extraDeck),[[4000,4000],[4000,4000]]);
+   assert.deepEqual(actual.runtimeSpec.players[second?1:0].initialHand,spec.openingIds);assert.equal(actual.runtimeSpec.players[second?1:0].remainingDeck.length,36);
+  }
+  for(const player of ['own','opponent']){
+   const invalid=clone(spec),deck=player==='own'?invalid.deck:invalid.opponentDeck;deck.main[0].id=4000;
+   assert.throws(()=>S.create(invalid,r),e=>e.code==='NATIVE_CARD_IN_WRONG_DECK_ZONE'&&e.context.player===player&&e.context.zone==='main'&&e.context.id===4000);
+  }
+ }
+});
+test('Rush Ritual Spells remain Main cards and the extra-only Ritual Monster rule leaves TCG unchanged',()=>{
+ const rush=specialized('rush');addTypedCard(rush.r,4001,0x2|0x80,true);replaceFirstMain(rush.spec,4001);
+ const actual=S.create(rush.spec,rush.r);assert.equal(actual.runtimeSpec.players[0].initialHand.filter(id=>id===4001).length,3);assert.deepEqual(actual.runtimeSpec.players[0].extraDeck,[]);
+ rush.spec.deck.extra=[{id:4001,qty:1}];assert.throws(()=>S.create(rush.spec,rush.r),e=>e.code==='NATIVE_CARD_IN_WRONG_DECK_ZONE'&&e.context.zone==='extra');
+ for(const format of ['tcg','ocg','tcgTraditional']){
+  const spec=specification(),r=clone(resources);spec.context.format=format;addTypedCard(r,2010,0x1|0x80);replaceFirstMain(spec,2010);
+  assert.equal(S.create(spec,r).runtimeSpec.players[0].initialHand.filter(id=>id===2010).length,3);
+  spec.deck.extra=[{id:2010,qty:1}];assert.throws(()=>S.create(spec,r),e=>e.code==='NATIVE_CARD_IN_WRONG_DECK_ZONE'&&e.context.zone==='extra');
+ }
+});
+(async()=>{
+ const sdk=await import('../src/vendor/ocgcore/sdk.node.mjs');
+ test('Pinned SDK modes plus mapper supplements equal the complete independent core-header Speed and Rush masks',()=>{
+  assert.equal(fullSpeed,0x628000n);assert.equal(fullRush,0x807f28200n);
+  for(const format of ['speedDuel','rush']){
+   const {spec,r}=specialized(format);r.sdk=sdk;const actual=S.create(spec,r),expected=format==='rush'?fullRush:fullSpeed|tcgSegoc;
+   assert.equal(BigInt(actual.runtimeSpec.flags),expected);assert.equal(BigInt(actual.runtimeSpec.flags)&header.TRAP_MONSTERS_NOT_USE_ZONE,header.TRAP_MONSTERS_NOT_USE_ZONE);
+   if(format==='rush')assert.equal(BigInt(actual.runtimeSpec.flags)&header.EXTRA_DECK_RITUAL,header.EXTRA_DECK_RITUAL);
+  }
+ });
+ console.log(JSON.stringify({schema:'ygo-native-scenario-tests/v1',pass:true,count:checks.length,checks,nativeExecutionPerformed:false}));
+})().catch(error=>{console.error(error);process.exitCode=1;});

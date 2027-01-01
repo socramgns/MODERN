@@ -56,8 +56,8 @@ const checks=[],observations={};
 async function check(name,run){await run();checks.push(name);console.log('PASS '+name);}
 await check('Pinned modes retain distinct LP, draw, source and three-zone declarations without inventing Speed print flags',()=>{
  const speed=C.create(speedFirst,resources),rushMapped=C.create(rushFirst,resources);
- assert.equal(BigInt(speed.runtimeSpec.flags),sdk.OcgDuelMode.MODE_SPEED|sdk.OcgDuelMode.TCG_SEGOC_NONPUBLIC|sdk.OcgDuelMode.TCG_SEGOC_FIRSTTRIGGER);
- assert.equal(BigInt(rushMapped.runtimeSpec.flags),sdk.OcgDuelMode.MODE_RUSH);
+ assert.equal(BigInt(speed.runtimeSpec.flags),sdk.OcgDuelMode.MODE_SPEED|sdk.OcgDuelMode.TRAP_MONSTERS_NOT_USE_ZONE|sdk.OcgDuelMode.TCG_SEGOC_NONPUBLIC|sdk.OcgDuelMode.TCG_SEGOC_FIRSTTRIGGER);
+ assert.equal(BigInt(rushMapped.runtimeSpec.flags),sdk.OcgDuelMode.MODE_RUSH|sdk.OcgDuelMode.TRAP_MONSTERS_NOT_USE_ZONE|0x800000000n);
  assert.equal(speed.runtimeSpec.team1.startingLP,4000);assert.equal(rushMapped.runtimeSpec.team1.startingLP,8000);
  assert.equal(speed.scope.openingHandSize,4);assert.equal(rushMapped.scope.openingHandSize,4);
  assert.equal(Object.values(primary).filter(row=>row.sourceTags.ot&64).length,0);

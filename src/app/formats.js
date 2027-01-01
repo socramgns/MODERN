@@ -16,7 +16,7 @@ const policies=freeze({
  master:{mainMin:40,mainMax:60,extraMax:15,sideMax:0,skills:0,restrictionMode:'PER_IDENTITY',pool:'DIGITAL_VERSIONED'},
  duelLinksSpeed:{mainMin:20,mainMax:30,extraMax:null,extraSafetyMax:15,sideMax:0,skills:1,restrictionMode:'SHARED_LIMIT_GROUPS',pool:'DIGITAL_VERSIONED',extraLimitRequiresContext:true,skillMayChangeConstruction:true},
  duelLinksRush:{mainMin:30,mainMax:40,extraMax:null,extraSafetyMax:15,sideMax:0,skills:1,restrictionMode:'SHARED_LIMIT_GROUPS',pool:'DIGITAL_VERSIONED',extraLimitRequiresContext:true,skillMayChangeConstruction:true,legend:true},
- rush:{mainMin:40,mainMax:60,extraMax:15,sideMax:15,skills:0,restrictionMode:'PER_IDENTITY',pool:'RUSH',legend:true},
+ rush:{mainMin:40,mainMax:60,extraMax:15,sideMax:15,skills:0,restrictionMode:'PER_IDENTITY',pool:'RUSH',legend:true,extraRitual:true},
  speedDuel:{mainMin:20,mainMax:30,extraMax:6,sideMax:6,skills:1,restrictionMode:'SHARED_LIMIT_GROUPS',pool:'SPEED_PRINT_AND_EVENT',sideSkills:true,eventContext:true},
  goat:{mainMin:40,mainMax:60,extraMax:null,extraUnlimited:true,sideMax:15,skills:0,restrictionMode:'PER_IDENTITY',pool:'HISTORICAL_VERSIONED',defaultHistoricalDate:'2005-04-01',fusionOnly:true},
  timeWizard:{mainMin:40,mainMax:60,extraMax:null,sideMax:15,skills:0,restrictionMode:'PER_IDENTITY',pool:'HISTORICAL_VERSIONED',historicalRulesRequireContext:true}
@@ -306,7 +306,7 @@ function validateDeck(deck,context={}){
    if(id===null){errors.push({zone,reason:'UNKNOWN_IDENTITY',id:card?.id});continue}
    families.set(id,(families.get(id)||0)+q);restrictionFamilies.set(id,(restrictionFamilies.get(id)||0)+q);const entry={card,q,zone,id};entries.push(entry);restrictionEntries.push(entry);
    if(bits&0x4000)errors.push({id,zone,reason:'TOKEN_NOT_IN_DECK'});
-   const knownType=Number.isSafeInteger(bits)&&bits>0,extraOnly=!!(bits&(0x40|0x2000|0x800000|0x4000000));
+   const knownType=Number.isSafeInteger(bits)&&bits>0,extraOnly=!!(bits&(0x40|0x2000|0x800000|0x4000000))||!!(policy.extraRitual&&(bits&1)&&(bits&0x80));
    if(!knownType)addPending('CARD_TYPE_METADATA_REQUIRED',{id});
    if(knownType&&(zone==='main'&&extraOnly||zone==='extra'&&!extraOnly))errors.push({id,zone,reason:'WRONG_DECK_ZONE'});
    if(knownType&&policy.fusionOnly&&zone==='extra'&&!(bits&0x40))errors.push({id,zone,reason:'HISTORICAL_FUSION_DECK_ONLY'});

@@ -4,13 +4,17 @@
 (function(root,factory){'use strict';const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.YGOUniversalCoreScenario=api;})(typeof globalThis==='object'?globalThis:this,function(){
  'use strict';
  const EXTRA_TYPES=0x40|0x2000|0x800000|0x4000000;
+ // The SDK's compound Speed/Rush modes predate these flags in the pinned
+ // core header. Keep the missing Rush constant local to this ruleset mapping.
+ const RULESET_CORE_SOURCE='e7f3e9b461c09c1aca63a291883bb33ac21d6f58';
+ const EXTRA_DECK_RITUAL=0x800000000n;
  const POLICIES=new Set(['pass-optional','explore-declared']);
  const RULESETS={
   tcg:{poolMask:2,name:'MODERN_MR5_TCG_SEGOC',flags:['MODE_MR5','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']},
   ocg:{poolMask:1,name:'MODERN_MR5_OCG_SEGOC',flags:['MODE_MR5']},
   tcgtraditional:{format:'tcgTraditional',poolMask:2,name:'MODERN_MR5_TCG_SEGOC',flags:['MODE_MR5','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER']},
-  speedduel:{format:'speedDuel',poolMask:2,name:'SPEED_TCG_NO_SKILL',flags:['MODE_SPEED','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER'],openingHandSize:4,mainMin:20,mainMax:30,extraMax:6,sideMax:6,startingLP:4000,noSkills:true},
-  rush:{poolMask:512,source:'cards-rush.cdb',name:'RUSH_NATIVE_NO_SKILL',flags:['MODE_RUSH'],openingHandSize:4,startingLP:8000,noSkills:true,legend:true,firstTurnDraw:true}
+  speedduel:{format:'speedDuel',poolMask:2,name:'SPEED_TCG_NO_SKILL',flags:['MODE_SPEED','TRAP_MONSTERS_NOT_USE_ZONE','TCG_SEGOC_NONPUBLIC','TCG_SEGOC_FIRSTTRIGGER'],openingHandSize:4,mainMin:20,mainMax:30,extraMax:6,sideMax:6,startingLP:4000,noSkills:true},
+  rush:{poolMask:512,source:'cards-rush.cdb',name:'RUSH_NATIVE_NO_SKILL',flags:['MODE_RUSH','TRAP_MONSTERS_NOT_USE_ZONE','EXTRA_DECK_RITUAL'],openingHandSize:4,startingLP:8000,noSkills:true,legend:true,firstTurnDraw:true,extraDeckRitual:true}
  };
  const own=(value,key)=>Object.prototype.hasOwnProperty.call(value,key);
  const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
@@ -45,7 +49,8 @@
    if(!object(source)||!integer(source.sourceTags?.ot)||!(source.sourceTags.ot&rules.poolMask))fail('NATIVE_NOT_IN_PINNED_'+format.toUpperCase()+'_TECHNICAL_SOURCE',String(id),{player,zone,id,format});
    if(rules.source&&(!object(source.data)||Object.keys(source.data).length!==Object.keys(data).length||Object.keys(source.data).some(key=>JSON.stringify(source.data[key])!==JSON.stringify(data[key]))))fail('NATIVE_FORMAT_CARD_DATA_CONFLICT',String(id),{player,zone,id,format});
    if(rules.noSkills&&(data.type&0x8000000))fail('NATIVE_SKILL_NOT_IMPLEMENTED',String(id),{player,zone,id,format});
-   if((data.type&0x4000)||(data.type&0x8000000)||(zone==='main'&&(data.type&EXTRA_TYPES))||(zone==='extra'&&!(data.type&EXTRA_TYPES)))fail('NATIVE_CARD_IN_WRONG_DECK_ZONE',String(id),{player,zone,id});
+   const extraType=Boolean(data.type&EXTRA_TYPES)||Boolean(rules.extraDeckRitual&&(data.type&1)&&(data.type&0x80));
+   if((data.type&0x4000)||(data.type&0x8000000)||(zone==='main'&&extraType)||(zone==='extra'&&!extraType))fail('NATIVE_CARD_IN_WRONG_DECK_ZONE',String(id),{player,zone,id});
    for(let i=0;i<qty;i++)result.push(id);
   }
   return result;
@@ -112,9 +117,17 @@
   // The pinned core's MR5 mode is the April-2020 ruleset. OCG retains its
   // default simultaneous/private-trigger handling; the two explicit SEGOC
   // switches belong only to TCG (processor.cpp and field.cpp in core sources).
-  const mode=resources.sdk?.OcgDuelMode,flagNames=rules.flags;
-  if(!object(mode)||flagNames.some(key=>typeof mode[key]!=='bigint'||mode[key]<0n))fail('NATIVE_CORE_RULESET_UNAVAILABLE');
-  const flags=flagNames.reduce((value,key)=>value|mode[key],0n);
+  const mode=resources.sdk?.OcgDuelMode,flagNames=rules.flags,sdkMissingFlags=[];
+  if(!object(mode))fail('NATIVE_CORE_RULESET_UNAVAILABLE');
+  const flags=flagNames.reduce((value,key)=>{
+   let bit=mode[key];
+   if(key==='EXTRA_DECK_RITUAL'){
+    if(own(mode,key)&&bit!==EXTRA_DECK_RITUAL)fail('NATIVE_CORE_RULESET_UNAVAILABLE',key);
+    if(!own(mode,key)){bit=EXTRA_DECK_RITUAL;sdkMissingFlags.push(key);}
+   }
+   if(typeof bit!=='bigint'||bit<0n)fail('NATIVE_CORE_RULESET_UNAVAILABLE',key);
+   return value|bit;
+  },0n);
   const teams=players.map((_,index)=>({startingLP:rules.startingLP||8000,startingDrawCount:0,drawCountPerTurn:index===perspective||hasOpponent?1:0}));
   const runtimeSpec={seed:seedOf(context.seed),flags:String(flags),team1:teams[0],team2:teams[1],players};
   const scope={schema:'ygo-native-scenario/v1',format,nativeRuleset:rules.name,nativeRuleFlags:flagNames.slice(),technicalPoolMask:rules.poolMask,
@@ -130,6 +143,7 @@
    explicitNativePolicyOverridesLegacy:explicitPolicy&&context.opponentPolicy!==undefined&&context.opponentPolicy!=='PASS',
    officialPoolVerified:false,officialLegalityCertified:false,competitiveScore:'PROVISIONAL'};
   if(format==='tcgTraditional')Object.assign(scope,{nativeDuelRulesSharedWith:'tcg',constructionRestrictionModel:'TCG_TRADITIONAL_FORBIDDEN_TO_LIMITED_FROM_SELECTED_SNAPSHOT',restrictionValidation:'ACTIVE_FORMAT_LAYER_REQUIRED'});
+  if(format==='speedDuel'||format==='rush')scope.nativeRuleFlagSourcePin={coreSourceCommit:RULESET_CORE_SOURCE,header:'ocgapi_constants.h',coreMode:format==='rush'?'DUEL_MODE_RUSH':'DUEL_MODE_SPEED',sdkMissingFlags:sdkMissingFlags.slice()};
   if(format==='speedDuel')Object.assign(scope,{startingLP:4000,activeFieldSequences:[1,2,3],skillsExecuted:false,speedPrintAndEventValidatedByHostRequired:true,technicalPoolSource:'PINNED_PRIMARY_TCG_STRUCTURAL_SOURCE_NOT_SPEED_PRINT_ELIGIBILITY',restrictionValidation:'ACTIVE_SPEED_PRINT_EVENT_AND_RESTRICTION_LAYER_REQUIRED'});
   if(format==='rush')Object.assign(scope,{startingLP:8000,activeFieldSequences:[1,2,3],skillsExecuted:false,drawRule:'NATIVE_DRAW_TO_FIVE_WITH_AT_LEAST_ONE_CARD',normalSummonRule:'NATIVE_UNLIMITED_SUMMONS_WITH_LEGAL_TRIBUTES_AND_ZONES',legendRule:'ONE_ACTIVE_MONSTER_SPELL_AND_TRAP_FROM_PINNED_OT_1024_FLAGS',legendSideDeckCounted:false,technicalPoolSource:'PINNED_RUSH_CDB_SOURCE_TAG_NOT_OFFICIAL_DATED_AVAILABILITY'});
   return{runtimeSpec,perspective,opponentPolicy,ownTurns,format,scope};
