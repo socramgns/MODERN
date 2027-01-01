@@ -112,7 +112,10 @@ def build(base, packs, output, source_archive=None, feed_reference=None):
                          and re.fullmatch(r'[a-f0-9]{40}', feed.get('commit', ''))
                          and feed.get('binding', {}).get('coreHash') == binding['coreHash']
                          and feed.get('binding', {}).get('sdkHash') == binding['sdkHash']
-                         and (not selection['explicitProfile'] or feed.get('branch') == selection['branch']))
+                         and feed.get('binding', {}).get('protocolVersion') == binding['protocolVersion']
+                         and (not selection['explicitProfile'] or
+                              (feed.get('branch') == selection['branch'] and
+                               feed.get('nativeCompatibilityFamily') == selection['nativeCompatibilityFamily'])))
     identity = {'baseHtmlSha256': BASE_SHA, 'sources': source_hashes,
                 'assetsManifestSha256': digest(manifest_bytes), 'binding': binding,
                 'coreProfileSha256': selection['profileSha256'],

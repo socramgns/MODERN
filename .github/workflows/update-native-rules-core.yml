@@ -37,7 +37,7 @@ jobs:
       contents: write
     env:
       # Productor revisado e inmutable; no sigue la rama de desarrollo.
-      YGO_NATIVE_PRODUCER_COMMIT: '7971a341ed65b099685ba14bc640902d24d9d7b1'
+      YGO_NATIVE_PRODUCER_COMMIT: '4cab1717dfdddc62480d50d2bf5fcf3d5f5155d2'
       YGO_BOOTSTRAP: ${{ github.event_name == 'workflow_dispatch' && inputs.bootstrap }}
       YGO_REFRESH_SOURCES: ${{ github.event_name == 'schedule' || inputs.refresh }}
       YGO_PUBLISH_PACKET: ${{ github.event_name == 'schedule' || inputs.publish }}
@@ -98,6 +98,9 @@ jobs:
           node tests/universal_core_perspective_native.mjs \
             --packs .cache/native-rules-job/candidate/assets \
             --report .cache/native-rules-job/candidate/perspective-verification.json
+          node tests/universal_ruleset_mechanics_native.mjs \
+            --packs .cache/native-rules-job/candidate/assets \
+            --report .cache/native-rules-job/candidate/ruleset-mechanics-verification.json
           python tests/universal_rules_release_verifier.py \
             --directory .cache/native-rules-job/candidate/release
       - name: Publicar sólo en la familia del perfil y conservar el canal legacy
@@ -127,6 +130,7 @@ jobs:
               ('preparacion', 'candidate/plan.json'),
               ('regresiones', 'candidate/verification.json'),
               ('segundo_turno_y_respuestas', 'candidate/perspective-verification.json'),
+              ('mecanicas_de_formatos', 'candidate/ruleset-mechanics-verification.json'),
               ('publicacion', 'publication.json'),
           ]:
               path = root / relative
